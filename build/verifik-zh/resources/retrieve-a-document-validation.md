@@ -1,26 +1,35 @@
-# Retrieve a Document Validation
+# 获取证件验证
 
-> Retrieve a specific document validation record using its unique identifier
+> 使用唯一标识符获取特定的证件验证记录
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-a-document-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-validations/{id}`
 
-With this service, you can bring all Document Validations that you have created or if you only want one, you can specify the ID of the document validation and the endpoint will return only the selected validation.
+通过唯一 ObjectId 获取单条证件验证记录，包括 OCR 提取结果、预签名图像 URL（受数据保留策略约束）、验证状态以及可选展开的关联数据。
+
+- 免费读取调用（0 额度）
+- 支持 populates[]
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Accept` | `application/json` | Yes |
+| `Content-Type` | `application/json` | Yes |
 | `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | ID of the Document Validation that you want to bring the information. |
+| `id` | `string` | Yes | — | 要获取的证件验证的唯一 ObjectId。 Example: `document_validation_123456789`. |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `populates[]` | `string[]` | No | — | 要展开的关联对象（可选：`appRegistration`、`projectFlow`）。 Values: `appRegistration`, `projectFlow`. |
 
 ### Example Path Parameters
 
@@ -43,7 +52,9 @@ With this service, you can bring all Document Validations that you have created 
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+包含 OCR 提取结果和已展开关联数据的完整证件验证记录。
 
 ```json
 {
@@ -55,10 +66,9 @@ With this service, you can bring all Document Validations that you have created 
       "email": "user@example.com",
       "status": "completed"
     },
-    "backUrl": "https://example.com/back",
+    "backUrl": "https://storage.verifik.co/back.jpg?X-Amz-Signature=...",
     "client": "client_123456789",
     "country": "US",
-    "createdAt": "2024-01-15T10:30:00Z",
     "documentData": {
       "firstName": "John",
       "lastName": "Doe",
@@ -66,11 +76,7 @@ With this service, you can bring all Document Validations that you have created 
       "birthDate": "1999-01-15"
     },
     "documentType": "id",
-    "frontUrl": "https://example.com/front",
-    "images": {
-      "frontImage": "base64_encoded_image",
-      "backImage": "base64_encoded_image"
-    },
+    "frontUrl": "https://storage.verifik.co/front.jpg?X-Amz-Signature=...",
     "ocrResults": {
       "confidence": 0.95,
       "rawText": "US DRIVER LICENSE..."
@@ -81,12 +87,9 @@ With this service, you can bring all Document Validations that you have created 
       "name": "Example Flow",
       "type": "onboarding"
     },
-    "status": "completed",
-    "updatedAt": "2024-01-15T10:32:00Z",
-    "validationResults": {
-      "documentAuthenticity": "passed",
-      "dataConsistency": "passed"
-    }
+    "status": "ACTIVE",
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:32:00Z"
   },
   "signature": {
     "dateTime": "April 11, 2023 12:25 PM",
@@ -95,7 +98,7 @@ With this service, you can bring all Document Validations that you have created 
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -106,10 +109,11 @@ With this service, you can bring all Document Validations that you have created 
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Path params: `id`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。查询参数：`populates[]`（`appRegistration`、`projectFlow`）。

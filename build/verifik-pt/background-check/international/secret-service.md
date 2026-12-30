@@ -1,13 +1,13 @@
-# U.S. Secret Service Most Wanted Fugitives
+# Foragidos mais procurados do U.S. Secret Service
 
-> Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ransomware syndicates, bank fraud, and currency counterfeiting.
+> Consulte foragidos procurados pelo U.S. Secret Service por grandes fraudes financeiras, grupos de ransomware, fraude bancária e falsificação de moeda.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/secret-service/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/secret-service`
 
-Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ransomware syndicates, bank fraud, and currency counterfeiting.
+Consulte foragidos procurados pelo U.S. Secret Service por grandes fraudes financeiras, grupos de ransomware, fraude bancária e falsificação de moeda.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ra
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or known alias of the individual to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nome completo ou apelido conhecido da pessoa a pesquisar. Obrigatório se os parâmetros do documento não forem informados. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Número do documento. Obrigatório se fullName não for informado. |
+| `documentType` | `string` | No | `CC` | Tipo de documento (ex.: PAS, CC, DNI). Padrão: CC. |
 
 ### Example Query
 
@@ -85,28 +85,28 @@ Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ra
 }
 ```
 
-The **United States Secret Service (USSS)**, an agency of the **Department of Homeland Security**, investigates major financial crimes, transnational cybercrime, payment systems fraud, ransomware attacks, identity theft, and currency counterfeiting.
+O **United States Secret Service (USSS)**, agência do **Department of Homeland Security**, investiga grandes crimes financeiros, crimes cibernéticos transnacionais, fraudes em sistemas de pagamento, ataques de ransomware, roubo de identidade e falsificação de moeda.
 
-The USSS Most Wanted list tracks international suspects and cybercriminals facing federal indictments with active arrest warrants and multi-million dollar rewards.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Anti-Fraud & Financial Crime Screening:** Detect suspects wanted for large-scale wire fraud, payment processor exploitation, or banking breaches.
-- **Cybersecurity & Executive Due Diligence:** Screen key technical personnel and third-party contractors against federal cybercrime watchlists.
-- **AML / SAR Investigations:** Cross-reference flagged transactions against Secret Service fugitives.
+A lista Most Wanted do USSS acompanha suspeitos internacionais e cibercriminosos com acusações federais, mandados de prisão ativos e recompensas multimilionárias em dólares.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Triagem antifraude e de crimes financeiros:** detecte suspeitos procurados por fraude eletrônica em larga escala, exploração de processadoras de pagamento ou invasões bancárias.
+- **Cibersegurança e due diligence de executivos:** consulte profissionais técnicos essenciais e prestadores terceirizados nas listas federais de monitoramento de crimes cibernéticos.
+- **Investigações AML / SAR:** cruze transações sinalizadas com os foragidos do Secret Service.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/secret-service` | High-profile fugitive (`foundInSecretService: true`). |
-| Even Document `10000002` | `/v2/secret-service` | Clean record (`foundInSecretService: false`). |
+| Documento ímpar `10000001` | `/v2/secret-service` | Foragido de alta notoriedade (`foundInSecretService: true`). |
+| Documento par `10000002` | `/v2/secret-service` | Registro limpo (`foundInSecretService: false`). |
 
 Referência Markdown em texto simples
 
@@ -116,4 +116,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/secret-service
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`

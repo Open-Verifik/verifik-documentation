@@ -68,4 +68,4 @@ GET /v2/cl/transport-vehicle でチリ公共交通 RNT を照会します。
 GET https://api.verifik.co/v2/cl/transport-vehicle
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

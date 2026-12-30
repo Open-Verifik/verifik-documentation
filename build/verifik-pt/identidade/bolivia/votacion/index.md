@@ -121,4 +121,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `dateOfBirth`

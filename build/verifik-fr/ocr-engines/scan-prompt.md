@@ -1,13 +1,16 @@
 # Scan Prompt
 
-> OCR API with prompt-based text extraction for legal documents
+> API OCR avec extraction de texte par prompt pour les documents légaux
 > Canonical docs: https://docs.verifik.co/verifik-fr/ocr-engines/scan-prompt/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/ocr/scan-prompt`
 
-Scan Prompt Document Scanning with AI Integration is a powerful tool designed to streamline the extraction of text from legal documents, supporting your Know Your Customer (KYC) process. This service harnesses advanced AI to automatically detect document types and utilizes proprietary technology for accurate data extraction.
+Extraction OCR par IA, pilotée par prompt, pour les pièces d'identité et documents légaux. Détecte automatiquement les types de documents, applique des modèles de prompt système ou personnalisés, prend en charge la capture du verso et classe les discordances entre CC et DRCC colombiennes.
+
+- Modèles de prompt personnalisés
+- Classification automatique des documents
 
 ### Headers
 
@@ -20,9 +23,11 @@ Scan Prompt Document Scanning with AI Integration is a powerful tool designed to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Image in Base64 encoded format or a URL where the image is hosted. Example: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...`. |
-| `cropFace` | `boolean` | No | — | If you want to crop the face out of the document, pass this as true. |
-| `documentType` | `string` | No | — | You could specify the documentType so the AI doesn't have to guess what document type are we extracting. Example: `DNI`. |
+| `image` | `string` | Yes | — | Image du recto du document encodée en Base64 (URI de données ou Base64 brut) ou URL HTTPS. Example: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...`. |
+| `backImage` | `string` | No | — | Image facultative du verso pour les pièces d'identité à deux faces. |
+| `documentType` | `string` | No | — | Précisez le type de document (par exemple `CC`, `DRCC`, `DNI`) pour que l'IA valide et extraie sans avoir à deviner. |
+| `template` | `string` | No | — | ObjectId facultatif (24 caractères hexadécimaux) d'un modèle Scan Prompt créé via `POST /v2/ocr/scan-prompt/template`. |
+| `cropFace` | `boolean` | No | `false` | Transmettez `true` pour recadrer le portrait figurant sur le document. |
 
 ### Example Request Body
 
@@ -36,7 +41,9 @@ Scan Prompt Document Scanning with AI Integration is a powerful tool designed to
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Champs structurés extraits et métadonnées de validation.
 
 ```json
 {
@@ -70,7 +77,9 @@ Scan Prompt Document Scanning with AI Integration is a powerful tool designed to
 }
 ```
 
-#### 404
+#### 404 Not Found
+
+Le document n'a pas pu être extrait.
 
 ```json
 {
@@ -79,15 +88,26 @@ Scan Prompt Document Scanning with AI Integration is a powerful tool designed to
 }
 ```
 
-### Features
+#### 409 MissingParameter
 
-1. **AI-Powered Document Type Extraction**: Automatically identifies the type of legal document.
-2. **Precise data extraction**: Employs custom technology to extract relevant information with high accuracy.
-3. **Flexible prompt templates**: Uses pre-designed system prompts for efficient out-of-the-box extraction. Also allows users to create custom templates to refine logic, adjust extracted fields, or enhance the process by adding/removing data points.
+Paramètre image obligatoire manquant.
 
-### Document match
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"image\" is required"
+}
+```
 
-When `documentType` is `CC` (Colombian cédula) or `DRCC` (Colombian driver's license), `OCRExtraction` includes `documentClassification`:
+## Fonctionnalités
+
+1. **Extraction du type de document par IA** : identifie automatiquement le type de document légal.
+2. **Extraction précise des données** : utilise une technologie propriétaire pour extraire les informations pertinentes avec une grande précision.
+3. **Modèles de prompt flexibles** : utilise des prompts système prédéfinis pour une extraction efficace dès la prise en main. Permet aussi de créer des modèles personnalisés pour affiner la logique, ajuster les champs extraits ou améliorer le processus en ajoutant ou supprimant des données.
+
+## Correspondance du document
+
+Lorsque `documentType` vaut `CC` (cédula colombienne) ou `DRCC` (permis de conduire colombien), `OCRExtraction` inclut `documentClassification` :
 
 ```json
 "documentClassification": {
@@ -101,18 +121,18 @@ When `documentType` is `CC` (Colombian cédula) or `DRCC` (Colombian driver's li
 ```
 
 - `detectedDocumentType` is `CC`, `DRCC`, or `UNKNOWN`.
-- `isMatch` is true only when the photo is the document you asked for.
-- A driver's license sent as `CC` still returns HTTP 200, and `documentType` stays `CC`. `isMatch` is false. Refuse that photo in your app.
-- A cédula sent as `DRCC` is the same in the other direction.
-- A passport, a vehicle card (`TLCC`), or a classification that could not run is `UNKNOWN`, with `isMatch` false.
+- `isMatch` n'est vrai que si la photo correspond au document demandé.
+- Un permis de conduire envoyé comme `CC` renvoie tout de même HTTP 200, et `documentType` reste `CC`. `isMatch` est alors faux. Refusez cette photo dans votre application.
+- Il en va de même, en sens inverse, pour une cédula envoyée comme `DRCC`.
+- Un passeport, une carte de véhicule (`TLCC`) ou une classification qui n'a pas pu s'exécuter donne `UNKNOWN`, avec `isMatch` à faux.
 
-The same scan can continue into a SmartCheck from [SmartScan](https://ai.verifik.co/smart-enroll/smart-scan). The photo is read, and a check configured on that document type, such as the Colombian cédula lookup, can run from the number OCR extracted.
+Le même scan peut se poursuivre en SmartCheck depuis [SmartScan dans Smart-Agent](https://ai.verifik.co/smart-enroll/smart-scan). La photo est lue, puis une vérification configurée pour ce type de document, comme la recherche de cédula colombienne, peut s'exécuter à partir du numéro extrait par l'OCR.
 
-### Notes
+## Remarques
 
-- Use Base64 encoded images or direct URLs for the `image` parameter.
-- The `cropFace` parameter helps improve accuracy by focusing on document content.
-- Specify `documentType` when you know the document type for better results.
+- Utilisez des images encodées en Base64 ou des URL directes pour le paramètre `image`.
+- Le paramètre `cropFace` contribue à améliorer la précision en se concentrant sur le contenu du document.
+- Précisez `documentType` lorsque vous connaissez le type de document pour obtenir de meilleurs résultats.
 
 Référence Markdown en texte brut
 
@@ -122,4 +142,5 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/ocr/scan-prompt
 ```
 
-- Body params: `image`, `cropFace`, `documentType`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corps requis : `image`. Facultatifs : `backImage`, `documentType`, `template`, `cropFace`.

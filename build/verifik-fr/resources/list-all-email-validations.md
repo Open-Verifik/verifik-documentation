@@ -1,13 +1,13 @@
-# List All Email Validations
+# Lister toutes les validations d'e-mail
 
-> Retrieve a list of all email validations with optional filtering and pagination
+> Récupérer la liste de toutes les validations d'e-mail, avec filtrage et pagination facultatifs
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/list-all-email-validations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/email-validations`
 
-This service retrieves a list of all email validations with optional filtering and pagination. You can filter by project, status, type, and other parameters to find specific email validations.
+Ce service récupère la liste de toutes les validations d'e-mail, avec filtrage et pagination facultatifs. Vous pouvez filtrer par projet, statut, type et autres paramètres pour trouver des validations précises.
 
 ### Headers
 
@@ -20,12 +20,12 @@ This service retrieves a list of all email validations with optional filtering a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Page number for pagination (default: 1). |
-| `limit` | `Number` | No | — | Number of records per page (default: 10, max: 100). |
-| `project` | `String` | No | — | Filter by project ID. |
-| `status` | `String` | No | — | Filter by status: new, sent, validated, expired, failed. |
-| `type` | `String` | No | — | Filter by type: validation, login, onboarding, oneTimeLink. |
-| `email` | `String` | No | — | Filter by email address. |
+| `page` | `Number` | No | — | Numéro de page pour la pagination (par défaut : 1). |
+| `limit` | `Number` | No | — | Nombre d'enregistrements par page (par défaut : 10, maximum : 100). |
+| `project` | `String` | No | — | Filtrer par ID de projet. |
+| `status` | `String` | No | — | Filtrer par statut : new, sent, validated, expired, failed. |
+| `type` | `String` | No | — | Filtrer par type : validation, login, onboarding, oneTimeLink. |
+| `email` | `String` | No | — | Filtrer par adresse e-mail. |
 
 ### Example Query
 
@@ -99,25 +99,25 @@ This service retrieves a list of all email validations with optional filtering a
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### Caractéristiques
 
-- **Complete Listing**: Retrieves all email validations from your account
-- **Pagination**: Support for pagination with page and limit control
-- **Advanced Filtering**: Filter by project, status, type and email address
-- **Data Population**: Includes related information such as client and project data
-- **Multiple States**: Filter by status (new, sent, validated, expired, failed)
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Detailed Information**: Includes attempts, limits and validation timestamps
+- **Liste complète** : récupère toutes les validations d'e-mail de votre compte
+- **Pagination** : contrôle du numéro de page et de la limite
+- **Filtrage avancé** : filtrez par projet, statut, type et adresse e-mail
+- **Développement des données** : inclut les informations associées, comme les données du client et du projet
+- **États multiples** : filtrez par statut (new, sent, validated, expired, failed)
+- **Plusieurs langages** : prise en charge de JavaScript, Python, PHP et Swift
+- **Informations détaillées** : inclut les tentatives, les limites et les horodatages de validation
 
 Référence Markdown en texte brut
 
@@ -127,4 +127,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/email-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `email`
+- Paramètres de requête : `page`, `limit`, `project`, `status`, `type`, `email`

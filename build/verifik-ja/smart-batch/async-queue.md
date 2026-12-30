@@ -54,7 +54,7 @@ https://async.verifik.co
 
 `type` は省略、`sync`、または `queue` のみです。それ以外は検証エラーです。
 
-## Request
+## リクエスト
 
 ### コロンビア身分証
 
@@ -207,7 +207,7 @@ print(response.status_code, response.json())
 
 POST エンドポイントでは、残りのフィールドと一緒に JSON ボディで `type` を送ります。保存する入力フィールドとしては送らないでください。サービスは `inputData` を保存する前に `type` を取り除きます。
 
-## Response
+## レスポンス
 
 `202`
 
@@ -234,9 +234,9 @@ POST エンドポイントでは、残りのフィールドと一緒に JSON ボ
 3. ワーカーが行を取得し、機能 URL を呼び出し、試行を追加します。
 4. 行またはバッチが終端になると、Node は設定の Webhook に POST し、設定していれば完了メールを送ります。
 
-Queue keys:
+キューのキー:
 
-| 機能 | Queue key | 設定名 |
+| 機能 | キューのキー | 設定名 |
 | --- | --- | --- |
 | コロンビア身分証 | `co.cedula.queue` | Queue Cedula |
 | コロンビア加入 | `co.sispro.queue` | Queue SISPRO |

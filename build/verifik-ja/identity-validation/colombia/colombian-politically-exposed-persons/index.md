@@ -82,4 +82,4 @@ AML向けの政治的露出者（PEP）照会です。移民のPEP（特別滞�
 GET https://api.verifik.co/v2/co/politically-exposed-persons
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

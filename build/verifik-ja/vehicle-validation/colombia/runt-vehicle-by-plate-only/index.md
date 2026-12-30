@@ -182,4 +182,4 @@ plate をクエリパラメータとして送信します。ハンドラは完�
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-only
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

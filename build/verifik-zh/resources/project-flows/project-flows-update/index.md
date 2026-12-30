@@ -1,13 +1,13 @@
-# Update Project Flow
+# 更新项目流程
 
-> Update project flow configuration for personal target flows
+> 更新面向个人的项目流程配置
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/project-flows/project-flows-update/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v3/project-flows/{id}`
 
-Update the configuration of an existing project flow. This endpoint supports partial updates and focuses on personal target flows.
+更新现有项目流程的配置。此接口支持部分更新，主要针对面向个人的流程。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Update the configuration of an existing project flow. This endpoint supports par
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project flow to update |
+| `id` | `string` | Yes | — | 要更新的项目流程的唯一标识符 |
 
 ### Example Path Parameters
 
@@ -38,8 +38,17 @@ Update the configuration of an existing project flow. This endpoint supports par
     "attemptLimit": 5,
     "criminalHistoryVerification": true,
     "verificationMethods": [
-      "SCAN_PROMPT"
+      "SCAN_AGENT"
     ],
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayCalibration": "REGULAR",
+      "includeForensicReport": true
+    },
     "documentTypes": [
       {
         "country": "United States",
@@ -51,6 +60,25 @@ Update the configuration of an existing project flow. This endpoint supports par
         ]
       }
     ]
+  },
+  "liveness": {
+    "attemptLimit": 3,
+    "minScore": 0.7,
+    "kycType": "standard"
+  },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "publicDataKeys": [
+      "documentType",
+      "country"
+    ],
+    "livenessAtCreation": true
+  },
+  "storage": {
+    "provider": "cloud"
   }
 }
 ```
@@ -171,22 +199,22 @@ Update the configuration of an existing project flow. This endpoint supports par
 }
 ```
 
-### Notes
+### 说明
 
-- **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others will remain unchanged.
-- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents`, `liveness`, `steps`, `integrations`.
-- **Document Configuration**: `verificationMethods` required when `steps.document` is not "skip". `attemptLimit` must be between 1 and 5.
-- **Liveness Configuration**: `minScore` must be between 0.52 and 0.9; `searchMinScore` between 0.7 and 0.95; `attemptLimit` between 1 and 5.
-- **Integration Configuration**: `apiUrl`, `apiTestType`, and `apiTestValue` required when `source` is "API".
-- **Active Flows**: Be cautious when updating active project flows, as changes may affect users currently going through the process.
-- **Validation**: All updates are validated against the complete project flow configuration to ensure consistency and proper functionality.
+- **部分更新**：您可以更新任意字段组合。只有您指定的字段会被更新，其他字段保持不变。
+- **可更新字段**：`status`、`target`、`type`、`version`、`signUpForm`、`documents`（包括 `documents.documentLiveness`）、`liveness`（包括 `kycType`）、`humanAuthn`、`storage`（`provider`：`"ipfs" | "cloud" | "none"`）、`onboardingSettings`、`steps`、`integrations`。
+- **证件配置**：当 `steps.document` 不为 "skip" 时，`verificationMethods` 为必填。`attemptLimit` 必须介于 1 和 5 之间。
+- **活体检测配置**：`minScore` 必须介于 0.52 和 0.9 之间；`searchMinScore` 介于 0.7 和 0.95 之间；`attemptLimit` 介于 1 和 5 之间。
+- **集成配置**：当 `source` 为 "API" 时，`apiUrl`、`apiTestType` 和 `apiTestValue` 为必填。
+- **活动流程**：更新活动的项目流程时请谨慎，因为更改可能会影响正在进行该流程的用户。
+- **验证**：所有更新都会根据完整的项目流程配置进行验证，以确保一致性和功能正常。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v3/project-flows/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

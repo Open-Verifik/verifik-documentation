@@ -105,7 +105,7 @@
 - **CFT 통제:** 지급 심사와 테러자금조달 방지 검토에 결과를 사용합니다.
 - **에스컬레이션:** 진행하기 전에 일치 건을 컴플라이언스 검토로 올립니다.
 
-### Notes
+### 참고 사항
 
 - `fullName` 또는 `documentNumber`를 보내십시오. 하나 이상은 필수입니다. 둘 다 없으면 API는 HTTP 409, 코드 `MissingParameter`, 메시지 `Either fullName or documentNumber must be provided`를 반환합니다.
 - `foundInIsraelModTerrorists`는 이 목록의 기록과 일치하면 `true`이고, 그렇지 않으면 `false`입니다. 불일치이면 `details`는 빈 객체입니다.
@@ -122,4 +122,4 @@
 GET https://api.verifik.co/v2/israel-mod-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 쿼리 매개변수: `fullName`, `documentNumber`

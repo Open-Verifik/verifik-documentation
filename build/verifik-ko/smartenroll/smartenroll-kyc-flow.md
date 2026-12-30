@@ -1,622 +1,625 @@
-# SmartEnroll KYC Flow - End User Guide
+# SmartEnroll KYC 플로우 - 최종 사용자 가이드
 
-> Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective
+> 최종 사용자 관점에서 본 SmartEnroll KYC 검증 과정의 단계별 전체 가이드
 > Canonical docs: https://docs.verifik.co/verifik-ko/smartenroll/smartenroll-kyc-flow/
 
-The **SmartEnroll KYC Flow** is a comprehensive identity verification process that guides end-users through a secure onboarding experience. This flow combines multiple verification methods including email validation, phone verification, document scanning, and biometric authentication to ensure the highest level of security and compliance.
+**SmartEnroll KYC 플로우**는 최종 사용자를 안전한 온보딩으로 안내하는 종합 신원 확인 과정입니다. 이메일 검증, 전화번호 확인, 문서 스캔, 생체 인증을 결합하여 최고 수준의 보안과 컴플라이언스를 보장합니다.
 
-## Overview
+> **TIP: Pass 디자인을 사용하는 프로젝트**
+화면이 다르게 보입니다. 모든 단계의 이미지가 있는 [SmartEnroll의 새로운 디자인](/verifik-ko/smartenroll/new-screens)을 참조하세요.
 
-The SmartEnroll KYC Flow is designed to be intuitive and user-friendly while maintaining strict security standards. The process typically takes a few minutes to complete and guides users through each verification step with clear instructions and visual feedback.
+## 개요
 
-## Flow Overview
+SmartEnroll KYC 플로우는 엄격한 보안 표준을 유지하면서도 직관적이고 사용하기 쉽게 설계되었습니다. 보통 몇 분이면 완료되며, 명확한 안내와 시각적 피드백으로 각 검증 단계를 안내합니다.
 
-The complete KYC verification process consists of the following steps:
+## 플로우 개요
 
-1. **Account Registration** - Create an account with personal information
-2. **Email Verification** - Verify email address with OTP code
-3. **Phone Verification** - Verify phone number via SMS or WhatsApp
-4. **KYC Instructions** - Review instructions for document and biometric verification
-5. **Document Selection** - Choose the type of identity document to verify
-6. **Document Upload** - Capture and upload front and back of identity document
-7. **Document Processing** - OCR extraction and validation of document data
-8. **Biometric Verification** - Complete liveness detection and facial recognition
-9. **Completion** - Successful KYC verification confirmation
+전체 KYC 검증 과정은 다음 단계로 구성됩니다:
+
+1. **계정 등록** - 개인 정보로 계정 생성
+2. **이메일 확인** - OTP 코드로 이메일 주소 확인
+3. **전화번호 확인** - SMS 또는 WhatsApp으로 전화번호 확인
+4. **KYC 안내** - 문서 및 생체 인증 안내 확인
+5. **문서 선택** - 검증할 신분증 유형 선택
+6. **문서 업로드** - 신분증 앞면과 뒷면을 촬영하여 업로드
+7. **문서 처리** - OCR 추출 및 문서 데이터 검증
+8. **생체 인증** - 라이브니스 감지와 얼굴 인식 완료
+9. **완료** - KYC 검증 성공 확인
 
 ---
 
-## Step-by-Step Guide
+## 단계별 가이드
 
-### Step 1: Account Registration
+### 1단계: 계정 등록
 
-![Sign-up Form](/img/smartEnroll-end-user/1-sign-up-form.png)
+![가입 양식](/img/smartEnroll-end-user/1-sign-up-form.png)
 
-The onboarding process begins with creating an account. Users are required to provide essential information:
+온보딩은 계정 생성으로 시작합니다. 사용자는 필수 정보를 제공해야 합니다:
 
-#### Required Information
+#### 필수 정보
 
-- **Name Fields**:
-  - **First Name**: User's first name (e.g., "Sofia")
-  - **Last Name**: User's last name (e.g., "Davis")
+- **이름 필드**:
+  - **이름**: 사용자의 이름 (예: "Sofia")
+  - **성**: 사용자의 성 (예: "Davis")
   - :::important Important
-    Users must enter their name exactly as it appears on their ID card to ensure successful verification.
+    검증에 성공하려면 신분증에 표기된 대로 정확히 이름을 입력해야 합니다.
     :::
 
-- **Contact Information**:
-  - **Email Address**: A valid email address that will be used for verification (e.g., "sofia_554@verifik.co")
-  - **Phone Number**: Phone number with country code selection (e.g., +1 for United States)
-  - The phone number will be verified in a subsequent step
+- **연락처 정보**:
+  - **이메일 주소**: 확인에 사용할 유효한 이메일 주소 (예: "sofia_554@verifik.co")
+  - **전화번호**: 국가 코드를 선택한 전화번호 (예: 미국 +1)
+  - 전화번호는 이후 단계에서 확인됩니다
 
-- **Optional Fields** (if enabled by the organization):
-  - **Company**: User's company name
-  - **Role**: User's job role or position (selected from dropdown)
+- **선택 필드** (조직에서 활성화한 경우):
+  - **회사**: 사용자의 회사 이름
+  - **역할**: 사용자의 직무 또는 직책 (드롭다운에서 선택)
 
-#### Legal Agreements
+#### 법적 동의
 
-Before proceeding, users must:
+계속하기 전에 사용자는 다음을 해야 합니다:
 
-- **Accept Terms and Conditions**: Checkbox to accept the Terms and Conditions
-- **Accept Privacy Policy**: Checkbox to accept the Privacy Policy
+- **이용 약관 동의**: 이용 약관에 동의하는 체크박스
+- **개인정보 처리방침 동의**: 개인정보 처리방침에 동의하는 체크박스
 
-Both agreements are accessible via clickable links, allowing users to review the full legal documents before accepting.
+두 문서 모두 클릭 가능한 링크로 제공되어 동의하기 전에 전체 법률 문서를 검토할 수 있습니다.
 
-> **TIP: User Tip**
-Make sure all information is accurate and matches your official documents. Any discrepancies may cause delays in the verification process.
+> **TIP: 사용자 팁**
+모든 정보가 정확하고 공식 문서와 일치하는지 확인하세요. 불일치가 있으면 검증이 지연될 수 있습니다.
 
-Once all required fields are completed and agreements are accepted, users can click the **Continue** button to proceed to email verification.
-
----
-
-### Step 2: Email Verification
-
-![Email Verification](/img/smartEnroll-end-user/2-verify-email.png)
-
-After account registration, users must verify their email address to ensure it's valid and accessible.
-
-#### Email Verification Process
-
-1. **Verification Code Sent**: A one-time password (OTP) code is automatically sent to the email address provided during registration.
-
-2. **Enter Verification Code**: Users are prompted to enter the 6-digit verification code received in their email inbox.
-
-3. **Code Validation**:
-   - The code is typically valid for a limited time (usually 5-10 minutes)
-   - Users can request a new code if the current one expires
-   - Multiple attempts may be allowed, but excessive failed attempts may temporarily lock the account
-
-4. **Resend Code**: If the code hasn't arrived or has expired, users can click "Resend Code" to receive a new verification code.
-
-> **WARNING: Important**
-Check your spam or junk folder if you don't receive the verification email within a few minutes.
-
-Once the email is verified, users proceed to phone verification.
+필수 필드를 모두 입력하고 약관에 동의하면 **Continue** 버튼을 클릭하여 이메일 확인으로 진행합니다.
 
 ---
 
-### Step 3: Phone Verification
+### 2단계: 이메일 확인
 
-![Phone Verification](/img/smartEnroll-end-user/3-verify-phone.png)
+![이메일 확인](/img/smartEnroll-end-user/2-verify-email.png)
 
-Phone verification ensures that the user has access to the phone number they provided and adds an additional layer of security.
+계정 등록 후 이메일 주소가 유효하고 접근 가능한지 확인해야 합니다.
 
-#### Phone Verification Methods
+#### 이메일 확인 절차
 
-The verification method depends on the organization's configuration:
+1. **인증 코드 전송됨**: 등록 시 제공한 이메일 주소로 일회용 비밀번호(OTP) 코드가 자동 전송됩니다.
 
-- **SMS Verification**: A verification code is sent via SMS to the provided phone number
-- **WhatsApp Verification**: A verification code is sent via WhatsApp (if enabled)
-- **Both Methods**: Users may have the option to choose between SMS or WhatsApp
+2. **인증 코드 입력**: 이메일로 받은 6자리 인증 코드를 입력합니다.
 
-#### Phone Verification Process
+3. **코드 검증**:
+   - 코드는 제한된 시간 동안 유효합니다 (보통 5~10분)
+   - 현재 코드가 만료되면 새 코드를 요청할 수 있습니다
+   - 여러 번 시도할 수 있지만 실패가 지나치게 많으면 계정이 일시적으로 잠길 수 있습니다
 
-1. **Select Verification Method**: If multiple methods are available, users select their preferred option (SMS or WhatsApp).
+4. **코드 재전송**: 코드가 도착하지 않았거나 만료되었으면 "Resend Code"를 클릭하여 새 인증 코드를 받을 수 있습니다.
 
-2. **Code Sent**: A verification code is sent to the selected phone number.
+> **WARNING: 중요**
+몇 분 안에 확인 이메일이 오지 않으면 스팸함을 확인하세요.
 
-3. **Enter Verification Code**: Users enter the code received on their phone.
-
-4. **Resend Code**: Similar to email verification, users can request a new code if needed.
-
-> **TIP: User Tip**
-Ensure your phone has good network connectivity and can receive SMS or WhatsApp messages before starting this step.
-
-After successful phone verification, users proceed to the KYC instructions screen.
+이메일이 확인되면 전화번호 확인으로 진행합니다.
 
 ---
 
-### Step 4: KYC Instructions
+### 3단계: 전화번호 확인
 
-![KYC Instructions](/img/smartEnroll-end-user/4-instructions-kyc.png)
+![전화번호 확인](/img/smartEnroll-end-user/3-verify-phone.png)
 
-Before beginning the document and biometric verification process, users are presented with clear instructions on what to expect and how to prepare.
+전화번호 확인은 사용자가 제공한 번호에 접근할 수 있음을 확인하고 보안을 한층 더합니다.
 
-#### What Users Need to Know
+#### 전화번호 확인 방법
 
-The instructions screen typically includes:
+확인 방법은 조직의 설정에 따라 다릅니다:
 
-- **Required Documents**: Information about which identity documents are acceptable (e.g., Government ID, Passport, Driving License)
-- **Document Requirements**:
-  - Documents must be valid and not expired
-  - Documents must be clear and legible
-  - Both front and back sides may be required
-- **Biometric Requirements**:
-  - Users will need to take a selfie for facial recognition
-  - Good lighting is recommended
-  - Face must be clearly visible
-- **Process Duration**: Estimated time to complete the verification
-- **Privacy Assurance**: Information about how their data is protected
+- **SMS 확인**: 제공한 전화번호로 인증 코드가 SMS로 전송됩니다
+- **WhatsApp 확인**: 인증 코드가 WhatsApp으로 전송됩니다 (활성화된 경우)
+- **두 방법 모두**: SMS와 WhatsApp 중에서 선택할 수 있습니다
+
+#### 전화번호 확인 절차
+
+1. **확인 방법 선택**: 여러 방법을 사용할 수 있으면 원하는 방법(SMS 또는 WhatsApp)을 선택합니다.
+
+2. **코드 전송됨**: 선택한 전화번호로 인증 코드가 전송됩니다.
+
+3. **인증 코드 입력**: 휴대폰으로 받은 코드를 입력합니다.
+
+4. **코드 재전송**: 이메일 확인과 마찬가지로 필요하면 새 코드를 요청할 수 있습니다.
+
+> **TIP: 사용자 팁**
+이 단계를 시작하기 전에 휴대폰의 네트워크 상태가 양호하고 SMS나 WhatsApp 메시지를 받을 수 있는지 확인하세요.
+
+전화번호 확인이 완료되면 KYC 안내 화면으로 진행합니다.
+
+---
+
+### 4단계: KYC 안내
+
+![KYC 안내](/img/smartEnroll-end-user/4-instructions-kyc.png)
+
+문서 및 생체 인증을 시작하기 전에 예상되는 과정과 준비 방법에 대한 명확한 안내가 표시됩니다.
+
+#### 사용자가 알아야 할 사항
+
+안내 화면에는 보통 다음 내용이 포함됩니다:
+
+- **필요한 문서**: 허용되는 신분증 정보 (예: 정부 발급 신분증, 여권, 운전면허증)
+- **문서 요건**:
+  - 문서는 유효하고 만료되지 않아야 합니다
+  - 문서는 선명하고 읽을 수 있어야 합니다
+  - 앞면과 뒷면이 모두 필요할 수 있습니다
+- **생체 인증 요구 사항**:
+  - 얼굴 인식을 위해 셀피를 촬영해야 합니다
+  - 밝은 조명을 권장합니다
+  - 얼굴이 선명하게 보여야 합니다
+- **소요 시간**: 검증 완료까지의 예상 시간
+- **개인정보 보호**: 데이터 보호 방식에 대한 정보
 
 #### Optional: Skip Instructions
 
-![Skip KYC Instructions](/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png)
+![KYC 안내 건너뛰기](/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png)
 
-Some implementations may allow users to skip the instructions if they're already familiar with the process. However, it's recommended to review the instructions for first-time users.
+일부 구현에서는 이미 절차에 익숙한 사용자가 안내를 건너뛸 수 있습니다. 하지만 처음 사용하는 경우 안내를 확인하는 것이 좋습니다.
 
-> **TIP: User Tip**
-Take a moment to read the instructions carefully. Being prepared will help you complete the verification faster and avoid common mistakes.
+> **TIP: 사용자 팁**
+잠시 시간을 내어 안내를 주의 깊게 읽으세요. 준비가 되어 있으면 검증을 더 빨리 마치고 흔한 실수를 피할 수 있습니다.
 
-Once users are ready, they proceed to document selection.
-
----
-
-### Step 5: Document Selection
-
-![Document Selection](/img/smartEnroll-end-user/5-documents-initial-selection.png)
-
-Users must select the type of identity document they will use for verification. The available options depend on the organization's configuration and the user's country.
-
-#### Available Document Types
-
-Common document types include:
-
-- **Government Identity Document**: National ID card, citizenship card, or similar government-issued identification
-- **Passport**: Valid passport from the user's country
-- **Driving License**: Valid driver's license
-
-#### Document Selection Process
-
-1. **View Options**: Users see a list or grid of available document types with icons or images representing each option.
-
-2. **Select Document Type**: Users tap or click on their preferred document type.
-
-3. **Confirmation**: After selection, the system confirms the chosen document type and provides specific instructions for that document.
-
-![Document Type Selected](/img/smartEnroll-end-user/6-document-type-option-selected.png)
-
-:::important Important
-Only select a document type that you have available and that matches the documents accepted by the organization. Using an unsupported document type will result in verification failure.
-
-After selecting the document type, users proceed to document capture.
+준비가 되면 문서 선택으로 진행합니다.
 
 ---
 
-### Step 6: Document Upload - Front Side
+### 5단계: 문서 선택
 
-![Document Upload Options](/img/smartEnroll-end-user/7-upload-scanned-document-photo.png)
+![문서 선택](/img/smartEnroll-end-user/5-documents-initial-selection.png)
 
-Users have two options for capturing their identity document:
+검증에 사용할 신분증 유형을 선택해야 합니다. 선택 가능한 옵션은 조직의 설정과 사용자의 국가에 따라 다릅니다.
 
-#### Upload Methods
+#### 사용 가능한 문서 유형
 
-1. **Camera Capture**: Use the device's camera to take a photo of the physical document in real-time
-   - Provides better quality and real-time validation
-   - Recommended for most users
-   - May include guidance overlays to help position the document correctly
+일반적인 문서 유형:
 
-2. **File Upload**: Upload a digital copy of the document from the device's storage
-   - Useful if the document is already digitized
-   - Must meet quality requirements (clear, readable, not edited)
+- **정부 발급 신분증**: 주민등록증, 시민증 또는 이와 유사한 정부 발급 신분증
+- **여권**: 사용자 국가의 유효한 여권
+- **운전면허증**: 유효한 운전면허증
 
-#### Document Capture Guidelines
+#### 문서 선택 절차
 
-When using the camera:
+1. **옵션 보기**: 사용 가능한 문서 유형이 아이콘이나 이미지와 함께 목록 또는 격자로 표시됩니다.
 
-- **Lighting**: Ensure good lighting without glare or shadows
-- **Position**: Place the document on a flat, contrasting surface
-- **Focus**: Make sure the document is in focus and all text is readable
-- **Edges**: Capture the entire document within the frame
-- **No Obstructions**: Ensure nothing is covering any part of the document
+2. **문서 유형 선택**: 원하는 문서 유형을 탭하거나 클릭합니다.
 
-![Uploading Front Side](/img/smartEnroll-end-user/8-uploading-frontside-document.png)
+3. **확인**: 선택 후 시스템이 문서 유형을 확인하고 해당 문서에 대한 안내를 제공합니다.
 
-The system provides real-time feedback during capture:
+![선택한 문서 유형](/img/smartEnroll-end-user/6-document-type-option-selected.png)
 
-- **Positioning Guides**: Visual guides help users align the document correctly
-- **Quality Check**: Automatic quality validation ensures the image meets requirements
-- **Retry Option**: Users can retake the photo if quality is insufficient
+:::important 중요
+보유하고 있으며 조직에서 허용하는 문서 유형만 선택하세요. 지원되지 않는 문서 유형을 사용하면 검증에 실패합니다.
 
-![Document Front Preview](/img/smartEnroll-end-user/9-document-front-uploaded-preview.png)
-
-After capturing the front side, users see a preview and can:
-- **Confirm**: Proceed if the image is clear and correct
-- **Retake**: Capture a new image if the current one is unsatisfactory
+문서 유형을 선택하면 문서 촬영으로 진행합니다.
 
 ---
 
-### Step 7: Document Upload - Back Side
+### 6단계: 문서 업로드 - 앞면
 
-![Document Back Preview](/img/smartEnroll-end-user/10-document-back-added-preview.png)
+![문서 업로드 옵션](/img/smartEnroll-end-user/7-upload-scanned-document-photo.png)
 
-Many identity documents require both front and back sides to be verified. After successfully capturing the front side, users proceed to capture the back side.
+신분증을 제출하는 방법은 두 가지입니다:
 
-#### Back Side Capture Process
+#### 업로드 방법
 
-The process is similar to front side capture:
+1. **카메라 촬영**: 기기 카메라로 실물 문서를 실시간 촬영
+   - 더 나은 품질과 실시간 검증 제공
+   - 대부분의 사용자에게 권장
+   - 문서를 올바르게 배치하도록 돕는 가이드가 표시될 수 있음
 
-1. **Follow Same Guidelines**: Use the same lighting, positioning, and quality requirements
-2. **Capture Back Side**: Take a photo or upload the back side of the document
-3. **Preview**: Review the captured image
-4. **Confirm or Retake**: Proceed if satisfied, or retake if needed
+2. **파일 업로드**: 기기에 저장된 문서의 디지털 사본 업로드
+   - 문서가 이미 디지털화된 경우 유용
+   - 품질 요건을 충족해야 함 (선명하고 읽을 수 있으며 편집되지 않은 상태)
 
-:::important Important
-Some documents may have important information on the back side (such as additional security features or expiration dates). Make sure both sides are clearly visible and readable.
+#### 문서 촬영 지침
 
-After both sides are captured, the system processes the documents.
+카메라를 사용할 때:
 
----
+- **조명**: 반사나 그림자가 없는 밝은 조명 확보
+- **위치**: 대비되는 색의 평평한 표면에 문서를 놓기
+- **초점**: 문서에 초점이 맞고 모든 글자가 읽히는지 확인
+- **가장자리**: 문서 전체가 프레임 안에 들어오게 촬영
+- **가림 없음**: 문서의 어떤 부분도 가려지지 않게 하기
 
-### Step 8: Document Processing - OCR Extraction
+![앞면 업로드](/img/smartEnroll-end-user/8-uploading-frontside-document.png)
 
-![OCR Extraction](/img/smartEnroll-end-user/11-ocr-extraction-for-document.png)
+촬영 중 시스템이 실시간 피드백을 제공합니다:
 
-Once both sides of the document are uploaded, the system automatically processes the images using Optical Character Recognition (OCR) technology.
+- **위치 가이드**: 시각적 가이드가 문서를 올바르게 정렬하도록 도움
+- **품질 확인**: 자동 품질 검증으로 이미지가 요건을 충족하는지 확인
+- **재시도 옵션**: 품질이 부족하면 다시 촬영할 수 있음
 
-#### OCR Processing
+![문서 앞면 미리보기](/img/smartEnroll-end-user/9-document-front-uploaded-preview.png)
 
-The system extracts key information from the document:
-
-- **Personal Information**:
-  - Full name
-  - Date of birth
-  - Document number
-  - Nationality
-- **Document Details**:
-  - Document type
-  - Issue date
-  - Expiration date
-  - Issuing authority
-- **Security Features**:
-  - Verification of security elements
-  - Tampering detection
-  - Authenticity checks
-
-#### Processing Indicators
-
-During processing, users typically see:
-
-- **Loading Indicator**: Progress animation showing the system is working
-- **Status Messages**: Updates on what the system is checking
-- **Estimated Time**: How long processing might take
-
-> **TIP: User Tip**
-Processing usually takes 10-30 seconds. Please be patient and don't close the browser or app during this time.
-
-After OCR extraction, the system validates the extracted data.
+앞면 촬영 후 미리보기가 표시되며 다음을 할 수 있습니다:
+- **확인**: 이미지가 선명하고 정확하면 계속 진행
+- **다시 촬영**: 현재 이미지가 만족스럽지 않으면 새로 촬영
 
 ---
 
-### Step 9: Document Validation
+### 7단계: 문서 업로드 - 뒷면
 
-![Document Validation](/img/smartEnroll-end-user/12-validations-for-document.png)
+![문서 뒷면 미리보기](/img/smartEnroll-end-user/10-document-back-added-preview.png)
 
-The system performs comprehensive validation checks on the document and extracted data.
+많은 신분증은 앞면과 뒷면을 모두 검증해야 합니다. 앞면 촬영에 성공하면 뒷면 촬영으로 진행합니다.
 
-#### Validation Checks
+#### 뒷면 촬영 절차
 
-The system verifies:
+절차는 앞면 촬영과 비슷합니다:
 
-1. **Document Authenticity**:
-   - Security features verification
-   - Tampering detection
-   - Format validation
-   - Expiration status
+1. **동일한 지침 준수**: 같은 조명, 위치, 품질 요건 적용
+2. **뒷면 촬영**: 문서 뒷면을 촬영하거나 업로드
+3. **미리보기**: 촬영한 이미지 확인
+4. **확인 또는 다시 촬영**: 만족스러우면 계속하고 필요하면 다시 촬영
 
-2. **Data Consistency**:
-   - Comparison with registration information (name matching)
-   - Cross-field validation
-   - Format validation (dates, numbers, etc.)
+:::important 중요
+일부 문서는 뒷면에 추가 보안 요소나 만료일 같은 중요한 정보가 있습니다. 양면이 모두 선명하고 읽기 쉬운지 확인하세요.
 
-3. **Database Screening** (if enabled):
-   - Government database verification
-   - Blacklist checks
-   - Criminal record checks (if configured)
-
-4. **Quality Checks**:
-   - Image clarity
-   - Readability of extracted text
-   - Completeness of information
-
-#### Validation Results
-
-- **Success**: If all validations pass, users proceed to biometric verification
-- **Issues Found**: If problems are detected, users may see:
-  - Specific error messages
-  - Guidance on how to fix issues
-  - Option to retry document capture
-
-> **WARNING: Important**
-If validation fails, carefully review the error message. Common issues include:
-- Document expired or not yet valid
-- Name mismatch with registration information
-- Poor image quality
-- Document not fully visible in the photo
-
-After successful document validation, users proceed to biometric verification.
+양면 촬영이 완료되면 시스템이 문서를 처리합니다.
 
 ---
 
-### Step 10: Biometric Instructions
+### 8단계: 문서 처리 - OCR 추출
 
-![Biometric Instructions](/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png)
+![OCR 추출](/img/smartEnroll-end-user/11-ocr-extraction-for-document.png)
 
-Before beginning biometric verification, users receive instructions on how to complete the facial recognition process successfully.
+문서 양면이 업로드되면 시스템이 광학 문자 인식(OCR) 기술로 이미지를 자동 처리합니다.
 
-#### Preparation Guidelines
+#### OCR 처리
 
-The instructions typically include:
+시스템은 문서에서 주요 정보를 추출합니다:
 
-- **Environment Requirements**:
-  - Good lighting (natural light preferred)
-  - Plain background
-  - No face coverings (unless required for medical/religious reasons)
-  - Remove glasses if possible (or ensure no glare)
+- **개인 정보**:
+  - 전체 이름
+  - 생년월일
+  - 문서 번호
+  - 국적
+- **문서 세부 정보**:
+  - 문서 유형
+  - 발급일
+  - 만료일
+  - 발급 기관
+- **보안 요소**:
+  - 보안 요소 확인
+  - 변조 탐지
+  - 진위 확인
 
-- **Positioning**:
-  - Face the camera directly
-  - Keep face centered in the frame
-  - Maintain appropriate distance (not too close or far)
-  - Keep head straight, not tilted
+#### 처리 상태 표시
 
-- **Liveness Detection**:
-  - Users may need to perform specific actions:
-    - Blink eyes
-    - Turn head left/right
-    - Smile
-    - Follow on-screen prompts
-  - These actions prove the user is a live person, not a photo or video
+처리 중에 사용자에게는 일반적으로 다음이 표시됩니다:
 
-- **What to Expect**:
-  - Duration of the process
-  - Number of attempts allowed
-  - What happens if verification fails
+- **로딩 표시**: 시스템이 작동 중임을 보여 주는 진행 애니메이션
+- **상태 메시지**: 시스템이 확인 중인 내용 안내
+- **예상 시간**: 처리에 걸릴 수 있는 시간
 
-> **TIP: User Tip**
-Find a quiet, well-lit space before starting biometric verification. Follow the on-screen instructions carefully for the best results.
+> **TIP: 사용자 팁**
+처리는 보통 10~30초가 걸립니다. 그동안 브라우저나 앱을 닫지 말고 기다려 주세요.
 
-After reviewing the instructions, users proceed to the actual biometric capture.
+OCR 추출 후 시스템이 추출된 데이터를 검증합니다.
 
 ---
 
-### Step 11: Biometric Verification
+### 9단계: 문서 검증
 
-![Biometric Verification](/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png)
+![문서 검증](/img/smartEnroll-end-user/12-validations-for-document.png)
 
-This is the final verification step where users complete facial recognition and liveness detection.
+시스템은 문서와 추출된 데이터에 대해 종합적인 검증을 수행합니다.
 
-#### Biometric Verification Process
+#### 검증 확인
 
-1. **Camera Access**: The system requests permission to access the device's camera (if not already granted).
+시스템 확인 항목:
 
-2. **Face Detection**:
-   - The system detects the user's face in real-time
-   - Visual guides help position the face correctly
-   - Users see feedback on positioning and lighting
+1. **문서 진위**:
+   - 보안 기능 확인
+   - 변조 탐지
+   - 형식 검증
+   - 만료 상태
 
-3. **Liveness Detection**:
-   - Users perform specific actions as prompted:
-     - Blink eyes when instructed
-     - Turn head in specified directions
-     - Smile or make facial expressions
-   - These actions prove the user is physically present
+2. **데이터 일관성**:
+   - 등록 정보와 비교 (이름 일치)
+   - 필드 간 교차 검증
+   - 형식 검증(날짜, 숫자 등)
 
-4. **Face Matching**:
-   - The system compares the captured selfie with:
-     - The photo from the identity document
-     - The registration information
-   - A similarity score is calculated (must meet the configured threshold)
+3. **데이터베이스 스크리닝** (활성화된 경우):
+   - 정부 데이터베이스 확인
+   - 블랙리스트 확인
+   - 범죄 기록 확인 (설정된 경우)
 
-5. **Real-time Feedback**:
-   - Users see immediate feedback on:
-     - Face positioning
-     - Lighting quality
-     - Action completion
-     - Overall progress
+4. **품질 확인**:
+   - 이미지 선명도
+   - 추출된 텍스트의 가독성
+   - 정보의 완전성
 
-#### Attempt Limits
+#### 검증 결과
 
-Users typically have 3-10 attempts (depending on configuration) to complete biometric verification successfully. If all attempts fail, users may need to:
-- Contact support
-- Retry the entire process
-- Use alternative verification methods (if available)
+- **성공**: 모든 검증을 통과하면 생체 인증으로 진행
+- **문제 발견**: 문제가 감지되면 다음이 표시될 수 있음:
+  - 구체적인 오류 메시지
+  - 문제 해결 방법 안내
+  - 문서 촬영 재시도 옵션
 
-> **WARNING: Important**
-- Ensure good lighting and a clear view of your face
-- Follow all on-screen instructions carefully
-- Don't use photos, videos, or masks
-- Keep your face still during capture unless instructed to move
+> **WARNING: 중요**
+검증에 실패하면 오류 메시지를 주의 깊게 확인하세요. 흔한 문제:
+- 만료되었거나 아직 유효하지 않은 문서
+- 등록 정보와 이름 불일치
+- 낮은 이미지 품질
+- 사진에 문서 전체가 보이지 않음
 
-After successful biometric verification, users see the completion screen.
+문서 검증에 성공하면 생체 인증으로 진행합니다.
 
 ---
 
-### Step 12: Successful KYC Completion
+### 10단계: 생체 인증 안내
 
-![KYC Completion](/img/smartEnroll-end-user/15-successful-kyc-completion.png)
+![생체 인증 안내](/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png)
 
-Congratulations! Upon successful completion of all verification steps, users see a confirmation screen.
+생체 인증을 시작하기 전에 얼굴 인식을 성공적으로 완료하는 방법이 안내됩니다.
 
-#### Completion Screen Information
+#### 준비 가이드라인
 
-The completion screen typically displays:
+안내에는 보통 다음이 포함됩니다:
 
-- **Success Message**: Confirmation that KYC verification is complete
-- **Verification Status**: Summary of completed steps:
-  - ✓ Email verified
-  - ✓ Phone verified
-  - ✓ Document verified
-  - ✓ Biometric verified
-- **Next Steps**: Information about what happens next:
-  - Account activation
-  - Access to services
-  - Redirection to dashboard or application
-- **Reference Number**: A unique verification reference (if provided)
-- **Support Information**: Contact details for support if needed
+- **환경 요구 사항**:
+  - 충분한 조명(자연광 권장)
+  - 단색 배경
+  - 얼굴을 가리지 않기 (의료적/종교적 사유 제외)
+  - 가능하면 안경 벗기 (또는 반사가 없도록 하기)
 
-#### What Happens Next
+- **위치**:
+  - 카메라를 정면으로 바라보기
+  - 얼굴을 프레임 중앙에 유지
+  - 적절한 거리 유지 (너무 가깝거나 멀지 않게)
+  - 머리를 기울이지 않고 똑바로 유지
 
-After completion:
+- **라이브니스 감지**:
+  - 특정 동작을 수행해야 할 수 있습니다:
+    - 눈 깜빡이기
+    - 고개를 좌우로 돌리기
+    - 미소 짓기
+    - 화면의 안내 따르기
+  - 이러한 동작은 사진이나 동영상이 아닌 실제 사람임을 증명합니다
 
-1. **Account Activation**: The user's account is typically activated immediately or within a short processing time
-2. **Redirection**: Users are automatically redirected to:
-   - The organization's application
-   - A welcome dashboard
-   - A custom URL configured by the organization
-3. **Notification**: Users may receive confirmation via email or SMS
-4. **Access**: Users can now access the services they signed up for
+- **예상되는 사항**:
+  - 절차 소요 시간
+  - 허용된 시도 횟수
+  - 검증 실패 시 절차
 
-> **TIP: Success**
-You've successfully completed the KYC verification process! Your account should now be fully activated and ready to use.
+> **TIP: 사용자 팁**
+생체 인증을 시작하기 전에 조용하고 밝은 장소를 찾으세요. 최상의 결과를 위해 화면 안내를 주의 깊게 따르세요.
 
----
-
-## Common Issues and Solutions
-
-### Email Verification Issues
-
-**Problem**: Not receiving verification code
-- **Solution**: Check spam/junk folder, wait a few minutes, or request a new code
-
-**Problem**: Code expired
-- **Solution**: Click "Resend Code" to receive a new verification code
-
-### Phone Verification Issues
-
-**Problem**: Not receiving SMS code
-- **Solution**: Check network connectivity, ensure correct phone number, try WhatsApp option if available
-
-**Problem**: Code not working
-- **Solution**: Ensure you're entering the code correctly, request a new code if needed
-
-### Document Upload Issues
-
-**Problem**: Document not recognized
-- **Solution**: Ensure document is valid, not expired, and clearly visible in the photo
-
-**Problem**: Poor image quality
-- **Solution**: Improve lighting, ensure document is flat and in focus, retake the photo
-
-**Problem**: Name mismatch
-- **Solution**: Ensure the name on the document exactly matches the name entered during registration
-
-### Biometric Verification Issues
-
-**Problem**: Face not detected
-- **Solution**: Improve lighting, remove obstructions, ensure face is centered and clearly visible
-
-**Problem**: Liveness detection fails
-- **Solution**: Follow instructions carefully, perform actions as prompted, ensure good lighting
-
-**Problem**: Face matching fails
-- **Solution**: Ensure you're using the same person's document and selfie, check lighting and positioning
+안내를 확인한 후 실제 생체 정보 촬영으로 진행합니다.
 
 ---
 
-## Best Practices for Users
+### 11단계: 생체 인증
 
-### Before Starting
+![생체 인증](/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png)
 
-1. **Prepare Documents**: Have your valid identity document ready
-2. **Check Environment**: Ensure good lighting and a quiet space
-3. **Stable Connection**: Use a stable internet connection
-4. **Time**: Set aside 10-15 minutes to complete the process
+얼굴 인식과 라이브니스 감지를 완료하는 마지막 검증 단계입니다.
 
-### During Verification
+#### 생체 인증 절차
 
-1. **Follow Instructions**: Read and follow all on-screen instructions carefully
-2. **Take Your Time**: Don't rush through steps
-3. **Quality Matters**: Ensure photos are clear and documents are fully visible
-4. **Be Patient**: Processing may take a few moments
+1. **카메라 접근**: 시스템이 기기 카메라 접근 권한을 요청합니다 (아직 허용하지 않은 경우).
 
-### If You Encounter Issues
+2. **얼굴 감지**:
+   - 시스템이 사용자의 얼굴을 실시간으로 감지
+   - 시각적 가이드가 얼굴 위치를 맞추도록 도움
+   - 위치와 조명에 대한 피드백이 표시됨
 
-1. **Read Error Messages**: Error messages provide specific guidance
-2. **Retry**: Many issues can be resolved by retrying the step
-3. **Contact Support**: If problems persist, contact the organization's support team
-4. **Check Requirements**: Ensure you meet all requirements (valid documents, correct information)
+3. **라이브니스 감지**:
+   - 사용자는 안내에 따라 특정 동작을 수행합니다:
+     - 안내에 따라 눈 깜박이기
+     - 지정된 방향으로 고개 돌리기
+     - 미소 짓거나 표정 짓기
+   - 이러한 동작은 사용자가 실제로 있음을 증명합니다
 
----
+4. **얼굴 매칭**:
+   - 시스템은 촬영한 셀피를 다음과 비교합니다:
+     - 신분증의 사진
+     - 등록 정보
+   - 유사도 점수가 계산됩니다 (설정된 임계값을 충족해야 함)
 
-## Privacy and Security
+5. **실시간 피드백**:
+   - 다음에 대한 즉각적인 피드백이 표시됩니다:
+     - 얼굴 위치
+     - 조명 품질
+     - 동작 완료 여부
+     - 전체 진행률
 
-### Data Protection
+#### 시도 횟수 제한
 
-- All personal information is encrypted and securely stored
-- Documents are processed securely and not shared with unauthorized parties
-- Biometric data is processed according to strict security standards
-- Your data is protected in compliance with privacy regulations
+사용자는 보통 3~10회(설정에 따라 다름) 시도할 수 있습니다. 모든 시도가 실패하면 다음이 필요할 수 있습니다:
+- 지원팀에 문의
+- 전체 절차 다시 시도
+- 다른 검증 방법 사용 (가능한 경우)
 
-### What Information is Collected
+> **WARNING: 중요**
+- 조명이 밝고 얼굴이 선명하게 보이는지 확인하세요
+- 모든 화면 안내를 주의 깊게 따르세요
+- 사진, 동영상 또는 마스크를 사용하지 마세요
+- 움직이라는 안내가 없으면 촬영 중 얼굴을 움직이지 마세요
 
-- Registration information (name, email, phone)
-- Identity document images and extracted data
-- Biometric data (facial recognition)
-- Verification status and results
-
-### How Information is Used
-
-- Identity verification and KYC compliance
-- Account security and fraud prevention
-- Service access and account management
-- Compliance with legal and regulatory requirements
-
----
-
-## Support
-
-If you need assistance during the KYC verification process:
-
-1. **Check This Guide**: Review the relevant section for your issue
-2. **Contact Support**: Reach out to the organization's support team
-3. **Technical Issues**: Report technical problems immediately
-
-> **TIP: Need Help?**
-Don't hesitate to contact support if you encounter any issues. The support team is there to help you complete the verification process successfully.
+생체 인증에 성공하면 완료 화면이 표시됩니다.
 
 ---
 
-## Frequently Asked Questions
+### 12단계: KYC 성공적으로 완료
 
-### How long does the KYC process take?
+![KYC 완료](/img/smartEnroll-end-user/15-successful-kyc-completion.png)
 
-The complete process typically takes 10-15 minutes, depending on how quickly you can complete each step and the processing time for document and biometric verification.
+축하합니다! 모든 검증 단계를 성공적으로 완료하면 확인 화면이 표시됩니다.
 
-### What if my document is expired?
+#### 완료 화면 정보
 
-Expired documents are generally not accepted. You'll need to use a valid, non-expired identity document.
+완료 화면에는 보통 다음이 표시됩니다:
 
-### Can I use a passport instead of a national ID?
+- **성공 메시지**: KYC 검증 완료 확인
+- **검증 상태**: 완료된 단계 요약:
+  - ✓ 이메일 확인됨
+  - ✓ 전화번호 확인됨
+  - ✓ ✓ 문서 검증 완료
+  - ✓ 생체 인증 확인됨
+- **다음 단계**: 이후 진행 안내:
+  - 계정 활성화
+  - 서비스 이용
+  - 대시보드 또는 애플리케이션으로 이동
+- **참조 번호**: 고유 검증 참조 번호 (제공되는 경우)
+- **지원 정보**: 필요시 지원 연락처
 
-Yes, if passports are enabled as an acceptable document type by the organization. Check the document selection screen for available options.
+#### 다음 진행 사항
 
-### What happens if I fail biometric verification?
+완료 후:
 
-You typically have multiple attempts (3-10 depending on configuration). If all attempts fail, contact support for assistance.
+1. **계정 활성화**: 계정은 보통 즉시 또는 짧은 처리 시간 후 활성화됨
+2. **리디렉션**: 다음으로 자동 이동됩니다:
+   - 조직의 애플리케이션
+   - 환영 대시보드
+   - 조직이 설정한 사용자 지정 URL
+3. **알림**: 이메일이나 SMS로 확인을 받을 수 있음
+4. **이용**: 이제 가입한 서비스를 이용할 수 있음
 
-### Is my data secure?
-
-Yes, all data is encrypted and processed according to strict security and privacy standards. Your information is protected and only used for verification purposes.
-
-### Can I complete the process on mobile?
-
-Yes, the SmartEnroll KYC Flow is designed to work on both desktop and mobile devices. Mobile devices with good cameras are actually preferred for document and biometric capture.
+> **TIP: 성공**
+KYC 검증 과정을 성공적으로 완료했습니다! 이제 계정이 완전히 활성화되어 사용할 준비가 되었을 것입니다.
 
 ---
 
-> **TIP: Left mid-flow?**
-Partners should not send the user back through the sign-up form. Store the App Registration id and mint a continuation URL with [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link). See [Resume an Incomplete Enrollment](/smartenroll/resume).
+## 흔한 문제와 해결 방법
 
-> **TIP: Pro Tip**
-Complete the process in one session to avoid having to restart. Make sure you have all required documents and a good internet connection before beginning.
+### 이메일 확인 문제
 
-> **WARNING: Important**
-Never share your verification codes or allow others to complete the verification process on your behalf. This is a security risk and may result in account suspension.
+**문제**: 인증 코드를 받지 못함
+- **해결 방법**: 스팸함을 확인하고, 몇 분 기다리거나, 새 코드를 요청하세요
+
+**문제**: 코드 만료
+- **해결 방법**: "Resend Code"를 클릭하여 새 인증 코드를 받으세요
+
+### 전화번호 확인 문제
+
+**문제**: SMS 코드를 받지 못함
+- **해결 방법**: 네트워크 연결과 전화번호를 확인하고, 가능하면 WhatsApp을 사용해 보세요
+
+**문제**: 코드가 작동하지 않음
+- **해결 방법**: 코드를 올바르게 입력했는지 확인하고 필요하면 새 코드를 요청하세요
+
+### 문서 업로드 문제
+
+**문제**: 문서가 인식되지 않음
+- **해결 방법**: 문서가 유효하고 만료되지 않았으며 사진에 선명하게 보이는지 확인하세요
+
+**문제**: 낮은 이미지 품질
+- **해결 방법**: 조명을 개선하고 문서를 평평하게 놓고 초점을 맞춘 뒤 다시 촬영하세요
+
+**문제**: 이름 불일치
+- **해결 방법**: 문서의 이름이 등록 시 입력한 이름과 정확히 일치하는지 확인하세요
+
+### 생체 인증 문제
+
+**문제**: 얼굴이 감지되지 않음
+- **해결 방법**: 조명을 개선하고, 가리는 것을 치우고, 얼굴이 중앙에 선명하게 보이게 하세요
+
+**문제**: 라이브니스 감지 실패
+- **해결 방법**: 안내를 주의 깊게 따르고, 요청된 동작을 수행하며, 충분한 조명을 확보하세요
+
+**문제**: 얼굴 매칭 실패
+- **해결 방법**: 같은 사람의 문서와 셀피를 사용하는지 확인하고 조명과 위치를 점검하세요
+
+---
+
+## 사용자를 위한 모범 사례
+
+### 시작하기 전에
+
+1. **문서 준비**: 유효한 신분증을 준비하세요
+2. **환경 확인**: 밝은 조명과 조용한 공간을 확보하세요
+3. **안정적인 연결**: 안정적인 인터넷 연결을 사용하세요
+4. **시간**: 절차를 마치기 위해 10~15분을 확보하세요
+
+### 검증 중
+
+1. **안내 따르기**: 모든 화면 안내를 주의 깊게 읽고 따르세요
+2. **여유 갖기**: 서두르지 말고 단계를 진행하세요
+3. **품질이 중요**: 사진이 선명하고 문서 전체가 보이는지 확인하세요
+4. **기다리기**: 처리에 잠시 시간이 걸릴 수 있습니다
+
+### 문제가 발생하면
+
+1. **오류 메시지 읽기**: 오류 메시지에 구체적인 안내가 있습니다
+2. **재시도**: 단계를 다시 시도하면 많은 문제가 해결됩니다
+3. **지원팀 문의**: 문제가 계속되면 해당 조직의 지원팀에 문의하세요
+4. **요건 확인**: 모든 요건(유효한 문서, 정확한 정보)을 충족하는지 확인하세요
+
+---
+
+## 개인정보 보호 및 보안
+
+### 데이터 보호
+
+- 모든 개인정보는 암호화되어 안전하게 저장됩니다
+- 문서는 안전하게 처리되며 권한 없는 당사자와 공유되지 않습니다
+- 생체 데이터는 엄격한 보안 표준에 따라 처리됩니다
+- 데이터는 개인정보 보호 규정에 따라 보호됩니다
+
+### 수집되는 정보
+
+- 등록 정보 (이름, 이메일, 전화번호)
+- 신분증 이미지와 추출된 데이터
+- 생체 데이터(얼굴 인식)
+- 검증 상태와 결과
+
+### 정보의 사용 방식
+
+- 신원 확인 및 KYC 준수
+- 계정 보안 및 사기 예방
+- 서비스 이용 및 계정 관리
+- 법률 및 규제 요건 준수
+
+---
+
+## 지원
+
+KYC 검증 과정에서 도움이 필요하면:
+
+1. **가이드 확인**: 문제와 관련된 섹션을 확인하세요
+2. **지원팀 문의**: 해당 조직의 지원팀에 연락하세요
+3. **기술 문제**: 기술 문제는 즉시 신고하세요
+
+> **TIP: 도움이 필요하신가요?**
+문제가 있으면 주저하지 말고 지원팀에 문의하세요. 검증을 성공적으로 마치도록 도와드립니다.
+
+---
+
+## 자주 묻는 질문
+
+### KYC 과정은 얼마나 걸리나요?
+
+전체 과정은 각 단계를 완료하는 속도와 문서 및 생체 인증 처리 시간에 따라 보통 10~15분이 걸립니다.
+
+### 문서가 만료되었으면 어떻게 하나요?
+
+만료된 문서는 일반적으로 허용되지 않습니다. 유효한 신분증을 사용해야 합니다.
+
+### 국가 신분증 대신 여권을 사용할 수 있나요?
+
+예, 조직에서 여권을 허용 문서로 설정한 경우 가능합니다. 문서 선택 화면에서 옵션을 확인하세요.
+
+### 생체 인증에 실패하면 어떻게 되나요?
+
+보통 여러 번 시도할 수 있습니다(설정에 따라 3~10회). 모두 실패하면 지원팀에 문의하세요.
+
+### 내 데이터는 안전한가요?
+
+예, 모든 데이터는 엄격한 보안 및 개인정보 보호 표준에 따라 암호화되고 처리됩니다. 정보는 보호되며 검증 목적으로만 사용됩니다.
+
+### 모바일에서도 진행할 수 있나요?
+
+예, SmartEnroll KYC 플로우는 데스크톱과 모바일에서 모두 작동합니다. 문서와 생체 정보 촬영에는 카메라 성능이 좋은 모바일 기기가 오히려 더 적합합니다.
+
+---
+
+> **TIP: 진행 중에 나가셨나요?**
+파트너는 사용자를 가입 양식으로 다시 보내지 않아야 합니다. App Registration ID를 저장하고 [App Registration 링크 재전송](/verifik-ko/resources/app-registrations/resend-an-app-registration-link)으로 이어하기 URL을 생성하세요. [미완료 등록 재개](/verifik-ko/smartenroll/resume)를 참조하세요.
+
+> **TIP: 유용한 팁**
+다시 시작하지 않도록 한 세션에서 절차를 완료하세요. 시작하기 전에 필요한 문서와 원활한 인터넷 연결을 준비하세요.
+
+> **WARNING: 중요**
+인증 코드를 공유하거나 다른 사람이 대신 검증을 완료하게 하지 마세요. 보안 위험이며 계정이 정지될 수 있습니다.

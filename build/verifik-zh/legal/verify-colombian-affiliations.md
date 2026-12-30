@@ -1,13 +1,13 @@
-# Colombia — Health & social security affiliations
+# 哥伦比亚 — 医疗与社会保障参保信息
 
-> Query Colombian EPS, ARL, pension (AP), compensation funds, and severance (cesantías) via GET /v2/co/afiliaciones.
+> 通过 GET /v2/co/afiliaciones 查询哥伦比亚的 EPS、ARL、养老金（AP）、家庭补偿基金和离职金（cesantías）。
 > Canonical docs: https://docs.verifik.co/verifik-zh/legal/verify-colombian-affiliations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/afiliaciones`
 
-Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
+仅支持带查询参数的 GET；请传入 documentType、documentNumber 和 date（DD/MM/YYYY）。
 
 ### Headers
 
@@ -20,9 +20,9 @@ Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, PA, PE. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation (min. length enforced by API). Example: `123456789`. |
-| `date` | `string` | Yes | — | Issue date of the document in DD/MM/YYYY. Example: `05/05/2020`. |
+| `documentType` | `string` | Yes | — | CC、CE、PA、PE 之一。 |
+| `documentNumber` | `string` | Yes | — | 不含空格或标点的证件号码（最小长度由 API 强制要求）。 Example: `123456789`. |
+| `date` | `string` | Yes | — | DD/MM/YYYY 格式的证件签发日期。 Example: `05/05/2020`. |
 
 ### Example Query
 
@@ -134,43 +134,43 @@ Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
 }
 ```
 
-Verifik returns **affiliation and personal data** for a Colombian individual from official **health and social security** sources (including **RUAF / SISPRO** flows), using **document type**, **document number**, and **document issue date**. Typical blocks include **EPS** (health), **ARL** (occupational risk), **pension (AP)**, **caja de compensación**, and **cesantías**, plus **personal** fields when returned by the source.
+Verifik 使用**证件类型**、**证件号码**和**证件签发日期**，从官方**医疗与社会保障**来源（包括 **RUAF / SISPRO** 流程）返回哥伦比亚个人的**参保和个人数据**。典型数据块包括 **EPS**（医疗）、**ARL**（职业风险）、**养老金（AP）**、**caja de compensación** 和 **cesantías**，来源返回时还包括**个人**字段。
 
-This endpoint is **GET-only** (query parameters). Use it for **employment**, **benefits**, and **compliance** checks where this data is allowed.
+此接口**仅支持 GET**（查询参数）。请在允许使用此类数据的情况下，将其用于**雇佣**、**福利**和**合规**核查。
 
-## What this API returns
+## 此 API 返回的内容
 
-- **Personal** summary (names, ID line, sex, cut-off date) when available
-- **EPS**: regime, affiliation date, status, municipality, etc.
-- **ARL**: risk entries with administrator, activity, municipality
-- **Pension (AP)**: pension regimes and administrators
-- **Caja de compensación** and **cesantías** blocks (may be empty arrays)
-- A **signed** Verifik response
+- **个人**摘要（姓名、证件信息、性别、截止日期，如有）
+- **EPS**：制度类型、参保日期、状态、市镇等
+- **ARL**：风险条目，包含管理机构、活动和市镇
+- **养老金（AP）**：养老金制度和管理机构
+- **caja de compensación** 和 **cesantías** 数据块（可能为空数组）
+- **已签名**的 Verifik 响应
 
-## Features
+## 功能
 
-- **Supported document types** at validation: **CC**, **CE**, **PA**, **PE**
-- **Issue date** must match **`DD/MM/YYYY`**
+- 验证时**支持的证件类型**：**CC**、**CE**、**PA**、**PE**
+- **签发日期**必须符合 **`DD/MM/YYYY`** 格式
 
-## Use cases
+## 使用场景
 
-- **Employment** and **contractor** onboarding
-- **Benefits** and **payroll** eligibility checks
+- **员工**与**承包商**入职
+- **福利**与**薪资**资格核查
 
-### Notes
+### 说明
 
-- **`date`** is the **document issue date**, not the date of birth.
-- This route is exposed as **GET** with **query parameters** only (no **POST** in the current backend).
-- **`PE`** is **permiso especial de permanencia** (as used in the integration), not “PEP” in the sense of politically exposed persons.
-- A **404** (record not found or incorrect expedition date) is billed. Connection failures (captcha, timeout, or upstream outage) return **409** with `Unable to connect to the source. Please try again later.` and are not billed.
-- Response fields can include **special-category personal data**; use only where permitted by law and policy.
+- **`date`** 是**证件签发日期**，而非出生日期。
+- 此路由仅以带**查询参数**的 **GET** 形式提供（当前后端没有 **POST**）。
+- **`PE`** 指 **permiso especial de permanencia**（按本集成中的用法），而非表示政治公众人物的“PEP”。
+- **404**（未找到记录或签发日期不正确）会计费。连接失败（验证码、超时或上游中断）返回 **409** 以及 `Unable to connect to the source. Please try again later.`，不计费。
+- 响应字段可能包含**特殊类别个人数据**；仅在法律和政策允许的情况下使用。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/co/afiliaciones
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- 查询参数：`documentType`、`documentNumber`、`date`

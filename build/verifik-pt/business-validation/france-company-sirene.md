@@ -1,13 +1,13 @@
-# France — SIRENE Company Registry
+# França — Registro de empresas SIRENE
 
-> Verify French legal entities and establishments using official SIRENE registry data via SIREN, SIRET, or corporate legal name.
+> Verifique pessoas jurídicas e estabelecimentos franceses com dados oficiais do registro SIRENE usando SIREN, SIRET ou razão social.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/france-company-sirene/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/fr/company`
 
-Query the official French corporate registry using a SIREN identifier, SIRET branch number, or legal entity name.
+Consulte o registro empresarial oficial da França usando um identificador SIREN, um número SIRET de filial ou o nome da pessoa jurídica.
 
 ### Headers
 
@@ -21,8 +21,8 @@ Query the official French corporate registry using a SIREN identifier, SIRET bra
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Conditional | — | 9-digit legal entity SIREN or 14-digit establishment SIRET (e.g., 775670417). Required if companyName is omitted. |
-| `companyName` | `string` | Conditional | — | Official legal entity or registered trade name (e.g., LVMH). Required if documentNumber is omitted. |
+| `documentNumber` | `string` | Conditional | — | SIREN de 9 dígitos da pessoa jurídica ou SIRET de 14 dígitos do estabelecimento (ex.: 775670417). Obrigatório se companyName for omitido. |
+| `companyName` | `string` | Conditional | — | Nome oficial da pessoa jurídica ou nome comercial registrado (ex.: LVMH). Obrigatório se documentNumber for omitido. |
 
 ### Example Query
 
@@ -99,32 +99,32 @@ Query the official French corporate registry using a SIREN identifier, SIRET bra
 }
 ```
 
-The **France Company Verification API** connects to the official corporate registry of France (the SIRENE directory) to authenticate companies, subsidiaries, and physical establishments operating under French jurisdiction.
+A **API de verificação de empresas da França** conecta-se ao registro empresarial oficial da França (o diretório SIRENE) para autenticar empresas, subsidiárias e estabelecimentos físicos que operam sob a jurisdição francesa.
 
-Verify legal entity status, 9-digit SIREN codes, 14-digit SIRET identifiers, European VAT numbers, corporate governance officers, and annual financial filings to power automated KYB and supplier due diligence workflows.
-
----
-
-## API Reference
-
-### Notes
-
-- **SIREN vs SIRET:** A **SIREN** is a unique 9-digit identifier assigned to the overarching legal entity. A **SIRET** is 14 digits consisting of the 9-digit SIREN plus a 5-digit NIC (*Numéro Interne de Classement*) representing an individual branch or facility.
-- **Intra-Community VAT Calculation:** In France, the European VAT identification number is derived directly from the SIREN code via modulo 97 arithmetic: `FR + [12 + 3 * (SIREN % 97)] % 97 + SIREN`.
-- **Corporate Governance:** The `officers` array includes legal representatives, managing directors (*Directeurs Généraux*), and board members reported in the official corporate registry.
+Verifique a situação da pessoa jurídica, códigos SIREN de 9 dígitos, identificadores SIRET de 14 dígitos, números de IVA europeus, dirigentes e demonstrações financeiras anuais para viabilizar fluxos automatizados de KYB e due diligence de fornecedores.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### Notas
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **SIREN e SIRET:** o **SIREN** é um identificador único de 9 dígitos atribuído à pessoa jurídica como um todo. O **SIRET** tem 14 dígitos, formados pelo SIREN de 9 dígitos mais um NIC (*Numéro Interne de Classement*) de 5 dígitos, que representa uma filial ou unidade específica.
+- **Cálculo do IVA intracomunitário:** na França, o número europeu de identificação do IVA é derivado diretamente do código SIREN por aritmética de módulo 97: `FR + [12 + 3 * (SIREN % 97)] % 97 + SIREN`.
+- **Governança corporativa:** o array `officers` inclui representantes legais, diretores-gerais (*Directeurs Généraux*) e membros do conselho informados no registro empresarial oficial.
+
+---
+
+## Testes no sandbox
+
+Use os seguintes parâmetros de teste no modo Sandbox para simular cada cenário de resposta sem consumir créditos de produção:
+
+| Cenário | Parâmetros a enviar | Status HTTP e resultado esperados |
 | :--- | :--- | :--- |
-| **Active French Corporation (by SIREN)** | `documentNumber: "775670417"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `siret: "77567041700051"`, `vatNumber: "FR81775670417"`, officers & financials |
-| **Active French Corporation (by Name)** | `companyName: "LVMH"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `status: "ACTIVE"` |
-| **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit both `documentNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **Empresa francesa ativa (por SIREN)** | `documentNumber: "775670417"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `siret: "77567041700051"`, `vatNumber: "FR81775670417"`, administradores e dados financeiros |
+| **Empresa francesa ativa (por nome)** | `companyName: "LVMH"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `status: "ACTIVE"` |
+| **Não encontrado** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
+| **Parâmetros ausentes** | Omita `documentNumber` e `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 Referência Markdown em texto simples
 
@@ -134,4 +134,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/fr/company
 ```
 
-- Query params: `documentNumber`, `companyName`
+- Parâmetros de consulta: `documentNumber`, `companyName`

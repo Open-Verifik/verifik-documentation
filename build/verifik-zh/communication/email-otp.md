@@ -124,11 +124,11 @@
 
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
-| 数据源有记录 | the example body | 验证码发出时为 200。 |
-| 缺少必填值 | Omit `project` | 409 MissingParameter。 |
+| 数据源有记录 | 示例请求体 | 验证码发出时为 200。 |
+| 缺少必填值 | 省略 `project` | 409 MissingParameter。 |
 | 未知的值 | `email: "not-an-email"` | 邮箱格式无效时为 409。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -138,4 +138,4 @@
 POST https://api.verifik.co/v2/communication/email
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`
+- 请求体参数：`project`、`validationMethod`、`email`、`type`

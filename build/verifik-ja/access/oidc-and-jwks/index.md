@@ -1,4 +1,4 @@
-# OAuth 2.0 / OIDC & ES256 JWKS
+# OAuth 2.0 / OIDC と ES256 JWKS
 
 > ES256 非対称 JWT 署名、PKCE S256、リフレッシュトークンローテーションに対応した標準準拠の OpenID Connect プロバイダーとして SmartAccess を統合します
 > Canonical docs: https://docs.verifik.co/verifik-ja/access/oidc-and-jwks/

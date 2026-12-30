@@ -1,13 +1,13 @@
-# Chile — Health Worker & Medical Professional Verification (SIS / RNPI)
+# Chili — Vérification des professionnels de santé et médecins (SIS / RNPI)
 
-> Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI / Superintendencia de Salud).
+> Vérifiez les médecins, chirurgiens, dentistes, infirmiers, sages-femmes, technologues médicaux et spécialistes chiliens par RUT ou nom complet auprès du registre national officiel des prestataires individuels de santé (RNPI / Superintendencia de Salud).
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/chile-health-worker/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/cl/health-worker`
 
-*(Also available via alias https://api.verifik.co/v2/cl/medical-professional)*
+Vérifiez les médecins, chirurgiens, dentistes, infirmiers, sages-femmes, technologues médicaux et spécialistes chiliens par RUT ou nom complet auprès du registre national officiel des prestataires individuels de santé (RNPI). Également disponible via l'alias GET /v2/cl/medical-professional.
 
 ### Headers
 
@@ -20,10 +20,10 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `rut` | `string` | Conditional | — | Chilean RUT number (e.g. 4738039-1 or 12443604-4). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for rut. Example: `4738039-1`. |
-| `documentType` | `string` | No | — | Document type: RUT (default). |
-| `fullName` | `string` | Conditional | — | Full name of the medical professional (minimum 3 characters). Required if RUT is omitted. |
+| `rut` | `string` | Conditional | — | Numéro RUT chilien (par exemple 4738039-1 ou 12443604-4). Requis si fullName est omis. |
+| `documentNumber` | `string` | Conditional | — | Alias de rut. Example: `4738039-1`. |
+| `documentType` | `string` | No | — | Type de document : RUT (par défaut). |
+| `fullName` | `string` | Conditional | — | Nom complet du professionnel de santé (3 caractères minimum). Requis si le RUT est omis. |
 
 ### Example Query
 
@@ -100,23 +100,23 @@
 }
 ```
 
-Validates and verifies medical professionals and individual health providers in the Republic of Chile by **RUT (`documentNumber` or `rut`)** or **Full Name (`fullName`)**.
+Valide et vérifie les médecins et prestataires individuels de santé de la République du Chili par **RUT (`documentNumber` ou `rut`)** ou **nom complet (`fullName`)**.
 
-The service checks the official **Registro Nacional de Prestadores Individuales de Salud (RNPI)** maintained by the **Superintendencia de Salud (SIS)**, providing certified confirmation of medical degrees, recognized specialties, issuing institutions, and professional registration status.
+Le service consulte le **Registro Nacional de Prestadores Individuales de Salud (RNPI)** officiel, tenu par la **Superintendencia de Salud (SIS)**, et fournit une confirmation certifiée des diplômes de médecine, des spécialités reconnues, des établissements émetteurs et du statut d'inscription professionnelle.
 
-- **Certified Health Professions:** Validates physicians, surgeons (*médico cirujano*), dentists (*cirujano dentista*), nurses, midwives, medical technologists, and physical therapists.
-- **Accredited Medical Specialties:** Confirms medical specialties and sub-specialties certified by CONACEM or recognized universities.
-- **Official Compliance:** Essential for clinics, telemedicine platforms, health insurers (FONASA / ISAPRE), and pharmacies to verify provider credentials.
+- **Professions de santé certifiées :** valide les médecins, chirurgiens (*médico cirujano*), dentistes (*cirujano dentista*), infirmiers, sages-femmes, technologues médicaux et kinésithérapeutes.
+- **Spécialités médicales accréditées :** confirme les spécialités et sous-spécialités médicales certifiées par la CONACEM ou des universités reconnues.
+- **Conformité officielle :** indispensable aux cliniques, plateformes de télémédecine, assureurs santé (FONASA / ISAPRE) et pharmacies pour vérifier les qualifications des prestataires.
 
 ---
 
-## API Reference
+## Référence de l'API
 
-### Notes
+### Remarques
 
-- Use either `rut` / `documentNumber` or `fullName`.
-- RUT numbers can be provided with or without dots and dash (e.g., `4.738.039-1` or `4738039-1`).
-- In sandbox mode, test RUTs include `4738039-1` (Médico Cirujano - Cirugía General) and `12443604-4` (Médico Cirujano - Traumatología).
+- Utilisez `rut` / `documentNumber` ou `fullName`.
+- Les numéros RUT peuvent être fournis avec ou sans points ni tiret (par exemple, `4.738.039-1` ou `4738039-1`).
+- En mode sandbox, les RUT de test incluent `4738039-1` (Médico Cirujano - Cirugía General) et `12443604-4` (Médico Cirujano - Traumatología).
 
 Référence Markdown en texte brut
 
@@ -126,4 +126,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/health-worker
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`
+- Paramètres de requête : `rut`, `documentNumber`, `documentType`, `fullName`

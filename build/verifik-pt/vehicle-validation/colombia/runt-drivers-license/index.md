@@ -140,4 +140,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`, `primerApellido`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `primerApellido`

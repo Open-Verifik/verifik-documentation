@@ -110,4 +110,4 @@
 GET https://api.verifik.co/v2/pe/driver-license
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

@@ -1,15 +1,15 @@
-# Delete a Person
+# 人物を削除する
 
-> Delete a person record from the facial recognition system
+> 顔認識システムから人物レコードを削除します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/persons/delete-a-person/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/face-recognition/persons/{id}`
 
-Permanently delete a person and their enrolled face encodings from the facial recognition index, or pass optional query param collection to detach from one collection only.
+顔認識インデックスから人物と登録済みの顔エンコーディングを完全に削除します。任意のクエリパラメータ collection を渡すと、1 つのコレクションからのみ外せます。
 
-- Permanent biometric purge
+- 生体情報の完全消去
 - MCP: face_recognition_persons_delete
 
 ### Headers
@@ -23,13 +23,13 @@ Permanently delete a person and their enrolled face encodings from the facial re
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Person MongoDB `_id`. Example: `person_123456789`. |
+| `id` | `string` | Yes | — | 人物の MongoDB `_id`。 Example: `person_123456789`. |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `collection` | `string` | No | — | Optional collection ID to detach the person from that single collection rather than deleting the full record when other collections remain. |
+| `collection` | `string` | No | — | 他のコレクションが残っている場合に、レコード全体を削除せず、そのコレクションからのみ人物を外すためのコレクション ID（任意）。 |
 
 ### Example Path Parameters
 
@@ -43,7 +43,7 @@ Permanently delete a person and their enrolled face encodings from the facial re
 
 #### 200 OK
 
-Deleted person confirmation.
+削除された人物の確認情報。
 
 ```json
 {
@@ -76,18 +76,18 @@ Deleted person confirmation.
 }
 ```
 
-## Notes
+## 注意事項
 
-- **Permanent deletion**: when the full person is removed, face encodings and related enrollment data are permanently deleted.
-- **`collection` query**: use when you only need to detach membership from one collection.
+- **完全な削除**: 人物全体を削除すると、顔エンコーディングと関連する登録データが完全に削除されます。
+- **`collection` クエリ**: 1 つのコレクションからのみ所属を外す場合に使用します。
 
-Plaintext Markdown Reference
+プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional query: `collection`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。任意のクエリ: `collection`。

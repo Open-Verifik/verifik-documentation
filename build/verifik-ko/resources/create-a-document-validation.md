@@ -7,10 +7,10 @@
 
 **POST** `https://api.verifik.co/v2/document-validations`
 
-Create a new Document Validation record directly under your authenticated client with documentType, documentNumber, document image URL, and optional webhook/redirect metadata. For hosted SmartEnroll onboarding sessions, see POST /v2/document-validations/app-registration.
+documentType, documentNumber, 문서 이미지 URL과 선택적 웹훅/리디렉션 메타데이터로 인증된 클라이언트 아래에 새 문서 검증 레코드를 직접 생성합니다. 호스팅된 SmartEnroll 온보딩 세션은 POST /v2/document-validations/app-registration을 참조하세요.
 
-- Direct Server-to-Server Create
-- Webhook & Redirect Support
+- 서버 간 직접 생성
+- 웹훅 및 리디렉션 지원
 
 ### Headers
 
@@ -23,13 +23,13 @@ Create a new Document Validation record directly under your authenticated client
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type code (for example `CC`, `DNI`, `INE`, `PA`). |
-| `documentNumber` | `string` | No | — | Document number associated with the validation record. Example: `1234567890`. |
-| `type` | `string` | No | `validation` | Validation workflow type. Values: `validation`, `login`, `signup`, `ocr`, `demo`. Example: `validation`. |
-| `url` | `string` | No | — | Optional HTTPS URL of the document image. Example: `https://storage.verifik.co/docs/front.jpg`. |
-| `redirectUrl` | `string` | No | — | Optional redirect URL after validation completion. Example: `https://example.com/kyc/complete`. |
-| `webhookUrl` | `string` | No | — | Optional webhook callback URL. Example: `https://example.com/webhooks/verifik`. |
-| `requires2FA` | `boolean` | No | `false` | Whether two-factor authentication is required. |
+| `documentType` | `string` | Yes | — | 문서 유형 코드입니다(예: `CC`, `DNI`, `INE`, `PA`). |
+| `documentNumber` | `string` | No | — | 검증 레코드와 연결된 문서 번호입니다. Example: `1234567890`. |
+| `type` | `string` | No | `validation` | 검증 워크플로 유형입니다. Values: `validation`, `login`, `signup`, `ocr`, `demo`. Example: `validation`. |
+| `url` | `string` | No | — | 문서 이미지의 HTTPS URL입니다(선택 사항). Example: `https://storage.verifik.co/docs/front.jpg`. |
+| `redirectUrl` | `string` | No | — | 검증 완료 후 리디렉션 URL(선택 사항). Example: `https://example.com/kyc/complete`. |
+| `webhookUrl` | `string` | No | — | 웹훅 콜백 URL(선택 사항). Example: `https://example.com/webhooks/verifik`. |
+| `requires2FA` | `boolean` | No | `false` | 2단계 인증 필요 여부입니다. |
 
 ### Example Request Body
 
@@ -48,7 +48,7 @@ Create a new Document Validation record directly under your authenticated client
 
 #### 200 OK
 
-Newly created Document Validation record.
+새로 생성된 문서 검증 레코드입니다.
 
 ```json
 {
@@ -86,12 +86,12 @@ Newly created Document Validation record.
 }
 ```
 
-## Related Endpoints
+## 관련 엔드포인트
 
 - For SmartEnroll App Registration document scanning (front/back Base64 OCR + Colombian barcode cross-check), use [Create an App Registration Document Validation](/verifik-ko/resources/app-registrations/create-an-app-registration-document-validation).
-- To run official government name verification on an existing validation, use [Create a Name Validation](/verifik-ko/resources/create-a-name-validation).
+- 기존 검증에 대해 정부 공식 이름 검증을 실행하려면 [이름 검증 생성](/verifik-ko/resources/create-a-name-validation)을 사용하세요.
 
-Plaintext Markdown Reference
+일반 텍스트 Markdown 참조
 
 ### Endpoint
 
@@ -99,5 +99,5 @@ Plaintext Markdown Reference
 POST https://api.verifik.co/v2/document-validations
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Body params: `documentType`, `documentNumber`, `type` (`validation` | `login` | `signup` | `ocr` | `demo`), `url`, `redirectUrl`, `webhookUrl`, `requires2FA`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 본문 매개변수: `documentType`, `documentNumber`, `type`(`validation` | `login` | `signup` | `ocr` | `demo`), `url`, `redirectUrl`, `webhookUrl`, `requires2FA`.

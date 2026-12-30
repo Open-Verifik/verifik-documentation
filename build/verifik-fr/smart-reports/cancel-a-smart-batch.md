@@ -99,7 +99,7 @@ Annulez un `SmartBatch` (ainsi que toute exécution `FeatureRunner` associée). 
 
 Les lots déjà dans un statut terminal (`"completed"`, `"failed"` ou `"cancelled"`) ne peuvent pas être annulés et renvoient `400 BadRequest` (`batch_already_terminal`).
 
-### Notes
+### Remarques
 
 - Les lots annulés conservent tous les résultats de lignes collectés précédemment et peuvent être redémarrés ultérieurement via [Démarrer un Smart Batch](/verifik-fr/smart-reports/start-a-smart-batch).
 - Si vous souhaitez interrompre temporairement le traitement et continuer plus tard sans redémarrer, utilisez [Mettre en pause un Smart Batch](/verifik-fr/smart-reports/pause-a-smart-batch).
@@ -121,4 +121,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/smart-batches/{id}/cancel
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

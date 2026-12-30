@@ -1,13 +1,13 @@
-# Validate an App Login Biometric Validation
+# 确认应用登录生物识别验证
 
-> Process biometric data submitted by users to verify their identity and complete the validation process
+> 处理用户提交的生物识别数据，以核验其身份并完成验证流程
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/validate-an-app-login-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/validate`
 
-Process biometric data submitted by users to verify their identity and complete the validation process
+处理用户提交的生物识别数据，以核验其身份并完成验证流程
 
 ### Headers
 
@@ -20,7 +20,7 @@ Process biometric data submitted by users to verify their identity and complete 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 encoded image of the user's face for biometric validation. Example: `base64_encoded_image_data`. |
+| `image` | `string` | Yes | — | 用于生物识别验证的用户人脸 Base64 编码图像。 Example: `base64_encoded_image_data`. |
 
 ### Example Request Body
 
@@ -86,27 +86,27 @@ Process biometric data submitted by users to verify their identity and complete 
 }
 ```
 
-### Overview
+### 概述
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This endpoint processes the biometric data submitted by users to verify their identity and complete the validation process. This is typically used after a user has completed their liveness detection session.
+生物识别验证是 Verifik 系统中的一个实例，可通过人脸识别和活体检测来处理和验证用户身份。此接口处理用户提交的生物识别数据，以核验其身份并完成验证流程，通常在用户完成活体检测会话之后使用。
 
-### Features
+### 功能
 
-- **Biometric Verification**: Process facial recognition and liveness detection
-- **Quality Assessment**: Analyze image quality and biometric template quality
-- **Anti-Spoofing Protection**: Advanced security against fake biometric attempts
-- **Risk Scoring**: Calculate risk scores for authentication decisions
-- **Authentication Token**: Generate secure tokens for application access
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Comprehensive Results**: Detailed verification results and biometric data
-- **Security Features**: Liveness session validation and secure token generation
+- **生物识别核验**：处理人脸识别和活体检测
+- **质量评估**：分析图像质量和生物识别模板质量
+- **防伪保护**：针对虚假生物识别尝试的高级安全防护
+- **风险评分**：为认证决策计算风险分数
+- **认证令牌**：生成用于访问应用的安全令牌
+- **多种编程语言**：支持 JavaScript、Python、PHP 和 Swift
+- **全面的结果**：详细的核验结果和生物识别数据
+- **安全功能**：活体检测会话验证和安全令牌生成
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/biometric-validations/validate
 ```
 
-- Body params: `image`
+- 请求体参数：`image`

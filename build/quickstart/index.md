@@ -59,21 +59,21 @@ curl -G "https://api.verifik.co/v2/co/public/cedula" \
 
 ### How the masking works {#masking}
 
-Each word of the name keeps its first two and last two letters; the letters in between become `*`. For example, `MORALES` comes back as `MO***ES` and `CASTRO` as `CA**RO`. The response below is an illustration with a made-up name (CARLOS ANDRES MORALES CASTRO), not a real record.
+Each word of the name with five or more letters keeps its first two and last two; the letters in between become `*`. Words of three or four letters keep only the first and last, and one or two letter words stay as they are. For example, `MORALES` comes back as `MO***ES` and `CASTRO` as `CA**RO`. The response below is an illustration with a made-up name (CARLOS ANDRES MORALES CASTRO), not a real record.
 
 ```json title="200 · response"
 {
   "data": {
     "documentNumber": "123456789",
     "documentType": "CC",
-    "firstLastName": "…",
+    "firstLastName": "MO***ES",
     "firstName": "CA**OS AN**ES",
     "fullName": "CA**OS AN**ES MO***ES CA**RO",
     "gender": "M",
     "lastName": "MO***ES CA**RO",
     "nameSplitConfidence": "high",
-    "names": "…",
-    "secondLastName": "…"
+    "names": "CA**OS AN**ES",
+    "secondLastName": "CA**RO"
   }
 }
 ```
@@ -84,10 +84,7 @@ Each word of the name keeps its first two and last two letters; the letters in b
 | `firstName`, `lastName`, `fullName` | Given names, surnames and full name, masked. |
 | `gender` | `"M"` or `"F"`. When the source does not return gender, Verifik infers it from the first given name (for example CARLOS → `"M"`, CARLA → `"F"`). |
 | `nameSplitConfidence` | `"high"` or `"low"`. When the source returns the name as one string, Verifik splits it into given names and surnames itself; this says how sure that split is. Treat `"low"` as a hint to check `names`, `firstLastName` and `secondLastName`. |
-| `names`, `firstLastName`, `secondLastName` | Shown as `…` here. |
-
-:::caution[To confirm — blocker]
-Today the live endpoint returns `names`, `firstLastName` and `secondLastName` **unmasked**. They must be masked or removed in the API before this page is published.
+| `names`, `firstLastName`, `secondLastName` | Given names, first surname and second surname, masked. |
 
 A free response is **not certified**: unlike the authenticated API it has no `signature` and no `id`. Use it to explore the format, not as proof of identity.
 

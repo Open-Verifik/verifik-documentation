@@ -136,4 +136,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-reports
 ```
 
-- Body params: `template`, `smartBatch`, `name`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`
+- Parâmetros do corpo: `template`, `smartBatch`, `name`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`

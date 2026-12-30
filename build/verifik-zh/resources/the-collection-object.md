@@ -1,73 +1,73 @@
-# The Collection Object
+# Collection 对象
 
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/the-collection-object/
-### Overview
+### 概述
 
-A Collection is the place where all the faces generated using Verifik's Life Detection services will be stored. The majority of services require a Collection for their operation, making it crucial to understand how to generate a Collection and manipulate it at the API level.
+集合是存储通过 Verifik 活体检测服务生成的所有人脸的地方。大多数服务的运行都需要集合，因此了解如何在 API 层面创建和操作集合至关重要。
 
-### Attributes
+### 属性
 
 #### `name`
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-Name that you want to give the collection.
+您要为集合指定的名称。
 
 #### `description`
-**Type:** String
-**Required:** No
+**类型：** String
+**必填：** 否
 
-Brief description of what the collection is used for or any notes you want to store.
+对集合用途的简要说明，或您想保存的任何备注。
 
 #### `_id`
-**Type:** string (resource id)
-**Required:** Yes
+**类型：** string（资源 ID）
+**必填：** 是
 
-Unique identifier for the collection.
+集合的唯一标识符。
 
 #### `deleted`
-**Type:** Boolean
-**Required:** Yes
+**类型：** Boolean
+**必填：** 是
 
-Whether the collection has been marked as deleted (soft delete flag when applicable).
+集合是否已标记为删除（适用时为软删除标志）。
 
 #### `project`
-**Type:** string (reference id)
-**Required:** No
+**类型：** string（引用 ID）
+**必填：** 否
 
-Reference to the Project model when the collection is linked to a specific project.
+当集合关联到特定项目时，对 Project 模型的引用。
 
 #### `client`
-**Type:** string (reference id)
-**Required:** Yes
+**类型：** string（引用 ID）
+**必填：** 是
 
-Reference to the Client model, linking the collection to a specific client account.
+对 Client 模型的引用，将集合关联到特定的客户端账户。
 
 #### `code`
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-Unique code (UUID) for the collection used in API operations with the face engine (sometimes referred to as collection id in other services).
+集合的唯一代码（UUID），用于与人脸引擎相关的 API 操作（在其他服务中有时称为集合 ID）。
 
 #### `createdAt`
-**Type:** Date
-**Required:** Yes
+**类型：** Date
+**必填：** 是
 
-Timestamp when the collection was created.
+集合的创建时间。
 
 #### `updatedAt`
-**Type:** Date
-**Required:** Yes
+**类型：** Date
+**必填：** 是
 
-Timestamp when the collection was last updated.
+集合的最后更新时间。
 
 #### `__v`
-**Type:** Number
-**Required:** Yes
+**类型：** Number
+**必填：** 是
 
-Version key for the collection document.
+集合文档的版本键。
 
-### Example Object
+### 对象示例
 
 ```json
 {

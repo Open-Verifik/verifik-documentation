@@ -79,7 +79,7 @@
 
 삭제는 조회를 실행하지 않으며 크레딧을 쓰지 않습니다. 같은 feature 코드를 사용한 카탈로그 기록과 SmartBatch 작업은 제거되지 않습니다.
 
-### Notes
+### 참고 사항
 
 - `200` 본문은 삭제된 문서이며, 빈 객체가 아닙니다.
 - 잘못된 ObjectId와 다른 클라이언트의 목록 모두 `404` (`check_list_not_found`)입니다.
@@ -94,4 +94,4 @@
 DELETE https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

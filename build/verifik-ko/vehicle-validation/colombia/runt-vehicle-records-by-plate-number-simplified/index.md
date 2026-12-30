@@ -140,4 +140,4 @@
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `plate`

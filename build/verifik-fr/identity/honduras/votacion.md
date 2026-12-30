@@ -92,7 +92,7 @@ Retourne les détails du lieu de vote lorsque la source les fournit :
 - **Champs optionnels** — `latitude`, `longitude` lorsque la source les inclut
 - Réponse **signée** par Verifik
 
-### Notes
+### Remarques
 
 - **`documentType`** doit être **`DNIHN`** ; **`documentNumber`** doit comporter exactement **13** chiffres numériques.
 - **Exemples en production :** `0501199705651`, `0828200300064`, `0801198000420`, `0801198000427`, `0801198000428`, `0801197302222`, `0801198000421`.
@@ -109,4 +109,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/hn/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

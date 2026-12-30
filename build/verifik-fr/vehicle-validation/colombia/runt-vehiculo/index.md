@@ -80,7 +80,7 @@ Retourne les informations véhicule auprès du RUNT pour la plaque et le titulai
 }
 ```
 
-### Notes
+### Remarques
 
 - Rapport complet : **`GET /v2/co/runt/vehicle-by-plate`**.
 - Version allégée : **`GET /v2/co/runt/vehicle-by-plate-simplified`**.
@@ -93,4 +93,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Paramètres de requête : `documentType`, `documentNumber`, `plate`

@@ -222,4 +222,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/world/pep
 ```
 
-- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`, `country`
+- Paramètres de requête : `documentNumber`, `fullName`, `documentType`, `includeFormer`, `country`

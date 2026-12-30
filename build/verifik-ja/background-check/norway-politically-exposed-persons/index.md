@@ -219,4 +219,4 @@
 GET https://api.verifik.co/v2/no/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`
+- クエリパラメータ: `documentNumber`、`fullName`、`documentType`、`includeFormer`

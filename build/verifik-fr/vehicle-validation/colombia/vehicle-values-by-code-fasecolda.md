@@ -128,60 +128,60 @@ Valeurs et fiche technique véhicule Fasecolda par code.
 }
 ```
 
-Verifik's Fasecolda Vehicle Values by Code API helps you retrieve comprehensive vehicle information using Fasecolda codes. It's designed to streamline your vehicle verification processes, provide accurate valuations, and ensure you have complete vehicle data.
+L'API Fasecolda de valeurs de véhicules par code de Verifik vous permet de récupérer des informations complètes sur un véhicule à partir des codes Fasecolda. Elle est conçue pour simplifier vos processus de vérification de véhicules, fournir des évaluations précises et vous garantir des données complètes.
 
-We built this integration for businesses that need a fast, secure, and automated way to access vehicle information and values using Fasecolda codes.
+Nous avons conçu cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sûr et automatisé d'accéder aux informations et aux valeurs des véhicules à partir des codes Fasecolda.
 
 ## Que valide cette API ?
 
-Our API connects directly with official Fasecolda records to validate:
+Notre API se connecte directement aux registres officiels de Fasecolda pour valider :
 
--   **Vehicle Information by Code**: Supports Fasecolda codes to identify vehicles and their characteristics.
--   **Comprehensive Vehicle Data**: Returns vehicle class, brand, model, year, estimated value, load capacity, fuel type, and other key attributes.
--   **Vehicle Values**: Provides historical values for different model years and conditions.
+-   **Informations du véhicule par code** : prend en charge les codes Fasecolda pour identifier les véhicules et leurs caractéristiques.
+-   **Données complètes du véhicule** : renvoie la classe, la marque, le modèle, l'année, la valeur estimée, la capacité de charge, le type de carburant et d'autres attributs clés du véhicule.
+-   **Valeurs du véhicule** : fournit les valeurs historiques pour différentes années-modèles et différents états.
 
-By verifying these details, you can access complete vehicle information and accurate valuations, significantly helping with vehicle transactions and assessments.
+En vérifiant ces informations, vous accédez à des données complètes sur le véhicule et à des évaluations précises, une aide précieuse pour les transactions et les expertises.
 
 ## Référence API
 
-### Notes
+### Remarques
 
-- Fasecolda codes are unique identifiers for vehicle models and configurations.
-- This service provides the same detailed information as the plate-based service.
+- Les codes Fasecolda sont des identifiants uniques de modèles et de configurations de véhicules.
+- Ce service fournit les mêmes informations détaillées que le service par plaque.
 - Les montants sont en pesos colombiens (COP).
-- `bcpp` field contains the base commercial price for the vehicle.
+- Le champ `bcpp` contient le prix commercial de base du véhicule.
 - **`estado: "USADO"`** : valeurs pour véhicule d'occasion.
 
 ---
 
 ## Cas d'usage courants
 
--   **Vehicle Valuation**: Get accurate vehicle values for insurance, sales, or appraisals.
--   **Vehicle Information Lookup**: Access comprehensive vehicle specifications and details.
--   **Fleet Management**: Verify vehicle information for fleet operations.
--   **Insurance Underwriting**: Use vehicle data for insurance policy assessment.
+-   **Évaluation de véhicules** : obtenez des valeurs précises pour l'assurance, la vente ou l'expertise.
+-   **Recherche d'informations sur les véhicules** : accédez aux spécifications et aux détails complets des véhicules.
+-   **Gestion de flotte** : vérifiez les informations des véhicules pour l'exploitation de votre flotte.
+-   **Souscription d'assurance** : utilisez les données du véhicule pour évaluer les polices d'assurance.
 
 ## Sources officielles et fiabilité
 
-We connect directly with official Fasecolda sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+Nous nous connectons directement aux sources officielles de Fasecolda pour vous fournir des informations vérifiées et parfaitement à jour.
+Chaque requête est traitée dans le strict respect des normes de sécurité et de la réglementation.
 
 ## Avantages clés
 
--   **Accurate Valuations**: Access official Fasecolda vehicle values and specifications.
--   **Instant Results**: Process verifications in seconds, perfect for real-time vehicle checks.
--   **Trusted Data**: Rely on data sourced directly from official Fasecolda records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Évaluations précises** : accédez aux valeurs et spécifications officielles des véhicules de Fasecolda.
+-   **Résultats instantanés** : traitez les vérifications en quelques secondes, idéal pour contrôler les véhicules en temps réel.
+-   **Données fiables** : appuyez-vous sur des données provenant directement des registres officiels de Fasecolda.
+-   **Intégration facile** : connectez-vous simplement via notre API REST ou utilisez nos SDK compatibles.
 
 ## Conformité et sécurité
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Nous accordons la priorité à la sécurité de vos données. Verifik utilise un chiffrement avancé (HTTPS/TLS 1.3) et des normes strictes de gestion de la vie privée pour garantir la confidentialité.
+Notre service est surveillé 24h/24 et 7j/7 et propose des contrôles d'accès par rôle pour protéger l'accès de votre équipe.
 
 ## À propos de Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, vehicle validation, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, and beyond.
+Verifik est une plateforme de référence pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
+Nos API automatisent les processus KYC, KYB, AML, de validation de véhicules et de validation biométrique, en connectant les entreprises aux sources officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil et au-delà.
 
 Référence Markdown en texte brut
 
@@ -191,4 +191,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/fasecolda/values-by-code
 ```
 
-- Query params: `codeFasecolda`
+- Paramètres de requête : `codeFasecolda`

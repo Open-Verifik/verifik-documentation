@@ -117,4 +117,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/py/cic
 ```
 
-- Query params: `documentNumber`
+- Parâmetros de consulta: `documentNumber`

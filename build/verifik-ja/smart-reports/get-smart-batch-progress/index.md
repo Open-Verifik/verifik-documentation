@@ -141,4 +141,4 @@
 GET https://api.verifik.co/v2/smart-batches/{id}/progress
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

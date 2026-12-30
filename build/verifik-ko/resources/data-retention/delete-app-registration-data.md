@@ -1,13 +1,13 @@
-# Delete Enrollee Data (Right to Erasure)
+# 등록자 데이터 삭제(삭제권)
 
-> Permanently erase all KYC images, selfies, and PII for an enrollee in compliance with GDPR and Habeas Data
+> GDPR 및 Habeas Data에 따라 등록자의 모든 KYC 이미지, 셀피, 개인 식별 정보를 영구 삭제합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/data-retention/delete-app-registration-data/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/app-registrations/{id}/data`
 
-Executes a Right to Erasure (GDPR / Ley 1581) request for a single enrollment registration. All associated document images, facial selfies, and personal data (names, dates, document numbers, raw and encrypted OCR) are permanently purged across DigitalOcean Spaces and MongoDB.
+단일 등록에 대한 삭제권(GDPR / Ley 1581) 요청을 실행합니다. 연결된 모든 문서 이미지, 얼굴 셀피, 개인 데이터(이름, 날짜, 문서 번호, 원본 및 암호화된 OCR)가 DigitalOcean Spaces와 MongoDB에서 영구 삭제됩니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Executes a Right to Erasure (GDPR / Ley 1581) request for a single enrollment re
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the app registration record |
+| `id` | `string` | Yes | — | 앱 등록 레코드의 고유 식별자 |
 
 ### Example Path Parameters
 
@@ -69,10 +69,10 @@ Executes a Right to Erasure (GDPR / Ley 1581) request for a single enrollment re
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v2/app-registrations/{id}/data
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

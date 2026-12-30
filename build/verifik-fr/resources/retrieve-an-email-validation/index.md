@@ -1,13 +1,13 @@
-# Retrieve an Email Validation
+# Récupérer une validation d'e-mail
 
-> Retrieve a specific email validation record using its unique identifier
+> Récupérer une validation d'e-mail précise à partir de son identifiant unique
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/retrieve-an-email-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/email-validations/{id}`
 
-This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data.
+Ce service récupère une validation d'e-mail précise à partir de son identifiant unique. La réponse contient tous les détails du processus de validation, notamment le statut, les informations OTP et les données du projet associé.
 
 ### Headers
 
@@ -20,7 +20,7 @@ This service retrieves a specific email validation record using its unique ident
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Example Path Parameters
 
@@ -101,25 +101,25 @@ This service retrieves a specific email validation record using its unique ident
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### Caractéristiques
 
-- **Retrieval by ID**: Get a specific email validation using its unique ID
-- **Complete Information**: Includes all details of the validation process
-- **Related Data**: Client, project and project flow information
-- **Detailed Status**: Current status, attempts, limits and timestamps
-- **Configuration**: Redirect URLs, webhooks and security configurations
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **Récupération par ID** : obtenez une validation d'e-mail précise grâce à son ID unique
+- **Informations complètes** : inclut tous les détails du processus de validation
+- **Données associées** : informations sur le client, le projet et le flux de projet
+- **Statut détaillé** : statut actuel, tentatives, limites et horodatages
+- **Configuration** : URL de redirection, webhooks et paramètres de sécurité
+- **Plusieurs langages** : prise en charge de JavaScript, Python, PHP et Swift
+- **Gestion des erreurs** : réponses d'erreur détaillées selon les scénarios
 
 Référence Markdown en texte brut
 
@@ -129,4 +129,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

@@ -1,13 +1,13 @@
-# Update Project Retention Policy
+# 프로젝트 보관 정책 업데이트
 
-> Configure project-specific data retention and storage override settings
+> 프로젝트별 데이터 보관 및 저장 재정의 설정을 구성합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/data-retention/update-project-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/projects/{id}/data-retention`
 
-Configures a project-level data retention override. When saved, enrollments and validations conducted under this project will honor these settings instead of account defaults.
+프로젝트 수준의 데이터 보관 재정의를 설정합니다. 저장하면 이 프로젝트에서 수행되는 등록과 검증은 계정 기본값 대신 이 설정을 따릅니다.
 
 ### Headers
 
@@ -20,16 +20,16 @@ Configures a project-level data retention override. When saved, enrollments and 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | 프로젝트의 고유 식별자 |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | — | Override storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled for this project |
+| `mode` | `string` | No | — | 재정의 저장 모드(store, ephemeral, none) |
+| `types` | `object` | No | — | documentImages, faceImages, ocrExtraction, documentLiveness에 대한 세부 설정 |
+| `webhookHoldHours` | `number` | No | — | 웹훅 보관 시간(24~72시간) |
+| `allowManualDelete` | `boolean` | No | — | 이 프로젝트의 수동 삭제 경로 활성화 여부 |
 
 ### Example Path Parameters
 
@@ -82,11 +82,11 @@ Configures a project-level data retention override. When saved, enrollments and 
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/projects/{id}/data-retention
 ```
 
-- Path params: `id`
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- 경로 매개변수: `id`
+- 본문 매개변수: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`

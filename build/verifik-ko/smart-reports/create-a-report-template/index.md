@@ -63,7 +63,7 @@ Smart-Agent 프록시(https://ai.verifik.co)도 동일한 /v2/... 경로를 제�
 ```json
 {
   "name": "Colombia Driver Onboarding Report",
-  "description": "Themed driver verification report for fleet onboarding",
+  "description": "차량 관리 온보딩용 운전자 검증 테마 보고서",
   "country": "CO",
   "category": "citizen",
   "isActive": true,
@@ -95,19 +95,19 @@ Smart-Agent 프록시(https://ai.verifik.co)도 동일한 /v2/... 경로를 제�
       "id": "sec-header",
       "type": "header",
       "order": 0,
-      "label": "Driver Verification Report"
+      "label": "운전자 검증 보고서"
     },
     {
       "id": "sec-score",
       "type": "scoreGauge",
       "order": 1,
-      "label": "Verification Score"
+      "label": "검증 점수"
     },
     {
       "id": "sec-subject",
       "type": "keyValueGrid",
       "order": 2,
-      "label": "Subject Details",
+      "label": "대상자 정보",
       "dataPath": "inputData",
       "columnsPerRow": 2
     }

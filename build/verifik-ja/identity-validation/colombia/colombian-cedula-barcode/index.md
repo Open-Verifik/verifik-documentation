@@ -1,13 +1,13 @@
-# Colombia — Cédula barcode (PDF417)
+# コロンビア — Cédula のバーコード（PDF417）
 
-> Decode and optionally cross-check the PDF417 barcode on the back of a Colombian cédula from a rear image via POST /v2/co/cedula/barcode.
+> POST /v2/co/cedula/barcode で、コロンビアの cédula の裏面画像から PDF417 バーコードを読み取り、必要に応じて照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity-validation/colombia/colombian-cedula-barcode/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/co/cedula/barcode`
 
-Same path on the app host: POST https://verifik.app/v2/co/cedula/barcode.
+アプリのホストでも同じパスを使用します: POST https://verifik.app/v2/co/cedula/barcode。
 
 ### Headers
 
@@ -20,16 +20,16 @@ Same path on the app host: POST https://verifik.app/v2/co/cedula/barcode.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `backImage` | `string` | Yes | — | Rear of the cédula as base64 (with or without a data: prefix) or a public HTTPS URL to the image. The barcode must be visible and in focus. Example: `https://example.com/sample-cedula-back.jpg`. |
-| `documentType` | `string` | No | `s` | Document type. Defaults to CC. |
-| `documentNumber` | `string` | No | — | Cross-check: NUIP / document number to compare against the barcode payload. |
-| `firstName` | `string` | No | — | Cross-check: first name(s) to compare. |
-| `lastName` | `string` | No | — | Cross-check: last name(s) to compare. |
-| `gender` | `string` | No | — | Cross-check: gender code or label to compare. |
-| `dateOfBirth` | `string` | No | — | Cross-check: date of birth to compare (use the same format you store for the person, e.g. DD/MM/YYYY). |
-| `bloodType` | `string` | No | — | Cross-check: blood type to compare. |
-| `crossCheck` | `object` | No | — | Alternative to top-level cross-check fields. Same keys: documentNumber, firstName, lastName, gender, dateOfBirth, bloodType. If both are sent, the API merges them with explicit body fields taking precedence. |
-| `barcodeReadAttempts` | `number` | No | `retry` | Optional cap on internal read attempts when the image is difficult (glare, blur). When omitted, the service uses its default retry budget. |
+| `backImage` | `string` | Yes | — | cédula 裏面の base64（data: 接頭辞の有無は任意）、または画像の公開 HTTPS URL。バーコードがはっきり見え、ピントが合っている必要があります。 Example: `https://example.com/sample-cedula-back.jpg`. |
+| `documentType` | `string` | No | `s` | 書類の種類。デフォルトは CC です。 |
+| `documentNumber` | `string` | No | — | 照合: バーコードのデータと比較する NUIP／書類番号。 |
+| `firstName` | `string` | No | — | 照合: 比較する名。 |
+| `lastName` | `string` | No | — | 照合: 比較する姓。 |
+| `gender` | `string` | No | — | 照合: 比較する性別コードまたはラベル。 |
+| `dateOfBirth` | `string` | No | — | 照合: 比較する生年月日（その人物について保存しているものと同じ形式を使用。例: DD/MM/YYYY）。 |
+| `bloodType` | `string` | No | — | 照合: 比較する血液型。 |
+| `crossCheck` | `object` | No | — | 最上位の照合フィールドの代わりに使用できます。キーは同じです: documentNumber、firstName、lastName、gender、dateOfBirth、bloodType。両方を送信した場合は API が統合し、本文で明示的に指定したフィールドが優先されます。 |
+| `barcodeReadAttempts` | `number` | No | `retry` | 画像の読み取りが難しい場合（反射、ぼけ）の、内部読み取り試行回数の上限（任意）。省略すると、サービスのデフォルトの再試行回数が使われます。 |
 
 ### Example Request Body
 
@@ -184,51 +184,51 @@ Same path on the app host: POST https://verifik.app/v2/co/cedula/barcode.
 }
 ```
 
-Read the **PDF417 barcode** printed on the **reverse** of a Colombian *cédula de ciudadanía* (CC). Use this endpoint when you already have a capture of the back of the card and want machine-readable identity fields from the barcode, with optional fuzzy matching against values you collected elsewhere (OCR, user input, or a prior `/v2/co/cedula` lookup).
+コロンビアの *cédula de ciudadanía*（CC）の**裏面**に印刷された **PDF417 バーコード**を読み取ります。カード裏面の画像がすでにあり、バーコードから機械可読の本人情報フィールドを取得したい場合に使用します。別の方法（OCR、ユーザー入力、以前の `/v2/co/cedula` 照会）で収集した値とのあいまい一致も任意で行えます。
 
-This is **not** a Registraduría or Procuraduría identity lookup. For official name resolution by document number, use [Colombian Citizen](/identity-validation/colombia/colombian-citizen) (`GET/POST /v2/co/cedula`). For barcode validation inside SmartScan flows, see [Scan Agent — Colombian barcode](/ocr-engines/scan-agent#colombian-barcode-validation).
+これは Registraduría や Procuraduría の本人情報照会では**ありません**。書類番号から公式の氏名を取得するには、[コロンビア国民](/verifik-ja/identity/colombia)（`GET/POST /v2/co/cedula`）を使用してください。SmartScan フロー内でのバーコード検証については、[Scan Agent — コロンビアのバーコード](/verifik-ja/ocr-engines/scan-agent#colombian-barcode-validation)をご覧ください。
 
-:::important Anti-Fraud & Document Alteration Detection
-This endpoint is specifically engineered as a **critical anti-fraud mechanism**. In real-world fraud scenarios, bad actors commonly modify the printed text or photo on the front of a cédula, but are unable to forge the proprietary 2D PDF417 barcode on the back. Cross-checking the barcode against front OCR exposes physical tampering immediately (**`verdict: "mismatch"`**). Furthermore, any attempt to tamper with or smudge the barcode itself breaks its Reed-Solomon error correction codewords, causing the read to fail completely (**`verdict: "unreadable"`**).
+:::important 不正防止と書類改ざんの検出
+このエンドポイントは、**重要な不正防止の仕組み**として特別に設計されています。実際の不正では、犯人は cédula 表面の印刷文字や写真を改ざんすることが多いものの、裏面の独自の 2D PDF417 バーコードを偽造することはできません。バーコードを表面の OCR と照合すると、物理的な改ざんがすぐに明らかになります（**`verdict: "mismatch"`**）。さらに、バーコード自体を改ざんしたり汚したりすると、Reed-Solomon 誤り訂正コードワードが壊れ、読み取りが完全に失敗します（**`verdict: "unreadable"`**）。
 
-## Fraud Prevention: How It Detects Altered Cédulas
+## 不正防止: 改ざんされた Cédula を検出する仕組み
 
-In Colombian identity fraud, scammers rarely forge a valid 2D barcode from scratch. Instead, bad actors typically doctor the printed text or photo on the front of a stolen or synthetic card using graphic software or physical alterations (e.g. changing the document number or substituting the holder's names).
+コロンビアの身分証詐欺では、有効な 2D バーコードを一から偽造することはまれです。多くの場合、犯人は画像編集ソフトや物理的な加工により、盗難または合成されたカードの表面にある印刷文字や写真を改ざんします（書類番号の変更や所持者名の差し替えなど）。
 
-### Two Primary Attack Vectors and How They Fail
+### 2 つの主な攻撃手法と、それが失敗する理由
 
-1. **Front-Face Tampering (Altered Names or NUIP)**
-   - The fraudster modifies the front text, but the rear **PDF417 barcode remains unaltered**, retaining the legitimate citizen data encoded by the *Registraduría Nacional del Estado Civil*.
-   - When you supply front OCR values via `crossCheck` (or enable barcode validation in SmartScan / SmartEnroll), Verifik cross-references the front values against the decoded barcode.
-   - Any discrepancy yields **`verdict: "mismatch"`** and pinpoints the exact tampered fields in **`disagreements`** (for example `["documentNumber", "firstName"]`). In SmartEnroll and hosted registration flows, this automatically halts automated onboarding and flags the record for manual verification (`NEEDS_MANUAL_VERIFICATION`).
+1. **表面の改ざん（氏名または NUIP の変更）**
+   - 詐欺犯が表面の文字を改ざんしても、裏面の **PDF417 バーコードは変更されないまま**で、*Registraduría Nacional del Estado Civil* がエンコードした正規の国民データを保持しています。
+   - `crossCheck` で表面の OCR 値を指定する（または SmartScan / SmartEnroll でバーコード検証を有効にする）と、Verifik は表面の値を、読み取ったバーコードと照合します。
+   - 不一致が 1 つでもあると **`verdict: "mismatch"`** となり、改ざんされたフィールドが **`disagreements`** に正確に示されます（例: `["documentNumber", "firstName"]`）。SmartEnroll とホスト型登録フローでは、自動オンボーディングが自動的に停止し、記録に手動確認のフラグ（`NEEDS_MANUAL_VERIFICATION`）が付きます。
 
-2. **Barcode Tampering or Synthetic Barcode Insertion**
-   - If a fraudster attempts to physically alter, smudge, or splice the barcode matrix to conceal their identity or match a forged front, the **PDF417 Reed-Solomon error correction** codewords fail.
-   - The decoding engine fails to reconstruct the symbol, returning **`verdict: "unreadable"`** with `reason: "barcode_not_detected"`.
-   - If a fraudster attempts to generate an arbitrary custom barcode, Verifik's parser validates the official Registraduría byte structure. Any invalid format is rejected or results in a `mismatch` when cross-checked against front fields.
+2. **バーコードの改ざんまたは合成バーコードの挿入**
+   - 不正者が身元を隠したり偽造した表面に合わせたりするために、バーコードのマトリクスを物理的に改変する、汚す、つなぎ合わせるなどすると、**PDF417 の Reed-Solomon 誤り訂正**コードワードが失敗します。
+   - デコードエンジンはシンボルを復元できず、**`verdict: "unreadable"`** と `reason: "barcode_not_detected"` を返します。
+   - 不正者が任意のバーコードを生成しようとしても、Verifik のパーサーが Registraduría の公式バイト構造を検証します。無効な形式は拒否されるか、表面のフィールドとの照合で `mismatch` になります。
 
-> **TIP: Anti-Fraud Best Practice**
-For automated onboarding and KYC risk assessment, always capture both **front** and **back** images of a Colombian Cédula. Any result with `verdict: "mismatch"` should be treated as an explicit indicator of an altered, counterfeit, or fraudulent document.
+> **TIP: 不正防止のベストプラクティス**
+自動オンボーディングと KYC リスク評価では、必ずコロンビアの Cédula の**表面**と**裏面**の両方の画像を取得してください。`verdict: "mismatch"` の結果は、改ざん・偽造・不正な書類であることを示す明確な兆候として扱ってください。
 
-### Billing
+### 課金
 
-- **HTTP 200** responses are **charged**, including when `data.verdict` is **`unreadable`** (the service attempted a billable barcode read).
-- **HTTP 409** validation errors (missing `backImage`, invalid payload, and similar) are **not** charged, consistent with the [Billing and Credit Consumption Policy](/legal/billing-policy).
-- Credit amounts depend on your **configured feature pricing** (client panel, Postman collection, or account manager). This page does not list a fixed price.
+- **HTTP 200** のレスポンスは、`data.verdict` が **`unreadable`** の場合も含めて**課金されます**（課金対象のバーコード読み取りを試行したため）。
+- **HTTP 409** の検証エラー（`backImage` の不足、無効なペイロードなど）は、[請求およびクレジット消費ポリシー](/verifik-ja/legal/billing-policy)に従い、課金**されません**。
+- クレジット数は、**設定された機能別料金**によって異なります（クライアントパネル、Postman コレクション、またはアカウント担当者でご確認ください）。このページには固定価格を記載していません。
 
-### Notes
+### 注意事項
 
-- Use a **rear** image with the PDF417 barcode fully visible; front-only captures will return **`unreadable`**.
-- `backImage` accepts the same **base64** or **HTTPS URL** patterns as other Verifik vision endpoints (for example [Face Detection](/verifik-biometrics-apis/liveness/face-detection)).
-- Cross-check compares your supplied values against the barcode payload; it does **not** call `/v2/co/cedula` or Registraduría on your behalf.
-- Related: [Colombia identity documents guide](/identity-validation/colombia/colombia-identity-documents-guide) · [SmartScan Scan Agent](/ocr-engines/scan-agent) · [App registration document validation](/resources/document-validations/create-an-app-registration-document-validation).
+- PDF417 バーコード全体が写った**裏面**の画像を使用してください。表面のみの画像では **`unreadable`** が返されます。
+- `backImage` は、他の Verifik ビジョン系エンドポイント（例: [顔検出](/verifik-biometrics-apis/liveness/face-detection)）と同じ **base64** または **HTTPS URL** 形式に対応しています。
+- クロスチェックは、指定された値をバーコードのペイロードと比較するものです。お客様に代わって `/v2/co/cedula` や Registraduría を呼び出すことは**ありません**。
+- 関連: [コロンビアの身分証明書ガイド](/verifik-ja/identity-validation/colombia/colombia-identity-documents-guide) · [SmartScan Scan Agent](/verifik-ja/ocr-engines/scan-agent) · [アプリ登録の書類検証](/verifik-ja/resources/document-validations/create-an-app-registration-document-validation)
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/co/cedula/barcode
 ```
 
-- Body params: `backImage`, `documentType`, `documentNumber`, `firstName`, `lastName`, `gender`, `dateOfBirth`, `bloodType`, `crossCheck`, `barcodeReadAttempts`
+- 本文パラメータ: `backImage`、`documentType`、`documentNumber`、`firstName`、`lastName`、`gender`、`dateOfBirth`、`bloodType`、`crossCheck`、`barcodeReadAttempts`

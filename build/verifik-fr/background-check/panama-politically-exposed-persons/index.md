@@ -1,13 +1,13 @@
-# Panama — Politically Exposed Persons (PEP / Ley 23 de 2015 & SBP 10-2015)
+# Panama — Personnes politiquement exposées (PEP / Ley 23 de 2015 et SBP 10-2015)
 
-> Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
+> Recherchez des citoyens panaméens (Cédula / CCPA) et des noms complets dans les registres PEP officiels au titre de la Ley N° 23 de 2015 et de l'Acuerdo SBP N° 10-2015, ainsi que ceux des députés de l'Assemblée nationale et des hauts fonctionnaires de l'exécutif, avec une période rétroactive de 2 ans après le mandat.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/panama-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/pa/politically-exposed-persons`
 
-Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
+Recherchez des citoyens panaméens (Cédula / CCPA) et des noms complets dans les registres PEP officiels au titre de la Ley N° 23 de 2015 et de l'Acuerdo SBP N° 10-2015, ainsi que ceux des députés de l'Assemblée nationale et des hauts fonctionnaires de l'exécutif, avec une période rétroactive de 2 ans après le mandat.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `cedula` | `string` | Conditional | — | Panamanian Cédula (e.g. 8-204-1062 or 8-0204-01062). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for cedula. Example: `8-204-1062`. |
-| `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
-| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if cédula is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-mandate statutory window. Defaults to true. |
+| `cedula` | `string` | Conditional | — | Cédula panaméenne (par ex. 8-204-1062 ou 8-0204-01062). Requise si fullName est omis. |
+| `documentNumber` | `string` | Conditional | — | Alias de cedula. Example: `8-204-1062`. |
+| `documentType` | `string` | No | — | Type de document : CEDULA (par défaut) ou CCPA. |
+| `fullName` | `string` | Conditional | — | Nom légal complet de la personne à contrôler. Requis si la cédula est omise. |
+| `includeFormer` | `boolean` | No | `s` | Inclure les anciennes PEP (*ex-PEP*) dans la période légale de 2 ans après le mandat. Valeur par défaut : true. |
 
 ### Example Query
 
@@ -115,21 +115,21 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 }
 ```
 
-Screen Panamanian citizens by **Cédula (`documentNumber` or `cedula`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering (AML/CFT) compliance under:
+Recherchez des citoyens panaméens par **Cédula (`documentNumber` ou `cedula`)** ou par **nom légal complet (`fullName`)** dans les registres officiels consolidés de personnes politiquement exposées (PEP), pour la conformité à la lutte contre le blanchiment de capitaux (AML/CFT), au titre des textes suivants :
 
 - **Ley N° 23 de 2015** (*Que adopta medidas para prevenir el blanqueo de capitales, el financiamiento del terrorismo y el financiamiento de la proliferación de armas de destrucción masiva*)
 - **Acuerdo SBP N° 10-2015** (Superintendencia de Bancos de Panamá - Prevención de Blanqueo de Capitales)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+- **Période rétroactive obligatoire de 2 ans après le mandat** (*período de carencia* suivant la cessation des fonctions publiques).
 
 ---
 
-## API Reference
+## Référence de l'API
 
-### Notes
+### Remarques
 
-- Mandatory compliance tool for financial entities, lawyers, accountants, real estate developers, and designated non-financial businesses (*APNFD*) regulated under Panamanian AML laws.
-- When `includeFormer=true`, individuals who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test cédulas include `8-204-1062` (Executive Official), `8-161-172` (National Assembly Deputy), and `8-712-901` (Clean / Non-PEP).
+- Outil de conformité obligatoire pour les entités financières, avocats, comptables, promoteurs immobiliers et entreprises non financières désignées (*APNFD*) soumis à la législation AML panaméenne.
+- Lorsque `includeFormer=true`, les personnes ayant quitté leurs fonctions au cours des 2 dernières années sont renvoyées avec `isFormerPep: true` et `isPep: true`.
+- En mode sandbox, les cédulas de test sont `8-204-1062` (haut fonctionnaire de l'exécutif), `8-161-172` (député de l'Assemblée nationale) et `8-712-901` (sans correspondance / non PEP).
 
 Référence Markdown en texte brut
 
@@ -139,4 +139,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pa/politically-exposed-persons
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- Paramètres de requête : `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

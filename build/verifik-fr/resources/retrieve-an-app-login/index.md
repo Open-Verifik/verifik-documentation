@@ -1,13 +1,13 @@
-# Retrieve an App Login
+# Récupérer une connexion à l'application
 
-> Retrieve a single app login record by its ID with optional populated fields
+> Récupérez un enregistrement de connexion à l'application par son ID, avec des champs complétés en option
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/retrieve-an-app-login/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-logins/{id}`
 
-Retrieve a single app login record by its ID with optional populated fields
+Récupérez un enregistrement de connexion à l'application par son ID, avec des champs complétés en option
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a single app login record by its ID with optional populated fields
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique ID of the app login record you want to retrieve |
+| `id` | `string` | Yes | — | L'ID unique de l'enregistrement de connexion à l'application à récupérer |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `array` | No | — | An array specifying which validation fields to populate (e.g., biometricValidation) |
+| `populates[]` | `array` | No | — | Tableau indiquant les champs de validation à compléter (par exemple, biometricValidation) |
 
 ### Example Path Parameters
 
@@ -86,5 +86,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/app-logins/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- Paramètres de chemin : `id`
+- Paramètres de requête : `populates[]`

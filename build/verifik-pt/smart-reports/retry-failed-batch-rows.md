@@ -139,5 +139,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-batches/{id}/retry-failed
 ```
 
-- Path params: `id`
-- Body params: `rowIndexes`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `rowIndexes`

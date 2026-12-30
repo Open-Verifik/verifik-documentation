@@ -124,4 +124,4 @@ Verifik 通过 **`NIT`**、**登记类别（category）** 查询哥伦比亚 **R
 GET https://api.verifik.co/v3/co/rues
 ```
 
-- Query params: `documentType`, `documentNumber`, `category`
+- 查询参数：`documentType`、`documentNumber`、`category`

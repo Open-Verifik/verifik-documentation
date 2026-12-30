@@ -97,9 +97,9 @@ Utilisez cet endpoint pour récupérer les détails d'un véhicule argentin à p
 }
 ```
 
-### Response fields
+### Champs de la réponse
 
-| Field | Type | Description |
+| Champ | Type | Description |
 | ----- | ---- | ----------- |
 | `plate` | string | Plaque normalisée. |
 | `engineNumber` | string \| null | Numéro de moteur lorsqu'il est disponible. |
@@ -113,7 +113,7 @@ Utilisez cet endpoint pour récupérer les détails d'un véhicule argentin à p
 | `isActivePolicyFound` | boolean | Indique si une police active a été trouvée. |
 | `technicalSheet` | object \| null | Données de fiche technique lorsqu'elles sont disponibles. |
 
-### Notes
+### Remarques
 
 - `technicalSheet` peut être `null` ou partiellement renseigné lorsque les données techniques correspondantes ne sont pas disponibles.
 - Le service normalise la casse de la plaque avant la consultation.
@@ -126,4 +126,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/ar/vehicle
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

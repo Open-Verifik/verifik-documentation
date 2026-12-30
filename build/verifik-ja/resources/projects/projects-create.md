@@ -1,13 +1,13 @@
-# Create Project
+# プロジェクトの作成
 
-> Create a new KYC project with optional project flow configuration
+> 新しい KYC プロジェクトを作成します（プロジェクトフローの設定は任意）
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/projects/projects-create/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v3/projects`
 
-Create a new KYC project with complete configuration. You can create a basic project with minimal fields or include a complete project flow configuration in a single request.
+詳細な設定を備えた新しい KYC プロジェクトを作成します。最小限のフィールドで基本的なプロジェクトを作成することも、1 回のリクエストにプロジェクトフローの完全な設定を含めることもできます。
 
 ### Headers
 
@@ -20,21 +20,21 @@ Create a new KYC project with complete configuration. You can create a basic pro
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Project name (max 60 characters) Example: `My KYC Project`. |
-| `allowedCountries` | `array` | Yes | — | Countries allowed to enroll. Use country names (for example "United States") or "All" for every country. Document acceptance is still configured per country on the project flow. |
-| `defaultLanguage` | `string` | No | `enrollee` | Default enrollee UI / OTP locale when the request omits language (for example en, es). Default: "en". |
-| `contactEmail` | `string` | Yes | — | Contact email (valid email format) Example: `admin@example.com`. |
-| `privacyUrl` | `string` | Yes | — | Privacy policy URL (valid URL format) Example: `https://example.com/privacy`. |
-| `termsAndConditionsUrl` | `string` | Yes | — | Terms and conditions URL (valid URL format) Example: `https://example.com/terms`. |
-| `dataProtection` | `object` | Yes | — | Data protection officer information |
-| `identifier` | `string` | No | — | Project identifier |
-| `currentStep` | `number` | No | — | Current configuration step |
-| `lastStep` | `number` | No | — | Last completed step |
-| `demoMode` | `boolean` | No | — | Enable demo mode for testing |
-| `demoOTP` | `string` | No | — | Demo OTP (6 digits) - auto-generated if not provided |
-| `branding` | `object` | No | — | Project branding configuration |
-| `projectFlow` | `object` | No | — | Project flow configuration |
-| `projectFlowType` | `string` | No | — | Project flow type (required if projectFlow provided) |
+| `name` | `string` | Yes | — | プロジェクト名（最大 60 文字） Example: `My KYC Project`. |
+| `allowedCountries` | `array` | Yes | — | 登録を許可する国。国名（例: "United States"）を指定するか、すべての国を許可する場合は "All" を指定します。受け付ける書類は、引き続きプロジェクトフローで国ごとに設定します。 |
+| `defaultLanguage` | `string` | No | `en` | リクエストで language が省略された場合に、登録者の UI／OTP に使用されるデフォルトの言語（例: en、es）。デフォルト: "en"。 |
+| `contactEmail` | `string` | Yes | — | 連絡先メールアドレス（有効なメール形式） Example: `admin@example.com`. |
+| `privacyUrl` | `string` | Yes | — | プライバシーポリシーの URL（有効な URL 形式） Example: `https://example.com/privacy`. |
+| `termsAndConditionsUrl` | `string` | Yes | — | 利用規約の URL（有効な URL 形式） Example: `https://example.com/terms`. |
+| `dataProtection` | `object` | Yes | — | データ保護責任者の情報 |
+| `identifier` | `string` | No | — | プロジェクトの識別子 |
+| `currentStep` | `number` | No | — | 現在の設定ステップ |
+| `lastStep` | `number` | No | — | 最後に完了したステップ |
+| `demoMode` | `boolean` | No | — | テスト用にデモモードを有効にする |
+| `demoOTP` | `string` | No | — | デモ OTP（6 桁） - 指定しない場合は自動生成されます |
+| `branding` | `object` | No | — | プロジェクトのブランディング設定 |
+| `projectFlow` | `object` | No | — | プロジェクトフローの設定 |
+| `projectFlowType` | `string` | No | — | プロジェクトフローの種類（projectFlow を指定する場合は必須） |
 
 ### Example Request Body
 
@@ -156,45 +156,45 @@ Create a new KYC project with complete configuration. You can create a basic pro
 }
 ```
 
-#### Data Protection Object
+#### データ保護オブジェクト
 
-| Name | Type | Required | Description |
+| 名前 | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
-| `name` | string | Yes | DPO name |
-| `email` | string | Yes | DPO email (valid email format) |
-| `address` | string | Yes | Primary address |
-| `address2` | string | No | Secondary address |
-| `city` | string | Yes | City |
-| `country` | string | Yes | Country |
-| `postalCode` | string | Yes | Postal code (3-12 characters, alphanumeric with spaces and hyphens) |
+| `name` | string | はい | DPO の氏名 |
+| `email` | string | はい | DPO のメールアドレス（有効なメール形式） |
+| `address` | string | はい | 主な住所 |
+| `address2` | string | No | 副住所 |
+| `city` | string | はい | 都市 |
+| `country` | string | はい | 国 |
+| `postalCode` | string | はい | 郵便番号（3～12 文字。英数字、スペース、ハイフンを使用可） |
 
-#### Project Flow Object
+#### プロジェクトフローオブジェクト
 
-| Name | Type | Required | Description |
+| 名前 | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
-| `target` | string | Yes | Target audience (`personal`) |
-| `type` | string | Yes | Flow type (`onboarding`) |
-| `signUpForm` | object | No | Sign-up form configuration |
-| `documents` | object | No | Document verification settings |
-| `liveness` | object | No | Biometric verification settings |
-| `steps` | object | No | Step configuration |
-| `integrations` | object | No | Integration settings |
+| `target` | string | はい | 対象者（`personal`） |
+| `type` | string | はい | フローの種類（`onboarding`） |
+| `signUpForm` | object | No | 登録フォームの設定 |
+| `documents` | object | No | 書類検証の設定 |
+| `liveness` | object | No | 生体認証の設定 |
+| `steps` | object | No | ステップの設定 |
+| `integrations` | object | No | 連携設定 |
 
-### Notes
+### 注意事項
 
-- **Demo Mode**: When `demoMode: true` without `demoOTP`, the system auto-generates a random 6-digit OTP. In development environments, demo mode is automatically enabled.
-- **Project Flow**: For production use, create complete projects with projectFlow configuration in a single request to ensure consistency.
-- **Validation**: All fields are validated; missing required fields or invalid values result in validation errors.
-- **Data Protection**: The `postalCode` must be 3-12 characters, alphanumeric with spaces and hyphens allowed.
-- **Document Types**: When `steps.document` is not "skip", `verificationMethods` and `documentTypes` are required.
-- **Liveness**: `minScore` range: 0.52–0.9; `searchMinScore` range: 0.7–0.95.
+- **デモモード**: `demoOTP` を指定せずに `demoMode: true` とした場合、ランダムな 6 桁の OTP が自動生成されます。開発環境では、デモモードが自動的に有効になります。
+- **プロジェクトフロー**: 本番環境で使用する場合は、整合性を確保するため、projectFlow の設定を含む完全なプロジェクトを 1 回のリクエストで作成してください。
+- **検証**: すべてのフィールドが検証されます。必須フィールドの不足や無効な値は検証エラーになります。
+- **データ保護**: `postalCode` は 3～12 文字の英数字で指定します。スペースとハイフンも使用できます。
+- **書類の種類**: `steps.document` が "skip" でない場合、`verificationMethods` と `documentTypes` は必須です。
+- **ライブネス**: `minScore` の範囲: 0.52–0.9、`searchMinScore` の範囲: 0.7–0.95。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v3/projects
 ```
 
-- Body params: `name`, `allowedCountries`, `defaultLanguage`, `contactEmail`, `privacyUrl`, `termsAndConditionsUrl`, `dataProtection`, `identifier`, `currentStep`, `lastStep`, `demoMode`, `demoOTP`, `branding`, `projectFlow`, `projectFlowType`
+- 本文パラメータ: `name`、`allowedCountries`、`defaultLanguage`、`contactEmail`、`privacyUrl`、`termsAndConditionsUrl`、`dataProtection`、`identifier`、`currentStep`、`lastStep`、`demoMode`、`demoOTP`、`branding`、`projectFlow`、`projectFlowType`

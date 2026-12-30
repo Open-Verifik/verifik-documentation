@@ -83,7 +83,7 @@ Un appel de détection du vivant ou de recherche est une classification ponctuel
 
 Verifik conserve en revanche un enregistrement d'audit de chaque appel — le score, le résultat, le seuil appliqué et les métadonnées de la requête — afin que les résultats restent vérifiables et facturables a posteriori. La conservation de l'image elle-même dépend du produit : les images capturées via SmartEnroll sont stockées dans le cadre du dossier d'onboarding, tandis que les images envoyées directement aux endpoints publics de détection du vivant et de recherche ne sont pas conservées après le traitement de la requête.
 
-### Notes
+### Remarques
 
 - Il est utile de distinguer les rejets pour qualité des rejets pour score dans votre interface. Un rejet pour qualité doit inviter à recommencer immédiatement avec une indication précise ; un rejet pour score constitue un véritable résultat négatif.
 - Les exigences sont exprimées en pixels du cadre du visage, non de l'image. Une photo en 4K dont le visage mesure 100 pixels de large échoue toujours à la règle des `224x224`.

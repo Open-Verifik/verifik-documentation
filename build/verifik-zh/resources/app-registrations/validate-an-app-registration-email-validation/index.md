@@ -1,13 +1,13 @@
-# Validate an App Registration Email Validation
+# 验证应用注册的邮箱
 
-> Validate an OTP sent to a user's email address during the app registration process
+> 验证应用注册过程中发送到用户邮箱的 OTP
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/app-registrations/validate-an-app-registration-email-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/email-validations/{id}`
 
-This endpoint validates a one-time password (OTP) sent to a user's email address during the onboarding (app registration) process. It ensures the user-provided OTP is correct and updates the verification status accordingly. This route is specifically designed for users who are in the middle of an app registration flow.
+此接口验证在 onboarding（应用注册）过程中发送到用户邮箱的一次性密码（OTP）。它确认用户提供的 OTP 是否正确，并相应更新验证状态。此路由专为正在进行应用注册流程的用户设计。
 
 ### Headers
 
@@ -20,14 +20,14 @@ This endpoint validates a one-time password (OTP) sent to a user's email address
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the Email Validation you want to validate. This is the _id returned when creating the email validation |
+| `id` | `string` | Yes | — | 要确认的邮箱验证的唯一标识符，即创建邮箱验证时返回的 _id |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `email` | `string` | Yes | — | The email address that was used to create the email validation. Spaces will be automatically removed and converted to lowercase Example: `user@example.com`. |
-| `otp` | `number` | Yes | — | The one-time password (OTP) that was sent to the user's email address Example: `123456`. |
+| `email` | `string` | Yes | — | 创建邮箱验证时使用的邮箱地址。空格会自动去除，并转换为小写 Example: `user@example.com`. |
+| `otp` | `number` | Yes | — | 发送到用户邮箱的一次性密码（OTP） Example: `123456`. |
 
 ### Example Path Parameters
 
@@ -99,25 +99,25 @@ This endpoint validates a one-time password (OTP) sent to a user's email address
 ```
 
 > **WARNING**
-The JWT Token you should use when validating `Onboarding Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+验证 `Onboarding Email Validations` 时应使用的 JWT 令牌在创建 `App Registration` 时提供。您必须使用创建[应用注册](/verifik-zh/resources/app-registrations/create-an-app-registration)时返回的令牌来认证此请求。
 
-### Notes
+### 说明
 
-- **Onboarding Flow**: This endpoint is specifically designed for users in the app registration process, where email validation is part of the onboarding journey.
-- **OTP Expiration**: OTPs have a limited lifespan (typically 10 minutes) and will expire after the predefined time. Expired OTPs cannot be validated.
-- **Status Updates**: Successful validation automatically updates the email validation status to "validated" and may trigger additional onboarding steps.
-- **Webhook Events**: Validation events trigger webhook notifications for tracking and integration purposes.
-- **App Registration Linking**: When validated through this endpoint, the email validation is automatically linked to the user's app registration record.
-- **Email Formatting**: Email addresses are automatically converted to lowercase and have spaces removed during processing.
-- **Demo Mode**: If the project is in demo mode, special demo OTPs may be accepted for testing purposes.
+- **Onboarding 流程**：此接口专为正在进行应用注册的用户设计，邮箱验证是其 onboarding 过程的一部分。
+- **OTP 过期**：OTP 的有效期有限（通常为 10 分钟），超过预设时间后即失效。已过期的 OTP 无法验证。
+- **状态更新**：验证成功后，邮箱验证状态会自动更新为 "validated"，并可能触发其他 onboarding 步骤。
+- **Webhook 事件**：验证事件会触发 Webhook 通知，用于跟踪和集成。
+- **关联应用注册**：通过此接口验证后，邮箱验证会自动关联到用户的应用注册记录。
+- **邮箱格式**：处理过程中，邮箱地址会自动转换为小写并去除空格。
+- **演示模式**：如果项目处于演示模式，可接受特殊的演示 OTP 用于测试。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
-- Body params: `email`, `otp`
+- 路径参数：`id`
+- 请求体参数：`email`、`otp`

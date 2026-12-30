@@ -120,4 +120,4 @@
 GET https://api.verifik.co/v2/co/policia/consultar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

@@ -57,59 +57,6 @@ Devolve os centros de custo da sua conta, ordenados por país e depois por nome.
 }
 ```
 
-### Exemplo de solicitação
-
-#### cURL
-
-```bash
-curl "https://api.verifik.co/v2/cost-centers?active=true&country=ES&page=1&limit=50" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/cost-centers",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  params: {
-    active: true,
-    country: "ES",
-    page: 1,
-    limit: 50
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.get(
-    "https://api.verifik.co/v2/cost-centers",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-    params={"active": "true", "country": "ES", "page": 1, "limit": 50},
-)
-
-print(response.json())
-```
-
 Referência Markdown em texto simples
 
 ### Endpoint
@@ -118,4 +65,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cost-centers
 ```
 
-- Query params: `active`, `country`, `page`
+- Parâmetros de consulta: `active`, `country`, `page`

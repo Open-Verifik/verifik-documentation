@@ -1,15 +1,15 @@
-# Data Retention & Privacy
+# Retenção de dados e privacidade
 
-> Configure automated storage lifecycle, PII redaction, encryption, and GDPR/Habeas Data compliance in Verifik.
+> Configure na Verifik o ciclo de vida automático do armazenamento, a ocultação de dados pessoais, a criptografia e a conformidade com GDPR/Habeas Data.
 > Canonical docs: https://docs.verifik.co/verifik-pt/smartenroll/data-retention/
 
-Verifik provides configurable data retention policies and automated purge mechanisms to help organizations comply with global privacy regulations, including **GDPR (General Data Protection Regulation)**, **Colombia Ley 1581 (Habeas Data)**, and **ISO 27001** data minimization standards.
+A Verifik oferece políticas de retenção configuráveis e exclusão automática para ajudar organizações a cumprir leis de privacidade globais, como o **GDPR (Regulamento Geral sobre a Proteção de Dados)**, a **Ley 1581 da Colômbia (Habeas Data)** e os padrões de minimização de dados da **ISO 27001**.
 
-With granular per-media retention controls, organizations can store images for the minimum necessary duration, redact Personally Identifiable Information (PII), encrypt sensitive extracted data, and execute permanent deletions via API or automated background jobs.
+Com controles de retenção por tipo de mídia, as organizações podem guardar imagens pelo menor tempo necessário, ocultar dados pessoais (PII), criptografar dados sensíveis extraídos e fazer exclusões permanentes pela API ou por tarefas automáticas.
 
 ---
 
-## Key Features
+## Principais recursos
 
         <h3>Granular Retention Modes</h3>
 
@@ -37,68 +37,68 @@ With granular per-media retention controls, organizations can store images for t
 
 ---
 
-## Retention Modes
+## Modos de retenção
 
-Verifik supports three operational storage modes configured at the account, project, or project flow level:
+A Verifik oferece três modos de armazenamento, configuráveis por conta, projeto ou fluxo de projeto:
 
-| Mode | Behavior | Best Used For |
+| Modo | Comportamento | Mais indicado para |
 | :--- | :--- | :--- |
-| **`store`** | Persists files in DigitalOcean Spaces for a specified duration (`retentionHours`). If `retentionHours` is not set, files are kept indefinitely until policy change or manual deletion. | Long-term auditing, KYC re-verification, regulated banking compliance. |
-| **`ephemeral`** | Retains images temporarily during the active session. Once the webhook is delivered or the session reaches a terminal state (plus the webhook hold window), objects are purged. | Short-term verification where downstream systems archive the assets. |
-| **`none`** | **Zero-storage mode**. Document scans are processed in-memory. Image files are not permanently stored in DigitalOcean Spaces. Results are returned synchronously to the caller. | High-security, strict GDPR compliance, zero-persistence requirements. |
+| **`store`** | Mantém os arquivos no DigitalOcean Spaces por um período definido (`retentionHours`). Sem `retentionHours`, os arquivos ficam por tempo indeterminado, até a mudança da política ou exclusão manual. | Auditoria de longo prazo, nova verificação de KYC, conformidade bancária regulada. |
+| **`ephemeral`** | Mantém as imagens temporariamente durante a sessão ativa. Quando o webhook é entregue ou a sessão chega a um estado final (mais a janela de espera do webhook), os objetos são excluídos. | Verificação de curto prazo, quando outros sistemas arquivam os arquivos. |
+| **`none`** | **Modo sem armazenamento**. As leituras são processadas em memória. As imagens não ficam guardadas permanentemente no DigitalOcean Spaces. Os resultados são retornados de forma síncrona. | Alta segurança, conformidade rigorosa com o GDPR, requisitos de persistência zero. |
 
 ---
 
-## Granular Media Types
+## Tipos de mídia granulares
 
-Retention settings can be customized per media type:
+A retenção pode ser personalizada por tipo de mídia:
 
-1. **`documentImages`**: Front and back document photos captured during scanning.
-2. **`faceImages`**: Facial photos and selfies captured during biometric enrollment and liveness checks. *(Note: During active enrollment sessions, temporary face images are kept until the comparison completes).*
-3. **`ocrExtraction`**: Text data extracted from the document.
-4. **`documentLiveness`**: Physical document presence photos and tilt analysis frames.
-
----
-
-## OCR Masking & AES-256-GCM Encryption
-
-To balance compliance and operational review capabilities, Verifik employs a two-tier OCR security model:
-
-1. **Unmasked Root `documentNumber`**: The top-level document number is stored in clear text to maintain database indexing, exact user lookup, and audit reconciliation.
-2. **Masked Presentation (`OCRExtraction`)**: PII fields within the extraction (e.g. document number, names, address) are masked credit-card style (e.g., `10****2104|RS**DLXD` or `JU*N MI***L`). This enables human reviewers in Smart-Agent to identify the document without exposing full personal data.
-3. **AES-256-GCM Encryption (`encryptedOcr`)**: The complete raw OCR payload is encrypted using the client/system `RETENTION_PRIVATE_KEY` with a random 12-byte initialization vector (IV) and authentication tag.
-4. **On-Demand Decryption**: Verification steps such as `nameValidation` and government lookups (`colombia_api_identity_lookup`, `getCitizenByCountry`) decrypt the payload in-memory on demand to execute name matching.
-5. **30-Day Purge**: Raw encrypted OCR is automatically purged after 30 days (`retention.encryptedOcrPurgeAfter`), permanently destroying the raw PII while preserving the masked record for audit history.
+1. **`documentImages`**: fotos da frente e do verso do documento capturadas na leitura.
+2. **`faceImages`**: fotos do rosto e selfies capturadas no cadastro biométrico e na prova de vida. *(Observação: durante um cadastro ativo, as imagens temporárias do rosto são mantidas até o fim da comparação.)*
+3. **`ocrExtraction`**: dados de texto extraídos do documento.
+4. **`documentLiveness`**: fotos de presença física do documento e quadros de análise de inclinação.
 
 ---
 
-## Webhook Hold Safety Floor
+## Mascaramento de OCR e criptografia AES-256-GCM
 
-When records are configured in `ephemeral` or `none` mode, Verifik enforces a minimum **24-hour webhook hold window** (configurable up to 72 hours).
+Para equilibrar conformidade e revisão operacional, a Verifik usa um modelo de segurança de OCR em dois níveis:
 
-This guarantees:
-- If a client's webhook endpoint is temporarily unreachable, retry chains (which can run up to ~23 hours) will still have access to the data until delivery succeeds.
-- Once the terminal webhook is acknowledged, the purge countdown is triggered.
+1. **`documentNumber` raiz sem máscara**: o número do documento no nível superior é guardado em texto claro para permitir indexação, busca exata de usuários e conciliação de auditoria.
+2. **Apresentação mascarada (`OCRExtraction`)**: os dados pessoais da extração (número do documento, nomes, endereço) são mascarados como em cartões de crédito (ex.: `10****2104|RS**DLXD` ou `JU*N MI***L`). Assim, revisores no Smart-Agent identificam o documento sem ver todos os dados pessoais.
+3. **Criptografia AES-256-GCM (`encryptedOcr`)**: o OCR bruto completo é criptografado com a `RETENTION_PRIVATE_KEY` do cliente ou do sistema, um vetor de inicialização (IV) aleatório de 12 bytes e uma tag de autenticação.
+4. **Descriptografia sob demanda**: etapas como `nameValidation` e consultas oficiais (`colombia_api_identity_lookup`, `getCitizenByCountry`) descriptografam os dados em memória, sob demanda, para comparar nomes.
+5. **Exclusão em 30 dias**: o OCR bruto criptografado é excluído automaticamente após 30 dias (`retention.encryptedOcrPurgeAfter`), o que destrói de vez os dados pessoais brutos e preserva o registro mascarado para auditoria.
 
 ---
 
-## Policy Inheritance Hierarchy
+## Piso de segurança da retenção para webhooks
 
-Policies resolve hierarchically with strict safety clamping:
+Nos modos `ephemeral` ou `none`, a Verifik aplica uma **janela de espera do webhook de 24 horas** no mínimo (configurável até 72 horas).
+
+Isso garante que:
+- Se o endpoint de webhook do cliente ficar temporariamente indisponível, as novas tentativas (que podem durar cerca de 23 horas) ainda terão acesso aos dados até a entrega.
+- Quando o webhook final é confirmado, começa a contagem para a exclusão.
+
+---
+
+## Hierarquia de herança de políticas
+
+As políticas são aplicadas em hierarquia, com limites de segurança rígidos:
 
 ```
 System Defaults ➔ Client Account ➔ Project Override ➔ Project Flow Override
 ```
 
 > [!IMPORTANT]
-> **Compliance Floor:** A less restrictive policy cannot override a more restrictive parent policy. For example, if an account enforces `none` mode, a child project flow cannot loosen the mode back to `store`.
+> > **Piso de conformidade:** uma política menos restritiva não pode substituir uma política superior mais restritiva. Por exemplo, se a conta impõe o modo `none`, um fluxo de projeto não pode voltar ao modo `store`.
 
 ---
 
-## Right to Erasure & Manual Deletion
+## Direito ao apagamento e exclusão manual
 
-Organizations can trigger immediate erasure via API:
+As organizações podem acionar a exclusão imediata via API:
 
-- **Erase Images Only**: `DELETE /v2/document-validations/:id/files` removes Spaces objects while keeping the verification score and status for billing.
-- **Erase Enrollee Data (GDPR)**: `DELETE /v2/app-registrations/:id/data` permanently wipes all images, selfies, and PII fields for an enrollee.
-- **Bulk Erase**: `POST /v2/data-retention/erase` triggers an asynchronous project-wide purge before a given date.
+- **Apagar somente imagens**: `DELETE /v2/document-validations/:id/files` remove os objetos do Spaces e mantém a pontuação e o status da verificação para cobrança.
+- **Apagar dados do cadastrado (GDPR)**: `DELETE /v2/app-registrations/:id/data` apaga permanentemente todas as imagens, selfies e dados pessoais do cadastrado.
+- **Exclusão em massa**: `POST /v2/data-retention/erase` inicia uma exclusão assíncrona em todo o projeto, anterior a uma data informada.

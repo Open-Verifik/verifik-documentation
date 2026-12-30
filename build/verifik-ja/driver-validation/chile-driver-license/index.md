@@ -100,4 +100,4 @@
 GET https://api.verifik.co/v2/cl/driver-license
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

@@ -1,13 +1,13 @@
-# List All Support Tickets
+# すべてのサポートチケットを一覧表示
 
-> Retrieve a list of all support tickets with optional filtering and pagination
+> 任意のフィルターとページネーションを使って、すべてのサポートチケットを取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/list-all-support-tickets/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets`
 
-Retrieve a list of support tickets with optional filtering and pagination.
+任意のフィルターとページネーションを使って、サポートチケットの一覧を取得します。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Retrieve a list of support tickets with optional filtering and pagination.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | — | Page number for pagination. Example: `1`. |
-| `limit` | `number` | No | — | Number of items per page. Example: `10`. |
-| `status` | `string` | No | — | Filter by ticket status. Example: `open`. |
-| `category` | `string` | No | — | Filter by ticket category. Example: `technical`. |
-| `priority` | `string` | No | — | Filter by ticket priority. Example: `high`. |
+| `page` | `number` | No | — | ページネーションのページ番号。 Example: `1`. |
+| `limit` | `number` | No | — | 1 ページあたりの件数。 Example: `10`. |
+| `status` | `string` | No | — | チケットのステータスで絞り込み。 Example: `open`. |
+| `category` | `string` | No | — | チケットのカテゴリで絞り込み。 Example: `technical`. |
+| `priority` | `string` | No | — | チケットの優先度で絞り込み。 Example: `high`. |
 
 ### Example Query
 
@@ -81,7 +81,7 @@ Retrieve a list of support tickets with optional filtering and pagination.
 }
 ```
 
-#### Error
+#### エラー
 
 ```json
 {
@@ -93,10 +93,10 @@ Retrieve a list of support tickets with optional filtering and pagination.
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/support-tickets
 ```
 
-- Query params: `page`, `limit`, `status`, `category`, `priority`
+- クエリパラメータ: `page`、`limit`、`status`、`category`、`priority`

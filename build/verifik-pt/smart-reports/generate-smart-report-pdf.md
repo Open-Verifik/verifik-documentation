@@ -170,5 +170,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-reports/{id}/generate
 ```
 
-- Path params: `id`
-- Body params: `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`

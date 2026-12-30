@@ -168,4 +168,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-report-templates/introspect
 ```
 
-- Body params: `sampleData`
+- Parâmetros do corpo: `sampleData`

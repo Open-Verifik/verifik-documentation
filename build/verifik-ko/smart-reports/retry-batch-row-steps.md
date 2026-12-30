@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | SmartBatch ObjectId. |
+| `id` | `string` | Yes | — | SmartBatch의 ObjectId. |
 
 ### Body Parameters
 
@@ -142,5 +142,5 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/retry-steps
 ```
 
-- Path params: `id`
-- Body params: `rowIndex`, `sequences`
+- 경로 매개변수: `id`
+- 본문 매개변수: `rowIndex`, `sequences`

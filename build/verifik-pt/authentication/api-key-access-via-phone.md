@@ -1,33 +1,38 @@
-# API Key Access via Phone
+# Acesso à chave de API por telefone
 
-> Get your API Key to access Verifik services via phone authentication. Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.
+> Obtenha um token de acesso JWT da Verifik de forma programática com verificação de telefone por OTP via SMS ou WhatsApp.
 > Canonical docs: https://docs.verifik.co/verifik-pt/authentication/api-key-access-via-phone/
+
+Obtenha um token de acesso JWT da Verifik de forma programática em duas etapas: solicite uma senha de uso único (OTP) para o telefone cadastrado na sua conta e confirme o OTP para receber seu JWT Bearer.
+
+> **TIP: Opção mais rápida pelo painel**
+Já está conectado ao Smart-Agent? Você pode criar ou copiar um token de API diretamente em [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+
+## Etapa 1: solicitar um OTP por telefone
 
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/phone-login
+POST https://api.verifik.co/v2/projects/phone-login
 ```
 
-Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.
+Envia uma senha de uso único (OTP) para verificar se o número de telefone pertence à sua conta de cliente cadastrada na Verifik.
 
-These services create an OTP (One Time Password) request necessary to validate that the phone or email belongs to a Verifik client.
+### Cabeçalhos
 
-### Headers
-
-| Name          | Value              |
+| Nome          | Valor              |
 | ------------- | ------------------ |
 | Content-Type  | `application/json` |
 
-### Parameters
+### Parâmetros
 
-| Name           | Type   | Required | Description                                    |
+| Nome           | Tipo   | Obrigatório | Descrição                                    |
 | -------------- | ------ | -------- | ---------------------------------------------- |
-| `countryCode`  | string | Yes      | Country code for the phone number             |
-| `phone`        | number | Yes      | Phone number                                   |
-| `type`         | string | Yes      | Type of request. Use "login" for authentication |
+| `countryCode`  | string | Sim      | Código do país do número de telefone             |
+| `phone`        | number | Sim      | Número de telefone                                   |
+| `type`         | string | Sim      | Tipo de solicitação. Use "login" para autenticação |
 
-### Request
+### Requisição
 
 #### JavaScript
 
@@ -139,7 +144,7 @@ $response = $client->request('POST', 'https://api.verifik.co/v2/projects/phone-l
 echo $response->getBody();
 ```
 
-### Response
+### Resposta
 
 #### 200
 
@@ -153,7 +158,7 @@ echo $response->getBody();
         "countryCode": "+1",
         "phone": "1234566663",
         "phoneGateway": "whatsapp",
-        "otp": "<bcrypt_hashed_otp>",
+        "otp": "$2a$10$fdoxDgtv6J7E4nnZoCORSOiUbpCGOOE5JWghrvAUNZIoX5h81zJLq",
         "expiresAt": "2024-05-29T03:51:26.000Z",
         "phoneData": {
             "title": "Verifik Client"
@@ -199,7 +204,7 @@ echo $response->getBody();
 }
 ```
 
-## OTP Confirmation
+## Confirmação do OTP
 
 ### Endpoint
 
@@ -207,17 +212,17 @@ echo $response->getBody();
 https://api.verifik.co/v2/projects/phone-login/confirm
 ```
 
-The OTP confirmation services aim to generate a "login" to the Verifik account by validating that the sent OTP matches the one sent to the phone. As a response, the access token is obtained, which the user can use for queries.
+Os serviços de confirmação de OTP têm como objetivo gerar um "login" na conta Verifik, validando que o OTP informado corresponde ao enviado ao telefone. Como resposta, obtém-se o token de acesso, que o usuário pode usar nas consultas.
 
-### Parameters
+### Parâmetros
 
-| Name           | Type   | Required | Description                                    |
+| Nome           | Tipo   | Obrigatório | Descrição                                    |
 | -------------- | ------ | -------- | ---------------------------------------------- |
-| `countryCode`  | string | Yes      | Country code for the phone number             |
-| `phone`        | number | Yes      | Phone number                                   |
-| `otp`          | string | Yes      | One Time Password received via phone           |
+| `countryCode`  | string | Sim      | Código do país do número de telefone             |
+| `phone`        | number | Sim      | Número de telefone                                   |
+| `otp`          | string | Sim      | Senha de uso único recebida por telefone           |
 
-### Request
+### Requisição
 
 #### JavaScript
 
@@ -329,7 +334,7 @@ $response = $client->request('POST', 'https://api.verifik.co/v2/projects/phone-l
 echo $response->getBody();
 ```
 
-### Response
+### Resposta
 
 #### 200
 
@@ -364,13 +369,13 @@ echo $response->getBody();
 }
 ```
 
-### Features
+### Recursos
 
--   **Phone Authentication**: Login using phone number with OTP verification
--   **OTP Generation**: Secure one-time password sent via WhatsApp/SMS
--   **Token Generation**: Access token valid for 30 days upon successful authentication
--   **Structured Response**: Organized data format for easy integration
--   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
--   **Error Handling**: Comprehensive error responses for various scenarios
+-   **Autenticação por telefone**: login com número de telefone e verificação por OTP
+-   **Geração do OTP**: senha de uso único segura enviada por WhatsApp/SMS
+-   **Geração de token**: token de acesso válido por 30 dias após a autenticação bem-sucedida
+-   **Resposta estruturada**: formato de dados organizado para fácil integração
+-   **Várias linguagens de programação**: suporte a JavaScript, Python, PHP e Swift
+-   **Tratamento de erros**: respostas de erro completas para diversos cenários
 
-**Note**: A token generated by this means will be valid for 30 days from the time the successful response is received. Verifik is not responsible for handling the Access Token. It is recommended to be very careful in determining who or what uses it to avoid potential consumption issues.
+**Nota**: um token gerado por este meio é válido por 30 dias a partir do recebimento da resposta bem-sucedida. A Verifik não se responsabiliza pelo manuseio do token de acesso. Recomenda-se muito cuidado ao definir quem ou o que o utiliza, para evitar possíveis problemas de consumo.

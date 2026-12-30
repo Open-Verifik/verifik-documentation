@@ -1,26 +1,29 @@
-# Delete a Document Validation
+# 删除证件验证
 
-> Permanently remove a specific document validation record
+> 永久移除特定的证件验证记录
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/delete-a-document-validation/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/document-validations/{id}`
 
-With this service, you can permanently remove a specific Document Validation record from your Verifik account. This action cannot be undone and will completely remove the document validation data.
+从您的 Verifik 账户中永久删除特定的证件验证记录。如果只想清除已存储的证件图像并保留审计元数据，请使用 DELETE /v2/document-validations/{id}/files。
+
+- 永久删除，不可恢复
+- 租户级别
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Accept` | `application/json` | Yes |
+| `Content-Type` | `application/json` | Yes |
 | `Authorization` | `Bearer <token>` | Yes |
 
 ### Path Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 要永久移除的证件验证的唯一 ObjectId。 Example: `document_validation_123456789`. |
 
 ### Example Path Parameters
 
@@ -32,7 +35,9 @@ With this service, you can permanently remove a specific Document Validation rec
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+证件验证已删除。
 
 ```json
 {
@@ -45,7 +50,7 @@ With this service, you can permanently remove a specific Document Validation rec
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -54,7 +59,7 @@ With this service, you can permanently remove a specific Document Validation rec
 }
 ```
 
-#### 401
+#### 401 Unauthorized
 
 ```json
 {
@@ -63,36 +68,16 @@ With this service, you can permanently remove a specific Document Validation rec
 }
 ```
 
-### Important Notes
+> **WARNING: 永久删除**
+此操作无法撤销，并可能影响相关的应用注册或项目流程记录。请考虑在删除前导出审计数据。
 
-* **Permanent Deletion**: This action cannot be undone. All document validation data will be permanently removed.
-* **Associated Data**: Deleting a document validation may affect related app registrations or project flows.
-* **Backup**: Consider backing up important data before deletion.
-```
+纯文本 Markdown 参考
 
-### Important Notes
-
-* **Permanent Deletion**: This action cannot be undone. All document validation data will be permanently removed.
-* **Associated Data**: Deleting a document validation may affect related app registrations or project flows.
-* **Backup**: Consider backing up important data before deletion.
-
-### Features
-
-- **Permanent Deletion**: Completely removes the document validation record
-- **ID Identification**: Uses unique ID to identify the validation to delete
-- **Success Confirmation**: Confirmation response when deletion is successful
-- **Error Handling**: Error responses for not found and unauthorized cases
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Security**: Requires authentication with access token
-- **Warnings**: Important notes about the permanent nature of deletion
-
-<details>
-<summary>纯文本 Markdown 参考</summary>
-
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Path params: `id`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。

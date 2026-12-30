@@ -41,7 +41,7 @@
 > **TIP: 送信とセットで使用**
 スタンドアロン OTP は [`POST /v2/phone-validations/manual`](/verifik-ja/resources/create-a-manual-phone-validation) で作成します。App Registration OTP は [`POST /v2/phone-validations/app-registration`](/verifik-ja/resources/phone-validations/create-an-app-registration-phone-validation) を使用します。
 
-### Success response
+### 成功時のレスポンス
 
 ```json
 {
@@ -65,9 +65,9 @@
 
 現時点では **サーバー側の試行回数制限はありません**。誤ったコードは、レコードが期限切れになるか新しい OTP が送信されるまで `403` `otp_does_not_match` を返します。必要に応じて、クライアント側でロックアウトや試行上限を実装してください。
 
-### Common errors
+### よくあるエラー
 
-| Status | Message | When |
+| ステータス | メッセージ | タイミング |
 | --- | --- | --- |
 | 403 | `otp_does_not_match` | コードが保留中の OTP と一致しません。 |
 | 412 | `phoneValidation_has_expired` | 保留中の OTP の TTL（約 10 分）が経過しました。 |
@@ -76,7 +76,7 @@
 | 404 | `phone_validation_not_found` | この電話番号に一致する Phone Validation がありません。 |
 | 409 | `MissingParameter` | 必須のボディフィールドが欠落しています。 |
 
-### Related
+### 関連項目
 
 - [手動の電話番号認証を作成](/verifik-ja/resources/create-a-manual-phone-validation)
 - [電話番号認証の概要](/verifik-ja/resources/phone-validations)
@@ -89,4 +89,4 @@
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `phoneGateway`, `project`, `projectFlow`
+- 本文パラメータ: `phone`、`countryCode`、`otp`、`phoneGateway`、`project`、`projectFlow`

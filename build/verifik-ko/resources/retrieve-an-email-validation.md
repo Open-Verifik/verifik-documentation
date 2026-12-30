@@ -1,13 +1,13 @@
-# Retrieve an Email Validation
+# 이메일 검증 조회
 
-> Retrieve a specific email validation record using its unique identifier
+> 고유 식별자로 특정 이메일 검증 레코드를 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-an-email-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/email-validations/{id}`
 
-This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data.
+이 서비스는 고유 식별자로 특정 이메일 검증 레코드를 조회합니다. 응답에는 상태, OTP 정보, 연결된 프로젝트 데이터를 포함한 이메일 검증 절차의 모든 세부 정보가 담겨 있습니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ This service retrieves a specific email validation record using its unique ident
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 고유 ID 경로 매개변수. |
 
 ### Example Path Parameters
 
@@ -101,32 +101,32 @@ This service retrieves a specific email validation record using its unique ident
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**유형:** String
+**필수:** 필수
+**값:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**유형:** String
+**필수:** 필수
+**값:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 특징
 
-- **Retrieval by ID**: Get a specific email validation using its unique ID
-- **Complete Information**: Includes all details of the validation process
-- **Related Data**: Client, project and project flow information
-- **Detailed Status**: Current status, attempts, limits and timestamps
-- **Configuration**: Redirect URLs, webhooks and security configurations
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **ID로 조회**: 고유 ID로 특정 이메일 검증을 가져옵니다
+- **전체 정보**: 검증 절차의 모든 세부 정보를 포함합니다
+- **관련 데이터**: 클라이언트, 프로젝트, 프로젝트 플로우 정보
+- **상세 상태**: 현재 상태, 시도 횟수, 제한, 타임스탬프
+- **설정**: 리디렉션 URL, 웹훅, 보안 설정
+- **다양한 언어**: JavaScript, Python, PHP, Swift 지원
+- **오류 처리**: 시나리오별 상세 오류 응답
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

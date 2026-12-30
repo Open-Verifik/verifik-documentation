@@ -157,7 +157,7 @@ Importez une charge utile CSV, XLSX ou JSONL dans un nouveau `SmartBatch`. Le se
 
 Les lignes acceptées sont enregistrées dans le lot au statut `pending`, tandis que les lignes mal formées sont renvoyées dans `rejectedRows`. Passez `autoStart: true` pour vérifier les autorisations de points de terminaison du compte et démarrer le traitement immédiatement ; sinon, aucune vérification n'est exécutée et aucun crédit n'est dépensé.
 
-### Notes
+### Remarques
 
 - L'analyse de fichier applique `MAX_ROWS` (`20000` par défaut) et génère automatiquement des alias d'en-têtes en camelCase afin que des colonnes comme `Document Number` soient résolues vers `documentNumber`.
 - Pour les classeurs `.xlsx`, transmettez une URL de données en base64 (`data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,<payload>`) avec `format: "xlsx"`.
@@ -181,4 +181,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/smart-batches/from-file
 ```
 
-- Body params: `batchConfiguration`, `name`, `content`, `format`, `autoStart`
+- Paramètres du corps : `batchConfiguration`, `name`, `content`, `format`, `autoStart`

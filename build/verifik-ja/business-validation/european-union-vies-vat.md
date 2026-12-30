@@ -1,13 +1,13 @@
-# European Union — VIES VAT Validation
+# 欧州連合 — VIES VAT 検証
 
-> Validate European Union VAT identification numbers in real time against the official European VAT Information Exchange System (VIES).
+> 欧州の公式な VAT 情報交換システム（VIES）で、欧州連合の VAT 識別番号をリアルタイムに検証します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/business-validation/european-union-vies-vat/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/eu/vat`
 
-Query the official European tax authority registry to confirm the validity and active registration status of an EU VAT identification number.
+欧州税務当局の公式登録簿を照会し、EU の VAT 識別番号の有効性と登録状況を確認します。
 
 ### Headers
 
@@ -21,8 +21,8 @@ Query the official European tax authority registry to confirm the validity and a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `countryCode` | `string` | Yes | — | Two-letter ISO member state country code (e.g., IE, FR, ES, DE, IT, NL, XI). |
-| `vatNumber` | `string` | Yes | — | VAT identification number excluding the country code prefix (e.g., 6388047V). |
+| `countryCode` | `string` | Yes | — | 加盟国の 2 文字の ISO 国コード（例: IE、FR、ES、DE、IT、NL、XI）。 |
+| `vatNumber` | `string` | Yes | — | 国コードの接頭辞を除いた VAT 識別番号（例: 6388047V）。 |
 
 ### Example Query
 
@@ -93,40 +93,40 @@ Query the official European tax authority registry to confirm the validity and a
 }
 ```
 
-The **European Union VIES VAT Validation API** provides real-time verification of value-added tax (VAT) identification numbers for businesses registered across all 27 European Union member states and Northern Ireland (`XI`).
+**欧州連合 VIES VAT 検証 API** は、欧州連合の全 27 加盟国および北アイルランド（`XI`）に登録された企業の付加価値税（VAT）識別番号をリアルタイムで検証します。
 
-By querying the official European VAT Information Exchange System, this endpoint confirms whether a VAT number is legally active, verifies registered trade names, and retrieves standardized corporate addresses to support intra-Community B2B invoicing, Know Your Business (KYB) compliance, and tax fraud prevention.
-
----
-
-## API Reference
-
-### Notes
-
-- **Intra-Community Tax Exemption:** Validating VAT registration through the official European authority is mandatory to apply 0% VAT reverse charges on cross-border transactions between EU member states.
-- **Country Prefix Handling:** Provide `countryCode` as the ISO code (e.g., `IE`) and `vatNumber` without the country prefix (e.g., `6388047V`). The API automatically constructs `fullVatNumber`.
-- **Northern Ireland Protocol:** Businesses in Northern Ireland trading goods under the EU Single Market framework use the special territory code `XI`.
-- **National Data Protections:** In certain member states (such as Germany or Spain), business names and addresses may not be publicly disclosed by the authority unless specific bilateral consent is registered.
+このエンドポイントは、欧州の公式な VAT 情報交換システムを照会して、VAT 番号が法的に有効かどうかを確認し、登録商号を検証し、標準化された企業住所を取得します。EU 域内の B2B 請求、Know Your Business（KYB）コンプライアンス、税務不正の防止に役立ちます。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 注意事項
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **EU 域内の免税:** EU 加盟国間の越境取引に 0% の VAT リバースチャージを適用するには、欧州の公式機関による VAT 登録の検証が必須です。
+- **国の接頭辞の扱い:** `countryCode` は ISO コード（例: `IE`）で、`vatNumber` は国の接頭辞なし（例: `6388047V`）で指定してください。API が `fullVatNumber` を自動的に組み立てます。
+- **北アイルランド議定書:** EU 単一市場の枠組みで商品を取引する北アイルランドの企業は、特別な地域コード `XI` を使用します。
+- **各国のデータ保護:** 一部の加盟国（ドイツやスペインなど）では、特定の二者間の同意が登録されていない限り、当局が企業名や住所を公開しない場合があります。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
+
+| シナリオ | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
-| **Active EU VAT (Ireland)** | `countryCode: "IE"`, `vatNumber: "6388047V"` | `200 OK` — `valid: true`, `businessName: "GOOGLE IRELAND LIMITED"`, `fullVatNumber: "IE6388047V"` |
-| **Active EU VAT (France)** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |
-| **Not Found / Invalid VAT** | `countryCode: "IE"`, `vatNumber: "999999999"` | `404 Not Found` — `code: "NotFound"`, VAT record not found |
-| **Missing / Invalid Parameters** | Omit `countryCode` or `vatNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **有効な EU VAT（アイルランド）** | `countryCode: "IE"`, `vatNumber: "6388047V"` | `200 OK` — `valid: true`, `businessName: "GOOGLE IRELAND LIMITED"`, `fullVatNumber: "IE6388047V"` |
+| **有効な EU VAT（フランス）** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |
+| **見つからない／無効な VAT** | `countryCode: "IE"`, `vatNumber: "999999999"` | `404 Not Found` — `code: "NotFound"`、VAT の記録が見つかりません |
+| **パラメータの不足／無効** | `countryCode` または `vatNumber` を省略 | `409 Conflict` — `code: "MissingParameter"` |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/eu/vat
 ```
 
-- Query params: `countryCode`, `vatNumber`
+- クエリパラメータ: `countryCode`、`vatNumber`

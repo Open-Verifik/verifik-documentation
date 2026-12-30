@@ -137,10 +137,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentNumber: "900123456"` | 情報源が対象を載せると isFictitiousSupplier が true の 200。 |
-| 必須値が無い | Omit every search value | 検索値が無いと 409 MissingParameter。 |
+| 必須値が無い | 検索値をすべて省略 | 検索値が無いと 409 MissingParameter。 |
 | 不明な値 | `documentNumber: "00000000"` | isFictitiousSupplier が false の 200。単に該当なしは HTTP 200 であり 404 ではありません。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -150,4 +150,4 @@
 GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- クエリパラメータ: `documentNumber`、`businessName`、`documentType`

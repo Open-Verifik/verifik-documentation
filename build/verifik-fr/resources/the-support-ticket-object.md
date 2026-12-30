@@ -1,182 +1,182 @@
-# The Support Ticket Object
+# L'objet Ticket de support
 
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/the-support-ticket-object/
-### Overview
+### Présentation
 
-The Support Ticket object represents customer support tickets and their threads for customer support and issue tracking. This object contains all the information needed to manage and track support requests.
+L'objet Ticket de support représente les tickets et leurs fils de discussion pour l'assistance client et le suivi des problèmes. Il contient toutes les informations nécessaires pour gérer et suivre les demandes de support.
 
-### Attributes
+### Attributs
 
 #### `title`
 
-**Type:** String
-**Required:** Yes
+**Type :** String
+**Requis :** Oui
 
-The title or subject of the support ticket.
+Titre ou objet du ticket de support.
 
 #### `description`
 
-**Type:** String
-**Required:** Yes
+**Type :** String
+**Requis :** Oui
 
-Detailed description of the issue or request.
+Description détaillée du problème ou de la demande.
 
 #### `status`
 
-**Type:** String
-**Required:** Yes
+**Type :** String
+**Requis :** Oui
 
-Current status of the support ticket. Can be:
+Statut actuel du ticket. Valeurs possibles :
 
-* `open` - Ticket is open and awaiting response
-* `pending` - Ticket is pending action
-* `in_progress` - Ticket is being worked on
-* `resolved` - Ticket has been resolved
-* `closed` - Ticket is closed
+* `open` - Le ticket est ouvert et attend une réponse
+* `pending` - Le ticket est en attente d'une action
+* `in_progress` - Le ticket est en cours de traitement
+* `resolved` - Le ticket a été résolu
+* `closed` - Le ticket est clos
 
 #### `priority`
 
-**Type:** String
-**Required:** Yes
+**Type :** String
+**Requis :** Oui
 
-Priority level of the ticket. Can be:
+Niveau de priorité du ticket. Valeurs possibles :
 
-* `low` - Low priority
-* `medium` - Medium priority
-* `high` - High priority
-* `urgent` - Urgent priority
+* `low` - Priorité basse
+* `medium` - Priorité moyenne
+* `high` - Priorité élevée
+* `urgent` - Priorité urgente
 
 #### `category`
 
-**Type:** String
-**Required:** Yes
+**Type :** String
+**Requis :** Oui
 
-Category of the support ticket. Can be:
+Catégorie du ticket. Valeurs possibles :
 
-* `technical` - Technical issues
-* `billing` - Billing and payment issues
-* `account` - Account-related issues
-* `feature_request` - Feature requests
-* `general` - General inquiries
+* `technical` - Problèmes techniques
+* `billing` - Problèmes de facturation et de paiement
+* `account` - Problèmes liés au compte
+* `feature_request` - Demandes de fonctionnalités
+* `general` - Questions générales
 
 #### `client`
 
-**Type:** string (reference id)
-**Required:** Yes
+**Type :** string (identifiant de référence)
+**Requis :** Oui
 
-Reference to the client who created the ticket.
+Référence au client qui a créé le ticket.
 
 #### `assignedTo`
 
-**Type:** string (reference id)
-**Required:** No
+**Type :** string (identifiant de référence)
+**Requis :** Non
 
-Reference to the support agent assigned to handle the ticket.
+Référence à l'agent de support chargé du ticket.
 
 #### `threads`
 
-**Type:** Array
-**Required:** No
+**Type :** Array
+**Requis :** Non
 
-Array of message threads in the ticket:
+Tableau des fils de messages du ticket :
 
-* `author` - Author of the message
-* `message` - Message content
-* `timestamp` - When the message was sent
-* `type` - Type of message (user, agent, system)
+* `author` - Auteur du message
+* `message` - Contenu du message
+* `timestamp` - Date d'envoi du message
+* `type` - Type de message (user, agent, system)
 
 #### `attachments`
 
-**Type:** Array
-**Required:** No
+**Type :** Array
+**Requis :** Non
 
-Array of file attachments:
+Tableau des pièces jointes :
 
-* `filename` - Name of the file
-* `url` - URL to access the file
-* `size` - File size in bytes
-* `type` - File type/MIME type
+* `filename` - Nom du fichier
+* `url` - URL d'accès au fichier
+* `size` - Taille du fichier en octets
+* `type` - Type de fichier / type MIME
 
 #### `tags`
 
-**Type:** Array
-**Required:** No
+**Type :** Array
+**Requis :** Non
 
-Array of tags for categorizing and filtering tickets.
+Tableau d'étiquettes pour classer et filtrer les tickets.
 
 #### `resolution`
 
-**Type:** String
-**Required:** No
+**Type :** String
+**Requis :** Non
 
-Resolution details when the ticket is resolved.
+Détails de la résolution une fois le ticket résolu.
 
 #### `createdAt`
 
-**Type:** Date
-**Required:** Yes
+**Type :** Date
+**Requis :** Oui
 
-Timestamp when the support ticket was created.
+Date et heure de création du ticket.
 
 #### `updatedAt`
 
-**Type:** Date
-**Required:** Yes
+**Type :** Date
+**Requis :** Oui
 
-Timestamp when the support ticket was last updated.
+Date et heure de la dernière mise à jour du ticket.
 
 #### `resolvedAt`
 
-**Type:** Date
-**Required:** No
+**Type :** Date
+**Requis :** Non
 
-Timestamp when the ticket was resolved.
+Date et heure de résolution du ticket.
 
 #### `slaAnchorAt`
 
-**Type:** Date
-**Required:** No
+**Type :** Date
+**Requis :** Non
 
-The timestamp when the Service Level Agreement (ANS / SLA) clock starts. For client-initiated tickets, this defaults to `createdAt`. For staff-initiated tickets (outbound messages from Verifik or Pam AI), this remains `null` until the client sends their first reply.
+Horodatage du début du décompte de l'accord de niveau de service (ANS / SLA). Pour les tickets ouverts par le client, la valeur par défaut est `createdAt`. Pour les tickets ouverts par l'équipe (messages sortants de Verifik ou de Pam AI), la valeur reste `null` jusqu'à la première réponse du client.
 
 #### `firstResponseDueAt`
 
-**Type:** Date
-**Required:** No
+**Type :** Date
+**Requis :** Non
 
-The target deadline for the first staff response. Computed according to ticket priority and business hours schedule (or continuous on-call clock for Critical tickets).
+Échéance visée pour la première réponse de l'équipe. Calculée selon la priorité du ticket et les horaires ouvrés (ou en continu pour les tickets critiques).
 
 #### `resolutionDueAt`
 
-**Type:** Date
-**Required:** No
+**Type :** Date
+**Requis :** Non
 
-The target deadline for ticket resolution.
+Échéance visée pour la résolution du ticket.
 
 #### `firstRespondedAt`
 
-**Type:** Date
-**Required:** No
+**Type :** Date
+**Requis :** Non
 
-The timestamp when the first qualifying staff response was sent to the client.
+Date et heure d'envoi au client de la première réponse éligible de l'équipe.
 
 #### `slaBreached`
 
-**Type:** Boolean
-**Required:** No
-**Default:** `false`
+**Type :** Boolean
+**Requis :** Non
+**Par défaut :** `false`
 
-Indicates whether either the first response deadline or the resolution deadline was missed.
+Indique si l'échéance de première réponse ou de résolution a été dépassée.
 
 #### `slaContinuous`
 
-**Type:** Boolean
-**Required:** No
-**Default:** `false`
+**Type :** Boolean
+**Requis :** Non
+**Par défaut :** `false`
 
-Indicates whether the SLA clock runs 24/7 continuously (e.g. for Critical priority or Enterprise Premium Support contracts) rather than pausing outside business hours.
+Indique si le décompte du SLA est continu 24h/24 et 7j/7 (p. ex. priorité critique ou contrat Enterprise Premium Support) au lieu d'être suspendu hors des horaires ouvrés.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {

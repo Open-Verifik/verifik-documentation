@@ -1,13 +1,16 @@
-# Retrieve a Collection
+# 컬렉션 조회
 
-> Fetch a collection generated using its specific _id, not to be confused with the code parameter.
+> 생성된 컬렉션을 해당 _id로 조회합니다. code 매개변수와 혼동하지 마세요.
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-a-collection/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Fetch a collection using its unique _id. Do not confuse this with the collection code (UUID) used in some other APIs.
+고유한 MongoDB _id로 얼굴 인식 컬렉션 하나를 조회합니다(UUID인 code 매개변수가 아님).
+
+- 무료 읽기 호출(0 크레딧)
+- _id 사용(UUID 코드 아님)
 
 ### Headers
 
@@ -20,19 +23,21 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique identifier of the collection (_id in responses) |
+| `id` | `string` | Yes | — | 컬렉션의 고유 식별자입니다(응답의 `_id`이며 `code`가 아님). Example: `65b9592267cc4f096dbe743d`. |
 
 ### Example Path Parameters
 
 ```json
 {
-  "id": "id_123456"
+  "id": "65b9592267cc4f096dbe743d"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+data에 담긴 단일 컬렉션 객체입니다.
 
 ```json
 {
@@ -51,7 +56,7 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
@@ -60,7 +65,7 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -69,25 +74,18 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 400
+## 참고
 
-```json
-{
-  "error": "Invalid request"
-}
-```
-
-### Notes
-
-- **`id` vs `code`**: This route uses the `_id` from the collection document, not the `code` field.
-- **Single object**: The response wraps one collection in `data`.
+- **`id`와 `code`의 차이**: 이 경로는 `code` 필드가 아니라 컬렉션 문서의 `_id`를 사용합니다.
+- **단일 객체**: 응답은 컬렉션 하나를 `data`에 담아 반환합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Path params: `id`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수 `_id`).

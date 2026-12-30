@@ -131,10 +131,10 @@ plate, 식별 필드, revision, technicalSheet를 기대합니다. 알 수 없�
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `plate: "ABC1234"` | 식별, revision, technicalSheet가 있는 200. |
-| 필수 값 누락 | Omit `plate` | 409 MissingParameter. |
+| 필수 값 누락 | `plate` 생략 | 409 MissingParameter. |
 | 알 수 없는 값 | `plate: "ZZZ0000"` | 번호판을 모르면 404 NotFound. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
@@ -144,4 +144,4 @@ plate, 식별 필드, revision, technicalSheet를 기대합니다. 알 수 없�
 GET https://api.verifik.co/v3/ec/vehiculo/placa
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

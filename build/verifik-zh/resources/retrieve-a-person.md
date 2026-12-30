@@ -1,13 +1,16 @@
-# Retrieve a Person
+# 获取人员
 
-> Retrieve a specific person record using its unique identifier
+> 使用唯一标识符获取特定的人员记录
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-a-person/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/persons/{id}`
 
-Returns one person by MongoDB _id (the {id} path segment).
+通过 MongoDB _id 获取单条已注册的人员记录，包括集合、备注、状态和注册元数据。
+
+- 免费读取调用（0 额度）
+- 租户级别
 
 ### Headers
 
@@ -20,23 +23,25 @@ Returns one person by MongoDB _id (the {id} path segment).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Person ID in the URL path (/persons/{id}). |
+| `id` | `string` | Yes | — | 人员的 MongoDB `_id`。 Example: `person_123456789`. |
 
 ### Example Path Parameters
 
 ```json
 {
-  "id": "id_123456"
+  "id": "person_123456789"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+已注册的人员对象。
 
 ```json
 {
-  "id": "…",
+  "id": "PR2K9",
   "data": {
     "_id": "person_123456789",
     "name": "John Doe",
@@ -47,49 +52,23 @@ Returns one person by MongoDB _id (the {id} path segment).
       "day": 15
     },
     "nationality": "US",
-    "images": [
-      "<base64>",
-      "<base64>"
-    ],
     "collections": [
       "collection_123456789"
     ],
     "notes": "VIP customer",
     "client": "client_123456789",
     "status": "active",
-    "faceEncodings": [
-      "…",
-      "…"
-    ],
     "createdAt": "2024-01-15T10:30:00.000Z",
     "updatedAt": "2024-01-15T10:30:00.000Z"
   },
   "signature": {
     "message": "Certified by Verifik.co",
-    "dateTime": "…"
+    "dateTime": "December 9, 2026 3:00 PM"
   }
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -98,27 +77,27 @@ Returns one person by MongoDB _id (the {id} path segment).
 }
 ```
 
-#### 409
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "Validation message or missing parameter",
-  "code": "MissingParameter"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Notes
+## 说明
 
-- `{id}` is the person’s `_id` returned from create or list endpoints.
-- Successful payloads follow [The Person Object](/resources/the-person-object); `faceEncodings` and other fields depend on enrollment and API version.
-- **404** indicates no person exists for that ID (or it is outside your client scope).
+- `{id}` 是由创建、查找或列表接口返回的人员 `_id`。
+- 所有字段请参阅 [Person 对象](/verifik-zh/resources/the-person-object)。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Path params: `id`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。

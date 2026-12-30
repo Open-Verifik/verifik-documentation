@@ -121,10 +121,10 @@ A consulta de **idoneidade de advogado** lê o certificado da ordem panamenha pe
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `idoneidad: "12345"` | 200 com o registro do advogado. |
-| Valor obrigatório ausente | Omit `idoneidad` and `licenseNumber` | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita `idoneidad` e `licenseNumber` | 409 MissingParameter. |
 | Valor desconhecido | `idoneidad: "999999"` | 404 NotFound se o número for desconhecido. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -134,4 +134,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pa/lawyer/idoneidad
 ```
 
-- Query params: `idoneidad`, `issueDate`
+- Parâmetros de consulta: `idoneidad`, `issueDate`

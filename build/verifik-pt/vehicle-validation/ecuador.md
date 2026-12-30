@@ -134,4 +134,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/ec/vehiculo/placa/multas
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

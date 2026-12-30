@@ -94,4 +94,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/foreigner-id/pep
 ```
 
-- Query params: `documentNumber`, `expeditionDate`
+- Paramètres de requête : `documentNumber`, `expeditionDate`

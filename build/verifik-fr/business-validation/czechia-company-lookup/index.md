@@ -148,4 +148,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cz/company
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Paramètres de requête : `documentNumber`, `documentType`

@@ -124,10 +124,10 @@ A consulta de **licença JTIA** lê a idoneidade de engenheiros, arquitetos e t�
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentNumber: "8-224-2444"` | 200 com a cédula normalizada e a licença. |
-| Valor obrigatório ausente | Omit cédula, license, and name | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita cédula, licença e nome | 409 MissingParameter. |
 | Valor desconhecido | `documentNumber: "1-1-1"` | 409 se a cédula não se normalizar, ou 404 se a JTIA não tiver linha. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -137,4 +137,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pa/professional/jtia
 ```
 
-- Query params: `documentNumber`, `licenseNumber`, `fullName`
+- Parâmetros de consulta: `documentNumber`, `licenseNumber`, `fullName`

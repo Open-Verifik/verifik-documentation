@@ -157,7 +157,7 @@ Pour la liste complète des **types de documents** pris en charge ainsi que de l
 - **Atténuation des risques :** réduisez les pénalités liées aux règles commerciales américaines et internationales.
 - **KYC et LCB-FT :** renforcez le filtrage clients dans la banque, l'assurance et l'immobilier.
 
-### Notes
+### Remarques
 
 - Les réponses incluent `foundInOFAC` et, le cas échéant, des métadonnées détaillées de l'OFAC telles que `fullLink` pour la fiche SDN.
 
@@ -169,4 +169,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ofac
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- Paramètres de requête : `documentType`, `documentNumber`, `fullName`

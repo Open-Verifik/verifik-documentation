@@ -134,10 +134,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentNumber: "900673447"` | 命中为 200 且 found 为 true。 |
-| 缺少必填值 | Omit number and name | 没有检索值时为 409。 |
+| 缺少必填值 | 省略号码和姓名 | 没有检索值时为 409。 |
 | 未知的值 | `documentNumber: "800000111"` | 单纯未命中为 200 且 found 为 false。不是 404。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -147,4 +147,4 @@
 GET https://api.verifik.co/v2/co/supersociedades/siis
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- 查询参数：`documentNumber`、`businessName`、`documentType`

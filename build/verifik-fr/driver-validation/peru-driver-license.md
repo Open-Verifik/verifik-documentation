@@ -96,7 +96,7 @@ Consulte un permis de conduire péruvien par DNI (catégorie, statut, expiration
 }
 ```
 
-### Notes
+### Remarques
 
 - Seul `documentType=DNI` est pris en charge.
 - `hasProcedureInProgress` vaut `true` si `hasProcedureInProgressA` ou `hasProcedureInProgressB` indique une démarche de permis en cours.
@@ -110,4 +110,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/driver-license
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

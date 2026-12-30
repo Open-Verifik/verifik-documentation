@@ -81,4 +81,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/sigep/name
 ```
 
-- Query params: `fullName`
+- Paramètres de requête : `fullName`

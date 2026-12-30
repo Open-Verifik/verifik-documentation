@@ -1,13 +1,13 @@
-# Colombia — ADRES (BDUA affiliation)
+# コロンビア — ADRES（BDUA 加入状況）
 
-> Query Colombian ADRES / BDUA health affiliation status via GET /v2/co/adres.
+> GET /v2/co/adres で、コロンビアの ADRES / BDUA の健康保険加入状況を照会します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/legal/colombia-adres/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/adres`
 
-This endpoint is GET-only (query parameters).
+このエンドポイントは GET 専用です（クエリパラメータ）。
 
 ### Headers
 
@@ -20,8 +20,8 @@ This endpoint is GET-only (query parameters).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, PA, PE, PEP, PPT. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | CC、CE、PA、PE、PEP、PPT のいずれか。 |
+| `documentNumber` | `string` | Yes | — | スペースや記号を含まない書類番号。 Example: `123456789`. |
 
 ### Example Query
 
@@ -86,29 +86,29 @@ This endpoint is GET-only (query parameters).
 }
 ```
 
-Verifik queries **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** affiliation status using **`documentType`** and **`documentNumber`**.
+Verifik は、**`documentType`** と **`documentNumber`** を使って **ADRES**（*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*）/ **BDUA** の加入状況を照会します。
 
-Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
+ADRES/BDUA の **EPS 加入状況**、**制度区分**、**ステータス**が必要な場合に使用します。より広範な RUAF/SISPRO の社会保障データ（EPS、ARL、年金、cajas、cesantías）を返し、書類の発行日 **`date`** が必要な [`GET /v2/co/afiliaciones`](/verifik-ja/legal/verify-colombian-affiliations) とは**異なります**。
 
-## What this API returns
+## この API が返す内容
 
-- **Identity** fields when present (`firstName`, `lastName`, `fullName`, `arrayName`, document type/number)
-- **Location** (`department`, `municipality`) when returned by the source
-- **`affiliations`** — array of affiliation rows with `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
-- A **signed** Verifik response
+- **本人情報**フィールド（存在する場合: `firstName`、`lastName`、`fullName`、`arrayName`、書類の種類・番号）
+- ソースから返された場合の**所在地**（`department`、`municipality`）
+- **`affiliations`** — `status`、`entity`（EPS）、`regime`、`effectiveDate`、`endDate`、`affiliationType` を含む加入行の配列
+- **署名付き**の Verifik レスポンス
 
-## Notes
+## 注意事項
 
-- **`affiliations`** may be empty or contain inactive historical rows depending on the source.
-- Treat responses as **sensitive personal / health data**; comply with Colombian privacy rules.
-- For the multi-block RUAF/SISPRO product (EPS + ARL + pension + …), use [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations) instead.
+- ソースによっては、**`affiliations`** が空の場合や、無効な過去の行を含む場合があります。
+- レスポンスは**機微な個人・健康データ**として扱い、コロンビアのプライバシー規則を遵守してください。
+- 複数ブロックの RUAF/SISPRO 製品（EPS + ARL + 年金 + …）が必要な場合は、代わりに [`GET /v2/co/afiliaciones`](/verifik-ja/legal/verify-colombian-affiliations) を使用してください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/adres
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

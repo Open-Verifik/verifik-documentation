@@ -103,7 +103,7 @@
 - **제재 프로그램:** 컴플라이언스 프로그램이 비자 금지를 인용할 때 결과를 사용합니다.
 - **기록:** 인증된 응답을 다른 스크리닝 결과와 함께 보관합니다.
 
-### Notes
+### 참고 사항
 
 - `fullName` 또는 `documentNumber`를 보내십시오. 하나 이상은 필수입니다. 둘 다 없으면 API는 HTTP 409, 코드 `MissingParameter`, 메시지 `Either fullName or documentNumber must be provided`를 반환합니다.
 - `foundInEuTravelBans`는 이 목록의 기록과 일치하면 `true`이고, 그렇지 않으면 `false`입니다. 불일치이면 `details`는 빈 객체입니다.
@@ -120,4 +120,4 @@
 GET https://api.verifik.co/v2/eu-travel-bans
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 쿼리 매개변수: `fullName`, `documentNumber`

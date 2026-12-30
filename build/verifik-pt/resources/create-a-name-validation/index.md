@@ -1,6 +1,6 @@
-# Create a Name Validation
+# Criar uma validação de nome
 
-> Perform name validation by comparing names extracted from documents with official government records
+> Valide nomes comparando os extraídos dos documentos com registros oficiais do governo
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/create-a-name-validation/
 
 ### Endpoint
@@ -20,7 +20,7 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Parâmetro de caminho com o id único. |
 
 ### Example Path Parameters
 
@@ -95,12 +95,12 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 Name validation is currently supported for the following regions and document types:
 
-| Region       | Document Type | Description                  |
+| Região       | Tipo de documento | Descrição                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Diplomatic ID Card |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **Panamá**   | `CCPA`        | Documento nacional de identidade do Panamá      |
+| **Colômbia** | `CC`          | Documento nacional de identidade da Colômbia   |
+| **Colômbia** | `DRCC`        | Colombian Diplomatic ID Card |
+| **Chile**    | `CL`          | Documento nacional de identidade do Chile     |
 
 > **INFO**
 **Note**: Support for additional regions and document types may be available. Contact your account manager for the most up-to-date list of supported countries and document types.
@@ -113,4 +113,4 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

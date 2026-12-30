@@ -117,4 +117,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

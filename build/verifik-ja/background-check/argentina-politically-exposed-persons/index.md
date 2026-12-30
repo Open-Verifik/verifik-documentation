@@ -1,13 +1,13 @@
-# Argentina — Politically Exposed Persons (PEP / UIF Res. 35/2023)
+# アルゼンチン — 重要な公的地位を有する者（PEP / UIF Res. 35/2023）
 
-> Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback.
+> UIF 決議 35/2023、Decreto 823/2021、国家行政機関に基づく公式の PEP 登録簿で、アルゼンチン国民（DNI、CUIT、CUIL）と氏名を照合します。退任後 2 年間の遡及期間が適用されます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/argentina-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ar/politically-exposed-persons`
 
-Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback.
+UIF 決議 35/2023、Decreto 823/2021、国家行政機関に基づく公式の PEP 登録簿で、アルゼンチン国民（DNI、CUIT、CUIL）と氏名を照合します。退任後 2 年間の遡及期間が適用されます。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Conditional | — | Argentine DNI, CUIT, or CUIL (e.g. 12063372 or 22195694). Required if fullName is omitted. |
-| `dni` | `string` | Conditional | — | Alias for documentNumber. |
-| `documentType` | `string` | No | — | Document type: DNI (default), CUIT, or CUIL. |
-| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if document number is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to true. |
+| `documentNumber` | `string` | Conditional | — | アルゼンチンの DNI、CUIT、CUIL（例: 12063372 または 22195694）。fullName を省略する場合は必須です。 |
+| `dni` | `string` | Conditional | — | documentNumber のエイリアス。 |
+| `documentType` | `string` | No | — | 書類の種類: DNI（デフォルト）、CUIT、CUIL。 |
+| `fullName` | `string` | Conditional | — | 照合する個人の正式な氏名。書類番号を省略する場合は必須です。 |
+| `includeFormer` | `boolean` | No | `s` | 法定の 2 年間の遡及期間内にある元 PEP（*ex-PEP*）を含めます。デフォルトは true です。 |
 
 ### Example Query
 
@@ -115,28 +115,28 @@ Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP 
 }
 ```
 
-Screen Argentine citizens by **DNI, CUIT, or CUIL (`documentNumber`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering and terrorism financing prevention (AML/CFT) under:
+マネーロンダリング・テロ資金供与対策（AML/CFT）のため、**DNI、CUIT、CUIL（`documentNumber`）** または**正式な氏名（`fullName`）** で、アルゼンチン国民を重要な公的地位を有する者（PEP）の統合公式登録簿と照合します。根拠となる規定は次のとおりです。
 
 - **Resolución UIF N° 35/2023** (*Nómina de Personas Expuestas Políticamente de la Unidad de Información Financiera*)
 - **Decreto N° 823/2021** (Régimen de Integridad y Transparencia de la Administración Pública Nacional)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+- 必須の**退任後 2 年間の遡及期間**（公職終了後の *período de carencia*）。
 
 ---
 
-## API Reference
+## API リファレンス
 
-### Notes
+### 注意事項
 
-- Regulatory screening for financial institutions, fintechs, exchange houses, insurance companies, and entities supervised by UIF Argentina.
-- When `includeFormer=true`, former public officials within the 2-year statutory lookback window are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test DNIs include `12063372` (President of Argentina), `22195694` (Minister of Economy), and `35123456` (Clean / Non-PEP).
+- 金融機関、フィンテック、両替商、保険会社、および UIF Argentina の監督下にある事業体向けの規制対応スクリーニング。
+- `includeFormer=true` の場合、法定の 2 年間の遡及期間内にある元公職者は `isFormerPep: true` および `isPep: true` として返されます。
+- サンドボックスモードのテスト用 DNI には、`12063372`（アルゼンチン大統領）、`22195694`（経済大臣）、`35123456`（該当なし／非 PEP）があります。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/ar/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`
+- クエリパラメータ: `documentNumber`、`dni`、`documentType`、`fullName`、`includeFormer`

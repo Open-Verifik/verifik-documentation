@@ -1,37 +1,37 @@
 # Verifik for Enterprises HUB
 
-> 組織向けVerifik for Enterprises Hubプログラム
+> 組織向け Verifik Enterprises Hub プログラム
 > Canonical docs: https://docs.verifik.co/verifik-ja/verifik-for-enterprises-hub/
 
-## **Terms and Conditions**
+## **利用規約**
 
-1. Organization must communicate to Verifik the reason for joining the program and the use case that it intends to solve with our solution.
-2. Organization must not have been subscribed to a paid Verifik plan from within 31 days of applying to the Verifik for Enterprises Hub, to the day the benefit is requested.
-3. Every organization is subject to a credit allocation scheme of the plans, in the following order: **Idea**, **Growth** and **Scale**.
-4. To start the program, the organization will have to sign a linking agreement and will have **6 months to obtain a total of $1,000 USD** in cumulative credits. Credits will be awarded first for $200, followed by $300 and finally $500.
-5. After 2 months from the acceptance date, if the organization has not consumed any of the services, the program will be terminated.
-6. Credits can be applied towards Liveness Detection dependent Services: **smartACCESS, smartENROLL, smartLINK.**
+1. 組織は、プログラムに参加する理由と、当社のソリューションで解決したいユースケースを Verifik に伝える必要があります。
+2. 組織は、Verifik for Enterprises Hub への申請前 31 日から特典を申請する日までの間に、Verifik の有料プランに加入していないことが条件です。
+3. すべての組織には、プランごとのクレジット割り当てが **Idea**、**Growth**、**Scale** の順に適用されます。
+4. プログラムを開始するには、組織は参加契約に署名する必要があります。その後 **6 か月以内に累計 $1,000 USD** 分のクレジットを獲得できます。クレジットは最初に $200、次に $300、最後に $500 の順に付与されます。
+5. 承認日から 2 か月が経過しても組織がサービスをまったく利用していない場合、プログラムは終了します。
+6. クレジットは、ライブネス検出を利用する次のサービスに充当できます: **smartACCESS、smartENROLL、smartLINK。**
 
-Verifik accepts all types of organizations including those that have IPO'd or been acquired, educational institutions, government entities, nonprofits, personal blogs or content, dev shops, consultancies, or agencies, cryptocurrency mining company or a company distributing tokens. ‍Acceptance into this program is at the discretion of Verifik.
+Verifik は、上場済みまたは買収された企業、教育機関、政府機関、非営利団体、個人のブログやコンテンツ、開発会社、コンサルティング会社や代理店、暗号資産マイニング企業、トークンを配布する企業など、あらゆる種類の組織を受け入れています。プログラムへの受け入れは Verifik の裁量によります。
 
-### **FAQs**
+### **よくある質問**
 
-#### **What are the eligibility criteria to apply for Verifik for Enterprises Hub?**
+#### **Verifik for Enterprises Hub に申請するための資格要件は何ですか？**
 
-Our eligibility criteria are:
+資格要件は次のとおりです。
 
-* Your enterprise must be a new client of Verifik
-* You must be engaged in development of a software-based product or service that will form a core piece of your current or intended business
-* Your enterprise can be a public or private entity, for-profit or non-profit business.
+* Verifik の新規顧客であること
+* 現在または将来の事業の中核となる、ソフトウェアベースの製品またはサービスを開発していること
+* 公的機関・民間企業、営利・非営利は問いません。
 
-#### **How long does it take for my application to be reviewed?**
+#### **申請の審査にはどのくらいかかりますか？**
 
-Our typical turnaround time is 5-7 business days. In exceptional cases, where additional review is needed, this may exceed 7 business days. Please use the email associated with the submitted application to look for updated emails.
+通常は 5～7 営業日です。追加の審査が必要な例外的なケースでは、7 営業日を超えることがあります。最新情報は、申請時に登録したメールアドレスでご確認ください。
 
-#### **How many companies are allowed into the Program?**
+#### **プログラムには何社まで参加できますか？**
 
-Our objective is to accept 50 companies per year
+年間 50 社の受け入れを目標としています
 
-#### **Is my organization able to use the credits for something else but Liveness Detection Solutions?**
+#### **ライブネス検知ソリューション以外にもクレジットを使用できますか？**
 
-The Verifik platform allows customers to use the credits on any of the services, however, due to the nature of this program 90% of the credits will be limited to **smartACCESS, smartENROLL, smartLINK**.
+Verifik プラットフォームでは、クレジットをどのサービスにも使用できます。ただし、このプログラムの性質上、クレジットの 90% は **smartACCESS、smartENROLL、smartLINK** に限定されます。

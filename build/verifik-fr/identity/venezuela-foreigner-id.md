@@ -108,7 +108,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ét
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentNumber` est requis. Les points et espaces sont retirés. N'envoyez pas `documentType`.
 - La réponse inclut les champs de nom (`arrayName`, `firstName`, `lastName`, `fullName`).
@@ -154,4 +154,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ve/foreigner-id
 ```
 
-- Query params: `documentNumber`
+- Paramètres de requête : `documentNumber`

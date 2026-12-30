@@ -1,13 +1,13 @@
-# Colombia — RUI Classification
+# Colombie — Classification RUI
 
-> Query DNP Ventanilla Social Registro Universal de Ingresos (RUI) classification via GET /v2/co/rui.
+> Consultez la classification du Registro Universal de Ingresos (RUI) de la DNP Ventanilla Social via GET /v2/co/rui.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/colombia-rui/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/rui`
 
-This endpoint is GET-only (query parameters). POST is also accepted with the same body fields.
+Cet endpoint fonctionne en GET (paramètres de requête). POST est également accepté avec les mêmes champs dans le corps.
 
 ### Headers
 
@@ -20,8 +20,8 @@ This endpoint is GET-only (query parameters). POST is also accepted with the sam
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, TI, PPT, PEP, RC. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation (5–15 characters). Example: `10000001`. |
+| `documentType` | `string` | Yes | — | Une valeur parmi CC, CE, TI, PPT, PEP, RC. |
+| `documentNumber` | `string` | Yes | — | Numéro du document sans espaces ni ponctuation (5 à 15 caractères). Example: `10000001`. |
 
 ### Example Query
 
@@ -76,24 +76,24 @@ This endpoint is GET-only (query parameters). POST is also accepted with the sam
 }
 ```
 
-Verifik queries the **Registro Universal de Ingresos (RUI)** via **DNP Ventanilla Social** using **`documentType`** and **`documentNumber`**.
+Verifik consulte le **Registro Universal de Ingresos (RUI)** via la **DNP Ventanilla Social** à l'aide de **`documentType`** et **`documentNumber`**.
 
-> **INFO: Replaces SISBEN**
-This product replaces the retired SISBEN lookup (`GET /v2/co/sisben`). Use **`GET /v2/co/rui`** for current income-group classification from Ventanilla Social.
+> **INFO: Remplace le SISBEN**
+Ce produit remplace l'ancienne consultation SISBEN, désormais retirée (`GET /v2/co/sisben`). Utilisez **`GET /v2/co/rui`** pour obtenir la classification actuelle par groupe de revenus de la Ventanilla Social.
 
-## What this API returns
+## Ce que renvoie cette API
 
-- **`grupoIngresos`** — income-group description when returned by the source
-- **`grupRui`** / **`nivelRui`** — RUI group letter and classification level (for example `A` / `A01`)
-- **Location** — `municipio`, `departamento`, `codMpio`
-- **Person fields** — `nombre`, `sexo`, `edad` when present
-- Document identifiers (`documentType`, `documentNumber`) and a **signed** Verifik response
+- **`grupoIngresos`** — description du groupe de revenus lorsqu'elle est renvoyée par la source
+- **`grupRui`** / **`nivelRui`** — lettre du groupe RUI et niveau de classification (par exemple `A` / `A01`)
+- **Localisation** — `municipio`, `departamento`, `codMpio`
+- **Champs de la personne** — `nombre`, `sexo`, `edad` lorsqu'ils sont présents
+- Identifiants du document (`documentType`, `documentNumber`) et une réponse Verifik **signée**
 
-## Notes
+## Remarques
 
-- **Sandbox**: use document numbers **`10000001`–`10000010`** (and standard sandbox error fixtures) to exercise classification responses without calling the live source.
-- Treat responses as **sensitive personal data**; comply with Colombian privacy rules.
-- Field presence can vary by source availability; always handle nulls for optional person/location fields.
+- **Sandbox** : utilisez les numéros de document **`10000001`–`10000010`** (et les cas d'erreur sandbox standard) pour tester les réponses de classification sans interroger la source réelle.
+- Traitez les réponses comme des **données personnelles sensibles** et respectez la réglementation colombienne sur la protection des données.
+- La présence des champs peut varier selon la disponibilité de la source ; gérez toujours les valeurs nulles pour les champs facultatifs de personne et de localisation.
 
 Référence Markdown en texte brut
 
@@ -103,4 +103,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/rui
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

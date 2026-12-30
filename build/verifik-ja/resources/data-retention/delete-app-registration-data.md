@@ -1,13 +1,13 @@
-# Delete Enrollee Data (Right to Erasure)
+# 登録者データを削除する（消去権）
 
-> Permanently erase all KYC images, selfies, and PII for an enrollee in compliance with GDPR and Habeas Data
+> GDPR と Habeas Data に準拠して、登録者のすべての KYC 画像、自撮り、個人情報を完全に消去します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/data-retention/delete-app-registration-data/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/app-registrations/{id}/data`
 
-Executes a Right to Erasure (GDPR / Ley 1581) request for a single enrollment registration. All associated document images, facial selfies, and personal data (names, dates, document numbers, raw and encrypted OCR) are permanently purged across DigitalOcean Spaces and MongoDB.
+1 件の登録に対して消去権（GDPR / Ley 1581）のリクエストを実行します。関連するすべての書類画像、顔の自撮り、個人データ（氏名、日付、書類番号、生および暗号化された OCR）が、DigitalOcean Spaces と MongoDB から完全に削除されます。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Executes a Right to Erasure (GDPR / Ley 1581) request for a single enrollment re
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the app registration record |
+| `id` | `string` | Yes | — | アプリ登録レコードの一意の識別子 |
 
 ### Example Path Parameters
 
@@ -69,10 +69,10 @@ Executes a Right to Erasure (GDPR / Ley 1581) request for a single enrollment re
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v2/app-registrations/{id}/data
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

@@ -1,108 +1,145 @@
-# The Project Flow Object
+# Project Flow オブジェクト
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/project-flows/the-project-flow-object/
-### Overview
+### 概要
 
-The Project Flow object represents flow configurations for projects in Verifik. Project Flows define various data points that Verifik will use to perform validations using passwordless and liveness detection technologies.
+Project Flow オブジェクトは、Verifik におけるプロジェクトのフロー設定を表します。プロジェクトフローは、Verifik がパスワードレス認証とライブネス検知の技術を使って検証を行う際に使用する、さまざまなデータ項目を定義します。
 
-### Attributes
+### 属性
 
 #### `project`
-**Type:** string (reference id)
-**Required:** Yes
+**型:** string（参照 ID）
+**必須:** はい
 
-The project is the `_id` generated when creating a project correctly.
+project は、プロジェクトが正しく作成されたときに生成される `_id` です。
 
 #### `type`
-**Type:** String
-**Required:** Yes
+**型:** String
+**必須:** はい
 
-The type determines what type of service you want to generate in this project flow. Can be:
-* `"login"` - For existing users to access your system
-* `"onboarding"` - For new users to enroll and create accounts
+タイプは、このプロジェクトフローで生成するサービスの種類を決定します。次のいずれかです。
+* `"login"` - 既存ユーザーがシステムにアクセスするためのもの
+* `"onboarding"` - 新規ユーザーが登録してアカウントを作成するためのもの
 
 #### `status`
-**Type:** String
-**Required:** Yes
+**型:** String
+**必須:** はい
 
-The current status of the project flow. Can be:
-* `"draft"` - Project flow is in draft mode
-* `"active"` - Project flow is active and can be used
-* `"paused"` - Project flow is paused
+プロジェクトフローの現在のステータス。次のいずれかです。
+* `"draft"` - プロジェクトフローが下書き状態
+* `"active"` - プロジェクトフローが有効で、使用可能
+* `"paused"` - プロジェクトフローが一時停止中
 
-Only "active" projects can be used.
+使用できるのは "active" のプロジェクトのみです。
 
 #### `version`
-**Type:** Number
-**Required:** No
+**型:** Number
+**必須:** いいえ
 
-Version number of the project flow. Defaults to 1.
+プロジェクトフローのバージョン番号。デフォルトは 1 です。
 
 #### `name`
-**Type:** String
-**Required:** Yes
+**型:** String
+**必須:** はい
 
-Name of the project flow for identification purposes.
+識別に使用するプロジェクトフローの名前。
 
 #### `description`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-Description of the project flow and its purpose.
+プロジェクトフローとその目的の説明。
 
 #### `configuration`
-**Type:** Object
-**Required:** Yes
+**型:** Object
+**必須:** はい
 
-Configuration object containing flow-specific settings:
-* `emailVerification` - Email verification settings
-* `phoneVerification` - Phone verification settings
-* `biometricVerification` - Biometric verification settings
-* `documentVerification` - Document verification settings
-* `securityThresholds` - Security threshold settings
-* `searchModes` - Search mode configurations
+フロー固有の設定を含む構成オブジェクト:
+* `emailVerification` - メール検証の設定
+* `phoneVerification` - 電話番号検証の設定
+* `biometricVerification` - 生体認証の設定
+* `documentVerification` - 書類検証の設定
+* `securityThresholds` - セキュリティしきい値の設定
+* `searchModes` - 検索モードの設定
 
 #### `steps`
-**Type:** Array
-**Required:** Yes
+**型:** Array
+**必須:** はい
 
-Array of steps that define the flow sequence:
-* `stepType` - Type of step (e.g., "email", "phone", "biometric", "document")
-* `order` - Order of the step in the flow
-* `required` - Whether the step is required
-* `config` - Step-specific configuration
+フローの順序を定義するステップの配列:
+* `stepType` - ステップの種類（例: "email"、"phone"、"biometric"、"document"）
+* `order` - フロー内でのステップの順序
+* `required` - ステップが必須かどうか
+* `config` - ステップ固有の設定
 
 #### `client`
-**Type:** string (reference id)
-**Required:** Yes
+**型:** string（参照 ID）
+**必須:** はい
 
-Reference to the client who owns this project flow.
+このプロジェクトフローを所有するクライアントへの参照。
 
 #### `createdAt`
-**Type:** Date
-**Required:** Yes
+**型:** Date
+**必須:** はい
 
-Timestamp when the project flow was created.
+プロジェクトフローの作成日時。
 
 #### `updatedAt`
-**Type:** Date
-**Required:** Yes
+**型:** Date
+**必須:** はい
 
-Timestamp when the project flow was last updated.
+プロジェクトフローの最終更新日時。
+
+#### `documents`
+**型:** Object
+**必須:** いいえ
+
+書類の撮影と検証の設定。`attemptLimit`、`verificationMethods`、`documentTypes`、`informationVerification`、`criminalHistoryVerification`、`screening`、`colombianBarcodeValidation`、**`documentLiveness`**（`{ enabled, validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, validateDigitalManipulation, screenReplayCalibration, printedCopyCalibration, portraitSubstitutionCalibration, digitalManipulationCalibration, includeForensicReport, saveImage }`）を含みます。
+
+#### `liveness`
+**型:** Object
+**必須:** いいえ
+
+生体ライブネスの設定: `attemptLimit`（`1`～`5`）、`minScore`（`0.52`～`0.9`）、`searchMinScore`（`0.7`～`0.95`）、`searchMode`（`"FAST" | "ACCURATE"`）、**`kycType`**（標準の生体認証 KYC と統合版の HumanID 生体キャプチャのどちらを使うかを制御）。
+
+#### `humanAuthn`
+**型:** Object
+**必須:** いいえ
+
+SmartEnroll フローに統合された **HumanID（HumanAuthn）** 設定:
+* `enabled`（`Boolean`）— オンボーディング完了時のゼロ知識 HumanID 認証情報の発行を有効にします。
+* `mode`（`String`）— 認証情報のモード（例: `"human_id"`、`"zk_face_proof"`）。
+* `outputFormat`（`String`）— 出力形式（例: `"qr_code"`、`"raw"`）。
+* `tolerance`（`String`）— 生体情報による復号の許容度（`"REGULAR"`、`"SOFT"`、`"HARD"`）。
+* `publicDataKeys`（`String[]`） — HumanID アーティファクトに公開メタデータとして埋め込まれる、機微でないフィールド。
+* `livenessAtCreation`（`Boolean`） — HumanID クレデンシャルの生成前に生体ライブネスを必須にします。
+
+#### `storage`
+**型:** Object
+**必須:** いいえ
+
+生成された HumanID クレデンシャルの保存先:
+* `provider`（`"ipfs" | "cloud" | "none"`） — 暗号化された証明を IPFS（`"ipfs"`）または Verifik 管理のクラウドストレージ（`"cloud"`）に保存するか、保存せずに一時的に返します（`"none"`）。
+
+#### `onboardingSettings`
+**型:** Object
+**必須:** いいえ
+
+ホスト型オンボーディングの UX の動作、KYC スキップのオプション、再開リンク、完了時のリダイレクト設定。
 
 #### `emailTemplates`
-**Type:** Object (map keyed by language code)
-**Required:** No
+**型:** Object（言語コードをキーとするマップ）
+**必須:** いいえ
 
-Per-locale OTP email copy overrides (for example `en`, `es`). Each entry may include fields such as `subject`, `message`, and `greeting`. Editing a language in the dashboard email template editor stores overrides under that key; it does **not** set a default send language. Live OTP emails use the `language` on the registration / email-validation request (the hosted SDK sends the enrollee UI language). Preview and **Send Test** use the language selected in the editor.
+言語ごとの OTP メール文面の上書き設定（例: `en`、`es`）。各エントリには `subject`、`message`、`greeting` などのフィールドを含められます。ダッシュボードのメールテンプレートエディターで言語を編集すると、そのキーに上書き内容が保存されますが、デフォルトの送信言語が設定されるわけでは**ありません**。実際の OTP メールでは、登録／メール検証リクエストの `language` が使用されます（ホスト型 SDK は登録者の UI 言語を送信します）。プレビューと**テスト送信**では、エディターで選択した言語が使用されます。
 
 #### `emailTemplateDesign`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-OTP email layout variant (for example `standard` or `custom`). Applies to how template fields are rendered; language selection still comes from the request `language`.
+OTP メールのレイアウトの種類（例: `standard` または `custom`）。テンプレートのフィールドの表示方法に適用されます。言語は引き続きリクエストの `language` によって決まります。
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {
@@ -176,6 +213,37 @@ OTP email layout variant (for example `standard` or `custom`). Applies to how te
       }
     }
   ],
+  "documents": {
+    "attemptLimit": 3,
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayCalibration": "REGULAR",
+      "includeForensicReport": true
+    }
+  },
+  "liveness": {
+    "attemptLimit": 3,
+    "minScore": 0.7,
+    "kycType": "standard"
+  },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "publicDataKeys": ["documentType", "country"],
+    "livenessAtCreation": true
+  },
+  "storage": {
+    "provider": "cloud"
+  },
+  "onboardingSettings": {
+    "allowResume": true
+  },
   "client": "client_123456789",
   "createdAt": "2024-01-15T10:30:00Z",
   "updatedAt": "2024-01-15T10:30:00Z"

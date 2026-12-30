@@ -134,4 +134,4 @@
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`
+- 쿼리 매개변수: `documentNumber`

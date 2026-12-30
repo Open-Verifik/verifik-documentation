@@ -141,4 +141,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/smart-batches/{id}/progress
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

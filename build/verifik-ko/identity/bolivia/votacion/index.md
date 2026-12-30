@@ -91,7 +91,7 @@ Verifik는 **CI**와 **생년월일**을 사용하여 **Yo Participo (OEP)**를 
 - **선택 필드** — 소스에 포함된 경우 `isJury`, `jurySortDate`, `politicalMembership`, `latitude`, `longitude`
 - Verifik **서명** 응답
 
-### Notes
+### 참고 사항
 
 - **`documentType`**은 **`CI`**여야 하며, **`dateOfBirth`**는 필수이고 OEP 기록과 일치해야 합니다.
 - 선택적 배심원, 정당 가입 및 좌표 필드는 소스 HTML/JSON에 포함된 경우에만 표시됩니다.
@@ -105,4 +105,4 @@ Verifik는 **CI**와 **생년월일**을 사용하여 **Yo Participo (OEP)**를 
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `dateOfBirth`

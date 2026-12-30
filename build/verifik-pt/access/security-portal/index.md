@@ -106,7 +106,7 @@ Quando um JWT de fluxo de usuário final é apresentado em rotas protegidas no l
 - **Barreira de MFA pendente (`mfaPending: true`):** Enquanto o cadastro ou verificação de TOTP estiver pendente, apenas `GET /v3/auth/mfa/status` e `POST /v3/auth/mfa/totp/{enroll,confirm,verify}` são permitidos. Rotas de gestão de MFA (`disable`, `recovery-codes/regenerate`), Step-Up, Passkeys, Sessões, `GET /v2/app-logins/:id` e `POST /oauth2/authorize/complete` falham em modo fechado até a conclusão do MFA.
 - **Barreira de Step-Up biométrico pendente (`stepUpPending: true`):** Tokens aguardando step-up biométrico obrigatório pós-OTP ficam bloqueados em Passkeys, Sessões e `GET /v2/app-logins/:id` até que a verificação biométrica seja concluída.
 - **Rotas de autoatendimento permitidas:**
-  - Step-Up: `POST /v3/auth/step-up/self`, `GET /v3/auth/step-up/:id/inspect`, `POST /v3/auth/step-up/:id/passkey/options`, `POST /v3/auth/step-up/:id/complete`
+  - Autenticação reforçada (step-up): `POST /v3/auth/step-up/self`, `GET /v3/auth/step-up/:id/inspect`, `POST /v3/auth/step-up/:id/passkey/options`, `POST /v3/auth/step-up/:id/complete`
   - Passkeys: `POST /v3/passkeys/register/{options,verify}`, `GET /v3/passkeys`, `PATCH /v3/passkeys/:id`, `DELETE /v3/passkeys/:id` (além dos aliases `/v3/auth/passkeys*`)
   - Sessões: `GET /v3/auth/sessions`, `POST /v3/auth/sessions/:id/revoke`, `POST /v3/auth/sessions/revoke-all`
   - MFA: `GET /v3/auth/mfa/status`, `POST /v3/auth/mfa/totp/{enroll,confirm,verify,disable}`, `POST /v3/auth/mfa/recovery-codes/regenerate`, `DELETE /v3/auth/mfa/totp`

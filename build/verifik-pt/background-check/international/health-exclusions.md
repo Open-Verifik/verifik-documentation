@@ -1,13 +1,13 @@
-# U.S. Health Exclusions (HHS OIG LEIE)
+# Exclusões de saúde dos EUA (HHS OIG LEIE)
 
-> Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
+> Consulte prestadores e entidades de saúde na List of Excluded Individuals and Entities (LEIE) do Office of Inspector General do HHS dos EUA.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/health-exclusions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/health-exclusions`
 
-Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
+Consulte prestadores e entidades de saúde na List of Excluded Individuals and Entities (LEIE) do Office of Inspector General do HHS dos EUA.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen healthcare providers and entities against the U.S. HHS Office of Inspecto
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Healthcare provider full name or company name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | National Provider Identifier (NPI), Tax ID, or identity document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NPI, EIN, PAS, CC). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nome completo do prestador de saúde ou nome da empresa a pesquisar. Obrigatório se os parâmetros do documento não forem informados. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | National Provider Identifier (NPI), identificação fiscal ou número do documento de identidade. Obrigatório se fullName não for informado. |
+| `documentType` | `string` | No | `CC` | Tipo de documento (ex.: NPI, EIN, PAS, CC). Padrão: CC. |
 
 ### Example Query
 
@@ -91,28 +91,28 @@ Screen healthcare providers and entities against the U.S. HHS Office of Inspecto
 }
 ```
 
-The **List of Excluded Individuals and Entities (LEIE)** is administered by the **U.S. Department of Health and Human Services Office of Inspector General (HHS OIG)** pursuant to Sections 1128 and 1156 of the Social Security Act.
+A **List of Excluded Individuals and Entities (LEIE)** é administrada pelo **U.S. Department of Health and Human Services Office of Inspector General (HHS OIG)** conforme as Seções 1128 e 1156 do Social Security Act.
 
-Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE are prohibited from participating in and receiving payments from federal healthcare programs—including Medicare, Medicaid, and TRICARE. Employing or contracting with an excluded party exposes healthcare organizations to mandatory Civil Monetary Penalties (CMP).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Healthcare Provider Credentialing:** Screen doctors, nurses, specialists, and administrative staff prior to onboarding and periodically during employment.
-- **Vendor & Supplier Screening:** Ensure medical equipment suppliers, pharmacies, and billing agencies are eligible to bill federal health programs.
-- **Regulatory CMP Penalty Prevention:** Prevent statutory penalties resulting from contracting with federally excluded healthcare entities.
+Profissionais de saúde, clínicas, farmácias e empresas de faturamento incluídos na LEIE são proibidos de participar dos programas federais de saúde (incluindo Medicare, Medicaid e TRICARE) e de receber pagamentos deles. Empregar ou contratar uma parte excluída expõe as organizações de saúde a multas civis (Civil Monetary Penalties, CMP) obrigatórias.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Credenciamento de prestadores de saúde:** consulte médicos, enfermeiros, especialistas e equipe administrativa antes do onboarding e periodicamente durante o vínculo de trabalho.
+- **Triagem de fornecedores:** garanta que fornecedores de equipamentos médicos, farmácias e empresas de faturamento estejam aptos a cobrar dos programas federais de saúde.
+- **Prevenção de multas CMP:** evite penalidades legais decorrentes da contratação de entidades de saúde excluídas em nível federal.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
-| Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
+| Documento ímpar `10000001` | `/v2/health-exclusions` | Exclusão encontrada (`foundInHealthExclusions: true`). |
+| Documento par `10000002` | `/v2/health-exclusions` | Registro limpo (`foundInHealthExclusions: false`). |
 
 Referência Markdown em texto simples
 
@@ -122,4 +122,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/health-exclusions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`

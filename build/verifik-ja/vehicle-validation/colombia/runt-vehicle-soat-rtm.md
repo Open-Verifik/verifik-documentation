@@ -1,13 +1,13 @@
-# SOAT and RTM Validation in RUNT
+# RUNT の SOAT・RTM 検証
 
-> Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance.
+> コロンビアの車両の強制保険（SOAT）と技術検査（RTM）の状況を確認できます。交通規則の遵守に役立つリアルタイム API です。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/runt-vehicle-soat-rtm/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/runt/vehiculo`
 
-Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance.
+コロンビアの車両の強制保険（SOAT）と技術検査（RTM）の状況を確認できます。交通規則の遵守に役立つリアルタイム API です。
 
 ### Headers
 
@@ -20,9 +20,9 @@ Verify the status of mandatory insurance (SOAT) and technical review (RTM) for v
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type. Allowed values are: CC, CE, PA, RC, NIT. |
-| `documentNumber` | `string` | Yes | — | Document number of the owner of the vehicle, without spaces or periods. Example: `123456789`. |
-| `plate` | `string` | Yes | — | Vehicle plate to consult. Example: `ABC123`. |
+| `documentType` | `string` | Yes | — | 書類の種類。使用できる値: CC、CE、PA、RC、NIT。 |
+| `documentNumber` | `string` | Yes | — | 車両所有者の書類番号（スペースやピリオドなし）。 Example: `123456789`. |
+| `plate` | `string` | Yes | — | 照会する車両のナンバー。 Example: `ABC123`. |
 
 ### Example Query
 
@@ -102,56 +102,56 @@ Verify the status of mandatory insurance (SOAT) and technical review (RTM) for v
 }
 ```
 
-Verifik’s SOAT and RTM Validation API provides real-time access to the status of mandatory documents for vehicles registered in Colombia: the Mandatory Traffic Accident Insurance (SOAT) and the Mechanical Technical Review (RTM).
+Verifik の SOAT・RTM 検証 API は、コロンビアで登録された車両の必須書類である交通事故強制保険（SOAT）と機械技術検査（RTM）の状況をリアルタイムで提供します。
 
-This service is critical for ensuring that vehicles comply with Colombian traffic regulations, helping to prevent fines and legal issues.
+このサービスは、車両がコロンビアの交通規則に準拠していることを確認するために重要で、違反金や法的問題の防止に役立ちます。
 
-## What information does the API return?
+## API はどのような情報を返しますか？
 
-When a query is made using the license plate and owner's document, the API returns:
+ナンバーと所有者の書類で照会すると、API は次の情報を返します。
 
--   **SOAT Status**: Validity, policy number, insurer, issuance and expiration dates.
--   **RTM Status**: Validity, certificate number, diagnostic center, issuance and expiration dates.
--   **Vehicle Details**: Make, line, model, color, and registration status.
--   **Owner Verification**: Confirmation of the document number associated with the vehicle.
+-   **SOAT のステータス**: 有効性、証券番号、保険会社、発行日と有効期限。
+-   **RTM のステータス**: 有効性、証明書番号、検査センター、発行日と有効期限。
+-   **車両の詳細**: メーカー、ライン、モデル、色、登録ステータス。
+-   **所有者の確認**: 車両に関連付けられた書類番号の確認。
 
-## Business Use Cases
+## ビジネスでのユースケース
 
-The RUNT SOAT and RTM query API is widely used for:
+RUNT の SOAT・RTM 照会 API は、次の用途で広く利用されています。
 
--   **Insurance Companies**: To verify current coverage before issuing new policies or processing claims.
--   **Fleet Management**: To automatically monitor expiration dates and schedule renewals.
--   **Ride-Hailing Apps**: To ensure that drivers' vehicles are legally compliant to operate.
--   **Traffic Authorities**: To automate compliance checks and enforcement.
+-   **保険会社**: 新規証券の発行や保険金請求の処理前に、現在の補償を確認します。
+-   **車両管理**: 有効期限を自動的に監視し、更新を計画します。
+-   **配車アプリ**: ドライバーの車両が法的に営業可能な状態であることを確認します。
+-   **交通当局**: 遵守状況の確認と取り締まりを自動化します。
 
-## Compliance & Data Quality
+## コンプライアンスとデータ品質
 
-### Compliance, availability, and accuracy
+### コンプライアンス、可用性、正確性
 
-The API connects directly to official sources such as RUNT, ensuring:
+API は RUNT などの公式ソースに直接接続し、次を保証します。
 
--   Verified and up-to-date information.
--   High availability and optimal response times.
--   Regulatory compliance with traffic laws.
+-   検証済みの最新情報。
+-   高い可用性と最適な応答時間。
+-   交通法規の遵守。
 
-### Additional technical information
+### その他の技術情報
 
--   **Method**: GET
--   **Response format**: JSON
--   **Update frequency**: Real-time
--   **Official source**: RUNT Colombia
--   **Coverage**: Nationwide
+-   **メソッド**: GET
+-   **レスポンス形式**: JSON
+-   **更新頻度**: リアルタイム
+-   **公式ソース**: コロンビア RUNT
+-   **対象範囲**: 全国
 
-## About Verifik
+## Verifik について
 
-Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
+Verifik は、ラテンアメリカ全域の公式データソースと企業をつなぐ本人確認・コンプライアンスのプラットフォームです。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- クエリパラメータ: `documentType`、`documentNumber`、`plate`

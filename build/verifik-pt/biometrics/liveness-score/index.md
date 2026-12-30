@@ -1,13 +1,17 @@
-# Liveness Score
+# Pontuação de prova de vida
 
-> Liveness score for a single face image (stable public API)
+> Pontuação de prova de vida para uma única imagem facial (API pública estável)
 > Canonical docs: https://docs.verifik.co/verifik-pt/biometrics/liveness-score/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/liveness-score`
 
-Returns a liveness score and pass/fail outcome for a single face image using Verifik’s presentation attack detection (PAD) stack. Use this when you need the score-focused liveness contract.
+Retorna uma pontuação de prova de vida passiva com detecção de ataques de apresentação (PAD) em uma única imagem e o resultado aprovado/reprovado, usando a tecnologia biométrica da Verifik com certificação iBeta Level 2.
+
+- Certificação iBeta Nível 2
+- PAD ISO 30107 Níveis 1 e 2
+- Mesma cobrança de AppFeature que /liveness
 
 ### Headers
 
@@ -20,10 +24,10 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `os` | `string` | Yes | — | Origin of capture. Suggested: DESKTOP, IOS, ANDROID. |
-| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an https URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
-| `collectionid` | `string` | No | — | Optional collection to associate with the liveness attempt. |
-| `livenessminscore` | `number` | No | `0.6` | Threshold for pass/fail. Default: 0.6. |
+| `os` | `string` | Yes | — | Origem da captura (`DESKTOP`, `IOS`, `ANDROID`). Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `image` | `string` | Yes | — | Dados da imagem em Base64 (data URI ou base64 puro) ou URL `https` (baixada e convertida internamente). Example: `<base64 or https url>`. |
+| `collection_id` | `string` | No | — | Coleção opcional a associar à tentativa de prova de vida. |
+| `liveness_min_score` | `number` | No | `0.6` | Limite de aprovação/reprovação (`liveness_score > min_score`). Example: `0.6`. |
 
 ### Example Request Body
 
@@ -37,7 +41,9 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Pontuação de prova de vida facial passiva e decisão de aprovação/reprovação.
 
 ```json
 {
@@ -54,7 +60,7 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 }
 ```
 
-#### 401/403
+#### 401 Unauthorized
 
 ```json
 {
@@ -63,16 +69,7 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 }
 ```
 
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -81,40 +78,17 @@ Returns a liveness score and pass/fail outcome for a single face image using Ver
 }
 ```
 
-#### 500
-
-```json
-{
-  "message": "internal_error",
-  "code": "ERROR"
-}
-```
-
-### vs `/liveness`
+## vs `/liveness`
 
 | | `POST .../liveness` | `POST .../liveness-score` |
 | --- | --- | --- |
-| Use | Standard liveness detection | Score-focused liveness response |
-| Billing | Liveness AppFeature | Same liveness AppFeature (path rewritten for credits) |
-| Body | `os`, `image`, optional `collection_id`, `liveness_min_score` | Same |
+| Uso | Prova de vida padrão | Resposta de prova de vida focada na pontuação |
+| Cobrança | AppFeature de prova de vida | Mesmo AppFeature de prova de vida (caminho reescrito para os créditos) |
+| Corpo | `os`, `image`, opcionais: `collection_id`, `liveness_min_score` | Igual |
 
-### Presentation attack detection (PAD)
+## Requisitos da imagem
 
-Verifik’s face liveness (including this endpoint and [`/liveness`](/biometrics/liveness)) uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.
-
-### Image requirements
-
-Liveness rejects unusable frames before scoring them, so capture quality drives your pass rate. The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of padding from the image borders, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw. Sunglasses and fish-eye lenses are not supported.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the guidance to show users for each one.
-
-### Notes
-
-- Ensure `Authorization: Bearer <token>` is present; otherwise you will receive 401/403.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
-- Pass/fail is determined by `liveness_score > min_score` (default `min_score` is 0.6, configurable via `liveness_min_score`).
-- Credits are charged against the same feature as [`/liveness`](/biometrics/liveness).
-- Optional `collection_id` is validated for the authenticated client.
+A imagem deve conter um único rosto totalmente visível, com caixa do rosto de pelo menos `224x224` pixels, margem de pelo menos 25 pixels, pelo menos 80 pixels entre as pupilas e no máximo ±30° de inclinação ou rotação. Consulte os [requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements).
 
 Referência Markdown em texto simples
 
@@ -124,4 +98,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/face-recognition/liveness-score
 ```
 
-- Body params: `os`, `image`, `collectionid`, `livenessminscore`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corpo obrigatório: `os`, `image`. Opcional: `collection_id`, `liveness_min_score` (padrão `0.6`).

@@ -93,4 +93,4 @@ documentType과 documentNumber, 또는 fullName만으로 유로폴 형사 기록
 GET https://api.verifik.co/v2/europol
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `fullName`

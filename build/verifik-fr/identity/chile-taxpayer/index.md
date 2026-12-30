@@ -81,7 +81,7 @@ Utilisez cet endpoint lorsque vous avez besoin de données d'identité **orient�
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Privilégiez **`v2/cl/cedula`** pour la correspondance d'identité **RUN** au registre civil ; utilisez **`v2/cl/taxpayer`** lorsque le dossier **contribuable RUT** fait foi.
 
@@ -93,4 +93,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/taxpayer
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

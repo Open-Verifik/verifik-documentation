@@ -1,13 +1,13 @@
-# Retrieve a Credit Record
+# クレジットレコードを取得する
 
-> Retrieve a specific credit record using its unique identifier
+> 一意の識別子を使って特定のクレジットレコードを取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/credits/retrieve-a-credit-record/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits/{id}`
 
-Retrieve a specific credit record by its unique identifier. This endpoint returns detailed information about a single credit transaction including its status, amount, and associated client information.
+一意の識別子で特定のクレジットレコードを取得します。このエンドポイントは、ステータス、金額、関連するクライアント情報など、1 件のクレジット取引の詳細情報を返します。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Retrieve a specific credit record by its unique identifier. This endpoint return
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `String` | Yes | — | The unique identifier of the credit record you want to retrieve. |
+| `id` | `String` | Yes | — | 取得するクレジットレコードの一意の識別子。 |
 
 ### Example Path Parameters
 
@@ -94,10 +94,10 @@ Retrieve a specific credit record by its unique identifier. This endpoint return
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/credits/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

@@ -1,13 +1,13 @@
-# Mexico Vehicle by Plate
+# Mexique
 
-> Verify Mexican vehicle information using license plate
+> Vérifier les informations véhicule au Mexique par plaque d'immatriculation
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/mexico/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/mx/vehiculo/placa`
 
-The Vehicle Information service provides detailed information about a vehicle in Mexico based on its license plate number. This service specifically returns information about a vehicle's make, model, year, VIN, and other related details.
+Le service Informations véhicule fournit des informations détaillées sur un véhicule au Mexique à partir de son numéro de plaque d'immatriculation. Ce service retourne notamment la marque, le modèle, l'année, le VIN et d'autres détails associés. Transmettez la plaque via le paramètre plate sur une requête GET ; les réponses contiennent…
 
 ### Headers
 
@@ -20,7 +20,7 @@ The Vehicle Information service provides detailed information about a vehicle in
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | `String` | Yes | — | Vehicle license plate to consult. Example: `ABC1234`. |
+| `plate` | `string` | Yes | — | Plaque d'immatriculation à interroger. Example: `ABC1234`. |
 
 ### Example Query
 
@@ -65,13 +65,13 @@ The Vehicle Information service provides detailed information about a vehicle in
 }
 ```
 
-## Use Cases
+## Cas d'usage
 
-- **Insurance Verification**: Verify vehicle details for insurance purposes
-- **Car Dealerships**: Validate vehicle information before purchase
-- **Fleet Management**: Track company vehicle information
-- **Law Enforcement**: Verify vehicle registration and ownership
-- **Due Diligence**: Verify vehicle information for transactions
+- **Vérification d'assurance** : confirmez les détails d'un véhicule à des fins d'assurance.
+- **Concessionnaires** : validez les informations d'un véhicule avant achat.
+- **Gestion de flotte** : suivez les informations des véhicules de l'entreprise.
+- **Forces de l'ordre** : vérifiez l'immatriculation et la propriété d'un véhicule.
+- **Diligence raisonnable** : confirmez les informations d'un véhicule pour des transactions.
 
 Référence Markdown en texte brut
 
@@ -81,4 +81,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/mx/vehiculo/placa
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

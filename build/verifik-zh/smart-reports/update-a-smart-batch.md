@@ -159,5 +159,5 @@
 PUT https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `status`, `executor`, `rows`
+- 路径参数：`id`
+- 请求体参数：`name`、`status`、`executor`、`rows`

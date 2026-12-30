@@ -105,4 +105,4 @@ documentType と documentNumber、または fullName を用いて、対象者ま
 GET https://api.verifik.co/v2/onu
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- クエリパラメータ: `documentType`、`documentNumber`、`fullName`

@@ -1,13 +1,13 @@
-# SSN Verification in United States
+# Vérification du SSN aux États-Unis
 
-> Validate Social Security Numbers in the United States with Verifik's KYC API. Connect with official sources and verify SSN data in seconds.
+> Validez les Social Security Numbers aux États-Unis avec l'API KYC de Verifik. Connectez-vous aux sources officielles et vérifiez les données SSN en quelques secondes.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/united-states/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/usa/ssn`
 
-Validate a U.S. Social Security Number (SSN). Pass the SSN as the documentNumber query parameter (formatted as on the document).
+Validez un Social Security Number (SSN) américain. Transmettez le SSN dans le paramètre de requête documentNumber (au format figurant sur le document).
 
 ### Headers
 
@@ -20,7 +20,7 @@ Validate a U.S. Social Security Number (SSN). Pass the SSN as the documentNumber
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | SSN to be queried, it must be written exactly as it appears on the document. Example: `123-45-678`. |
+| `documentNumber` | `string` | Yes | — | SSN à consulter ; il doit être saisi exactement comme il figure sur le document. Example: `123-45-678`. |
 
 ### Example Query
 
@@ -85,51 +85,51 @@ Validate a U.S. Social Security Number (SSN). Pass the SSN as the documentNumber
 }
 ```
 
-Verifik's SSN Verification API helps you authenticate Social Security Numbers (SSN) issued in the United States using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+L'API de vérification du SSN de Verifik vous aide à authentifier les Social Security Numbers (SSN) émis aux États-Unis à partir de données gouvernementales officielles. Elle est conçue pour simplifier vos processus KYC (Know Your Customer), prévenir la fraude et vous aider à respecter sans effort toutes les exigences réglementaires.
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the validity of Social Security Numbers.
+Nous avons conçu cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sûr et automatisé de confirmer la validité des Social Security Numbers.
 
-## What does this API validate?
+## Que valide cette API ?
 
-Our API connects directly with official records to validate:
+Notre API se connecte directement aux registres officiels pour valider :
 
--   **SSN Number**: Verifies the authenticity of Social Security Numbers.
--   **Issuing State**: Identifies which state issued the SSN.
--   **First Year Issued**: Returns the year when the SSN was first issued.
--   **Validity Status**: Confirms whether the SSN is valid and active.
+-   **Numéro SSN** : vérifie l'authenticité des Social Security Numbers.
+-   **État émetteur** : indique l'État qui a émis le SSN.
+-   **Première année d'émission** : renvoie l'année de la première émission du SSN.
+-   **Statut de validité** : confirme si le SSN est valide et actif.
 
-By verifying these details, you can be confident that the Social Security Number is authentic and valid, significantly lowering the risk of fraud.
+En vérifiant ces informations, vous avez l'assurance que le Social Security Number est authentique et valide, ce qui réduit nettement le risque de fraude.
 
-The SSN Verification Service is a robust tool designed to verify Social Security Numbers (SSN) issued in the United States. This service allows users to quickly validate an SSN by providing details such as the issuing state and the first year of issuance. The response includes the SSN itself, the year it was first issued, the issuing state, and the validity status of the SSN. This tool is essential for ensuring the accuracy and authenticity of Social Security Numbers.
+Le service de vérification du SSN est un outil robuste conçu pour vérifier les Social Security Numbers (SSN) émis aux États-Unis. Il permet de valider rapidement un SSN en fournissant des informations telles que l'État émetteur et la première année d'émission. La réponse comprend le SSN lui-même, l'année de sa première émission, l'État émetteur et le statut de validité du SSN. Cet outil est essentiel pour garantir l'exactitude et l'authenticité des Social Security Numbers.
 
-## Common Use Cases
+## Cas d'usage courants
 
--   **Fintech & Banking**: Verify SSNs instantly during account opening or loan applications.
--   **Employment & Background Checks**: Authenticate SSNs as part of your hiring and verification workflow.
--   **Insurance & Healthcare**: Confirm SSN validity before issuing policies or providing medical benefits.
--   **Government Services**: Validate SSNs for compliance and regulatory requirements.
+-   **Fintech et banque** : vérifiez les SSN instantanément lors de l'ouverture de comptes ou des demandes de prêt.
+-   **Emploi et vérification d'antécédents** : authentifiez les SSN dans votre processus d'embauche et de vérification.
+-   **Assurance et santé** : confirmez la validité du SSN avant d'émettre des polices ou de fournir des prestations médicales.
+-   **Services publics** : validez les SSN pour répondre aux exigences de conformité et de réglementation.
 
-## Official Sources & Reliability
+## Sources officielles et fiabilité
 
-We connect directly with official United States Social Security Administration data sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+Nous nous connectons directement aux sources de données officielles de la Social Security Administration des États-Unis pour vous fournir des informations vérifiées et à jour à la minute près.
+Chaque requête est traitée dans le strict respect des normes de sécurité et de la réglementation.
 
-## Key Benefits
+## Principaux avantages
 
--   **Automated Compliance**: Streamline your verification checks to prevent fraud without adding friction for your users.
--   **Instant Results**: Process verifications in seconds, perfect for real-time digital onboarding.
--   **Trusted Data**: Rely on data sourced directly from official Social Security Administration records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Conformité automatisée** : simplifiez vos vérifications pour prévenir la fraude sans gêner vos utilisateurs.
+-   **Résultats instantanés** : traitez les vérifications en quelques secondes, idéal pour l'inscription numérique en temps réel.
+-   **Données fiables** : appuyez-vous sur des données provenant directement des registres officiels de la Social Security Administration.
+-   **Intégration facile** : connectez-vous simplement via notre API REST ou utilisez nos SDK compatibles.
 
-## Compliance & Security
+## Conformité et sécurité
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Nous accordons la priorité à la sécurité de vos données. Verifik utilise un chiffrement avancé (HTTPS/TLS 1.3) et des normes strictes de gestion de la vie privée pour garantir la confidentialité.
+Notre service est surveillé 24h/24 et 7j/7 et propose des contrôles d'accès par rôle pour protéger l'accès de votre équipe.
 
-## About Verifik
+## À propos de Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America and North America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, United States, and beyond.
+Verifik est une plateforme de référence pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine et en Amérique du Nord.
+Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises aux sources officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay, en Argentine, au Brésil, aux États-Unis et au-delà.
 
 Référence Markdown en texte brut
 
@@ -139,4 +139,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/usa/ssn
 ```
 
-- Query params: `documentNumber`
+- Paramètres de requête : `documentNumber`

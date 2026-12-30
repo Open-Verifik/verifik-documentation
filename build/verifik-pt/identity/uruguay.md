@@ -1,13 +1,13 @@
-# Identity Verification in Uruguay
+# Verificação de identidade no Uruguai
 
-> Validate the identity of individuals in Uruguay with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
+> Valide a identidade de pessoas no Uruguai com a API de KYC da Verifik. Conecte-se a fontes oficiais e verifique dados pessoais em segundos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/uruguay/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/uy/cedula`
 
-Verify Uruguayan identification by documentType=CCUY, documentNumber, and dateOfBirth.
+Verifique a identificação uruguaia com documentType=CCUY, documentNumber e dateOfBirth.
 
 ### Headers
 
@@ -21,7 +21,7 @@ Verify Uruguayan identification by documentType=CCUY, documentNumber, and dateOf
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `documentType` | `string` | Yes | — | Allowed: CCUY. Values: `CCUY`. |
-| `documentNumber` | `string` | Yes | — | Document number. Example: `123456789`. |
+| `documentNumber` | `string` | Yes | — | Número do documento. Example: `123456789`. |
 | `dateOfBirth` | `string` | Yes | — | DD/MM/YYYY. Example: `20/02/1978`. |
 
 ### Example Query
@@ -91,56 +91,56 @@ Verify Uruguayan identification by documentType=CCUY, documentNumber, and dateOf
 }
 ```
 
-Verifik's Identity Verification API helps you authenticate Uruguayan citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+A API de verificação de identidade da Verifik ajuda você a autenticar cidadãos uruguaios com dados oficiais do governo. Ela foi projetada para agilizar seus processos de KYC (Know Your Customer), prevenir fraudes e garantir o cumprimento de todas as exigências regulatórias sem esforço.
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
+Criamos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a verdadeira identidade de usuários, funcionários ou clientes.
 
-## What does this API validate?
+## O que esta API valida?
 
-Our API connects directly with official records to validate:
+Nossa API se conecta diretamente aos registros oficiais para validar:
 
--   **Full Name & CCUY Number**: Supports *Cédula de Ciudadanía Uruguaya* (CCUY).
--   **Identity Match**: Confirms that the name provided matches the CCUY number.
--   **Date of Birth Verification**: Validates the date of birth matches the official records.
+-   **Nome completo e número da CCUY**: aceita a *Cédula de Ciudadanía Uruguaya* (CCUY).
+-   **Correspondência de identidade**: confirma que o nome informado corresponde ao número da CCUY.
+-   **Verificação da data de nascimento**: valida se a data de nascimento corresponde aos registros oficiais.
 
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+Ao verificar esses dados, você tem a certeza de que a pessoa é real e possui um documento válido, reduzindo significativamente o risco de falsidade ideológica e fraude.
 
-## API Reference
+## Referência da API
 
-### Notes
+### Notas
 
-- Birth date is required and must match.
+- A data de nascimento é obrigatória e deve corresponder.
 
 ---
 
-## Common Use Cases
+## Casos de uso comuns
 
--   **Fintech & Banking**: Verify identities instantly during account opening or loan applications.
--   **E-commerce & Delivery**: Authenticate users and couriers before they become active on your platform.
--   **HR & Recruitment**: Validate candidate documents as part of your hiring workflow.
--   **Insurance & Healthcare**: Confirm identities before issuing policies or providing medical benefits.
+-   **Fintechs e bancos**: verifique identidades instantaneamente na abertura de contas ou em pedidos de empréstimo.
+-   **E-commerce e entregas**: autentique usuários e entregadores antes que fiquem ativos na sua plataforma.
+-   **RH e recrutamento**: valide os documentos dos candidatos no seu processo de contratação.
+-   **Seguros e saúde**: confirme identidades antes de emitir apólices ou conceder benefícios médicos.
 
-## Official Sources & Reliability
+## Fontes oficiais e confiabilidade
 
-We connect directly with official Uruguayan government sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+Conectamos diretamente a fontes oficiais do governo uruguaio para que você receba informações verificadas e atualizadas em tempo real.
+Cada consulta é tratada com estrita observância dos padrões de segurança e regulatórios.
 
-## Key Benefits
+## Principais benefícios
 
--   **Automated Compliance**: Streamline your KYC checks to prevent fraud without adding friction for your users.
--   **Instant Results**: Process verifications in seconds, perfect for real-time digital onboarding.
--   **Trusted Data**: Rely on data sourced directly from official records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Conformidade automatizada**: agilize suas verificações KYC para prevenir fraudes sem criar atrito para seus usuários.
+-   **Resultados instantâneos**: processe verificações em segundos, ideal para onboarding digital em tempo real.
+-   **Dados confiáveis**: conte com dados obtidos diretamente dos registros oficiais.
+-   **Integração fácil**: conecte-se facilmente pela nossa API REST ou use nossos SDKs compatíveis.
 
-## Compliance & Security
+## Conformidade e segurança
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Priorizamos a segurança dos seus dados. A Verifik usa criptografia avançada (HTTPS/TLS 1.3) e padrões rigorosos de gestão de privacidade para garantir a confidencialidade.
+Nosso serviço é monitorado 24 horas por dia, 7 dias por semana, e oferece controle de acesso por função para manter seguro o acesso da sua equipe.
 
-## About Verifik
+## Sobre a Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, and beyond.
+A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção de fraudes na América Latina.
+Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais de dados na Colômbia, México, Peru, Chile, Uruguai, Argentina e outros países.
 
 Referência Markdown em texto simples
 
@@ -150,4 +150,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/uy/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `dateOfBirth`

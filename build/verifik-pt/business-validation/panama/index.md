@@ -173,4 +173,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pa/company
 ```
 
-- Query params: `documentType`, `documentNumber`, `dv`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `dv`

@@ -128,7 +128,7 @@ Récupérez les attributs et valeurs commerciales du véhicule Fasecolda avec le
 }
 ```
 
-### Notes
+### Remarques
 
 - Le code Fasecolda identifie modèle et finition/équipement.
 - Le niveau de détail est comparable au service par plaque (`values-by-plate`).
@@ -144,4 +144,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/fasecolda/values-by-code
 ```
 
-- Query params: `codeFasecolda`
+- Paramètres de requête : `codeFasecolda`

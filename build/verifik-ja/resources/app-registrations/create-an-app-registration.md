@@ -1,13 +1,17 @@
-# Create an App Registration
+# アプリ登録の作成
 
-> Create a new app registration for user authentication and validation
+> ユーザーの認証と検証のための新しいアプリ登録を作成します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/create-an-app-registration/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/app-registrations`
 
-An App Registration is an instance within Verifik's system that allows a user to initiate the authentication and validation process using specified project flows, email, and/or phone details. This process ensures the identity of the user and provides secure validation through various verification steps.
+特定のプロジェクトとプロジェクトフローについて、ユーザーのオンボーディング、KYC 検証、認証を開始するアプリ登録インスタンスを作成します。書類・メール・電話・生体認証の各検証を紐づけるための、スコープが限定された有効期間 120 分の JWT トークンを返します。
+
+- ホスト型 SmartEnroll のエントリーポイント
+- セッショントークンの TTL: 120 分
+- 重複セッションの作成なし
 
 ### Headers
 
@@ -20,15 +24,17 @@ An App Registration is an instance within Verifik's system that allows a user to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique ID of the project associated with this registration Example: `507f1f77bcf86cd799439011`. |
-| `projectFlow` | `string` | Yes | — | The unique ID of the project flow that defines the registration and validation process Example: `507f1f77bcf86cd799439015`. |
-| `email` | `string` | No | — | The email address for the user to be registered. Either email or phone is required Example: `user@example.com`. |
-| `phone` | `string` | No | — | The phone number for the user to be registered (digits only, no spaces). Either email or phone is required Example: `1234567890`. |
-| `countryCode` | `string` | No | — | The country code associated with the phone number. Required if phone is provided. Format: +123 |
-| `fullName` | `string` | No | — | The full name of the person being registered Example: `John Doe`. |
-| `firstName` | `string` | No | — | The first name of the person being registered |
-| `lastName` | `string` | No | — | The last name of the person being registered |
-| `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example en, es). The hosted SmartEnroll SDK sends the enrollee’s active UI language. This is not controlled by which language tab you last edited in the project-flow email template editor. Default: "en" |
+| `project` | `string` | Yes | — | この登録に紐づくプロジェクトの一意の ID。 Example: `507f1f77bcf86cd799439011`. |
+| `projectFlow` | `string` | Yes | — | 登録と検証のプロセスを定義するプロジェクトフローの一意の ID。 Example: `507f1f77bcf86cd799439015`. |
+| `email` | `string` | Conditional | — | 登録するユーザーのメールアドレス。`email` または `phone` のいずれかが必須です。 Example: `user@example.com`. |
+| `phone` | `string` | Conditional | — | The phone number for the user to be registered (digits only, no spaces). Either `email` or `phone` is required. Example: `1234567890`. |
+| `countryCode` | `string` | Conditional | — | 電話番号の国番号。`phone` を指定する場合は必須です。形式: `+123`（1～3 桁）。 |
+| `fullName` | `string` | No | — | 登録する人の氏名。 Example: `John Doe`. |
+| `firstName` | `string` | No | — | 登録する人の名。 |
+| `lastName` | `string` | No | — | 登録する人の姓。 |
+| `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example `en`, `es`). The hosted SmartEnroll SDK sends the enrollee's active UI language. This is **not** controlled by which language tab you last edited in the project-flow email template editor. Values: `en`, `es`, `fr`, `pt`. |
+
+少なくとも `email` または `phone`（`countryCode` 付き）を指定してください。作成後に未完了の登録を再開するには、このエンドポイントを再度呼び出すのではなく、`POST /v2/app-registrations/{id}/resend-link` を呼び出します。
 
 ### Example Request Body
 
@@ -46,7 +52,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+初期ステータス STARTED と有効期間 120 分の登録トークンでアプリ登録が作成されました。
 
 ```json
 {
@@ -76,7 +84,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409
+#### 409 Missing Contact
+
+メールアドレスも電話番号も指定されていません。
 
 ```json
 {
@@ -86,7 +96,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409 (Email Domain)
+#### 409 Email Domain
+
+プロジェクトフローのポリシーによりメールドメインがブロックされています。
 
 ```json
 {
@@ -96,7 +108,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409 (Country Code)
+#### 409 Country Code
+
+必須の countryCode なしで電話番号が指定されています。
 
 ```json
 {
@@ -106,28 +120,30 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-> **WARNING**
-When creating an App Registration, a `token` is returned in the request. You must use this token to create [document validations](/resources/app-registrations/create-an-app-registration-document-validation), [email validations](/resources/app-registrations/create-an-app-registration-email-validation), [phone validations](/resources/app-registrations/create-an-app-registration-phone-validation) and [biometric validations](/resources/app-registrations/create-an-app-registration-biometric-validation) **for App Registrations**. This ensures the validations are related to the app registrant.
+> **WARNING: セッショントークンと登録の再開**
+アプリ登録を作成すると、`token` が返されます。**アプリ登録用**の[書類検証](/verifik-ja/resources/app-registrations/create-an-app-registration-document-validation)、[メール検証](/verifik-ja/resources/app-registrations/create-an-app-registration-email-validation)、[電話検証](/verifik-ja/resources/app-registrations/create-an-app-registration-phone-validation)、[生体認証](/verifik-ja/resources/app-registrations/create-an-app-registration-biometric-validation)を作成する際は、このトークンを使用する必要があります。これにより、各検証が登録者に確実に紐づけられます。
 
-The create token is valid for **120 minutes**. Do **not** call this endpoint again with the same `email` or `phone` to "refresh" the session — that returns `409:email_is_registered_already` or `409:phone_is_registered_already`. To resume an incomplete hosted enrollment, call [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) and redirect the user to `data.link`. Product guide: [Resume an Incomplete Enrollment](/smartenroll/resume).
+作成時のトークンの有効期間は **120 分**です。セッションを「更新」するために、同じ `email` や `phone` でこのエンドポイントを再度呼び出**さないでください**。`409:email_is_registered_already` または `409:phone_is_registered_already` が返されます。未完了のホスト型登録を再開するには、[アプリ登録リンクの再送信](/verifik-ja/resources/app-registrations/resend-an-app-registration-link)を呼び出し、ユーザーを `data.link` にリダイレクトします。製品ガイド: [未完了の登録を再開する](/verifik-ja/smartenroll/resume)
 
-### Notes
+## 注意事項
 
--   **Token Generation**: A JWT token is returned in the response that must be used for subsequent validation requests (email, phone, document, biometric).
--   **Contact Information**: Either `email` or `phone` (with `countryCode`) must be provided. Both can be provided.
--   **Name Fields**: You can use either `fullName` or `firstName`/`lastName` combination.
--   **Phone Format**: Phone numbers should contain only digits (no spaces, dashes, or other characters).
--   **Country Code**: Must be in format `+XXX` where X are digits (1-3 digits maximum).
--   **Status**: New app registrations start with status `STARTED`.
--   **Language**: Defaults to `"en"` if not provided.
--   **Resume an incomplete session**: Use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link). Do not recreate the registration with the same contact details.
+- **トークンの生成**: レスポンスで JWT トークンが返されます。以降の検証リクエスト（メール、電話、書類、生体認証）で必ず使用してください。
+- **連絡先情報**: `email` または `phone`（`countryCode` 付き）のいずれかを指定する必要があります。両方を指定することもできます。
+- **氏名フィールド**: `fullName`、または `firstName`/`lastName` の組み合わせを使用できます。
+- **電話番号の形式**: 電話番号には数字のみを使用してください（スペース、ハイフン、その他の文字は不可）。
+- **国番号**: `+XXX` 形式で指定します。X は数字です（1～3 桁）。
+- **ステータス**: 新しいアプリ登録は、ステータス `STARTED` で開始します。
+- **言語**: 指定しない場合のデフォルトは `"en"` です。
+- **未完了セッションの再開**: [アプリ登録リンクの再送信](/verifik-ja/resources/app-registrations/resend-an-app-registration-link)を使用してください。同じ連絡先情報で登録を作り直さないでください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/app-registrations
 ```
 
-- Body params: `project`, `projectFlow`, `email`, `phone`, `countryCode`, `fullName`, `firstName`, `lastName`, `language`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須パラメータ: `project`、`projectFlow`、および `email` または `phone`（`countryCode` 付き）の少なくとも一方。
+- 任意のパラメータ: `fullName`、`firstName`、`lastName`、`language`（既定値 `"en"`）。

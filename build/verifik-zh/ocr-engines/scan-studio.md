@@ -1,87 +1,49 @@
 # Scan Studio
 
+> Scan Studio 通过先进的光学字符识别（OCR）技术，为从扫描证件中提取关键信息提供流畅高效的解决方案。凭借先进的 OCR 技术，Scan Studio 能够准确提取并解读各类扫描证件中的数据，并以结构化 OCR 文本及对应标签的形式返回提取的信息，便于集成和使用。
 > Canonical docs: https://docs.verifik.co/verifik-zh/ocr-engines/scan-studio/
-> **WARNING: Deprecation Notice**
-**Version 2 of the Scan Studio API is deprecated and will be removed on November 25, 2026.** Please migrate to the new v3 endpoint for continued support and enhanced features.
 
-# Scan Studio
-
-## Version 3 (Recommended)
+> **WARNING: 已弃用 — 请迁移至 Scan Agent**
+**Scan Studio 已弃用，由 [Scan Agent](/verifik-zh/ocr-engines/scan-agent)（`POST /v2/ocr/scan-agent`）取代。** 新的集成应使用 **Scan Agent**，以获得更高的全球证件识别准确率、原生 MRZ 与哥伦比亚 PDF417 条码交叉核对，以及与 SmartScan 和证件活体检测的无缝集成。
 
 ### Endpoint
 
-```
-https://api.verifik.co/v3/ocr/scan-studio
-```
+**POST** `https://api.verifik.co/v3/ocr/scan-studio`
 
-The Scan Studio v3 offers enhanced OCR capabilities with improved accuracy and additional features. This version provides more detailed field extraction with normalized values and enhanced confidence scoring.
+旧版 Scan Studio OCR 接口。所有新的集成请使用 Scan Agent（POST /v2/ocr/scan-agent）。
+
+- 已弃用 — 请使用 Scan Agent
+- 规范化字段与置信度分数
+- v2 已弃用（2026 年 11 月 25 日移除）
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
-### Parameters
+### Body Parameters
 
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `image`        | string  | Yes      | Image in Base64 encoded format or a URL where the image is hosted. |
-| `documentType` | string  | Yes      | The document type you need to scan information from. Supported document types include: `CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`. |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `image` | `string` | Yes | — | Base64 编码的图像，或托管证件图像的 HTTPS URL。 Example: `/9j/4AAQSkZJRgABAQEASA....AAD/4gIoS=`. |
+| `documentType` | `string` | Yes | — | The document type to extract structured OCR fields from. Supported values: `CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`. Values: `CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`. |
 
-### Request
+### Example Request Body
 
-#### Node.js
-
-```javascript
-const axios = require('axios');
-let data = JSON.stringify({
+```json
+{
   "image": "/9j/4AAQSkZJRgABAQEASA....AAD/4gIoS=",
   "documentType": "CCVE"
-});
-
-let config = {
-  method: 'post',
-  maxBodyLength: Infinity,
-  url: 'https://api.verifik.co/v3/ocr/scan-studio',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <YOUR_JWT>'
-  },
-  data : data
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
+}
 ```
 
-#### PHP
+### Sample Responses
 
-```php
-<?php
-$client = new Client();
-$headers = [
-  'Content-Type' => 'application/json',
-  'Authorization' => '••••••'
-];
-$body = '{
-  "image": "/9j/4AAQSkZJRgABAQEA...xbjqiSXFqrqWSutTpCVOELMoqFhH/2Q==",
-  "documentType": "CCVE"
-}';
-$request = new Request('POST', 'https://api.verifik.co/v3/ocr/scan-studio', $headers, $body);
-$res = $client->sendAsync($request)->wait();
-echo $res->getBody();
-```
+#### 200 OK (v3)
 
-### Response
-
-#### 200
+结构化的 v3 OCR 提取结果，包含标准化值、边界多边形和逐字段置信度。
 
 ```json
 {
@@ -105,6 +67,10 @@ echo $res->getBody();
       "details": {
         "fields": [
           {
+            "id": "0",
+            "type": "civilStatus",
+            "mentionText": "SOLTERO",
+            "confidence": 0.999997,
             "textAnchor": {
               "textSegments": [
                 {
@@ -113,9 +79,6 @@ echo $res->getBody();
                 }
               ]
             },
-            "type": "civilStatus",
-            "mentionText": "SOLTERO",
-            "confidence": 0.999997,
             "pageAnchor": {
               "pageRefs": [
                 {
@@ -141,48 +104,13 @@ echo $res->getBody();
                   }
                 }
               ]
-            },
-            "id": "0"
+            }
           },
           {
-            "textAnchor": {
-              "textSegments": [
-                {
-                  "startIndex": "156",
-                  "endIndex": "166"
-                }
-              ]
-            },
+            "id": "1",
             "type": "dateOfBirth",
             "mentionText": "15/02/1986",
             "confidence": 0.9999982,
-            "pageAnchor": {
-              "pageRefs": [
-                {
-                  "boundingPoly": {
-                    "normalizedVertices": [
-                      {
-                        "x": 0.34305555,
-                        "y": 0.57798165
-                      },
-                      {
-                        "x": 0.44027779,
-                        "y": 0.57798165
-                      },
-                      {
-                        "x": 0.44027779,
-                        "y": 0.6055046
-                      },
-                      {
-                        "x": 0.34305555,
-                        "y": 0.6055046
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "id": "1",
             "normalizedValue": {
               "text": "1986-02-15",
               "dateValue": {
@@ -193,164 +121,28 @@ echo $res->getBody();
             }
           },
           {
-            "textAnchor": {
-              "textSegments": [
-                {
-                  "startIndex": "80",
-                  "endIndex": "90"
-                }
-              ]
-            },
+            "id": "2",
             "type": "documentNumber",
             "mentionText": "18.016.774",
-            "confidence": 0.99998796,
-            "pageAnchor": {
-              "pageRefs": [
-                {
-                  "boundingPoly": {
-                    "normalizedVertices": [
-                      {
-                        "x": 0.43611112,
-                        "y": 0.30963302
-                      },
-                      {
-                        "x": 0.55138886,
-                        "y": 0.30963302
-                      },
-                      {
-                        "x": 0.55138886,
-                        "y": 0.3325688
-                      },
-                      {
-                        "x": 0.43611112,
-                        "y": 0.3325688
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "id": "2"
+            "confidence": 0.99998796
           },
           {
-            "textAnchor": {
-              "textSegments": [
-                {
-                  "startIndex": "129",
-                  "endIndex": "144"
-                }
-              ]
-            },
+            "id": "5",
             "type": "firstName",
             "mentionText": "JOSE DEL CARMEN",
-            "confidence": 0.999974,
-            "pageAnchor": {
-              "pageRefs": [
-                {
-                  "boundingPoly": {
-                    "normalizedVertices": [
-                      {
-                        "x": 0.24583334,
-                        "y": 0.40366971
-                      },
-                      {
-                        "x": 0.45555556,
-                        "y": 0.40366971
-                      },
-                      {
-                        "x": 0.45555556,
-                        "y": 0.43348625
-                      },
-                      {
-                        "x": 0.24583334,
-                        "y": 0.43348625
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "id": "5"
+            "confidence": 0.999974
           },
           {
-            "textAnchor": {
-              "textSegments": [
-                {
-                  "startIndex": "65",
-                  "endIndex": "77"
-                }
-              ]
-            },
+            "id": "8",
             "type": "lastName",
             "mentionText": "TOVAR RATTIA",
-            "confidence": 0.99997365,
-            "pageAnchor": {
-              "pageRefs": [
-                {
-                  "boundingPoly": {
-                    "normalizedVertices": [
-                      {
-                        "x": 0.24444444,
-                        "y": 0.35321102
-                      },
-                      {
-                        "x": 0.4125,
-                        "y": 0.35321102
-                      },
-                      {
-                        "x": 0.4125,
-                        "y": 0.38302752
-                      },
-                      {
-                        "x": 0.24444444,
-                        "y": 0.38302752
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "id": "8"
+            "confidence": 0.99997365
           },
           {
-            "textAnchor": {
-              "textSegments": [
-                {
-                  "startIndex": "245",
-                  "endIndex": "255"
-                }
-              ]
-            },
+            "id": "9",
             "type": "nationality",
             "mentionText": "VENEZOLANO",
-            "confidence": 0.9999981,
-            "pageAnchor": {
-              "pageRefs": [
-                {
-                  "boundingPoly": {
-                    "normalizedVertices": [
-                      {
-                        "x": 0.34305555,
-                        "y": 0.82568806
-                      },
-                      {
-                        "x": 0.5763889,
-                        "y": 0.82568806
-                      },
-                      {
-                        "x": 0.5763889,
-                        "y": 0.86926603
-                      },
-                      {
-                        "x": 0.34305555,
-                        "y": 0.86926603
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "id": "9"
+            "confidence": 0.9999981
           }
         ]
       },
@@ -389,7 +181,9 @@ echo $res->getBody();
 }
 ```
 
-#### 400
+#### 400 Invalid Request
+
+请求载荷格式错误或图像无法读取。
 
 ```json
 {
@@ -397,107 +191,84 @@ echo $res->getBody();
 }
 ```
 
-#### 409
+#### 409 Invalid Document Type
+
+documentType 缺失或不在支持的枚举列表中。
 
 ```json
 {
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [CC,RUT,PA,ENSAPA,DNI,CCVE,RIFVE,TLCC]"
+  "code": "MissingParameter",
+  "message": "documentType must be one of: [CC,RUT,PA,ENSAPA,DNI,CCVE,RIFVE,TLCC]"
 }
 ```
 
+> **WARNING: 弃用通知**
+**Scan Studio API 第 2 版已弃用，并将于 2026 年 11 月 25 日移除。** 请迁移至新的 v3 接口（`POST https://api.verifik.co/v3/ocr/scan-studio`），以获得持续支持和增强功能。
+
+## v2 与 v3 的主要区别
+
+| 功能 | 版本 2 | 版本 3 |
+|---------|-----------|-----------|
+| **字段结构** | 字段组织在 `fields` 对象中，包含 `kind`、`value`、`content`、`confidence` | 字段以数组形式组织，包含 `type`、`mentionText`、`confidence`、`textAnchor`、`pageAnchor` |
+| **边界区域** | 使用绝对像素值的 `polygon` 坐标 | 使用相对坐标（0–1）的 `normalizedVertices` |
+| **置信度分数** | 每个字段一个置信度 | 更精确的增强型置信度评分 |
+| **附加字段** | 基本证件字段 | `country`、`documentCategory`、`nationality` 等附加字段 |
+| **规范化值** | 仅提取的原始文本 | 包含用于日期和其他结构化数据的 `normalizedValue` |
+| **响应结构** | 包含 `age`、`gender` 字段 | 同样包含 `age`、`gender` 字段，另有 `country`、`documentCategory` |
+| **字段标识** | 使用字段名作为键 | 使用 `id` 和 `type` 更好地识别字段 |
+
+### 迁移的好处
+
+- **更高准确率**：OCR 准确率提升，置信度评分更优
+- **更好的结构**：字段数据组织更清晰，并采用标准化坐标
+- **更多数据**：更全面的证件信息提取
+- **面向未来**：v3 持续开发并提供支持
+
+### 功能
+
+- **预训练模型**：利用 Verifik 开发的预训练模型，性能卓越
+- **高准确率**：数据提取准确率出色，每个字段均附置信度分数
+- **结构化数据**：返回组织有序的字段数据，包含边界区域和置信度
+- **多种证件类型**：支持各类政府签发的身份证件和文件
+- **验证流程**：所有提取的信息均经过严格的验证与核实
+- `cropFace` 参数通过聚焦证件内容来帮助提高准确率。
+
+### 身份证件示例
+
+- [哥伦比亚身份证](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690232072151-image.jpeg)
+- [墨西哥 INE](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690301869522-image.png)
+
 ---
 
-## Version 2 (Deprecated)
+## 版本 2（已弃用）
 
-> **DANGER: Deprecated**
-**This version is deprecated and will be removed on November 25, 2026.** Please migrate to v3 for continued support.
+> **DANGER: 已弃用**
+**此版本已弃用，并将于 2026 年 11 月 25 日移除。** 请迁移至 v3 以获得持续支持。
 
-### Endpoint
+查看旧版版本 2 接口参考（POST /v2/ocr/scan-studio）
 
-```
-https://api.verifik.co/v2/ocr/scan-studio
-```
+**接口：** `POST https://api.verifik.co/v2/ocr/scan-studio`
 
-The Scan Studio offers a seamless and efficient solution for extracting critical information from scanned documents through state-of-the-art Optical Character Recognition (OCR) technology. To use this service, simply provide the document image in Base64-encoded format or a URL where the image is hosted, and let our system handle the rest.
+旧版 v2 接口接受相同的 `image` 和 `documentType`（`CC`、`RUT`、`PA`、`ENSAPA`、`DNI`、`CCVE`、`RIFVE`、`TLCC`）参数，返回以字段名为键的 `OCRExtraction.details.fields`，以及指向 `https://api.verifik.co/v3/ocr/scan-studio` 的 `deprecation` 通知对象。
 
-Powered by advanced OCR technology, the Scan Studio accurately extracts and interprets data from a wide variety of scanned documents, delivering the extracted information as structured OCR text accompanied by corresponding labels for easy integration and use. This ensures that users can quickly access and utilize the data in a format that suits their needs.
-
-To ensure the highest levels of data accuracy and reliability, all extracted information undergoes a rigorous validation and verification process. Each field is evaluated, with a clear status indicator showing whether the OCR prediction was accurate, giving users confidence in the quality of the results.
-
-**Note: The Scan Studio leverages pre-trained models developed by Verifik, which have been fine-tuned for exceptional performance. This results in faster response times and superior accuracy in data extraction, setting a new standard for reliability in document processing.**
-
-### Examples of ID's
-
-* [Colombian ID Card](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690232072151-image.jpeg)
-* [Mexico INE](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690301869522-image.png)
-
-### Headers
-
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
-
-### Parameters
-
-| Name           | Type    | Required | Description                                    |
-| -------------- | ------- | -------- | ---------------------------------------------- |
-| `image`        | string  | Yes      | Image in Base64 encoded format or a URL where the image is hosted. |
-| `documentType` | string  | Yes      | The document type you need to scan information from. Supported document types include: `CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`. |
-
-### Request
-
-#### Node.js
+#### Node.js (v2)
 
 ```javascript
-const axios = require('axios');
-let data = JSON.stringify({
-  "image": "/9j/4AAQSkZJRgABAQEASA....AAD/4gIoS=",
-  "documentType": "CC"
-});
-
-let config = {
-  method: 'post',
-  maxBodyLength: Infinity,
-  url: 'https://api.verifik.co/v2/ocr/scan-studio',
+const response = await fetch("https://api.verifik.co/v2/ocr/scan-studio", {
+  method: "POST",
   headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer <YOUR_JWT>'
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
   },
-  data : data
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
+  body: JSON.stringify({
+    image: "/9j/4AAQSkZJRgABAQEASA....AAD/4gIoS=",
+    documentType: "CC",
+  }),
 });
+console.log(await response.json());
 ```
 
-#### PHP
-
-```php
-<?php
-$client = new Client();
-$headers = [
-  'Content-Type' => 'application/json',
-  'Authorization' => '••••••'
-];
-$body = '{
-  "image": "/9j/4AAQSkZJRgABAQEA...xbjqiSXFqrqWSutTpCVOELMoqFhH/2Q==",
-  "documentType": "CC"
-}';
-$request = new Request('POST', 'https://api.verifik.co/v2/ocr/scan-studio', $headers, $body);
-$res = $client->sendAsync($request)->wait();
-echo $res->getBody();
-```
-
-### Response
-
-#### 200
+#### 200 Response (v2)
 
 ```json
 {
@@ -507,171 +278,27 @@ echo $res->getBody();
     "documentCategory": "Unknown",
     "documentNumber": "18.016.774",
     "documentType": "CCVE",
-    "firstNameMatchPercentage": 0,
-    "fullNameMatchPercentage": 0,
     "gender": "Male",
-    "imageValidated": false,
-    "infoValidationSupported": true,
-    "inputMethod": "NOT_SET",
-    "lastNameMatchPercentage": 0,
-    "namesMatch": false,
     "nationality": "VENEZOLANO",
     "OCRExtraction": {
       "details": {
         "docType": "VE",
-        "boundingRegions": [
-          {
-            "pageNumber": 1,
-            "polygon": [
-              {
-                "x": 0,
-                "y": 0
-              },
-              {
-                "x": 720,
-                "y": 0
-              },
-              {
-                "x": 720,
-                "y": 436
-              },
-              {
-                "x": 0,
-                "y": 436
-              }
-            ]
-          }
-        ],
-        "spans": [
-          {
-            "offset": 0,
-            "length": 256
-          }
-        ],
+        "confidence": 0.987,
         "fields": {
-          "documentNumber": {
-            "kind": "string",
-            "value": "18.016.774",
-            "boundingRegions": [
-              {
-                "pageNumber": 1,
-                "polygon": [
-                  {
-                    "x": 318,
-                    "y": 132
-                  },
-                  {
-                    "x": 395,
-                    "y": 133
-                  },
-                  {
-                    "x": 395,
-                    "y": 148
-                  },
-                  {
-                    "x": 318,
-                    "y": 147
-                  }
-                ]
-              }
-            ],
-            "content": "18.016.774",
-            "spans": [
-              {
-                "offset": 57,
-                "length": 10
-              }
-            ],
-            "confidence": 0.941
-          },
-          "lastName": {
-            "kind": "string",
-            "value": "TOVAR RATTIA",
-            "boundingRegions": [
-              {
-                "pageNumber": 1,
-                "polygon": [
-                  {
-                    "x": 179,
-                    "y": 150
-                  },
-                  {
-                    "x": 293,
-                    "y": 151
-                  },
-                  {
-                    "x": 293,
-                    "y": 168
-                  },
-                  {
-                    "x": 179,
-                    "y": 167
-                  }
-                ]
-              }
-            ],
-            "content": "TOVAR RATTIA",
-            "spans": [
-              {
-                "offset": 78,
-                "length": 12
-              }
-            ],
-            "confidence": 0.92
-          },
-          "firstName": {
-            "kind": "string",
-            "value": "JOSE DEL CARMEN",
-            "boundingRegions": [
-              {
-                "pageNumber": 1,
-                "polygon": [
-                  {
-                    "x": 178,
-                    "y": 174
-                  },
-                  {
-                    "x": 326,
-                    "y": 174
-                  },
-                  {
-                    "x": 326,
-                    "y": 192
-                  },
-                  {
-                    "x": 178,
-                    "y": 192
-                  }
-                ]
-              }
-            ],
-            "content": "JOSE DEL CARMEN",
-            "spans": [
-              {
-                "offset": 129,
-                "length": 15
-              }
-            ],
-            "confidence": 0.915
-          }
-        },
-        "confidence": 0.987
+          "documentNumber": { "kind": "string", "value": "18.016.774", "confidence": 0.941 },
+          "lastName": { "kind": "string", "value": "TOVAR RATTIA", "confidence": 0.92 },
+          "firstName": { "kind": "string", "value": "JOSE DEL CARMEN", "confidence": 0.915 }
+        }
       },
       "documentNumber": "18.016.774",
       "lastName": "TOVAR RATTIA",
       "firstName": "JOSE DEL CARMEN",
       "fullName": "JOSE DEL CARMEN TOVAR RATTIA"
     },
-    "requiresBackSide": false,
-    "scoreValidated": false,
     "status": "ACTIVE_BUT_UNVERIFIED",
     "type": "ocr",
-    "url": "https://cdn.verifik.co/ocr/68f18d25aafc7dbd2a0bd416/1761259822044-png",
     "validationMethod": "SCAN_STUDIO",
-    "_id": "68fab14516e502ba73138dd9",
-    "updatedAt": "2025-10-23T22:50:45.467Z",
-    "createdAt": "2025-10-23T22:50:45.467Z",
-    "__v": 0
+    "_id": "68fab14516e502ba73138dd9"
   },
   "signature": {
     "dateTime": "October 23, 2025 10:50 PM",
@@ -679,9 +306,8 @@ echo $res->getBody();
   },
   "id": "5G4EJ",
   "deprecation": {
-    "message": "This endpoint is deprecated. Please use the new endpoint instead. This endpoint will be removed on November 25, 2025. Check the documentation for more information.",
+    "message": "This endpoint is deprecated. Please use the new endpoint instead.",
     "code": "DEPRECATED",
-    "deadline": "2025-11-25 11:59:59",
     "details": {
       "documentation": "https://docs.verifik.co/ocr-engines/scan-studio",
       "endpoint": "https://api.verifik.co/v2/ocr/scan-studio",
@@ -691,47 +317,13 @@ echo $res->getBody();
 }
 ```
 
-#### 400
+纯文本 Markdown 参考
 
-```json
-{
-  "error": "Invalid request"
-}
+### 端点
+
+```
+POST https://api.verifik.co/v3/ocr/scan-studio
 ```
 
-#### 409
-
-```json
-{
-    "code": "MissingParameter",
-    "message": "documentType must be one of: [CC,RUT,PA,ENSAPA,DNI,CCVE,RIFVE,TLCC]"
-}
-```
-
-## Key Differences Between v2 and v3
-
-| Feature | Version 2 | Version 3 |
-|---------|-----------|-----------|
-| **Field Structure** | Fields organized in `fields` object with `kind`, `value`, `content`, `confidence` | Fields organized as array with `type`, `mentionText`, `confidence`, `textAnchor`, `pageAnchor` |
-| **Bounding Regions** | Uses `polygon` coordinates with absolute pixel values | Uses `normalizedVertices` with relative coordinates (0-1) |
-| **Confidence Scores** | Single confidence per field | Enhanced confidence scoring with more precision |
-| **Additional Fields** | Basic document fields | Additional fields like `country`, `documentCategory`, `nationality` |
-| **Normalized Values** | Raw extracted text only | Includes `normalizedValue` for dates and other structured data |
-| **Response Structure** | Includes `age`, `gender` fields | Also includes `age`, `gender` fields plus `country`, `documentCategory` |
-| **Field Identification** | Uses field names as keys | Uses `id` and `type` for better field identification |
-
-### Migration Benefits
-
-- **Enhanced Accuracy**: Improved OCR accuracy with better confidence scoring
-- **Better Structure**: More organized field data with normalized coordinates
-- **Additional Data**: More comprehensive document information extraction
-- **Future-Proof**: Active development and support for v3
-
-### Features
-
--   **Pre-trained Models**: Leverages pre-trained models developed by Verifik for exceptional performance
--   **High Accuracy**: Superior accuracy in data extraction with confidence scores for each field
--   **Structured Data**: Returns organized field data with bounding regions and confidence levels
--   **Multiple Document Types**: Supports various government-issued IDs and documents
--   **Validation Process**: All extracted information undergoes rigorous validation and verification
-- The `cropFace` parameter helps improve accuracy by focusing on document content.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 请求体必填参数：`image`（Base64 字符串或 HTTPS URL）、`documentType`（`CC`、`RUT`、`PA`、`ENSAPA`、`DNI`、`CCVE`、`RIFVE`、`TLCC`）。

@@ -1,13 +1,13 @@
-# United States — Vehicle Safety Recalls
+# 미국 — 차량 안전 리콜
 
-> Query official automotive safety recalls, safety campaigns, and defect investigations across US vehicles by VIN or Make/Model/Year.
+> VIN 또는 제조사/모델/연식으로 미국 차량의 공식 안전 리콜, 안전 캠페인, 결함 조사를 조회하세요.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/united-states/vehicle-safety-recalls/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/usa/vehicle/recalls`
 
-Lookup open automotive safety recalls and defect campaigns by VIN or vehicle make/model/year combination.
+VIN 또는 차량 제조사/모델/연식 조합으로 진행 중인 안전 리콜과 결함 캠페인을 조회합니다.
 
 ### Headers
 
@@ -21,10 +21,10 @@ Lookup open automotive safety recalls and defect campaigns by VIN or vehicle mak
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `vin` | `string` | Conditional | — | 17-character standardized Vehicle Identification Number (e.g., 5YJSA1E26MF123456). Required if make, model, and modelYear are not provided. |
-| `make` | `string` | Conditional | — | Vehicle manufacturer make (e.g., TESLA, FORD, TOYOTA). Required if vin is not provided. |
-| `model` | `string` | Conditional | — | Vehicle model name (e.g., MODEL S, F-150, CAMRY). Required if vin is not provided. |
-| `modelYear` | `string` | Conditional | — | 4-digit manufacturing model year (e.g., 2021). Required if vin is not provided. |
+| `vin` | `string` | Conditional | — | 표준 17자리 차량 식별 번호(예: 5YJSA1E26MF123456). make, model, modelYear를 제공하지 않으면 필수입니다. |
+| `make` | `string` | Conditional | — | 차량 제조사(예: TESLA, FORD, TOYOTA). vin을 제공하지 않으면 필수입니다. |
+| `model` | `string` | Conditional | — | 차량 모델명(예: MODEL S, F-150, CAMRY). vin을 제공하지 않으면 필수입니다. |
+| `modelYear` | `string` | Conditional | — | 4자리 연식(예: 2021). vin을 제공하지 않으면 필수입니다. |
 
 ### Example Query
 
@@ -111,39 +111,39 @@ Lookup open automotive safety recalls and defect campaigns by VIN or vehicle mak
 }
 ```
 
-The **United States Vehicle Safety Recalls API** queries official federal vehicle safety records to retrieve active safety campaigns, uncompleted defect remedies, and manufacturer recalls affecting motor vehicles operating on American roads.
+**미국 차량 안전 리콜 API**는 공식 연방 차량 안전 기록을 조회하여 미국 도로에서 운행되는 자동차에 영향을 주는 진행 중인 안전 캠페인, 미완료 결함 시정 조치, 제조사 리콜을 가져옵니다.
 
-Whether checking an individual car by its unique 17-character Vehicle Identification Number (VIN) or screening an entire commercial fleet by manufacturer Make, Model, and Model Year, this endpoint provides defect summaries, risk consequences, remedy actions, and campaign identification numbers directly from the official vehicle safety authority.
-
----
-
-## API Reference
-
-### Notes
-
-- **Federal Safety Standards:** Recall campaigns reflect official defect determinations and safety notifications coordinated by the official vehicle safety authority in accordance with Federal Motor Vehicle Safety Standards (FMVSS).
-- **Fleet Management & Underwriting:** Insurance carriers, auto lenders, and fleet managers leverage this endpoint to identify vehicles requiring urgent repairs before approving leases or issuing commercial policies.
-- **Remedy Cost Exemption:** Under US federal law, safety recall repairs are executed free of charge by franchised brand dealerships regardless of vehicle ownership history or warranty status.
+고유한 17자리 차량 식별 번호(VIN)로 개별 차량을 확인하든, 제조사, 모델, 연식으로 상용 차량 전체를 점검하든, 이 엔드포인트는 결함 요약, 위험 결과, 시정 조치, 캠페인 식별 번호를 공식 차량 안전 당국에서 직접 제공합니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 참고
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **연방 안전 기준:** 리콜 캠페인은 Federal Motor Vehicle Safety Standards(FMVSS)에 따라 공식 차량 안전 당국이 조율한 공식 결함 판정과 안전 통지를 반영합니다.
+- **차량 관리 및 보험 인수:** 보험사, 자동차 대출 기관, 차량 관리자는 리스 승인이나 상업용 보험 증권 발급 전에 긴급 수리가 필요한 차량을 파악하기 위해 이 엔드포인트를 활용합니다.
+- **시정 비용 면제:** 미국 연방법에 따라 안전 리콜 수리는 차량 소유 이력이나 보증 상태와 관계없이 해당 브랜드의 공식 딜러에서 무상으로 진행됩니다.
+
+---
+
+## 샌드박스 테스트
+
+샌드박스 모드에서 다음 테스트 매개변수를 사용하면 운영 크레딧을 소모하지 않고 각 응답 시나리오를 시뮬레이션할 수 있습니다:
+
+| 시나리오 | 전달할 매개변수 | 예상 HTTP 상태 및 결과 |
 | :--- | :--- | :--- |
-| **Vehicle with Recalls (by 17-char VIN)** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
-| **Vehicle with Recalls (by Make/Model/Year)** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`, `hasRecalls: true`, full recall campaign details |
-| **VIN Not Found** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `vin` and `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
+| **리콜 대상 차량(17자리 VIN 기준)** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
+| **리콜 대상 차량(제조사/모델/연식 기준)** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`, `hasRecalls: true`, 리콜 캠페인 전체 세부 정보 |
+| **VIN을 찾을 수 없음** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **매개변수 누락** | `vin`과 `make`/`model`/`modelYear` 생략 | `409 Conflict` — `code: "MissingParameter"` |
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/usa/vehicle/recalls
 ```
 
-- Query params: `vin`, `make`, `model`, `modelYear`
+- 쿼리 매개변수: `vin`, `make`, `model`, `modelYear`

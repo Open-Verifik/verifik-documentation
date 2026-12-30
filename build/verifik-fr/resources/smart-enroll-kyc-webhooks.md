@@ -45,20 +45,20 @@ L'ordre varie selon la configuration du projet (étapes facultatives, skip KYC, 
 
 ```mermaid
 flowchart TD
-    start["User opens link"] -->|"app_registration_created"| form["Sign-up form"]
-    form -->|"app_registration_sync_sign_up_form"| otp["Email + Phone OTP"]
-    otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validated"]
+    start["L'utilisateur ouvre le lien"] -->|"app_registration_created"| form["Formulaire d'inscription"]
+    form -->|"app_registration_sync_sign_up_form"| otp["OTP par e-mail + téléphone"]
+    otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validé"]
     otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["Instructions"]
-    instructions -->|"app_registration_sync_instructions"| doc["Document scan"]
-    doc -->|"document_liveness_failed"| dlReject["409 Document Liveness Failed"]
-    doc -->|"document_validation_created (+ documentLiveness)"| source["Official source lookup"]
-    source -->|"document_validation_source_lookup"| liveness["Liveness / biometric"]
-    liveness -->|"biometric_validation_validated"| face["Face comparison"]
+    instructions -->|"app_registration_sync_instructions"| doc["Numérisation de document"]
+    doc -->|"document_liveness_failed"| dlReject["409 Échec de la vivacité du document"]
+    doc -->|"document_validation_created (+ documentLiveness)"| source["Consultation de la source officielle"]
+    source -->|"document_validation_source_lookup"| liveness["Vivacité / biométrie"]
+    liveness -->|"biometric_validation_validated"| face["Comparaison faciale"]
     face -->|"face_verification_compare"| syncEnd["sync: end"]
     syncEnd -->|"app_registration_completed"| done["COMPLETED"]
-    syncEnd -->|"app_registration_needs_manual_verification"| manual["Manual review"]
-    manual -->|"resolve blockers"| syncEnd
-    skipPath["Skip KYC path"] -->|"app_registration_completed_without_kyc"| done
+    syncEnd -->|"app_registration_needs_manual_verification"| manual["Examen manuel"]
+    manual -->|"résoudre les blocages"| syncEnd
+    skipPath["Parcours sans KYC"] -->|"app_registration_completed_without_kyc"| done
 ```
 
 ---

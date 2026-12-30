@@ -130,7 +130,7 @@ Payload assinado quando a consulta responde:
 
 Use para **subscrição de seguros**, **onboarding de frotas** e **due diligence** antes de registrar ou financiar um veículo chileno.
 
-### Notes
+### Observações
 
 - **Sem registro ativo** retorna **HTTP 200** com **`hasTheftReport: false`** — não é um 404.
 - **Modo sandbox:** a placa **`PTKX93`** retorna um perfil sem encargo; **`NG8245`** retorna um registro de roubo.
@@ -145,4 +145,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cl/vehicle-stolen
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

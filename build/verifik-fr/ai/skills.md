@@ -90,7 +90,7 @@ Antigravity découvre automatiquement les fichiers `SKILL.md` dans `.agents/skil
 
 Chaque artefact est servi avec des en-têtes propres `text/markdown; charset=utf-8` (ou `application/json; charset=utf-8`) et CORS activé pour les agents :
 
-| Artefact | URL | Usage |
+| Artefact | URL | Utilisation |
 | :--- | :--- | :--- |
 | **Skill racine** | [`https://docs.verifik.co/skill.md`](https://docs.verifik.co/skill.md) | Skill canonique couvrant REST, flux hébergés, Document Liveness, Biométrie, SmartReports et sécurité MCP |
 | **Index de la documentation** | [`https://docs.verifik.co/llms.txt`](https://docs.verifik.co/llms.txt) | Carte structurée de toute la documentation pointant vers les miroirs `.md` bruts |

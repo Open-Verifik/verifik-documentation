@@ -36,7 +36,7 @@
   "url": "https://your-app.example.com/webhooks/verifik",
   "name": "KYC Onboarding Events",
   "isActive": true,
-  "description": "Receives signed KYC verification completion events",
+  "description": "KYC 検証完了の署名付きイベントを受信します",
   "link": [
     "66df24f4c80823e06a348019"
   ],

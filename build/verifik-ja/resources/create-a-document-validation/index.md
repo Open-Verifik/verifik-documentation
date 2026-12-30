@@ -7,10 +7,10 @@
 
 **POST** `https://api.verifik.co/v2/document-validations`
 
-Create a new Document Validation record directly under your authenticated client with documentType, documentNumber, document image URL, and optional webhook/redirect metadata. For hosted SmartEnroll onboarding sessions, see POST /v2/document-validations/app-registration.
+documentType、documentNumber、書類画像の URL、および任意の Webhook／リダイレクトのメタデータを指定して、認証済みクライアントに新しい書類検証レコードを直接作成します。ホスト型 SmartEnroll のオンボーディングセッションについては、POST /v2/document-validations/app-registration をご覧ください。
 
-- Direct Server-to-Server Create
-- Webhook & Redirect Support
+- サーバー間での直接作成
+- Webhook とリダイレクトに対応
 
 ### Headers
 
@@ -23,13 +23,13 @@ Create a new Document Validation record directly under your authenticated client
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type code (for example `CC`, `DNI`, `INE`, `PA`). |
-| `documentNumber` | `string` | No | — | Document number associated with the validation record. Example: `1234567890`. |
-| `type` | `string` | No | `validation` | Validation workflow type. Values: `validation`, `login`, `signup`, `ocr`, `demo`. Example: `validation`. |
-| `url` | `string` | No | — | Optional HTTPS URL of the document image. Example: `https://storage.verifik.co/docs/front.jpg`. |
-| `redirectUrl` | `string` | No | — | Optional redirect URL after validation completion. Example: `https://example.com/kyc/complete`. |
-| `webhookUrl` | `string` | No | — | Optional webhook callback URL. Example: `https://example.com/webhooks/verifik`. |
-| `requires2FA` | `boolean` | No | `false` | Whether two-factor authentication is required. |
+| `documentType` | `string` | Yes | — | 書類の種類のコード（例: `CC`、`DNI`、`INE`、`PA`）。 |
+| `documentNumber` | `string` | No | — | 検証レコードに関連付けられた書類番号。 Example: `1234567890`. |
+| `type` | `string` | No | `validation` | 検証ワークフローの種類。 Values: `validation`, `login`, `signup`, `ocr`, `demo`. Example: `validation`. |
+| `url` | `string` | No | — | 書類画像の HTTPS URL（任意）。 Example: `https://storage.verifik.co/docs/front.jpg`. |
+| `redirectUrl` | `string` | No | — | 検証完了後のリダイレクト URL（任意）。 Example: `https://example.com/kyc/complete`. |
+| `webhookUrl` | `string` | No | — | Webhook コールバック URL（任意）。 Example: `https://example.com/webhooks/verifik`. |
+| `requires2FA` | `boolean` | No | `false` | 二要素認証が必要かどうか。 |
 
 ### Example Request Body
 
@@ -48,7 +48,7 @@ Create a new Document Validation record directly under your authenticated client
 
 #### 200 OK
 
-Newly created Document Validation record.
+新しく作成された書類検証レコード。
 
 ```json
 {
@@ -86,12 +86,12 @@ Newly created Document Validation record.
 }
 ```
 
-## Related Endpoints
+## 関連エンドポイント
 
 - For SmartEnroll App Registration document scanning (front/back Base64 OCR + Colombian barcode cross-check), use [Create an App Registration Document Validation](/verifik-ja/resources/app-registrations/create-an-app-registration-document-validation).
-- To run official government name verification on an existing validation, use [Create a Name Validation](/verifik-ja/resources/create-a-name-validation).
+- 既存の検証に対して政府の公式記録による氏名検証を行うには、[氏名検証を作成する](/verifik-ja/resources/create-a-name-validation)を使用してください。
 
-Plaintext Markdown Reference
+プレーンテキストの Markdown リファレンス
 
 ### Endpoint
 
@@ -99,5 +99,5 @@ Plaintext Markdown Reference
 POST https://api.verifik.co/v2/document-validations
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Body params: `documentType`, `documentNumber`, `type` (`validation` | `login` | `signup` | `ocr` | `demo`), `url`, `redirectUrl`, `webhookUrl`, `requires2FA`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 本文パラメータ: `documentType`、`documentNumber`、`type`（`validation` | `login` | `signup` | `ocr` | `demo`）、`url`、`redirectUrl`、`webhookUrl`、`requires2FA`。

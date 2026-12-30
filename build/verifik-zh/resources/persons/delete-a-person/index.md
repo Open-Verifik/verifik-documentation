@@ -1,15 +1,15 @@
-# Delete a Person
+# 删除人员
 
-> Delete a person record from the facial recognition system
+> 从人脸识别系统中删除人员记录
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/persons/delete-a-person/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/face-recognition/persons/{id}`
 
-Permanently delete a person and their enrolled face encodings from the facial recognition index, or pass optional query param collection to detach from one collection only.
+从人脸识别索引中永久删除人员及其已注册的人脸编码；也可传入可选查询参数 collection，仅将其从某一个集合中移出。
 
-- Permanent biometric purge
+- 永久清除生物特征
 - MCP: face_recognition_persons_delete
 
 ### Headers
@@ -23,13 +23,13 @@ Permanently delete a person and their enrolled face encodings from the facial re
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Person MongoDB `_id`. Example: `person_123456789`. |
+| `id` | `string` | Yes | — | 人员的 MongoDB `_id`。 Example: `person_123456789`. |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `collection` | `string` | No | — | Optional collection ID to detach the person from that single collection rather than deleting the full record when other collections remain. |
+| `collection` | `string` | No | — | 可选的集合 ID：当该人员仍属于其他集合时，仅将其从该集合中移出，而不删除整条记录。 |
 
 ### Example Path Parameters
 
@@ -43,7 +43,7 @@ Permanently delete a person and their enrolled face encodings from the facial re
 
 #### 200 OK
 
-Deleted person confirmation.
+已删除人员的确认信息。
 
 ```json
 {
@@ -76,18 +76,18 @@ Deleted person confirmation.
 }
 ```
 
-## Notes
+## 说明
 
-- **Permanent deletion**: when the full person is removed, face encodings and related enrollment data are permanently deleted.
-- **`collection` query**: use when you only need to detach membership from one collection.
+- **永久删除**：完整移除人员时，其人脸编码和相关注册数据将被永久删除。
+- **`collection` 查询参数**：仅需解除与某一个集合的归属关系时使用。
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional query: `collection`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。可选查询参数：`collection`。

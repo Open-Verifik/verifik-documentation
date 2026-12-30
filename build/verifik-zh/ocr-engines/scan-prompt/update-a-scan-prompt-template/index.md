@@ -1,16 +1,16 @@
-# Update a Scan Prompt Template
+# 更新 Scan Prompt 模板
 
-> Update an existing scan prompt template
+> 更新现有的 Scan Prompt 模板
 > Canonical docs: https://docs.verifik.co/verifik-zh/ocr-engines/scan-prompt/update-a-scan-prompt-template/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/ocr/scan-prompt/template/{id}`
 
-Update an existing scan prompt template. Clients can update their own custom templates; system templates are protected.
+更新现有的 Scan Prompt 模板。客户可以更新自己的自定义模板；系统模板受保护。
 
-- Client-owned Templates Only
-- System Templates Protected
+- 仅限客户拥有的模板
+- 系统模板受保护
 
 ### Headers
 
@@ -23,20 +23,20 @@ Update an existing scan prompt template. Clients can update their own custom tem
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique ObjectId of the template to update. Example: `template_id_123`. |
+| `id` | `string` | Yes | — | 要更新的模板的唯一 ObjectId。 Example: `template_id_123`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | Template name. Example: `Updated CC Template`. |
-| `description` | `string` | No | — | Template description. Example: `Updated description`. |
-| `prompt` | `string` | No | — | The prompt text (minimum `50` characters). |
-| `documentTypes` | `string[]` | No | — | Array of document types this template applies to. |
-| `fields` | `string[]` | No | — | Array of fields to extract. |
-| `format` | `string` | No | — | Output format (e.g. `json`). |
-| `requiresBackSide` | `boolean` | No | — | Whether the template requires a back side image. |
-| `active` | `boolean` | No | — | Whether the template is active. |
+| `name` | `string` | No | — | 模板名称。 Example: `Updated CC Template`. |
+| `description` | `string` | No | — | 模板说明。 Example: `Updated description`. |
+| `prompt` | `string` | No | — | 提示词文本（至少 `50` 个字符）。 |
+| `documentTypes` | `string[]` | No | — | 此模板适用的证件类型数组。 |
+| `fields` | `string[]` | No | — | 要提取的字段数组。 |
+| `format` | `string` | No | — | 输出格式（例如 `json`）。 |
+| `requiresBackSide` | `boolean` | No | — | 该模板是否需要背面图像。 |
+| `active` | `boolean` | No | — | 该模板是否处于启用状态。 |
 
 ### Example Path Parameters
 
@@ -51,7 +51,7 @@ Update an existing scan prompt template. Clients can update their own custom tem
 ```json
 {
   "name": "Updated CC Template",
-  "description": "Updated description",
+  "description": "更新后的说明",
   "prompt": "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
   "documentTypes": [
     "CC"
@@ -71,7 +71,7 @@ Update an existing scan prompt template. Clients can update their own custom tem
 
 #### 200 OK
 
-Updated Scan Prompt template.
+更新后的 Scan Prompt 模板。
 
 ```json
 {
@@ -101,7 +101,7 @@ Updated Scan Prompt template.
 
 #### 403 Forbidden
 
-Attempted to modify a system template.
+尝试修改系统模板。
 
 ```json
 {
@@ -112,7 +112,7 @@ Attempted to modify a system template.
 
 #### 404 Not Found
 
-Template ID not found.
+未找到模板 ID。
 
 ```json
 {
@@ -121,20 +121,20 @@ Template ID not found.
 }
 ```
 
-## Features
+## 功能
 
-- **Template Updates**: Update existing template properties
-- **Access Control**: Clients can only update their own templates
-- **System Template Protection**: Clients cannot update system templates
-- **Flexible Updates**: Update any template property as needed
+- **模板更新**：更新现有模板属性
+- **访问控制**：客户只能更新自己的模板
+- **系统模板保护**：客户端无法更新系统模板
+- **灵活更新**：按需更新任意模板属性
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body params: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。请求体参数：`name`、`description`、`prompt`、`documentTypes`、`fields`、`format`、`requiresBackSide`、`active`。

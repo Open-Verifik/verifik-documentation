@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Example Path Parameters
 
@@ -102,17 +102,17 @@
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**型:** String
+**必須:** 必須
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String
+**必須:** 必須
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-## Features
+## 機能
 
 - **ID による取得**: 一意の ID を使用して特定の電話番号認証を取得
 - **完全な情報**: 検証プロセスの詳細をすべて含む
@@ -131,4 +131,4 @@
 GET https://api.verifik.co/v2/phone-validations/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

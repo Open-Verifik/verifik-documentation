@@ -1,13 +1,13 @@
-# Spain — Tax ID Validation (NIF / NIE / CIF)
+# Espanha — Validação de identificação fiscal (NIF / NIE / CIF)
 
-> Validate Spanish fiscal identification codes (NIF, NIE, CIF) with cryptographic checksum validation, entity type breakdown, and VIES registration status.
+> Valide códigos de identificação fiscal espanhóis (NIF, NIE, CIF) com validação criptográfica de dígito verificador, detalhamento do tipo de entidade e situação de registro no VIES.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/spain-tax-id-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/es/tax-id/validate`
 
-Validate a Spanish tax identifier against official cryptographic control formulas and the official tax authority database.
+Valide um identificador fiscal espanhol com as fórmulas criptográficas oficiais de controle e a base de dados oficial da autoridade tributária.
 
 ### Headers
 
@@ -21,8 +21,8 @@ Validate a Spanish tax identifier against official cryptographic control formula
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Spanish fiscal identifier to validate (e.g., A28015865, 12345678Z, Y1234567X). |
-| `documentType` | `string` | No | — | Explicit document classification (NIF, NIE, or CIF). If omitted, the service infers type automatically from syntax. |
+| `documentNumber` | `string` | Yes | — | Identificador fiscal espanhol a validar (ex.: A28015865, 12345678Z, Y1234567X). |
+| `documentType` | `string` | No | — | Classificação explícita do documento (NIF, NIE ou CIF). Se omitida, o serviço infere o tipo automaticamente pela sintaxe. |
 
 ### Example Query
 
@@ -95,33 +95,33 @@ Validate a Spanish tax identifier against official cryptographic control formula
 }
 ```
 
-The **Spain Tax ID Validation API** authenticates Spanish fiscal identification codes, verifying natural citizens (*NIF*), foreign residents (*NIE*), and corporate entities (*CIF*).
+A **API de validação de identificação fiscal da Espanha** autentica códigos de identificação fiscal espanhóis, verificando cidadãos (*NIF*), residentes estrangeiros (*NIE*) e pessoas jurídicas (*CIF*).
 
-The service evaluates official check-digit algorithms (modulo 23 control letters for personal NIF/NIE and modulo 11 checksums for corporate CIFs), classifies the legal structure and province of incorporation, and cross-references registration in the European VIES database.
-
----
-
-## API Reference
-
-### Notes
-
-- **Entity Types in CIFs:** The initial letter designates the legal form (`A`: Sociedad Anónima, `B`: Sociedad de Responsabilidad Limitada, `C`: Sociedad Colectiva, `G`: Asociaciones, etc.).
-- **Province Determination:** The first two digits of the numerical block identify the provincial delegation of incorporation (e.g., `28` for Madrid, `08` for Barcelona).
-- **VIES Registration:** The `viesRegistered` flag indicates whether the entity has an active intra-Community VAT operator listing with the official tax authority.
+O serviço avalia os algoritmos oficiais de dígito verificador (letras de controle de módulo 23 para NIF/NIE de pessoas e somas de verificação de módulo 11 para CIF de empresas), classifica a estrutura jurídica e a província de constituição e cruza o registro com a base europeia VIES.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### Notas
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **Tipos de entidade nos CIFs:** a letra inicial indica a forma jurídica (`A`: Sociedad Anónima, `B`: Sociedad de Responsabilidad Limitada, `C`: Sociedad Colectiva, `G`: Asociaciones etc.).
+- **Determinação da província:** os dois primeiros dígitos do bloco numérico identificam a delegação provincial de constituição (ex.: `28` para Madri, `08` para Barcelona).
+- **Registro no VIES:** o indicador `viesRegistered` mostra se a entidade tem cadastro ativo de operador intracomunitário de IVA junto à autoridade tributária oficial.
+
+---
+
+## Testes no sandbox
+
+Use os seguintes parâmetros de teste no modo Sandbox para simular cada cenário de resposta sem consumir créditos de produção:
+
+| Cenário | Parâmetros a enviar | Status HTTP e resultado esperados |
 | :--- | :--- | :--- |
-| **Valid Corporate CIF (Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
-| **Valid Individual DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
-| **Invalid Check Digit** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
-| **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **CIF empresarial válido (Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
+| **DNI / NIF válido de pessoa física** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
+| **Dígito verificador inválido** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
+| **Não encontrado** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
+| **Parâmetros ausentes** | Omita `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
 
 Referência Markdown em texto simples
 
@@ -131,4 +131,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/es/tax-id/validate
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Parâmetros de consulta: `documentNumber`, `documentType`

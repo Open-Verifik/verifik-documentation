@@ -102,4 +102,4 @@ SISCONMP(Sistema de Control y Monitoreo de Personal)에서 운송·화물 업자
 GET https://api.verifik.co/v2/co/sisconmp/trainings
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

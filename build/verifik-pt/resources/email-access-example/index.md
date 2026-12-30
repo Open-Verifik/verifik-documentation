@@ -1,44 +1,44 @@
-# Email Access Example
+# Exemplo de acesso por e-mail
 
-> Complete tutorial for implementing email-based app login authentication
+> Tutorial completo para implementar a autenticação de login de aplicativo por e-mail
 
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/email-access-example/
-### Overview
+### Visão geral
 
-This tutorial demonstrates how to implement email-based authentication for app login flows using Verifik's email validation system.
+Este tutorial mostra como implementar a autenticação por e-mail em fluxos de login de aplicativo usando o sistema de validação de e-mail da Verifik.
 
-### Prerequisites
+### Pré-requisitos
 
-Before starting, ensure you have:
+Antes de começar, verifique se você tem:
 
-- A **Project** with login configuration
-- A **ProjectFlow** with `type = "login"`
-- Email validation enabled in your project flow
+- Um **Project** com configuração de login
+- Um **ProjectFlow** com `type = "login"`
+- Validação de e-mail ativada no seu fluxo de projeto
 
-### Configuration Setup
+### Configuração
 
-If you haven't created a project and a projectFlow with the property `type = "login"`, follow these guides:
+Se você ainda não criou um projeto e um projectFlow com a propriedade `type = "login"`, siga estes guias:
 
-- [Create a Project](/resources/projects/projects-create)
-- [Create a Project Flow](/resources/project-flows/project-flows-update)
+- [Criar um projeto](/verifik-pt/resources/projects/projects-create)
+- [Criar um fluxo de projeto](/verifik-pt/resources/project-flows/project-flows-update)
 
-## Implementation Flow
+## Fluxo de implementação
 
-The email access flow consists of two main steps:
+O fluxo de acesso por e-mail tem duas etapas principais:
 
-1. **Create Email Validation** - Generate an OTP and send it to the user's email
-2. **Validate Email Validation** - Verify the OTP entered by the user
+1. **Criar a validação de e-mail** - Gere um OTP e envie-o ao e-mail do usuário
+2. **Validar a validação de e-mail** - Verifique o OTP informado pelo usuário
 
-### Step 1: Create Email Validation
+### Etapa 1: criar a validação por e-mail
 
-First, create an email validation to send an OTP to the user's email address.
+Primeiro, crie uma validação de e-mail para enviar um OTP ao endereço de e-mail do usuário.
 
 **Endpoint:**
 ```
 POST https://api.verifik.co/v2/email-validations
 ```
 
-**Request Example:**
+**Exemplo de requisição:**
 
 #### JavaScript
 
@@ -162,7 +162,7 @@ let dataTask = session.dataTask(with: request as URLRequest, completionHandler: 
 dataTask.resume()
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "data": {
@@ -176,16 +176,16 @@ dataTask.resume()
 }
 ```
 
-### Step 2: Validate Email Validation
+### Etapa 2: validar a validação por e-mail
 
-After the user receives the OTP via email, validate it to complete the login process.
+Depois que o usuário receber o OTP por e-mail, valide-o para concluir o login.
 
 **Endpoint:**
 ```
 POST https://api.verifik.co/v2/email-validations/validate
 ```
 
-**Request Example:**
+**Exemplo de requisição:**
 
 #### JavaScript
 
@@ -297,7 +297,7 @@ let dataTask = session.dataTask(with: request as URLRequest, completionHandler: 
 dataTask.resume()
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "success": true,
@@ -314,16 +314,16 @@ dataTask.resume()
 }
 ```
 
-### Step 3: Retrieve App Login Object
+### Etapa 3: obter o objeto de login de aplicativo
 
-After successful email validation, use the token to retrieve the complete AppLogin object with all its details.
+Após a validação do e-mail, use o token para obter o objeto AppLogin completo com todos os seus detalhes.
 
 **Endpoint:**
 ```
 GET https://api.verifik.co/v2/app-logins/{appLoginId}
 ```
 
-**Request Example:**
+**Exemplo de requisição:**
 
 #### JavaScript
 
@@ -416,7 +416,7 @@ let dataTask = session.dataTask(with: request as URLRequest, completionHandler: 
 dataTask.resume()
 ```
 
-**Response:**
+**Resposta:**
 ```json
 {
   "data": {
@@ -448,32 +448,32 @@ dataTask.resume()
 }
 ```
 
-## Complete Flow Summary
+## Resumo do fluxo completo
 
-1. **User initiates login** with their email address
-2. **System creates email validation** and sends OTP to user's email
-3. **User receives OTP** via email
-4. **User enters OTP** in your application
-5. **System validates OTP** and creates AppLogin record
-6. **System retrieves AppLogin object** with complete validation details
-7. **User gains access** with authentication token and complete login data
+1. **O usuário inicia o login** com seu endereço de e-mail
+2. **O sistema cria a validação de e-mail** e envia o OTP ao e-mail do usuário
+3. **O usuário recebe o OTP** por e-mail
+4. **O usuário informa o OTP** no seu aplicativo
+5. **O sistema valida o OTP** e cria o registro AppLogin
+6. **O sistema obtém o objeto AppLogin** com todos os detalhes da validação
+7. **O usuário obtém acesso** com um token de autenticação e os dados completos de login
 
-## Related Documentation
+## Documentação relacionada
 
-- [Create an Email Validation](/resources/create-an-email-validation)
-- [Validate an Email Validation](/resources/validate-an-email-validation)
-- [Retrieve an App Login](/resources/retrieve-an-app-login)
-- [Create an App Login](/resources/create-an-app-login)
+- [Criar uma validação de e-mail](/verifik-pt/resources/create-an-email-validation)
+- [Validar uma validação de e-mail](/verifik-pt/resources/validate-an-email-validation)
+- [Consultar um login de aplicativo](/verifik-pt/resources/retrieve-an-app-login)
+- [Criar um login de aplicativo](/verifik-pt/resources/create-an-app-login)
 
-## Video Tutorial
+## Tutorial em vídeo
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wYJcFnMhtKg" title="Email Access Example Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/wYJcFnMhtKg" title="Tutorial de exemplo de acesso por e-mail" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-### Features
+### Recursos
 
-- **Email-based Authentication**: Secure login using email OTP verification
-- **Automatic AppLogin Creation**: AppLogin records are created automatically upon successful validation
-- **Time-limited OTP**: OTP codes expire for security
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Complete Integration**: End-to-end tutorial for email authentication flows
-- **Token-based Access**: Secure authentication tokens for application access
+- **Autenticação por e-mail**: login seguro com verificação de OTP por e-mail
+- **Criação automática de AppLogin**: os registros AppLogin são criados automaticamente após a validação bem-sucedida
+- **OTP com tempo limitado**: os códigos OTP expiram por segurança
+- **Várias linguagens de programação**: suporte a JavaScript, Python, PHP e Swift
+- **Integração completa**: tutorial de ponta a ponta para fluxos de autenticação por e-mail
+- **Acesso baseado em token**: tokens de autenticação seguros para acesso ao aplicativo

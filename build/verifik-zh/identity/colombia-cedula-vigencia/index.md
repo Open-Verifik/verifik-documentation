@@ -123,10 +123,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentNumber: "1121329661"` | 包含上文所列字段的 200。 |
-| 缺少必填值 | Omit `documentNumber` | 409 MissingParameter。 |
+| 缺少必填值 | 省略 `documentNumber` | 409 MissingParameter。 |
 | 未知的值 | `documentNumber: "0000000000"` | 数据源没有该记录时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -136,4 +136,4 @@
 GET https://api.verifik.co/v2/co/cedula/vigencia
 ```
 
-- Query params: `documentNumber`
+- 查询参数：`documentNumber`

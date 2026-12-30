@@ -81,4 +81,4 @@
 GET https://api.verifik.co/v2/co/sigep/name
 ```
 
-- Query params: `fullName`
+- 查询参数：`fullName`

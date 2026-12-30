@@ -181,4 +181,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-batches/from-file
 ```
 
-- Body params: `batchConfiguration`, `name`, `content`, `format`, `autoStart`
+- Parâmetros do corpo: `batchConfiguration`, `name`, `content`, `format`, `autoStart`

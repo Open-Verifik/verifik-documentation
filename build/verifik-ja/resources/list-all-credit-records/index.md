@@ -1,13 +1,13 @@
-# List All Credit Records
+# すべてのクレジットレコードを一覧表示する
 
-> Retrieve a list of all credit records with optional filtering and pagination
+> すべてのクレジットレコードの一覧を取得します。フィルタリングとページ分割も利用できます
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/list-all-credit-records/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits`
 
-Retrieve a list of Credit records in Verifik's system. This endpoint returns an array of credit objects, each containing detailed information about credit transactions, balances, and associated client accounts.
+Verifik システム内のクレジットレコードの一覧を取得します。このエンドポイントはクレジットオブジェクトの配列を返し、各オブジェクトには取引、残高、関連するクライアントアカウントの詳細情報が含まれます。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Retrieve a list of Credit records in Verifik's system. This endpoint returns an 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Specifies the page number for pagination, starting from 1. |
-| `perPage` | `Number` | No | — | Defines the number of items per page for pagination. Example: `20`. |
-| `populates[]` | `String` | No | — | Populates the specified field, transforming identifier references into full objects. Available options: client, superAdmin Values: `client`, `superAdmin`. |
-| `wherestatus` | `String` | No | — | Where condition to filter by status. Options: approved, pending, failed, postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
-| `wherecategory` | `String` | No | — | Where condition to filter by category. Options: purchase, usage Values: `purchase`, `usage`. |
+| `page` | `Number` | No | — | ページ分割で取得するページ番号を指定します。1 から始まります。 |
+| `perPage` | `Number` | No | — | ページ分割での 1 ページあたりの件数を定義します。 Example: `20`. |
+| `populates[]` | `String` | No | — | 指定したフィールドを展開し、識別子の参照を完全なオブジェクトに変換します。使用できる値: client、superAdmin Values: `client`, `superAdmin`. |
+| `wherestatus` | `String` | No | — | ステータスで絞り込む where 条件。使用できる値: approved、pending、failed、postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
+| `wherecategory` | `String` | No | — | カテゴリで絞り込む where 条件。使用できる値: purchase、usage Values: `purchase`, `usage`. |
 
 ### Example Query
 
@@ -88,10 +88,10 @@ Retrieve a list of Credit records in Verifik's system. This endpoint returns an 
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/credits
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`
+- クエリパラメータ: `page`、`perPage`、`populates[]`、`wherestatus`、`wherecategory`

@@ -168,4 +168,4 @@ Verifikのレイアウトモデル（temperature `0.2`）を使用して、自�
 POST https://api.verifik.co/v2/smart-report-templates/generate-layout
 ```
 
-- Body params: `prompt`, `mode`, `previewData`, `currentSections`, `selectedSection`
+- 本文パラメータ: `prompt`、`mode`、`previewData`、`currentSections`、`selectedSection`

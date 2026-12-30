@@ -77,7 +77,7 @@ Le service Résolutions SIMIT donne accès aux informations détaillées sur les
 }
 ```
 
-### Notes
+### Remarques
 
 - Les résolutions SIMIT sont les décisions officielles relatives aux infractions routières.
 - Le statut « Pendiente de pago » indique que la résolution est en attente de paiement.
@@ -92,4 +92,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/simit/resoluciones
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

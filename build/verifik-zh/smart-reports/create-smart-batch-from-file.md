@@ -181,4 +181,4 @@ CC,1007463534
 POST https://api.verifik.co/v2/smart-batches/from-file
 ```
 
-- Body params: `batchConfiguration`, `name`, `content`, `format`, `autoStart`
+- 请求体参数：`batchConfiguration`、`name`、`content`、`format`、`autoStart`

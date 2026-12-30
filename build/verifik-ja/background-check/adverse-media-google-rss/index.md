@@ -1,13 +1,13 @@
-# Adverse Media & Negative News Screening
+# ネガティブ報道・ニュースのスクリーニング
 
-> Real-time adverse media and negative news screening for AML/CFT compliance, cross-referencing subjects against financial crime and corruption news feeds.
+> AML/CFT コンプライアンスのためのリアルタイムなネガティブ報道スクリーニング。対象者を金融犯罪や汚職に関するニュースフィードと照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/adverse-media-google-rss/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/media/adverse`
 
-*Global multi-region news search route:* GET https://api.verifik.co/v2/media/google-rss
+*世界各地域のニュース検索ルート:* GET https://api.verifik.co/v2/media/google-rss
 
 ### Headers
 
@@ -21,12 +21,12 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name of the individual or registered commercial business name. Required if documentNumber is omitted. Example: `PEDRO PABLO RAMIREZ GOMEZ`. |
-| `documentNumber` | `string` | Conditional | — | National ID (CC, NIT, CE). When supplied, the API automatically resolves the official name from national registries before querying. |
-| `documentType` | `string` | No | — | Document type: CC (default), NIT, CE, PAS. |
-| `country` | `string` | No | — | Regional jurisdiction filter: co (Colombia, default), mx (Mexico), us (United States), or global. |
-| `lang` | `string` | No | — | Language of the media search: es (Spanish, default) or en (English). |
-| `limit` | `number` | No | `20` | Maximum number of articles returned (default: 20, maximum: 50). |
+| `fullName` | `string` | Conditional | — | 個人の氏名または登録済みの商号。documentNumber を省略する場合は必須です。 Example: `PEDRO PABLO RAMIREZ GOMEZ`. |
+| `documentNumber` | `string` | Conditional | — | 国民識別番号（CC、NIT、CE）。指定すると、照会の前に API が国の登録簿から公式の氏名を自動的に取得します。 |
+| `documentType` | `string` | No | — | 書類の種類: CC（デフォルト）、NIT、CE、PAS。 |
+| `country` | `string` | No | — | 地域の管轄フィルター: co（コロンビア、デフォルト）、mx（メキシコ）、us（米国）、global。 |
+| `lang` | `string` | No | — | メディア検索の言語: es（スペイン語、デフォルト）または en（英語）。 |
+| `limit` | `number` | No | `20` | 返される記事の最大数（デフォルト: 20、最大: 50）。 |
 
 ### Example Query
 
@@ -119,48 +119,48 @@
 }
 ```
 
-Under **Financial Action Task Force (FATF / GAFI)** recommendations and statutory Anti-Money Laundering and Counter-Terrorist Financing (AML/CFT) regulations, adverse media screening is essential to detect illicit activities before formal convictions or judicial indictments appear on public registries.
+**金融活動作業部会（FATF / GAFI）** の勧告と、マネーロンダリング・テロ資金供与対策（AML/CFT）の法規制のもとでは、正式な有罪判決や起訴が公的記録に現れる前に不正行為を検知するために、ネガティブ報道のスクリーニングが不可欠です。
 
-Verifik's Adverse Media API performs real-time searches across indexed news articles, regulatory press releases, and investigative journalism reports via Google News RSS feeds, combining subject names with targeted legal and criminal typologies. The API extracts sentiment, filters false positives, deduplicates headlines, and computes a standardized **AML Risk Score (0–100)**.
-
----
-
-## Targeted Adverse Crime Typologies
-
-The engine automatically expands queries with localized multi-language criminal taxonomy keywords:
-
-- **Financial & Corporate Crimes:** Fraud (*estafa*), embezzlement (*peculado*), bribery (*soborno*), tax evasion (*evasión fiscal*), Ponzi schemes (*captación ilegal*).
-- **AML / CFT:** Money laundering (*lavado de activos*), terrorism financing (*financiación del terrorismo*), shell companies (*empresas de fachada*).
-- **Public Corruption:** Bid-rigging (*cartelización*), influence peddling (*tráfico de influencias*), illicit enrichment (*enriquecimiento ilícito*).
-- **Organized Crime & Penal:** Drug trafficking (*narcotráfico*), extortion (*extorsión*), asset forfeiture (*extinción de dominio*), arrest warrants (*orden de captura*).
+Verifik のネガティブ報道 API は、Google News の RSS フィードを通じて、インデックス済みのニュース記事、規制当局のプレスリリース、調査報道をリアルタイムで検索し、対象者の名前を特定の法的・犯罪類型と組み合わせます。API は論調を抽出し、誤検知を除外し、見出しの重複を排除して、標準化された **AML リスクスコア（0～100）** を算出します。
 
 ---
 
-## API Reference
+## 対象となる犯罪類型
 
-### Use Cases
+エンジンは、現地化された多言語の犯罪分類キーワードで検索を自動的に拡張します。
 
-- **Enhanced Due Diligence (EDD):** Supplement standard watchlist checks for high-risk clients, PEPs, and corporate counterparties.
-- **Merchant & Executive Onboarding:** Safeguard brand reputation by identifying controversies before formal partnerships or hires.
-- **Ongoing AML Monitoring:** Periodically scan supplier bases for early-warning indicators of regulatory probes or criminal investigations.
+- **金融・企業犯罪:** 詐欺（*estafa*）、横領（*peculado*）、贈収賄（*soborno*）、脱税（*evasión fiscal*）、ポンジスキーム（*captación ilegal*）。
+- **AML / CFT:** マネーロンダリング（*lavado de activos*）、テロ資金供与（*financiación del terrorismo*）、ペーパーカンパニー（*empresas de fachada*）。
+- **公務の腐敗:** 入札談合（*cartelización*）、影響力の不正利用（*tráfico de influencias*）、不正蓄財（*enriquecimiento ilícito*）。
+- **組織犯罪・刑事:** 麻薬取引（*narcotráfico*）、恐喝（*extorsión*）、資産没収（*extinción de dominio*）、逮捕状（*orden de captura*）。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Test deterministic risk profiles in sandbox mode:
+### ユースケース
 
-| Input Query | Country | Expected Result |
+- **強化されたデューデリジェンス（EDD）:** 高リスク顧客、PEP、法人の取引相手に対する標準的なウォッチリスト照合を補完します。
+- **加盟店・役員のオンボーディング:** 正式な提携や採用の前に問題を把握し、ブランドの評判を守ります。
+- **継続的な AML モニタリング:** 規制当局の調査や犯罪捜査の早期の兆候がないか、サプライヤーを定期的にスキャンします。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックスモードで、結果が固定されたリスクプロファイルをテストできます。
+
+| 入力クエリ | 国 | 期待される結果 |
 | :--- | :--- | :--- |
-| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | High AML Risk profile (`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
-| `MARIA FERNANDA ROJAS` / `12345678` | `co` | Clean record (`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
+| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | AML 高リスクのプロファイル（`hasAdverseMedia: true`、`riskScore: 85`、`riskLevel: "HIGH"`）。 |
+| `MARIA FERNANDA ROJAS` / `12345678` | `co` | 該当なしの記録（`hasAdverseMedia: false`、`riskScore: 0`、`riskLevel: "LOW"`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/media/adverse
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`、`country`、`lang`、`limit`

@@ -1,15 +1,15 @@
-# Multi-Country & Multi-Unit Enterprise Setup
+# 複数国・複数部門エンタープライズの設定
 
-> Step-by-step enterprise playbook for Cost Centers (CECOs), hierarchical Sub-Teams, Country Managers, isolated Document Builders, signed PDF links, Monthly CECO Statements, and MCP automation.
+> コストセンター（CECO）、階層型 Sub-Teams、国別マネージャー、分離された書類作成者、署名付き PDF リンク、月次 CECO 明細、MCP 自動化のための企業向けステップガイド。
 > Canonical docs: https://docs.verifik.co/verifik-ja/team-and-access/multi-country-setup-guide/
 
-This guide walks through configuring an organization with multiple countries or business units (for example Colombia, Mexico, Peru, and Chile) sharing one Verifik billing account with strict PII isolation, budget guardrails, signed report sharing, and monthly financial reconciliation by Cost Center (CECO).
+このガイドでは、複数の国や事業部門（コロンビア、メキシコ、ペルー、チリなど）が 1 つの Verifik 請求アカウントを共有する組織の設定方法を説明します。個人情報の厳格な分離、予算の制限、署名付きレポートの共有、コストセンター（CECO）別の月次照合に対応します。
 
 ---
 
-## Step 1: Create Cost Centers (CECOs) per Country or Unit
+## ステップ 1: 国または部門ごとのコストセンター（CECO）を作成
 
-Create a Cost Center (`POST /v2/cost-centers`) for every accounting bucket:
+会計区分ごとにコストセンターを作成します（`POST /v2/cost-centers`）。
 
 #### cURL
 
@@ -45,10 +45,10 @@ for (const ceco of [
 
 ---
 
-## Step 2: Build the Regional & Country Sub-Team Hierarchy
+## ステップ 2: 地域と国の Sub-Team 階層を構築
 
-1. Create an optional regional parent team (`LATAM Regional`) so a Regional Lead using role `team_manager` can supervise all child countries at once.
-2. Create child country teams setting `parentTeam`, `defaultCostCenter`, `allowedCostCenters`, `enforceCostCenter: true`, and `monthlyBudget`.
+1. 任意で地域の親チーム（`LATAM Regional`）を作成すると、`team_manager` ロールの地域責任者がすべての国をまとめて管理できます。
+2. `parentTeam`、`defaultCostCenter`、`allowedCostCenters`、`enforceCostCenter: true`、`monthlyBudget` を設定して、国別の子チームを作成します。
 
 ```bash
 # 1. Parent regional team
@@ -79,9 +79,9 @@ curl -X POST https://api.verifik.co/v2/teams \
 
 ---
 
-## Step 3: Enable Strict Isolation & Publish Shared Blueprints
+## ステップ 3: 厳密な分離を有効にし、共有設計を公開する
 
-Update your workspace access policy in **Team & Access → Access Policy** or via `PUT /v2/client-settings/:id`:
+**Team & Access → Access Policy** または `PUT /v2/client-settings/:id` でワークスペースのアクセスポリシーを更新します。
 
 ```bash
 curl -X PUT https://api.verifik.co/v2/client-settings/<CLIENT_SETTINGS_ID> \
@@ -95,7 +95,7 @@ curl -X PUT https://api.verifik.co/v2/client-settings/<CLIENT_SETTINGS_ID> \
   }'
 ```
 
-- Mark central report blueprints (`SmartReportTemplates`, `BatchConfigurations`, `Projects`, `ProjectFlows`) as workspace-shared so every country executes the same blueprint without copying definitions:
+- 中央のレポート設計（`SmartReportTemplates`、`BatchConfigurations`、`Projects`、`ProjectFlows`）をワークスペース共有に設定すると、各国が定義をコピーせずに同じ設計を実行できます。
 
 ```bash
 curl -X POST https://api.verifik.co/v2/teams/<TEMPLATE_TEAM_ID>/assign \
@@ -108,22 +108,22 @@ curl -X POST https://api.verifik.co/v2/teams/<TEMPLATE_TEAM_ID>/assign \
   }'
 ```
 
-> **CAUTION: Before enabling `requireTeamApiKeys` in production**
-Mint and roll out Sub-Team API keys to every server-to-server service **before** flipping `requireTeamApiKeys: true`. Legacy client API keys without a `teamId` claim receive `403 team_api_key_required` as soon as enforcement turns on.
+> **CAUTION: 本番環境で `requireTeamApiKeys` を有効にする前に**
+`requireTeamApiKeys: true` に切り替える**前に**、すべてのサーバー間サービスにサブチーム API キーを発行して展開してください。適用が有効になると、`teamId` クレームのない従来のクライアント API キーには直ちに `403 team_api_key_required` が返されます。
 
 ---
 
-## Step 4: Onboard Managers, Auditors & Document Builders
+## ステップ 4: マネージャー、監査担当者、ドキュメント作成者のオンボーディング
 
-- **Country / Regional Leads (`team_manager`)**: Invite with `"role": "team_manager"` and `"team": ""` (or `""`). They can invite operators in their subtree, adjust child teams/budgets, approve access requests, export CECO statements, and read audit logs for their own teams.
-- **Cross-Country Reviewers (`additionalTeams`)**: Pass `"additionalTeams": ["", ""]` on `POST /v2/staff` or `PUT /v2/staff/:id` so backup leads or regional auditors inspect multiple countries without granting `team.readAll`.
-- **Template Designers (`report_builder`)**: Assign `"role": "report_builder"` so template engineers maintain PDF layouts and batch presets with zero access to executed results, applicant PII, or API keys.
+- **国・地域の責任者（`team_manager`）**: `"role": "team_manager"` と `"team": ""`（または `""`）で招待します。自分の配下へのオペレーターの招待、子チームや予算の調整、アクセス申請の承認、CECO 明細書のエクスポート、自チームの監査ログの閲覧ができます。
+- **複数国のレビュー担当者（`additionalTeams`）**: `POST /v2/staff` または `PUT /v2/staff/:id` に `"additionalTeams": ["", ""]` を渡すと、`team.readAll` を付与せずに代理の責任者や地域の監査担当者が複数の国を確認できます。
+- **テンプレート設計者（`report_builder`）**: `"role": "report_builder"` を割り当てると、テンプレート担当者は実行結果、申請者の個人情報、API キーに一切アクセスせずに PDF レイアウトとバッチのプリセットを管理できます。
 
 ---
 
-## Step 5: Share Generated PDFs Safely with Signed Links
+## ステップ 5: 署名付きリンクで生成済み PDF を安全に共有する
 
-When compliance or operations teams need to share an individual report PDF externally without exposing long-lived Bearer tokens, mint a short-lived HMAC-signed URL (`ttlSeconds` capped at `86400` / 24 hours):
+コンプライアンス部門や運用部門が、長期間有効な Bearer トークンを公開せずに個別のレポート PDF を外部へ共有する場合は、短期間有効な HMAC 署名付き URL を発行します（`ttlSeconds` の上限は `86400` / 24 時間）。
 
 ```bash
 curl -X POST https://api.verifik.co/v2/smart-reports/<REPORT_ID>/signed-link \
@@ -135,13 +135,13 @@ curl -X POST https://api.verifik.co/v2/smart-reports/<REPORT_ID>/signed-link \
   }'
 ```
 
-Anyone holding the returned signed `url` can download the PDF cleanly until expiration; expired or tampered signatures return `401` / `403`. Normal `GET /v2/smart-reports/:id/download` requests without `sig` / `exp` continue to enforce standard Bearer JWT + RBAC authentication.
+返された署名付き `url` を持つ人は、有効期限まで誰でも PDF をダウンロードできます。期限切れまたは改ざんされた署名には `401` / `403` が返されます。`sig` / `exp` のない通常の `GET /v2/smart-reports/:id/download` リクエストには、引き続き標準の Bearer JWT + RBAC 認証が適用されます。
 
 ---
 
-## Step 6: Export Monthly Per-CECO Financial Statements
+## ステップ 6: CECO 別の月次財務明細書をエクスポートする
 
-Reconcile all API request spend and metered SmartReport credits grouped by **Cost Center + Sub-Team** (including the top 5 endpoints per CECO) at zero credit cost:
+すべての API リクエストの支出と従量課金の SmartReport クレジットを、**コストセンター + サブチーム**単位で（CECO ごとの上位 5 エンドポイントを含めて）クレジット消費なしで照合できます。
 
 #### cURL
 
@@ -172,7 +172,7 @@ console.log("Total spend USD:", data.totals.totalSpendUsd);
 console.table(data.rows);
 ```
 
-Sample JSON output:
+JSON 出力の例:
 
 ```json
 {
@@ -201,19 +201,19 @@ Sample JSON output:
 }
 ```
 
-You can also view and export the Monthly CECO Statement visually under **Settings → Usage Report** in the Smart-Agent portal.
+Smart-Agent ポータルの [Settings → Usage Report](https://ai.verifik.co/settings/usage-report) では、月次 CECO 明細書を画面上で確認してエクスポートすることもできます。
 
 ---
 
-## Enterprise Rollout Best-Practices Checklist
+## エンタープライズ展開のベストプラクティスチェックリスト
 
-1. **Create CECOs & Sub-Teams first** (`teamScopedVisibility` off) while organizing resources via `POST /v2/teams/:id/assign`.
-2. **Mint Sub-Team API keys** per service and verify CECO attribution in `GET /v2/usage/cost-center-statement?format=json`.
-3. **Verify role assignments & audit trail** via `GET /v2/staff/me/permissions` and `GET /v2/staff-audit-logs`.
-4. **Enable `teamScopedVisibility: true`**, verify cross-country isolation, and finally enable **`requireTeamApiKeys: true`** once no legacy client keys remain active in automated workers.
+1. `POST /v2/teams/:id/assign` でリソースを整理しながら、**まず CECO とサブチームを作成**します（`teamScopedVisibility` はオフ）。
+2. サービスごとに**サブチーム API キーを発行**し、`GET /v2/usage/cost-center-statement?format=json` で CECO の帰属を確認します。
+3. `GET /v2/staff/me/permissions` と `GET /v2/staff-audit-logs` で**ロールの割り当てと監査証跡を確認**します。
+4. **`teamScopedVisibility: true` を有効にし**、国ごとの分離を確認します。最後に、自動化ワーカーで有効な従来のクライアントキーがなくなったら **`requireTeamApiKeys: true`** を有効にします。
 
 ---
 
-## Automating Setup via MCP (`https://ai.verifik.co/mcp`)
+## MCP による設定の自動化（`https://ai.verifik.co/mcp`）
 
-AI coding and ops assistants (Claude, Cursor, Gemini) can provision the full hierarchy, mint Team API keys, inspect audit logs, create signed links, and download CECO statements directly via Verifik's MCP server using **24 dedicated Team/RBAC tools**. See [API, Full Matrix & MCP Reference](/team-and-access/api-and-permissions-reference#ai-agent--mcp-integration) for client setup and the full tool catalog.
+AI コーディング・運用アシスタント（Claude、Cursor、Gemini）は、Verifik の MCP サーバーにある **24 個の Team/RBAC 専用ツール**を使って、階層全体の構築、チーム API キーの発行、監査ログの確認、署名付きリンクの作成、CECO 明細書のダウンロードを直接行えます。クライアントの設定と全ツールの一覧は [API・全権限マトリクス・MCP リファレンス](/verifik-ja/team-and-access/api-and-permissions-reference#ai-agent--mcp-integration)をご覧ください。

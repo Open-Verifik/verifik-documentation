@@ -63,66 +63,66 @@ flowchart LR
 
 ### HumanID / HumanAuthn (영지식 얼굴 증명)
 
-| Method | Endpoint / Guide | Resource |
+| 메서드 | 엔드포인트 / 가이드 | 리소스 |
 | :--- | :--- | :--- |
-|  | HumanAuthn Overview | [HumanAuthn Overview](/verifik-ko/biometrics/humanauthn/) |
-|  | HumanAuthn vs UR Codes | [HumanAuthn vs UR Codes](/verifik-ko/biometrics/humanauthn-vs-ur-codes/) |
+|  | HumanAuthn 개요 | [HumanAuthn 개요](/verifik-ko/biometrics/humanauthn/) |
+|  | HumanAuthn과 UR Codes 비교 | [HumanAuthn과 UR Codes 비교](/verifik-ko/biometrics/humanauthn-vs-ur-codes/) |
 |  | `POST /v2/human-id/encrypt` | [Encrypt HumanID](/verifik-ko/biometrics/humanID-encrypt/) |
-|  | `POST /v2/human-id/encrypt-qr-code` | [Encrypt HumanID QR Code](/verifik-ko/biometrics/humanID-encrypt-qr-code/) |
+|  | `POST /v2/human-id/encrypt-qr-code` | [HumanID QR 코드 암호화](/verifik-ko/biometrics/humanID-encrypt-qr-code/) |
 |  | `POST /v2/human-id/decrypt` | [Decrypt HumanID](/verifik-ko/biometrics/humanID-decrypt/) |
 |  | `POST /v2/human-id/preview` | [Preview HumanID](/verifik-ko/biometrics/humanID-preview/) |
 
 ### 얼굴 라이브니스, 1:1 비교 및 1:N 검색
 
-| Method | Endpoint / Guide | Resource |
+| 메서드 | 엔드포인트 / 가이드 | 리소스 |
 | :--- | :--- | :--- |
-|  | Capture Rules | [Face Image Requirements](/verifik-ko/biometrics/face-image-requirements/) |
-|  | `POST /v2/face-recognition/liveness` | [Face Liveness Detection](/verifik-ko/biometrics/liveness/) |
-|  | `POST /v2/face-recognition/liveness-score` | [Face Liveness Score](/verifik-ko/biometrics/liveness-score/) |
-|  | `POST /v2/face-recognition/compare` | [Compare Faces (1:1)](/verifik-ko/biometrics/compare/) |
-|  | `POST /v2/face-recognition/compare-live` | [Compare Live Face](/verifik-ko/biometrics/compare-live/) |
-|  | `POST /v2/face-recognition/compare-with-liveness` | [Compare with Liveness](/verifik-ko/biometrics/compare-with-liveness/) |
-|  | `POST /v2/face-recognition/search` | [Search Faces (1:N)](/verifik-ko/biometrics/search/) |
+|  | Capture Rules | [얼굴 이미지 요구 사항](/verifik-ko/biometrics/face-image-requirements/) |
+|  | `POST /v2/face-recognition/liveness` | [얼굴 라이브니스 감지](/verifik-ko/biometrics/liveness/) |
+|  | `POST /v2/face-recognition/liveness-score` | [얼굴 라이브니스 점수](/verifik-ko/biometrics/liveness-score/) |
+|  | `POST /v2/face-recognition/compare` | [얼굴 비교(1:1)](/verifik-ko/biometrics/compare/) |
+|  | `POST /v2/face-recognition/compare-live` | [라이브 얼굴 비교](/verifik-ko/biometrics/compare-live/) |
+|  | `POST /v2/face-recognition/compare-with-liveness` | [라이브니스 포함 비교](/verifik-ko/biometrics/compare-with-liveness/) |
+|  | `POST /v2/face-recognition/search` | [얼굴 검색(1:N)](/verifik-ko/biometrics/search/) |
 |  | `POST /v2/face-recognition/search-live-face` | [Search Live Face](/verifik-ko/biometrics/search-live-face/) |
-|  | `POST /v2/face-recognition/search-active-user` | [Search Active User](/verifik-ko/biometrics/search-active-user/) |
-|  | `POST /v2/face-recognition/search/crops` | [Search Face Crops](/verifik-ko/biometrics/search-crops/) |
-|  | `POST /v2/face-recognition/verify` | [Verify Face](/verifik-ko/biometrics/verify-face/) |
-|  | `POST /v2/face-recognition/face-validation` | [Face Validation](/verifik-ko/biometrics/face-validation/) |
+|  | `POST /v2/face-recognition/search-active-user` | [활성 사용자 검색](/verifik-ko/biometrics/search-active-user/) |
+|  | `POST /v2/face-recognition/search/crops` | [얼굴 크롭 검색](/verifik-ko/biometrics/search-crops/) |
+|  | `POST /v2/face-recognition/verify` | [얼굴 확인](/verifik-ko/biometrics/verify-face/) |
+|  | `POST /v2/face-recognition/face-validation` | [얼굴 검증](/verifik-ko/biometrics/face-validation/) |
 
-### Persons CRUD
+### 인물 CRUD
 
-| Method | Endpoint | Resource |
+| 메서드 | Endpoint | 리소스 |
 | :--- | :--- | :--- |
-|  | Overview | [Persons](/verifik-ko/resources/persons/) |
-|  | Schema | [The Person Object](/verifik-ko/resources/the-person-object/) |
-|  | `POST /v2/face-recognition/persons` | [Create a Person](/verifik-ko/resources/create-a-person/) |
-|  | `POST /v2/face-recognition/persons/search-live-face` | [Create a Person with Liveness](/verifik-ko/resources/create-a-person-with-liveness/) |
-|  | `GET /v2/face-recognition/persons/{id}` | [Retrieve a Person](/verifik-ko/resources/retrieve-a-person/) |
-|  | `GET /v2/face-recognition/persons` | [List All Persons](/verifik-ko/resources/list-all-persons/) |
-|  | `GET /v2/face-recognition/persons/lookup` | [Lookup a Person](/verifik-ko/resources/lookup-a-person/) |
-|  | `PUT /v2/face-recognition/persons/{id}` | [Update a Person](/verifik-ko/resources/persons/update-a-person/) |
-|  | `DELETE /v2/face-recognition/persons/{id}` | [Delete a Person](/verifik-ko/resources/persons/delete-a-person/) |
+|  | 개요 | [Persons](/verifik-ko/resources/persons/) |
+|  | 스키마 | [Person 객체](/verifik-ko/resources/the-person-object/) |
+|  | `POST /v2/face-recognition/persons` | [개인 생성](/verifik-ko/resources/create-a-person/) |
+|  | `POST /v2/face-recognition/persons/search-live-face` | [라이브니스로 개인 생성](/verifik-ko/resources/create-a-person-with-liveness/) |
+|  | `GET /v2/face-recognition/persons/{id}` | [개인 조회](/verifik-ko/resources/retrieve-a-person/) |
+|  | `GET /v2/face-recognition/persons` | [모든 개인 목록 조회](/verifik-ko/resources/list-all-persons/) |
+|  | `GET /v2/face-recognition/persons/lookup` | [개인 검색](/verifik-ko/resources/lookup-a-person/) |
+|  | `PUT /v2/face-recognition/persons/{id}` | [개인 업데이트](/verifik-ko/resources/persons/update-a-person/) |
+|  | `DELETE /v2/face-recognition/persons/{id}` | [개인 삭제](/verifik-ko/resources/persons/delete-a-person/) |
 
-### Collections CRUD
+### 컬렉션 CRUD
 
-| Method | Endpoint | Resource |
+| 메서드 | Endpoint | 리소스 |
 | :--- | :--- | :--- |
-|  | Schema | [The Collection Object](/verifik-ko/resources/the-collection-object/) |
-|  | `POST /v2/face-recognition/collections` | [Create a Collection](/verifik-ko/resources/create-a-collection/) |
-|  | `GET /v2/face-recognition/collections/{id}` | [Retrieve a Collection](/verifik-ko/resources/retrieve-a-collection/) |
-|  | `GET /v2/face-recognition/collections` | [List All Collections](/verifik-ko/resources/list-all-collections/) |
-|  | `PUT /v2/face-recognition/collections/{id}` | [Update a Collection](/verifik-ko/resources/update-a-collection/) |
-|  | `DELETE /v2/face-recognition/collections/{id}` | [Delete a Collection](/verifik-ko/resources/delete-a-collection/) |
+|  | 스키마 | [Collection 객체](/verifik-ko/resources/the-collection-object/) |
+|  | `POST /v2/face-recognition/collections` | [컬렉션 생성](/verifik-ko/resources/create-a-collection/) |
+|  | `GET /v2/face-recognition/collections/{id}` | [컬렉션 조회](/verifik-ko/resources/retrieve-a-collection/) |
+|  | `GET /v2/face-recognition/collections` | [모든 컬렉션 목록 조회](/verifik-ko/resources/list-all-collections/) |
+|  | `PUT /v2/face-recognition/collections/{id}` | [컬렉션 업데이트](/verifik-ko/resources/update-a-collection/) |
+|  | `DELETE /v2/face-recognition/collections/{id}` | [컬렉션 삭제](/verifik-ko/resources/delete-a-collection/) |
 
-### Biometric Validations CRUD
+### 생체 인증 CRUD
 
-| Method | Endpoint | Resource |
+| 메서드 | Endpoint | 리소스 |
 | :--- | :--- | :--- |
-|  | Overview | [Biometric Validations](/verifik-ko/resources/biometric-validations/) |
-|  | Schema | [The Biometric Validation Object](/verifik-ko/resources/the-biometric-validation-object/) |
-|  | `POST /v2/biometric-validations` | [Create a Biometric Validation](/verifik-ko/resources/create-a-biometric-validation/) |
-|  | `GET /v2/biometric-validations/{id}` | [Retrieve a Biometric Validation](/verifik-ko/resources/retrieve-a-biometric-validation/) |
-|  | `GET /v2/biometric-validations` | [List All Biometric Validations](/verifik-ko/resources/list-all-biometric-validations/) |
+|  | 개요 | [Biometric Validations](/verifik-ko/resources/biometric-validations/) |
+|  | 스키마 | [생체 검증 객체](/verifik-ko/resources/the-biometric-validation-object/) |
+|  | `POST /v2/biometric-validations` | [생체 검증 생성](/verifik-ko/resources/create-a-biometric-validation/) |
+|  | `GET /v2/biometric-validations/{id}` | [생체 검증 조회](/verifik-ko/resources/retrieve-a-biometric-validation/) |
+|  | `GET /v2/biometric-validations` | [모든 생체 검증 목록 조회](/verifik-ko/resources/list-all-biometric-validations/) |
 |  | `PUT /v2/biometric-validations/{id}` | [생체 검증 업데이트](/verifik-ko/resources/update-a-biometric-validation/) |
 |  | `DELETE /v2/biometric-validations/{id}` | [생체 검증 삭제](/verifik-ko/resources/delete-a-biometric-validation/) |
 
@@ -130,16 +130,16 @@ flowchart LR
 
 ## 레이어 2 — 문서 진위 검증 (Document Liveness CRUD)
 
-| Method | Endpoint / Guide | Resource |
+| 메서드 | 엔드포인트 / 가이드 | 리소스 |
 | :--- | :--- | :--- |
-|  | Overview | [Document Liveness](/verifik-ko/resources/document-liveness/) |
-|  | Scoring & Forensics | [Scoring & Forensics](/verifik-ko/resources/document-liveness/scoring-and-forensics/) |
-|  | Pricing & Reliability | [Capture, Pricing & Reliability](/verifik-ko/resources/document-liveness/capture-pricing-and-reliability/) |
-|  | Schema | [The Document Liveness Object](/verifik-ko/resources/the-document-liveness-object/) |
-|  | `POST /v2/document-liveness` | [Create a Document Liveness Validation](/verifik-ko/resources/create-a-document-liveness/) |
-|  | `GET /v2/document-liveness/{id}` | [Retrieve a Document Liveness Validation](/verifik-ko/resources/retrieve-a-document-liveness/) |
-|  | `GET /v2/document-liveness` | [List All Document Liveness Validations](/verifik-ko/resources/list-all-document-liveness/) |
-|  | `DELETE /v2/document-liveness/{id}` | [Delete a Document Liveness Validation](/verifik-ko/resources/delete-a-document-liveness/) |
+|  | 개요 | [Document Liveness](/verifik-ko/resources/document-liveness/) |
+|  | Scoring & Forensics | [점수 산정 및 포렌식](/verifik-ko/resources/document-liveness/scoring-and-forensics/) |
+|  | 요금 및 안정성 | [캡처, 가격 및 안정성](/verifik-ko/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | 스키마 | [문서 라이브니스 객체](/verifik-ko/resources/the-document-liveness-object/) |
+|  | `POST /v2/document-liveness` | [문서 라이브니스 검증 생성](/verifik-ko/resources/create-a-document-liveness/) |
+|  | `GET /v2/document-liveness/{id}` | [문서 라이브니스 검증 조회](/verifik-ko/resources/retrieve-a-document-liveness/) |
+|  | `GET /v2/document-liveness` | [모든 문서 라이브니스 검증 목록 조회](/verifik-ko/resources/list-all-document-liveness/) |
+|  | `DELETE /v2/document-liveness/{id}` | [문서 라이브니스 검증 삭제](/verifik-ko/resources/delete-a-document-liveness/) |
 
 ---
 
@@ -147,29 +147,29 @@ flowchart LR
 
 ### OCR 엔진 및 Scan Prompt 템플릿 CRUD
 
-| Method | Endpoint | Resource |
+| 메서드 | Endpoint | 리소스 |
 | :--- | :--- | :--- |
 |  | `POST /v3/ocr/scan-studio` | [Scan Studio (OCR v3)](/verifik-ko/ocr-engines/scan-studio/) |
 |  | `POST /v2/ocr/scan-agent` | [Scan Agent](/verifik-ko/ocr-engines/scan-agent/) |
 |  | `POST /v2/ocr/scan-prompt` | [Scan Prompt](/verifik-ko/ocr-engines/scan-prompt/) |
 |  | `POST /v2/ocr/scan-prompt/template` | [Scan Prompt 템플릿 생성](/verifik-ko/ocr-engines/scan-prompt/create-a-scan-prompt-template/) |
-|  | `GET /v2/ocr/scan-prompt/templates` | [List Scan Prompt Templates](/verifik-ko/ocr-engines/scan-prompt/list-of-scan-prompt-templates/) |
-|  | `PUT /v2/ocr/scan-prompt/template/{id}` | [Update a Scan Prompt Template](/verifik-ko/ocr-engines/scan-prompt/update-a-scan-prompt-template/) |
-|  | `DELETE /v2/ocr/scan-prompt/template/{id}` | [Delete a Scan Prompt Template](/verifik-ko/ocr-engines/scan-prompt/delete-a-scan-prompt-template/) |
+|  | `GET /v2/ocr/scan-prompt/templates` | [Scan Prompt 템플릿 목록 조회](/verifik-ko/ocr-engines/scan-prompt/list-of-scan-prompt-templates/) |
+|  | `PUT /v2/ocr/scan-prompt/template/{id}` | [Scan Prompt 템플릿 업데이트](/verifik-ko/ocr-engines/scan-prompt/update-a-scan-prompt-template/) |
+|  | `DELETE /v2/ocr/scan-prompt/template/{id}` | [Scan Prompt 템플릿 삭제](/verifik-ko/ocr-engines/scan-prompt/delete-a-scan-prompt-template/) |
 
-### Document Validations CRUD
+### 문서 검증 CRUD
 
-| Method | Endpoint | Resource |
+| 메서드 | Endpoint | 리소스 |
 | :--- | :--- | :--- |
-|  | Overview | [Document Validations](/verifik-ko/resources/document-validations/) |
-|  | Schema | [The Document Validation Object](/verifik-ko/resources/the-document-validation-object/) |
+|  | 개요 | [Document Validations](/verifik-ko/resources/document-validations/) |
+|  | 스키마 | [문서 검증 객체](/verifik-ko/resources/the-document-validation-object/) |
 |  | `POST /v2/document-validations` | [문서 검증 생성](/verifik-ko/resources/create-a-document-validation/) |
 |  | `POST /v2/document-validations/app-registration` | [Create an App Registration Document Validation](/verifik-ko/resources/app-registrations/create-an-app-registration-document-validation/) |
-|  | `GET /v2/document-validations/{id}` | [Retrieve a Document Validation](/verifik-ko/resources/retrieve-a-document-validation/) |
-|  | `GET /v2/document-validations` | [List All Document Validations](/verifik-ko/resources/list-all-document-validations/) |
-|  | `PUT /v2/document-validations/{id}` | [Update a Document Validation](/verifik-ko/resources/update-a-document-validation/) |
+|  | `GET /v2/document-validations/{id}` | [문서 검증 조회](/verifik-ko/resources/retrieve-a-document-validation/) |
+|  | `GET /v2/document-validations` | [모든 문서 검증 목록 조회](/verifik-ko/resources/list-all-document-validations/) |
+|  | `PUT /v2/document-validations/{id}` | [문서 검증 업데이트](/verifik-ko/resources/update-a-document-validation/) |
 |  | `PUT /v2/document-validations/{id}/validate` | [Create a Name Validation](/verifik-ko/resources/create-a-name-validation/) |
-|  | `DELETE /v2/document-validations/{id}` | [Delete a Document Validation](/verifik-ko/resources/delete-a-document-validation/) |
+|  | `DELETE /v2/document-validations/{id}` | [문서 검증 삭제](/verifik-ko/resources/delete-a-document-validation/) |
 
 ---
 

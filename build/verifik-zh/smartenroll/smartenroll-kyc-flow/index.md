@@ -1,622 +1,625 @@
-# SmartEnroll KYC Flow - End User Guide
+# SmartEnroll KYC 流程 - 最终用户指南
 
-> Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective
+> 从最终用户角度了解 SmartEnroll KYC 核验流程的完整分步指南
 > Canonical docs: https://docs.verifik.co/verifik-zh/smartenroll/smartenroll-kyc-flow/
 
-The **SmartEnroll KYC Flow** is a comprehensive identity verification process that guides end-users through a secure onboarding experience. This flow combines multiple verification methods including email validation, phone verification, document scanning, and biometric authentication to ensure the highest level of security and compliance.
+**SmartEnroll KYC 流程**是一套全面的身份核验流程，引导最终用户安全完成开户。该流程结合邮箱验证、电话验证、证件扫描和生物识别认证，确保最高级别的安全与合规。
 
-## Overview
+> **TIP: 使用 Pass 设计的项目**
+其界面有所不同。请参阅 [SmartEnroll 全新外观](/verifik-zh/smartenroll/new-screens)，内含每一步的图片。
 
-The SmartEnroll KYC Flow is designed to be intuitive and user-friendly while maintaining strict security standards. The process typically takes a few minutes to complete and guides users through each verification step with clear instructions and visual feedback.
+## 概述
 
-## Flow Overview
+SmartEnroll KYC 流程设计直观易用，同时保持严格的安全标准。整个过程通常只需几分钟，并通过清晰的说明和可视反馈引导用户完成每个核验步骤。
 
-The complete KYC verification process consists of the following steps:
+## 流程概述
 
-1. **Account Registration** - Create an account with personal information
-2. **Email Verification** - Verify email address with OTP code
-3. **Phone Verification** - Verify phone number via SMS or WhatsApp
-4. **KYC Instructions** - Review instructions for document and biometric verification
-5. **Document Selection** - Choose the type of identity document to verify
-6. **Document Upload** - Capture and upload front and back of identity document
-7. **Document Processing** - OCR extraction and validation of document data
-8. **Biometric Verification** - Complete liveness detection and facial recognition
-9. **Completion** - Successful KYC verification confirmation
+完整的 KYC 核验流程包括以下步骤：
+
+1. **账户注册** - 使用个人信息创建账户
+2. **邮箱验证** - 使用 OTP 验证码验证邮箱地址
+3. **电话验证** - 通过短信或 WhatsApp 验证电话号码
+4. **KYC 说明** - 查看证件和生物识别核验说明
+5. **选择证件** - 选择要核验的身份证件类型
+6. **上传证件** - 拍摄并上传身份证件正反面
+7. **证件处理** - OCR 提取并验证证件数据
+8. **生物识别核验** - 完成活体检测和人脸识别
+9. **完成** - 确认 KYC 核验成功
 
 ---
 
-## Step-by-Step Guide
+## 分步指南
 
-### Step 1: Account Registration
+### 步骤 1：账户注册
 
-![Sign-up Form](/img/smartEnroll-end-user/1-sign-up-form.png)
+![注册表单](/img/smartEnroll-end-user/1-sign-up-form.png)
 
-The onboarding process begins with creating an account. Users are required to provide essential information:
+开户流程从创建账户开始。用户需要提供必要信息：
 
-#### Required Information
+#### 必填信息
 
-- **Name Fields**:
-  - **First Name**: User's first name (e.g., "Sofia")
-  - **Last Name**: User's last name (e.g., "Davis")
+- **姓名字段**：
+  - **名**：用户的名（如 "Sofia"）
+  - **姓**：用户的姓（如 "Davis"）
   - :::important Important
-    Users must enter their name exactly as it appears on their ID card to ensure successful verification.
+    用户必须按身份证件上的写法准确输入姓名，以确保核验成功。
     :::
 
-- **Contact Information**:
-  - **Email Address**: A valid email address that will be used for verification (e.g., "sofia_554@verifik.co")
-  - **Phone Number**: Phone number with country code selection (e.g., +1 for United States)
-  - The phone number will be verified in a subsequent step
+- **联系信息**：
+  - **邮箱地址**：用于验证的有效邮箱地址（如 "sofia_554@verifik.co"）
+  - **电话号码**：带国家代码选择的电话号码（如美国 +1）
+  - 电话号码将在后续步骤中验证
 
-- **Optional Fields** (if enabled by the organization):
-  - **Company**: User's company name
-  - **Role**: User's job role or position (selected from dropdown)
+- **可选字段**（如组织已启用）：
+  - **公司**：用户所在公司名称
+  - **角色**：用户的工作角色或职位（从下拉列表选择）
 
-#### Legal Agreements
+#### 法律协议
 
-Before proceeding, users must:
+继续之前，用户必须：
 
-- **Accept Terms and Conditions**: Checkbox to accept the Terms and Conditions
-- **Accept Privacy Policy**: Checkbox to accept the Privacy Policy
+- **接受条款与条件**：勾选接受条款与条件
+- **接受隐私政策**：勾选接受隐私政策
 
-Both agreements are accessible via clickable links, allowing users to review the full legal documents before accepting.
+两份协议均可通过链接访问，用户可在接受前查看完整法律文件。
 
-> **TIP: User Tip**
-Make sure all information is accurate and matches your official documents. Any discrepancies may cause delays in the verification process.
+> **TIP: 用户提示**
+请确保所有信息准确并与您的官方证件一致。任何不符都可能导致核验延误。
 
-Once all required fields are completed and agreements are accepted, users can click the **Continue** button to proceed to email verification.
-
----
-
-### Step 2: Email Verification
-
-![Email Verification](/img/smartEnroll-end-user/2-verify-email.png)
-
-After account registration, users must verify their email address to ensure it's valid and accessible.
-
-#### Email Verification Process
-
-1. **Verification Code Sent**: A one-time password (OTP) code is automatically sent to the email address provided during registration.
-
-2. **Enter Verification Code**: Users are prompted to enter the 6-digit verification code received in their email inbox.
-
-3. **Code Validation**:
-   - The code is typically valid for a limited time (usually 5-10 minutes)
-   - Users can request a new code if the current one expires
-   - Multiple attempts may be allowed, but excessive failed attempts may temporarily lock the account
-
-4. **Resend Code**: If the code hasn't arrived or has expired, users can click "Resend Code" to receive a new verification code.
-
-> **WARNING: Important**
-Check your spam or junk folder if you don't receive the verification email within a few minutes.
-
-Once the email is verified, users proceed to phone verification.
+填写所有必填字段并接受协议后，用户可点击 **Continue** 按钮进入邮箱验证。
 
 ---
 
-### Step 3: Phone Verification
+### 第 2 步：邮箱验证
 
-![Phone Verification](/img/smartEnroll-end-user/3-verify-phone.png)
+![邮箱验证](/img/smartEnroll-end-user/2-verify-email.png)
 
-Phone verification ensures that the user has access to the phone number they provided and adds an additional layer of security.
+注册账户后，用户必须验证邮箱地址，确保其有效且可访问。
 
-#### Phone Verification Methods
+#### 邮箱验证流程
 
-The verification method depends on the organization's configuration:
+1. **验证码已发送**：系统会自动向注册时提供的邮箱地址发送一次性密码（OTP）。
 
-- **SMS Verification**: A verification code is sent via SMS to the provided phone number
-- **WhatsApp Verification**: A verification code is sent via WhatsApp (if enabled)
-- **Both Methods**: Users may have the option to choose between SMS or WhatsApp
+2. **输入验证码**：提示用户输入邮箱中收到的 6 位验证码。
 
-#### Phone Verification Process
+3. **验证码验证**：
+   - 验证码在有限时间内有效（通常 5-10 分钟）
+   - 如果当前验证码过期，用户可请求新的验证码
+   - 可允许多次尝试，但失败次数过多可能会暂时锁定账户
 
-1. **Select Verification Method**: If multiple methods are available, users select their preferred option (SMS or WhatsApp).
+4. **重新发送验证码**：如果验证码未收到或已过期，用户可点击“Resend Code”获取新验证码。
 
-2. **Code Sent**: A verification code is sent to the selected phone number.
+> **WARNING: 重要**
+如果几分钟内未收到验证邮件，请检查垃圾邮件文件夹。
 
-3. **Enter Verification Code**: Users enter the code received on their phone.
-
-4. **Resend Code**: Similar to email verification, users can request a new code if needed.
-
-> **TIP: User Tip**
-Ensure your phone has good network connectivity and can receive SMS or WhatsApp messages before starting this step.
-
-After successful phone verification, users proceed to the KYC instructions screen.
+邮箱验证完成后，用户进入电话验证。
 
 ---
 
-### Step 4: KYC Instructions
+### 第 3 步：电话验证
 
-![KYC Instructions](/img/smartEnroll-end-user/4-instructions-kyc.png)
+![电话验证](/img/smartEnroll-end-user/3-verify-phone.png)
 
-Before beginning the document and biometric verification process, users are presented with clear instructions on what to expect and how to prepare.
+电话验证确认用户能够使用所提供的电话号码，并增加一层安全保障。
 
-#### What Users Need to Know
+#### 电话验证方式
 
-The instructions screen typically includes:
+验证方式取决于组织的配置：
 
-- **Required Documents**: Information about which identity documents are acceptable (e.g., Government ID, Passport, Driving License)
-- **Document Requirements**:
-  - Documents must be valid and not expired
-  - Documents must be clear and legible
-  - Both front and back sides may be required
-- **Biometric Requirements**:
-  - Users will need to take a selfie for facial recognition
-  - Good lighting is recommended
-  - Face must be clearly visible
-- **Process Duration**: Estimated time to complete the verification
-- **Privacy Assurance**: Information about how their data is protected
+- **短信验证**：通过短信向所提供的号码发送验证码
+- **WhatsApp 验证**：通过 WhatsApp 发送验证码（如已启用）
+- **两种方式**：用户可选择短信或 WhatsApp
+
+#### 电话验证流程
+
+1. **选择验证方式**：如有多种方式，用户可选择偏好的方式（短信或 WhatsApp）。
+
+2. **验证码已发送**：验证码发送到所选电话号码。
+
+3. **输入验证码**：用户输入手机收到的验证码。
+
+4. **重新发送验证码**：与邮箱验证类似，用户可在需要时请求新验证码。
+
+> **TIP: 用户提示**
+开始此步骤前，请确保手机网络连接良好，并可接收短信或 WhatsApp 消息。
+
+电话验证成功后，用户进入 KYC 说明界面。
+
+---
+
+### 步骤 4：KYC 说明
+
+![KYC 说明](/img/smartEnroll-end-user/4-instructions-kyc.png)
+
+在开始证件和生物识别核验之前，系统会向用户清楚说明流程内容和准备事项。
+
+#### 用户须知
+
+说明界面通常包括：
+
+- **所需证件**：可接受的身份证件信息（如政府身份证、护照、驾照）
+- **证件要求**：
+  - 证件必须有效且未过期
+  - 证件必须清晰可读
+  - 可能需要正反两面
+- **生物识别要求**：
+  - 用户需要拍摄自拍用于人脸识别
+  - 建议在光线良好的环境下进行
+  - 面部必须清晰可见
+- **流程时长**：完成核验的预计时间
+- **隐私保障**：数据保护方式的相关信息
 
 #### Optional: Skip Instructions
 
-![Skip KYC Instructions](/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png)
+![跳过 KYC 说明](/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png)
 
-Some implementations may allow users to skip the instructions if they're already familiar with the process. However, it's recommended to review the instructions for first-time users.
+某些实现允许熟悉流程的用户跳过说明，但建议首次使用的用户查看说明。
 
-> **TIP: User Tip**
-Take a moment to read the instructions carefully. Being prepared will help you complete the verification faster and avoid common mistakes.
+> **TIP: 用户提示**
+请花点时间仔细阅读说明。做好准备有助于更快完成核验并避免常见错误。
 
-Once users are ready, they proceed to document selection.
-
----
-
-### Step 5: Document Selection
-
-![Document Selection](/img/smartEnroll-end-user/5-documents-initial-selection.png)
-
-Users must select the type of identity document they will use for verification. The available options depend on the organization's configuration and the user's country.
-
-#### Available Document Types
-
-Common document types include:
-
-- **Government Identity Document**: National ID card, citizenship card, or similar government-issued identification
-- **Passport**: Valid passport from the user's country
-- **Driving License**: Valid driver's license
-
-#### Document Selection Process
-
-1. **View Options**: Users see a list or grid of available document types with icons or images representing each option.
-
-2. **Select Document Type**: Users tap or click on their preferred document type.
-
-3. **Confirmation**: After selection, the system confirms the chosen document type and provides specific instructions for that document.
-
-![Document Type Selected](/img/smartEnroll-end-user/6-document-type-option-selected.png)
-
-:::important Important
-Only select a document type that you have available and that matches the documents accepted by the organization. Using an unsupported document type will result in verification failure.
-
-After selecting the document type, users proceed to document capture.
+准备就绪后，用户进入证件选择。
 
 ---
 
-### Step 6: Document Upload - Front Side
+### 第 5 步：选择证件
 
-![Document Upload Options](/img/smartEnroll-end-user/7-upload-scanned-document-photo.png)
+![选择证件](/img/smartEnroll-end-user/5-documents-initial-selection.png)
 
-Users have two options for capturing their identity document:
+用户必须选择用于核验的身份证件类型。可用选项取决于组织配置和用户所在国家。
 
-#### Upload Methods
+#### 可用的证件类型
 
-1. **Camera Capture**: Use the device's camera to take a photo of the physical document in real-time
-   - Provides better quality and real-time validation
-   - Recommended for most users
-   - May include guidance overlays to help position the document correctly
+常见证件类型包括：
 
-2. **File Upload**: Upload a digital copy of the document from the device's storage
-   - Useful if the document is already digitized
-   - Must meet quality requirements (clear, readable, not edited)
+- **政府身份证件**：国民身份证、公民证或类似的政府签发证件
+- **护照**：用户所在国家的有效护照
+- **驾驶证**：有效的驾驶证
 
-#### Document Capture Guidelines
+#### 证件选择流程
 
-When using the camera:
+1. **查看选项**：以列表或网格形式显示可用证件类型，并配有图标或图片。
 
-- **Lighting**: Ensure good lighting without glare or shadows
-- **Position**: Place the document on a flat, contrasting surface
-- **Focus**: Make sure the document is in focus and all text is readable
-- **Edges**: Capture the entire document within the frame
-- **No Obstructions**: Ensure nothing is covering any part of the document
+2. **选择证件类型**：用户点按或点击所需证件类型。
 
-![Uploading Front Side](/img/smartEnroll-end-user/8-uploading-frontside-document.png)
+3. **确认**：选择后，系统会确认证件类型并提供该证件的具体说明。
 
-The system provides real-time feedback during capture:
+![已选择的证件类型](/img/smartEnroll-end-user/6-document-type-option-selected.png)
 
-- **Positioning Guides**: Visual guides help users align the document correctly
-- **Quality Check**: Automatic quality validation ensures the image meets requirements
-- **Retry Option**: Users can retake the photo if quality is insufficient
+:::important 重要
+请仅选择您持有且组织接受的证件类型。使用不支持的证件类型将导致核验失败。
 
-![Document Front Preview](/img/smartEnroll-end-user/9-document-front-uploaded-preview.png)
-
-After capturing the front side, users see a preview and can:
-- **Confirm**: Proceed if the image is clear and correct
-- **Retake**: Capture a new image if the current one is unsatisfactory
+选择证件类型后，用户进入证件拍摄。
 
 ---
 
-### Step 7: Document Upload - Back Side
+### 第 6 步：上传证件正面
 
-![Document Back Preview](/img/smartEnroll-end-user/10-document-back-added-preview.png)
+![证件上传选项](/img/smartEnroll-end-user/7-upload-scanned-document-photo.png)
 
-Many identity documents require both front and back sides to be verified. After successfully capturing the front side, users proceed to capture the back side.
+用户有两种方式提交身份证件：
 
-#### Back Side Capture Process
+#### 上传方式
 
-The process is similar to front side capture:
+1. **摄像头拍摄**：使用设备摄像头实时拍摄实体证件
+   - 质量更好，并可实时验证
+   - 推荐大多数用户使用
+   - 可能显示辅助框，帮助正确放置证件
 
-1. **Follow Same Guidelines**: Use the same lighting, positioning, and quality requirements
-2. **Capture Back Side**: Take a photo or upload the back side of the document
-3. **Preview**: Review the captured image
-4. **Confirm or Retake**: Proceed if satisfied, or retake if needed
+2. **文件上传**：从设备存储中上传证件的数字副本
+   - 适用于已数字化的证件
+   - 必须符合质量要求（清晰、可读、未经编辑）
 
-:::important Important
-Some documents may have important information on the back side (such as additional security features or expiration dates). Make sure both sides are clearly visible and readable.
+#### 证件拍摄指南
 
-After both sides are captured, the system processes the documents.
+使用摄像头时：
 
----
+- **光线**：确保光线良好，无反光或阴影
+- **位置**：将证件放在平整且颜色对比明显的表面
+- **对焦**：确保证件清晰对焦，所有文字可读
+- **边缘**：将整个证件拍入画面
+- **无遮挡**：确保没有任何东西遮住证件
 
-### Step 8: Document Processing - OCR Extraction
+![上传正面](/img/smartEnroll-end-user/8-uploading-frontside-document.png)
 
-![OCR Extraction](/img/smartEnroll-end-user/11-ocr-extraction-for-document.png)
+拍摄过程中系统会实时提供反馈：
 
-Once both sides of the document are uploaded, the system automatically processes the images using Optical Character Recognition (OCR) technology.
+- **定位辅助**：可视辅助线帮助用户正确对齐证件
+- **质量检查**：自动质量验证确保图像符合要求
+- **重试选项**：如质量不足，用户可重新拍照
 
-#### OCR Processing
+![证件正面预览](/img/smartEnroll-end-user/9-document-front-uploaded-preview.png)
 
-The system extracts key information from the document:
-
-- **Personal Information**:
-  - Full name
-  - Date of birth
-  - Document number
-  - Nationality
-- **Document Details**:
-  - Document type
-  - Issue date
-  - Expiration date
-  - Issuing authority
-- **Security Features**:
-  - Verification of security elements
-  - Tampering detection
-  - Authenticity checks
-
-#### Processing Indicators
-
-During processing, users typically see:
-
-- **Loading Indicator**: Progress animation showing the system is working
-- **Status Messages**: Updates on what the system is checking
-- **Estimated Time**: How long processing might take
-
-> **TIP: User Tip**
-Processing usually takes 10-30 seconds. Please be patient and don't close the browser or app during this time.
-
-After OCR extraction, the system validates the extracted data.
+拍摄正面后，用户可查看预览并选择：
+- **确认**：图像清晰正确则继续
+- **重拍**：如果当前图像不理想，则重新拍摄
 
 ---
 
-### Step 9: Document Validation
+### 第 7 步：上传证件反面
 
-![Document Validation](/img/smartEnroll-end-user/12-validations-for-document.png)
+![证件反面预览](/img/smartEnroll-end-user/10-document-back-added-preview.png)
 
-The system performs comprehensive validation checks on the document and extracted data.
+许多身份证件需要核验正反两面。成功拍摄正面后，用户继续拍摄反面。
 
-#### Validation Checks
+#### 背面采集流程
 
-The system verifies:
+流程与拍摄正面类似：
 
-1. **Document Authenticity**:
-   - Security features verification
-   - Tampering detection
-   - Format validation
-   - Expiration status
+1. **遵循相同指南**：采用相同的光线、位置和质量要求
+2. **拍摄反面**：拍照或上传证件反面
+3. **预览**：查看拍摄的图像
+4. **确认或重拍**：满意则继续，必要时重拍
 
-2. **Data Consistency**:
-   - Comparison with registration information (name matching)
-   - Cross-field validation
-   - Format validation (dates, numbers, etc.)
+:::important 重要
+某些证件的反面有重要信息（如附加防伪特征或到期日期）。请确保两面都清晰可读。
 
-3. **Database Screening** (if enabled):
-   - Government database verification
-   - Blacklist checks
-   - Criminal record checks (if configured)
-
-4. **Quality Checks**:
-   - Image clarity
-   - Readability of extracted text
-   - Completeness of information
-
-#### Validation Results
-
-- **Success**: If all validations pass, users proceed to biometric verification
-- **Issues Found**: If problems are detected, users may see:
-  - Specific error messages
-  - Guidance on how to fix issues
-  - Option to retry document capture
-
-> **WARNING: Important**
-If validation fails, carefully review the error message. Common issues include:
-- Document expired or not yet valid
-- Name mismatch with registration information
-- Poor image quality
-- Document not fully visible in the photo
-
-After successful document validation, users proceed to biometric verification.
+两面拍摄完成后，系统开始处理证件。
 
 ---
 
-### Step 10: Biometric Instructions
+### 第 8 步：证件处理 - OCR 提取
 
-![Biometric Instructions](/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png)
+![OCR 提取](/img/smartEnroll-end-user/11-ocr-extraction-for-document.png)
 
-Before beginning biometric verification, users receive instructions on how to complete the facial recognition process successfully.
+证件两面上传后，系统会使用光学字符识别（OCR）技术自动处理图像。
 
-#### Preparation Guidelines
+#### OCR 处理
 
-The instructions typically include:
+系统从证件中提取关键信息：
 
-- **Environment Requirements**:
-  - Good lighting (natural light preferred)
-  - Plain background
-  - No face coverings (unless required for medical/religious reasons)
-  - Remove glasses if possible (or ensure no glare)
+- **个人信息**：
+  - 全名
+  - 出生日期
+  - 证件号码
+  - 国籍
+- **证件详情**：
+  - 证件类型
+  - 签发日期
+  - 到期日期
+  - 签发机关
+- **防伪特征**：
+  - 核验防伪要素
+  - 篡改检测
+  - 真伪检查
 
-- **Positioning**:
-  - Face the camera directly
-  - Keep face centered in the frame
-  - Maintain appropriate distance (not too close or far)
-  - Keep head straight, not tilted
+#### 处理状态指示
 
-- **Liveness Detection**:
-  - Users may need to perform specific actions:
-    - Blink eyes
-    - Turn head left/right
-    - Smile
-    - Follow on-screen prompts
-  - These actions prove the user is a live person, not a photo or video
+处理过程中，用户通常会看到：
 
-- **What to Expect**:
-  - Duration of the process
-  - Number of attempts allowed
-  - What happens if verification fails
+- **加载指示**：显示系统正在工作的进度动画
+- **状态消息**：提示系统正在检查的内容
+- **预计时间**：处理可能需要多长时间
 
-> **TIP: User Tip**
-Find a quiet, well-lit space before starting biometric verification. Follow the on-screen instructions carefully for the best results.
+> **TIP: 用户提示**
+处理通常需要 10-30 秒。请耐心等待，期间不要关闭浏览器或应用。
 
-After reviewing the instructions, users proceed to the actual biometric capture.
+OCR 提取完成后，系统会验证提取的数据。
 
 ---
 
-### Step 11: Biometric Verification
+### 第 9 步：证件验证
 
-![Biometric Verification](/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png)
+![证件验证](/img/smartEnroll-end-user/12-validations-for-document.png)
 
-This is the final verification step where users complete facial recognition and liveness detection.
+系统对证件和提取的数据进行全面的验证检查。
 
-#### Biometric Verification Process
+#### 验证检查
 
-1. **Camera Access**: The system requests permission to access the device's camera (if not already granted).
+系统会核验：
 
-2. **Face Detection**:
-   - The system detects the user's face in real-time
-   - Visual guides help position the face correctly
-   - Users see feedback on positioning and lighting
+1. **证件真实性**：
+   - 防伪特征核验
+   - 篡改检测
+   - 格式验证
+   - 过期状态
 
-3. **Liveness Detection**:
-   - Users perform specific actions as prompted:
-     - Blink eyes when instructed
-     - Turn head in specified directions
-     - Smile or make facial expressions
-   - These actions prove the user is physically present
+2. **数据一致性**：
+   - 与注册信息比对（姓名匹配）
+   - 跨字段验证
+   - 格式验证（日期、数字等）
 
-4. **Face Matching**:
-   - The system compares the captured selfie with:
-     - The photo from the identity document
-     - The registration information
-   - A similarity score is calculated (must meet the configured threshold)
+3. **数据库筛查**（如已启用）：
+   - 政府数据库核验
+   - 黑名单检查
+   - 犯罪记录检查（如已配置）
 
-5. **Real-time Feedback**:
-   - Users see immediate feedback on:
-     - Face positioning
-     - Lighting quality
-     - Action completion
-     - Overall progress
+4. **质量检查**：
+   - 图像清晰度
+   - 提取文本的可读性
+   - 信息完整性
 
-#### Attempt Limits
+#### 验证结果
 
-Users typically have 3-10 attempts (depending on configuration) to complete biometric verification successfully. If all attempts fail, users may need to:
-- Contact support
-- Retry the entire process
-- Use alternative verification methods (if available)
+- **成功**：如果全部验证通过，用户进入生物识别核验
+- **发现问题**：如检测到问题，用户可能看到：
+  - 具体的错误消息
+  - 解决问题的指导
+  - 重新拍摄证件的选项
 
-> **WARNING: Important**
-- Ensure good lighting and a clear view of your face
-- Follow all on-screen instructions carefully
-- Don't use photos, videos, or masks
-- Keep your face still during capture unless instructed to move
+> **WARNING: 重要**
+如果验证失败，请仔细阅读错误消息。常见问题包括：
+- 证件已过期或尚未生效
+- 姓名与注册信息不符
+- 图像质量差
+- 照片中证件未完整显示
 
-After successful biometric verification, users see the completion screen.
+证件验证成功后，用户进入生物识别核验。
 
 ---
 
-### Step 12: Successful KYC Completion
+### 步骤 10：生物识别说明
 
-![KYC Completion](/img/smartEnroll-end-user/15-successful-kyc-completion.png)
+![生物识别说明](/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png)
 
-Congratulations! Upon successful completion of all verification steps, users see a confirmation screen.
+开始生物识别核验前，用户会收到如何顺利完成人脸识别的说明。
 
-#### Completion Screen Information
+#### 准备指南
 
-The completion screen typically displays:
+说明通常包括：
 
-- **Success Message**: Confirmation that KYC verification is complete
-- **Verification Status**: Summary of completed steps:
-  - ✓ Email verified
-  - ✓ Phone verified
-  - ✓ Document verified
-  - ✓ Biometric verified
-- **Next Steps**: Information about what happens next:
-  - Account activation
-  - Access to services
-  - Redirection to dashboard or application
-- **Reference Number**: A unique verification reference (if provided)
-- **Support Information**: Contact details for support if needed
+- **环境要求**：
+  - 光线充足（最好是自然光）
+  - 纯色背景
+  - 不遮挡面部（因医疗/宗教原因除外）
+  - 尽可能摘下眼镜（或确保无反光）
 
-#### What Happens Next
+- **位置**：
+  - 正对摄像头
+  - 保持面部位于画面中央
+  - 保持适当距离（不要太近或太远）
+  - 保持头部端正，不要倾斜
 
-After completion:
+- **活体检测**：
+  - 用户可能需要执行特定动作：
+    - 眨眼
+    - 向左/向右转头
+    - 微笑
+    - 按照屏幕提示操作
+  - 这些动作可证明用户是真人，而非照片或视频
 
-1. **Account Activation**: The user's account is typically activated immediately or within a short processing time
-2. **Redirection**: Users are automatically redirected to:
-   - The organization's application
-   - A welcome dashboard
-   - A custom URL configured by the organization
-3. **Notification**: Users may receive confirmation via email or SMS
-4. **Access**: Users can now access the services they signed up for
+- **流程须知**：
+  - 流程时长
+  - 允许的尝试次数
+  - 核验失败后的处理
 
-> **TIP: Success**
-You've successfully completed the KYC verification process! Your account should now be fully activated and ready to use.
+> **TIP: 用户提示**
+开始生物识别核验前，请选择安静、光线充足的地方。仔细按照屏幕提示操作以获得最佳效果。
 
----
-
-## Common Issues and Solutions
-
-### Email Verification Issues
-
-**Problem**: Not receiving verification code
-- **Solution**: Check spam/junk folder, wait a few minutes, or request a new code
-
-**Problem**: Code expired
-- **Solution**: Click "Resend Code" to receive a new verification code
-
-### Phone Verification Issues
-
-**Problem**: Not receiving SMS code
-- **Solution**: Check network connectivity, ensure correct phone number, try WhatsApp option if available
-
-**Problem**: Code not working
-- **Solution**: Ensure you're entering the code correctly, request a new code if needed
-
-### Document Upload Issues
-
-**Problem**: Document not recognized
-- **Solution**: Ensure document is valid, not expired, and clearly visible in the photo
-
-**Problem**: Poor image quality
-- **Solution**: Improve lighting, ensure document is flat and in focus, retake the photo
-
-**Problem**: Name mismatch
-- **Solution**: Ensure the name on the document exactly matches the name entered during registration
-
-### Biometric Verification Issues
-
-**Problem**: Face not detected
-- **Solution**: Improve lighting, remove obstructions, ensure face is centered and clearly visible
-
-**Problem**: Liveness detection fails
-- **Solution**: Follow instructions carefully, perform actions as prompted, ensure good lighting
-
-**Problem**: Face matching fails
-- **Solution**: Ensure you're using the same person's document and selfie, check lighting and positioning
+查看说明后，用户进入实际的生物识别采集。
 
 ---
 
-## Best Practices for Users
+### 第 11 步：生物识别核验
 
-### Before Starting
+![生物识别验证](/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png)
 
-1. **Prepare Documents**: Have your valid identity document ready
-2. **Check Environment**: Ensure good lighting and a quiet space
-3. **Stable Connection**: Use a stable internet connection
-4. **Time**: Set aside 10-15 minutes to complete the process
+这是最后一个核验步骤，用户完成人脸识别和活体检测。
 
-### During Verification
+#### 生物识别核验流程
 
-1. **Follow Instructions**: Read and follow all on-screen instructions carefully
-2. **Take Your Time**: Don't rush through steps
-3. **Quality Matters**: Ensure photos are clear and documents are fully visible
-4. **Be Patient**: Processing may take a few moments
+1. **摄像头权限**：系统请求访问设备摄像头的权限（如尚未授权）。
 
-### If You Encounter Issues
+2. **人脸检测**：
+   - 系统实时检测用户面部
+   - 可视辅助线帮助正确定位面部
+   - 用户可看到有关位置和光线的反馈
 
-1. **Read Error Messages**: Error messages provide specific guidance
-2. **Retry**: Many issues can be resolved by retrying the step
-3. **Contact Support**: If problems persist, contact the organization's support team
-4. **Check Requirements**: Ensure you meet all requirements (valid documents, correct information)
+3. **活体检测**：
+   - 用户按提示完成特定动作：
+     - 按提示眨眼
+     - 按指定方向转头
+     - 微笑或做出面部表情
+   - 这些动作可证明用户真人在场
 
----
+4. **人脸匹配**：
+   - 系统将采集的自拍与以下内容比对：
+     - 身份证件上的照片
+     - 注册信息
+   - 计算相似度分数（必须达到所配置的阈值）
 
-## Privacy and Security
+5. **实时反馈**：
+   - 用户可立即看到以下反馈：
+     - 人脸位置
+     - 光线质量
+     - 动作完成情况
+     - 总体进度
 
-### Data Protection
+#### 尝试次数限制
 
-- All personal information is encrypted and securely stored
-- Documents are processed securely and not shared with unauthorized parties
-- Biometric data is processed according to strict security standards
-- Your data is protected in compliance with privacy regulations
+用户通常有 3-10 次尝试机会（视配置而定）。如全部失败，用户可能需要：
+- 联系支持团队
+- 重新进行整个流程
+- 使用其他核验方式（如可用）
 
-### What Information is Collected
+> **WARNING: 重要**
+- 确保光线良好、面部清晰可见
+- 仔细按照所有屏幕提示操作
+- 不要使用照片、视频或面具
+- 除非提示移动，采集时请保持面部静止
 
-- Registration information (name, email, phone)
-- Identity document images and extracted data
-- Biometric data (facial recognition)
-- Verification status and results
-
-### How Information is Used
-
-- Identity verification and KYC compliance
-- Account security and fraud prevention
-- Service access and account management
-- Compliance with legal and regulatory requirements
-
----
-
-## Support
-
-If you need assistance during the KYC verification process:
-
-1. **Check This Guide**: Review the relevant section for your issue
-2. **Contact Support**: Reach out to the organization's support team
-3. **Technical Issues**: Report technical problems immediately
-
-> **TIP: Need Help?**
-Don't hesitate to contact support if you encounter any issues. The support team is there to help you complete the verification process successfully.
+生物识别核验成功后，用户会看到完成界面。
 
 ---
 
-## Frequently Asked Questions
+### 步骤 12：成功完成 KYC
 
-### How long does the KYC process take?
+![KYC 完成](/img/smartEnroll-end-user/15-successful-kyc-completion.png)
 
-The complete process typically takes 10-15 minutes, depending on how quickly you can complete each step and the processing time for document and biometric verification.
+恭喜！成功完成所有核验步骤后，用户会看到确认界面。
 
-### What if my document is expired?
+#### 完成界面信息
 
-Expired documents are generally not accepted. You'll need to use a valid, non-expired identity document.
+完成界面通常显示：
 
-### Can I use a passport instead of a national ID?
+- **成功消息**：确认 KYC 核验已完成
+- **核验状态**：已完成步骤摘要：
+  - ✓ 邮箱已验证
+  - ✓ 手机已验证
+  - ✓ ✓ 证件已核验
+  - ✓ 生物识别已验证
+- **后续步骤**：接下来的流程：
+  - 账户激活
+  - 访问服务
+  - 跳转到面板或应用
+- **参考编号**：唯一的核验参考号（如提供）
+- **支持信息**：需要时的联系方式
 
-Yes, if passports are enabled as an acceptable document type by the organization. Check the document selection screen for available options.
+#### 接下来会发生什么
 
-### What happens if I fail biometric verification?
+完成后：
 
-You typically have multiple attempts (3-10 depending on configuration). If all attempts fail, contact support for assistance.
+1. **账户激活**：用户账户通常会立即激活，或在短暂处理后激活
+2. **重定向**：用户将自动跳转到：
+   - 组织的应用
+   - 欢迎面板
+   - 组织配置的自定义 URL
+3. **通知**：用户可能通过邮件或短信收到确认
+4. **访问**：用户现在可以使用所注册的服务
 
-### Is my data secure?
-
-Yes, all data is encrypted and processed according to strict security and privacy standards. Your information is protected and only used for verification purposes.
-
-### Can I complete the process on mobile?
-
-Yes, the SmartEnroll KYC Flow is designed to work on both desktop and mobile devices. Mobile devices with good cameras are actually preferred for document and biometric capture.
+> **TIP: 成功**
+您已成功完成 KYC 核验流程！您的账户现在应已完全激活并可使用。
 
 ---
 
-> **TIP: Left mid-flow?**
-Partners should not send the user back through the sign-up form. Store the App Registration id and mint a continuation URL with [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link). See [Resume an Incomplete Enrollment](/smartenroll/resume).
+## 常见问题与解决方案
 
-> **TIP: Pro Tip**
-Complete the process in one session to avoid having to restart. Make sure you have all required documents and a good internet connection before beginning.
+### 邮箱验证问题
 
-> **WARNING: Important**
-Never share your verification codes or allow others to complete the verification process on your behalf. This is a security risk and may result in account suspension.
+**问题**：未收到验证码
+- **解决方案**：检查垃圾邮件，等待几分钟，或请求新验证码
+
+**问题**：验证码过期
+- **解决方案**：点击“Resend Code”获取新验证码
+
+### 电话验证问题
+
+**问题**：未收到短信验证码
+- **解决方案**：检查网络连接，确认号码正确，如可用请尝试 WhatsApp
+
+**问题**：验证码无效
+- **解决方案**：确认输入正确，必要时请求新验证码
+
+### 证件上传问题
+
+**问题**：无法识别证件
+- **解决方案**：确保证件有效、未过期且在照片中清晰可见
+
+**问题**：图像质量差
+- **解决方案**：改善光线，将证件放平并对焦，然后重拍
+
+**问题**：姓名不匹配
+- **解决方案**：确保证件姓名与注册时输入的姓名完全一致
+
+### 生物识别核验问题
+
+**问题**：未检测到面部
+- **解决方案**：改善光线，移除遮挡物，确保面部居中且清晰可见
+
+**问题**：活体检测失败
+- **解决方法**：仔细按照说明操作，按提示完成动作，并确保光线充足
+
+**问题**：人脸匹配失败
+- **解决方案**：确保证件和自拍为同一人，并检查光线和位置
+
+---
+
+## 用户最佳实践
+
+### 开始之前
+
+1. **准备证件**：备好有效身份证件
+2. **检查环境**：确保光线良好、环境安静
+3. **稳定连接**：使用稳定的网络连接
+4. **时间**：预留 10-15 分钟完成流程
+
+### 核验期间
+
+1. **遵循说明**：仔细阅读并遵循所有屏幕提示
+2. **不要着急**：不要匆忙完成步骤
+3. **注重质量**：确保照片清晰、证件完整可见
+4. **耐心等待**：处理可能需要片刻
+
+### 遇到问题时
+
+1. **阅读错误消息**：错误消息提供具体指导
+2. **重试**：许多问题可通过重试该步骤解决
+3. **联系支持**：如问题持续，请联系组织的支持团队
+4. **检查要求**：确保满足所有要求（有效证件、正确信息）
+
+---
+
+## 隐私与安全
+
+### 数据保护
+
+- 所有个人信息均加密并安全存储
+- 证件经安全处理，不会与未经授权的第三方共享
+- 生物识别数据按照严格的安全标准处理
+- 您的数据受到保护，符合隐私法规
+
+### 收集哪些信息
+
+- 注册信息（姓名、邮箱、电话）
+- 身份证件图像和提取数据
+- 生物特征数据（人脸识别）
+- 核验状态和结果
+
+### 信息用途
+
+- 身份核验和 KYC 合规
+- 账户安全和欺诈防范
+- 服务访问和账户管理
+- 遵守法律和监管要求
+
+---
+
+## 支持
+
+如果您在 KYC 核验过程中需要帮助：
+
+1. **查看本指南**：查阅与您问题相关的部分
+2. **联系支持**：联系组织的支持团队
+3. **技术问题**：请立即报告技术问题
+
+> **TIP: 需要帮助？**
+如遇任何问题，请随时联系支持。支持团队会帮助您顺利完成核验。
+
+---
+
+## 常见问题解答
+
+### KYC 流程需要多长时间？
+
+完整流程通常需要 10-15 分钟，具体取决于您完成各步骤的速度以及证件和生物识别的处理时间。
+
+### 如果我的证件已过期怎么办？
+
+通常不接受过期证件。您需要使用有效且未过期的身份证件。
+
+### 可以用护照代替国民身份证吗？
+
+可以，如果组织已将护照设为可接受的证件类型。请在证件选择界面查看可用选项。
+
+### 生物识别核验失败会怎样？
+
+通常有多次尝试机会（视配置为 3-10 次）。如全部失败，请联系支持。
+
+### 我的数据安全吗？
+
+安全，所有数据均加密，并按严格的安全和隐私标准处理。您的信息受到保护，仅用于核验。
+
+### 可以在手机上完成流程吗？
+
+可以，SmartEnroll KYC 流程支持桌面和移动设备。拍摄证件和生物识别时，具有良好摄像头的移动设备反而更合适。
+
+---
+
+> **TIP: 中途离开了？**
+合作伙伴不应让用户重新填写注册表单。请保存 App Registration ID，并通过[重新发送 App Registration 链接](/verifik-zh/resources/app-registrations/resend-an-app-registration-link)生成继续 URL。参阅[恢复未完成的注册](/verifik-zh/smartenroll/resume)。
+
+> **TIP: 实用提示**
+请在一次会话中完成流程，以免重新开始。开始前请备齐所有必需证件并确保网络良好。
+
+> **WARNING: 重要**
+切勿分享验证码，也不要让他人代为完成核验。这存在安全风险，并可能导致账户被停用。

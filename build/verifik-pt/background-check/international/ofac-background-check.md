@@ -169,4 +169,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/ofac
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `fullName`

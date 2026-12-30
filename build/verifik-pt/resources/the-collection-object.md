@@ -1,73 +1,73 @@
-# The Collection Object
+# O objeto Collection
 
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/the-collection-object/
-### Overview
+### Visão geral
 
-A Collection is the place where all the faces generated using Verifik's Life Detection services will be stored. The majority of services require a Collection for their operation, making it crucial to understand how to generate a Collection and manipulate it at the API level.
+Uma coleção é o lugar onde ficam armazenados todos os rostos gerados com os serviços de prova de vida da Verifik. A maioria dos serviços precisa de uma coleção para funcionar, por isso é fundamental entender como criar uma coleção e manipulá-la pela API.
 
-### Attributes
+### Atributos
 
 #### `name`
-**Type:** String
-**Required:** Yes
+**Tipo:** String
+**Obrigatório:** Sim
 
-Name that you want to give the collection.
+Nome que você deseja dar à coleção.
 
 #### `description`
-**Type:** String
-**Required:** No
+**Tipo:** String
+**Obrigatório:** Não
 
-Brief description of what the collection is used for or any notes you want to store.
+Breve descrição da finalidade da coleção ou qualquer observação que você queira guardar.
 
 #### `_id`
-**Type:** string (resource id)
-**Required:** Yes
+**Tipo:** string (id do recurso)
+**Obrigatório:** Sim
 
-Unique identifier for the collection.
+Identificador único da coleção.
 
 #### `deleted`
-**Type:** Boolean
-**Required:** Yes
+**Tipo:** Boolean
+**Obrigatório:** Sim
 
-Whether the collection has been marked as deleted (soft delete flag when applicable).
+Indica se a coleção foi marcada como excluída (sinalizador de exclusão lógica, quando aplicável).
 
 #### `project`
-**Type:** string (reference id)
-**Required:** No
+**Tipo:** string (id de referência)
+**Obrigatório:** Não
 
-Reference to the Project model when the collection is linked to a specific project.
+Referência ao modelo Project quando a coleção está vinculada a um projeto específico.
 
 #### `client`
-**Type:** string (reference id)
-**Required:** Yes
+**Tipo:** string (id de referência)
+**Obrigatório:** Sim
 
-Reference to the Client model, linking the collection to a specific client account.
+Referência ao modelo Client, que vincula a coleção a uma conta de cliente específica.
 
 #### `code`
-**Type:** String
-**Required:** Yes
+**Tipo:** String
+**Obrigatório:** Sim
 
-Unique code (UUID) for the collection used in API operations with the face engine (sometimes referred to as collection id in other services).
+Código único (UUID) da coleção usado nas operações de API com o motor facial (às vezes chamado de id da coleção em outros serviços).
 
 #### `createdAt`
-**Type:** Date
-**Required:** Yes
+**Tipo:** Date
+**Obrigatório:** Sim
 
-Timestamp when the collection was created.
+Data e hora de criação da coleção.
 
 #### `updatedAt`
-**Type:** Date
-**Required:** Yes
+**Tipo:** Date
+**Obrigatório:** Sim
 
-Timestamp when the collection was last updated.
+Data e hora da última atualização da coleção.
 
 #### `__v`
-**Type:** Number
-**Required:** Yes
+**Tipo:** Number
+**Obrigatório:** Sim
 
-Version key for the collection document.
+Chave de versão do documento da coleção.
 
-### Example Object
+### Objeto de exemplo
 
 ```json
 {

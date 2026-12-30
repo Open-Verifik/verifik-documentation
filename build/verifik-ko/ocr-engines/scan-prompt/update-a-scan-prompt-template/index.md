@@ -1,16 +1,16 @@
-# Update a Scan Prompt Template
+# Scan Prompt 템플릿 업데이트
 
-> Update an existing scan prompt template
+> 기존 Scan Prompt 템플릿을 업데이트합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/update-a-scan-prompt-template/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/ocr/scan-prompt/template/{id}`
 
-Update an existing scan prompt template. Clients can update their own custom templates; system templates are protected.
+기존 Scan Prompt 템플릿을 업데이트합니다. 클라이언트는 자신의 사용자 지정 템플릿을 업데이트할 수 있으며, 시스템 템플릿은 보호됩니다.
 
-- Client-owned Templates Only
-- System Templates Protected
+- 클라이언트 소유 템플릿만 가능
+- 시스템 템플릿 보호
 
 ### Headers
 
@@ -23,20 +23,20 @@ Update an existing scan prompt template. Clients can update their own custom tem
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique ObjectId of the template to update. Example: `template_id_123`. |
+| `id` | `string` | Yes | — | 업데이트할 템플릿의 고유 ObjectId. Example: `template_id_123`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | Template name. Example: `Updated CC Template`. |
-| `description` | `string` | No | — | Template description. Example: `Updated description`. |
-| `prompt` | `string` | No | — | The prompt text (minimum `50` characters). |
-| `documentTypes` | `string[]` | No | — | Array of document types this template applies to. |
-| `fields` | `string[]` | No | — | Array of fields to extract. |
-| `format` | `string` | No | — | Output format (e.g. `json`). |
-| `requiresBackSide` | `boolean` | No | — | Whether the template requires a back side image. |
-| `active` | `boolean` | No | — | Whether the template is active. |
+| `name` | `string` | No | — | 템플릿 이름. Example: `Updated CC Template`. |
+| `description` | `string` | No | — | 템플릿 설명. Example: `Updated description`. |
+| `prompt` | `string` | No | — | 프롬프트 텍스트(최소 `50`자). |
+| `documentTypes` | `string[]` | No | — | 이 템플릿을 적용할 문서 유형 배열. |
+| `fields` | `string[]` | No | — | 추출할 필드 배열. |
+| `format` | `string` | No | — | 출력 형식(예: `json`). |
+| `requiresBackSide` | `boolean` | No | — | 템플릿에 뒷면 이미지가 필요한지 여부. |
+| `active` | `boolean` | No | — | 템플릿의 활성 여부. |
 
 ### Example Path Parameters
 
@@ -51,7 +51,7 @@ Update an existing scan prompt template. Clients can update their own custom tem
 ```json
 {
   "name": "Updated CC Template",
-  "description": "Updated description",
+  "description": "업데이트된 설명",
   "prompt": "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
   "documentTypes": [
     "CC"
@@ -71,7 +71,7 @@ Update an existing scan prompt template. Clients can update their own custom tem
 
 #### 200 OK
 
-Updated Scan Prompt template.
+업데이트된 Scan Prompt 템플릿.
 
 ```json
 {
@@ -101,7 +101,7 @@ Updated Scan Prompt template.
 
 #### 403 Forbidden
 
-Attempted to modify a system template.
+시스템 템플릿을 수정하려고 했습니다.
 
 ```json
 {
@@ -112,7 +112,7 @@ Attempted to modify a system template.
 
 #### 404 Not Found
 
-Template ID not found.
+템플릿 ID를 찾을 수 없습니다.
 
 ```json
 {
@@ -121,20 +121,20 @@ Template ID not found.
 }
 ```
 
-## Features
+## 기능
 
-- **Template Updates**: Update existing template properties
-- **Access Control**: Clients can only update their own templates
-- **System Template Protection**: Clients cannot update system templates
-- **Flexible Updates**: Update any template property as needed
+- **템플릿 업데이트**: 기존 템플릿 속성 업데이트
+- **접근 제어**: 클라이언트는 자신의 템플릿만 업데이트할 수 있습니다
+- **시스템 템플릿 보호**: 클라이언트는 시스템 템플릿을 업데이트할 수 없습니다
+- **유연한 업데이트**: 필요에 따라 모든 템플릿 속성 업데이트
 
-Plaintext Markdown Reference
+일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body params: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 본문 매개변수: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.

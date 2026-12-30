@@ -1,13 +1,13 @@
-# Identity Verification in Dominican Republic
+# ドミニカ共和国の本人確認
 
-> Validate the identity of individuals in the Dominican Republic with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
+> Verifik の KYC API でドミニカ共和国の個人の本人確認を行います。公式ソースに接続し、数秒で個人データを確認できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/dominican-republic/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/do/cedula`
 
-Validate the identity of individuals in the Dominican Republic with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
+Verifik の KYC API でドミニカ共和国の個人の本人確認を行います。公式ソースに接続し、数秒で個人データを確認できます。
 
 ### Headers
 
@@ -20,8 +20,8 @@ Validate the identity of individuals in the Dominican Republic with Verifik's KY
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type. Allowed value: CIE. Values: `CIE`. |
-| `documentNumber` | `string` | Yes | — | Document number. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | 書類の種類。指定できる値: CIE。 Values: `CIE`. |
+| `documentNumber` | `string` | Yes | — | 書類番号。 Example: `123456789`. |
 
 ### Example Query
 
@@ -93,62 +93,62 @@ Validate the identity of individuals in the Dominican Republic with Verifik's KY
 }
 ```
 
-Verifik's Identity Verification API helps you authenticate Dominican citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+Verifik の本人確認 API は、政府の公式データを使ってドミニカ共和国国民の本人確認を行います。KYC（Know Your Customer）プロセスの効率化、不正防止、規制要件への対応を手間なく実現できるよう設計されています。
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
+ユーザー、従業員、顧客の本人確認を迅速・安全・自動で行いたい企業のための連携です。
 
-## What does this API validate?
+## この API は何を検証しますか？
 
-Our API connects directly with official records to validate:
+API は公式記録に直接接続し、次の内容を検証します。
 
--   **Full Name & CIE Number**: Supports *Cédula de Identidad y Electoral* (CIE).
--   **Identity Match**: Confirms that the name provided matches the CIE number.
+-   **氏名と CIE 番号**: *Cédula de Identidad y Electoral*（CIE）に対応しています。
+-   **本人情報の一致**: 指定された氏名が CIE 番号と一致することを確認します。
 
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+これらの情報を確認することで、相手が実在し有効な書類を所持していると確信でき、なりすましや不正のリスクを大幅に下げられます。
 
-## API Reference
+## API リファレンス
 
-### Notes
+### 注意事項
 
-- `documentType` must be `CIE`.
+- `documentType` は `CIE` を指定してください。
 
 ---
 
-## Common Use Cases
+## 一般的なユースケース
 
--   **Fintech & Banking**: Verify identities instantly during account opening or loan applications.
--   **E-commerce & Delivery**: Authenticate users and couriers before they become active on your platform.
--   **HR & Recruitment**: Validate candidate documents as part of your hiring workflow.
--   **Insurance & Healthcare**: Confirm identities before issuing policies or providing medical benefits.
+-   **フィンテック・銀行**: 口座開設や融資申込の際に本人確認を即座に行えます。
+-   **EC・配送**: プラットフォームで活動を始める前に、ユーザーや配達員を認証します。
+-   **人事・採用**: 採用プロセスの中で候補者の書類を検証します。
+-   **保険・医療**: 保険証券の発行や医療給付の前に本人確認を行います。
 
-## Official Sources & Reliability
+## 公式ソースと信頼性
 
-We connect directly with official Dominican government sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+ドミニカ共和国政府の公式ソースに直接接続し、検証済みの最新情報をお届けします。
+すべての照会は、セキュリティと規制の基準を厳守して処理されます。
 
-## Key Benefits
+## 主なメリット
 
--   **Automated Compliance**: Streamline your KYC checks to prevent fraud without adding friction for your users.
--   **Instant Results**: Process verifications in seconds, perfect for real-time digital onboarding.
--   **Trusted Data**: Rely on data sourced directly from official records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **コンプライアンスの自動化**: ユーザーに負担をかけずに KYC チェックを効率化し、不正を防ぎます。
+-   **即時の結果**: 数秒で検証が完了し、リアルタイムのデジタルオンボーディングに最適です。
+-   **信頼できるデータ**: 公式記録から直接取得したデータを利用できます。
+-   **簡単な連携**: REST API で手軽に接続でき、対応 SDK も利用できます。
 
-## Compliance & Security
+## コンプライアンスとセキュリティ
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+お客様のデータの安全を最優先しています。Verifik は高度な暗号化（HTTPS/TLS 1.3）と厳格なプライバシー管理基準により機密性を確保します。
+サービスの可用性は 24 時間 365 日監視され、ロールベースのアクセス制御でチームのアクセスを保護します。
 
-## About Verifik
+## Verifik について
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Dominican Republic, and beyond.
+Verifik は、ラテンアメリカ全域の本人確認、コンプライアンス、不正防止をリードするプラットフォームです。
+Verifik の API は KYC、KYB、AML、生体認証のプロセスを自動化し、コロンビア、メキシコ、ペルー、チリ、ウルグアイ、アルゼンチン、ブラジル、ドミニカ共和国などの公式データソースと企業をつなぎます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/do/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

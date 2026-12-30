@@ -93,4 +93,4 @@ documentType と documentNumber、または fullName 単独で、Europol の犯�
 GET https://api.verifik.co/v2/europol
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- クエリパラメータ: `documentType`、`documentNumber`、`fullName`

@@ -7,10 +7,10 @@
 
 **POST** `https://api.verifik.co/v2/ocr/scan-prompt/template`
 
-Create a reusable client-scoped Scan Prompt extraction template defining target documentTypes, extracted fields, output format, and prompt instructions.
+대상 documentTypes, 추출 필드, 출력 형식, 프롬프트 지침을 정의하는 재사용 가능한 클라이언트 범위의 Scan Prompt 추출 템플릿을 생성합니다.
 
-- Client-scoped Template
-- Reusable across Scan Prompt & Scan Agent
+- 클라이언트 범위 템플릿
+- Scan Prompt 및 Scan Agent에서 재사용 가능
 
 ### Headers
 
@@ -23,15 +23,15 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Display name for the OCR template. Example: `Custom CC Template`. |
-| `code` | `string` | Yes | — | Unique machine-readable code for the template. Example: `custom_cc_v1`. |
-| `prompt` | `string` | Yes | — | Prompt instruction text (minimum `50` characters). Example: `From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.`. |
-| `documentTypes` | `string[]` | Yes | — | Non-empty array (`1`–`100`) of document types this template applies to (e.g. `["CC"]`). |
-| `fields` | `string[]` | Yes | — | Non-empty array (`1`–`100`) of structured field keys to extract. |
-| `format` | `string` | Yes | — | Desired output format (for example `json`). |
-| `description` | `string` | No | — | Optional human-readable template description. Example: `Custom template for Colombian ID cards`. |
-| `project` | `string` | No | — | Optional 24-hex Project ObjectId to scope the template to. |
-| `version` | `number` | No | `1` | Optional template version (`0.1`–`9999`). |
+| `name` | `string` | Yes | — | OCR 템플릿의 표시 이름. Example: `Custom CC Template`. |
+| `code` | `string` | Yes | — | 기계가 읽을 수 있는 템플릿 고유 코드. Example: `custom_cc_v1`. |
+| `prompt` | `string` | Yes | — | 프롬프트 지시문(최소 `50`자). Example: `From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.`. |
+| `documentTypes` | `string[]` | Yes | — | 이 템플릿을 적용할 문서 유형의 비어 있지 않은 배열(`1`–`100`)(예: `["CC"]`). |
+| `fields` | `string[]` | Yes | — | 추출할 구조화 필드 키의 비어 있지 않은 배열(`1`–`100`). |
+| `format` | `string` | Yes | — | 원하는 출력 형식(예: `json`). |
+| `description` | `string` | No | — | 사람이 읽을 수 있는 템플릿 설명(선택 사항). Example: `Custom template for Colombian ID cards`. |
+| `project` | `string` | No | — | 템플릿 범위를 지정할 선택적 Project ObjectId(16진수 24자). |
+| `version` | `number` | No | `1` | 템플릿 버전(선택 사항, `0.1`–`9999`). |
 
 ### Example Request Body
 
@@ -39,7 +39,7 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 {
   "name": "Custom CC Template",
   "code": "custom_cc_v1",
-  "description": "Custom template for Colombian ID cards",
+  "description": "콜롬비아 신분증용 사용자 지정 템플릿",
   "prompt": "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
   "documentTypes": [
     "CC"
@@ -59,7 +59,7 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 
 #### 200 OK
 
-Newly created Scan Prompt template.
+새로 생성된 Scan Prompt 템플릿.
 
 ```json
 {
@@ -90,7 +90,7 @@ Newly created Scan Prompt template.
 
 #### 409 MissingParameter
 
-Prompt shorter than 50 characters or missing required field.
+프롬프트가 50자보다 짧거나 필수 필드가 누락되었습니다.
 
 ```json
 {
@@ -99,7 +99,7 @@ Prompt shorter than 50 characters or missing required field.
 }
 ```
 
-Plaintext Markdown Reference
+일반 텍스트 Markdown 참조
 
 ### Endpoint
 
@@ -107,6 +107,6 @@ Plaintext Markdown Reference
 POST https://api.verifik.co/v2/ocr/scan-prompt/template
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `code`, `prompt` (min 50 chars), `documentTypes` (1–100 items), `fields` (1–100 items), `format`.
-- Optional body: `description`, `project`, `version`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `name`, `code`, `prompt`(최소 50자), `documentTypes`(1~100개), `fields`(1~100개), `format`.
+- 선택적 본문: `description`, `project`, `version`.

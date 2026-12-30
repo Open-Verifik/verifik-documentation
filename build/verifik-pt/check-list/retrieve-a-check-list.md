@@ -81,7 +81,7 @@ Carregue uma Check List por id. A lista deve pertencer ao cliente do JWT. Um Obj
 
 Esta chamada não executa consultas e não gasta créditos. Use `featureCodes` do documento para chamar cada API do catálogo você mesmo.
 
-### Notes
+### Observações
 
 - ObjectIds inválidos e listas de outros clientes devolvem `404` (`check_list_not_found`).
 - A resposta não inclui uma URL de retomada hospedada nem uma URL de lote. A Check List só guarda a combinação.
@@ -96,4 +96,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

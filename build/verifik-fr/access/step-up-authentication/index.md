@@ -19,7 +19,7 @@ L'**API d'authentification Step-Up** permet à n'importe quel backend — même 
 
 ## Endpoints
 
-| Endpoint | Méthode | Auth | Objectif |
+| Endpoint | Méthode | Authentification | Objectif |
 | --- | --- | --- | --- |
 | `/v3/auth/step-up` | `POST` | JWT opérateur (`smartAccess:update`) | Crée un défi Step-Up lié à l'action |
 | `/v3/auth/step-up/self` | `POST` | JWT utilisateur final | Crée un défi Step-Up en libre-service (`action_type` : `account.sessions.revoke_all`, `account.passkey.register`, `account.passkey.delete`) |

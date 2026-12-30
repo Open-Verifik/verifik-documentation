@@ -1,13 +1,16 @@
-# List All Persons
+# すべての人物を一覧表示する
 
-> Retrieve a list of all persons in the facial recognition system
+> 顔認識システム内のすべての人物の一覧を取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/list-all-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/persons`
 
-Returns persons stored in Verifik for your project. Supports pagination, filters, and optional population of related collections or client data.
+クライアントに保存されている登録済みの人物を返します。ページ分割、コレクション／ステータスのフィルター、任意の関連データ展開に対応しています。
+
+- 無料の読み取り呼び出し（0 クレジット）
+- ページネーション対応（最大 100 件/ページ）
 
 ### Headers
 
@@ -20,11 +23,11 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Page number (default: 1). |
-| `limit` | `number` | No | `10` | Page size (default: 10, max: 100). |
-| `collection` | `string` | No | — | Filter by collection ID. |
-| `status` | `string` | No | — | One of active, inactive, pending. |
-| `populates[]` | `string[]` | No | — | Related data to include: collections, client. Repeat the query key or pass an array per your HTTP client. |
+| `page` | `number` | No | `1` | ページ番号。 Example: `1`. |
+| `limit` | `number` | No | `10` | ページサイズ（最大 `100`）。 |
+| `collection` | `string` | No | — | コレクション ID で絞り込みます。 |
+| `status` | `string` | No | — | 登録ステータスで絞り込みます。 Values: `active`, `inactive`, `pending`. Example: `active`. |
+| `populates[]` | `string[]` | No | — | 含める関連データ（`collections`、`client`）。 Values: `collections`, `client`. |
 
 ### Example Query
 
@@ -33,17 +36,21 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
   "page": 1,
   "limit": 10,
   "status": "active",
-  "populates[]": "collections"
+  "populates[]": [
+    "collections"
+  ]
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+ページ分割された登録済み人物の配列。
 
 ```json
 {
-  "id": "…",
+  "id": "PL7Q1",
   "data": [
     {
       "_id": "person_123456789",
@@ -55,22 +62,15 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
         "day": 15
       },
       "nationality": "US",
-      "images": [
-        "<base64>",
-        "<base64>"
-      ],
       "collections": [
         {
           "_id": "collection_123456789",
-          "name": "VIP Customers",
-          "description": "High-value customers"
+          "name": "VIP Customers"
         }
       ],
       "notes": "VIP customer",
-      "client": "client_123456789",
       "status": "active",
-      "createdAt": "2024-01-15T10:30:00.000Z",
-      "updatedAt": "2024-01-15T10:30:00.000Z"
+      "createdAt": "2024-01-15T10:30:00.000Z"
     }
   ],
   "pagination": {
@@ -81,30 +81,12 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
   },
   "signature": {
     "message": "Certified by Verifik.co",
-    "dateTime": "…"
+    "dateTime": "December 9, 2026 3:00 PM"
   }
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 Invalid Params
 
 ```json
 {
@@ -113,28 +95,27 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Notes
+## 注意事項
 
-- Typical responses use the Verifik envelope (`id`, `data`, `signature`); list payloads may also include `pagination` at the top level—confirm the exact shape in your environment.
-- `limit` is capped at **100**; use `page` to walk large result sets.
-- Use `populates[]` when you need embedded **collections** or **client** instead of raw IDs only.
-- Each item in `data` follows [The Person Object](/resources/the-person-object) (fields may vary with population and API version).
+- `limit` の上限は **100** です。件数の多い結果は `page` で順に取得してください。
+- ID ではなく、埋め込まれた `collections` や `client` オブジェクトが必要な場合は `populates[]` を使用してください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/face-recognition/persons
 ```
 
-- Query params: `page`, `limit`, `collection`, `status`, `populates[]`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- クエリパラメータ: `page`、`limit`、`collection`、`status`、`populates[]`。

@@ -1,13 +1,13 @@
-# U.S. State Department Terrorist Designations
+# Désignations terroristes du Département d'État américain
 
-> Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations.
+> Effectuez des recherches dans les Foreign Terrorist Organizations (FTO) et la Terrorist Exclusion List (TEL) du Department of State américain, ainsi que dans les désignations de l'Executive Order 13224.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/us-state-terrorists/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/us-terrorists`
 
-Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations.
+Effectuez des recherches dans les Foreign Terrorist Organizations (FTO) et la Terrorist Exclusion List (TEL) du Department of State américain, ainsi que dans les désignations de l'Executive Order 13224.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terr
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Complete entity name, group title, or individual operative name (e.g. AL-QA'IDA). Example: `AL-QAIDA`. |
-| `documentNumber` | `string` | Conditional | — | Passport or national registration number. |
-| `documentType` | `string` | No | — | Document type (e.g., PAS, CC). |
+| `fullName` | `string` | Conditional | — | Nom complet de l'entité, du groupe ou du membre individuel (par ex. AL-QA'IDA). Example: `AL-QAIDA`. |
+| `documentNumber` | `string` | Conditional | — | Numéro de passeport ou d'enregistrement national. |
+| `documentType` | `string` | No | — | Type de document (par ex. PAS, CC). |
 
 ### Example Query
 
@@ -95,30 +95,30 @@ Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terr
 }
 ```
 
-The **U.S. Department of State**, in coordination with the Department of Justice and the Department of the Treasury, designates individuals, groups, and charities involved in global terrorism under statutory authorities:
+Le **U.S. Department of State**, en coordination avec le Department of Justice et le Department of the Treasury, désigne les personnes, groupes et organisations caritatives impliqués dans le terrorisme mondial en vertu des pouvoirs légaux suivants :
 
-1. **Foreign Terrorist Organizations (FTO)**: Designated pursuant to **Section 219 of the Immigration and Nationality Act (INA)**. It is unlawful under federal law (18 U.S.C. § 2339B) for anyone to knowingly provide material support or resources to an FTO.
-2. **Specially Designated Global Terrorists (SDGT)**: Designated pursuant to **Executive Order 13224**, blocking all property and interests in property subject to U.S. jurisdiction.
-3. **Terrorist Exclusion List (TEL)**: Created under Section 411 of the **USA PATRIOT Act**, barring affiliated individuals from entering the United States.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Statutory CFT Compliance:** Satisfy federal counter-terrorism financing mandates and avoid severe criminal liabilities under 18 U.S.C. § 2339B.
-- **Cross-Border Payments & Remittances:** Block illicit money flows to designated terrorist networks, front organizations, and illicit charities.
-- **Defense, Aerospace & Shipping:** Ensure logistics and shipping charters do not lease cargo capacity to designated organizations.
+1. **Foreign Terrorist Organizations (FTO)** : désignées en vertu de la **section 219 de l'Immigration and Nationality Act (INA)**. La loi fédérale (18 U.S.C. § 2339B) interdit à quiconque de fournir sciemment un soutien matériel ou des ressources à une FTO.
+2. **Specially Designated Global Terrorists (SDGT)** : désignés en vertu de l'**Executive Order 13224**, qui bloque tous les biens et intérêts patrimoniaux relevant de la juridiction américaine.
+3. **Terrorist Exclusion List (TEL)** : créée en vertu de la section 411 de l'**USA PATRIOT Act**, elle interdit aux personnes affiliées l'entrée aux États-Unis.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Expected Result |
+### Cas d'usage
+
+- **Conformité légale CFT :** respectez les obligations fédérales de lutte contre le financement du terrorisme et évitez de lourdes responsabilités pénales au titre du 18 U.S.C. § 2339B.
+- **Paiements et transferts transfrontaliers :** bloquez les flux d'argent illicites vers les réseaux terroristes désignés, les organisations de façade et les fausses organisations caritatives.
+- **Défense, aérospatiale et transport maritime :** assurez-vous que les affrètements logistiques et maritimes ne louent pas de capacité de fret à des organisations désignées.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Résultat attendu |
 | :--- | :--- |
-| `AL-QAIDA` | Terrorist organization match (`foundInUSTerrorists: true`, FTO / SDGT). |
-| `GLOBAL TRADING LLC` | Clean record (`foundInUSTerrorists: false`). |
+| `AL-QAIDA` | Correspondance avec une organisation terroriste (`foundInUSTerrorists: true`, FTO / SDGT). |
+| `GLOBAL TRADING LLC` | Aucune correspondance (`foundInUSTerrorists: false`). |
 
 Référence Markdown en texte brut
 
@@ -128,4 +128,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/us-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`

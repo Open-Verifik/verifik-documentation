@@ -124,10 +124,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `phone: "3001234567"`, `countryCode: "+57"` | SMS OTP が送られると 200。 |
-| 必須値が無い | Omit `phone` | 409 MissingParameter。 |
+| 必須値が無い | `phone` を省略 | 409 MissingParameter。 |
 | 不明な値 | `countryCode: "57"` | countryCode が + で始まらないと 409。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -137,4 +137,4 @@
 POST https://api.verifik.co/v2/communication/sms
 ```
 
-- Body params: `phone`, `countryCode`, `title`, `language`
+- 本文パラメータ: `phone`、`countryCode`、`title`、`language`

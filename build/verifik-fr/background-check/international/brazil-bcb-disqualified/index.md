@@ -118,7 +118,7 @@ Filtrez le registre de la Banque centrale du Brésil des personnes disqualifiée
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Envoyez `fullName`, ou `documentType` et `documentNumber`.
 - Un sujet non listé est un HTTP 200 avec `foundInBrBcbDisqualified` à false.
@@ -134,10 +134,10 @@ Filtrez le registre de la Banque centrale du Brésil des personnes disqualifiée
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `fullName: "SAMPLE NAME"` | 200 avec foundInBrBcbDisqualified à true si la liste correspond. |
-| Valeur obligatoire absente | Omit fullName and the document pair | 409 si fullName et la paire documentaire manquent. |
+| Valeur obligatoire absente | Omettez fullName et la paire du document | 409 si fullName et la paire documentaire manquent. |
 | Valeur inconnue | `fullName: "CLEAN SAMPLE"` | 200 avec foundInBrBcbDisqualified à false si le sujet n'est simplement pas listé. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -147,4 +147,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/br/bcb-disqualified
 ```
 
-- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+- Paramètres de requête : `fullName`, `documentType`, `documentNumber`, `dateOfBirth`

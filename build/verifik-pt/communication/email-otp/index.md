@@ -124,11 +124,11 @@ Um envio bem-sucedido devolve a validação de e-mail com estado sent. Confirme 
 
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
-| Registro na fonte | the example body | 200 quando o código é enviado. |
-| Valor obrigatório ausente | Omit `project` | 409 MissingParameter. |
+| Registro na fonte | o corpo de exemplo | 200 quando o código é enviado. |
+| Valor obrigatório ausente | Omita `project` | 409 MissingParameter. |
 | Valor desconhecido | `email: "not-an-email"` | 409 se o formato do e-mail for inválido. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -138,4 +138,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/communication/email
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`
+- Parâmetros do corpo: `project`, `validationMethod`, `email`, `type`

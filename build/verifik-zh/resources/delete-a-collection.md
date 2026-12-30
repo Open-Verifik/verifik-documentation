@@ -1,16 +1,16 @@
-# Delete a Collection
+# 删除集合
 
-> Permanently delete a face recognition collection by its unique id. Removes the collection record and detaches it from related projects and persons.
+> 通过唯一 ID 永久删除人脸识别集合。移除集合记录，并解除其与相关项目和人员的关联。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/delete-a-collection/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Permanently delete a face recognition collection owned by your client by its unique _id. Hard-deletes the collection document and cleanly detaches it from related projects and persons.
+通过唯一 _id 永久删除您的客户端所拥有的人脸识别集合。该操作会硬删除集合文档，并彻底解除其与相关项目和人员的关联。
 
-- Permanent hard delete
-- Detaches projects & persons
+- 永久硬删除
+- 解除与项目和人员的关联
 
 ### Headers
 
@@ -23,7 +23,7 @@ Permanently delete a face recognition collection owned by your client by its uni
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique identifier of the collection to delete (`_id` in responses). Example: `65b9592267cc4f096dbe743d`. |
+| `id` | `string` | Yes | — | 要删除的集合的唯一标识符（响应中的 `_id`）。 Example: `65b9592267cc4f096dbe743d`. |
 
 ### Example Path Parameters
 
@@ -37,7 +37,7 @@ Permanently delete a face recognition collection owned by your client by its uni
 
 #### 200 OK
 
-Snapshot of the deleted collection document.
+已删除集合文档的快照。
 
 ```json
 {
@@ -74,19 +74,19 @@ Snapshot of the deleted collection document.
 }
 ```
 
-## Notes
+## 说明
 
-- **Irreversible**: Deletion removes the collection record and unlinks it from projects and persons.
-- **No body**: Only the path `id` is required; do not send a JSON body.
-- **Response**: `data` contains a snapshot of the deleted collection object for audit or UI confirmation.
+- **不可恢复**：删除操作会移除集合记录，并解除其与项目和人员的关联。
+- **无请求体**：只需提供路径中的 `id`；请勿发送 JSON 请求体。
+- **响应**：`data` 包含已删除集合对象的快照，可用于审计或界面确认。
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。

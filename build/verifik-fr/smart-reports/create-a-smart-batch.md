@@ -143,7 +143,7 @@ Créez un `SmartBatch` lié à une `BatchConfiguration` existante. Vous fourniss
 
 Chaque entrée de `rows` accepte soit un objet encapsulé (`{ rowIndex?, inputData }`), soit un objet plat (`{ rowIndex?, ...inputFields }`), que la couche de validation normalise en `{ rowIndex, inputData }`. N'incluez **pas** `status`, `results` ou `errors` lors de la création.
 
-### Notes
+### Remarques
 
 - Ne transmettez jamais `status`, `results` ou `errors` dans `rows` lors de la création d'un lot ; les lignes nouvellement créées démarrent toujours au statut `pending`.
 - Si `executor` est omis, il est résolu à partir de `batchConfiguration.executor` et normalisé en `"queue"` ou `"browser"`.
@@ -167,4 +167,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/smart-batches
 ```
 
-- Body params: `batchConfiguration`, `name`, `executor`, `source`, `rows`
+- Paramètres du corps : `batchConfiguration`, `name`, `executor`, `source`, `rows`

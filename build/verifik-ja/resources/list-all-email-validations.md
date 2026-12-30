@@ -1,13 +1,13 @@
-# List All Email Validations
+# すべてのメール検証を一覧表示する
 
-> Retrieve a list of all email validations with optional filtering and pagination
+> すべてのメール検証の一覧を取得します。フィルタリングとページ分割も利用できます
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/list-all-email-validations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/email-validations`
 
-This service retrieves a list of all email validations with optional filtering and pagination. You can filter by project, status, type, and other parameters to find specific email validations.
+このサービスは、すべてのメール検証の一覧を取得します。フィルタリングとページ分割も利用できます。プロジェクト、ステータス、種類などのパラメータで絞り込み、特定のメール検証を見つけられます。
 
 ### Headers
 
@@ -20,12 +20,12 @@ This service retrieves a list of all email validations with optional filtering a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Page number for pagination (default: 1). |
-| `limit` | `Number` | No | — | Number of records per page (default: 10, max: 100). |
-| `project` | `String` | No | — | Filter by project ID. |
-| `status` | `String` | No | — | Filter by status: new, sent, validated, expired, failed. |
-| `type` | `String` | No | — | Filter by type: validation, login, onboarding, oneTimeLink. |
-| `email` | `String` | No | — | Filter by email address. |
+| `page` | `Number` | No | — | ページ分割のページ番号（デフォルト: 1）。 |
+| `limit` | `Number` | No | — | 1 ページあたりのレコード数（デフォルト: 10、最大: 100）。 |
+| `project` | `String` | No | — | プロジェクト ID で絞り込みます。 |
+| `status` | `String` | No | — | ステータスで絞り込みます: new、sent、validated、expired、failed。 |
+| `type` | `String` | No | — | 種類で絞り込みます: validation、login、onboarding、oneTimeLink。 |
+| `email` | `String` | No | — | メールアドレスで絞り込みます。 |
 
 ### Example Query
 
@@ -99,32 +99,32 @@ This service retrieves a list of all email validations with optional filtering a
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**型:** String
+**必須:** 必須
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String
+**必須:** 必須
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特徴
 
-- **Complete Listing**: Retrieves all email validations from your account
-- **Pagination**: Support for pagination with page and limit control
-- **Advanced Filtering**: Filter by project, status, type and email address
-- **Data Population**: Includes related information such as client and project data
-- **Multiple States**: Filter by status (new, sent, validated, expired, failed)
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Detailed Information**: Includes attempts, limits and validation timestamps
+- **完全な一覧**: アカウントのすべてのメール検証を取得します
+- **ページ分割**: ページ番号と件数の上限を指定できます
+- **高度なフィルタリング**: プロジェクト、ステータス、種類、メールアドレスで絞り込めます
+- **関連データの展開**: クライアントやプロジェクトのデータなど、関連情報を含めます
+- **複数の状態**: ステータス（new、sent、validated、expired、failed）で絞り込めます
+- **複数の言語**: JavaScript、Python、PHP、Swift に対応
+- **詳細情報**: 試行回数、上限、検証のタイムスタンプが含まれます
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/email-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `email`
+- クエリパラメータ: `page`、`limit`、`project`、`status`、`type`、`email`

@@ -69,4 +69,4 @@ IPv4/IPv6 アドレスをジオロケーションし、国、地域、都市、I
 GET https://api.verifik.co/v2/ip-lookup
 ```
 
-- Query params: `ip`
+- クエリパラメータ: `ip`

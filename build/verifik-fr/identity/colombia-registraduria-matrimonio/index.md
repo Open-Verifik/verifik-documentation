@@ -121,7 +121,7 @@ Fournissez **un** mode de recherche :
 - Résoudre des serials de mariage liés à un document connu
 - Filtrage par nom lorsque seules des données biographiques sont disponibles
 
-### Notes
+### Remarques
 
 - Fournissez **exactement un** mode de recherche (ne mélangez pas serial avec les champs document/nom).
 - **Sandbox :** numéros de document **`10000001`–`10000010`** ; le mode nom suit les mêmes profils sandbox que [par nom](/identity-validation/colombia/colombian-citizen-by-name).
@@ -136,4 +136,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/registraduria/matrimonio
 ```
 
-- Query params: `documentNumber`, `sexo`, `serial`, `primerNombre`, `primerApellido`, `fecha`, `segundoNombre`, `segundoApellido`
+- Paramètres de requête : `documentNumber`, `sexo`, `serial`, `primerNombre`, `primerApellido`, `fecha`, `segundoNombre`, `segundoApellido`

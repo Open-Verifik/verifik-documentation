@@ -1,13 +1,16 @@
-# List All Document Liveness Validations
+# 列出所有证件活体检测验证
 
-> Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population.
+> 获取限定在租户范围内的证件活体检测验证分页列表，可选择筛选和展开关联数据。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/list-all-document-liveness/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-liveness`
 
-Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding AppRegistration). Saved imageUrl fields are automatically returned as time-limited presigned URLs.
+返回您已认证客户端（或活动的 onboarding AppRegistration）所拥有的证件活体检测验证记录分页列表。已保存的 imageUrl 字段会自动以限时预签名 URL 的形式返回。
+
+- 免费读取调用（0 额度）
+- 支持分页与筛选
 
 ### Headers
 
@@ -20,12 +23,12 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Page number to retrieve. Example: `1`. |
-| `perPage` | `number` | No | `25` | Number of records per page. Example: `10`. |
-| `sort` | `string` | No | `-createdAt` | Sort order (e.g., -createdAt, aggregatedScore). |
-| `whereisLive` | `boolean` | No | — | Filter by overall verdict (true or false). |
-| `whereappRegistration` | `string` | No | — | Filter by associated AppRegistration ObjectId. |
-| `populates[]` | `string[]` | No | — | Optional related objects to expand (client, appRegistration). |
+| `page` | `number` | No | `1` | 要获取的页码。 Example: `1`. |
+| `perPage` | `number` | No | `25` | 每页记录数。 Example: `10`. |
+| `sort` | `string` | No | `-createdAt` | 排序方式（例如 `-createdAt`、`aggregatedScore`）。 |
+| `where_isLive` | `boolean` | No | — | 按总体判定结果筛选（`true` 或 `false`）。 |
+| `where_appRegistration` | `string` | No | — | 按关联的 `AppRegistration` ObjectId 筛选。 |
+| `populates[]` | `string[]` | No | — | 要展开的关联对象（可选：`client`、`appRegistration`）。 Values: `client`, `appRegistration`. |
 
 ### Example Query
 
@@ -40,6 +43,8 @@ Returns a paginated list of Document Liveness validation records owned by your a
 ### Sample Responses
 
 #### 200 OK
+
+分页的证件活体检测验证记录列表。
 
 ```json
 {
@@ -73,6 +78,8 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 #### 401 / 403
 
+缺少身份验证或读取权限不足。
+
 ```json
 {
   "code": "Forbidden",
@@ -82,10 +89,11 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/document-liveness
 ```
 
-- Query params: `page`, `perPage`, `sort`, `whereisLive`, `whereappRegistration`, `populates[]`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 查询参数：`page`、`perPage`、`sort`、`where_isLive`、`where_appRegistration`、`populates[]`

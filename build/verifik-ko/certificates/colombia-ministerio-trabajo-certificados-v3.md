@@ -93,4 +93,4 @@ GET만 지원(v3 라우터에 POST 없음). 쿼리: documentType, documentNumber
 GET https://api.verifik.co/v3/co/ministerio-de-trabajo/certificados
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

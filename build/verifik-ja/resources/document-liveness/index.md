@@ -1,34 +1,34 @@
-# Document Liveness
+# 書類ライブネス
 
-> Real-time document presentation attack detection (PAD) and tampering analysis. Detect screen replays, printed copies, portrait substitutions, and digital edits in a single API call.
+> 書類の提示型攻撃検知（PAD）と改ざん分析をリアルタイムで行います。画面の再撮影、印刷コピー、顔写真の差し替え、デジタル編集を 1 回の API 呼び出しで検知します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/document-liveness/
 
-**Document Liveness verifies that a submitted identity document image comes from a real, unaltered physical document** — not a photograph of a screen, a photocopy or printout, a physical card with a pasted portrait, or a digitally edited template.
+**書類ライブネスは、送信された身分証画像が、改変されていない本物の書類を撮影したものであることを検証します**。画面を撮影した写真、コピーや印刷物、顔写真を貼り付けたカード、デジタル編集されたテンプレートではないことを確かめます。
 
-In a single `POST /v2/document-liveness` request, you choose any combination of **four independent anti-spoofing pipelines**, tune each pipeline's sensitivity (`SOFT`, `REGULAR`, `HARD`), receive calibrated `0–1` probabilities and confidence scores, and optionally attach a structured AI **Forensic Analysis** report (`includeForensicReport: true`) at no extra cost.
+1 回の `POST /v2/document-liveness` リクエストで、**4 つの独立したなりすまし防止パイプライン**を自由に組み合わせ、それぞれの感度（`SOFT`、`REGULAR`、`HARD`）を調整し、較正済みの `0–1` の確率と信頼度スコアを受け取れます。構造化された AI **フォレンジック分析**レポート（`includeForensicReport: true`）も、追加料金なしで任意に付けられます。
 
-    **Ready to run your first check?**
-    Send a single base64 image or allowlisted URL to <code>POST /v2/document-liveness</code> — or discover the schema safely via Verifik MCP.
+    **最初のチェックを実行してみませんか？**
+    base64 画像または許可リストに登録された URL を 1 つ、<code>POST /v2/document-liveness</code> に送信してください。Verifik MCP でスキーマを安全に確認することもできます。
 
-  [Create a check →](/resources/create-a-document-liveness)
+  [チェックを作成する →](/verifik-ja/resources/create-a-document-liveness)
 
-## What Document Liveness detects
+## 書類ライブネスが検知するもの
 
-Each request evaluates one to four independent detection pipelines against the submitted document image. You pay **only for the pipelines you enable**.
+各リクエストでは、送信された書類画像を 1～4 つの独立した検知パイプラインで評価します。お支払いは**有効にしたパイプラインの分だけ**です。
 
-| Pipeline | Parameter | Attack Vector | What the Detector Examines |
+| パイプライン | パラメータ | 攻撃手法 | 検知器が調べる内容 |
 | :--- | :--- | :--- | :--- |
-| **Screen Replay** | `validateScreenReplay` | Photographing a document displayed on a phone, tablet, laptop, or monitor | Moiré interference patterns, RGB subpixel grids, LCD/OLED backlight glow, screen refresh banding, monitor bezels, and display surface reflections |
-| **Printed Copy** | `validatePrintedCopy` | Presenting a color/B&W photocopy or home-printed reproduction instead of the original card | Halftone dot matrices, paper fiber grain, inkjet/toner banding, flat non-laminated surface specular response, missing card thickness/edges, and scan artifacts |
-| **Portrait Substitution** | `validatePortraitSubstitution` | Physically gluing, overlaying, or digitally swapping the headshot on a genuine ID | Edge seams around the portrait box, mismatched noise/resolution/compression between face and background, broken watermarks/holograms across the photo boundary, and lighting direction mismatches |
-| **Digital Manipulation** | `validateDigitalManipulation` | Editing text fields (name, DOB, ID number, expiry) or generating synthetic ID templates | Font/kerning/baseline inconsistencies, copy-move/cloning smudges, unnatural background smoothing behind altered text, alignment shifts, and tampered security backgrounds |
+| **画面の再撮影** | `validateScreenReplay` | スマートフォン、タブレット、ノートパソコン、モニターに表示した書類を撮影する | モアレ干渉縞、RGB サブピクセルの格子、LCD/OLED のバックライトの光、画面のリフレッシュによる縞、モニターのベゼル、ディスプレイ表面の反射 |
+| **印刷コピー** | `validatePrintedCopy` | 原本のカードの代わりに、カラー／白黒コピーや家庭で印刷した複製を提示する | 網点パターン、紙の繊維の質感、インクジェット／トナーの縞、ラミネート加工のない平坦な表面の反射特性、カードの厚みや縁の欠如、スキャン由来のノイズ |
+| **顔写真の差し替え** | `validatePortraitSubstitution` | 本物の身分証の顔写真を、物理的に貼り付ける、重ねる、またはデジタルで差し替える | 顔写真の枠の周囲の継ぎ目、顔と背景のノイズ／解像度／圧縮の不一致、写真の境界で途切れた透かしやホログラム、光の向きの不一致 |
+| **デジタル改ざん** | `validateDigitalManipulation` | テキスト欄（氏名、生年月日、ID 番号、有効期限）を編集する、または合成の身分証テンプレートを生成する | フォント／字間／ベースラインの不整合、コピー＆移動や複製によるにじみ、改変された文字の背後の不自然なぼかし、位置のずれ、改ざんされたセキュリティ背景 |
 
-> **TIP: Single-image, multi-attack inspection**
-All enabled pipelines run together on a single submitted image in **~0.5–1.5 seconds** (or **~5–6.5 seconds** when `includeForensicReport: true` is requested). No video recording or active user challenge is required.
+> **TIP: 1 枚の画像で複数の攻撃を検査**
+有効なすべてのパイプラインは、送信された 1 枚の画像に対して**約 0.5～1.5 秒**でまとめて実行されます（`includeForensicReport: true` を指定した場合は**約 5～6.5 秒**）。動画の録画やユーザーによる能動的な操作は不要です。
 
-## How it fits into an end-to-end KYC pipeline
+## エンドツーエンドの KYC パイプラインでの位置づけ
 
-Document Liveness stops forged or replayed documents **before** you spend downstream credits on government database lookups or manual compliance review:
+書類ライブネスは、政府データベースへの照会や手動のコンプライアンス審査といった後続の処理にクレジットを費やす**前に**、偽造された書類や再撮影された書類を食い止めます。
 
 ```text
   [1. Capture ID Photo]
@@ -48,40 +48,42 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       Registry Lookup]
 ```
 
-- Pair with **[SmartScan](/smart-scan)** for structured OCR extraction after authenticity passes.
-- Pair with **[Face Liveness](/biometrics/liveness)** and **[Face Comparison](/biometrics/compare-with-liveness)** to prove the person holding the ID matches the authentic document portrait.
-- Or run the entire journey out of the box with **[SmartEnroll](/smartenroll)**.
+- 真正性の確認後に **[SmartScan](/verifik-ja/smart-scan)** と組み合わせて構造化 OCR 抽出を行えます。また、`POST /v2/document-liveness` に `documentValidationId` を渡すことで、保存済みの SmartScan レコードに対して書類ライブネスを直接再実行することもできます（`DocumentValidation.documentLiveness` が紐付け・更新され、単独の `document_liveness_completed` / `document_liveness_failed` Webhook が送信される場合があります）。
+- **[顔ライブネス](/verifik-ja/biometrics/liveness)**や**[顔比較](/verifik-ja/biometrics/compare-with-liveness)**と組み合わせて、身分証を持っている人物が本物の書類の顔写真と一致することを証明できます。
+- または、**[SmartEnroll](/verifik-ja/smartenroll)** で一連の流れをそのまま実行できます。SmartEnroll のステップ 2 で `projectFlow.documents.documentLiveness.enabled` を有効にすると、次のようになります。
+  - 不合格のチェックでは、HTTP `409 document_liveness_failed` を返す**前に**、**`onboarding_document_liveness_failed`** Webhook（フォレンジックの要約付き）が送信されます。
+  - 合格したチェックでは、値が設定された **`documentLiveness`** の要約が、`DocumentValidation` レコードと `onboarding_document_validation_created` Webhook のペイロードに付加されます。
 
-## Deep-dive guides
+## 詳細ガイド
 
-    - [Scoring, Calibrations & Forensic Analysis](/resources/document-liveness/scoring-and-forensics): Understand 0–1 liveness probabilities, SOFT/REGULAR/HARD thresholds, decisionConfidence, and opt-in forensicAnalysis reports.
+    - [スコア、キャリブレーション、フォレンジック分析](/verifik-ja/resources/document-liveness/scoring-and-forensics): 0～1 のライブネス確率、SOFT/REGULAR/HARD のしきい値、decisionConfidence、任意の forensicAnalysis レポートについて説明します。
 
-    - [Capture, Pricing, Sandbox & Reliability](/resources/document-liveness/capture-pricing-and-reliability): Image requirements (8 MB cap), quality warnings, per-plan pricing ($0.04–$0.24 per document), Sandbox Mode, 25s fail-fast guarantees, and retention.
+    - [撮影、料金、サンドボックス、信頼性](/verifik-ja/resources/document-liveness/capture-pricing-and-reliability): 画像の要件（上限 8 MB）、品質に関する警告、プラン別料金（書類 1 件あたり $0.04～$0.24）、サンドボックスモード、25 秒のフェイルファスト保証、データ保持。
 
-## API reference
+## API リファレンス
 
-| Endpoint | Method | Purpose |
+| エンドポイント | メソッド | 目的 |
 | :--- | :--- | :--- |
-| `https://api.verifik.co/v2/document-liveness` | `POST` | Run Document Liveness across 1–4 enabled pipelines with optional forensic report |
-| `https://api.verifik.co/v2/document-liveness/{id}` | `GET` | Retrieve a single stored Document Liveness record (with presigned image URL if saved) |
-| `https://api.verifik.co/v2/document-liveness` | `GET` | List and filter your tenant's Document Liveness validations with pagination |
-| `https://api.verifik.co/v2/document-liveness/{id}` | `DELETE` | Delete a Document Liveness record and purge its stored image from object storage |
+| `https://api.verifik.co/v2/document-liveness` | `POST` | 有効にした 1～4 つのパイプラインで書類ライブネスを実行します（フォレンジックレポートは任意） |
+| `https://api.verifik.co/v2/document-liveness/{id}` | `GET` | 保存されている書類ライブネスレコードを 1 件取得します（画像が保存されている場合は署名付き URL 付き） |
+| `https://api.verifik.co/v2/document-liveness` | `GET` | お使いのテナントの書類ライブネス検証を、ページ分割とフィルター付きで一覧表示します |
+| `https://api.verifik.co/v2/document-liveness/{id}` | `DELETE` | 書類ライブネスレコードを削除し、保存済みの画像をオブジェクトストレージから消去します |
 
-    - [The Document Liveness Object](/resources/the-document-liveness-object): Complete field-by-field reference for scores, probabilities, calibrations, quality warnings, confidence, and forensicAnalysis.
+    - [Document Liveness オブジェクト](/verifik-ja/resources/the-document-liveness-object): スコア、確率、キャリブレーション、品質に関する警告、信頼度、forensicAnalysis についての、フィールドごとの完全なリファレンス。
 
-    - [Create a Validation](/resources/create-a-document-liveness): Run a live or sandbox liveness check with cURL, Node.js, Python, PHP, and Go examples plus full error codes.
+    - [検証を作成する](/verifik-ja/resources/create-a-document-liveness): cURL、Node.js、Python、PHP、Go の例とエラーコード一覧を参考に、本番またはサンドボックスのライブネスチェックを実行できます。
 
-    - [Retrieve a Validation](/resources/retrieve-a-document-liveness): Fetch an individual validation by 24-character ID with tenant scoping and time-limited presigned image URLs.
+    - [検証を取得する](/verifik-ja/resources/retrieve-a-document-liveness): 24 文字の ID で個々の検証を取得します。範囲はテナント内に限定され、画像は有効期限付きの署名付き URL で提供されます。
 
-    - [List All Validations](/resources/list-all-document-liveness): Query historical validations with pagination, status/verdict filters, and optional relationship population.
+    - [すべての検証を一覧表示する](/verifik-ja/resources/list-all-document-liveness): ページ分割、ステータス／判定のフィルター、任意の関連データ展開を使って、過去の検証を照会します。
 
-    - [Delete a Validation](/resources/delete-a-document-liveness): Permanently delete a record and automatically remove any saved document image from private storage.
+    - [検証を削除する](/verifik-ja/resources/delete-a-document-liveness): レコードを完全に削除し、保存済みの書類画像があればプライベートストレージから自動的に削除します。
 
-    - [Use with Verifik MCP](/ai/mcp): Inspect document-liveness inputs and your account-specific plan pricing safely via verifik_get_feature before calling.
+    - [Verifik MCP で使う](/verifik-ja/ai/mcp): 呼び出す前に、verifik_get_feature で document-liveness の入力項目とアカウント固有のプラン料金を安全に確認できます。
 
-## Real response snapshot
+## 実際のレスポンス例
 
-Below is a trimmed example of a real `200 OK` payload returned by `POST /v2/document-liveness` with all four pipelines enabled and `includeForensicReport: true`:
+以下は、4 つのパイプラインをすべて有効にし、`includeForensicReport: true` を指定した場合に `POST /v2/document-liveness` が返した、実際の `200 OK` ペイロードの抜粋です。
 
 ```json
 {

@@ -125,10 +125,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentNumber: "52987654"` | 職種と有効フラグ付きの 200。 |
-| 必須値が無い | Omit `documentNumber` | 409 MissingParameter。 |
+| 必須値が無い | `documentNumber` を省略 | 409 MissingParameter。 |
 | 不明な値 | `documentNumber: "000000000"` | CPAE に資格証が無いと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -138,4 +138,4 @@
 GET https://api.verifik.co/v2/co/cpae
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

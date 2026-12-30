@@ -126,10 +126,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentNumber: "79876543"` | 含执照和处分字段的 200。 |
-| 缺少必填值 | `fullName: "LUIS GOMEZ"` only | 只发姓名不被接受，返回 409。 |
+| 缺少必填值 | 仅 `fullName: "LUIS GOMEZ"` | 只发姓名不被接受，返回 409。 |
 | 未知的值 | `documentNumber: "000000000"` | CPIQ 没有记录时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -139,4 +139,4 @@
 GET https://api.verifik.co/v2/co/cpiq
 ```
 
-- Query params: `documentNumber`, `licenseNumber`
+- 查询参数：`documentNumber`、`licenseNumber`

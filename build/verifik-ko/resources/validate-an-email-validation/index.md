@@ -1,13 +1,13 @@
-# Validate an Email Validation
+# 이메일 검증 확인
 
-> Validate an email validation by providing the verification code
+> 인증 코드를 제공하여 이메일 검증을 확인합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/validate-an-email-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/email-validations/{id}/validate`
 
-This service validates an email validation by providing the verification code. The system will check the code against the stored verification code and update the validation status accordingly.
+이 서비스는 제공된 인증 코드로 이메일 검증을 확인합니다. 시스템은 코드를 저장된 인증 코드와 비교하고 그에 따라 검증 상태를 업데이트합니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ This service validates an email validation by providing the verification code. T
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 고유 ID 경로 매개변수. |
 
 ### Example Path Parameters
 
@@ -101,32 +101,32 @@ This service validates an email validation by providing the verification code. T
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**유형:** String
+**필수:** 필수
+**값:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**유형:** String
+**필수:** 필수
+**값:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 특징
 
-- **Code Validation**: Validates 6-digit OTP codes sent via email
-- **Attempt Control**: Tracks validation attempts and maximum limits
-- **Expiration**: Handles expired codes with appropriate responses
-- **Status Update**: Updates validation status after successful verification
-- **Timestamps**: Records when validation was completed
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **코드 검증**: 이메일로 전송된 6자리 OTP 코드를 검증
+- **시도 횟수 제어**: 검증 시도 횟수와 최대 한도를 추적합니다
+- **만료**: 만료된 코드를 적절한 응답으로 처리합니다
+- **상태 업데이트**: 검증에 성공하면 검증 상태를 업데이트합니다
+- **타임스탬프**: 검증이 완료된 시각을 기록합니다
+- **다양한 언어**: JavaScript, Python, PHP, Swift 지원
+- **오류 처리**: 시나리오별 상세 오류 응답
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/email-validations/{id}/validate
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

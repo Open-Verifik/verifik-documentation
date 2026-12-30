@@ -96,4 +96,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/fasecolda/sinister
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

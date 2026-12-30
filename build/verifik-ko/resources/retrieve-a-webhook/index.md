@@ -1,13 +1,13 @@
-# Retrieve a Webhook
+# 웹훅 조회
 
-> Retrieve a specific webhook using its unique identifier
+> 고유 식별자로 특정 웹훅을 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-a-webhook/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/webhooks/{id}`
 
-We will query by ID any webhook that is stored in our Database.
+데이터베이스에 저장된 웹훅을 ID로 조회합니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ We will query by ID any webhook that is stored in our Database.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 고유 ID 경로 매개변수. |
 
 ### Example Path Parameters
 
@@ -41,7 +41,7 @@ We will query by ID any webhook that is stored in our Database.
     "client": "613375a1eab2fe08527f81e2",
     "projectFlow": [],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "KYC Onboarding Events",
     "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
@@ -55,7 +55,7 @@ We will query by ID any webhook that is stored in our Database.
 }
 ```
 
-#### Error
+#### 오류
 
 ```json
 {
@@ -66,10 +66,10 @@ We will query by ID any webhook that is stored in our Database.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

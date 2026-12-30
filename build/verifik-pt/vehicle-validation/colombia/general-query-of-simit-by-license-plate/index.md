@@ -124,10 +124,10 @@ Este serviço permite obter multas e infrações associadas a uma placa na Colô
 ### Notas
 
 - Serviço SIMIT completo: multas, cursos e acordos de pagamento por veículo.
-- "Multas" contains traffic violation details associated with the vehicle plate.
-- "Cursos" shows traffic education courses related to the vehicle's violations.
-- "AcuerdosPago" displays payment agreements for outstanding fines.
-- Amounts are provided in Colombian Pesos (COP).
+- "Multas" contém os detalhes das infrações de trânsito associadas à placa do veículo.
+- "Cursos" mostra os cursos de educação no trânsito relacionados às infrações do veículo.
+- "AcuerdosPago" mostra os acordos de pagamento de multas pendentes.
+- Os valores são informados em pesos colombianos (COP).
 
 Referência Markdown em texto simples
 
@@ -137,4 +137,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/simit/consultar/placa
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

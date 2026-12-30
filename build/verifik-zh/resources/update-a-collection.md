@@ -1,16 +1,16 @@
-# Update a Collection
+# 更新集合
 
-> Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection.
+> 通过唯一 ID 更新现有的人脸识别集合。您可以修改名称、描述和项目，还可以选择同步属于该集合的人员。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/update-a-collection/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Update a face recognition collection you own by its unique _id. Supports renaming, updating descriptions or project links, and reconciling collection membership via the optional people array.
+通过唯一 _id 更新您拥有的人脸识别集合。支持重命名、更新描述或项目关联，并可通过可选的 people 数组调整集合成员。
 
-- Syncs with Face Engine
-- Optional people reconciliation
+- 与人脸引擎同步
+- 可选的人员数据协调
 
 ### Headers
 
@@ -23,16 +23,16 @@ Update a face recognition collection you own by its unique _id. Supports renamin
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique identifier of the collection to update (`_id` in responses). Example: `65b9592267cc4f096dbe743d`. |
+| `id` | `string` | Yes | — | 要更新的集合的唯一标识符（响应中的 `_id`）。 Example: `65b9592267cc4f096dbe743d`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Display name for the collection (required on every update request). Example: `Updated name`. |
-| `description` | `string` | No | — | Optional description. Example: `Updated description`. |
-| `project` | `string` | No | — | Optional project ObjectId to associate with the collection. |
-| `people` | `object[]` | No | — | Optional list of person objects with `_id` or `id`; when sent, collection membership is reconciled. |
+| `name` | `string` | Yes | — | 集合的显示名称（每次更新请求均为必填）。 Example: `Updated name`. |
+| `description` | `string` | No | — | 可选说明。 Example: `Updated description`. |
+| `project` | `string` | No | — | 要与集合关联的项目 ObjectId（可选）。 |
+| `people` | `object[]` | No | — | 包含 `_id` 或 `id` 的人员对象列表（可选）；发送后，集合成员将据此调整。 |
 
 ### Example Path Parameters
 
@@ -47,7 +47,7 @@ Update a face recognition collection you own by its unique _id. Supports renamin
 ```json
 {
   "name": "Updated name",
-  "description": "Updated description"
+  "description": "更新后的说明"
 }
 ```
 
@@ -55,7 +55,7 @@ Update a face recognition collection you own by its unique _id. Supports renamin
 
 #### 200 OK
 
-Updated collection object.
+更新后的集合对象。
 
 ```json
 {
@@ -100,19 +100,19 @@ Updated collection object.
 }
 ```
 
-## Notes
+## 说明
 
-- **`name`**: Required on every update request body.
-- **`people`**: When provided, the API reconciles collection membership against the listed person IDs.
-- **Face recognition sync**: The server also syncs collection metadata with Verifik's face recognition service when name or description change.
+- **`name`**：每次更新请求的请求体中均为必填。
+- **`people`**：提供此字段时，API 会根据所列人员 ID 调整集合成员。
+- **人脸识别同步**：当名称或描述发生变化时，服务器还会将集合元数据同步到 Verifik 的人脸识别服务。
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body: `name` (required), `description`, `project`, `people`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。请求体：`name`（必填）、`description`、`project`、`people`。

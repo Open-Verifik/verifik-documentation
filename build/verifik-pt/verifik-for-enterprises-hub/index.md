@@ -1,37 +1,37 @@
 # Verifik for Enterprises HUB
 
-> Programa Verifik for Enterprises Hub para organizações
+> Programa Verifik Enterprises Hub para organizações
 > Canonical docs: https://docs.verifik.co/verifik-pt/verifik-for-enterprises-hub/
 
-## **Terms and Conditions**
+## **Termos e condições**
 
-1. Organization must communicate to Verifik the reason for joining the program and the use case that it intends to solve with our solution.
-2. Organization must not have been subscribed to a paid Verifik plan from within 31 days of applying to the Verifik for Enterprises Hub, to the day the benefit is requested.
-3. Every organization is subject to a credit allocation scheme of the plans, in the following order: **Idea**, **Growth** and **Scale**.
-4. To start the program, the organization will have to sign a linking agreement and will have **6 months to obtain a total of $1,000 USD** in cumulative credits. Credits will be awarded first for $200, followed by $300 and finally $500.
-5. After 2 months from the acceptance date, if the organization has not consumed any of the services, the program will be terminated.
-6. Credits can be applied towards Liveness Detection dependent Services: **smartACCESS, smartENROLL, smartLINK.**
+1. A organização deve informar à Verifik o motivo da adesão ao programa e o caso de uso que pretende resolver com nossa solução.
+2. A organização não pode ter assinado um plano pago da Verifik no período entre os 31 dias anteriores à inscrição no Verifik for Enterprises Hub e o dia em que o benefício é solicitado.
+3. Toda organização está sujeita a um esquema de alocação de créditos dos planos, na seguinte ordem: **Idea**, **Growth** e **Scale**.
+4. Para iniciar o programa, a organização deverá assinar um acordo de vinculação e terá **6 meses para obter um total de US$ 1.000** em créditos acumulados. Os créditos serão concedidos primeiro no valor de US$ 200, depois US$ 300 e, por fim, US$ 500.
+5. Decorridos 2 meses da data de aceitação, se a organização não tiver consumido nenhum dos serviços, o programa será encerrado.
+6. Os créditos podem ser usados em serviços que dependem da prova de vida: **smartACCESS, smartENROLL, smartLINK.**
 
-Verifik accepts all types of organizations including those that have IPO'd or been acquired, educational institutions, government entities, nonprofits, personal blogs or content, dev shops, consultancies, or agencies, cryptocurrency mining company or a company distributing tokens. ‍Acceptance into this program is at the discretion of Verifik.
+A Verifik aceita todos os tipos de organizações, incluindo as que abriram capital ou foram adquiridas, instituições de ensino, entidades governamentais, organizações sem fins lucrativos, blogs ou conteúdos pessoais, empresas de desenvolvimento, consultorias ou agências, empresas de mineração de criptomoedas ou empresas que distribuem tokens. A aceitação neste programa fica a critério da Verifik.
 
-### **FAQs**
+### **Perguntas frequentes**
 
-#### **What are the eligibility criteria to apply for Verifik for Enterprises Hub?**
+#### **Quais são os critérios de elegibilidade para se inscrever no Verifik for Enterprises Hub?**
 
-Our eligibility criteria are:
+Nossos critérios de elegibilidade são:
 
-* Your enterprise must be a new client of Verifik
-* You must be engaged in development of a software-based product or service that will form a core piece of your current or intended business
-* Your enterprise can be a public or private entity, for-profit or non-profit business.
+* Sua empresa deve ser um novo cliente da Verifik
+* Você deve estar desenvolvendo um produto ou serviço baseado em software que constitua parte central do seu negócio atual ou pretendido
+* Sua empresa pode ser uma entidade pública ou privada, com ou sem fins lucrativos.
 
-#### **How long does it take for my application to be reviewed?**
+#### **Quanto tempo leva para minha inscrição ser analisada?**
 
-Our typical turnaround time is 5-7 business days. In exceptional cases, where additional review is needed, this may exceed 7 business days. Please use the email associated with the submitted application to look for updated emails.
+Nosso prazo típico é de 5 a 7 dias úteis. Em casos excepcionais, em que seja necessária uma análise adicional, o prazo pode passar de 7 dias úteis. Acompanhe as atualizações no e-mail associado à inscrição enviada.
 
-#### **How many companies are allowed into the Program?**
+#### **Quantas empresas são aceitas no programa?**
 
-Our objective is to accept 50 companies per year
+Nosso objetivo é aceitar 50 empresas por ano
 
-#### **Is my organization able to use the credits for something else but Liveness Detection Solutions?**
+#### **Minha organização pode usar os créditos em algo além das soluções de prova de vida?**
 
-The Verifik platform allows customers to use the credits on any of the services, however, due to the nature of this program 90% of the credits will be limited to **smartACCESS, smartENROLL, smartLINK**.
+A plataforma da Verifik permite usar os créditos em qualquer um dos serviços; no entanto, devido à natureza deste programa, 90% dos créditos serão limitados a **smartACCESS, smartENROLL, smartLINK**.

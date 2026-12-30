@@ -97,4 +97,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/foreigner-id/ppt
 ```
 
-- Query params: `documentNumber`, `expeditionDate`
+- Parâmetros de consulta: `documentNumber`, `expeditionDate`

@@ -162,4 +162,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/usa/company
 ```
 
-- Query params: `business`
+- Parâmetros de consulta: `business`

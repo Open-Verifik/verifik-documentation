@@ -1,13 +1,13 @@
-# Brazil — Politically Exposed Persons (PEP / COAF Resolução 40/2021)
+# ブラジル — 重要な公的地位を有する者（PEP / COAF Resolução 40/2021）
 
-> Screen Brazilian CPF numbers and full names against the official PEP registry under COAF Resolution 40/2021 and Decreto 10.889/2021 with mandatory 5-year grace period lookback.
+> COAF 決議 40/2021 と Decreto 10.889/2021 に基づく公式の PEP 登録簿で、ブラジルの CPF 番号と氏名を照合します。必須の 5 年間の遡及期間が適用されます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/brazil-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/br/politically-exposed-persons`
 
-Screen Brazilian CPF numbers and full names against the official PEP registry under COAF Resolution 40/2021 and Decreto 10.889/2021 with mandatory 5-year grace period lookback.
+COAF 決議 40/2021 と Decreto 10.889/2021 に基づく公式の PEP 登録簿で、ブラジルの CPF 番号と氏名を照合します。必須の 5 年間の遡及期間が適用されます。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Brazilian CPF numbers and full names against the official PEP registry un
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `cpf` | `string` | Conditional | — | Brazilian CPF number (11 digits, formatted 000.000.000-00 or raw digits). Required if fullName is omitted. Example: `00068093800`. |
-| `documentNumber` | `string` | Conditional | — | Alias for cpf. Peruvian/international standard document parameter. |
-| `documentType` | `string` | No | — | Document type: CPF (default). |
-| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen (e.g., LUIZ INACIO LULA DA SILVA). Required if cpf / documentNumber is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 5-year post-cessation look-back window established by COAF Resolução 40/2021 Art. 3°. Defaults to true. Set to false to return only currently active roles. |
+| `cpf` | `string` | Conditional | — | ブラジルの CPF 番号（11 桁、000.000.000-00 形式または数字のみ）。fullName を省略する場合は必須です。 Example: `00068093800`. |
+| `documentNumber` | `string` | Conditional | — | cpf のエイリアス。ペルー／国際標準の書類パラメータ。 |
+| `documentType` | `string` | No | — | 書類の種類: CPF（デフォルト）。 |
+| `fullName` | `string` | Conditional | — | 照合する個人の正式な氏名（例: LUIZ INACIO LULA DA SILVA）。cpf / documentNumber を省略する場合は必須です。 |
+| `includeFormer` | `boolean` | No | `s` | COAF Resolução 40/2021 Art. 3° で定められた、退任後 5 年間の遡及期間内にある元 PEP（*ex-PEP*）を含めます。デフォルトは true です。現職のみを返すには false に設定します。 |
 
 ### Example Query
 
@@ -129,50 +129,50 @@ Screen Brazilian CPF numbers and full names against the official PEP registry un
 }
 ```
 
-Screen Brazilian **CPF** (*Cadastro de Pessoas Físicas*) numbers or **full legal names** against the consolidated Brazilian Politically Exposed Persons (PEP) registry for **PLD/FT** (*Prevenção à Lavagem de Dinheiro e ao Financiamento do Terrorismo*) compliance under:
+**PLD/FT**（*Prevenção à Lavagem de Dinheiro e ao Financiamento do Terrorismo*）コンプライアンスのため、ブラジルの **CPF**（*Cadastro de Pessoas Físicas*）番号または**正式な氏名**を、ブラジルの重要な公的地位を有する者（PEP）の統合登録簿と照合します。根拠となる規定は次のとおりです。
 
 - **COAF Resolução N° 40/2021** (*Conselho de Controle de Atividades Financeiras*)
 - **Decreto N° 10.889/2021** (Sistema Eletrônico de Informações sobre PEP e Agentes Públicos)
-- Mandatory **5-year grace period / lookback window** (*período de carência* under Art. 3° da Resolução COAF N° 40/2021) following the cessation of public functions.
+- 公職終了後の、必須の **5 年間の猶予期間／遡及期間**（Art. 3° da Resolução COAF N° 40/2021 に基づく *período de carência*）。
 
 ---
 
-## COAF Resolução N° 40/2021 Categories (I – IX)
+## COAF Resolução N° 40/2021 の区分（I – IX）
 
-Each matched record is classified into the corresponding **COAF Resolução N° 40/2021** category:
+一致した各レコードは、**COAF Resolução N° 40/2021** の該当カテゴリに分類されます。
 
-| Category | Description (COAF Resolução N° 40/2021) |
+| カテゴリ | 説明（COAF Resolução N° 40/2021） |
 | :--- | :--- |
-| `I` | President and Vice-President of the Republic, Ministers of State, and equivalent Executive Branch leadership |
-| `II` | Senators, Federal Deputies, and Senior Officials of the National Congress |
-| `III` | Ministers and Senior Judges of Superior Courts (STF, STJ, TST, TSE, STM) |
-| `IV` | Attorney General of the Republic (PGR) and Senior Officials of the Federal and State Public Ministries |
-| `V` | President and Directors of the Central Bank of Brazil (BACEN) and federal regulatory agencies (CVM, SUSEP, PREVIC, ANATEL, ANVISA, etc.) |
-| `VI` | State and District Governors, Vice-Governors, State Secretaries, and State Deputies (Assembleias Legislativas) |
-| `VII` | Municipal Mayors (*Prefeitos*), Vice-Mayors, Municipal Secretaries, and City Councilors (*Vereadores*) |
-| `VIII` | Presidents, CEOs, and Executive Directors of State-Owned and Mixed-Capital Enterprises (Petrobras, Banco do Brasil, Caixa Econômica Federal, BNDES) |
-| `IX` | National Presidents, Treasurers, and Legal Representatives of registered Political Parties |
+| `I` | 共和国大統領・副大統領、国務大臣、およびこれに相当する行政府の幹部 |
+| `II` | 上院議員、連邦下院議員、国会の高官 |
+| `III` | 上級裁判所（STF、STJ、TST、TSE、STM）の判事および上級裁判官 |
+| `IV` | 共和国検事総長（PGR）、連邦および州の検察庁の高官 |
+| `V` | ブラジル中央銀行（BACEN）および連邦規制機関（CVM、SUSEP、PREVIC、ANATEL、ANVISA など）の総裁・理事 |
+| `VI` | 州・連邦直轄区の知事、副知事、州長官、州議会議員（Assembleias Legislativas） |
+| `VII` | 市長（*Prefeitos*）、副市長、市の局長、市議会議員（*Vereadores*） |
+| `VIII` | 国営企業および官民混合資本企業（Petrobras、Banco do Brasil、Caixa Econômica Federal、BNDES）の社長、CEO、業務執行取締役 |
+| `IX` | 登録政党の全国代表、会計責任者、法定代理人 |
 
 ---
 
-## Sandbox Probes
+## サンドボックスでのテスト
 
-Use these deterministic test identifiers in sandbox environments (`isSandbox` enabled):
+サンドボックス環境（`isSandbox` が有効）では、結果が固定された次のテスト用識別子を使用してください。
 
-| CPF / Document Number | Type | Full Name | Expected Result |
+| CPF／書類番号 | 型 | 氏名 | 期待される結果 |
 | :--- | :--- | :--- | :--- |
-| `00068093800` | `CPF` | `LUIZ INACIO LULA DA SILVA` | Active PEP — President of the Federative Republic of Brazil (`isPep: true`, Category `I`) |
-| `00033117800` | `CPF` | `FERNANDO HADDAD` | Active PEP — Minister of Finance / *Ministro da Fazenda* (`isPep: true`, Category `I`) |
-| `00076850800` | `CPF` | `MIGUEL MOUBADDA HADDAD` | Former PEP (*ex-PEP* within COAF 5-year grace period: `isPep: true`, `isFormerPep: true` when `includeFormer=true`; `isPep: false` when `includeFormer=false`) |
-| `10000000009` | `CPF` | `JOAO SILVA OLIVEIRA` | Clean non-PEP record (`isPep: false`, `totalMatches: 0`) |
-| `90040401` | `CPF` | — | Returns `404 NotFound` simulation |
+| `00068093800` | `CPF` | `LUIZ INACIO LULA DA SILVA` | 現職の PEP — ブラジル連邦共和国大統領（`isPep: true`、カテゴリ `I`） |
+| `00033117800` | `CPF` | `FERNANDO HADDAD` | 現職の PEP — 財務大臣／*Ministro da Fazenda*（`isPep: true`、カテゴリ `I`） |
+| `00076850800` | `CPF` | `MIGUEL MOUBADDA HADDAD` | 元 PEP（COAF の 5 年間の猶予期間内にある *ex-PEP*: `includeFormer=true` の場合は `isPep: true`、`isFormerPep: true`、`includeFormer=false` の場合は `isPep: false`） |
+| `10000000009` | `CPF` | `JOAO SILVA OLIVEIRA` | PEP に該当しない記録（`isPep: false`、`totalMatches: 0`） |
+| `90040401` | `CPF` | — | `404 NotFound` のシミュレーションを返す |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/br/politically-exposed-persons
 ```
 
-- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- クエリパラメータ: `cpf`、`documentNumber`、`documentType`、`fullName`、`includeFormer`

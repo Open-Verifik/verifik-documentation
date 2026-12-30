@@ -1,47 +1,47 @@
-# Usage API
+# 用量 API
 
-> Request counts and cost for your account by day, month, endpoint, country, or cost center, plus monthly SmartCheck availability. Reading usage does not spend credits.
+> 按日、月、接口、国家或成本中心统计您账户的请求数和费用，以及 SmartCheck 月度可用性。查询用量不消耗额度。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/usage/
 
-The Usage API returns how many requests your account made, how many succeeded, and what they cost. You can group the totals by day, month, endpoint, country, or [cost center](/resources/cost-centers), and download the same report as CSV. A second endpoint returns monthly SmartCheck availability against your target.
+用量 API 返回您账户发出的请求数、成功数及费用。您可以按日、月、接口、国家或[成本中心](/verifik-zh/resources/cost-centers)汇总，并以 CSV 下载同一报告。另一个接口返回 SmartCheck 相对于目标的月度可用性。
 
-To attach a cost center to those requests before you read the report, follow [Link cost centers to your consumption](/resources/cost-centers#link-cost-centers-to-your-consumption).
+如需在查看报告前为这些请求关联成本中心，请参阅[将成本中心与您的消耗关联](/verifik-zh/resources/cost-centers#link-cost-centers-to-your-consumption)。
 
-- Calls to these endpoints **do not spend credits**.
-- Each account can make **60 requests per minute** across both endpoints.
-- Dates are in **UTC**. A report covers at most **12 months**.
+- 调用这些接口**不消耗额度**。
+- 每个账户在两个接口上合计每分钟最多可发出 **60 次请求**。
+- 日期采用 **UTC**。单个报告最多涵盖 **12 个月**。
 
-## Get usage
+## 获取用量
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/usage
 ```
 
-### Headers
+### 请求头
 
-| Name          | Value              |
+| 姓名          | 值              |
 | ------------- | ------------------ |
 | Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| 授权 | `Bearer <token>`   |
 
-### Parameters
+### 参数
 
-| Name         | Type    | Required | Description                                                                                                                               |
+| 姓名         | 类型    | 必填 | 说明                                                                                                                               |
 | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `startDate`  | string  | No       | ISO 8601 start of the window. Defaults to 30 days before `endDate`.                                                                       |
-| `endDate`    | string  | No       | ISO 8601 end of the window. Defaults to now. The window can't be longer than 12 months.                                                   |
-| `groupBy`    | string  | No       | `day`, `month`, `endpoint`, `country`, or `costCenter`. Leave it out to get paginated request rows instead of groups.                      |
-| `costCenter` | string  | No       | Cost center id, or `none` for requests without a cost center.                                                                             |
+| `startDate`  | string  | No       | 时间范围开始（ISO 8601）。默认为 `endDate` 之前 30 天。                                                                       |
+| `endDate`    | string  | No       | 时间范围结束（ISO 8601）。默认为当前时间。范围不得超过 12 个月。                                                   |
+| `groupBy`    | string  | No       | `day`、`month`、`endpoint`、`country` 或 `costCenter`。省略则返回分页的请求行而非分组。                      |
+| `costCenter` | string  | No       | 成本中心 ID；没有成本中心的请求使用 `none`。                                                                             |
 | `status`     | string  | No       | `ok`, `failed`, or `timed-out`.                                                                                                           |
-| `page`       | number  | No       | Page number, starting at 1.                                                                                                               |
-| `limit`      | number  | No       | Items per page. Groups: default 100, up to 500. Request rows (no `groupBy`): default 50, up to 100.                                        |
-| `format`     | string  | No       | `json` (default) or `csv`. CSV responses are sent as a file attachment.                                                                   |
+| `page`       | number  | No       | 页码，从 1 开始。                                                                                                               |
+| `limit`      | number  | No       | 每页条目数。分组：默认 100，最多 500。请求行（无 `groupBy`）：默认 50，最多 100。                                        |
+| `format`     | string  | No       | `json`（默认）或 `csv`。CSV 响应以文件附件形式发送。                                                                   |
 
-`country` is the ISO-2 code of the endpoint you called (`/v2/co/...` is `CO`). Endpoints that aren't tied to a country, such as biometrics, are grouped under `null`.
+`country` 是所调用接口的 ISO-2 代码（`/v2/co/...` 为 `CO`）。不属于特定国家的接口（如生物识别）归入 `null`。
 
-### Request
+### 请求
 
 #### cURL
 
@@ -108,7 +108,7 @@ $response = $client->request('GET', 'https://api.verifik.co/v2/usage', [
 echo $response->getBody();
 ```
 
-### Response
+### 响应
 
 #### 200
 
@@ -150,24 +150,24 @@ echo $response->getBody();
 }
 ```
 
-### Response fields
+### 响应字段
 
-| Field                | Description                                                                                                                                         |
+| 字段                | 说明                                                                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `source`             | `apiRequests` when the figures come from request logs. `credits` when the window has no request logs and the totals come from your billing ledger. |
-| `totals`             | Sums for the whole window.                                                                                                                          |
-| `groups[].key`       | The group value: a date, month, endpoint path, ISO-2 country, or cost center id.                                                                    |
-| `groups[].ok`        | Requests that returned a result.                                                                                                                    |
-| `groups[].failed`    | Requests that returned an error, including invalid input and records not found.                                                                     |
-| `groups[].timedOut`  | Requests that ran out of time upstream.                                                                                                             |
-| `groups[].costUSD`   | Amount charged. Only successful requests are charged, so failed and timed-out requests add nothing here.                                            |
-| `groups[].costCenterCode`, `costCenterName` | Present when `groupBy=costCenter`.                                                                                           |
+| `source`             | 数据来自请求日志时为 `apiRequests`；时间范围内没有请求日志、总计来自账单台账时为 `credits`。 |
+| `totals`             | 整个时间范围的合计。                                                                                                                          |
+| `groups[].key`       | 分组值：日期、月份、接口路径、ISO-2 国家或成本中心 ID。                                                                    |
+| `groups[].ok`        | 返回了结果的请求。                                                                                                                    |
+| `groups[].failed`    | 返回错误的请求，包括无效输入和未找到记录。                                                                     |
+| `groups[].timedOut`  | 上游超时的请求。                                                                                                             |
+| `groups[].costUSD`   | 收费金额。仅对成功请求收费，失败和超时的请求不计入。                                            |
+| `groups[].costCenterCode`, `costCenterName` | 当 `groupBy=costCenter` 时出现。                                                                                           |
 
-When `source` is `credits`, request-level detail such as `failed` and `timedOut` may be zero, because the billing ledger only records charged calls.
+当 `source` 为 `credits` 时，`failed` 和 `timedOut` 等请求级明细可能为零，因为账单台账只记录已收费的调用。
 
-### CSV export
+### CSV 导出
 
-Add `format=csv` to download the same groups as a file:
+添加 `format=csv` 可将相同分组下载为文件：
 
 ```bash
 curl -G "https://api.verifik.co/v2/usage" \
@@ -183,44 +183,44 @@ costCenter,costCenterCode,costCenterName,totalRequests,ok,failed,timedOut,costUS
 ,,,42,30,12,0,8.4
 ```
 
-The last row holds requests without a cost center. Without `groupBy`, the CSV has one row per request with `createdAt`, `endpoint`, `code`, `status`, `statusCode`, `country`, `costCenter`, `cost`, and `duration`. Cells that start with `=`, `+`, `-`, or `@` are prefixed with `'` so spreadsheets don't run them as formulas.
+最后一行为没有成本中心的请求。没有 `groupBy` 时，CSV 每个请求一行，包含 `createdAt`、`endpoint`、`code`、`status`、`statusCode`、`country`、`costCenter`、`cost` 和 `duration`。以 `=`、`+`、`-` 或 `@` 开头的单元格会加上 `'` 前缀，防止电子表格将其作为公式执行。
 
-### Rate limit headers
+### 速率限制响应头
 
-Every response from the Usage endpoints on this page (`/v2/usage…`) includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` (Unix seconds). A `429` from these endpoints also includes `Retry-After` in seconds. Other Verifik endpoints do not send these headers on every response.
+本页用量接口（`/v2/usage…`）的每个响应都包含 `X-RateLimit-Limit`、`X-RateLimit-Remaining` 和 `X-RateLimit-Reset`（Unix 秒）。这些接口的 `429` 响应还包含以秒为单位的 `Retry-After`。其他 Verifik 接口不会在每个响应中发送这些标头。
 
-## Get monthly availability
+## 获取月度可用性
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/usage/availability
 ```
 
-Returns SmartCheck availability for your account for each calendar month (UTC), plus a per-service breakdown. The current month is marked `partial: true` and updates as the month goes on.
+按自然月（UTC）返回您账户的 SmartCheck 可用性，并附各服务明细。当月标记为 `partial: true`，并随时间更新。
 
-### Parameters
+### 参数
 
-| Name     | Type   | Required | Description                                             |
+| 姓名     | 类型   | 必填 | 说明                                             |
 | -------- | ------ | -------- | ------------------------------------------------------- |
-| `months` | number | No       | How many months to return, 1 to 12. Defaults to 6.      |
-| `code`   | string | No       | Limit the breakdown to one service code.                |
+| `months` | number | No       | 返回的月数，1 至 12。默认为 6。      |
+| `code`   | string | No       | 将明细限定为一个服务代码。                |
 
-### How availability is measured
+### 可用性的衡量方式
 
-Availability is the share of requests the service answered:
+可用性是服务作出响应的请求占比：
 
 ```
 availability = successes / (successes + serviceFailures)
 ```
 
-- **Successes** are requests that returned a result.
-- **Service failures** are timeouts, `5xx` errors, `408` and `504` responses, and `Endpoint_out_of_service`.
-- **Client errors** (invalid parameters, records not found, authentication errors, and other `4xx` responses) are reported in `clientErrors` and **left out** of the calculation.
+- **成功**是返回了结果的请求。
+- **服务故障**包括超时、`5xx` 错误、`408` 和 `504` 响应，以及 `Endpoint_out_of_service`。
+- **客户端错误**（无效参数、未找到记录、认证错误及其他 `4xx` 响应）计入 `clientErrors`，并**排除**在计算之外。
 
-`met` compares the month against `target`. It is `null` for a month with no measurable requests.
+`met` 将该月与 `target` 比较。没有可衡量请求的月份为 `null`。
 
-### Request
+### 请求
 
 ```bash
 curl -G "https://api.verifik.co/v2/usage/availability" \
@@ -228,7 +228,7 @@ curl -G "https://api.verifik.co/v2/usage/availability" \
   --data-urlencode "months=3"
 ```
 
-### Response
+### 响应
 
 ```json
 {
@@ -259,6 +259,6 @@ curl -G "https://api.verifik.co/v2/usage/availability" \
 }
 ```
 
-The same figures appear in the client panel under **Status Check**. See the [Service Level Agreement](/legal/service-level-agreement) for the commitments these figures are measured against. The published smartCHECK reference target in that agreement is **90%**. The `target` field is the figure configured for the account.
+相同数据显示在客户面板的 [Status Check](https://ai.verifik.co/smart-monitor/status-check) 中。衡量这些数据所依据的承诺请参阅[服务级别协议](/verifik-zh/legal/service-level-agreement)。该协议公布的 smartCHECK 参考目标为 **90%**。`target` 字段是为账户配置的数值。
 
-How credits are charged, including the `includeCost=true` parameter on eligible queries, is described in the [Billing and Credit Consumption Policy](/legal/billing-policy#include-cost).
+额度的收费方式（包括符合条件查询的 `includeCost=true` 参数）见[计费与额度消耗政策](/verifik-zh/legal/billing-policy#include-cost)。

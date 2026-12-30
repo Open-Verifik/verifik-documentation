@@ -153,4 +153,4 @@ Verifik은 라틴아메리카와 유럽 전역에서 신원 확인, 컴플라이
 GET https://api.verifik.co/v2/es/company
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

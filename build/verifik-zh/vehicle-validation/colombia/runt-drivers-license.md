@@ -140,4 +140,4 @@ RUNT 显示 **`P.`** 时不要传 `PPT` — 那是**护照（`PA`）**。`PPT` �
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`, `primerApellido`
+- 查询参数：`documentType`、`documentNumber`、`primerApellido`

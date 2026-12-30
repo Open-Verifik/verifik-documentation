@@ -165,4 +165,4 @@
 GET https://api.verifik.co/v2/smart-batch-presets
 ```
 
-- Query params: `country`, `category`, `tier`, `search`, `text`
+- 쿼리 매개변수: `country`, `category`, `tier`, `search`, `text`

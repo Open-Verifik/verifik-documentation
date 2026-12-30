@@ -216,58 +216,58 @@ Vérifiez les permis de conduire en Colombie par numéro de document via le RUNT
 }
 ```
 
-Verifik's Driver's License Validation API allows you to query official information registered in Colombia's Registro Único Nacional de Tránsito (RUNT) using the driver's identification document number.
+L'API de validation de permis de conduire de Verifik permet de consulter les informations officielles du Registro Único Nacional de Tránsito (RUNT) de Colombie à partir du numéro de document du conducteur.
 
-This integration is essential for transport companies, car rental agencies, insurers, and logistics platforms that need to verify the legal status and eligibility of drivers before hiring or authorizing vehicle use.
+Cette intégration est essentielle pour les sociétés de transport, les agences de location de voitures, les assureurs et les plateformes logistiques qui doivent vérifier la situation légale et l'aptitude des conducteurs avant une embauche ou l'autorisation d'utiliser un véhicule.
 
 ## Que renvoie l'API ?
 
-When a document number query is made, the API returns updated data directly from RUNT, including:
+Lors d'une requête par numéro de document, l'API renvoie des données à jour provenant directement du RUNT, notamment :
 
--   Driver's full name and document details
--   License status (active, suspended, canceled)
--   License categories (e.g., B1, C1, A2)
--   Expiration dates for each category
--   Medical and aptitude certificate status
--   Traffic fines and infractions history (SIMIT/RUNT)
+-   Nom complet du conducteur et informations du document
+-   Statut du permis (actif, suspendu, annulé)
+-   Catégories de permis (par exemple, B1, C1, A2)
+-   Dates d'expiration de chaque catégorie
+-   Statut du certificat médical et d'aptitude
+-   Historique des amendes et infractions routières (SIMIT/RUNT)
 
-This data enables verification of the driver's capability and legal standing to operate vehicles.
+Ces données permettent de vérifier la capacité et la situation légale du conducteur pour conduire des véhicules.
 
 ## Cas d'usage
 
-The RUNT driver's license query API is used across multiple industries:
+L'API de consultation des permis de conduire du RUNT est utilisée dans de nombreux secteurs :
 
--   **Transportation and Logistics**: To verify driver eligibility and license validity during recruitment.
--   **Car Rental Agencies**: To ensure customers have a valid license before handing over a vehicle.
--   **Insurance Companies**: For risk assessment and policy issuance based on driver history.
--   **On-demand Delivery & Ride-hailing**: To validate gig workers' credentials in real-time.
+-   **Transport et logistique** : pour vérifier l'aptitude des conducteurs et la validité du permis lors du recrutement.
+-   **Agences de location de voitures** : pour s'assurer que les clients ont un permis valide avant de remettre un véhicule.
+-   **Compagnies d'assurance** : pour l'évaluation des risques et l'émission de polices selon l'historique du conducteur.
+-   **Livraison à la demande et VTC** : pour valider en temps réel les titres des travailleurs indépendants.
 
 ## Conformité et qualité des données
 
-### Compliance, availability, and accuracy
+### Conformité, disponibilité et exactitude
 
-The API connects directly to official sources such as RUNT, ensuring:
+L'API se connecte directement à des sources officielles telles que le RUNT, ce qui garantit :
 
--   Verified and up-to-date information.
--   High availability and optimal response times.
--   Regulatory compliance with KYC and transport regulations.
--   Data protection in accordance with Law 1581 of 2012.
+-   Des informations vérifiées et à jour.
+-   Haute disponibilité et temps de réponse optimaux.
+-   Conformité aux réglementations KYC et de transport.
+-   Protection des données conformément à la loi 1581 de 2012.
 
-### Additional technical information
+### Informations techniques complémentaires
 
--   **Method**: GET
--   **Response format**: JSON
--   **Update frequency**: Real-time, according to RUNT source
--   **Official source**: Registro Único Nacional de Tránsito (RUNT), Colombia
--   **Coverage**: Nationwide
--   License categories include B1 (cars), A2 (motorcycles), C1 (trucks), etc.
--   Status "ACTIVA" indicates the license is currently valid.
--   Multiple license categories can be associated with one driver.
+-   **Méthode** : GET
+-   **Format de réponse** : JSON
+-   **Fréquence de mise à jour** : temps réel, selon la source RUNT
+-   **Source officielle** : Registro Único Nacional de Tránsito (RUNT), Colombie
+-   **Couverture** : nationale
+-   Les catégories de permis comprennent B1 (voitures), A2 (motos), C1 (camions), etc.
+-   Le statut « ACTIVA » indique que le permis est actuellement valide.
+-   Un même conducteur peut avoir plusieurs catégories de permis.
 
 ## À propos de Verifik
 
-Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
-Its API solutions automate KYC, KYB, AML, and background checks, reducing fraud risk and strengthening digital trust.
+Verifik est une plateforme de vérification d'identité et de conformité qui connecte les entreprises aux sources officielles de données en Amérique latine.
+Ses API automatisent les processus KYC, KYB, AML et de vérification d'antécédents, en réduisant le risque de fraude et en renforçant la confiance numérique.
 
 Référence Markdown en texte brut
 
@@ -277,4 +277,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

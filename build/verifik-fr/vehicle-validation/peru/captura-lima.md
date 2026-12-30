@@ -94,7 +94,7 @@ Vérifiez auprès du SAT de Lima si une plaque a un ordre de capture dans la pro
 }
 ```
 
-### Notes
+### Remarques
 
 - La recherche couvre uniquement la province de Lima.
 - Envoyez `plate` sans espaces ni tirets (5 à 8 caractères alphanumériques).
@@ -112,4 +112,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/vehiculo/captura-lima
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

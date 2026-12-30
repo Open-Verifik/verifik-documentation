@@ -99,7 +99,7 @@ Diferente de [cidadão por documento](/identity-validation/colombia/colombian-ci
 - Isolar Procuraduría da consolidação multi-fonte de `/cedula`
 - Preferir um produto dedicado quando não quiser faturar antecedentes em separado
 
-### Notes
+### Observações
 
 - Extração de nomes apenas — a resposta **não** inclui `antecedentes` nem `legend`.
 - Para antecedentes disciplinares, veja [antecedentes Colômbia](/verifik-pt/background-check/colombia-disciplinary-records-attorneys-office).
@@ -115,4 +115,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/procuraduria
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

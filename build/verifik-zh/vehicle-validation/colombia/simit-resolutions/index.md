@@ -92,4 +92,4 @@ SIMIT 决议服务可获取哥伦比亚某特定个人或企业的交通违章�
 GET https://api.verifik.co/v2/co/simit/resoluciones
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

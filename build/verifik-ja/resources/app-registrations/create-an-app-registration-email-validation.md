@@ -1,13 +1,13 @@
-# Create an App Registration Email Validation
+# アプリ登録のメール検証を作成
 
-> Create an email validation for an app registration to verify user email addresses
+> アプリ登録用のメール検証を作成し、ユーザーのメールアドレスを確認します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/create-an-app-registration-email-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/email-validations/app-registration`
 
-This endpoint creates an email validation process specifically for users who are in the middle of an app registration flow. It automatically links the email validation to the user's app registration and handles credit charging for your SmartEnroll plan. A successful response (200) indicates that Verifik has sent an email with an OTP th…
+このエンドポイントは、アプリ登録フローの途中にいるユーザー専用のメール検証プロセスを作成します。メール検証をユーザーのアプリ登録に自動的に紐づけ、SmartEnroll プランのクレジット課金を処理します。成功レスポンス（200）は、Verifik が OTP を記載したメールを送信したことを示します…
 
 ### Headers
 
@@ -20,16 +20,16 @@ This endpoint creates an email validation process specifically for users who are
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The project ID where this email validation will be performed. This is the _id generated when creating a project Example: `6266193db77ccc8111730c90`. |
-| `validationMethod` | `string` | Yes | — | Defines how the email will be validated. Must be either manual or verificationCode |
-| `email` | `string` | Yes | — | The email address that will be validated. This field is required and will be automatically converted to lowercase and whitespace removed Example: `user@example.com`. |
-| `type` | `string` | Yes | — | The type of process this email validation is for. Must be one of: validation, login, onboarding, or oneTimeLink Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
-| `expiresAt` | `string` | No | `expiration` | Optional timestamp when the OTP code expires. If not provided, a default expiration time will be set. Format: ISO 8601 (e.g., 2024-12-31T23:59:59.000Z) |
-| `redirectUrl` | `string` | No | — | Optional URL where users will be redirected after completing the email validation process |
-| `webhookUrl` | `string` | No | — | Optional external webhook URL for receiving real-time notifications about validation status changes |
-| `requires2FA` | `boolean` | No | `s` | Optional boolean indicating whether two-factor authentication is required. Defaults to false |
-| `ipAddress` | `string` | No | — | Optional IP address of the user requesting the email validation |
-| `language` | `string` | No | `s` | OTP email locale for this send (for example en, es). Source of truth for which language the OTP email uses. Defaults to en if omitted. Not controlled by which language tab was last edited in the project-flow email template editor. |
+| `project` | `string` | Yes | — | このメール検証を実行するプロジェクトの ID。プロジェクトの作成時に生成される _id です Example: `6266193db77ccc8111730c90`. |
+| `validationMethod` | `string` | Yes | — | メールの検証方法を定義します。manual または verificationCode を指定します |
+| `email` | `string` | Yes | — | 検証するメールアドレス。このフィールドは必須で、自動的に小文字に変換され、空白が削除されます Example: `user@example.com`. |
+| `type` | `string` | Yes | — | このメール検証の対象となるプロセスの種類。validation、login、onboarding、oneTimeLink のいずれかを指定します Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `expiresAt` | `string` | No | `expiration` | OTP コードの有効期限を示すタイムスタンプ（任意）。指定しない場合はデフォルトの有効期限が設定されます。形式: ISO 8601（例: 2024-12-31T23:59:59.000Z） |
+| `redirectUrl` | `string` | No | — | メール検証の完了後にユーザーをリダイレクトする URL（任意） |
+| `webhookUrl` | `string` | No | — | 検証ステータスの変更をリアルタイムで受け取るための外部 Webhook URL（任意） |
+| `requires2FA` | `boolean` | No | `s` | 2 要素認証が必要かどうかを示すブール値（任意）。デフォルトは false です |
+| `ipAddress` | `string` | No | — | メール検証をリクエストするユーザーの IP アドレス（任意） |
+| `language` | `string` | No | `s` | 今回送信する OTP メールのロケール（例: en、es）。OTP メールの言語はこの値で決まります。省略時のデフォルトは en です。プロジェクトフローのメールテンプレートエディターで最後に編集した言語タブの影響は受けません。 |
 
 ### Example Request Body
 
@@ -68,7 +68,7 @@ This endpoint creates an email validation process specifically for users who are
       "logo": "https://cdn.verifik.co/access/verifikprojectlogo.png",
       "authLink": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&otp="
     },
-    "otp": "<bcrypt_hashed_otp>4D1m",
+    "otp": "<bcrypt_hashed_otp>",
     "expiresAt": "2024-02-06T19:59:58.000Z",
     "client": "613375a1eab2fe01237f81e2",
     "updatedAt": "2024-02-06T19:49:59.397Z",
@@ -117,40 +117,40 @@ This endpoint creates an email validation process specifically for users who are
 ```
 
 > **WARNING**
-The JWT Token you should use when creating `App Registration Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Email Validations` の作成時に使用する JWT トークンは、`App Registration` の作成時に発行されます。このリクエストの認証には、[アプリ登録](/verifik-ja/resources/app-registrations/create-an-app-registration)の作成時に返されたトークンを使用する必要があります。
 
-#### Validation Method Values
+#### 検証方法の値
 
-| Value | Description |
+| 値 | 説明 |
 | --- | --- |
-| `verificationCode` | Send OTP code via email for user verification |
-| `manual` | Manual verification process without OTP |
+| `verificationCode` | ユーザー確認のため、OTP コードをメールで送信 |
+| `manual` | OTP を使わない手動の確認プロセス |
 
-#### Type Values
+#### type の値
 
-| Value | Description |
+| 値 | 説明 |
 | --- | --- |
-| `onboarding` | User registration process (recommended for app registrations) |
-| `validation` | General email validation process |
-| `login` | User authentication process |
-| `oneTimeLink` | One-time link validation |
+| `onboarding` | ユーザー登録プロセス（アプリ登録に推奨） |
+| `validation` | 一般的なメール検証プロセス |
+| `login` | ユーザー認証プロセス |
+| `oneTimeLink` | ワンタイムリンクによる検証 |
 
-### Notes
+### 注意事項
 
-- **App Registration Linking**: This endpoint automatically links the email validation to the user's app registration using the `appRegistrationId` from the authentication token.
-- **Credit Charging**: Each email validation request consumes credits from your SmartEnroll plan (handled automatically).
-- **Enhanced Email Data**: The system automatically populates additional email data including the user's first name from their information validation if available.
-- **Auth Link Generation**: For onboarding flows, the system generates a secure JWT token and auth link for seamless user experience.
-- **Duplicate Prevention**: If an active email validation already exists for the same email, project flow, and type, the system will resend the existing OTP instead of creating a new one.
-- **Security Features**: The system validates email security policies and identity verification requirements based on your project flow configuration.
-- **Email Format**: The email address is automatically converted to lowercase and whitespace is removed.
+- **アプリ登録との紐づけ**: このエンドポイントは、認証トークンの `appRegistrationId` を使って、メール検証をユーザーのアプリ登録に自動的に紐づけます。
+- **クレジットの課金**: メール検証リクエストごとに、SmartEnroll プランのクレジットが消費されます（自動処理）。
+- **メールデータの拡充**: 利用可能な場合、情報検証から取得したユーザーの名前など、追加のメールデータをシステムが自動的に入力します。
+- **認証リンクの生成**: オンボーディングフローでは、スムーズなユーザー体験のために、安全な JWT トークンと認証リンクが生成されます。
+- **重複の防止**: 同じメールアドレス、プロジェクトフロー、種類の有効なメール検証がすでに存在する場合、新しい OTP は作成されず、既存の OTP が再送信されます。
+- **セキュリティ機能**: システムは、プロジェクトフローの設定に基づいて、メールのセキュリティポリシーと本人確認の要件を検証します。
+- **メールの形式**: メールアドレスは自動的に小文字に変換され、空白が削除されます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/email-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `language`
+- 本文パラメータ: `project`、`validationMethod`、`email`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`requires2FA`、`ipAddress`、`language`

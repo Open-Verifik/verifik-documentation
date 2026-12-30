@@ -1,78 +1,78 @@
-# Colombia
+# コロンビア
 
-> Colombian vehicle validation service
+> コロンビアの車両検証サービス
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/colombia/
 
-Comprehensive Colombian vehicle validation services providing access to multiple government databases and systems for vehicle verification, driver validation, and traffic-related information.
+車両確認、運転者の検証、交通関連情報のために、複数の政府データベースとシステムにアクセスできるコロンビアの総合車両検証サービスです。
 
-## Available Services
+## 利用可能なサービス
 
-### 🏛️ **Bogotá Municipal Services**
+### 🏛️ **ボゴタ市のサービス**
 
--   **[Taxes in Bogotá](/vehicle-validation/colombia/bogota-taxes)** - Check vehicle tax status and payment history in Bogotá
--   **[Vehicle Fines Check](/vehicle-validation/colombia/bogota-vehicle-fines)** - Query outstanding traffic fines and violations
--   **[Vehicle Accidentality](/vehicle-validation/colombia/bogota-vehicle-accidentality)** - Access accident history and records
--   **[Pico y Placa](/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa)** - Check vehicle restrictions and circulation schedules
+-   **[ボゴタの税金](/verifik-ja/vehicle-validation/colombia/bogota-taxes)** - ボゴタの車両税の状況と納付履歴を確認
+-   **[車両の違反金確認](/verifik-ja/vehicle-validation/colombia/bogota-vehicle-fines)** - 未払いの交通違反金と違反を照会
+-   **[車両の事故歴](/verifik-ja/vehicle-validation/colombia/bogota-vehicle-accidentality)** - 事故の履歴と記録を照会
+-   **[Pico y Placa](/verifik-ja/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa)** - 車両の走行規制と通行可能な時間帯を確認
 
-### 🚗 **Fasecolda Services**
+### 🚗 **Fasecolda のサービス**
 
--   **[Vehicle Values by Plate](/vehicle-validation/colombia-fasecolda-values-by-plate)** - Get current market values and appraisal data
--   **[Vehicle by Code](/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - Retrieve detailed vehicle information using unique codes
--   **[Claims Verification](/vehicle-validation/colombia-fasecolda-claims-verification)** - Verify accident reports and insurance claims
+-   **[ナンバー別の車両価格](/verifik-ja/vehicle-validation/colombia-fasecolda-values-by-plate)** - 現在の市場価格と査定データを取得
+-   **[コードによる車両照会](/verifik-ja/vehicle-validation/colombia/fasecolda-vehicle-by-code)** - 固有コードで車両の詳細情報を取得
+-   **[保険金請求の確認](/verifik-ja/vehicle-validation/colombia/fasecolda-claims-verification)** - 事故報告と保険金請求を確認
 
-### 🚙 **RUNT (National Traffic Registry)**
+### 🚙 **RUNT（全国交通登録簿）**
 
--   **[Driver's License](/vehicle-validation/colombia/runt-drivers-license)** - Validate Colombian driver's license information
--   **[Vehicle records by plate number](/vehicle-validation/colombia/runt-vehicle-by-plate)** - Complete vehicle registration data
--   **[Vehicle records by plate number (simplified)](/vehicle-validation/colombia/runt-vehicle-by-plate-simplified)** - Essential vehicle information
--   **[Vehicle records by VIN](/vehicle-validation/colombia/runt-vehicle-by-vin)** - Vehicle identification using VIN numbers
+-   **[運転免許証](/verifik-ja/vehicle-validation/colombia/runt-drivers-license)** - コロンビアの運転免許証情報を検証
+-   **[ナンバーによる車両記録](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate)** - 車両登録の全データ
+-   **[ナンバーによる車両記録（簡易版）](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate-simplified)** - 車両の基本情報
+-   **[VIN による車両記録](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-vin)** - VIN 番号で車両を特定
 
-### ⚖️ **SIMIT (Traffic Infractions System)**
+### ⚖️ **SIMIT（交通違反システム）**
 
--   **[SIMIT - Fines](/vehicle-validation/colombia/simit-fines)** - Query traffic fines and penalties
--   **[SIMIT - Agreements](/vehicle-validation/colombia/simit-agreements)** - Check payment agreements and settlements
--   **[SIMIT - Resolutions](/vehicle-validation/colombia/simit-resolutions)** - Access administrative resolutions
--   **[General query by identification document](/vehicle-validation/colombia/simit-general-query-by-document)** - Search by driver's ID number
--   **[General query by plate number](/vehicle-validation/colombia/simit-general-query-by-plate)** - Search by vehicle plate number
+-   **[SIMIT - 違反金](/verifik-ja/vehicle-validation/colombia/simit-fines)** - 交通違反金と処分を照会
+-   **[SIMIT - 支払合意](/verifik-ja/vehicle-validation/colombia/simit-agreements)** - 支払合意と精算を確認
+-   **[SIMIT - 行政決定](/verifik-ja/vehicle-validation/colombia/simit-resolutions)** - 行政決定を照会
+-   **[身分証による総合照会](/verifik-ja/vehicle-validation/colombia/simit-general-query-by-document)** - 運転者の身分証番号で検索
+-   **[ナンバーによる総合照会](/verifik-ja/vehicle-validation/colombia/simit-general-query-by-plate)** - 車両のナンバーで検索
 
-### 🎓 **SISCONMP Training Records**
+### 🎓 **SISCONMP 研修記録**
 
--   **[SISCONMP Training Records](/vehicle-validation/colombia/sisconmp-trainings)** - Access professional driver training certifications
+-   **[SISCONMP 研修記録](/verifik-ja/vehicle-validation/colombia/sisconmp-trainings)** - 職業運転者の研修認定を照会
 
-## Service Categories
+## サービスのカテゴリ
 
-### **Vehicle Information Services**
+### **車両情報サービス**
 
--   Vehicle registration data
--   Market values and appraisals
--   Accident history
--   Insurance verification
+-   車両登録データ
+-   市場価格と査定
+-   事故歴
+-   保険の確認
 
-### **Driver Validation Services**
+### **運転者検証サービス**
 
--   Driver's license verification
--   Professional training records
--   Driver history and status
+-   運転免許証の確認
+-   職業研修の記録
+-   運転者の履歴とステータス
 
-### **Traffic & Legal Services**
+### **交通・法務サービス**
 
--   Traffic fines and violations
--   Payment agreements
--   Administrative resolutions
--   Circulation restrictions
+-   交通違反金と違反
+-   支払合意
+-   行政決定
+-   走行規制
 
-### **Municipal Services**
+### **市のサービス**
 
--   Tax status and payments
--   Local traffic regulations
--   City-specific restrictions
+-   税金の状況と納付
+-   地域の交通規則
+-   都市ごとの規制
 
-## Integration Benefits
+## 連携のメリット
 
--   **Real-time Data**: Access to live government databases
--   **Comprehensive Coverage**: Multiple systems in one API
--   **Reliable Sources**: Direct integration with official Colombian systems
--   **Complete Vehicle History**: From registration to current status
--   **Driver Verification**: Complete driver validation services
+-   **リアルタイムデータ**: 政府データベースに直接アクセス
+-   **幅広いカバー範囲**: 1 つの API で複数のシステムに対応
+-   **信頼できるソース**: コロンビアの公式システムと直接連携
+-   **車両の全履歴**: 登録から現在のステータスまで
+-   **運転者の確認**: 総合的な運転者検証サービス
 
-For detailed API documentation and integration guides, please contact Verifik support.
+詳細な API ドキュメントと連携ガイドについては、Verifik サポートにお問い合わせください。

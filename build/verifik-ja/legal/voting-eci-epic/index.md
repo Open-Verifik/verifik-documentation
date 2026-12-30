@@ -109,7 +109,7 @@ API は指定 EPIC の選挙 **場所・割当** データを返します。例:
 
 ## API リファレンス
 
-### Notes
+### 備考
 
 - `documentNumber` は **ちょうど 10 文字** である必要があります。無効な長さや形式では `409` が返る場合があります。
 - フィールドの有無は州と ECI データの可用性により異なり、任意の文字列に `null` が現れることがあります。
@@ -148,4 +148,4 @@ Verifik は単一のセキュリティモデルの背後でグローバルな身
 GET https://api.verifik.co/v2/in/epic/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

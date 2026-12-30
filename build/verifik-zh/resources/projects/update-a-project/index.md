@@ -1,13 +1,13 @@
-# Update Project
+# 更新项目
 
-> Update project configuration with step-by-step approach matching the frontend wizard
+> 按照与前端向导一致的分步方式更新项目配置
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/projects/update-a-project/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v3/projects/{id}`
 
-Update project configuration using a step-by-step approach that matches the SmartEnroll frontend wizard. This endpoint supports partial updates, allowing you to modify specific sections without affecting others.
+按照与 SmartEnroll 前端向导一致的分步方式更新项目配置。此接口支持部分更新，可让您修改特定部分而不影响其他部分。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Update project configuration using a step-by-step approach that matches the Smar
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | 项目的唯一标识符 |
 
 ### Example Path Parameters
 
@@ -150,22 +150,22 @@ Update project configuration using a step-by-step approach that matches the Smar
 }
 ```
 
-### Notes
+### 说明
 
-- **Step-by-Step Updates**: The endpoint supports the same 6-step configuration process used in the SmartEnroll frontend wizard (Data Protection, Sign-up Form, Documents, Liveness, Integration, Branding).
-- **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others remain unchanged.
-- **Project Flow Creation**: If you update `projectFlow` fields on a project that doesn't have a projectFlow, a new one will be created automatically.
-- **Demo Mode**: Can be enabled/updated with `demoMode: true`. The system will auto-generate a 6-digit OTP if not provided, or you can set a custom `demoOTP`.
-- **Validation**: When updating a project with projectFlow configuration, all fields are validated against the complete configuration to ensure consistency.
-- **Step Values**: `steps.document` and `steps.liveness` can be `mandatory`, `optional`, or `skip`.
-- **Verification Methods**: Required when `steps.document` is not "skip". Options: `SCAN_ZERO`, `SCAN_PROMPT`, `SCAN_STUDIO`.
+- **分步更新**：此接口支持与 SmartEnroll 前端向导相同的 6 步配置流程（数据保护、注册表单、证件、活体检测、集成、品牌设置）。
+- **部分更新**：您可以更新任意字段组合。只有您指定的字段会被更新，其他字段保持不变。
+- **创建项目流程**：如果您在没有 projectFlow 的项目上更新 `projectFlow` 字段，系统会自动创建一个新的项目流程。
+- **演示模式**：可通过 `demoMode: true` 启用/更新。如未提供，系统会自动生成 6 位 OTP；您也可以设置自定义的 `demoOTP`。
+- **验证**：更新带有 projectFlow 配置的项目时，所有字段都会根据完整配置进行验证，以确保一致性。
+- **步骤值**：`steps.document` 和 `steps.liveness` 可以是 `mandatory`、`optional` 或 `skip`。
+- **验证方式**：当 `steps.document` 不为 "skip" 时必填。选项：`SCAN_ZERO`、`SCAN_PROMPT`、`SCAN_STUDIO`。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

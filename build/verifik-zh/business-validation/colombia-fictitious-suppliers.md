@@ -137,10 +137,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentNumber: "900123456"` | 数据源列入该对象时 isFictitiousSupplier 为 true 的 200。 |
-| 缺少必填值 | Omit every search value | 没有检索值时为 409 MissingParameter。 |
+| 缺少必填值 | 省略所有搜索值 | 没有检索值时为 409 MissingParameter。 |
 | 未知的值 | `documentNumber: "00000000"` | isFictitiousSupplier 为 false 的 200。单纯未命中仍是 HTTP 200，不是 404。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -150,4 +150,4 @@
 GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- 查询参数：`documentNumber`、`businessName`、`documentType`

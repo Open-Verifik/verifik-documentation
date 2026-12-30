@@ -91,4 +91,4 @@ RUN 또는 RUT, 문서 번호, 인쇄된 일련번호를 전달하면 민정 또
 GET https://api.verifik.co/v2/cl/validate/documents
 ```
 
-- Query params: `documentType`, `documentNumber`, `serialNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `serialNumber`

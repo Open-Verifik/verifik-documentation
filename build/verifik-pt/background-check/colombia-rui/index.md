@@ -1,13 +1,13 @@
-# Colombia — RUI Classification
+# Colômbia — Classificação RUI
 
-> Query DNP Ventanilla Social Registro Universal de Ingresos (RUI) classification via GET /v2/co/rui.
+> Consulte a classificação do Registro Universal de Ingresos (RUI) da DNP Ventanilla Social via GET /v2/co/rui.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/colombia-rui/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/rui`
 
-This endpoint is GET-only (query parameters). POST is also accepted with the same body fields.
+Este endpoint usa GET (parâmetros de consulta). POST também é aceito com os mesmos campos no corpo.
 
 ### Headers
 
@@ -20,8 +20,8 @@ This endpoint is GET-only (query parameters). POST is also accepted with the sam
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, TI, PPT, PEP, RC. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation (5–15 characters). Example: `10000001`. |
+| `documentType` | `string` | Yes | — | Um destes valores: CC, CE, TI, PPT, PEP, RC. |
+| `documentNumber` | `string` | Yes | — | Número do documento sem espaços ou pontuação (5 a 15 caracteres). Example: `10000001`. |
 
 ### Example Query
 
@@ -76,24 +76,24 @@ This endpoint is GET-only (query parameters). POST is also accepted with the sam
 }
 ```
 
-Verifik queries the **Registro Universal de Ingresos (RUI)** via **DNP Ventanilla Social** using **`documentType`** and **`documentNumber`**.
+A Verifik consulta o **Registro Universal de Ingresos (RUI)** pela **DNP Ventanilla Social** usando **`documentType`** e **`documentNumber`**.
 
-> **INFO: Replaces SISBEN**
-This product replaces the retired SISBEN lookup (`GET /v2/co/sisben`). Use **`GET /v2/co/rui`** for current income-group classification from Ventanilla Social.
+> **INFO: Substitui o SISBEN**
+Este produto substitui a consulta SISBEN descontinuada (`GET /v2/co/sisben`). Use **`GET /v2/co/rui`** para obter a classificação atual por grupo de renda da Ventanilla Social.
 
-## What this API returns
+## O que esta API retorna
 
-- **`grupoIngresos`** — income-group description when returned by the source
-- **`grupRui`** / **`nivelRui`** — RUI group letter and classification level (for example `A` / `A01`)
-- **Location** — `municipio`, `departamento`, `codMpio`
-- **Person fields** — `nombre`, `sexo`, `edad` when present
-- Document identifiers (`documentType`, `documentNumber`) and a **signed** Verifik response
+- **`grupoIngresos`** — descrição do grupo de renda, quando retornada pela fonte
+- **`grupRui`** / **`nivelRui`** — letra do grupo RUI e nível de classificação (por exemplo, `A` / `A01`)
+- **Localização** — `municipio`, `departamento`, `codMpio`
+- **Campos da pessoa** — `nombre`, `sexo`, `edad`, quando presentes
+- Identificadores do documento (`documentType`, `documentNumber`) e uma resposta **assinada** da Verifik
 
-## Notes
+## Notas
 
-- **Sandbox**: use document numbers **`10000001`–`10000010`** (and standard sandbox error fixtures) to exercise classification responses without calling the live source.
-- Treat responses as **sensitive personal data**; comply with Colombian privacy rules.
-- Field presence can vary by source availability; always handle nulls for optional person/location fields.
+- **Sandbox**: use os números de documento **`10000001`–`10000010`** (e os casos de erro padrão do sandbox) para testar respostas de classificação sem consultar a fonte real.
+- Trate as respostas como **dados pessoais sensíveis** e cumpra as normas de privacidade da Colômbia.
+- A presença dos campos pode variar conforme a disponibilidade da fonte; sempre trate valores nulos nos campos opcionais de pessoa/localização.
 
 Referência Markdown em texto simples
 
@@ -103,4 +103,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/rui
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

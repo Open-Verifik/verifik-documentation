@@ -1,6 +1,6 @@
-# Brazil — Medical Professional (CRM)
+# Brasil — Profissional médico (CRM)
 
-> Validate and consult Brazilian medical professionals by CRM registration number and State (UF) or by full name, with optional CPF and Date of Birth cross-validation.
+> Valide e consulte médicos brasileiros pelo número de registro no CRM e estado (UF) ou pelo nome completo, com validação cruzada opcional de CPF e data de nascimento.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/brazil-medical-professional/
 
 ### Endpoint
@@ -20,12 +20,12 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | No | — | Set to CRM when querying by CRM registration number. |
-| `documentNumber` | `string` | No | — | Physician's CRM registration number (up to 7 digits). Alias: crm. Example: `123456`. |
-| `uf` | `string` | No | — | 2-letter Brazilian state code (AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO). |
-| `cpf` | `string` | No | — | 11-digit Brazilian CPF (with or without formatting) to cross-validate with dateOfBirth. Example: `12345678909`. |
-| `dateOfBirth` | `string` | No | — | Date of birth in DD/MM/YYYY format to cross-validate with cpf. Example: `15/05/1980`. |
-| `fullName` | `string` | No | — | Physician's full name (minimum 3 characters). Example: `CARLOS EDUARDO SILVA`. |
+| `documentType` | `string` | No | — | Defina como CRM ao consultar pelo número de registro no CRM. |
+| `documentNumber` | `string` | No | — | Número de registro do médico no CRM (até 7 dígitos). Alias: crm. Example: `123456`. |
+| `uf` | `string` | No | — | Sigla de 2 letras do estado brasileiro (AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO). |
+| `cpf` | `string` | No | — | CPF brasileiro de 11 dígitos (com ou sem formatação) para validação cruzada com dateOfBirth. Example: `12345678909`. |
+| `dateOfBirth` | `string` | No | — | Data de nascimento no formato DD/MM/YYYY para validação cruzada com cpf. Example: `15/05/1980`. |
+| `fullName` | `string` | No | — | Nome completo do médico (mínimo de 3 caracteres). Example: `CARLOS EDUARDO SILVA`. |
 
 ### Example Query
 
@@ -136,37 +136,37 @@
 }
 ```
 
-Validates and retrieves registration details for physicians registered in Brazil across all 27 state jurisdictions (*Unidades Federativas* — `UF`). You can query by **CRM number and State (`uf`)** or by **Full Name (`fullName`)**.
+Valida e obtém os dados de registro de médicos inscritos no Brasil nas 27 *Unidades Federativas* (`UF`). Você pode consultar por **número do CRM e estado (`uf`)** ou por **nome completo (`fullName`)**.
 
-When querying by CRM number and `uf`, you can also optionally provide the physician's 11-digit `cpf` and `dateOfBirth` (`DD/MM/YYYY`) to cross-validate whether those identity credentials match the registered physician (`identityValidated: true | false`).
+Ao consultar pelo número do CRM e `uf`, você também pode informar, opcionalmente, o `cpf` de 11 dígitos e a `dateOfBirth` (`DD/MM/YYYY`) do médico para validar se esses dados de identidade correspondem ao médico registrado (`identityValidated: true | false`).
 
-## API reference
+## Referência da API
 
-### Registration Status Codes (`statusCode` / `status`)
+### Códigos de situação do registro (`statusCode` / `status`)
 
-| Code | Status Label | `isActive` | Description |
+| Code | Rótulo da situação | `isActive` | Descrição |
 | :---: | :--- | :---: | :--- |
-| `A` | `Regular` | `true` | Physician is regularly registered and authorized to practice medicine. |
-| `B` | `Suspensão parcial permanente` | `false` | Permanent partial suspension due to disabling condition. |
-| `C` | `Cassado` | `false` | Medical license revoked following final ethical-professional judgment. |
-| `E` | `Inoperante` | `false` | Inactive for more than five years or unknown whereabouts. |
-| `F` | `Falecido` | `false` | Deceased. |
-| `G` | `Sem o exercício da profissão na UF` | `false` | Not practicing in the queried state (`UF`). |
-| `I` | `Interdição cautelar - total` | `false` | Precautionary total interdiction from practicing medicine. |
-| `J` | `Suspenso por ordem judicial - parcial` | `false` | Partial suspension by court order. |
-| `L` | `Cancelado` | `false` | Registration cancelled at holder's request or administrative deadline. |
-| `M` | `Suspensão total temporária` | `false` | Temporary total suspension due to disabling condition. |
-| `N` | `Interdição cautelar - parcial` | `false` | Precautionary partial interdiction. |
-| `O` | `Suspenso por ordem judicial - total` | `false` | Total suspension by court order. |
-| `P` | `Aposentado` | `false` | Registration cancelled due to retirement. |
-| `R` | `Suspensão temporária` | `false` | Temporary suspension (up to 30 days) due to disciplinary proceeding. |
-| `S` | `Suspenso - total` | `false` | Total suspension due to disabling condition. |
-| `T` | `Transferido` | `false` | Transferred registration to another state (`UF`). |
-| `X` | `Suspenso - parcial` | `false` | Partial suspension due to disabling condition. |
+| `A` | `Regular` | `true` | O médico está regularmente inscrito e autorizado a exercer a medicina. |
+| `B` | `Suspensão parcial permanente` | `false` | Suspensão parcial permanente por condição incapacitante. |
+| `C` | `Cassado` | `false` | Registro médico cassado após julgamento ético-profissional definitivo. |
+| `E` | `Inoperante` | `false` | Inativo há mais de cinco anos ou com paradeiro desconhecido. |
+| `F` | `Falecido` | `false` | Falecido. |
+| `G` | `Sem o exercício da profissão na UF` | `false` | Não exerce no estado consultado (`UF`). |
+| `I` | `Interdição cautelar - total` | `false` | Interdição cautelar total do exercício da medicina. |
+| `J` | `Suspenso por ordem judicial - parcial` | `false` | Suspensão parcial por ordem judicial. |
+| `L` | `Cancelado` | `false` | Registro cancelado a pedido do titular ou por prazo administrativo. |
+| `M` | `Suspensão total temporária` | `false` | Suspensão total temporária por condição incapacitante. |
+| `N` | `Interdição cautelar - parcial` | `false` | Interdição cautelar parcial. |
+| `O` | `Suspenso por ordem judicial - total` | `false` | Suspensão total por ordem judicial. |
+| `P` | `Aposentado` | `false` | Registro cancelado por aposentadoria. |
+| `R` | `Suspensão temporária` | `false` | Suspensão temporária (até 30 dias) por processo disciplinar. |
+| `S` | `Suspenso - total` | `false` | Suspensão total por condição incapacitante. |
+| `T` | `Transferido` | `false` | Registro transferido para outro estado (`UF`). |
+| `X` | `Suspenso - parcial` | `false` | Suspensão parcial por condição incapacitante. |
 
-### Registration Types (`registrationTypeCode` / `registrationType`)
+### Tipos de inscrição (`registrationTypeCode` / `registrationType`)
 
-| Code | Registration Type |
+| Code | Tipo de registro |
 | :---: | :--- |
 | `P` | `Principal` |
 | `S` | `Secundária` |
@@ -174,16 +174,16 @@ When querying by CRM number and `uf`, you can also optionally provide the physic
 | `T` | `Temporária` |
 | `E` | `Estudante Médico Estrangeiro` |
 
-### Sandbox Test Fixtures
+### Dados de teste do sandbox
 
-Use these deterministic test identifiers in sandbox environments:
+Use estes identificadores de teste determinísticos em ambientes sandbox:
 
-| `documentNumber` (`crm`) | `uf` | `fullName` | Scenario |
+| `documentNumber` (`crm`) | `uf` | `fullName` | Cenário |
 | :--- | :---: | :--- | :--- |
-| `123456` | `SP` | `CARLOS EDUARDO SILVA` | Active physician (`statusCode: "A"`, `status: "Regular"`, `isActive: true`, Cardiology & Internal Medicine specialties). Pass `cpf=12345678909` & `dateOfBirth=15/05/1980` for `identityValidated: true`. |
-| `654321` | `RJ` | `MARIANA COSTA OLIVEIRA` | Temporarily suspended (`statusCode: "R"`, `status: "Suspensão temporária"`, `isActive: false`). |
-| `777777` | `MG` | `ROBERTO ALMEIDA SANTOS` | Retired (`statusCode: "P"`, `status: "Aposentado"`, `isActive: false`). |
-| `999999` or `90040401` | `SP` | — | Returns `404 NotFound` simulation. |
+| `123456` | `SP` | `CARLOS EDUARDO SILVA` | Médico ativo (`statusCode: "A"`, `status: "Regular"`, `isActive: true`, especialidades de Cardiologia e Clínica Médica). Envie `cpf=12345678909` e `dateOfBirth=15/05/1980` para obter `identityValidated: true`. |
+| `654321` | `RJ` | `MARIANA COSTA OLIVEIRA` | Suspenso temporariamente (`statusCode: "R"`, `status: "Suspensão temporária"`, `isActive: false`). |
+| `777777` | `MG` | `ROBERTO ALMEIDA SANTOS` | Aposentado (`statusCode: "P"`, `status: "Aposentado"`, `isActive: false`). |
+| `999999` or `90040401` | `SP` | — | Retorna uma simulação de `404 NotFound`. |
 
 Referência Markdown em texto simples
 
@@ -193,4 +193,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/br/medical-professional
 ```
 
-- Query params: `documentType`, `documentNumber`, `uf`, `cpf`, `dateOfBirth`, `fullName`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `uf`, `cpf`, `dateOfBirth`, `fullName`

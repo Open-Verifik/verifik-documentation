@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | SmartBatch ObjectId. |
+| `id` | `string` | Yes | — | SmartBatch의 ObjectId. |
 
 ### Query Parameters
 
@@ -164,5 +164,5 @@
 GET https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Query params: `select`, `columns`, `populates[]`
+- 경로 매개변수: `id`
+- 쿼리 매개변수: `select`, `columns`, `populates[]`

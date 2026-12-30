@@ -1,13 +1,13 @@
-# Validate an App Login Biometric Validation
+# Validar uma validação biométrica de login
 
-> Process biometric data submitted by users to verify their identity and complete the validation process
+> Processe os dados biométricos enviados pelos usuários para verificar sua identidade e concluir a validação
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/validate-an-app-login-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/validate`
 
-Process biometric data submitted by users to verify their identity and complete the validation process
+Processe os dados biométricos enviados pelos usuários para verificar sua identidade e concluir a validação
 
 ### Headers
 
@@ -20,7 +20,7 @@ Process biometric data submitted by users to verify their identity and complete 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 encoded image of the user's face for biometric validation. Example: `base64_encoded_image_data`. |
+| `image` | `string` | Yes | — | Imagem do rosto do usuário codificada em Base64 para validação biométrica. Example: `base64_encoded_image_data`. |
 
 ### Example Request Body
 
@@ -86,20 +86,20 @@ Process biometric data submitted by users to verify their identity and complete 
 }
 ```
 
-### Overview
+### Visão geral
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This endpoint processes the biometric data submitted by users to verify their identity and complete the validation process. This is typically used after a user has completed their liveness detection session.
+Uma validação biométrica é uma instância no sistema da Verifik que permite processar e validar a identidade dos usuários por reconhecimento facial e prova de vida. Este endpoint processa os dados biométricos enviados pelos usuários para verificar sua identidade e concluir a validação. Normalmente é usado depois que o usuário conclui a sessão de prova de vida.
 
-### Features
+### Recursos
 
-- **Biometric Verification**: Process facial recognition and liveness detection
-- **Quality Assessment**: Analyze image quality and biometric template quality
-- **Anti-Spoofing Protection**: Advanced security against fake biometric attempts
-- **Risk Scoring**: Calculate risk scores for authentication decisions
-- **Authentication Token**: Generate secure tokens for application access
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Comprehensive Results**: Detailed verification results and biometric data
-- **Security Features**: Liveness session validation and secure token generation
+- **Verificação biométrica**: processa reconhecimento facial e prova de vida
+- **Avaliação de qualidade**: analisa a qualidade da imagem e do template biométrico
+- **Proteção antifraude**: segurança avançada contra tentativas biométricas falsas
+- **Pontuação de risco**: calcula pontuações de risco para decisões de autenticação
+- **Token de autenticação**: gera tokens seguros para acesso ao aplicativo
+- **Várias linguagens de programação**: suporte a JavaScript, Python, PHP e Swift
+- **Resultados abrangentes**: resultados detalhados de verificação e dados biométricos
+- **Recursos de segurança**: validação da sessão de prova de vida e geração segura de tokens
 
 Referência Markdown em texto simples
 
@@ -109,4 +109,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/biometric-validations/validate
 ```
 
-- Body params: `image`
+- Parâmetros do corpo: `image`

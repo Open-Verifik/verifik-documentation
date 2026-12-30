@@ -123,10 +123,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentNumber: "52111222"` | 免許が 1 件以上の 200。 |
-| 必須値が無い | Omit `documentNumber` | 409 MissingParameter。 |
+| 必須値が無い | `documentNumber` を省略 | 409 MissingParameter。 |
 | 不明な値 | `documentNumber: "000000000"` | どちらの情報源にも行が無いと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -136,4 +136,4 @@
 GET https://api.verifik.co/v2/co/sst/licencia
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

@@ -92,4 +92,4 @@ vin を クエリ で渡し、コロンビア RUNT に登録された車両の �
 GET https://api.verifik.co/v2/co/runt/vehicle-by-vin
 ```
 
-- Query params: `vin`
+- クエリパラメータ: `vin`

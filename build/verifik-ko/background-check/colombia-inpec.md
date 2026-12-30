@@ -165,4 +165,4 @@ INPEC 수감 조회 서비스는 콜롬비아 국립 교정·교도소 연구소
 GET https://api.verifik.co/v2/co/inpec
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstSurname`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `firstSurname`

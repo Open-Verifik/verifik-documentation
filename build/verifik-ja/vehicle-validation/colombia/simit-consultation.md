@@ -141,4 +141,4 @@ SIMIT 照会サービスは、コロンビアの車両および運転者に関�
 GET https://api.verifik.co/v2/co/simit/consultar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

@@ -95,4 +95,4 @@ documentType=CC、documentNumber、签发日 date（DD/MM/YYYY）。也可用 PO
 GET https://api.verifik.co/v2/co/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- 查询参数：`documentType`、`documentNumber`、`date`

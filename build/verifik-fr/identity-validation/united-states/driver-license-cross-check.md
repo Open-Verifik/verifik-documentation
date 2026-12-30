@@ -1,13 +1,13 @@
-# United States — Driver License Barcode Cross-Check
+# États-Unis — Vérification croisée du code-barres du permis de conduire
 
-> Authenticate US driver licenses by cross-checking decoded AAMVA PDF417 barcode data against front card OCR or user-declared identity attributes.
+> Authentifiez les permis de conduire américains en recoupant les données décodées du code-barres PDF417 AAMVA avec l'OCR du recto ou les attributs d'identité déclarés par l'utilisateur.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity-validation/united-states/driver-license-cross-check/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/usa/driver-license/cross-check`
 
-Cross-examine user-supplied or front-OCR identity fields against the cryptographic and structured payload of the rear AAMVA barcode.
+Recoupez les champs d'identité fournis par l'utilisateur ou issus de l'OCR du recto avec le contenu cryptographique et structuré du code-barres AAMVA au verso.
 
 ### Headers
 
@@ -21,13 +21,13 @@ Cross-examine user-supplied or front-OCR identity fields against the cryptograph
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `licenseNumber` | `string` | Yes | — | License or document number printed on front of card (e.g., D1234567). |
-| `firstName` | `string` | Yes | — | Subject first name (e.g., JOHN). |
-| `lastName` | `string` | Yes | — | Subject last name or surname (e.g., DOE). |
-| `backImage` | `string` | Conditional | — | Base64-encoded image or public HTTPS URL of rear barcode. Required if rawBarcode is omitted. Example: `https://cdn.example.com/id-back-california.jpg`. |
-| `rawBarcode` | `string` | Conditional | — | Raw ANSI/AAMVA PDF417 barcode text payload. Required if backImage is omitted. |
-| `dateOfBirth` | `string` | No | — | Date of birth in YYYY-MM-DD format (e.g., 1990-01-15). |
-| `state` | `string` | No | — | Expected two-letter US state abbreviation (e.g., CA). |
+| `licenseNumber` | `string` | Yes | — | Numéro de permis ou de document imprimé au recto de la carte (par exemple, D1234567). |
+| `firstName` | `string` | Yes | — | Prénom de la personne (par exemple, JOHN). |
+| `lastName` | `string` | Yes | — | Nom de famille de la personne (par exemple, DOE). |
+| `backImage` | `string` | Conditional | — | Image encodée en base64 ou URL HTTPS publique du code-barres au verso. Requise si rawBarcode est omis. Example: `https://cdn.example.com/id-back-california.jpg`. |
+| `rawBarcode` | `string` | Conditional | — | Contenu textuel brut du code-barres PDF417 ANSI/AAMVA. Requis si backImage est omis. |
+| `dateOfBirth` | `string` | No | — | Date de naissance au format YYYY-MM-DD (par exemple, 1990-01-15). |
+| `state` | `string` | No | — | Abréviation attendue de l'État américain, à deux lettres (par exemple, CA). |
 
 ### Example Request Body
 
@@ -145,32 +145,32 @@ Cross-examine user-supplied or front-OCR identity fields against the cryptograph
 }
 ```
 
-The **United States Driver License Cross-Check API** combats physical document fraud and synthetic identity fabrication by mathematically correlating data from the physical front of an ID with the encoded AAMVA PDF417 2D barcode on the reverse side.
+L'**API de recoupement des permis de conduire des États-Unis** lutte contre la fraude documentaire physique et la fabrication d'identités synthétiques en corrélant mathématiquement les données du recto d'une pièce d'identité avec le code-barres 2D PDF417 AAMVA encodé au verso.
 
-In identity fraud schemes, bad actors frequently alter visual front-side text or photos while leaving the reverse barcode untouched, or fabricate mismatched barcodes. This service performs subfield-by-subfield matching across license number, full name, date of birth, issuing jurisdiction, and expiration date, producing deterministic field match scores, discrepancy alerts, and an overall authenticity verdict.
-
----
-
-## API Reference
-
-### Notes
-
-- **Fraud & Tampering Defense:** Attackers often alter front card details (such as names or birth years to bypass age restrictions) using photo editing software without re-encoding the complex 2D barcode on the reverse side. Cross-checking catches 100% of these front-only alterations.
-- **Verdict Classifications:** The `verdict` property evaluates to `"confirmed"` when all critical fields meet high-confidence thresholds, `"discrepancy"` when one or more key fields diverge, or `"invalid_barcode"` if the reverse barcode payload is malformed or unreadable.
-- **Deterministic Field Scoring:** `fieldScores` provides granular confidence values from `0.0` (complete mismatch) to `1.0` (exact canonical match) for each compared identifier.
+Dans les fraudes à l'identité, les fraudeurs modifient souvent le texte ou la photo du recto sans toucher au code-barres du verso, ou fabriquent des codes-barres qui ne correspondent pas. Ce service compare, sous-champ par sous-champ, le numéro de permis, le nom complet, la date de naissance, la juridiction émettrice et la date d'expiration, et produit des scores de correspondance déterministes par champ, des alertes de divergence et un verdict global d'authenticité.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### Remarques
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **Défense contre la fraude et la falsification :** les fraudeurs modifient souvent les informations du recto (comme les noms ou l'année de naissance, pour contourner les limites d'âge) avec un logiciel de retouche photo, sans réencoder le code-barres 2D complexe du verso. Le recoupement détecte 100 % de ces altérations limitées au recto.
+- **Classification des verdicts :** la propriété `verdict` vaut `"confirmed"` lorsque tous les champs critiques atteignent des seuils de confiance élevés, `"discrepancy"` lorsqu'un ou plusieurs champs clés divergent, ou `"invalid_barcode"` si le contenu du code-barres au verso est mal formé ou illisible.
+- **Score déterministe par champ :** `fieldScores` fournit des valeurs de confiance détaillées, de `0.0` (aucune correspondance) à `1.0` (correspondance canonique exacte), pour chaque identifiant comparé.
+
+---
+
+## Tests en sandbox
+
+Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque scénario de réponse sans consommer de crédits de production :
+
+| Scénario | Paramètres à envoyer | Statut HTTP et résultat attendus |
 | :--- | :--- | :--- |
-| **Confirmed Authentic Match** | `licenseNumber: "D1234567"`, `firstName: "JOHN"`, `lastName: "DOE"`, `dateOfBirth: "1990-01-15"`, `state: "CA"` | `200 OK` — `verdict: "confirmed"`, `isAuthentic: true`, `matchScore: 1`, `discrepancies: []` |
-| **Tampered / Counterfeit Mismatch** | `licenseNumber: "TAMPERED999"`, `firstName: "JOHN"`, `lastName: "DOE"`, `state: "CA"` | `200 OK` — `verdict: "mismatch"`, `isAuthentic: false`, `discrepancies: ["licenseNumber"]` |
-| **Unreadable Barcode** | `licenseNumber: "UNREADABLE"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
-| **Missing Parameters** | Omit required front/barcode fields | `409 Conflict` — `code: "MissingParameter"` |
+| **Correspondance authentique confirmée** | `licenseNumber: "D1234567"`, `firstName: "JOHN"`, `lastName: "DOE"`, `dateOfBirth: "1990-01-15"`, `state: "CA"` | `200 OK` — `verdict: "confirmed"`, `isAuthentic: true`, `matchScore: 1`, `discrepancies: []` |
+| **Non-concordance : falsifié / contrefait** | `licenseNumber: "TAMPERED999"`, `firstName: "JOHN"`, `lastName: "DOE"`, `state: "CA"` | `200 OK` — `verdict: "mismatch"`, `isAuthentic: false`, `discrepancies: ["licenseNumber"]` |
+| **Code-barres illisible** | `licenseNumber: "UNREADABLE"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
+| **Paramètres manquants** | Omettez les champs obligatoires du recto ou du code-barres | `409 Conflict` — `code: "MissingParameter"` |
 
 Référence Markdown en texte brut
 
@@ -180,4 +180,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/usa/driver-license/cross-check
 ```
 
-- Body params: `licenseNumber`, `firstName`, `lastName`, `backImage`, `rawBarcode`, `dateOfBirth`, `state`
+- Paramètres du corps : `licenseNumber`, `firstName`, `lastName`, `backImage`, `rawBarcode`, `dateOfBirth`, `state`

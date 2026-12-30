@@ -1,13 +1,13 @@
-# Validate an Email Validation
+# メール検証を確認する
 
-> Validate an email validation by providing the verification code
+> 確認コードを入力してメール検証を確認します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/validate-an-email-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/email-validations/{id}/validate`
 
-This service validates an email validation by providing the verification code. The system will check the code against the stored verification code and update the validation status accordingly.
+このサービスは、入力された確認コードによってメール検証を確認します。システムは保存済みの確認コードと照合し、結果に応じて検証ステータスを更新します。
 
 ### Headers
 
@@ -20,7 +20,7 @@ This service validates an email validation by providing the verification code. T
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Example Path Parameters
 
@@ -101,32 +101,32 @@ This service validates an email validation by providing the verification code. T
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**型:** String
+**必須:** 必須
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String
+**必須:** 必須
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特徴
 
-- **Code Validation**: Validates 6-digit OTP codes sent via email
-- **Attempt Control**: Tracks validation attempts and maximum limits
-- **Expiration**: Handles expired codes with appropriate responses
-- **Status Update**: Updates validation status after successful verification
-- **Timestamps**: Records when validation was completed
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **コード検証**: メールで送信された 6 桁の OTP コードを検証
+- **試行回数の制御**: 検証の試行回数と上限を追跡します
+- **有効期限**: 期限切れのコードに対して適切なレスポンスを返します
+- **ステータスの更新**: 検証に成功すると、検証ステータスを更新します
+- **タイムスタンプ**: 検証が完了した日時を記録します
+- **複数の言語**: JavaScript、Python、PHP、Swift に対応
+- **エラー処理**: ケースごとの詳細なエラーレスポンス
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/email-validations/{id}/validate
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

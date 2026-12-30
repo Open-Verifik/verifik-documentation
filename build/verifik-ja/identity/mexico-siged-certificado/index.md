@@ -107,9 +107,9 @@ folio により、公式の学業証明書登録に対してメキシコの電�
 
 これは証明書の記録を確認します。それだけでは本人確認にはなりません。CURP の身分記録は [メキシコ市民（CURP）](/verifik-ja/identity/mexico) を参照してください。専門免許は [専門免許](/verifik-ja/identity/mexico-cedula-profesional) を参照してください。
 
-## API reference
+## API リファレンス
 
-### Notes
+### 備考
 
 - `folio` は必須です。`fullName` と `curp` は任意の保有者確認です。両方を送った場合は `curp` が使われ、`fullName` は無視されます。
 - 登録にない folio は **404** を返します。その証明書の保有者ではない氏名または CURP は **409** `name_mismatch` を返します。
@@ -130,4 +130,4 @@ folio により、公式の学業証明書登録に対してメキシコの電�
 GET https://api.verifik.co/v2/mx/siged/certificado
 ```
 
-- Query params: `folio`, `fullName`, `curp`
+- クエリパラメータ: `folio`、`fullName`、`curp`

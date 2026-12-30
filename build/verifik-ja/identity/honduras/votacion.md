@@ -92,7 +92,7 @@ Verifikは **Donde Me Toca Votar** 国家選挙照会登録を **DNIHN**（**13�
 - **オプションフィールド** — ソースに含まれる場合 `latitude`, `longitude`
 - Verifik **署名**付きレスポンス
 
-### Notes
+### 備考
 
 - **`documentType`** は **`DNIHN`**、**`documentNumber`** は **13**桁の数字である必要があります。
 - **本番の例 ID:** `0501199705651`, `0828200300064`, `0801198000420`, `0801198000427`, `0801198000428`, `0801197302222`, `0801198000421`.
@@ -109,4 +109,4 @@ Verifikは **Donde Me Toca Votar** 国家選挙照会登録を **DNIHN**（**13�
 GET https://api.verifik.co/v2/hn/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

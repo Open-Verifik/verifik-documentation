@@ -1,13 +1,13 @@
-# ICIJ Offshore Leaks Database
+# Base de dados ICIJ Offshore Leaks
 
-> Screen ultimate beneficial owners, secret offshore shell companies, directors, and trusts across the Panama Papers, Pandora Papers, and Paradise Papers.
+> Consulte beneficiários finais, empresas de fachada offshore secretas, diretores e trusts nos Panama Papers, Pandora Papers e Paradise Papers.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/icij-offshore-leaks/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/offshore-leaks`
 
-Screen ultimate beneficial owners, secret offshore shell companies, directors, and trusts across the Panama Papers, Pandora Papers, and Paradise Papers.
+Consulte beneficiários finais, empresas de fachada offshore secretas, diretores e trusts nos Panama Papers, Pandora Papers e Paradise Papers.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen ultimate beneficial owners, secret offshore shell companies, directors, a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Individual name (officer, shareholder, beneficiary) or offshore legal entity name (e.g. MOSSACK FONSECA). |
-| `documentNumber` | `string` | Conditional | — | Tax identification number or national registration ID. |
-| `documentType` | `string` | No | — | Document type (e.g., NIT, CC, PAS). |
+| `fullName` | `string` | Conditional | — | Nome da pessoa (dirigente, acionista, beneficiário) ou da entidade jurídica offshore (ex.: MOSSACK FONSECA). |
+| `documentNumber` | `string` | Conditional | — | Número de identificação fiscal ou registro nacional. |
+| `documentType` | `string` | No | — | Tipo de documento (ex.: NIT, CC, PAS). |
 
 ### Example Query
 
@@ -89,34 +89,34 @@ Screen ultimate beneficial owners, secret offshore shell companies, directors, a
 }
 ```
 
-Uncovering **Ultimate Beneficial Ownership (UBO)** and opaque corporate structures hidden within offshore secrecy jurisdictions is a regulatory requirement under 5th/6th EU AML Directives, FinCEN Corporate Transparency Act, and international tax transparency standards (FATCA / CRS).
+Identificar os **beneficiários finais (UBO)** e estruturas societárias opacas ocultas em jurisdições offshore é uma exigência regulatória das 5ª e 6ª Diretivas AML da UE, do Corporate Transparency Act (FinCEN) e dos padrões internacionais de transparência fiscal (FATCA / CRS).
 
-The **International Consortium of Investigative Journalists (ICIJ) Offshore Leaks Database** indexes more than **800,000 offshore companies, foundations, trusts, and intermediaries** leaked across landmark investigative disclosures:
+A **Offshore Leaks Database do International Consortium of Investigative Journalists (ICIJ)** indexa mais de **800.000 empresas, fundações, trusts e intermediários offshore** revelados em grandes investigações jornalísticas:
 
 - **Panama Papers** (Mossack Fonseca)
-- **Pandora Papers** (14 offshore corporate service providers)
-- **Paradise Papers** (Appleby and Asiaciti Trust)
-- **Offshore Leaks & Bahamas Leaks**
+- **Pandora Papers** (14 prestadores de serviços corporativos offshore)
+- **Paradise Papers** (Appleby e Asiaciti Trust)
+- **Offshore Leaks e Bahamas Leaks**
 - **FinCEN Files**
 
 ---
 
-## API Reference
+## Referência da API
 
-### Use Cases
+### Casos de uso
 
-- **Ultimate Beneficial Owner (UBO) Discovery:** Trace corporate layers back to true individual beneficial owners behind bearer shares and nominee directors.
-- **Tax Haven & Shell Company Exposure:** Uncover undisclosed offshore accounts and assets in British Virgin Islands (BVI), Panama, Bahamas, Samoa, and Cyprus.
-- **Enhanced Due Diligence (EDD):** Identify political figures, business executives, and commercial counterparties linked to tax avoidance investigations.
+- **Descoberta de beneficiários finais (UBO):** rastreie as camadas societárias até os verdadeiros beneficiários por trás de ações ao portador e diretores nominais.
+- **Exposição a paraísos fiscais e empresas de fachada:** descubra contas e ativos offshore não declarados nas Ilhas Virgens Britânicas (BVI), Panamá, Bahamas, Samoa e Chipre.
+- **Due diligence reforçada (EDD):** identifique figuras políticas, executivos e contrapartes comerciais ligados a investigações de elisão fiscal.
 
 ---
 
-## Sandbox Probes
+## Testes no sandbox
 
-| Subject Query | Expected Result |
+| Consulta da pessoa | Resultado esperado |
 | :--- | :--- |
-| `MOSSACK FONSECA` | Offshore intermediary record found (`foundInOffshoreLeaks: true`, Panama Papers). |
-| `BOGOTA LOGISTICS` | Clean record (`foundInOffshoreLeaks: false`). |
+| `MOSSACK FONSECA` | Registro de intermediário offshore encontrado (`foundInOffshoreLeaks: true`, Panama Papers). |
+| `BOGOTA LOGISTICS` | Registro limpo (`foundInOffshoreLeaks: false`). |
 
 Referência Markdown em texto simples
 
@@ -126,4 +126,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/offshore-leaks
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`

@@ -143,4 +143,4 @@ Verifik은 라틴아메리카 전역에서 신원 확인, 컴플라이언스, �
 GET https://api.verifik.co/v2/ve/foreigner-id
 ```
 
-- Query params: `documentNumber`
+- 쿼리 매개변수: `documentNumber`

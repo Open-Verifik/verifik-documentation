@@ -113,7 +113,7 @@
 | `isActivePolicyFound` | boolean | 是否找到有效保单。 |
 | `technicalSheet` | object \| null | 技术参数表数据（如有）。 |
 
-### Notes
+### 备注
 
 - 当无匹配技术数据时，`technicalSheet` 可能为 `null` 或部分填充。
 - 服务在查询前会标准化车牌大小写。
@@ -126,4 +126,4 @@
 GET https://api.verifik.co/v3/ar/vehicle
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

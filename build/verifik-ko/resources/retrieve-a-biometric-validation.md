@@ -1,13 +1,16 @@
-# Retrieve a Biometric Validation
+# 생체 인증 검증 조회
 
-> Retrieve a specific biometric validation record using its unique identifier
+> 고유 식별자로 특정 생체 인증 검증 레코드를 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-a-biometric-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/biometric-validations/{id}`
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This endpoint retrieves a specific biometric validation record by its unique identifier, including all associated data and relationships.
+고유 ObjectId로 특정 생체 인증 검증 레코드를 조회합니다. 라이브니스 점수, 검증 결과와 선택적으로 populate된 관계가 포함됩니다.
+
+- 무료 읽기 호출(0 크레딧)
+- populates[] 지원
 
 ### Headers
 
@@ -20,20 +23,15 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 조회할 생체 인증 검증의 고유 ObjectId입니다. Example: `biometric_validation_123456789`. |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `Array` | No | — | Fields to populate with related data. Example: `populates[]=client&populates[]=project`. |
-| `sort` | `String` | No | — | Sort order for results. Prefix with - for descending. Example: `-createdAt`. |
-| `limit` | `Number` | No | — | Maximum number of results to return. Example: `10`. |
-| `whereclient` | `String` | No | — | Filter by client ID. Example: `where_client=507f1f77bcf86cd799439013`. |
-| `whereproject` | `String` | No | — | Filter by project ID. Example: `where_project=507f1f77bcf86cd799439011`. |
-| `whereprojectFlow` | `String` | No | — | Filter by project flow ID. Example: `where_projectFlow=507f1f77bcf86cd799439015`. |
-| `wherestatus` | `String` | No | — | Filter by validation status. Example: `where_status=validated`. |
-| `wheretype` | `String` | No | — | Filter by validation type. Example: `where_type=login`. |
+| `populates[]` | `string[]` | No | — | 응답에서 확장할 관련 엔터티입니다. Values: `client`, `project`, `projectFlow`, `appRegistration`. |
+| `where_status` | `string` | No | — | 선택적 상태 필터입니다. Values: `new`, `sent`, `validated`, `failed`, `expired`. |
+| `where_type` | `string` | No | — | 선택적 검증 유형 필터입니다. Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
 
 ### Example Path Parameters
 
@@ -51,20 +49,15 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     "client",
     "project",
     "projectFlow"
-  ],
-  "sort": "-createdAt",
-  "limit": 10,
-  "whereclient": "where_client=507f1f77bcf86cd799439013",
-  "whereproject": "where_project=507f1f77bcf86cd799439011",
-  "whereprojectFlow": "where_projectFlow=507f1f77bcf86cd799439015",
-  "wherestatus": "where_status=validated",
-  "wheretype": "where_type=login"
+  ]
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+populate된 관계와 라이브니스 점수가 포함된 생체 인증 검증 레코드입니다.
 
 ```json
 {
@@ -78,8 +71,7 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     },
     "project": {
       "_id": "project_123456789",
-      "name": "Example Project",
-      "description": "Example project description"
+      "name": "Example Project"
     },
     "projectFlow": {
       "_id": "flow_123456789",
@@ -88,20 +80,10 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     },
     "livenessSession": "liveness_123456789",
     "appRegistration": "reg_123456789",
-    "status": "completed",
+    "status": "validated",
     "identifier": "user@example.com",
     "type": "validation",
-    "expiresAt": "2024-01-15T11:30:00Z",
-    "redirectUrl": "https://example.com/success",
-    "webhookUrl": "https://example.com/webhook",
-    "requires2FA": false,
-    "ipAddress": "192.168.1.1",
-    "sendViaEmail": true,
-    "email": "user@example.com",
-    "language": "en",
     "biometricData": {
-      "faceImage": "base64_encoded_image",
-      "template": "biometric_template_data",
       "quality": "good",
       "livenessScore": 0.95
     },
@@ -112,14 +94,15 @@ A Biometric Validation is an instance within Verifik's system that allows you to
       "antiSpoofing": "passed"
     },
     "riskScore": 0.05,
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:32:00Z",
-    "completedAt": "2024-01-15T10:32:00Z"
+    "createdAt": "2026-12-09T10:30:00Z",
+    "updatedAt": "2026-12-09T10:32:00Z"
   }
 }
 ```
 
-#### 400
+#### 404 Not Found
+
+생체 인증 검증 레코드를 찾을 수 없습니다.
 
 ```json
 {
@@ -131,11 +114,11 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`, `sort`, `limit`, `whereclient`, `whereproject`, `whereprojectFlow`, `wherestatus`, `wheretype`
+- 헤더: `Accept: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 쿼리 매개변수: `populates[]`, `where_status`, `where_type`.

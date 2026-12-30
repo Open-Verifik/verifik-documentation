@@ -1,108 +1,145 @@
-# The Project Flow Object
+# Project Flow 对象
 
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/project-flows/the-project-flow-object/
-### Overview
+### 概述
 
-The Project Flow object represents flow configurations for projects in Verifik. Project Flows define various data points that Verifik will use to perform validations using passwordless and liveness detection technologies.
+Project Flow 对象表示 Verifik 中项目的流程配置。项目流程定义了 Verifik 使用无密码和活体检测技术执行验证时所需的各种数据项。
 
-### Attributes
+### 属性
 
 #### `project`
-**Type:** string (reference id)
-**Required:** Yes
+**类型：** string（引用 ID）
+**必填：** 是
 
-The project is the `_id` generated when creating a project correctly.
+project 是成功创建项目时生成的 `_id`。
 
 #### `type`
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-The type determines what type of service you want to generate in this project flow. Can be:
-* `"login"` - For existing users to access your system
-* `"onboarding"` - For new users to enroll and create accounts
+类型决定您要在此项目流程中生成何种服务。可以是：
+* `"login"` - 供现有用户访问您的系统
+* `"onboarding"` - 供新用户注册并创建账户
 
 #### `status`
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-The current status of the project flow. Can be:
-* `"draft"` - Project flow is in draft mode
-* `"active"` - Project flow is active and can be used
-* `"paused"` - Project flow is paused
+项目流程的当前状态。可以是：
+* `"draft"` - 项目流程处于草稿状态
+* `"active"` - 项目流程处于活动状态，可以使用
+* `"paused"` - 项目流程已暂停
 
-Only "active" projects can be used.
+只有 "active" 状态的项目才能使用。
 
 #### `version`
-**Type:** Number
-**Required:** No
+**类型：** Number
+**必填：** 否
 
-Version number of the project flow. Defaults to 1.
+项目流程的版本号。默认为 1。
 
 #### `name`
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-Name of the project flow for identification purposes.
+用于识别的项目流程名称。
 
 #### `description`
-**Type:** String
-**Required:** No
+**类型：** String
+**必填：** 否
 
-Description of the project flow and its purpose.
+项目流程及其用途的描述。
 
 #### `configuration`
-**Type:** Object
-**Required:** Yes
+**类型：** Object
+**必填：** 是
 
-Configuration object containing flow-specific settings:
-* `emailVerification` - Email verification settings
-* `phoneVerification` - Phone verification settings
-* `biometricVerification` - Biometric verification settings
-* `documentVerification` - Document verification settings
-* `securityThresholds` - Security threshold settings
-* `searchModes` - Search mode configurations
+包含流程专属设置的配置对象：
+* `emailVerification` - 邮箱验证设置
+* `phoneVerification` - 电话验证设置
+* `biometricVerification` - 生物识别验证设置
+* `documentVerification` - 证件验证设置
+* `securityThresholds` - 安全阈值设置
+* `searchModes` - 搜索模式配置
 
 #### `steps`
-**Type:** Array
-**Required:** Yes
+**类型：** Array
+**必填：** 是
 
-Array of steps that define the flow sequence:
-* `stepType` - Type of step (e.g., "email", "phone", "biometric", "document")
-* `order` - Order of the step in the flow
-* `required` - Whether the step is required
-* `config` - Step-specific configuration
+定义流程顺序的步骤数组：
+* `stepType` - 步骤类型（例如 "email"、"phone"、"biometric"、"document"）
+* `order` - 步骤在流程中的顺序
+* `required` - 该步骤是否必需
+* `config` - 步骤专属配置
 
 #### `client`
-**Type:** string (reference id)
-**Required:** Yes
+**类型：** string（引用 ID）
+**必填：** 是
 
-Reference to the client who owns this project flow.
+对拥有此项目流程的客户端的引用。
 
 #### `createdAt`
-**Type:** Date
-**Required:** Yes
+**类型：** Date
+**必填：** 是
 
-Timestamp when the project flow was created.
+项目流程的创建时间。
 
 #### `updatedAt`
-**Type:** Date
-**Required:** Yes
+**类型：** Date
+**必填：** 是
 
-Timestamp when the project flow was last updated.
+项目流程的最后更新时间。
+
+#### `documents`
+**类型：** Object
+**必填：** 否
+
+证件采集和验证设置，包括 `attemptLimit`、`verificationMethods`、`documentTypes`、`informationVerification`、`criminalHistoryVerification`、`screening`、`colombianBarcodeValidation` 和 **`documentLiveness`**（`{ enabled, validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, validateDigitalManipulation, screenReplayCalibration, printedCopyCalibration, portraitSubstitutionCalibration, digitalManipulationCalibration, includeForensicReport, saveImage }`）。
+
+#### `liveness`
+**类型：** Object
+**必填：** 否
+
+生物识别活体检测设置：`attemptLimit`（`1`–`5`）、`minScore`（`0.52`–`0.9`）、`searchMinScore`（`0.7`–`0.95`）、`searchMode`（`"FAST" | "ACCURATE"`），以及 **`kycType`**（控制使用标准生物识别 KYC 还是统一的 HumanID 生物识别采集）。
+
+#### `humanAuthn`
+**类型：** Object
+**必填：** 否
+
+合并到 SmartEnroll 流程中的统一 **HumanID（HumanAuthn）** 配置：
+* `enabled`（`Boolean`）— 开户完成后启用零知识 HumanID 凭证签发。
+* `mode`（`String`）— 凭证模式（例如 `"human_id"`、`"zk_face_proof"`）。
+* `outputFormat`（`String`）— 输出格式（例如 `"qr_code"`、`"raw"`）。
+* `tolerance`（`String`）— 生物特征解密容差（`"REGULAR"`、`"SOFT"`、`"HARD"`）。
+* `publicDataKeys`（`String[]`） — 作为公开元数据嵌入 HumanID 凭证文件的非敏感字段。
+* `livenessAtCreation`（`Boolean`） — 在生成 HumanID 凭证之前强制进行生物识别活体检测。
+
+#### `storage`
+**类型：** Object
+**必填：** 否
+
+所生成 HumanID 凭证的存储后端：
+* `provider`（`"ipfs" | "cloud" | "none"`） — 将加密证明保存在 IPFS（`"ipfs"`）或 Verifik 托管的云存储（`"cloud"`）中，或仅临时返回而不存储（`"none"`）。
+
+#### `onboardingSettings`
+**类型：** Object
+**必填：** 否
+
+托管 onboarding 的体验行为、跳过 KYC 选项、续接链接以及完成后的重定向偏好设置。
 
 #### `emailTemplates`
-**Type:** Object (map keyed by language code)
-**Required:** No
+**类型：** Object（以语言代码为键的映射）
+**必填：** 否
 
-Per-locale OTP email copy overrides (for example `en`, `es`). Each entry may include fields such as `subject`, `message`, and `greeting`. Editing a language in the dashboard email template editor stores overrides under that key; it does **not** set a default send language. Live OTP emails use the `language` on the registration / email-validation request (the hosted SDK sends the enrollee UI language). Preview and **Send Test** use the language selected in the editor.
+按语言覆盖 OTP 邮件文案（例如 `en`、`es`）。每个条目可包含 `subject`、`message` 和 `greeting` 等字段。在控制台邮件模板编辑器中编辑某种语言时，覆盖内容会保存在该键下，但**不会**设置默认发送语言。实际 OTP 邮件使用注册/邮箱验证请求中的 `language`（托管 SDK 会发送注册者的界面语言）。预览和**发送测试**使用编辑器中选定的语言。
 
 #### `emailTemplateDesign`
-**Type:** String
-**Required:** No
+**类型：** String
+**必填：** 否
 
-OTP email layout variant (for example `standard` or `custom`). Applies to how template fields are rendered; language selection still comes from the request `language`.
+OTP 邮件布局变体（例如 `standard` 或 `custom`）。它决定模板字段的呈现方式；语言选择仍取自请求中的 `language`。
 
-### Example Object
+### 对象示例
 
 ```json
 {
@@ -176,6 +213,37 @@ OTP email layout variant (for example `standard` or `custom`). Applies to how te
       }
     }
   ],
+  "documents": {
+    "attemptLimit": 3,
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayCalibration": "REGULAR",
+      "includeForensicReport": true
+    }
+  },
+  "liveness": {
+    "attemptLimit": 3,
+    "minScore": 0.7,
+    "kycType": "standard"
+  },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "publicDataKeys": ["documentType", "country"],
+    "livenessAtCreation": true
+  },
+  "storage": {
+    "provider": "cloud"
+  },
+  "onboardingSettings": {
+    "allowResume": true
+  },
   "client": "client_123456789",
   "createdAt": "2024-01-15T10:30:00Z",
   "updatedAt": "2024-01-15T10:30:00Z"

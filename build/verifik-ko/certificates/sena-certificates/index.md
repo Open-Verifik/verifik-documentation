@@ -111,4 +111,4 @@ GET만 지원. 쿼리 매개변수만 사용.
 GET https://api.verifik.co/v2/co/sena/certificados
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

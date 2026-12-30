@@ -1,16 +1,16 @@
-# Update a Person
+# 인물 업데이트
 
-> Update an existing person record in the facial recognition system
+> 얼굴 인식 시스템의 기존 인물 레코드를 업데이트합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/persons/update-a-person/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/face-recognition/persons/{id}`
 
-Partially update an existing enrolled person by MongoDB _id. Send only the fields you want to change; sending images replaces the entire enrolled face set.
+MongoDB _id로 등록된 기존 인물을 부분 업데이트합니다. 변경할 필드만 전송하세요. images를 전송하면 등록된 얼굴 세트 전체가 교체됩니다.
 
-- Partial updates supported
-- images[] replaces enrolled poses
+- 부분 업데이트 지원
+- images[]가 등록된 포즈를 대체
 
 ### Headers
 
@@ -23,19 +23,19 @@ Partially update an existing enrolled person by MongoDB _id. Send only the field
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Person MongoDB `_id`. Example: `person_123456789`. |
+| `id` | `string` | Yes | — | 인물의 MongoDB `_id`. Example: `person_123456789`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | Full name (digits may be stripped server-side). Example: `John Doe Updated`. |
-| `images` | `string[]` | No | — | 1–3 raw base64 face images. **Replaces** every enrolled face with this set (does not append). |
-| `gender` | `string` | No | — | Gender code (`M` or `F`). Values: `M`, `F`. |
-| `date_of_birth` | `string` | No | — | ISO 8601 date (`YYYY-MM-DD`). Example: `1990-01-15`. |
-| `nationality` | `string` | No | — | Nationality or country code. Example: `US`. |
-| `collections` | `string[]` | No | — | Collection IDs to associate with the person. |
-| `notes` | `string` | No | — | Free-form notes. Example: `Updated VIP customer`. |
+| `name` | `string` | No | — | 전체 이름입니다(숫자는 서버에서 제거될 수 있음). Example: `John Doe Updated`. |
+| `images` | `string[]` | No | — | 원시 base64 얼굴 이미지 1~3개입니다. 등록된 모든 얼굴을 이 세트로 **교체**합니다(추가하지 않음). |
+| `gender` | `string` | No | — | 성별 코드 (`M` 또는 `F`). Values: `M`, `F`. |
+| `date_of_birth` | `string` | No | — | ISO 8601 날짜입니다(`YYYY-MM-DD`). Example: `1990-01-15`. |
+| `nationality` | `string` | No | — | 국적 또는 국가 코드입니다. Example: `US`. |
+| `collections` | `string[]` | No | — | 인물과 연결할 컬렉션 ID입니다. |
+| `notes` | `string` | No | — | 자유 형식 메모. Example: `Updated VIP customer`. |
 
 ### Example Path Parameters
 
@@ -59,7 +59,7 @@ Partially update an existing enrolled person by MongoDB _id. Send only the field
 
 #### 200 OK
 
-Updated person object.
+업데이트된 인물 객체.
 
 ```json
 {
@@ -115,18 +115,18 @@ Updated person object.
 }
 ```
 
-## Notes
+## 참고
 
-- Partial updates are supported: omit fields to leave them unchanged.
-- Sending `images` **replaces** all enrolled poses; include existing poses alongside new ones if you want to keep both.
+- 부분 업데이트를 지원합니다. 변경하지 않을 필드는 생략하세요.
+- `images`를 전송하면 등록된 모든 포즈가 **교체됩니다**. 둘 다 유지하려면 기존 포즈를 새 포즈와 함께 포함하세요.
 
-Plaintext Markdown Reference
+일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional body: `name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 선택적 본문: `name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.

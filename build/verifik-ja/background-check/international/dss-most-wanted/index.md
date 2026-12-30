@@ -1,13 +1,13 @@
-# Diplomatic Security Service (DSS) Most Wanted
+# Diplomatic Security Service（DSS）最重要指名手配
 
-> Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
+> 旅券偽造、ビザ詐欺、防諜、テロで指名手配され、Rewards for Justice プログラムの懸賞金がかけられている逃亡者や容疑者を照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/dss-most-wanted/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/dss-most-wanted`
 
-Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
+旅券偽造、ビザ詐欺、防諜、テロで指名手配され、Rewards for Justice プログラムの懸賞金がかけられている逃亡者や容疑者を照合します。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen fugitives and suspects wanted for passport forgery, visa fraud, counterin
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or known alias of the individual to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | 検索する個人の氏名または既知の別名。書類のパラメータを指定しない場合は必須です。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 書類番号。fullName を指定しない場合は必須です。 |
+| `documentType` | `string` | No | `CC` | 書類の種類（例: PAS、CC、DNI）。デフォルト: CC。 |
 
 ### Example Query
 
@@ -86,35 +86,35 @@ Screen fugitives and suspects wanted for passport forgery, visa fraud, counterin
 }
 ```
 
-The **Diplomatic Security Service (DSS)** is the law enforcement and security arm of the **U.S. Department of State**. DSS investigates transnational crimes that threaten diplomatic security, including international passport and visa fraud, human smuggling, counterintelligence, and international terrorism.
+**Diplomatic Security Service（DSS）** は、**U.S. Department of State** の法執行・警備部門です。国際的な旅券・ビザ詐欺、密入国の斡旋、防諜、国際テロなど、外交上の安全を脅かす越境犯罪を捜査します。
 
-Through the **Rewards for Justice (RFJ)** program, the State Department offers substantial monetary rewards for information leading to the arrest or conviction of high-profile international fugitives.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Identity Verification & Travel Screening:** Flag individuals suspected of passport tampering, visa falsification, or stolen credentials.
-- **High-Risk Background Checks:** Identify subjects with active federal bounties under the Rewards for Justice program.
-- **Immigration & Onboarding Due Diligence:** Screen foreign nationals and contractor candidates against international diplomatic security registries.
+Department of State は **Rewards for Justice（RFJ）** プログラムを通じて、重要な国際逃亡者の逮捕または有罪判決につながる情報に多額の報奨金を提供しています。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Endpoint | Expected Result |
+### ユースケース
+
+- **本人確認・渡航審査:** 旅券の改ざん、ビザの偽造、盗難身分証の使用が疑われる個人にフラグを付けます。
+- **高リスクの身元調査:** Rewards for Justice プログラムで連邦の懸賞金がかけられている人物を特定します。
+- **入国管理・オンボーディングのデューデリジェンス:** 外国籍者や請負業者の候補者を、国際的な外交警備の登録簿と照合します。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| 奇数の書類番号 `10000001` | `/v2/dss-most-wanted` | 記録あり（`foundInDSS: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/dss-most-wanted` | 該当なし（`foundInDSS: false`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/dss-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

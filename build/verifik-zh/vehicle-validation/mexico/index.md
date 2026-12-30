@@ -1,13 +1,13 @@
-# Mexico Vehicle by Plate
+# 墨西哥
 
-> Verify Mexican vehicle information using license plate
+> 通过车牌查询墨西哥车辆信息
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/mexico/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/mx/vehiculo/placa`
 
-The Vehicle Information service provides detailed information about a vehicle in Mexico based on its license plate number. This service specifically returns information about a vehicle's make, model, year, VIN, and other related details.
+车辆信息服务可基于墨西哥车辆的车牌返回其详细信息。该服务专门返回车辆的品牌、车型、年份、VIN 及其他相关信息。请通过 GET 请求将车牌作为 plate 查询参数传入；命中匹配时，响应将返回与登记相关的字段。
 
 ### Headers
 
@@ -20,7 +20,7 @@ The Vehicle Information service provides detailed information about a vehicle in
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | `String` | Yes | — | Vehicle license plate to consult. Example: `ABC1234`. |
+| `plate` | `String` | Yes | — | 待查询的车辆牌号。 Example: `ABC1234`. |
 
 ### Example Query
 
@@ -65,13 +65,13 @@ The Vehicle Information service provides detailed information about a vehicle in
 }
 ```
 
-## Use Cases
+## 使用场景
 
-- **Insurance Verification**: Verify vehicle details for insurance purposes
-- **Car Dealerships**: Validate vehicle information before purchase
-- **Fleet Management**: Track company vehicle information
-- **Law Enforcement**: Verify vehicle registration and ownership
-- **Due Diligence**: Verify vehicle information for transactions
+- **保险核验**：在保险流程中核验车辆详情。
+- **车辆经销商**：在交易前核验车辆信息。
+- **车队管理**：追踪企业车辆信息。
+- **执法用途**：核验车辆登记与车主信息。
+- **尽职调查**：在交易中核验车辆信息。
 
 纯文本 Markdown 参考
 
@@ -81,4 +81,4 @@ The Vehicle Information service provides detailed information about a vehicle in
 GET https://api.verifik.co/v2/mx/vehiculo/placa
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

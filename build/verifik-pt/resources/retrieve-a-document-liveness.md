@@ -1,6 +1,6 @@
-# Retrieve a Document Liveness Validation
+# Obter uma validação de Vivacidade de documentos
 
-> Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs.
+> Obtenha uma única validação armazenada de Vivacidade de documentos pelo ID, restrita à sua conta e com URLs de imagem pré-assinadas de validade limitada.
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/retrieve-a-document-liveness/
 
 ### Endpoint
@@ -98,5 +98,5 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- Parâmetros de caminho: `id`
+- Parâmetros de consulta: `populates[]`

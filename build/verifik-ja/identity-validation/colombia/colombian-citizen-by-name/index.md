@@ -123,7 +123,7 @@ NUIP/CC は不明だが本人属性は把握している場合、または書類
 - 伝記データのみの申請者を事前スクリーニング
 - 民事登記ヒットと氏名表記を照合
 
-### Notes
+### 備考
 
 - 必ず **`matches`** を確認してください。氏名クエリは複数人を返すことがあります。
 - **`fecha`** は **`DD/MM/YYYY`**（生年月日）である必要があります。
@@ -139,4 +139,4 @@ NUIP/CC は不明だが本人属性は把握している場合、または書類
 GET https://api.verifik.co/v2/co/cedula/by-name
 ```
 
-- Query params: `primerNombre`, `primerApellido`, `sexo`, `fecha`, `segundoNombre`, `segundoApellido`
+- クエリパラメータ: `primerNombre`、`primerApellido`、`sexo`、`fecha`、`segundoNombre`、`segundoApellido`

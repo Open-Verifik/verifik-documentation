@@ -63,7 +63,7 @@ Le proxy Smart-Agent (https://ai.verifik.co) expose les mêmes chemins /v2/... e
 ```json
 {
   "name": "Colombia Driver Onboarding Report",
-  "description": "Themed driver verification report for fleet onboarding",
+  "description": "Rapport thématique de vérification des conducteurs pour l'intégration à la flotte",
   "country": "CO",
   "category": "citizen",
   "isActive": true,
@@ -95,19 +95,19 @@ Le proxy Smart-Agent (https://ai.verifik.co) expose les mêmes chemins /v2/... e
       "id": "sec-header",
       "type": "header",
       "order": 0,
-      "label": "Driver Verification Report"
+      "label": "Rapport de vérification du conducteur"
     },
     {
       "id": "sec-score",
       "type": "scoreGauge",
       "order": 1,
-      "label": "Verification Score"
+      "label": "Score de vérification"
     },
     {
       "id": "sec-subject",
       "type": "keyValueGrid",
       "order": 2,
-      "label": "Subject Details",
+      "label": "Informations sur la personne",
       "dataPath": "inputData",
       "columnsPerRow": 2
     }
@@ -229,7 +229,7 @@ Les valeurs `type` prises en charge incluent :
 
 Lors de la migration d'un payload testé sur [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html), déplacez les assistants d'aperçu de niveau racine (`scoreScale`, `themeTokens`, `scoreSettings`) dans `reportTheme` (`reportTheme.scoreScale`, `reportTheme.tokens`, `reportTheme.scoreEnabled` et `reportTheme.scoreProfile`) avant d'enregistrer.
 
-### Notes
+### Remarques
 
 - Une création réussie renvoie HTTP **`200`** (et non `201`) et déclenche la génération asynchrone de la vignette en arrière-plan.
 - Les assistants d'aperçu de niveau racine (`scoreScale`, `themeTokens`, `scoreSettings`) utilisés par [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html) ne sont pas stockés en tant que champs racine du modèle. Placez-les dans `reportTheme` (`scoreScale`, `tokens`, `scoreEnabled`/`scoreProfile`) lors de l'enregistrement d'un modèle.

@@ -1,13 +1,16 @@
-# Face Search 1:N (Live)
+# Busca facial 1:N (ao vivo)
 
-> 1:N search with liveness on probe image
+> Busca 1:N com prova de vida na imagem probe
 > Canonical docs: https://docs.verifik.co/verifik-pt/biometrics/search-live-face/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/search-live-face`
 
-Runs liveness on a single probe image and, if passed, performs 1:N search in a collection.
+Executa a prova de vida facial passiva em uma única captura e, se liveness_min_score for atingido, faz uma busca de similaridade 1:N na sua coleção cadastrada.
+
+- Prova de vida + busca 1:N
+- PAD iBeta Nível 2
 
 ### Headers
 
@@ -20,19 +23,19 @@ Runs liveness on a single probe image and, if passed, performs 1:N search in a c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 image string. Example: `<base64>`. |
-| `collectionid` | `string` | No | — | Restrict search to this collection. |
-| `os` | `string` | Yes | — | ANDROID, IOS, or DESKTOP. |
-| `livenessminscore` | `number` | Yes | — | Liveness threshold (0.5–1.0). |
-| `minscore` | `number` | Yes | — | Match threshold (0.5–1.0). |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
+| `image` | `string` | Yes | — | String de uma única imagem facial em base64. Example: `<base64>`. |
+| `os` | `string` | Yes | — | Origem da captura (`ANDROID`, `IOS` ou `DESKTOP`). Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `liveness_min_score` | `number` | Yes | — | Limiar de prova de vida passiva (`0.5`–`1.0`). Example: `0.6`. |
+| `min_score` | `number` | Yes | — | Limiar de correspondência facial (`0.5`–`1.0`). Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | Modo do motor de busca (`FAST` ou `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | UUID `code` opcional da coleção para limitar a busca. Example: `<collection_uuid_code>`. |
 
 ### Example Request Body
 
 ```json
 {
   "image": "<base64>",
-  "collection_id": "<collection_id>",
+  "collection_id": "<collection_uuid_code>",
   "os": "DESKTOP",
   "liveness_min_score": 0.6,
   "min_score": 0.7,
@@ -42,7 +45,9 @@ Runs liveness on a single probe image and, if passed, performs 1:N search in a c
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Pontuação de prova de vida e pessoas correspondentes ordenadas.
 
 ```json
 {
@@ -63,7 +68,7 @@ Runs liveness on a single probe image and, if passed, performs 1:N search in a c
 }
 ```
 
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -72,15 +77,9 @@ Runs liveness on a single probe image and, if passed, performs 1:N search in a c
 }
 ```
 
-### Image requirements
+## Requisitos da imagem
 
-This endpoint runs a liveness check as well as a search, so the stricter liveness capture rules apply: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
-
-### Notes
-
-- Liveness and search thresholds must be provided and within the allowed ranges.
+Aplicam-se regras mais rigorosas de captura para prova de vida (caixa do rosto `>= 224x224`, margem `>= 25px`, distância interpupilar `>= 80px`, inclinação/rotação `<= ±30°`). Consulte [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements).
 
 Referência Markdown em texto simples
 
@@ -90,4 +89,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/face-recognition/search-live-face
 ```
 
-- Body params: `image`, `collectionid`, `os`, `livenessminscore`, `minscore`, `searchmode`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corpo obrigatório: `image`, `os`, `liveness_min_score`, `min_score`, `search_mode`. Opcional: `collection_id`.

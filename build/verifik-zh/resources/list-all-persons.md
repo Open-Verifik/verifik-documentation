@@ -1,13 +1,16 @@
-# List All Persons
+# 列出所有人员
 
-> Retrieve a list of all persons in the facial recognition system
+> 获取人脸识别系统中所有人员的列表
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/list-all-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/persons`
 
-Returns persons stored in Verifik for your project. Supports pagination, filters, and optional population of related collections or client data.
+返回为您的客户端存储的已注册人员，支持分页、集合/状态筛选以及可选的关联数据展开。
+
+- 免费读取调用（0 额度）
+- 分页（每页最多 100 条）
 
 ### Headers
 
@@ -20,11 +23,11 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Page number (default: 1). |
-| `limit` | `number` | No | `10` | Page size (default: 10, max: 100). |
-| `collection` | `string` | No | — | Filter by collection ID. |
-| `status` | `string` | No | — | One of active, inactive, pending. |
-| `populates[]` | `string[]` | No | — | Related data to include: collections, client. Repeat the query key or pass an array per your HTTP client. |
+| `page` | `number` | No | `1` | 页码。 Example: `1`. |
+| `limit` | `number` | No | `10` | 每页数量（最大 `100`）。 |
+| `collection` | `string` | No | — | 按集合 ID 筛选。 |
+| `status` | `string` | No | — | 按注册状态筛选。 Values: `active`, `inactive`, `pending`. Example: `active`. |
+| `populates[]` | `string[]` | No | — | 要包含的关联数据（`collections`、`client`）。 Values: `collections`, `client`. |
 
 ### Example Query
 
@@ -33,17 +36,21 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
   "page": 1,
   "limit": 10,
   "status": "active",
-  "populates[]": "collections"
+  "populates[]": [
+    "collections"
+  ]
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+分页的已注册人员数组。
 
 ```json
 {
-  "id": "…",
+  "id": "PL7Q1",
   "data": [
     {
       "_id": "person_123456789",
@@ -55,22 +62,15 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
         "day": 15
       },
       "nationality": "US",
-      "images": [
-        "<base64>",
-        "<base64>"
-      ],
       "collections": [
         {
           "_id": "collection_123456789",
-          "name": "VIP Customers",
-          "description": "High-value customers"
+          "name": "VIP Customers"
         }
       ],
       "notes": "VIP customer",
-      "client": "client_123456789",
       "status": "active",
-      "createdAt": "2024-01-15T10:30:00.000Z",
-      "updatedAt": "2024-01-15T10:30:00.000Z"
+      "createdAt": "2024-01-15T10:30:00.000Z"
     }
   ],
   "pagination": {
@@ -81,30 +81,12 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
   },
   "signature": {
     "message": "Certified by Verifik.co",
-    "dateTime": "…"
+    "dateTime": "December 9, 2026 3:00 PM"
   }
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 Invalid Params
 
 ```json
 {
@@ -113,28 +95,27 @@ Returns persons stored in Verifik for your project. Supports pagination, filters
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Notes
+## 说明
 
-- Typical responses use the Verifik envelope (`id`, `data`, `signature`); list payloads may also include `pagination` at the top level—confirm the exact shape in your environment.
-- `limit` is capped at **100**; use `page` to walk large result sets.
-- Use `populates[]` when you need embedded **collections** or **client** instead of raw IDs only.
-- Each item in `data` follows [The Person Object](/resources/the-person-object) (fields may vary with population and API version).
+- `limit` 上限为 **100**；请使用 `page` 遍历较大的结果集。
+- 如果需要内嵌的 `collections` 或 `client` 对象而非原始 ID，请使用 `populates[]`。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/face-recognition/persons
 ```
 
-- Query params: `page`, `limit`, `collection`, `status`, `populates[]`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 查询参数：`page`、`limit`、`collection`、`status`、`populates[]`。

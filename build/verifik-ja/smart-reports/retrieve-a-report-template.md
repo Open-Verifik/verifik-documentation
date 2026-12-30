@@ -138,4 +138,4 @@ ObjectId（`{id}`）を指定して単一の Smart Report テンプレートを�
 GET https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

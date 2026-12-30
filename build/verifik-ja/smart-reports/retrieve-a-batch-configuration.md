@@ -132,4 +132,4 @@ ObjectId（`{id}`）によって単一の `BatchConfiguration` を取得しま�
 GET https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

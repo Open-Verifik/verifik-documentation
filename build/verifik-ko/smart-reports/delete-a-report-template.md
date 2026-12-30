@@ -110,4 +110,4 @@ Smart-Agent 프록시(https://ai.verifik.co)도 동일한 /v2/... 경로를 제�
 DELETE https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

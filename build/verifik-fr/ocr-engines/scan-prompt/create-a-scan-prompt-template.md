@@ -39,7 +39,7 @@ Crée un modèle d'extraction Scan Prompt réutilisable au niveau de votre compt
 {
   "name": "Custom CC Template",
   "code": "custom_cc_v1",
-  "description": "Custom template for Colombian ID cards",
+  "description": "Modèle personnalisé pour les cartes d'identité colombiennes",
   "prompt": "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
   "documentTypes": [
     "CC"

@@ -79,7 +79,7 @@ Supprimez une Check List que vous possédez. L’API renvoie le document supprim
 
 La suppression n’exécute pas de consultations et ne consomme pas de crédits. L’historique catalogue et les jobs SmartBatch qui ont utilisé les mêmes codes de features ne sont pas retirés.
 
-### Notes
+### Remarques
 
 - Le corps `200` est le document supprimé, pas un objet vide.
 - Les ObjectId invalides et les listes d’autres clients renvoient tous les deux `404` (`check_list_not_found`).
@@ -94,4 +94,4 @@ Référence Markdown en texte brut
 DELETE https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

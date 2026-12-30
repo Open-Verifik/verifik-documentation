@@ -110,4 +110,4 @@ CPF と 生年月日 を用いた ブラジルの個人バックグラウンド�
 GET https://api.verifik.co/v2/br/background-check
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- クエリパラメータ: `documentType`、`documentNumber`、`dateOfBirth`

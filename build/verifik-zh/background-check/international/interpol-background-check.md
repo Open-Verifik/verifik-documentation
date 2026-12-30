@@ -155,4 +155,4 @@
 GET https://api.verifik.co/v2/interpol
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- 查询参数：`documentType`、`documentNumber`、`fullName`

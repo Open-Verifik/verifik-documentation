@@ -20,7 +20,7 @@ Desativa um centro de custo. O registro não é apagado: active passa a false e 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Parâmetro de caminho com o id único. |
 
 ### Example Path Parameters
 
@@ -58,52 +58,6 @@ Desativa um centro de custo. O registro não é apagado: active passa a false e 
 
 O id do centro de custo a desativar.
 
-### Exemplo de solicitação
-
-#### cURL
-
-```bash
-curl -X DELETE "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "delete",
-  url: "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.delete(
-    "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-)
-
-print(response.json())
-```
-
 Referência Markdown em texto simples
 
 ### Endpoint
@@ -112,4 +66,4 @@ Referência Markdown em texto simples
 DELETE https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

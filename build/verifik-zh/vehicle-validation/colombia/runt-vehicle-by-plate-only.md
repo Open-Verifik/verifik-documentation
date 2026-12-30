@@ -182,4 +182,4 @@
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-only
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

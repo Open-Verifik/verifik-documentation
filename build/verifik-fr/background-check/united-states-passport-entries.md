@@ -1,13 +1,13 @@
-# United States - Passport & U.S. entries
+# États-Unis - Passeport et entrées aux États-Unis
 
-> Query passport-related U.S. entry and exit information using traveler and passport fields
+> Consultez les entrées et sorties des États-Unis liées à un passeport à partir des données du voyageur et du passeport
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/united-states-passport-entries/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/passport/us/entries`
 
-Submit firstName, lastName, dateOfBirth, passportNumber, and passportCountry as query parameters. Date format should match your integration contract (commonly YYYY-MM-DD or dd/mm/yyyy).
+Envoyez firstName, lastName, dateOfBirth, passportNumber et passportCountry comme paramètres de requête. Le format de date doit correspondre à votre contrat d'intégration (généralement YYYY-MM-DD ou dd/mm/yyyy).
 
 ### Headers
 
@@ -20,11 +20,11 @@ Submit firstName, lastName, dateOfBirth, passportNumber, and passportCountry as 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `firstName` | `string` | Yes | — | Traveler’s first name as on the passport. Example: `JOHN`. |
-| `lastName` | `string` | Yes | — | Traveler’s last name as on the passport. Example: `DOE`. |
-| `dateOfBirth` | `string` | Yes | — | Date of birth (use the format agreed for your project). Example: `1990-01-15`. |
-| `passportNumber` | `string` | Yes | — | Machine-readable passport number. Example: `P12345678`. |
-| `passportCountry` | `string` | Yes | — | Issuing country of the passport (ISO code or country name, per integration). Example: `CO`. |
+| `firstName` | `string` | Yes | — | Prénom du voyageur tel qu'il figure sur le passeport. Example: `JOHN`. |
+| `lastName` | `string` | Yes | — | Nom de famille du voyageur tel qu'il figure sur le passeport. Example: `DOE`. |
+| `dateOfBirth` | `string` | Yes | — | Date de naissance (utilisez le format convenu pour votre projet). Example: `1990-01-15`. |
+| `passportNumber` | `string` | Yes | — | Numéro de passeport lisible par machine. Example: `P12345678`. |
+| `passportCountry` | `string` | Yes | — | Pays de délivrance du passeport (code ISO ou nom du pays, selon l'intégration). Example: `CO`. |
 
 ### Example Query
 
@@ -62,14 +62,14 @@ Submit firstName, lastName, dateOfBirth, passportNumber, and passportCountry as 
 }
 ```
 
-Use this endpoint to request **passport-linked U.S. travel history** (entries and exits) for screening and compliance workflows. Provide the traveler’s identity fields and passport identifiers as query parameters.
+Utilisez cet endpoint pour demander l'**historique des voyages aux États-Unis lié au passeport** (entrées et sorties), à des fins de contrôle et de conformité. Fournissez les données d'identité du voyageur et les identifiants du passeport comme paramètres de requête.
 
-## API Reference
+## Référence de l'API
 
-### Notes
+### Remarques
 
-- **Availability** of this product may be restricted; confirm with your account team before production use.
-- **Field formats** (especially `dateOfBirth`) must follow the contract used by your Verifik integration.
+- La **disponibilité** de ce produit peut être limitée ; confirmez-la auprès de votre responsable de compte avant toute utilisation en production.
+- Les **formats des champs** (en particulier `dateOfBirth`) doivent respecter le contrat utilisé par votre intégration Verifik.
 
 Référence Markdown en texte brut
 
@@ -79,4 +79,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/passport/us/entries
 ```
 
-- Query params: `firstName`, `lastName`, `dateOfBirth`, `passportNumber`, `passportCountry`
+- Paramètres de requête : `firstName`, `lastName`, `dateOfBirth`, `passportNumber`, `passportCountry`

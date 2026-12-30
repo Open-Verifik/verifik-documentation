@@ -69,4 +69,4 @@
 GET https://api.verifik.co/v2/ip-lookup
 ```
 
-- Query params: `ip`
+- 查询参数：`ip`

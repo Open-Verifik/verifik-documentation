@@ -168,4 +168,4 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
 POST https://api.verifik.co/v2/smart-report-templates/introspect
 ```
 
-- Body params: `sampleData`
+- 本文パラメータ: `sampleData`

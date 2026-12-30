@@ -63,66 +63,66 @@ flowchart LR
 
 ### HumanID / HumanAuthn（零知识人脸证明）
 
-| Method | Endpoint / Guide | Resource |
+| 方法 | 接口 / 指南 | 资源 |
 | :--- | :--- | :--- |
-|  | HumanAuthn Overview | [HumanAuthn Overview](/verifik-zh/biometrics/humanauthn/) |
-|  | HumanAuthn vs UR Codes | [HumanAuthn vs UR Codes](/verifik-zh/biometrics/humanauthn-vs-ur-codes/) |
+|  | HumanAuthn 概述 | [HumanAuthn 概述](/verifik-zh/biometrics/humanauthn/) |
+|  | HumanAuthn 与 UR Codes 对比 | [HumanAuthn 与 UR Codes 对比](/verifik-zh/biometrics/humanauthn-vs-ur-codes/) |
 |  | `POST /v2/human-id/encrypt` | [Encrypt HumanID](/verifik-zh/biometrics/humanID-encrypt/) |
-|  | `POST /v2/human-id/encrypt-qr-code` | [Encrypt HumanID QR Code](/verifik-zh/biometrics/humanID-encrypt-qr-code/) |
+|  | `POST /v2/human-id/encrypt-qr-code` | [加密 HumanID 二维码](/verifik-zh/biometrics/humanID-encrypt-qr-code/) |
 |  | `POST /v2/human-id/decrypt` | [Decrypt HumanID](/verifik-zh/biometrics/humanID-decrypt/) |
 |  | `POST /v2/human-id/preview` | [Preview HumanID](/verifik-zh/biometrics/humanID-preview/) |
 
 ### 人脸活体、1:1 比对与 1:N 检索
 
-| Method | Endpoint / Guide | Resource |
+| 方法 | 接口 / 指南 | 资源 |
 | :--- | :--- | :--- |
-|  | Capture Rules | [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements/) |
-|  | `POST /v2/face-recognition/liveness` | [Face Liveness Detection](/verifik-zh/biometrics/liveness/) |
-|  | `POST /v2/face-recognition/liveness-score` | [Face Liveness Score](/verifik-zh/biometrics/liveness-score/) |
-|  | `POST /v2/face-recognition/compare` | [Compare Faces (1:1)](/verifik-zh/biometrics/compare/) |
-|  | `POST /v2/face-recognition/compare-live` | [Compare Live Face](/verifik-zh/biometrics/compare-live/) |
-|  | `POST /v2/face-recognition/compare-with-liveness` | [Compare with Liveness](/verifik-zh/biometrics/compare-with-liveness/) |
-|  | `POST /v2/face-recognition/search` | [Search Faces (1:N)](/verifik-zh/biometrics/search/) |
+|  | Capture Rules | [人脸图像要求](/verifik-zh/biometrics/face-image-requirements/) |
+|  | `POST /v2/face-recognition/liveness` | [人脸活体检测](/verifik-zh/biometrics/liveness/) |
+|  | `POST /v2/face-recognition/liveness-score` | [人脸活体检测分数](/verifik-zh/biometrics/liveness-score/) |
+|  | `POST /v2/face-recognition/compare` | [人脸比对（1:1）](/verifik-zh/biometrics/compare/) |
+|  | `POST /v2/face-recognition/compare-live` | [实时人脸比对](/verifik-zh/biometrics/compare-live/) |
+|  | `POST /v2/face-recognition/compare-with-liveness` | [带活体检测的比对](/verifik-zh/biometrics/compare-with-liveness/) |
+|  | `POST /v2/face-recognition/search` | [人脸搜索（1:N）](/verifik-zh/biometrics/search/) |
 |  | `POST /v2/face-recognition/search-live-face` | [Search Live Face](/verifik-zh/biometrics/search-live-face/) |
-|  | `POST /v2/face-recognition/search-active-user` | [Search Active User](/verifik-zh/biometrics/search-active-user/) |
-|  | `POST /v2/face-recognition/search/crops` | [Search Face Crops](/verifik-zh/biometrics/search-crops/) |
-|  | `POST /v2/face-recognition/verify` | [Verify Face](/verifik-zh/biometrics/verify-face/) |
-|  | `POST /v2/face-recognition/face-validation` | [Face Validation](/verifik-zh/biometrics/face-validation/) |
+|  | `POST /v2/face-recognition/search-active-user` | [搜索活跃用户](/verifik-zh/biometrics/search-active-user/) |
+|  | `POST /v2/face-recognition/search/crops` | [搜索人脸裁剪图](/verifik-zh/biometrics/search-crops/) |
+|  | `POST /v2/face-recognition/verify` | [核验人脸](/verifik-zh/biometrics/verify-face/) |
+|  | `POST /v2/face-recognition/face-validation` | [人脸验证](/verifik-zh/biometrics/face-validation/) |
 
-### Persons CRUD
+### 人员 CRUD
 
-| Method | Endpoint | Resource |
+| 方法 | Endpoint | 资源 |
 | :--- | :--- | :--- |
-|  | Overview | [Persons](/verifik-zh/resources/persons/) |
-|  | Schema | [The Person Object](/verifik-zh/resources/the-person-object/) |
-|  | `POST /v2/face-recognition/persons` | [Create a Person](/verifik-zh/resources/create-a-person/) |
-|  | `POST /v2/face-recognition/persons/search-live-face` | [Create a Person with Liveness](/verifik-zh/resources/create-a-person-with-liveness/) |
-|  | `GET /v2/face-recognition/persons/{id}` | [Retrieve a Person](/verifik-zh/resources/retrieve-a-person/) |
-|  | `GET /v2/face-recognition/persons` | [List All Persons](/verifik-zh/resources/list-all-persons/) |
-|  | `GET /v2/face-recognition/persons/lookup` | [Lookup a Person](/verifik-zh/resources/lookup-a-person/) |
-|  | `PUT /v2/face-recognition/persons/{id}` | [Update a Person](/verifik-zh/resources/persons/update-a-person/) |
-|  | `DELETE /v2/face-recognition/persons/{id}` | [Delete a Person](/verifik-zh/resources/persons/delete-a-person/) |
+|  | 概述 | [Persons](/verifik-zh/resources/persons/) |
+|  | 模式 | [Person 对象](/verifik-zh/resources/the-person-object/) |
+|  | `POST /v2/face-recognition/persons` | [创建人员](/verifik-zh/resources/create-a-person/) |
+|  | `POST /v2/face-recognition/persons/search-live-face` | [通过活体检测创建人员](/verifik-zh/resources/create-a-person-with-liveness/) |
+|  | `GET /v2/face-recognition/persons/{id}` | [获取人员](/verifik-zh/resources/retrieve-a-person/) |
+|  | `GET /v2/face-recognition/persons` | [列出所有人员](/verifik-zh/resources/list-all-persons/) |
+|  | `GET /v2/face-recognition/persons/lookup` | [查找人员](/verifik-zh/resources/lookup-a-person/) |
+|  | `PUT /v2/face-recognition/persons/{id}` | [更新人员](/verifik-zh/resources/persons/update-a-person/) |
+|  | `DELETE /v2/face-recognition/persons/{id}` | [删除人员](/verifik-zh/resources/persons/delete-a-person/) |
 
-### Collections CRUD
+### 集合 CRUD
 
-| Method | Endpoint | Resource |
+| 方法 | Endpoint | 资源 |
 | :--- | :--- | :--- |
-|  | Schema | [The Collection Object](/verifik-zh/resources/the-collection-object/) |
-|  | `POST /v2/face-recognition/collections` | [Create a Collection](/verifik-zh/resources/create-a-collection/) |
-|  | `GET /v2/face-recognition/collections/{id}` | [Retrieve a Collection](/verifik-zh/resources/retrieve-a-collection/) |
-|  | `GET /v2/face-recognition/collections` | [List All Collections](/verifik-zh/resources/list-all-collections/) |
-|  | `PUT /v2/face-recognition/collections/{id}` | [Update a Collection](/verifik-zh/resources/update-a-collection/) |
-|  | `DELETE /v2/face-recognition/collections/{id}` | [Delete a Collection](/verifik-zh/resources/delete-a-collection/) |
+|  | 模式 | [Collection 对象](/verifik-zh/resources/the-collection-object/) |
+|  | `POST /v2/face-recognition/collections` | [创建集合](/verifik-zh/resources/create-a-collection/) |
+|  | `GET /v2/face-recognition/collections/{id}` | [获取集合](/verifik-zh/resources/retrieve-a-collection/) |
+|  | `GET /v2/face-recognition/collections` | [列出所有集合](/verifik-zh/resources/list-all-collections/) |
+|  | `PUT /v2/face-recognition/collections/{id}` | [更新集合](/verifik-zh/resources/update-a-collection/) |
+|  | `DELETE /v2/face-recognition/collections/{id}` | [删除集合](/verifik-zh/resources/delete-a-collection/) |
 
-### Biometric Validations CRUD
+### 生物识别验证 CRUD
 
-| Method | Endpoint | Resource |
+| 方法 | Endpoint | 资源 |
 | :--- | :--- | :--- |
-|  | Overview | [Biometric Validations](/verifik-zh/resources/biometric-validations/) |
-|  | Schema | [The Biometric Validation Object](/verifik-zh/resources/the-biometric-validation-object/) |
-|  | `POST /v2/biometric-validations` | [Create a Biometric Validation](/verifik-zh/resources/create-a-biometric-validation/) |
-|  | `GET /v2/biometric-validations/{id}` | [Retrieve a Biometric Validation](/verifik-zh/resources/retrieve-a-biometric-validation/) |
-|  | `GET /v2/biometric-validations` | [List All Biometric Validations](/verifik-zh/resources/list-all-biometric-validations/) |
+|  | 概述 | [Biometric Validations](/verifik-zh/resources/biometric-validations/) |
+|  | 模式 | [生物识别验证对象](/verifik-zh/resources/the-biometric-validation-object/) |
+|  | `POST /v2/biometric-validations` | [创建生物识别验证](/verifik-zh/resources/create-a-biometric-validation/) |
+|  | `GET /v2/biometric-validations/{id}` | [获取生物识别验证](/verifik-zh/resources/retrieve-a-biometric-validation/) |
+|  | `GET /v2/biometric-validations` | [列出所有生物识别验证](/verifik-zh/resources/list-all-biometric-validations/) |
 |  | `PUT /v2/biometric-validations/{id}` | [更新生物识别验证](/verifik-zh/resources/update-a-biometric-validation/) |
 |  | `DELETE /v2/biometric-validations/{id}` | [删除生物识别验证](/verifik-zh/resources/delete-a-biometric-validation/) |
 
@@ -130,16 +130,16 @@ flowchart LR
 
 ## 第 2 层 — 证件防伪检测 (Document Liveness CRUD)
 
-| Method | Endpoint / Guide | Resource |
+| 方法 | 接口 / 指南 | 资源 |
 | :--- | :--- | :--- |
-|  | Overview | [Document Liveness](/verifik-zh/resources/document-liveness/) |
-|  | Scoring & Forensics | [Scoring & Forensics](/verifik-zh/resources/document-liveness/scoring-and-forensics/) |
-|  | Pricing & Reliability | [Capture, Pricing & Reliability](/verifik-zh/resources/document-liveness/capture-pricing-and-reliability/) |
-|  | Schema | [The Document Liveness Object](/verifik-zh/resources/the-document-liveness-object/) |
-|  | `POST /v2/document-liveness` | [Create a Document Liveness Validation](/verifik-zh/resources/create-a-document-liveness/) |
-|  | `GET /v2/document-liveness/{id}` | [Retrieve a Document Liveness Validation](/verifik-zh/resources/retrieve-a-document-liveness/) |
-|  | `GET /v2/document-liveness` | [List All Document Liveness Validations](/verifik-zh/resources/list-all-document-liveness/) |
-|  | `DELETE /v2/document-liveness/{id}` | [Delete a Document Liveness Validation](/verifik-zh/resources/delete-a-document-liveness/) |
+|  | 概述 | [Document Liveness](/verifik-zh/resources/document-liveness/) |
+|  | Scoring & Forensics | [评分与取证分析](/verifik-zh/resources/document-liveness/scoring-and-forensics/) |
+|  | 定价与可靠性 | [采集、定价与可靠性](/verifik-zh/resources/document-liveness/capture-pricing-and-reliability/) |
+|  | 模式 | [证件活体检测对象](/verifik-zh/resources/the-document-liveness-object/) |
+|  | `POST /v2/document-liveness` | [创建证件活体检测验证](/verifik-zh/resources/create-a-document-liveness/) |
+|  | `GET /v2/document-liveness/{id}` | [获取证件活体检测验证](/verifik-zh/resources/retrieve-a-document-liveness/) |
+|  | `GET /v2/document-liveness` | [列出所有证件活体检测验证](/verifik-zh/resources/list-all-document-liveness/) |
+|  | `DELETE /v2/document-liveness/{id}` | [删除证件活体检测验证](/verifik-zh/resources/delete-a-document-liveness/) |
 
 ---
 
@@ -147,29 +147,29 @@ flowchart LR
 
 ### OCR 引擎与 Scan Prompt 模板 CRUD
 
-| Method | Endpoint | Resource |
+| 方法 | Endpoint | 资源 |
 | :--- | :--- | :--- |
 |  | `POST /v3/ocr/scan-studio` | [Scan Studio (OCR v3)](/verifik-zh/ocr-engines/scan-studio/) |
 |  | `POST /v2/ocr/scan-agent` | [Scan Agent](/verifik-zh/ocr-engines/scan-agent/) |
 |  | `POST /v2/ocr/scan-prompt` | [Scan Prompt](/verifik-zh/ocr-engines/scan-prompt/) |
 |  | `POST /v2/ocr/scan-prompt/template` | [创建 Scan Prompt 模板](/verifik-zh/ocr-engines/scan-prompt/create-a-scan-prompt-template/) |
-|  | `GET /v2/ocr/scan-prompt/templates` | [List Scan Prompt Templates](/verifik-zh/ocr-engines/scan-prompt/list-of-scan-prompt-templates/) |
-|  | `PUT /v2/ocr/scan-prompt/template/{id}` | [Update a Scan Prompt Template](/verifik-zh/ocr-engines/scan-prompt/update-a-scan-prompt-template/) |
-|  | `DELETE /v2/ocr/scan-prompt/template/{id}` | [Delete a Scan Prompt Template](/verifik-zh/ocr-engines/scan-prompt/delete-a-scan-prompt-template/) |
+|  | `GET /v2/ocr/scan-prompt/templates` | [列出 Scan Prompt 模板](/verifik-zh/ocr-engines/scan-prompt/list-of-scan-prompt-templates/) |
+|  | `PUT /v2/ocr/scan-prompt/template/{id}` | [更新 Scan Prompt 模板](/verifik-zh/ocr-engines/scan-prompt/update-a-scan-prompt-template/) |
+|  | `DELETE /v2/ocr/scan-prompt/template/{id}` | [删除 Scan Prompt 模板](/verifik-zh/ocr-engines/scan-prompt/delete-a-scan-prompt-template/) |
 
-### Document Validations CRUD
+### 证件验证 CRUD
 
-| Method | Endpoint | Resource |
+| 方法 | Endpoint | 资源 |
 | :--- | :--- | :--- |
-|  | Overview | [Document Validations](/verifik-zh/resources/document-validations/) |
-|  | Schema | [The Document Validation Object](/verifik-zh/resources/the-document-validation-object/) |
+|  | 概述 | [Document Validations](/verifik-zh/resources/document-validations/) |
+|  | 模式 | [证件验证对象](/verifik-zh/resources/the-document-validation-object/) |
 |  | `POST /v2/document-validations` | [创建证件验证](/verifik-zh/resources/create-a-document-validation/) |
 |  | `POST /v2/document-validations/app-registration` | [Create an App Registration Document Validation](/verifik-zh/resources/app-registrations/create-an-app-registration-document-validation/) |
-|  | `GET /v2/document-validations/{id}` | [Retrieve a Document Validation](/verifik-zh/resources/retrieve-a-document-validation/) |
-|  | `GET /v2/document-validations` | [List All Document Validations](/verifik-zh/resources/list-all-document-validations/) |
-|  | `PUT /v2/document-validations/{id}` | [Update a Document Validation](/verifik-zh/resources/update-a-document-validation/) |
+|  | `GET /v2/document-validations/{id}` | [获取证件验证](/verifik-zh/resources/retrieve-a-document-validation/) |
+|  | `GET /v2/document-validations` | [列出所有证件验证](/verifik-zh/resources/list-all-document-validations/) |
+|  | `PUT /v2/document-validations/{id}` | [更新证件验证](/verifik-zh/resources/update-a-document-validation/) |
 |  | `PUT /v2/document-validations/{id}/validate` | [Create a Name Validation](/verifik-zh/resources/create-a-name-validation/) |
-|  | `DELETE /v2/document-validations/{id}` | [Delete a Document Validation](/verifik-zh/resources/delete-a-document-validation/) |
+|  | `DELETE /v2/document-validations/{id}` | [删除证件验证](/verifik-zh/resources/delete-a-document-validation/) |
 
 ---
 

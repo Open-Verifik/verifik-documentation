@@ -87,4 +87,4 @@ plate 및 permitNumber 쿼리 파라미터와 함께 GET 요청을 보냅니다.
 GET https://api.verifik.co/v2/ca/ontario/plate
 ```
 
-- Query params: `plate`, `permitNumber`
+- 쿼리 매개변수: `plate`, `permitNumber`

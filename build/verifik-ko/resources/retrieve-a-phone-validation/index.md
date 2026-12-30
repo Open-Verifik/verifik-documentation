@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 고유 ID 경로 매개변수. |
 
 ### Example Path Parameters
 
@@ -102,17 +102,17 @@
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**유형:** String
+**필수:** 필수
+**값:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**유형:** String
+**필수:** 필수
+**값:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-## Features
+## 기능
 
 - **ID로 조회**: 고유 ID를 사용해 특정 전화 검증을 가져옵니다
 - **완전한 정보**: 검증 프로세스의 모든 세부 정보를 포함합니다
@@ -131,4 +131,4 @@
 GET https://api.verifik.co/v2/phone-validations/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

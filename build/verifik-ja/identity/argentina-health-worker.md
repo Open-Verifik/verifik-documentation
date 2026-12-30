@@ -1,13 +1,13 @@
-# Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)
+# アルゼンチン — 医療従事者・医療専門職の確認（SISA / REFEPS）
 
-> Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA / Ministerio de Salud).
+> 連邦医療専門職登録簿（REFEPS / SISA / Ministerio de Salud）を通じて、国および州の管轄にわたるアルゼンチンの医師、歯科医師、心理士、看護師、医療専門職を検証します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/argentina-health-worker/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ar/health-worker`
 
-*(Also available via alias https://api.verifik.co/v2/ar/cedula/medico-profesional)*
+連邦医療専門職登録簿（REFEPS / SISA）を通じて、国および州の管轄にわたるアルゼンチンの医師、歯科医師、心理士、看護師、医療専門職を検証します。エイリアス GET /v2/ar/cedula/medico-profesional でも利用できます。
 
 ### Headers
 
@@ -20,10 +20,10 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Conditional | — | Argentine DNI (e.g. 20123456 or 28456789). Required if fullName is omitted. |
-| `documentType` | `string` | No | — | Document type: DNI (default). |
-| `fullName` | `string` | Conditional | — | Full name of the medical professional. Required if DNI is omitted. |
-| `matricula` | `string` | No | — | Provincial or national professional license number (optional filter). |
+| `documentNumber` | `string` | Conditional | — | アルゼンチンの DNI（例: 20123456 または 28456789）。fullName を省略する場合は必須です。 |
+| `documentType` | `string` | No | — | 書類の種類: DNI（デフォルト）。 |
+| `fullName` | `string` | Conditional | — | 医療専門職の氏名。DNI を省略する場合は必須です。 |
+| `matricula` | `string` | No | — | 州または国の専門職免許番号（任意のフィルター）。 |
 
 ### Example Query
 
@@ -95,30 +95,30 @@
 }
 ```
 
-Validates and verifies medical professionals and healthcare practitioners across the Argentine Republic by **DNI (`documentNumber`)** or **Full Name (`fullName`)**, with optional professional license number (**`matricula`**).
+アルゼンチン共和国全域の医療専門職と医療従事者を、**DNI（`documentNumber`）**または**氏名（`fullName`）**で検証・確認します。専門職免許番号（**`matricula`**）も任意で指定できます。
 
-The service queries the official **Registro Federal de Profesionales de la Salud (REFEPS)** integrated in the **Sistema de Información Sanitaria Argentino (SISA)** of the **Ministerio de Salud de la Nación (MSAL)**, confirming professional license numbers, degree titles, specialties, provincial health authority, and authorization status.
+このサービスは、**Ministerio de Salud de la Nación (MSAL)** の **Sistema de Información Sanitaria Argentino (SISA)** に統合された公式の **Registro Federal de Profesionales de la Salud (REFEPS)** を照会し、専門職免許番号、学位、専門分野、州の保健当局、認可状況を確認します。
 
-- **National and Provincial Scope:** Unifies records across the 23 provinces and the Autonomous City of Buenos Aires (CABA).
-- **Comprehensive Health Disciplines:** Validates physicians (*médicos*), dentists (*odontólogos*), psychologists, nurses, pharmacists, and biochemists.
-- **Accredited Specialties:** Confirms medical and clinical specialties registered with provincial colleges and the national ministry.
+- **国と州の両方が対象:** 23 州とブエノスアイレス自治市（CABA）の記録を統合しています。
+- **幅広い医療分野:** 医師（*médicos*）、歯科医師（*odontólogos*）、心理士、看護師、薬剤師、生化学者を検証します。
+- **認定専門分野:** 州の専門職団体と国の省庁に登録された医療・臨床の専門分野を確認します。
 
 ---
 
-## API Reference
+## API リファレンス
 
-### Notes
+### 注意事項
 
-- Use either `documentNumber` (DNI) or `fullName`.
-- `matricula` can be supplied alongside `documentNumber` or `fullName` to narrow down provincial registrations.
-- In sandbox mode, test DNIs include `20123456` (Médico - Cardiología) and `28456789` (Médico - Pediatría).
+- `documentNumber`（DNI）または `fullName` のいずれかを使用します。
+- `matricula` を `documentNumber` または `fullName` と併せて指定すると、州の登録を絞り込めます。
+- サンドボックスモードのテスト用 DNI には、`20123456`（Médico - Cardiología）と `28456789`（Médico - Pediatría）があります。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/ar/health-worker
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`
+- クエリパラメータ: `documentNumber`、`documentType`、`fullName`、`matricula`

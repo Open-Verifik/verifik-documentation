@@ -1,13 +1,13 @@
-# Create Project
+# 创建项目
 
-> Create a new KYC project with optional project flow configuration
+> 创建新的 KYC 项目，可选择附带项目流程配置
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/projects/projects-create/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v3/projects`
 
-Create a new KYC project with complete configuration. You can create a basic project with minimal fields or include a complete project flow configuration in a single request.
+创建配置完整的新 KYC 项目。您可以用最少的字段创建基本项目，也可以在单次请求中包含完整的项目流程配置。
 
 ### Headers
 
@@ -20,21 +20,21 @@ Create a new KYC project with complete configuration. You can create a basic pro
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Project name (max 60 characters) Example: `My KYC Project`. |
-| `allowedCountries` | `array` | Yes | — | Countries allowed to enroll. Use country names (for example "United States") or "All" for every country. Document acceptance is still configured per country on the project flow. |
-| `defaultLanguage` | `string` | No | `enrollee` | Default enrollee UI / OTP locale when the request omits language (for example en, es). Default: "en". |
-| `contactEmail` | `string` | Yes | — | Contact email (valid email format) Example: `admin@example.com`. |
-| `privacyUrl` | `string` | Yes | — | Privacy policy URL (valid URL format) Example: `https://example.com/privacy`. |
-| `termsAndConditionsUrl` | `string` | Yes | — | Terms and conditions URL (valid URL format) Example: `https://example.com/terms`. |
-| `dataProtection` | `object` | Yes | — | Data protection officer information |
-| `identifier` | `string` | No | — | Project identifier |
-| `currentStep` | `number` | No | — | Current configuration step |
-| `lastStep` | `number` | No | — | Last completed step |
-| `demoMode` | `boolean` | No | — | Enable demo mode for testing |
-| `demoOTP` | `string` | No | — | Demo OTP (6 digits) - auto-generated if not provided |
-| `branding` | `object` | No | — | Project branding configuration |
-| `projectFlow` | `object` | No | — | Project flow configuration |
-| `projectFlowType` | `string` | No | — | Project flow type (required if projectFlow provided) |
+| `name` | `string` | Yes | — | 项目名称（最多 60 个字符） Example: `My KYC Project`. |
+| `allowedCountries` | `array` | Yes | — | 允许注册的国家/地区。请使用国家/地区名称（例如 "United States"），或使用 "All" 表示所有国家/地区。可接受的证件仍需在项目流程中按国家/地区配置。 |
+| `defaultLanguage` | `string` | No | `en` | 请求省略 language 时，注册者界面 / OTP 使用的默认语言（例如 en、es）。默认值："en"。 |
+| `contactEmail` | `string` | Yes | — | 联系邮箱（有效的邮箱格式） Example: `admin@example.com`. |
+| `privacyUrl` | `string` | Yes | — | 隐私政策 URL（有效的 URL 格式） Example: `https://example.com/privacy`. |
+| `termsAndConditionsUrl` | `string` | Yes | — | 条款与条件 URL（有效的 URL 格式） Example: `https://example.com/terms`. |
+| `dataProtection` | `object` | Yes | — | 数据保护官信息 |
+| `identifier` | `string` | No | — | 项目标识符 |
+| `currentStep` | `number` | No | — | 当前配置步骤 |
+| `lastStep` | `number` | No | — | 最后完成的步骤 |
+| `demoMode` | `boolean` | No | — | 启用演示模式以进行测试 |
+| `demoOTP` | `string` | No | — | 演示 OTP（6 位数字）- 如未提供则自动生成 |
+| `branding` | `object` | No | — | 项目品牌配置 |
+| `projectFlow` | `object` | No | — | 项目流程配置 |
+| `projectFlowType` | `string` | No | — | 项目流程类型（提供 projectFlow 时必填） |
 
 ### Example Request Body
 
@@ -156,45 +156,45 @@ Create a new KYC project with complete configuration. You can create a basic pro
 }
 ```
 
-#### Data Protection Object
+#### 数据保护对象
 
-| Name | Type | Required | Description |
+| 姓名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `name` | string | Yes | DPO name |
-| `email` | string | Yes | DPO email (valid email format) |
-| `address` | string | Yes | Primary address |
-| `address2` | string | No | Secondary address |
-| `city` | string | Yes | City |
-| `country` | string | Yes | Country |
-| `postalCode` | string | Yes | Postal code (3-12 characters, alphanumeric with spaces and hyphens) |
+| `name` | string | 是 | DPO 姓名 |
+| `email` | string | 是 | DPO 邮箱（有效的邮箱格式） |
+| `address` | string | 是 | 主要地址 |
+| `address2` | string | No | 次要地址 |
+| `city` | string | 是 | 城市 |
+| `country` | string | 是 | 国家 |
+| `postalCode` | string | 是 | 邮政编码（3–12 个字符，可包含字母、数字、空格和连字符） |
 
-#### Project Flow Object
+#### 项目流程对象
 
-| Name | Type | Required | Description |
+| 姓名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `target` | string | Yes | Target audience (`personal`) |
-| `type` | string | Yes | Flow type (`onboarding`) |
-| `signUpForm` | object | No | Sign-up form configuration |
-| `documents` | object | No | Document verification settings |
-| `liveness` | object | No | Biometric verification settings |
-| `steps` | object | No | Step configuration |
-| `integrations` | object | No | Integration settings |
+| `target` | string | 是 | 目标对象（`personal`） |
+| `type` | string | 是 | 流程类型（`onboarding`） |
+| `signUpForm` | object | No | 注册表单配置 |
+| `documents` | object | No | 证件验证设置 |
+| `liveness` | object | No | 生物识别验证设置 |
+| `steps` | object | No | 步骤配置 |
+| `integrations` | object | No | 集成设置 |
 
-### Notes
+### 说明
 
-- **Demo Mode**: When `demoMode: true` without `demoOTP`, the system auto-generates a random 6-digit OTP. In development environments, demo mode is automatically enabled.
-- **Project Flow**: For production use, create complete projects with projectFlow configuration in a single request to ensure consistency.
-- **Validation**: All fields are validated; missing required fields or invalid values result in validation errors.
-- **Data Protection**: The `postalCode` must be 3-12 characters, alphanumeric with spaces and hyphens allowed.
-- **Document Types**: When `steps.document` is not "skip", `verificationMethods` and `documentTypes` are required.
-- **Liveness**: `minScore` range: 0.52–0.9; `searchMinScore` range: 0.7–0.95.
+- **演示模式**：当 `demoMode: true` 且未提供 `demoOTP` 时，系统会自动生成随机的 6 位 OTP。在开发环境中，演示模式会自动启用。
+- **项目流程**：用于生产环境时，请在单次请求中创建包含 projectFlow 配置的完整项目，以确保一致性。
+- **验证**：所有字段都会进行校验；缺少必填字段或值无效会导致校验错误。
+- **数据保护**：`postalCode` 必须为 3–12 个字符，由字母和数字组成，允许使用空格和连字符。
+- **证件类型**：当 `steps.document` 不为 "skip" 时，`verificationMethods` 和 `documentTypes` 为必填。
+- **活体检测**：`minScore` 范围：0.52–0.9；`searchMinScore` 范围：0.7–0.95。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v3/projects
 ```
 
-- Body params: `name`, `allowedCountries`, `defaultLanguage`, `contactEmail`, `privacyUrl`, `termsAndConditionsUrl`, `dataProtection`, `identifier`, `currentStep`, `lastStep`, `demoMode`, `demoOTP`, `branding`, `projectFlow`, `projectFlowType`
+- 请求体参数：`name`、`allowedCountries`、`defaultLanguage`、`contactEmail`、`privacyUrl`、`termsAndConditionsUrl`、`dataProtection`、`identifier`、`currentStep`、`lastStep`、`demoMode`、`demoOTP`、`branding`、`projectFlow`、`projectFlowType`

@@ -1,13 +1,16 @@
-# Create a Collection
+# 创建集合
 
-> Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
+> 创建新集合，用于存储通过 Verifik 活体检测服务生成的人脸。大多数生物识别服务都需要集合。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/create-a-collection/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/collections`
 
-Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
+创建新的人脸识别集合，用于管理已注册人员，以进行 1:N 生物识别搜索、去重和活体检测流程。
+
+- 人脸识别命名空间
+- 客户端级别
 
 ### Headers
 
@@ -20,21 +23,23 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Display name for the collection Example: `Test Example`. |
-| `description` | `string` | No | — | Optional description Example: `Example on how to create a collection`. |
+| `name` | `string` | Yes | — | 集合的显示名称。 Example: `Test Example`. |
+| `description` | `string` | No | — | 可选的可读说明。 Example: `Example on how to create a collection`. |
 
 ### Example Request Body
 
 ```json
 {
   "name": "Test Example",
-  "description": "Example on how to create a collection"
+  "description": "创建集合的示例"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+新创建的人脸识别集合。
 
 ```json
 {
@@ -52,7 +57,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
@@ -61,7 +66,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -70,7 +75,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 400
+#### 400 Bad Request
 
 ```json
 {
@@ -78,18 +83,19 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-### Notes
+## 说明
 
-- **Authentication**: Send a valid bearer token; the new collection is associated with your client.
-- **Name**: `name` is required; `description` is optional but recommended for organization.
-- **Errors**: `409` / `MissingParameter` typically indicates missing or invalid body fields per API validation.
+- **身份验证**：请发送有效的 Bearer 令牌；新集合将与您的客户端关联。
+- **名称**：`name` 为必填；`description` 为可选，但建议填写以便管理。
+- **错误**：`409` / `MissingParameter` 通常表示 API 校验发现请求体字段缺失或无效。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/collections
 ```
 
-- Body params: `name`, `description`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- Body: `name` (required), `description` (optional).

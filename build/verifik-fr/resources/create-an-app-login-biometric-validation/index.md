@@ -1,13 +1,13 @@
-# Create an App Login Biometric Validation
+# Créer une validation biométrique de connexion
 
-> Create a biometric validation specifically for app login flow
+> Créez une validation biométrique destinée au flux de connexion à l'application
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/create-an-app-login-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/app-login`
 
-Create a biometric validation specifically for app login flow
+Créez une validation biométrique destinée au flux de connexion à l'application
 
 ### Headers
 
@@ -20,18 +20,18 @@ Create a biometric validation specifically for app login flow
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique identifier for the project where this biometric validation will be used. Example: `507f1f77bcf86cd799439011`. |
-| `projectFlow` | `string` | Yes | — | The unique identifier for the project flow configuration. Example: `507f1f77bcf86cd799439015`. |
-| `identifier` | `string` | Yes | — | A unique identifier for the user or session (e.g., email, phone, or custom ID). Example: `user@example.com`. |
-| `type` | `string` | Yes | — | Must be set to login for this endpoint. |
-| `expiresAt` | `string` | No | — | Optional expiration date for the validation session. Example: `2024-12-31T23:59:59.000Z`. |
-| `redirectUrl` | `string` | No | — | Optional URL for redirect after validation. Example: `https://yourapp.com/success`. |
-| `webhookUrl` | `string` | No | — | Optional webhook URL for validation notifications. Example: `https://yourapp.com/webhook`. |
-| `requires2FA` | `boolean` | No | — | Optional flag indicating if two-factor authentication is required. Example: `false`. |
-| `ipAddress` | `string` | No | — | Optional IP address of the user. Example: `192.168.1.1`. |
-| `sendViaEmail` | `boolean` | No | — | Optional flag to send validation link via email. Example: `true`. |
-| `email` | `string` | No | — | Email address to send validation link to (required if sendViaEmail is true). Example: `user@example.com`. |
-| `language` | `string` | No | `s` | Language for email templates (en/es). Defaults to "en". |
+| `project` | `string` | Yes | — | L'identifiant unique du projet dans lequel cette validation biométrique sera utilisée. Example: `507f1f77bcf86cd799439011`. |
+| `projectFlow` | `string` | Yes | — | L'identifiant unique de la configuration du flux de projet. Example: `507f1f77bcf86cd799439015`. |
+| `identifier` | `string` | Yes | — | Un identifiant unique de l'utilisateur ou de la session (par exemple, e-mail, téléphone ou ID personnalisé). Example: `user@example.com`. |
+| `type` | `string` | Yes | — | Doit valoir login pour cet endpoint. |
+| `expiresAt` | `string` | No | — | Date d'expiration facultative de la session de validation. Example: `2024-12-31T23:59:59.000Z`. |
+| `redirectUrl` | `string` | No | — | URL de redirection facultative après la validation. Example: `https://yourapp.com/success`. |
+| `webhookUrl` | `string` | No | — | URL de webhook facultative pour les notifications de validation. Example: `https://yourapp.com/webhook`. |
+| `requires2FA` | `boolean` | No | — | Indicateur facultatif précisant si l'authentification à deux facteurs est requise. Example: `false`. |
+| `ipAddress` | `string` | No | — | Adresse IP facultative de l'utilisateur. Example: `192.168.1.1`. |
+| `sendViaEmail` | `boolean` | No | — | Indicateur facultatif pour envoyer le lien de validation par e-mail. Example: `true`. |
+| `email` | `string` | No | — | Adresse e-mail à laquelle envoyer le lien de validation (requise si sendViaEmail vaut true). Example: `user@example.com`. |
+| `language` | `string` | No | `s` | Langue des modèles d'e-mail (en/es). Par défaut : "en". |
 
 ### Example Request Body
 
@@ -119,20 +119,20 @@ Create a biometric validation specifically for app login flow
 }
 ```
 
-### Overview
+### Présentation
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the login process. This endpoint is specifically designed for users who are in the middle of an app login flow.
+Une validation biométrique est une instance du système Verifik qui permet de traiter et de valider l'identité des utilisateurs par reconnaissance faciale et détection de vivacité pendant la connexion. Cet endpoint est spécialement conçu pour les utilisateurs en cours de flux de connexion à l'application.
 
-### Features
+### Fonctionnalités
 
-- **Login-Specific Validation**: Designed specifically for app login biometric validation flows
-- **Liveness Detection**: Advanced facial recognition with anti-spoofing technology
-- **Secure Sessions**: Automatic creation of secure liveness sessions with expiration
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Email Integration**: Optional email notifications with validation links
-- **Webhook Support**: Real-time notifications for validation events
-- **Multi-language Templates**: Support for English and Spanish email templates
-- **Security Features**: IP address tracking and 2FA support
+- **Validation propre à la connexion** : conçue spécialement pour les flux de validation biométrique de connexion à l'application
+- **Détection de vivacité** : reconnaissance faciale avancée avec technologie anti-usurpation
+- **Sessions sécurisées** : création automatique de sessions de vivacité sécurisées avec expiration
+- **Plusieurs langages de programmation** : prise en charge de JavaScript, Python, PHP et Swift
+- **Intégration e-mail** : notifications par e-mail facultatives avec liens de validation
+- **Prise en charge des webhooks** : notifications en temps réel des événements de validation
+- **Modèles multilingues** : modèles d'e-mail disponibles en anglais et en espagnol
+- **Fonctions de sécurité** : suivi de l'adresse IP et prise en charge de la 2FA
 
 Référence Markdown en texte brut
 
@@ -142,4 +142,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/biometric-validations/app-login
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`
+- Paramètres du corps : `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`

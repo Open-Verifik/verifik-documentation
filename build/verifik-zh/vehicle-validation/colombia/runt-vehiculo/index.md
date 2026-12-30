@@ -93,4 +93,4 @@
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- 查询参数：`documentType`、`documentNumber`、`plate`

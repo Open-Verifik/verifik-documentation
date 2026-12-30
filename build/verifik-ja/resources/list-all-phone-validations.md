@@ -102,17 +102,17 @@
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**型:** String
+**必須:** 必須
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String
+**必須:** 必須
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-## Features
+## 機能
 
 - **完全な一覧**: アカウント内のすべての電話番号認証を取得
 - **ページネーション**: page と limit によるページネーションに対応
@@ -131,4 +131,4 @@
 GET https://api.verifik.co/v2/phone-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `countryCode`, `phone`
+- クエリパラメータ: `page`、`limit`、`project`、`status`、`type`、`countryCode`、`phone`

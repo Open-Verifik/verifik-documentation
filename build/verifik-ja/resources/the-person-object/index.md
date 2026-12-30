@@ -1,101 +1,101 @@
-# The Person Object
+# Person オブジェクト
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/the-person-object/
-### Overview
+### 概要
 
-The Person object represents individuals in the facial recognition system. This object contains all the information needed to manage and track people within your Verifik projects.
+Person オブジェクトは、顔認識システム内の個人を表します。Verifik プロジェクト内の人物の管理・追跡に必要な情報がすべて含まれています。
 
-### Attributes
+### 属性
 
 #### `name`
 
-**Type:** String
-**Required:** Required
+**型:** String
+**必須:** 必須
 
-Name of the person that you are going to add to the DB.
+データベースに追加する人物の名前。
 
 #### `gender`
 
-**Type:** String
-**Required:** Required
+**型:** String
+**必須:** 必須
 
-Gender of the person that you are going to add to the DB. Options: `M` (Male) or `F` (Female).
+データベースに追加する人物の性別。使用できる値: `M`（男性）または `F`（女性）。
 
 #### `date_of_birth`
 
-**Type:** Object
-**Required:** Required
+**型:** Object
+**必須:** 必須
 
-Date of birth of the person that you are going to add to the DB.
+データベースに追加する人物の生年月日。
 
 #### `nationality`
 
-**Type:** String
-**Required:** Required
+**型:** String
+**必須:** 必須
 
-Nationality of the person that you are going to add to the DB.
+データベースに追加する人物の国籍。
 
 #### `images`
 
-**Type:** Array of String
-**Required:** Required
+**型:** String の配列
+**必須:** 必須
 
-Base64-encoded images for facial recognition. Multiple images can be provided for better recognition accuracy.
+顔認識に使用する Base64 エンコード済みの画像。複数の画像を指定すると認識精度を高められます。
 
 #### `collections`
 
-**Type:** Array of string (reference id)
-**Required:** Optional
+**型:** string の配列（参照 ID）
+**必須:** 任意
 
-Array of collection IDs related to this person. Collections help organize people into groups.
+この人物に関連するコレクション ID の配列。コレクションを使うと人物をグループに整理できます。
 
 #### `notes`
 
-**Type:** String
-**Required:** Optional
+**型:** String
+**必須:** 任意
 
-Additional notes about the person.
+人物に関する補足メモ。
 
 #### `client`
 
-**Type:** string (reference id)
-**Required:** Required
+**型:** string（参照 ID）
+**必須:** 必須
 
-Reference to the client who owns this person record.
+この人物レコードを所有するクライアントへの参照。
 
 #### `status`
 
-**Type:** String
-**Required:** Optional
+**型:** String
+**必須:** 任意
 
-Status of the person record. Can be:
+人物レコードのステータス。次のいずれかです。
 
-* `active` - Person is active in the system
-* `inactive` - Person is inactive
-* `pending` - Person record is pending approval
+* `active` - 人物がシステム内で有効
+* `inactive` - 人物が無効
+* `pending` - 人物レコードが承認待ち
 
 #### `faceEncodings`
 
-**Type:** Array
-**Required:** Optional
+**型:** Array
+**必須:** 任意
 
-Computed face encodings for facial recognition (automatically generated).
+顔認識のために算出された顔エンコーディング（自動生成されます）。
 
 #### `createdAt`
 
-**Type:** Date
-**Required:** Required
+**型:** Date
+**必須:** 必須
 
-Timestamp when the person record was created.
+人物レコードの作成日時。
 
 #### `updatedAt`
 
-**Type:** Date
-**Required:** Required
+**型:** Date
+**必須:** 必須
 
-Timestamp when the person record was last updated.
+人物レコードの最終更新日時。
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {
@@ -125,11 +125,11 @@ Timestamp when the person record was last updated.
 }
 ```
 
-### Related endpoints
+### 関連エンドポイント
 
-- [Create a Person](/resources/create-a-person)
-- [Create a Person with Liveness](/resources/create-a-person-with-liveness)
-- [List All Persons](/resources/list-all-persons)
-- [Retrieve a Person](/resources/retrieve-a-person)
-- [Update a Person](/resources/persons/update-a-person)
-- [Delete a Person](/resources/persons/delete-a-person)
+- [人物を作成](/verifik-ja/resources/create-a-person)
+- [ライブネス判定付きで人物を作成](/verifik-ja/resources/create-a-person-with-liveness)
+- [すべての人物を一覧表示する](/verifik-ja/resources/list-all-persons)
+- [人物を取得する](/verifik-ja/resources/retrieve-a-person)
+- [人物を更新する](/verifik-ja/resources/persons/update-a-person)
+- [人物を削除](/verifik-ja/resources/persons/delete-a-person)

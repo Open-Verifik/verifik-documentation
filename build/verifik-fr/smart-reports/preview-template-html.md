@@ -48,7 +48,7 @@ Effectuez le rendu de n'importe quelle définition de modèle Smart Report en un
 
 Dans les pipelines headless et IA, utilisez ce point de terminaison pour itérer sur `sections`, `reportTheme`, les marges et les paramètres du score de vérification (`score`, `scoreProfile`, `scoreScale`) avant d'enregistrer le modèle avec [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template) ou [Mettre à jour un modèle de rapport](/verifik-fr/smart-reports/update-a-report-template). Si vous effectuez le rendu d'un modèle thématique ou noté sans fournir `steps` ou `results` dans `sampleData`, le moteur injecte automatiquement des données d'exemple synthétiques de conducteur afin que votre aperçu reste complet.
 
-### Notes
+### Remarques
 
 - `verificationScore` n'est inclus dans `data` que lorsque le calcul du score de vérification est actif (`score: true` ou activé dans `reportTheme`).
 - Comme ce point de terminaison effectue le rendu uniquement en mémoire sans écriture en base ni lancement de Chromium, il est idéal pour itérer rapidement sur la mise en page avant d'appeler [Télécharger un exemple de modèle](/verifik-fr/smart-reports/download-template-sample) pour l'inspection finale de la pagination PDF.

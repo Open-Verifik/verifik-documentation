@@ -1,13 +1,13 @@
-# U.S. SEC Sanctions & Enforcement
+# 美国 SEC 制裁与执法
 
-> Screen individuals and entities against U.S. Securities and Exchange Commission enforcement actions, trading suspensions, and the PAUSE alert list.
+> 将个人和实体与 U.S. Securities and Exchange Commission 的执法行动、交易暂停以及 PAUSE 警示名单进行比对。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/sec-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/sec`
 
-*Alias route:* GET https://api.verifik.co/v2/sec-sanctions
+*别名路由：* GET https://api.verifik.co/v2/sec-sanctions
 
 ### Headers
 
@@ -21,9 +21,9 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Individual name (executive, broker, advisor) or registered legal entity name. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Tax identification number or corporate registration code. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., EIN, PAS, CC). Default: CC. |
+| `fullName` | `string` | Conditional | — | 个人姓名（高管、经纪人、顾问）或已注册的法律实体名称。未提供证件参数时必填。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 税务识别号或企业注册代码。未提供 fullName 时必填。 |
+| `documentType` | `string` | No | `CC` | 证件类型（例如 EIN、PAS、CC）。默认：CC。 |
 
 ### Example Query
 
@@ -92,35 +92,35 @@
 }
 ```
 
-The **U.S. Securities and Exchange Commission (SEC)** is the federal regulatory body responsible for protecting investors, maintaining fair, orderly, and efficient markets, and facilitating capital formation.
+**U.S. Securities and Exchange Commission（SEC）**是联邦监管机构，负责保护投资者，维护公平、有序和高效的市场，并促进资本形成。
 
-The SEC enforcement registry tracks civil injunctive actions, administrative proceedings, trading suspensions, and the **PAUSE list** (*Public Alert: Unregistered Soliciting Entities*), which identifies entities falsely claiming to be registered or licensed in the U.S.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Capital Markets Due Diligence:** Screen broker-dealers, investment advisors, and fund managers prior to institutional onboarding.
-- **Investor Protection:** Identify solicitations originating from unregistered entities on the SEC PAUSE list.
-- **M&A Executive Screening:** Ensure target company officers and directors have no active SEC disqualifications or penny stock bars.
+SEC 执法登记涵盖民事禁令诉讼、行政程序、交易暂停，以及用于识别谎称在美国已注册或持牌实体的 **PAUSE 名单**（*Public Alert: Unregistered Soliciting Entities*）。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **资本市场尽职调查：** 在机构准入之前，筛查经纪交易商、投资顾问和基金经理。
+- **投资者保护：** 识别来自 SEC PAUSE 名单中未注册实体的招揽行为。
+- **并购高管筛查：** 确保目标公司的高管和董事不存在有效的 SEC 任职资格取消或低价股（penny stock）禁令。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
-| Even Document `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
+| 奇数证件号 `10000001` | `/v2/sec` | 找到 SEC 记录（`foundInSEC: true`）。 |
+| 偶数证件号 `10000002` | `/v2/sec` | 无匹配记录（`foundInSEC: false`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/sec
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

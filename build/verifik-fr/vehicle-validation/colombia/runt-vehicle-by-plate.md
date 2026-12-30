@@ -126,7 +126,7 @@ Interrogez le RUNT pour un historique étendu et un rapport technique via docume
 
 - Assureur et type de polices (responsabilité civile contractuelle ou extracontractuelle, pas tous risques).
 
-### Notes
+### Remarques
 
 - Réponse étendue : spécifications techniques et situation juridique.
 - **SOAT** : assurance obligatoire accidents de la route en Colombie.
@@ -141,4 +141,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Paramètres de requête : `documentType`, `documentNumber`, `plate`

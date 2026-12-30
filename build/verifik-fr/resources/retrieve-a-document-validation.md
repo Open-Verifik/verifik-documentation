@@ -1,6 +1,6 @@
-# Retrieve a Document Validation
+# Récupérer une validation de document
 
-> Retrieve a specific document validation record using its unique identifier
+> Récupérer une validation de document précise à partir de son identifiant unique
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/retrieve-a-document-validation/
 
 ### Endpoint
@@ -112,4 +112,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

@@ -20,7 +20,7 @@ Ce service permet d'accéder aux contraventions et amendes routières associées
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type. Valid parameters: CC, PA, CE, TI, RC, NIT. |
+| `documentType` | `string` | Yes | — | Type de document. Paramètres valides : CC, PA, CE, TI, RC, NIT. |
 | `documentNumber` | `string` | Yes | — | Numéro de document à consulter, sans espaces ni points. Example: `123456789`. |
 
 ### Example Query
@@ -123,13 +123,13 @@ Ce service permet d'accéder aux contraventions et amendes routières associées
 }
 ```
 
-### Notes
+### Remarques
 
 - Service complet SIMIT : amendes, cours et accords de paiement pour une personne.
-- "Multas" contains traffic violation details with infraction codes and descriptions.
-- "Cursos" shows traffic education courses taken by the person.
-- "AcuerdosPago" displays payment agreements for outstanding fines.
-- Amounts are provided in Colombian Pesos (COP).
+- « Multas » contient les détails des infractions routières, avec les codes d'infraction et leur description.
+- « Cursos » indique les stages d'éducation routière suivis par la personne.
+- « AcuerdosPago » affiche les accords de paiement des amendes en cours.
+- Les montants sont exprimés en pesos colombiens (COP).
 
 Référence Markdown en texte brut
 
@@ -139,4 +139,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/simit/consultar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

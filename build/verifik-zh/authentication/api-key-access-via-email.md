@@ -1,29 +1,43 @@
-# API Key Access via Email
+# 通过邮箱获取 API 密钥
 
-> Request and confirm an email OTP to obtain your JWT access token
-
+> 请求并确认邮箱 OTP，以获取您的 JWT 访问令牌
 > Canonical docs: https://docs.verifik.co/verifik-zh/authentication/api-key-access-via-email/
-### Endpoint
+
+通过两个步骤以编程方式获取 Verifik JWT 访问令牌：先请求将一次性密码（OTP）发送到您账户的注册邮箱，然后确认 OTP 以获取您的 `accessToken`。
+
+> **TIP: 通过控制台的更快方式**
+已登录 Smart-Agent？您可以直接在 [**Settings → API Keys**](https://ai.verifik.co/settings/api-key) 中创建或复制 API 令牌。
+
+## 步骤 1：请求邮箱 OTP
+
+### 端点
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
-Request an OTP to be sent to a registered client email.
+请求将 OTP 发送到已注册的客户邮箱。
 
-### Headers
+### 请求头
 
-| Name | Value |
+| 姓名 | 值 |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### 参数
 
-| Name | Type | Required | Description |
+| 姓名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Client email to receive the OTP. |
+| `email` | string | 是 | 用于接收 OTP 的客户邮箱。 |
 
-### Request
+### 请求
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
 
 #### Node.js
 
@@ -76,7 +90,7 @@ func main() {
 }
 ```
 
-### Response
+### 响应
 
 #### 200
 
@@ -103,28 +117,39 @@ func main() {
 
 ---
 
-### Endpoint
+## 步骤 2：确认 OTP 并接收 JWT
+
+### 端点
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
-Confirm the OTP and obtain a JWT access token.
+确认 OTP 并获取 JWT 访问令牌。
 
-### Headers
+### 请求头
 
-| Name | Value |
+| 姓名 | 值 |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### 参数
 
-| Name | Type | Required | Description |
+| 姓名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Email used in the OTP request. |
-| `otp` | string | Yes | OTP received by email. |
+| `email` | string | 是 | 请求 OTP 时使用的邮箱。 |
+| `otp` | string | 是 | 通过邮件收到的 OTP。 |
 
-### Request
+### 请求
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
 
 #### Node.js
 
@@ -175,7 +200,7 @@ func main() {
 }
 ```
 
-### Response
+### 响应
 
 #### 200
 

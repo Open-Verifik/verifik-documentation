@@ -63,7 +63,7 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
 ```json
 {
   "name": "Colombia Driver Onboarding Report",
-  "description": "Themed driver verification report for fleet onboarding",
+  "description": "フリートのオンボーディング向け運転者検証レポート",
   "country": "CO",
   "category": "citizen",
   "isActive": true,
@@ -95,19 +95,19 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
       "id": "sec-header",
       "type": "header",
       "order": 0,
-      "label": "Driver Verification Report"
+      "label": "運転者検証レポート"
     },
     {
       "id": "sec-score",
       "type": "scoreGauge",
       "order": 1,
-      "label": "Verification Score"
+      "label": "検証スコア"
     },
     {
       "id": "sec-subject",
       "type": "keyValueGrid",
       "order": 2,
-      "label": "Subject Details",
+      "label": "対象者の詳細",
       "dataPath": "inputData",
       "columnsPerRow": 2
     }

@@ -103,7 +103,7 @@ Companies House는 영국에서 이사로 행위하지 못하게 결격된 이�
 - **법인 온보딩:** 이사회 선임이나 회사 설립 전에 결과를 사용합니다.
 - **기록:** 인증된 응답을 법인 파일에 보관합니다.
 
-### Notes
+### 참고 사항
 
 - `fullName` 또는 `documentNumber`를 보내십시오. 하나 이상은 필수입니다. 둘 다 없으면 API는 HTTP 409, 코드 `MissingParameter`, 메시지 `Either fullName or documentNumber must be provided`를 반환합니다.
 - `foundInUkDisqualifiedDirectors`는 이 목록의 기록과 일치하면 `true`이고, 그렇지 않으면 `false`입니다. 불일치이면 `details`는 빈 객체입니다.
@@ -120,4 +120,4 @@ Companies House는 영국에서 이사로 행위하지 못하게 결격된 이�
 GET https://api.verifik.co/v2/uk-disqualified-directors
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 쿼리 매개변수: `fullName`, `documentNumber`

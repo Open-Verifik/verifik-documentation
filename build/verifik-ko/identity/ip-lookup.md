@@ -69,4 +69,4 @@ IPv4/IPv6 주소의 지리적 위치를 조회하여 국가, 지역, 도시, ISP
 GET https://api.verifik.co/v2/ip-lookup
 ```
 
-- Query params: `ip`
+- 쿼리 매개변수: `ip`

@@ -121,10 +121,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `idoneidad: "12345"` | 弁護士記録のある 200。 |
-| 必須値が無い | Omit `idoneidad` and `licenseNumber` | 409 MissingParameter。 |
+| 必須値が無い | `idoneidad` と `licenseNumber` を省略 | 409 MissingParameter。 |
 | 不明な値 | `idoneidad: "999999"` | 番号が不明だと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -134,4 +134,4 @@
 GET https://api.verifik.co/v2/pa/lawyer/idoneidad
 ```
 
-- Query params: `idoneidad`, `issueDate`
+- クエリパラメータ: `idoneidad`、`issueDate`

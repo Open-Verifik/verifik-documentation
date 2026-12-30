@@ -124,7 +124,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que l'entreprise av
 
 ## Référence API
 
-### Notes
+### Remarques
 
 - **`GET` en query uniquement** — pas de corps. Utilisez **`Accept`** (pas `Content-Type`) pour les réponses JSON.
 - Utilisez une chaîne NIT valide ; l'intégration gère le formatage et le chiffre de vérification tel que renvoyé par la DIAN.
@@ -169,4 +169,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/company/dian
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

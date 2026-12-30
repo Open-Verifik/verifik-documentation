@@ -97,4 +97,4 @@
 GET https://api.verifik.co/v2/cl/registro-civil/certificado
 ```
 
-- Query params: `folio`, `verificationCode`
+- 查询参数：`folio`、`verificationCode`

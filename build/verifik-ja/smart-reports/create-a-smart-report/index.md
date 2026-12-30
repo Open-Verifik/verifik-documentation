@@ -136,4 +136,4 @@
 POST https://api.verifik.co/v2/smart-reports
 ```
 
-- Body params: `template`, `smartBatch`, `name`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`
+- 本文パラメータ: `template`、`smartBatch`、`name`、`externalRefId`、`webhookUrl`、`rowIndex`、`createdByChannel`

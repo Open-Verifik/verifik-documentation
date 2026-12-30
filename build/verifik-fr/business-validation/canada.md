@@ -101,7 +101,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la société av
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Contactez le support pour la liste complète des champs disponibles dans le jeu de données.
 
@@ -144,4 +144,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ca/company
 ```
 
-- Query params: `business`, `province`
+- Paramètres de requête : `business`, `province`

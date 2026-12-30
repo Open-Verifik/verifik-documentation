@@ -81,7 +81,7 @@ Récupérez le HTML rendu pour un `SmartReport`, accompagné de ses identifiants
 - **Équivalent MCP** : Les agents IA peuvent récupérer le HTML rendu et la structure de la ligne via l'outil MCP `smart_report_get_html`. Consultez [MCP et Agents IA](/verifik-fr/smart-reports/mcp-and-ai-agents).
 - **Webhooks** : Le chemin `htmlUrl` (`/v2/smart-reports/{id}/html`) est inclus dans les réponses de [Exécuter un Smart Report](/verifik-fr/smart-reports/run-a-smart-report), [Récupérer un Smart Report](/verifik-fr/smart-reports/retrieve-a-smart-report) et [Générer le PDF d'un Smart Report](/verifik-fr/smart-reports/generate-smart-report-pdf). Consultez [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks).
 
-### Notes
+### Remarques
 
 - Comme la réponse HTTP utilise `application/json`, extrayez `data.html` du payload JSON avant de l'intégrer dans une webview, une iframe ou un moteur de rendu PDF.
 - `data.verificationScore` est présent lorsque `score=true` est passé.
@@ -104,5 +104,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/smart-reports/{id}/html
 ```
 
-- Path params: `id`
-- Query params: `rowIndex`, `preview`, `score`, `scoreProfile`
+- Paramètres de chemin : `id`
+- Paramètres de requête : `rowIndex`, `preview`, `score`, `scoreProfile`

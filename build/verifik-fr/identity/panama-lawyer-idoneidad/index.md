@@ -105,7 +105,7 @@ La consultation d'**idoneidad d'avocat** lit le certificat du barreau panaméen 
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Envoyez `idoneidad` ou `licenseNumber`.
 - Chiffres seulement, 1 à 10.
@@ -121,10 +121,10 @@ La consultation d'**idoneidad d'avocat** lit le certificat du barreau panaméen 
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `idoneidad: "12345"` | 200 avec le dossier de l'avocat. |
-| Valeur obligatoire absente | Omit `idoneidad` and `licenseNumber` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `idoneidad` et `licenseNumber` | 409 MissingParameter. |
 | Valeur inconnue | `idoneidad: "999999"` | 404 NotFound si le numéro est inconnu. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -134,4 +134,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pa/lawyer/idoneidad
 ```
 
-- Query params: `idoneidad`, `issueDate`
+- Paramètres de requête : `idoneidad`, `issueDate`

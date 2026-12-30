@@ -83,4 +83,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/es/vehicle
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

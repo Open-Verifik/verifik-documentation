@@ -121,10 +121,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `idoneidad: "12345"` | 含律师记录的 200。 |
-| 缺少必填值 | Omit `idoneidad` and `licenseNumber` | 409 MissingParameter。 |
+| 缺少必填值 | 省略 `idoneidad` 和 `licenseNumber` | 409 MissingParameter。 |
 | 未知的值 | `idoneidad: "999999"` | 编号未知时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -134,4 +134,4 @@
 GET https://api.verifik.co/v2/pa/lawyer/idoneidad
 ```
 
-- Query params: `idoneidad`, `issueDate`
+- 查询参数：`idoneidad`、`issueDate`

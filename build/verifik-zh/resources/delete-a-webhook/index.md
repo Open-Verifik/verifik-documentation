@@ -1,13 +1,13 @@
-# Delete a Webhook
+# 删除 Webhook
 
-> Permanently remove a specific webhook
+> 永久删除特定 Webhook
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/delete-a-webhook/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/webhooks/{id}`
 
-To delete a specific webhook, make a DELETE request to the endpoint where {id} should be replaced with the unique identifier of the webhook you want to delete.
+要删除特定 Webhook，请向接口发送 DELETE 请求，并将 {id} 替换为要删除的 Webhook 的唯一标识符。
 
 ### Headers
 
@@ -20,7 +20,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 唯一 ID 路径参数。 |
 
 ### Example Path Parameters
 
@@ -41,7 +41,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
     "client": "613375a1eab2fe08527f81e2",
     "projectFlow": [],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "KYC Onboarding Events",
     "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
@@ -55,7 +55,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 }
 ```
 
-#### Error
+#### 错误
 
 ```json
 {
@@ -66,10 +66,10 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

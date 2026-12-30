@@ -1,13 +1,13 @@
-# Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud)
+# Panamá — Verificação de profissionais de saúde e médicos (MINSA / Consejo Técnico de Salud)
 
-> Verify Panamanian physicians, specialists, dentists, nurses, pharmacists, and medical technologists by Cédula or full name against the official Ministry of Health (MINSA) personnel and health professional registries.
+> Verifique médicos, especialistas, dentistas, enfermeiros, farmacêuticos e tecnólogos médicos panamenhos por Cédula ou nome completo nos registros oficiais de pessoal e de profissionais de saúde do Ministério da Saúde (MINSA).
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/panama-health-worker/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/pa/health-worker`
 
-*(Also available via alias https://api.verifik.co/v2/pa/medical-professional)*
+Verifique médicos, especialistas, dentistas, enfermeiros, farmacêuticos e tecnólogos médicos panamenhos por Cédula ou nome completo nos registros oficiais do Ministério da Saúde (MINSA). Também disponível pelo alias GET /v2/pa/medical-professional.
 
 ### Headers
 
@@ -20,10 +20,10 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `cedula` | `string` | Conditional | — | Panamanian Cédula (e.g. 8-224-2444 or 8-0224-02444). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for cedula. Standard document number parameter. Example: `8-224-2444`. |
-| `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
-| `fullName` | `string` | Conditional | — | Full name of the health professional (minimum 3 characters). Required if document number is omitted. |
+| `cedula` | `string` | Conditional | — | Cédula panamenha (por exemplo, 8-224-2444 ou 8-0224-02444). Obrigatória se fullName for omitido. |
+| `documentNumber` | `string` | Conditional | — | Alias de cedula. Parâmetro padrão de número do documento. Example: `8-224-2444`. |
+| `documentType` | `string` | No | — | Tipo de documento: CEDULA (padrão) ou CCPA. |
+| `fullName` | `string` | Conditional | — | Nome completo do profissional de saúde (mínimo de 3 caracteres). Obrigatório se o número do documento for omitido. |
 
 ### Example Query
 
@@ -100,23 +100,23 @@
 }
 ```
 
-Validates and retrieves registration details for physicians, specialists, dentists, nurses, pharmacists, and medical technologists in Panama. Queries can be executed by **Cédula (`documentNumber` or `cedula`)** or by **Full Name (`fullName`)**.
+Valida e obtém os dados de registro de médicos, especialistas, dentistas, enfermeiros, farmacêuticos e tecnólogos médicos no Panamá. As consultas podem ser feitas por **Cédula (`documentNumber` ou `cedula`)** ou por **nome completo (`fullName`)**.
 
-The verification checks official registries maintained by the Ministry of Health (*Ministerio de Salud — MINSA*) and the Technical Health Council (*Consejo Técnico de Salud*), returning professional standing, category, position, institution, and start date.
+A verificação consulta os registros oficiais mantidos pelo Ministério da Saúde (*Ministerio de Salud — MINSA*) e pelo Conselho Técnico de Saúde (*Consejo Técnico de Salud*), retornando situação profissional, categoria, cargo, instituição e data de início.
 
-- **National Coverage:** Covers public health institutions, medical personnel, and licensed professionals throughout the Republic of Panama.
-- **Multi-Profession Identification:** Identifies general practitioners, medical specialists, odontologists, registered nurses, and pharmacy personnel.
-- **Identity Consistency:** Validates official Panamanian Cédula formats (standard `X-XXX-XXXX` and padded `X-XXXX-XXXXX`).
+- **Cobertura nacional:** abrange instituições públicas de saúde, pessoal médico e profissionais licenciados em toda a República do Panamá.
+- **Identificação de várias profissões:** identifica clínicos gerais, médicos especialistas, odontólogos, enfermeiros registrados e profissionais de farmácia.
+- **Consistência de identidade:** valida os formatos oficiais da Cédula panamenha (padrão `X-XXX-XXXX` e com zeros à esquerda `X-XXXX-XXXXX`).
 
 ---
 
-## API Reference
+## Referência da API
 
-### Notes
+### Notas
 
-- Use either `cedula` / `documentNumber` or `fullName` per query.
-- Panamanian cédula numbers are accepted in hyphenated (`8-224-2444`), zero-padded (`8-0224-02444`), or raw digit format.
-- In sandbox mode (`isSandbox`), use test cédulas `8-224-2444` (Médico Especialista) or `8-222-1461` (Odontólogo).
+- Use `cedula` / `documentNumber` ou `fullName` em cada consulta.
+- Os números de cédula panamenhos são aceitos com hífens (`8-224-2444`), com zeros à esquerda (`8-0224-02444`) ou somente com dígitos.
+- No modo sandbox (`isSandbox`), use as cédulas de teste `8-224-2444` (Médico Especialista) ou `8-222-1461` (Odontólogo).
 
 Referência Markdown em texto simples
 
@@ -126,4 +126,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pa/health-worker
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`
+- Parâmetros de consulta: `cedula`, `documentNumber`, `documentType`, `fullName`

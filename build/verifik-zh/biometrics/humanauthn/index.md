@@ -1,47 +1,47 @@
-# HumanAuthn Overview
+# HumanAuthn 概述
 
-> Introduction to HumanAuthn - a revolutionary authentication primitive combining Biometrics + Cryptography + Randomness
+> HumanAuthn 简介 - 融合生物识别 + 密码学 + 随机性的革命性身份验证原语
 > Canonical docs: https://docs.verifik.co/verifik-zh/biometrics/humanauthn/
 
-HumanAuthn represents a step forward from authentication standards like WebAuthn, created by the FIDO Alliance.
+HumanAuthn 是在 FIDO Alliance 创建的 WebAuthn 等身份验证标准基础上的又一次进步。
 
-As its name implies, HumanAuthn is dependent on human presence, a revolutionary approach to the old standard of hardware-root-of trust, based on authenticating users by verifying the device they previously enrolled.
+顾名思义，HumanAuthn 依赖真人在场。传统的硬件信任根标准通过验证用户先前注册的设备来进行身份验证，而 HumanAuthn 则是一种革命性的方法。
 
-HumanAuthn is both an authentication and cryptographic primitive that combines Biometrics + Cryptography + Randomness (stored entropy), that enables the creation of IDs, and privacy-preserving data structures, that works as verifiable credentials. Rather than storing biometric templates, feature vectors, or keys, HumanAuthn relies on stored random entropy and face-conditioned cryptographic operations to perform authentication.
+HumanAuthn 既是身份验证原语，也是密码学原语，融合了生物识别 + 密码学 + 随机性（存储的熵），可用于创建身份标识以及保护隐私的数据结构，并作为可验证凭证使用。HumanAuthn 不存储生物特征模板、特征向量或密钥，而是依靠存储的随机熵和以人脸为条件的密码学运算来执行身份验证。
 
-A core property of HumanAuthn is **zero-knowledge disclosure at the system level**: the system reveals no biometric information beyond a binary authentication outcome. This is a system property, not a cryptographic zero-knowledge proof primitive. As a result, users can be authenticated using face recognition without their biometric data ever being stored, reconstructed, or exposed to verifiers.
+HumanAuthn 的一项核心特性是**系统层面的零知识披露**：除二元身份验证结果外，系统不会透露任何生物识别信息。这是一种系统特性，而非密码学零知识证明原语。因此，可以使用人脸识别对用户进行身份验证，而其生物识别数据绝不会被存储、重建或暴露给验证方。
 
 ---
 
-| Layer | FIDO Alliance | Verifik |
+| 层级 | FIDO Alliance | Verifik |
 | --- | --- | --- |
-| Framework | FIDO Framework | Proprietary Framework |
-| Primitive | WebAuthn | HumanAuthn |
-| Type of Primitive | Authentication | Authentication + Encryption |
-| Implementations | PassKeys | smartENROLL smartACCESS Access Control |
-| Consumer Product | Products built on Passkeys (Apple, Google, Microsoft integrations) | Products built on Verifik's implementations |
+| 框架 | FIDO 框架 | 专有框架 |
+| 原语 | WebAuthn | HumanAuthn |
+| 原语类型 | 身份认证 | 身份认证 + 加密 |
+| 实现 | PassKeys | smartENROLL smartACCESS Access Control |
+| 消费级产品 | 基于 Passkeys 构建的产品（Apple、Google、Microsoft 集成） | 基于 Verifik 实现构建的产品 |
 
 ---
 
-## Differences between WebAuthn and HumanAuthn
+## WebAuthn 与 HumanAuthn 的区别
 
 ### WebAuthn
 
--   User proves possession of a **device, where private key resides**
--   Biometric / PIN unlocks the device authenticator
--   Signature proves authenticity
--   Device-centric trust or Hardware RoT
+-   用户证明持有**存放私钥的设备**
+-   生物识别 / PIN 解锁设备认证器
+-   签名证明真实性
+-   以设备为中心的信任，即硬件信任根（RoT）
 
 ### HumanAuthn
 
--   User proves **live biometric presence = key reconstruction**
--   Biometric + stored randomness reconstructs an **ephemeral key**
--   Successful decryption proves authenticity
--   Human-centric trust or Biometric RoT
+-   用户证明**实时生物特征在场 = 密钥重建**
+-   生物特征 + 存储的随机数重建**临时密钥**
+-   成功解密证明真实性
+-   以人为中心的信任，即生物识别信任根（RoT）
 
 ---
 
-## Contract Architecture Comparison
+## 合约架构对比
 
       WebAuthn contract
       <path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
@@ -66,7 +66,7 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
 
 ---
 
-## Properties
+## 特性
 
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4338f5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
 
@@ -83,111 +83,111 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
     <h3 className="feature-item__title">Renewability (Revocability)</h3>
     Compromised randomness? Generate new randomness. Your biometric identity remains intact.
 
-Unlike static private keys, HumanAuthn generates ephemeral keys
+与静态私钥不同，HumanAuthn 生成临时密钥
 
 ---
 
-## How It Works
+## 工作原理
 
-### Encryption Phase
+### 加密阶段
 
-During encryption, also known as the enrollment phase, HumanAuthn receives a live biometric sample from the user and independently generates high-entropy random material that contains no biometric features, keys, or feature vectors. This random entropy is stored. Using the biometric sample and the stored entropy, HumanAuthn derives ephemeral cryptographic key material to encrypt identity metadata and generate a verifiable credential (VC) we named HumanID, often encoded as a QR code. All ephemeral keys are immediately discarded after HumanID creation.
+在加密过程（也称注册阶段）中，HumanAuthn 接收用户的实时生物特征样本，并独立生成高熵随机材料，其中不包含任何生物特征、密钥或特征向量。该随机熵会被存储。HumanAuthn 使用生物特征样本和存储的熵派生临时密钥材料，用于加密身份元数据并生成名为 HumanID 的可验证凭证（VC），通常编码为二维码。HumanID 创建后，所有临时密钥会立即销毁。
 
-**Summary:**
+**摘要：**
 
--   Capture biometric sample (face image) with optional liveness detection
--   Ephemeral key generation
--   Generation of HumanID (verifiable credential)
--   Storage of HumanID on cloud/IPFS
--   Return of HumanID token for future verification
+-   采集生物特征样本（人脸图像），可选活体检测
+-   临时密钥生成
+-   生成 HumanID（可验证凭证）
+-   将 HumanID 存储到云端/IPFS
+-   返回 HumanID 令牌，供日后验证
 
-### Decryption
+### 解密
 
-During decryption, also known as authentication phase, HumanAuthn receives a live biometric sample from the individual seeking access. The system combines the biometric input with the stored random entropy to reconstruct ephemeral cryptographic key material. If the biometric sample corresponds to the enrolled individual, the correct key is reconstructed and the HumanID is successfully decrypted, revealing authorized metadata. The act of successful decryption itself constitutes authentication. If the biometric sample does not match, key reconstruction fails and decryption is impossible.
+在解密过程（也称身份验证阶段）中，HumanAuthn 接收请求访问者的实时生物特征样本。系统将该生物特征输入与存储的随机熵相结合，重建临时密钥材料。如果生物特征样本与已注册的个人相符，则可重建正确的密钥并成功解密 HumanID，显示已授权的元数据。解密成功本身即构成身份验证。如果生物特征样本不匹配，密钥重建就会失败，无法解密。
 
-**Summary:**
+**摘要：**
 
--   Present HumanID token with biometric input (facial image)
--   HumanAuthn reconstructs ephemeral key
--   Returns verification result with optional metadata
+-   提交 HumanID 令牌和生物特征输入（人脸图像）
+-   HumanAuthn 重建临时密钥
+-   返回验证结果及可选元数据
 
-### Preview
+### 预览
 
-At the preview phase, anyone, including user or developer, can visualize the public information of the HumanID (verifiable credential), that is any information made available to the public which is not sensitive and was configured by the developer.
+在预览阶段，包括用户和开发者在内的任何人都可以查看 HumanID（可验证凭证）的公开信息，即由开发者配置并向公众开放的非敏感信息。
 
-**Summary:**
+**摘要：**
 
--   Examine HumanID contents without full verification
--   View public data and configuration settings
--   No biometric verification required
+-   无需完整验证即可查看 HumanID 内容
+-   查看公开数据和配置设置
+-   无需生物识别验证
 
 ---
 
 ## HumanID
 
-Foundational ID functionality in HumanAuthn.
+HumanAuthn 的基础身份功能。
 
-In this section, we detail the main the components and characteristics of creating/verifying a HumanID:
+本节详细介绍创建/验证 HumanID 的主要组成部分和特性：
 
--   **HumanAuthn** - authentication and encryption primitive with live biometric presence.
--   **HumanData** - raw bytes generated and encrypted through HumanAuthn which can be stored in a database, NFC card or HumanID-QR code. During decryption, the HumanID owner's face is used to unlock the private metadata contained in the HumanData.
--   **HumanID-QR** - Portability of a HumanID in the QR code format containing HumanData, public and private metadata.
--   **Encryption and Decryption**. HumanAuthn is the only software capable of encrypting raw bytes (private metadata) into HumanData and decrypting it revealing the contents with the live biometric presence of the HumanID owner.
-
----
-
-## Use Cases
-
-### **Digital Identity**
-
--   Secure login systems
--   Identity verification for services
--   KYC (Know Your Customer) compliance
-
-### **Access Control**
-
--   Physical and digital access management
--   Event attendance verification
--   Secure document access
-
-### **Financial Services**
-
--   Banking authentication
--   Payment verification
--   Fraud prevention
-
-### **Healthcare**
-
--   Patient identity verification
--   Medical record access
--   Prescription verification
+-   **HumanAuthn** - 基于真人实时生物特征在场的身份验证和加密原语。
+-   **HumanData** - 通过 HumanAuthn 生成并加密的原始字节，可存储在数据库、NFC 卡或 HumanID-QR 码中。解密时，使用 HumanID 所有者的人脸解锁 HumanData 中包含的私有元数据。
+-   **HumanID-QR** - 以二维码形式携带 HumanID，其中包含 HumanData、公开元数据和私有元数据。
+-   **加密与解密**。HumanAuthn 是唯一能够将原始字节（私有元数据）加密为 HumanData，并在 HumanID 所有者真人实时在场时将其解密、显示内容的软件。
 
 ---
 
-## Getting Started
+## 使用场景
 
-To begin using HumanAuthn:
+### **数字身份**
 
-1. **Create a HumanID**: Use the `/encrypt` endpoint to generate your first HumanID
-2. **Verify Identity**: Use the `/decrypt` endpoint to verify against stored HumanIDs
-3. **Preview Contents**: Use the `/preview` endpoint to examine HumanID metadata
-4. **QR Code Integration**: Use `/encrypt-qr-code` for HumanID QR generation
+-   安全登录系统
+-   服务身份核验
+-   KYC（Know Your Customer）合规
+
+### **访问控制**
+
+-   物理与数字访问管理
+-   活动出席核验
+-   安全访问文档
+
+### **金融服务**
+
+-   银行身份认证
+-   支付验证
+-   欺诈防范
+
+### **医疗健康**
+
+-   患者身份核验
+-   病历访问
+-   处方核验
 
 ---
 
-## Technical Requirements
+## 快速入门
 
--   **Authentication**: Valid API token required
--   **Image Format**: Base64 encoded images
--   **Platform Support**: Desktop, iOS, Android
--   **Liveness Detection**: Optional but recommended for security
--   **Password Protection**: Optional additional security layer
+开始使用 HumanAuthn：
 
-## Next Steps
+1. **创建 HumanID**：使用 `/encrypt` 接口生成您的第一个 HumanID
+2. **验证身份**：使用 `/decrypt` 接口对照已存储的 HumanID 进行验证
+3. **预览内容**：使用 `/preview` 接口查看 HumanID 元数据
+4. **二维码集成**：使用 `/encrypt-qr-code` 生成 HumanID 二维码
 
-Explore the individual endpoints to understand how to implement HumanAuthn in your application:
+---
 
--   [Encrypt HumanID](/biometrics/humanID-encrypt)
--   [Encrypt HumanID QR Code](/biometrics/humanID-encrypt-qr-code)
--   [Decrypt HumanID](/biometrics/humanID-decrypt)
--   [Preview HumanID](/biometrics/humanID-preview)
+## 技术要求
+
+-   **身份验证**：需要有效的 API 令牌
+-   **图像格式**：Base64 编码的图像
+-   **平台支持**：桌面端、iOS、Android
+-   **活体检测**：可选，但为安全起见建议启用
+-   **密码保护**：可选的额外安全层
+
+## 后续步骤
+
+浏览各个接口，了解如何在您的应用中实现 HumanAuthn：
+
+-   [加密 HumanID](/verifik-zh/biometrics/humanID-encrypt)
+-   [加密 HumanID 二维码](/verifik-zh/biometrics/humanID-encrypt-qr-code)
+-   [解密 HumanID](/verifik-zh/biometrics/humanID-decrypt)
+-   [预览 HumanID](/verifik-zh/biometrics/humanID-preview)

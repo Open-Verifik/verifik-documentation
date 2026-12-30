@@ -1,13 +1,13 @@
-# Colombia — Health & social security affiliations
+# Colômbia — Filiações à saúde e à seguridade social
 
-> Query Colombian EPS, ARL, pension (AP), compensation funds, and severance (cesantías) via GET /v2/co/afiliaciones.
+> Consulte EPS, ARL, pensão (AP), caixas de compensação e cesantías da Colômbia via GET /v2/co/afiliaciones.
 > Canonical docs: https://docs.verifik.co/verifik-pt/legal/verify-colombian-affiliations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/afiliaciones`
 
-Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
+Somente GET com parâmetros de consulta; envie documentType, documentNumber e date (DD/MM/YYYY).
 
 ### Headers
 
@@ -20,9 +20,9 @@ Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, PA, PE. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation (min. length enforced by API). Example: `123456789`. |
-| `date` | `string` | Yes | — | Issue date of the document in DD/MM/YYYY. Example: `05/05/2020`. |
+| `documentType` | `string` | Yes | — | Um dos valores CC, CE, PA, PE. |
+| `documentNumber` | `string` | Yes | — | Número do documento sem espaços nem pontuação (comprimento mínimo exigido pela API). Example: `123456789`. |
+| `date` | `string` | Yes | — | Data de emissão do documento no formato DD/MM/YYYY. Example: `05/05/2020`. |
 
 ### Example Query
 
@@ -134,36 +134,36 @@ Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
 }
 ```
 
-Verifik returns **affiliation and personal data** for a Colombian individual from official **health and social security** sources (including **RUAF / SISPRO** flows), using **document type**, **document number**, and **document issue date**. Typical blocks include **EPS** (health), **ARL** (occupational risk), **pension (AP)**, **caja de compensación**, and **cesantías**, plus **personal** fields when returned by the source.
+A Verifik retorna **dados pessoais e de filiação** de uma pessoa na Colômbia a partir de fontes oficiais de **saúde e seguridade social** (incluindo fluxos **RUAF / SISPRO**), usando **tipo de documento**, **número do documento** e **data de emissão do documento**. Os blocos típicos incluem **EPS** (saúde), **ARL** (riscos ocupacionais), **pensão (AP)**, **caja de compensación** e **cesantías**, além de campos **pessoais** quando retornados pela fonte.
 
-This endpoint is **GET-only** (query parameters). Use it for **employment**, **benefits**, and **compliance** checks where this data is allowed.
+Este endpoint aceita **somente GET** (parâmetros de consulta). Use-o para verificações de **emprego**, **benefícios** e **conformidade** quando o uso desses dados for permitido.
 
-## What this API returns
+## O que esta API retorna
 
-- **Personal** summary (names, ID line, sex, cut-off date) when available
-- **EPS**: regime, affiliation date, status, municipality, etc.
-- **ARL**: risk entries with administrator, activity, municipality
-- **Pension (AP)**: pension regimes and administrators
-- **Caja de compensación** and **cesantías** blocks (may be empty arrays)
-- A **signed** Verifik response
+- Resumo **pessoal** (nomes, linha do documento, sexo, data de corte), quando disponível
+- **EPS**: regime, data de filiação, situação, município etc.
+- **ARL**: registros de risco com administradora, atividade e município
+- **Pensão (AP)**: regimes de pensão e administradoras
+- Blocos **caja de compensación** e **cesantías** (podem ser arrays vazios)
+- Uma resposta **assinada** da Verifik
 
-## Features
+## Recursos
 
-- **Supported document types** at validation: **CC**, **CE**, **PA**, **PE**
-- **Issue date** must match **`DD/MM/YYYY`**
+- **Tipos de documento aceitos** na validação: **CC**, **CE**, **PA**, **PE**
+- A **data de emissão** deve estar no formato **`DD/MM/YYYY`**
 
-## Use cases
+## Casos de uso
 
-- **Employment** and **contractor** onboarding
-- **Benefits** and **payroll** eligibility checks
+- Admissão de **funcionários** e **prestadores de serviço**
+- Verificações de elegibilidade para **benefícios** e **folha de pagamento**
 
-### Notes
+### Notas
 
-- **`date`** is the **document issue date**, not the date of birth.
-- This route is exposed as **GET** with **query parameters** only (no **POST** in the current backend).
-- **`PE`** is **permiso especial de permanencia** (as used in the integration), not “PEP” in the sense of politically exposed persons.
-- A **404** (record not found or incorrect expedition date) is billed. Connection failures (captcha, timeout, or upstream outage) return **409** with `Unable to connect to the source. Please try again later.` and are not billed.
-- Response fields can include **special-category personal data**; use only where permitted by law and policy.
+- **`date`** é a **data de emissão do documento**, não a data de nascimento.
+- Esta rota é exposta como **GET** apenas com **parâmetros de consulta** (sem **POST** no backend atual).
+- **`PE`** é o **permiso especial de permanencia** (conforme usado na integração), e não “PEP” no sentido de pessoas politicamente expostas.
+- Um **404** (registro não encontrado ou data de expedição incorreta) é cobrado. Falhas de conexão (captcha, tempo esgotado ou indisponibilidade da fonte) retornam **409** com `Unable to connect to the source. Please try again later.` e não são cobradas.
+- Os campos da resposta podem incluir **dados pessoais de categoria especial**; use-os somente quando permitido por lei e pela política aplicável.
 
 Referência Markdown em texto simples
 
@@ -173,4 +173,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/afiliaciones
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `date`

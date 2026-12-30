@@ -125,4 +125,4 @@ Verifik는 **`documentType`**과 **`documentNumber`**로 **COPNIA**(*Consejo Pro
 GET https://api.verifik.co/v2/co/copnia
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

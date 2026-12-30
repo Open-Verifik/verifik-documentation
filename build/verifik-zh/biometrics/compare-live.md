@@ -1,13 +1,16 @@
-# Face Comparison (Live)
+# 人脸比对（实时）
 
-> 1:1 comparison with live probe and liveness threshold
+> 使用实时探测图像和活体阈值的 1:1 比对
 > Canonical docs: https://docs.verifik.co/verifik-zh/biometrics/compare-live/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/compare-live`
 
-Compares a live probe image against a gallery and performs liveness validation on the probe. Both comparison and liveness thresholds are configurable.
+将单张实时探测图像与参考人脸图库进行比对，同时对探测图像执行可配置的被动活体检测阈值。
+
+- 1:1 比对 + 活体检测组合
+- iBeta 二级 PAD
 
 ### Headers
 
@@ -20,12 +23,12 @@ Compares a live probe image against a gallery and performs liveness validation o
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `probe` | `string` | Yes | — | Base64 image string for the live capture. Example: `<base64>`. |
-| `gallery` | `string[]` | Yes | — | Array of base64 image strings to compare against. |
-| `os` | `string` | Yes | — | Origin of capture. Suggested: DESKTOP, IOS, ANDROID. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
-| `livenessminscore` | `number` | Yes | — | Liveness threshold (0.52–1.0). |
-| `compareminscore` | `number` | No | — | Optional comparison threshold (0.67–0.95). |
+| `probe` | `string` | Yes | — | 实时采集图像的单个 base64 字符串。 Example: `<base64>`. |
+| `gallery` | `string[]` | Yes | — | 用于比对的 base64 图片字符串数组。 |
+| `os` | `string` | Yes | — | 采集来源（`DESKTOP`、`IOS`、`ANDROID`）。 Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `search_mode` | `string` | Yes | — | 比对引擎模式（`FAST` 或 `ACCURATE`）。 Values: `FAST`, `ACCURATE`. |
+| `liveness_min_score` | `number` | Yes | — | 必填的被动活体检测阈值（`0.52`–`1.0`）。 Example: `0.65`. |
+| `compare_min_score` | `number` | No | — | 可选的比对通过阈值（`0.67`–`0.95`）。 Example: `0.8`. |
 
 ### Example Request Body
 
@@ -44,7 +47,9 @@ Compares a live probe image against a gallery and performs liveness validation o
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+1:1 比对分数，同时进行被动活体检测评估。
 
 ```json
 {
@@ -64,25 +69,7 @@ Compares a live probe image against a gallery and performs liveness validation o
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 Validation Error
 
 ```json
 {
@@ -91,7 +78,7 @@ Compares a live probe image against a gallery and performs liveness validation o
 }
 ```
 
-#### 412
+#### 412 Base64 Required
 
 ```json
 {
@@ -100,24 +87,26 @@ Compares a live probe image against a gallery and performs liveness validation o
 }
 ```
 
-### Image requirements
+#### 401 Unauthorized
 
-This endpoint runs a liveness check as well as a comparison, so the stricter liveness capture rules apply to the live frame: a single fully visible face, a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw.
+```json
+{
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
+}
+```
 
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the threshold reference.
+## 图像要求
 
-### Notes
-
-- `probe` must be a single base64 string; `gallery` is an array of base64 strings.
-- `liveness_min_score` required range: 0.52–1.0. Optional `compare_min_score`: 0.67–0.95.
-- Response includes comparison score and liveness result; wrapped with `id`, `data`, `signature`.
+实时 `probe` 帧适用更严格的活体采集规则（人脸框 `>= 224x224`、边缘留白 `>= 25px`、瞳距 `>= 80px`、俯仰/偏航角 `<= ±30°`）。请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/compare-live
 ```
 
-- Body params: `probe`, `gallery`, `os`, `searchmode`, `livenessminscore`, `compareminscore`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`probe`（string）、`gallery`（`string[]`）、`os`、`search_mode`、`liveness_min_score`（`0.52`–`1.0`）。可选：`compare_min_score`（`0.67`–`0.95`）。

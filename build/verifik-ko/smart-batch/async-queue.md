@@ -54,7 +54,7 @@ https://async.verifik.co
 
 `type`은 생략, `sync`, 또는 `queue`여야 합니다. 다른 값은 검증 오류입니다.
 
-## Request
+## 요청
 
 ### 콜롬비아 신분증
 
@@ -207,7 +207,7 @@ print(response.status_code, response.json())
 
 POST 엔드포인트에서는 나머지 필드와 함께 JSON 본문에 `type`을 보냅니다. 저장된 입력 필드로 보내지 마세요. 서비스는 `inputData`를 저장하기 전에 `type`을 제거합니다.
 
-## Response
+## 응답
 
 `202`
 
@@ -234,9 +234,9 @@ POST 엔드포인트에서는 나머지 필드와 함께 JSON 본문에 `type`�
 3. 워커가 행을 가져오고, 기능 URL을 호출하고, 시도를 추가합니다.
 4. 행 또는 배치가 종료되면 Node가 구성 웹훅으로 POST하고, 설정했다면 완료 이메일을 보냅니다.
 
-Queue keys:
+큐 키:
 
-| 기능 | Queue key | 구성 이름 |
+| 기능 | 큐 키 | 구성 이름 |
 | --- | --- | --- |
 | 콜롬비아 신분증 | `co.cedula.queue` | Queue Cedula |
 | 콜롬비아 가입 | `co.sispro.queue` | Queue SISPRO |

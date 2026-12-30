@@ -1,13 +1,13 @@
-# List All App Logins
+# すべてのアプリログインの一覧
 
-> Retrieve a list of all app login attempts with detailed validation information
+> 詳細な検証情報とともに、すべてのアプリログイン試行の一覧を取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/list-all-app-logins/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-logins`
 
-Retrieve a list of all app login attempts with detailed validation information
+詳細な検証情報とともに、すべてのアプリログイン試行の一覧を取得します
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a list of all app login attempts with detailed validation information
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Specifies the page of the results to retrieve. Default is 1 |
-| `populates[]` | `array` | No | — | An array specifying which validations to include (e.g., emailValidation, phoneValidation, biometricValidation) |
-| `sort` | `string` | No | `by` | Field by which to sort the results. Default is by creation date (-createdAt) |
-| `where-existsemailValidation` | `number` | No | — | Filter results where email validation exists (1 to include) |
-| `where-existsphoneValidation` | `number` | No | — | Filter results where phone validation exists (1 to include) |
-| `where-existsbiometricValidation` | `number` | No | — | Filter results where biometric validation exists (1 to include) |
-| `likename` | `string` | No | — | Search results by name (supports partial matching) |
+| `page` | `number` | No | `1` | 取得する結果のページを指定します。デフォルトは 1 です |
+| `populates[]` | `array` | No | — | 含める検証を指定する配列（例: emailValidation、phoneValidation、biometricValidation） |
+| `sort` | `string` | No | `by` | 結果の並べ替えに使うフィールド。デフォルトは作成日（-createdAt）です |
+| `where-existsemailValidation` | `number` | No | — | メール検証がある結果を絞り込みます（含める場合は 1） |
+| `where-existsphoneValidation` | `number` | No | — | 電話検証がある結果を絞り込みます（含める場合は 1） |
+| `where-existsbiometricValidation` | `number` | No | — | 生体認証がある結果を絞り込みます（含める場合は 1） |
+| `likename` | `string` | No | — | 名前で結果を検索します（部分一致に対応） |
 
 ### Example Query
 
@@ -66,12 +66,12 @@ Retrieve a list of all app login attempts with detailed validation information
         "validationMethod": "verificationCode",
         "email": "alex.rivera@example.com",
         "emailData": {
-          "firstName": "Verifik Main Account",
-          "title": "Verifik Client App",
-          "projectName": "Verifik Client App",
-          "contactEmail": "alex.rivera@example.com",
-          "logo": "https://cdn.verifik.co/projects/VerifikClientApp_1726146056389-image.png",
-          "authLink": "https://example.com/sign-in/6266193db77ccc8111730c90?email=alex.rivera@example.com&otp=",
+          "firstName": "Alex Rivera",
+          "title": "Acme Client App",
+          "projectName": "Acme Client App",
+          "contactEmail": "support@example.com",
+          "logo": "https://cdn.verifik.co/projects/example-logo.png",
+          "authLink": "https://access.verifik.co/sign-in/6266193db77ccc8111730c90?email=alex.rivera@example.com&otp=",
           "buttonColor": "#14AE5C",
           "buttonTxtColor": "#FFF"
         },
@@ -79,7 +79,7 @@ Retrieve a list of all app login attempts with detailed validation information
         "expiresAt": "2024-09-13T20:29:17.000Z",
         "extraParams": [],
         "type": "login",
-        "redirectUrl": "https://verifik.app",
+        "redirectUrl": "https://example.com/dashboard",
         "requires2FA": false,
         "ipAddress": "::ffff:172.17.0.1",
         "updatedAt": "2024-09-13T20:19:47.927Z",
@@ -93,10 +93,10 @@ Retrieve a list of all app login attempts with detailed validation information
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/app-logins
 ```
 
-- Query params: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`
+- クエリパラメータ: `page`、`populates[]`、`sort`、`where-existsemailValidation`、`where-existsphoneValidation`、`where-existsbiometricValidation`、`likename`

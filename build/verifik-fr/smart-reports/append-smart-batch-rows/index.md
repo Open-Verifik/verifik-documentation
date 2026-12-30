@@ -157,7 +157,7 @@ Ajoutez de nouvelles lignes d'entrée à un `SmartBatch` existant sans écraser 
 
 L'ajout de lignes est interdit pendant que le lot est en `"processing"` (`400 batch_append_not_allowed_while_processing`). Si le lot était précédemment au statut `"completed"` ou `"failed"`, l'ajout de lignes réinitialise `status` à `"pending"` et efface `completedAt` afin que les nouvelles lignes puissent être exécutées.
 
-### Notes
+### Remarques
 
 - L'ajout de lignes n'exécute aucune vérification et ne consomme pas de crédits ; démarrez ensuite le lot avec [Démarrer un Smart Batch](/verifik-fr/smart-reports/start-a-smart-batch).
 - Tout `rowIndex` fourni par le client est ignoré au profit d'une numérotation séquentielle attribuée par le serveur à partir de `maxExisting + 1`.
@@ -180,5 +180,5 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/smart-batches/{id}/rows/append
 ```
 
-- Path params: `id`
-- Body params: `rows`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `rows`

@@ -61,4 +61,4 @@
 POST https://api.verifik.co/v2/cost-centers
 ```
 
-- Body params: `name`, `code`, `country`
+- 本文パラメータ: `name`、`code`、`country`

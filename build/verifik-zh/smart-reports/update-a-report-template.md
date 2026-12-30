@@ -185,5 +185,5 @@ Smart-Agent 代理（https://ai.verifik.co）暴露了完全相同的 /v2/... �
 PUT https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`
 - Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`

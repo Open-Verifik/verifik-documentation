@@ -1,13 +1,13 @@
-# 🇺🇸 United States - Vehicle by VIN
+# 🇺🇸 États-Unis - Véhicule par VIN
 
-> US vehicle validation by 17-character VIN (NHTSA decode)
+> Validation de véhicules américains par VIN à 17 caractères (décodage NHTSA)
 > Canonical docs: https://docs.verifik.co/verifik-fr/vehicle-validation/united-states/vehicle-by-vin/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/usa/vehicle-by-vin`
 
-Decode a U.S. vehicle by VIN using the vin query parameter (exactly 17 characters).
+Décodez un véhicule américain par VIN avec le paramètre de requête vin (exactement 17 caractères).
 
 ### Headers
 
@@ -20,7 +20,7 @@ Decode a U.S. vehicle by VIN using the vin query parameter (exactly 17 character
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `vin` | `string` | Yes | — | 17-character VIN (letters and digits, no spaces). Example: `1G3AK47A7CM535209`. |
+| `vin` | `string` | Yes | — | VIN à 17 caractères (lettres et chiffres, sans espaces). Example: `1G3AK47A7CM535209`. |
 
 ### Example Query
 
@@ -78,13 +78,13 @@ Decode a U.S. vehicle by VIN using the vin query parameter (exactly 17 character
 }
 ```
 
-This service decodes a **17-character vehicle identification number (VIN)** for a U.S. market vehicle and returns structured vehicle attributes (make, model, model year, engine, body class, and related fields) sourced from NHTSA VPIC-style data.
+Ce service décode un **numéro d'identification de véhicule (VIN) à 17 caractères** pour un véhicule du marché américain et renvoie des attributs structurés (marque, modèle, année-modèle, moteur, type de carrosserie et champs associés) issus de données de type NHTSA VPIC.
 
-## Features
+## Fonctionnalités
 
-- **VIN decode**: 17-character VIN validation and decode
-- **NHTSA-aligned data**: Structured technical and descriptive fields when available
-- **Consistent with plate lookup**: Same normalized vehicle object shape as the U.S. plate endpoint where applicable
+- **Décodage du VIN** : validation et décodage d'un VIN à 17 caractères
+- **Données conformes à la NHTSA** : champs techniques et descriptifs structurés lorsqu'ils sont disponibles
+- **Cohérence avec la recherche par plaque** : même structure d'objet véhicule normalisé que l'endpoint américain par plaque, le cas échéant
 
 Référence Markdown en texte brut
 
@@ -94,4 +94,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/usa/vehicle-by-vin
 ```
 
-- Query params: `vin`
+- Paramètres de requête : `vin`

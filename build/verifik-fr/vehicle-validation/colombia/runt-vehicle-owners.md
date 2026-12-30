@@ -104,7 +104,7 @@ La réponse contient plate, brand, line, model et un tableau owners avec l’ide
 
 Consultez les données de base d’un véhicule colombien et ses historiques de propriété uniquement avec sa plaque. Ce service convient à la vérification de propriété, à l’intégration et aux contrôles préalables.
 
-### Notes
+### Remarques
 
 - Le code AppFeature est **`colombia_api_runt_owners`**.
 - Utilisez **`CRL299`** dans le sandbox.
@@ -119,4 +119,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/propietarios
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

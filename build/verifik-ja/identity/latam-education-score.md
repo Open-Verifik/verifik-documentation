@@ -129,10 +129,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `country: "CO"`, `documentNumber: "80123456"` | educationScore と等級のある 200。 |
-| 必須値が無い | Omit `country` | country または身元が無いと 409 `{ validationError }`。 |
+| 必須値が無い | `country` を省略 | country または身元が無いと 409 `{ validationError }`。 |
 | 不明な値 | `country: "US"`, `documentNumber: "1"` | 国コードが未対応だと 409。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -142,4 +142,4 @@
 GET https://api.verifik.co/v2/score/education
 ```
 
-- Query params: `country`, `documentNumber`, `licenseNumber`, `fullName`
+- クエリパラメータ: `country`、`documentNumber`、`licenseNumber`、`fullName`

@@ -77,9 +77,9 @@ Cabeçalho opcional de centro de custo: `x-cost-center: ` ([Centros de custo](/v
 
 | Domínio | Endpoints principais | Função |
 | :--- | :--- | :--- |
-| **Document Liveness** | [`POST /v2/document-liveness`](/verifik-pt/resources/create-a-document-liveness) | Detecta foto de tela, cópia impressa, troca de retrato e edição digital com relatório forense opcional |
+| **Vivacidade de documentos** | [`POST /v2/document-liveness`](/verifik-pt/resources/create-a-document-liveness) | Detecta foto de tela, cópia impressa, troca de retrato e edição digital com relatório forense opcional |
 | **Biometria e Rosto** | [`POST /v2/face-recognition/liveness`](/verifik-pt/biometrics/liveness) [`POST /v2/face-recognition/compare`](/verifik-pt/biometrics/compare) [`POST /v2/face-recognition/compare-with-liveness`](/verifik-pt/biometrics/compare-with-liveness) [`POST /v2/face-recognition/search`](/verifik-pt/biometrics/search) | Prova de vida iBeta Nível 2, comparação 1:1, busca 1:N e provas ZK [HumanAuthn](/verifik-pt/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-pt/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-pt/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-pt/ocr-engines/scan-prompt) | Extração estruturada de documentos, leitura frente/verso e extração por prompt |
+| **OCR do SmartScan** | [`POST /v3/ocr/scan-studio`](/verifik-pt/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-pt/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-pt/ocr-engines/scan-prompt) | Extração estruturada de documentos, leitura frente/verso e extração por prompt |
 | **Comunicação OTP** | [`POST /v2/communication/email`](/verifik-pt/communication/email-otp) [`POST /v2/communication/sms`](/verifik-pt/communication/sms) [`POST /v2/communication/whatsapp`](/verifik-pt/communication/whatsapp) | Envio de códigos OTP por E-mail, SMS e WhatsApp |
 
 ### Catálogo por País (240+ endpoints documentados por país)

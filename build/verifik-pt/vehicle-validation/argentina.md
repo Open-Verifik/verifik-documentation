@@ -110,4 +110,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/ar/vehicle
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

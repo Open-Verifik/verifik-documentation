@@ -1,13 +1,13 @@
-# Retrieve Retention Policy
+# Obter política de retenção
 
-> Resolve the active effective data retention policy for an account or project
+> Obtenha a política de retenção de dados efetivamente em vigor para uma conta ou projeto
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/data-retention/retrieve-data-retention-policy/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/data-retention/policy`
 
-Resolves the hierarchical data retention policy for the authenticated client, with optional project and project flow overrides.
+Resolve a política hierárquica de retenção de dados do cliente autenticado, com substituições opcionais por projeto e fluxo de projeto.
 
 ### Headers
 
@@ -20,8 +20,8 @@ Resolves the hierarchical data retention policy for the authenticated client, wi
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `projectId` | `string` | No | — | Optional project ID to resolve project-specific retention overrides Example: `6266193db77ccc8111730c90`. |
-| `projectFlowId` | `string` | No | — | Optional project flow ID to resolve flow-specific retention overrides |
+| `projectId` | `string` | No | — | ID de projeto opcional para resolver substituições de retenção específicas do projeto Example: `6266193db77ccc8111730c90`. |
+| `projectFlowId` | `string` | No | — | ID de fluxo de projeto opcional para resolver substituições de retenção específicas do fluxo |
 
 ### Example Query
 
@@ -80,4 +80,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/data-retention/policy
 ```
 
-- Query params: `projectId`, `projectFlowId`
+- Parâmetros de consulta: `projectId`, `projectFlowId`

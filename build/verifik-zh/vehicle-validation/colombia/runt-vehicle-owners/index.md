@@ -119,4 +119,4 @@
 GET https://api.verifik.co/v2/co/runt/propietarios
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

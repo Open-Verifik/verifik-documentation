@@ -105,4 +105,4 @@ documentType과 documentNumber, 또는 fullName을 사용해 개인 또는 법�
 GET https://api.verifik.co/v2/onu
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `fullName`

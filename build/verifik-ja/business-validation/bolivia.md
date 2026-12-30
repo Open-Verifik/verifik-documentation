@@ -139,4 +139,4 @@ Verifik は、ラテンアメリカ全域における本人確認、コンプラ
 GET https://api.verifik.co/v2/bo/company
 ```
 
-- Query params: `documentNumber`, `documentType`
+- クエリパラメータ: `documentNumber`、`documentType`

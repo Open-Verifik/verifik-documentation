@@ -1,13 +1,13 @@
-# Validate an App Registration Email Validation
+# アプリ登録のメール検証を確認する
 
-> Validate an OTP sent to a user's email address during the app registration process
+> アプリ登録中にユーザーのメールアドレスへ送信された OTP を検証します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/validate-an-app-registration-email-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/email-validations/{id}`
 
-This endpoint validates a one-time password (OTP) sent to a user's email address during the onboarding (app registration) process. It ensures the user-provided OTP is correct and updates the verification status accordingly. This route is specifically designed for users who are in the middle of an app registration flow.
+このエンドポイントは、オンボーディング（アプリ登録）中にユーザーのメールアドレスへ送信されたワンタイムパスワード（OTP）を検証します。入力された OTP が正しいことを確認し、検証ステータスを更新します。このルートは、アプリ登録フローの途中にいるユーザー専用です。
 
 ### Headers
 
@@ -20,14 +20,14 @@ This endpoint validates a one-time password (OTP) sent to a user's email address
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the Email Validation you want to validate. This is the _id returned when creating the email validation |
+| `id` | `string` | Yes | — | 確認するメール検証の一意の識別子。メール検証の作成時に返される _id です |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `email` | `string` | Yes | — | The email address that was used to create the email validation. Spaces will be automatically removed and converted to lowercase Example: `user@example.com`. |
-| `otp` | `number` | Yes | — | The one-time password (OTP) that was sent to the user's email address Example: `123456`. |
+| `email` | `string` | Yes | — | メール検証の作成時に使用したメールアドレス。スペースは自動的に削除され、小文字に変換されます Example: `user@example.com`. |
+| `otp` | `number` | Yes | — | ユーザーのメールアドレスに送信されたワンタイムパスワード（OTP） Example: `123456`. |
 
 ### Example Path Parameters
 
@@ -99,25 +99,25 @@ This endpoint validates a one-time password (OTP) sent to a user's email address
 ```
 
 > **WARNING**
-The JWT Token you should use when validating `Onboarding Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`Onboarding Email Validations` の検証に使用する JWT トークンは、`App Registration` の作成時に発行されます。このリクエストの認証には、[アプリ登録](/verifik-ja/resources/app-registrations/create-an-app-registration)の作成時に返されたトークンを使用する必要があります。
 
-### Notes
+### 注意事項
 
-- **Onboarding Flow**: This endpoint is specifically designed for users in the app registration process, where email validation is part of the onboarding journey.
-- **OTP Expiration**: OTPs have a limited lifespan (typically 10 minutes) and will expire after the predefined time. Expired OTPs cannot be validated.
-- **Status Updates**: Successful validation automatically updates the email validation status to "validated" and may trigger additional onboarding steps.
-- **Webhook Events**: Validation events trigger webhook notifications for tracking and integration purposes.
-- **App Registration Linking**: When validated through this endpoint, the email validation is automatically linked to the user's app registration record.
-- **Email Formatting**: Email addresses are automatically converted to lowercase and have spaces removed during processing.
-- **Demo Mode**: If the project is in demo mode, special demo OTPs may be accepted for testing purposes.
+- **オンボーディングフロー**: このエンドポイントは、メール検証がオンボーディングの一部となるアプリ登録中のユーザー専用です。
+- **OTP の有効期限**: OTP には有効期限があり（通常 10 分）、所定の時間を過ぎると失効します。失効した OTP は検証できません。
+- **ステータスの更新**: 検証に成功すると、メール検証のステータスが自動的に "validated" に更新され、追加のオンボーディングステップが開始される場合があります。
+- **Webhook イベント**: 検証イベントが発生すると、追跡や連携のための Webhook 通知が送信されます。
+- **アプリ登録との紐付け**: このエンドポイントで検証すると、メール検証はユーザーのアプリ登録レコードに自動的に紐付けられます。
+- **メールの書式**: 処理時に、メールアドレスは自動的に小文字に変換され、スペースが削除されます。
+- **デモモード**: プロジェクトがデモモードの場合、テスト用の特別なデモ OTP が受け付けられることがあります。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
-- Body params: `email`, `otp`
+- パスパラメータ: `id`
+- 本文パラメータ: `email`、`otp`

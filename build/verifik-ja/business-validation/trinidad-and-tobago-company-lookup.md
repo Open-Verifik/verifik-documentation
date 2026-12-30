@@ -148,4 +148,4 @@ bearer トークンがない、または拒否された場合は 401。
 GET https://api.verifik.co/v2/tt/company
 ```
 
-- Query params: `documentNumber`, `documentType`
+- クエリパラメータ: `documentNumber`、`documentType`

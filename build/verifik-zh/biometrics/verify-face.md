@@ -1,16 +1,16 @@
-# Verify Face (1:1 vs enrolled person)
+# 核验人脸（与已注册人员 1:1 比对）
 
-> Match probe face images against a specific enrolled person by ID
+> 按 ID 将探测人脸图像与特定的已注册人员进行匹配
 > Canonical docs: https://docs.verifik.co/verifik-zh/biometrics/verify-face/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/verify`
 
-Verify that one or more probe face images match a specific enrolled person by MongoDB _id, returning the enrolled profile and similarity score when min_score is met.
+验证一张或多张探测人脸图像是否与通过 MongoDB _id 指定的已注册人员匹配，达到 min_score 时返回已注册的资料和相似度分数。
 
-- 1:1 Against Enrolled Person ID
-- Optional Collection Scope
+- 与已注册人员 ID 进行 1:1 比对
+- 可选的集合范围
 
 ### Headers
 
@@ -23,11 +23,11 @@ Verify that one or more probe face images match a specific enrolled person by Mo
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | MongoDB `_id` of the enrolled person to verify against. Example: `68defec6a9a7b4933d5652f3`. |
-| `images` | `string[]` | Yes | — | Raw base64 face images of the subject. |
-| `min_score` | `number` | Yes | — | Match threshold (`0.5`–`1.0`). Example: `0.75`. |
-| `search_mode` | `string` | Yes | — | Engine mode (`FAST` or `ACCURATE`). Values: `FAST`, `ACCURATE`. |
-| `collection_id` | `string` | No | — | Optional collection scope when the person belongs to multiple collections. |
+| `id` | `string` | Yes | — | 要验证的已注册人员的 MongoDB `_id`。 Example: `68defec6a9a7b4933d5652f3`. |
+| `images` | `string[]` | Yes | — | 对象的原始 base64 人脸图像。 |
+| `min_score` | `number` | Yes | — | 匹配阈值（`0.5`–`1.0`）。 Example: `0.75`. |
+| `search_mode` | `string` | Yes | — | 引擎模式（`FAST` 或 `ACCURATE`）。 Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | 当人员属于多个集合时，可选的集合范围。 |
 
 ### Example Request Body
 
@@ -47,7 +47,7 @@ Verify that one or more probe face images match a specific enrolled person by Mo
 
 #### 200 OK
 
-Verified enrolled person profile and similarity score.
+已验证的注册人员资料和相似度分数。
 
 ```json
 {
@@ -93,18 +93,18 @@ Verified enrolled person profile and similarity score.
 }
 ```
 
-## Notes
+## 说明
 
-- Unlike [Face Search (1:N)](/verifik-zh/biometrics/search), use this when you already know which enrolled person `id` to test against.
-- For comparing two arbitrary image sets without an enrolled `id`, use [Face Comparison](/verifik-zh/biometrics/compare).
+- 与[人脸搜索（1:N）](/verifik-zh/biometrics/search)不同，当您已知道要比对的已注册人员 `id` 时，请使用此接口。
+- 如需在没有已注册 `id` 的情况下比对任意两组图像，请使用[人脸比对](/verifik-zh/biometrics/compare)。
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/verify
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `id`, `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Optional: `collection_id`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`id`、`images`、`min_score`（`0.5`–`1.0`）、`search_mode`。可选：`collection_id`。

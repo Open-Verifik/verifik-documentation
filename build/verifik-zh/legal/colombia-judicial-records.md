@@ -77,4 +77,4 @@
 GET https://api.verifik.co/v2/co/rama/juzgado/expedientes
 ```
 
-- Query params: `documentType`, `documentNumber`, `city`
+- 查询参数：`documentType`、`documentNumber`、`city`

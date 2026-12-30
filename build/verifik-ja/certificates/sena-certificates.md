@@ -111,4 +111,4 @@ GET のみ。クエリパラメータを使用。
 GET https://api.verifik.co/v2/co/sena/certificados
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

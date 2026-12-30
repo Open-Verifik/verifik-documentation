@@ -1,13 +1,13 @@
-# UK OFSI Consolidated Sanctions List
+# Liste consolidée des sanctions de l'OFSI (Royaume-Uni)
 
-> Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FCDO Consolidated List for post-Brexit SAMLA sanctions compliance.
+> Effectuez des recherches dans la liste consolidée de l'Office of Financial Sanctions Implementation (OFSI) et du FCDO britanniques, pour la conformité aux sanctions SAMLA après le Brexit.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/uk-ofsi-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ofsi`
 
-Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FCDO Consolidated List for post-Brexit SAMLA sanctions compliance.
+Effectuez des recherches dans la liste consolidée de l'Office of Financial Sanctions Implementation (OFSI) et du FCDO britanniques, pour la conformité aux sanctions SAMLA après le Brexit.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FC
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Subject or corporate name (e.g. ROMAN ABRAMOVICH). Example: `ROMAN ARKADYEVICH ABRAMOVICH`. |
-| `documentNumber` | `string` | Conditional | — | Passport, national ID, or company registration number. |
-| `documentType` | `string` | No | — | Document type (e.g., PAS, CC). |
+| `fullName` | `string` | Conditional | — | Nom de la personne ou de l'entreprise (par ex. ROMAN ABRAMOVICH). Example: `ROMAN ARKADYEVICH ABRAMOVICH`. |
+| `documentNumber` | `string` | Conditional | — | Numéro de passeport, de pièce d'identité nationale ou d'immatriculation de l'entreprise. |
+| `documentType` | `string` | No | — | Type de document (par ex. PAS, CC). |
 
 ### Example Query
 
@@ -96,37 +96,37 @@ Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FC
 }
 ```
 
-The **Office of Financial Sanctions Implementation (OFSI)**, part of **HM Treasury**, is the statutory body responsible for implementing and enforcing financial sanctions in the United Kingdom under the **Sanctions and Anti-Money Laundering Act 2018 (SAMLA)**.
+L'**Office of Financial Sanctions Implementation (OFSI)**, rattaché à **HM Treasury**, est l'organisme légalement chargé de mettre en œuvre et de faire respecter les sanctions financières au Royaume-Uni au titre du **Sanctions and Anti-Money Laundering Act 2018 (SAMLA)**.
 
-UK financial sanctions apply to all persons within the territory and territorial sea of the UK, and to all UK persons (UK nationals and entities incorporated in the UK) wherever they are in the world. Breaches of financial sanctions are serious criminal offenses punishable by up to seven years' imprisonment and civil monetary penalties up to £1 million or 50% of the value of the breach.
-
----
-
-## Targeted UK Sanctions Regimes
-
-The OFSI Consolidated List encompasses over 8,900 individuals, corporations, ships, and aircraft designated under distinct geopolitical and thematic regimes:
-
-- **Geographic Regimes:** Russia, Belarus, Iran, North Korea (DPRK), Syria, Venezuela, Myanmar.
-- **Thematic Regimes:** Global Anti-Corruption, Global Human Rights (*Magnitsky-style*), Counter-Terrorism, Cyber, Chemical Weapons, and Disinformation.
+Les sanctions financières britanniques s'appliquent à toute personne présente sur le territoire et dans la mer territoriale du Royaume-Uni, ainsi qu'à toutes les personnes britanniques (ressortissants et entités constituées au Royaume-Uni), où qu'elles se trouvent dans le monde. Leur violation est une infraction pénale grave, passible d'une peine pouvant aller jusqu'à sept ans d'emprisonnement et de sanctions pécuniaires civiles pouvant atteindre £1 million ou 50% de la valeur de l'infraction.
 
 ---
 
-## API Reference
+## Régimes de sanctions britanniques couverts
 
-### Use Cases
+La liste consolidée de l'OFSI compte plus de 8 900 personnes, sociétés, navires et aéronefs désignés au titre de différents régimes géopolitiques et thématiques :
 
-- **UK & Sterling Financial Transactions:** Ensure payments, loans, and escrow deposits in GBP or through UK clearinghouses do not touch designated persons.
-- **Corporate & Wealth Advisory:** Screen beneficial owners and trust beneficiaries to comply with the UK's trust services prohibitions.
-- **Maritime & Aviation Insurance:** Prevent underwriting of vessels and aircraft identified on the OFSI designated list.
+- **Régimes géographiques :** Russie, Biélorussie, Iran, Corée du Nord (RPDC), Syrie, Venezuela, Myanmar.
+- **Régimes thématiques :** lutte mondiale contre la corruption, droits de l'homme (*type Magnitsky*), antiterrorisme, cybercriminalité, armes chimiques et désinformation.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Expected Result |
+### Cas d'usage
+
+- **Transactions financières au Royaume-Uni et en livres sterling :** assurez-vous que les paiements, prêts et dépôts sous séquestre en GBP ou transitant par des chambres de compensation britanniques ne concernent aucune personne désignée.
+- **Conseil aux entreprises et en patrimoine :** contrôlez les bénéficiaires effectifs et les bénéficiaires de trusts pour respecter les interdictions britanniques sur les services fiduciaires.
+- **Assurance maritime et aérienne :** évitez d'assurer des navires et aéronefs figurant sur la liste des désignations de l'OFSI.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Résultat attendu |
 | :--- | :--- |
-| `ROMAN ABRAMOVICH` | Designated subject match (`foundInOFSI: true`, Asset Freeze & Director Disqualification). |
-| `DAVID WILLIAMS` | Clean record (`foundInOFSI: false`). |
+| `ROMAN ABRAMOVICH` | Correspondance avec une personne désignée (`foundInOFSI: true`, gel des avoirs et interdiction d'exercer comme administrateur). |
+| `DAVID WILLIAMS` | Aucune correspondance (`foundInOFSI: false`). |
 
 Référence Markdown en texte brut
 
@@ -136,4 +136,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ofsi
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`

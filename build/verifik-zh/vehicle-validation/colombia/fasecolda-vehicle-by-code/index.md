@@ -144,4 +144,4 @@
 GET https://api.verifik.co/v2/co/fasecolda/values-by-code
 ```
 
-- Query params: `codeFasecolda`
+- 查询参数：`codeFasecolda`

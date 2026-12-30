@@ -1,13 +1,13 @@
-# Global - Phone Basic
+# Global - Dados básicos do telefone
 
-> Line details for a phone number worldwide via GET or POST /v2/look-ups/phone-basic: carrier, line type, activity and porting signals. Fixed price per successful lookup.
+> Dados da linha de um número de telefone em qualquer país via GET ou POST /v2/look-ups/phone-basic: operadora, tipo de linha, atividade e sinais de portabilidade. Preço fixo por consulta bem-sucedida.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity/phone-basic/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/look-ups/phone-basic`
 
-The Phone Basic service returns line details for a worldwide mobile or landline number: current and original carrier, line type, SIM type, whether the line is active, and porting signals. It does not return the owner name, gender, addresses or online presence. Send countryCode (numeric calling code) and phone (national number, no count…
+O serviço Phone Basic retorna os dados da linha de um número móvel ou fixo de qualquer país: operadora atual e original, tipo de linha, tipo de SIM, se a linha está ativa e sinais de portabilidade. Ele não retorna nome do titular, gênero, endereços nem presença online. Envie countryCode (código numérico do país) e phone (número nacional, sem código…
 
 ### Headers
 
@@ -20,8 +20,8 @@ The Phone Basic service returns line details for a worldwide mobile or landline 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `countryCode` | `string` | Yes | — | Numeric calling code, not ISO2. Example: 57 for Colombia, 1 for the United States. |
-| `phone` | `string` | Yes | — | National number of the line to look up, without the country prefix, spaces, or punctuation. Example: `3006094511`. |
+| `countryCode` | `string` | Yes | — | Código de discagem numérico, não ISO2. Exemplo: 57 para a Colômbia, 1 para os Estados Unidos. |
+| `phone` | `string` | Yes | — | Número nacional da linha a consultar, sem o código do país, espaços ou pontuação. Example: `3006094511`. |
 
 ### Example Query
 
@@ -97,32 +97,32 @@ The Phone Basic service returns line details for a worldwide mobile or landline 
 }
 ```
 
-## API Reference
+## Referência da API
 
-#### Pricing
+#### Preços
 
-**Fixed price per successful lookup** — the same price as the **Line details** component of [Phone Lookup](/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
+**Preço fixo por consulta bem-sucedida** — o mesmo do componente **Dados da linha** do [Phone Lookup](/verifik-pt/identity/phone-lookup). Use este endpoint quando precisar apenas desses dados e quiser um custo previsível por chamada. Um **404** (nada encontrado) nunca é cobrado.
 
-[Phone Lookup](/identity/phone-lookup) (`/v2/look-ups/phone`) returns identity, line details and online presence together with **dynamic pricing** (you pay for each component returned). The single-component endpoints are:
+A [consulta de telefone](/verifik-pt/identity/phone-lookup) (`/v2/look-ups/phone`) retorna identidade, detalhes da linha e presença online juntos, com **preço dinâmico** (você paga por cada componente retornado). Os endpoints de componente único são:
 
-| Endpoint | Returns | Price |
+| Endpoint | Retorna | Preço |
 | --- | --- | --- |
-| [`/v2/look-ups/id-enrichment`](/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
-| [`/v2/look-ups/phone-basic`](/identity/phone-basic) | Line details: carrier, line type, activity, porting | Fixed |
-| [`/v2/look-ups/phone-social`](/identity/phone-social) | Online presence: registered online services | Fixed |
-| [`/v2/look-ups/phone`](/identity/phone-lookup) | All of the above when available | Dynamic (sum of components returned) |
+| [`/v2/look-ups/id-enrichment`](/verifik-pt/identity/phone-identity-enrichment) | Identidade do titular: `name`, `gender`, `addresses` | Fixo |
+| [`/v2/look-ups/phone-basic`](/verifik-pt/identity/phone-basic) | Detalhes da linha: operadora, tipo, atividade, portabilidade | Fixo |
+| [`/v2/look-ups/phone-social`](/verifik-pt/identity/phone-social) | Presença on-line: serviços on-line cadastrados | Fixo |
+| [`/v2/look-ups/phone`](/verifik-pt/identity/phone-lookup) | Todos os anteriores, quando disponíveis | Dinâmico (soma dos componentes retornados) |
 
-Per-plan prices are listed on your dashboard pricing page.
+Os preços por plano estão na página de preços do seu painel.
 
-### Notes
+### Notas
 
-- **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
-- `countryCode` is the **numeric calling code** (for example `57`), not an ISO2 country code such as `CO`.
-- Send `phone` as the **national number only** — do not prefix the country code again.
-- `lineDetails` fields may be `null` when unknown for that number. `about` repeats the carrier name for compatibility with Phone Lookup.
-- **Fixed price** per successful lookup. A **404** means nothing was found and is **never charged**.
-- The request answers within 55 seconds. A slow lookup returns **409** with `Endpoint timed out, try again later.` and is not charged.
-- This endpoint does **not** prove the caller owns the handset. For OTP verification, use [Phone Validations](/resources/phone-validations).
+- **GET** e **POST** são aceitos. O POST aceita os mesmos campos em um corpo JSON.
+- `countryCode` é o **código de discagem numérico** (por exemplo `57`), não um código de país ISO2 como `CO`.
+- Envie `phone` **apenas como número nacional**: não repita o código do país.
+- Os campos de `lineDetails` podem ser `null` quando desconhecidos para o número. `about` repete o nome da operadora para compatibilidade com o Phone Lookup.
+- **Preço fixo** por consulta bem-sucedida. Um **404** significa que nada foi encontrado e **nunca é cobrado**.
+- A requisição responde em até 55 segundos. Uma consulta lenta retorna **409** com `Endpoint timed out, try again later.` e não é cobrada.
+- Este endpoint **não** prova que quem chama é dono do aparelho. Para verificação por OTP, use as [validações de telefone](/verifik-pt/resources/phone-validations).
 
 Referência Markdown em texto simples
 
@@ -132,4 +132,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/look-ups/phone-basic
 ```
 
-- Query params: `countryCode`, `phone`
+- Parâmetros de consulta: `countryCode`, `phone`

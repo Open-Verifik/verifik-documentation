@@ -49,4 +49,4 @@
 GET https://api.verifik.co/v2/co/company/dian/invoicer
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

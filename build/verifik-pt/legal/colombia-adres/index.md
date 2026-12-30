@@ -1,13 +1,13 @@
-# Colombia — ADRES (BDUA affiliation)
+# Colômbia — ADRES (filiação BDUA)
 
-> Query Colombian ADRES / BDUA health affiliation status via GET /v2/co/adres.
+> Consulte a situação de filiação à saúde ADRES / BDUA na Colômbia via GET /v2/co/adres.
 > Canonical docs: https://docs.verifik.co/verifik-pt/legal/colombia-adres/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/adres`
 
-This endpoint is GET-only (query parameters).
+Este endpoint aceita somente GET (parâmetros de consulta).
 
 ### Headers
 
@@ -20,8 +20,8 @@ This endpoint is GET-only (query parameters).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, PA, PE, PEP, PPT. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | Um dos valores CC, CE, PA, PE, PEP, PPT. |
+| `documentNumber` | `string` | Yes | — | Número do documento sem espaços ou pontuação. Example: `123456789`. |
 
 ### Example Query
 
@@ -86,22 +86,22 @@ This endpoint is GET-only (query parameters).
 }
 ```
 
-Verifik queries **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** affiliation status using **`documentType`** and **`documentNumber`**.
+A Verifik consulta a situação de filiação **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** usando **`documentType`** e **`documentNumber`**.
 
-Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
+Use este endpoint quando precisar de **filiação à EPS**, **regime** e **situação** da ADRES/BDUA. Ele **não** é o mesmo que [`GET /v2/co/afiliaciones`](/verifik-pt/legal/verify-colombian-affiliations), que retorna um conjunto mais amplo de seguridade social do RUAF/SISPRO (EPS, ARL, pensão, cajas, cesantías) e exige a **`date`** de emissão do documento.
 
-## What this API returns
+## O que esta API retorna
 
-- **Identity** fields when present (`firstName`, `lastName`, `fullName`, `arrayName`, document type/number)
-- **Location** (`department`, `municipality`) when returned by the source
-- **`affiliations`** — array of affiliation rows with `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
-- A **signed** Verifik response
+- Campos de **identidade**, quando presentes (`firstName`, `lastName`, `fullName`, `arrayName`, tipo e número do documento)
+- **Localização** (`department`, `municipality`) quando retornada pela fonte
+- **`affiliations`** — array de linhas de filiação com `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
+- Uma resposta **assinada** da Verifik
 
-## Notes
+## Notas
 
-- **`affiliations`** may be empty or contain inactive historical rows depending on the source.
-- Treat responses as **sensitive personal / health data**; comply with Colombian privacy rules.
-- For the multi-block RUAF/SISPRO product (EPS + ARL + pension + …), use [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations) instead.
+- **`affiliations`** pode estar vazio ou conter linhas históricas inativas, dependendo da fonte.
+- Trate as respostas como **dados pessoais / de saúde sensíveis**; cumpra as normas colombianas de privacidade.
+- Para o produto RUAF/SISPRO com vários blocos (EPS + ARL + pensão + …), use [`GET /v2/co/afiliaciones`](/verifik-pt/legal/verify-colombian-affiliations).
 
 Referência Markdown em texto simples
 
@@ -111,4 +111,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/adres
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

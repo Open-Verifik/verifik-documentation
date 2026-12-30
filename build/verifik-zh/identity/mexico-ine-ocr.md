@@ -108,16 +108,16 @@ Submit front (and optional back) images. Verifik runs OCR, then the INE nominal 
 
 按标识符验证选举状态请使用 **[墨西哥 — INE 验证](/verifik-zh/identity/mexico-ine)**（`v2/mx/ine`）。CURP 请使用 **[墨西哥公民（CURP）](/verifik-zh/identity/mexico)**（`v2/mx/curp`）。
 
-## API reference
+## API 参考
 
-### Notes
+### 备注
 
 - `front` is required; `back` is optional but recommended for CIC, OCR, citizen identifier, and MRZ fields.
 - Images may be public URLs or base64 (with or without `data:` prefix). Supported formats: JPG, JPEG, PNG, GIF, PDF.
-- Identifiers sent to the INE nominal list validation use these formats: `cic` and `citizen_identifier` are 9 digits, `ocr` is 13 digits, `elector_key` is 18 alphanumeric uppercase characters, and `emission_number` is 1–2 digits. Invalid formats are rejected before any charge.
-- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
-- Billed as **`mexico_api_ine_ocr`** once for the combined Verifik OCR and INE nominal list validation, and only on a successful **200** (including a negative electoral verdict). **4xx** and **5xx** responses are not charged.
-- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
+- 发送至 INE 选民名册验证的标识符格式如下：`cic` 和 `citizen_identifier` 为 9 位数字，`ocr` 为 13 位数字，`elector_key` 为 18 位大写字母数字字符，`emission_number` 为 1–2 位数字。格式无效的请求会在计费前被拒绝。
+- INE 选民名册验证可能需要约 50 秒。请将客户端请求超时设置为至少 60 秒。
+- Verifik OCR 与 INE 选民名册验证合并按 **`mexico_api_ine_ocr`** 计费一次，且仅在成功返回 **200** 时计费（包括否定的选民判定结果）。**4xx** 和 **5xx** 响应不计费。
+- 如果查询无法及时完成或服务暂时不可用，API 会返回可重试的 **409**，消息为 `Endpoint timed out, try again later.` 稍后重试是安全的，不会重复计费。
 - Sandbox: any valid `front` string returns a fixture; a `front` value containing `404` returns **404**.
 - Related: [Mexico — INE Validation](/verifik-zh/identity/mexico-ine), [Mexican Citizen (CURP)](/verifik-zh/identity/mexico).
 
@@ -129,4 +129,4 @@ Submit front (and optional back) images. Verifik runs OCR, then the INE nominal 
 POST https://api.verifik.co/v2/mx/ine/ocr
 ```
 
-- Body params: `front`, `back`
+- 请求体参数：`front`、`back`

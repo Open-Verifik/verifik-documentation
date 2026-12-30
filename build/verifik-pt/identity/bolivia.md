@@ -124,4 +124,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/bo/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `dateOfBirth`

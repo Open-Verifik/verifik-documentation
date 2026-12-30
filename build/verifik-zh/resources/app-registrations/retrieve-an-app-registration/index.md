@@ -1,13 +1,13 @@
-# Get App Registration
+# 获取应用注册
 
-> Retrieve a specific app registration by ID
+> 按 ID 获取特定应用注册
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/app-registrations/retrieve-an-app-registration/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-registrations/{id}`
 
-Retrieve detailed information about a specific app registration by its ID. You can populate related objects like validations, project, and project flow.
+按 ID 获取特定应用注册的详细信息。您可以填充验证、项目和项目流程等相关对象。
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve detailed information about a specific app registration by its ID. You c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the app registration |
+| `id` | `string` | Yes | — | 应用注册的唯一标识符 |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `array` | No | — | Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person, face, documentFace, compareFaceVerification, cryptoValidation, formSubmittion, signature, accessControlLog |
+| `populates[]` | `array` | No | — | 填充关联对象。可用值：project、projectFlow、emailValidation、phoneValidation、biometricValidation、documentValidation、informationValidation、person、face、documentFace、compareFaceVerification、cryptoValidation、formSubmittion、signature、accessControlLog |
 
 ### Example Path Parameters
 
@@ -114,31 +114,31 @@ Retrieve detailed information about a specific app registration by its ID. You c
 }
 ```
 
-### Reading face-comparison scores (SmartEnroll)
+### 解读人脸比对分数（SmartEnroll）
 
-There is **no** public `GET /v2/face-verifications/:id` (or similar) to load a FaceVerification by id alone. After a hosted face compare, the score lives on the linked `FaceVerification` document referenced by `compareFaceVerification` on the app registration.
+**没有**公开的 `GET /v2/face-verifications/:id`（或类似接口）可仅凭 id 加载 FaceVerification。托管人脸比对完成后，分数保存在应用注册中 `compareFaceVerification` 所引用的关联 `FaceVerification` 文档中。
 
 ```
 GET https://api.verifik.co/v2/app-registrations/{id}?populates[]=compareFaceVerification
 ```
 
-The populated object includes fields such as `result.score`, `result.passed`, `result.compare_min_score`, and `comparedAt`. FaceVerification records use a TTL of about **90 days** in production (shorter in development); after expiry the populate may be empty even if the app registration remains.
+填充后的对象包含 `result.score`、`result.passed`、`result.compare_min_score` 和 `comparedAt` 等字段。FaceVerification 记录在生产环境中的 TTL 约为 **90 天**（开发环境更短）；过期后，即使应用注册仍存在，填充结果也可能为空。
 
-### Notes
+### 说明
 
-- **Populates**: Use `populates[]` query parameter to include related objects in the response. This reduces the need for additional API calls.
-- **No continuation URL**: This response does not include a hosted resume `link`. Use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) when the user needs to continue SmartEnroll.
-- **Token Access**: When using an app registration token, you can access your own registration by using the `/me` endpoint or by omitting the ID.
-- **Status Values**: Status can be `STARTED`, `ONGOING`, `COMPLETED`, `COMPLETED_WITHOUT_KYC`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, or `EXPIRED`.
-- **Related Objects**: Populated objects include full details instead of just identifier references.
+- **Populates**：使用 `populates[]` 查询参数在响应中包含相关对象，从而减少额外的 API 调用。
+- **不含续办 URL**：此响应不包含托管恢复 `link`。当用户需要继续 SmartEnroll 时，请使用[重新发送应用注册链接](/verifik-zh/resources/app-registrations/resend-an-app-registration-link)。
+- **令牌访问**：使用应用注册令牌时，您可以通过 `/me` 接口或省略 ID 来访问自己的注册。
+- **状态值**：状态可以是 `STARTED`、`ONGOING`、`COMPLETED`、`COMPLETED_WITHOUT_KYC`、`FAILED`、`NEEDS_MANUAL_VERIFICATION` 或 `EXPIRED`。
+- **关联对象**：展开的对象包含完整详情，而不只是标识符引用。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/app-registrations/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- 路径参数：`id`
+- 查询参数：`populates[]`

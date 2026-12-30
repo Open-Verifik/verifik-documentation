@@ -1,13 +1,13 @@
-# Retrieve Retention Policy
+# 获取保留策略
 
-> Resolve the active effective data retention policy for an account or project
+> 解析账户或项目当前实际生效的数据保留策略
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/data-retention/retrieve-data-retention-policy/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/data-retention/policy`
 
-Resolves the hierarchical data retention policy for the authenticated client, with optional project and project flow overrides.
+解析已认证客户端的分层数据保留策略，可选择应用项目和项目流程级的覆盖设置。
 
 ### Headers
 
@@ -20,8 +20,8 @@ Resolves the hierarchical data retention policy for the authenticated client, wi
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `projectId` | `string` | No | — | Optional project ID to resolve project-specific retention overrides Example: `6266193db77ccc8111730c90`. |
-| `projectFlowId` | `string` | No | — | Optional project flow ID to resolve flow-specific retention overrides |
+| `projectId` | `string` | No | — | 用于解析项目级保留覆盖设置的项目 ID（可选） Example: `6266193db77ccc8111730c90`. |
+| `projectFlowId` | `string` | No | — | 用于解析流程级保留覆盖设置的项目流程 ID（可选） |
 
 ### Example Query
 
@@ -74,10 +74,10 @@ Resolves the hierarchical data retention policy for the authenticated client, wi
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/data-retention/policy
 ```
 
-- Query params: `projectId`, `projectFlowId`
+- 查询参数：`projectId`、`projectFlowId`

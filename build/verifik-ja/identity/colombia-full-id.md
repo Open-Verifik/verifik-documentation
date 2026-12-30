@@ -95,4 +95,4 @@ documentType=CC、documentNumber、発行日 date（DD/MM/YYYY）。同じ項目
 GET https://api.verifik.co/v2/co/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- クエリパラメータ: `documentType`、`documentNumber`、`date`

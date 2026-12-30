@@ -155,4 +155,4 @@
 GET https://api.verifik.co/v2/interpol
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- クエリパラメータ: `documentType`、`documentNumber`、`fullName`

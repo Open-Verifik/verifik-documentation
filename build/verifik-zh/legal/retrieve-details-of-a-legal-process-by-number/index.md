@@ -73,4 +73,4 @@
 GET https://api.verifik.co/v2/co/rama/proceso
 ```
 
-- Query params: `processNumber`
+- 查询参数：`processNumber`

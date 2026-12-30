@@ -222,4 +222,4 @@
 GET https://api.verifik.co/v2/world/pep
 ```
 
-- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`, `country`
+- 查询参数：`documentNumber`、`fullName`、`documentType`、`includeFormer`、`country`

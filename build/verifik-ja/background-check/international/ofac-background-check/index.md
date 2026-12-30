@@ -169,4 +169,4 @@ documentType と documentNumber、または fullName を用いて、米国財務
 GET https://api.verifik.co/v2/ofac
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- クエリパラメータ: `documentType`、`documentNumber`、`fullName`

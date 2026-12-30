@@ -1,13 +1,13 @@
-# Update Account Retention Policy
+# Mettre à jour la politique de conservation du compte
 
-> Configure default data retention and storage modes across your entire Verifik account
+> Configurer les modes de conservation et de stockage par défaut des données pour l'ensemble de votre compte Verifik
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/data-retention/update-client-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/client-settings/data`
 
-Updates the account-wide Data Retention Policy on ClientSettings.data. All projects and project flows inherit these settings unless explicitly overridden.
+Met à jour la politique de conservation des données de tout le compte dans ClientSettings.data. Tous les projets et flux de projet héritent de ces paramètres, sauf s'ils sont explicitement remplacés.
 
 ### Headers
 
@@ -20,10 +20,10 @@ Updates the account-wide Data Retention Policy on ClientSettings.data. All proje
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | `storage` | Default storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled |
+| `mode` | `string` | No | `storage` | Mode de stockage par défaut (store, ephemeral, none) |
+| `types` | `object` | No | — | Paramètres détaillés pour documentImages, faceImages, ocrExtraction et documentLiveness |
+| `webhookHoldHours` | `number` | No | — | Durée de conservation pour les webhooks (24 à 72 heures) |
+| `allowManualDelete` | `boolean` | No | — | Indique si les routes d'effacement manuel sont activées |
 
 ### Sample Responses
 
@@ -74,4 +74,4 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/client-settings/data
 ```
 
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- Paramètres du corps : `mode`, `types`, `webhookHoldHours`, `allowManualDelete`

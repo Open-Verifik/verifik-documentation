@@ -1,13 +1,13 @@
-# Chile — Politically Exposed Persons (PEP / Ley 19.913 & UAF)
+# チリ — 重要な公的地位を有する者（PEP / Ley 19.913・UAF）
 
-> Screen Chilean citizens (RUT) and full names against official PEP registries under Ley N° 19.913, Circular UAF N° 49/2012, and senior public officials registries with 2-year post-mandate lookback.
+> Ley N° 19.913、Circular UAF N° 49/2012、および高級公務員の登録簿に基づく公式の PEP 登録簿で、チリ国民（RUT）と氏名を照合します。退任後 2 年間の遡及期間が適用されます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/chile-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/cl/politically-exposed-persons`
 
-Screen Chilean citizens (RUT) and full names against official PEP registries under Ley N° 19.913, Circular UAF N° 49/2012, and senior public officials registries with 2-year post-mandate lookback.
+Ley N° 19.913、Circular UAF N° 49/2012、および高級公務員の登録簿に基づく公式の PEP 登録簿で、チリ国民（RUT）と氏名を照合します。退任後 2 年間の遡及期間が適用されます。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Chilean citizens (RUT) and full names against official PEP registries und
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `rut` | `string` | Conditional | — | Chilean RUT number (e.g. 16152235-6 or 7012456-8). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for rut. Example: `16152235-6`. |
-| `documentType` | `string` | No | — | Document type: RUT (default). |
-| `fullName` | `string` | Conditional | — | Full legal name of the person to screen. Required if RUT is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to true. |
+| `rut` | `string` | Conditional | — | チリの RUT 番号（例: 16152235-6 または 7012456-8）。fullName を省略する場合は必須です。 |
+| `documentNumber` | `string` | Conditional | — | rut のエイリアス。 Example: `16152235-6`. |
+| `documentType` | `string` | No | — | 書類の種類: RUT（デフォルト）。 |
+| `fullName` | `string` | Conditional | — | 照合する人物の正式な氏名。RUT を省略する場合は必須です。 |
+| `includeFormer` | `boolean` | No | `s` | 法定の 2 年間の遡及期間内にある元 PEP（*ex-PEP*）を含めます。デフォルトは true です。 |
 
 ### Example Query
 
@@ -115,28 +115,28 @@ Screen Chilean citizens (RUT) and full names against official PEP registries und
 }
 ```
 
-Screen Chilean citizens by **RUT (`documentNumber` or `rut`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering and terrorism financing prevention (AML/CFT) under:
+マネーロンダリング・テロ資金供与対策（AML/CFT）のため、**RUT（`documentNumber` または `rut`）** または**正式な氏名（`fullName`）** で、チリ国民を重要な公的地位を有する者（PEP）の統合公式登録簿と照合します。根拠となる規定は次のとおりです。
 
 - **Ley N° 19.913** (*Crea la Unidad de Análisis Financiero y modifica diversas disposiciones en materia de lavado y blanqueo de activos*)
 - **Circular UAF N° 49/2012** (Instrucciones sobre Personas Expuestas Políticamente)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public office).
+- 必須の**退任後 2 年間の遡及期間**（公職退任後の *período de carencia*）。
 
 ---
 
-## API Reference
+## API リファレンス
 
-### Notes
+### 注意事項
 
-- Regulatory screening for financial institutions, fintechs, stock brokers, and reporting entities regulated by UAF Chile.
-- When `includeFormer=true`, former public officials who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test RUTs include `16152235-6` (President), `7012456-8` (Minister of Finance), and `18945612-3` (Clean / Non-PEP).
+- 金融機関、フィンテック、証券会社、および UAF Chile の規制を受ける報告義務者向けの規制対応スクリーニング。
+- `includeFormer=true` の場合、過去 2 年以内に退任した元公職者は `isFormerPep: true` および `isPep: true` として返されます。
+- サンドボックスモードのテスト用 RUT には、`16152235-6`（大統領）、`7012456-8`（財務大臣）、`18945612-3`（該当なし／非 PEP）があります。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/cl/politically-exposed-persons
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- クエリパラメータ: `rut`、`documentNumber`、`documentType`、`fullName`、`includeFormer`

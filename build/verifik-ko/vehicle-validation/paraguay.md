@@ -106,4 +106,4 @@ plate(번호판)로 파라과이 차량을 조회합니다. 차량·소유자 �
 GET https://api.verifik.co/v2/py/vehicle
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

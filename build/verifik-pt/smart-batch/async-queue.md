@@ -35,7 +35,7 @@ https://async.verifik.co
 
 Acrescente o **mesmo path de catálogo** documentado para o feature. Exemplos:
 
-| Feature | Path |
+| Recurso | Caminho |
 | --- | --- |
 | Cédula colombiana | `/v2/co/cedula` |
 | Afiliações colombianas (SISPRO) | `/v2/co/afiliaciones` |
@@ -54,7 +54,7 @@ Adicione `type=queue` à mesma query (GET) ou body (POST) que você já envia.
 
 `type` deve ser omitido, `sync` ou `queue`. Qualquer outro valor é erro de validação.
 
-## Request
+## Requisição
 
 ### Cédula colombiana
 
@@ -207,7 +207,7 @@ print(response.status_code, response.json())
 
 Em endpoints POST, envie `type` no JSON junto com os demais campos. Não o grave como campo de entrada: o serviço remove `type` antes de salvar `inputData`.
 
-## Response
+## Resposta
 
 `202`
 
@@ -234,9 +234,9 @@ Em endpoints POST, envie `type` no JSON junto com os demais campos. Não o grave
 3. Um worker reivindica a linha, chama a URL do feature e acrescenta uma tentativa.
 4. Quando a linha ou o lote é terminal, o Node faz POST no webhook da configuração e envia e-mails se você os configurou.
 
-Queue keys:
+Chaves da fila:
 
-| Feature | Queue key | Nome da config |
+| Recurso | Chave da fila | Nome da config |
 | --- | --- | --- |
 | Cédula colombiana | `co.cedula.queue` | Queue Cedula |
 | Afiliações colombianas | `co.sispro.queue` | Queue SISPRO |

@@ -1,13 +1,13 @@
-# Panama — Politically Exposed Persons (PEP / Ley 23 de 2015 & SBP 10-2015)
+# 巴拿马 — 政治公众人物（PEP / Ley 23 de 2015 与 SBP 10-2015）
 
-> Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
+> 将巴拿马公民（Cédula / CCPA）和全名与 Ley N° 23 de 2015、Acuerdo SBP N° 10-2015、国民议会议员和行政部门高级官员的官方 PEP 登记进行比对，并适用卸任后 2 年的回溯期。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/panama-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/pa/politically-exposed-persons`
 
-Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
+将巴拿马公民（Cédula / CCPA）和全名与 Ley N° 23 de 2015、Acuerdo SBP N° 10-2015、国民议会议员和行政部门高级官员的官方 PEP 登记进行比对，并适用卸任后 2 年的回溯期。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `cedula` | `string` | Conditional | — | Panamanian Cédula (e.g. 8-204-1062 or 8-0204-01062). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for cedula. Example: `8-204-1062`. |
-| `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
-| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if cédula is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-mandate statutory window. Defaults to true. |
+| `cedula` | `string` | Conditional | — | 巴拿马 Cédula（例如 8-204-1062 或 8-0204-01062）。省略 fullName 时必填。 |
+| `documentNumber` | `string` | Conditional | — | cedula 的别名。 Example: `8-204-1062`. |
+| `documentType` | `string` | No | — | 证件类型：CEDULA（默认）或 CCPA。 |
+| `fullName` | `string` | Conditional | — | 待筛查个人的法定全名。省略 cédula 时必填。 |
+| `includeFormer` | `boolean` | No | `s` | 包含卸任后法定 2 年期限内的前 PEP（*ex-PEP*）。默认为 true。 |
 
 ### Example Query
 
@@ -115,28 +115,28 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 }
 ```
 
-Screen Panamanian citizens by **Cédula (`documentNumber` or `cedula`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering (AML/CFT) compliance under:
+为满足反洗钱（AML/CFT）合规要求，通过 **Cédula（`documentNumber` 或 `cedula`）**或**法定全名（`fullName`）**，将巴拿马公民与整合后的官方政治公众人物（PEP）登记进行比对，依据如下：
 
 - **Ley N° 23 de 2015** (*Que adopta medidas para prevenir el blanqueo de capitales, el financiamiento del terrorismo y el financiamiento de la proliferación de armas de destrucción masiva*)
 - **Acuerdo SBP N° 10-2015** (Superintendencia de Bancos de Panamá - Prevención de Blanqueo de Capitales)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+- 强制性的**卸任后 2 年回溯期**（停止公职后的 *período de carencia*）。
 
 ---
 
-## API Reference
+## API 参考
 
-### Notes
+### 说明
 
-- Mandatory compliance tool for financial entities, lawyers, accountants, real estate developers, and designated non-financial businesses (*APNFD*) regulated under Panamanian AML laws.
-- When `includeFormer=true`, individuals who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test cédulas include `8-204-1062` (Executive Official), `8-161-172` (National Assembly Deputy), and `8-712-901` (Clean / Non-PEP).
+- 面向受巴拿马 AML 法律监管的金融机构、律师、会计师、房地产开发商和特定非金融行业（*APNFD*）的强制性合规工具。
+- 当 `includeFormer=true` 时，最近 2 年内卸任的人员会以 `isFormerPep: true` 和 `isPep: true` 返回。
+- 在沙盒模式下，测试 cédula 包括 `8-204-1062`（行政官员）、`8-161-172`（国民议会议员）和 `8-712-901`（无记录/非 PEP）。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/pa/politically-exposed-persons
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- 查询参数：`cedula`、`documentNumber`、`documentType`、`fullName`、`includeFormer`

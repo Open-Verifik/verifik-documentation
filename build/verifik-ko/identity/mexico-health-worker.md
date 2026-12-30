@@ -115,9 +115,9 @@
 
 이것은 자격 선별이며, 신원 증명 자체는 아닙니다. 모든 면허는 [전문 면허](/verifik-ko/identity/mexico-cedula-profesional)를 사용하세요. 민사 기록은 [멕시코 시민(CURP)](/verifik-ko/identity/mexico)을 사용하세요.
 
-## API reference
+## API 참조
 
-### How matching works
+### 매칭 작동 방식
 
 조회는 일반 면허 엔드포인트와 같으며, 그다음 보건 필터가 적용됩니다.
 
@@ -126,7 +126,7 @@
 - **이름**은 전체 이름의 완전 일치입니다. 일치한 면허 중 보건 직함이 없으면 응답은 **404**입니다.
 - `nonHealthCount`는 발견 후 제외된 면허 수입니다. 이 엔드포인트가 200을 반환할 때마다 `isHealthWorker`는 `true`입니다.
 
-### Notes
+### 참고 사항
 
 - **404**는 보건 면허가 없음을 뜻합니다. 면허가 전혀 없는 유효한 CURP와, 비보건 면허(예: 법학)만 보유한 사람이 여기에 포함됩니다.
 - Smart Batch에서 이 404는 실패한 행이 아니라 완료된 선별 결과입니다.
@@ -147,4 +147,4 @@
 GET https://api.verifik.co/v2/mx/health-worker
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `firstName`, `lastName`

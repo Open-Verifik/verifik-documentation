@@ -126,4 +126,4 @@
 GET https://api.verifik.co/v2/smart-batches/{id}/estimate
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

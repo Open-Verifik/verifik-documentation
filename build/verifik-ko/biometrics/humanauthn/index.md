@@ -1,47 +1,47 @@
-# HumanAuthn Overview
+# HumanAuthn 개요
 
-> Introduction to HumanAuthn - a revolutionary authentication primitive combining Biometrics + Cryptography + Randomness
+> HumanAuthn 소개 - 생체 인식 + 암호 기술 + 무작위성을 결합한 혁신적인 인증 프리미티브
 > Canonical docs: https://docs.verifik.co/verifik-ko/biometrics/humanauthn/
 
-HumanAuthn represents a step forward from authentication standards like WebAuthn, created by the FIDO Alliance.
+HumanAuthn은 FIDO Alliance가 만든 WebAuthn 같은 인증 표준에서 한 걸음 더 나아간 기술입니다.
 
-As its name implies, HumanAuthn is dependent on human presence, a revolutionary approach to the old standard of hardware-root-of trust, based on authenticating users by verifying the device they previously enrolled.
+이름에서 알 수 있듯이 HumanAuthn은 사람의 실제 존재에 기반합니다. 이는 사용자가 이전에 등록한 기기를 확인하여 인증하는 기존의 하드웨어 신뢰 루트 방식에 대한 혁신적인 접근입니다.
 
-HumanAuthn is both an authentication and cryptographic primitive that combines Biometrics + Cryptography + Randomness (stored entropy), that enables the creation of IDs, and privacy-preserving data structures, that works as verifiable credentials. Rather than storing biometric templates, feature vectors, or keys, HumanAuthn relies on stored random entropy and face-conditioned cryptographic operations to perform authentication.
+HumanAuthn은 생체 인식 + 암호 기술 + 무작위성(저장된 엔트로피)을 결합한 인증 프리미티브이자 암호 프리미티브로, 검증 가능 자격증명으로 작동하는 ID와 개인정보 보호형 데이터 구조를 만들 수 있게 합니다. HumanAuthn은 생체 템플릿, 특징 벡터, 키를 저장하는 대신, 저장된 무작위 엔트로피와 얼굴 조건부 암호 연산으로 인증을 수행합니다.
 
-A core property of HumanAuthn is **zero-knowledge disclosure at the system level**: the system reveals no biometric information beyond a binary authentication outcome. This is a system property, not a cryptographic zero-knowledge proof primitive. As a result, users can be authenticated using face recognition without their biometric data ever being stored, reconstructed, or exposed to verifiers.
+HumanAuthn의 핵심 속성은 **시스템 수준의 영지식 공개**입니다. 시스템은 이분법적인 인증 결과 외에는 어떤 생체 정보도 드러내지 않습니다. 이는 시스템의 속성이며, 암호학적 영지식 증명 프리미티브는 아닙니다. 따라서 생체 데이터를 저장하거나 재구성하거나 검증자에게 노출하지 않고도 얼굴 인식으로 사용자를 인증할 수 있습니다.
 
 ---
 
-| Layer | FIDO Alliance | Verifik |
+| 계층 | FIDO Alliance | Verifik |
 | --- | --- | --- |
-| Framework | FIDO Framework | Proprietary Framework |
-| Primitive | WebAuthn | HumanAuthn |
-| Type of Primitive | Authentication | Authentication + Encryption |
-| Implementations | PassKeys | smartENROLL smartACCESS Access Control |
-| Consumer Product | Products built on Passkeys (Apple, Google, Microsoft integrations) | Products built on Verifik's implementations |
+| 프레임워크 | FIDO 프레임워크 | 독자 프레임워크 |
+| 기본 요소 | WebAuthn | HumanAuthn |
+| 프리미티브 유형 | 인증 | 인증 + 암호화 |
+| 구현 | PassKeys | smartENROLL smartACCESS Access Control |
+| 소비자 제품 | Passkeys 기반 제품(Apple, Google, Microsoft 연동) | Verifik 구현 기반 제품 |
 
 ---
 
-## Differences between WebAuthn and HumanAuthn
+## WebAuthn과 HumanAuthn의 차이점
 
 ### WebAuthn
 
--   User proves possession of a **device, where private key resides**
--   Biometric / PIN unlocks the device authenticator
--   Signature proves authenticity
--   Device-centric trust or Hardware RoT
+-   사용자는 **개인 키가 보관된 기기**의 소유를 증명합니다
+-   생체 인식 / PIN으로 기기 인증기 잠금 해제
+-   서명으로 진위를 증명
+-   기기 중심 신뢰 또는 하드웨어 신뢰 루트(RoT)
 
 ### HumanAuthn
 
--   User proves **live biometric presence = key reconstruction**
--   Biometric + stored randomness reconstructs an **ephemeral key**
--   Successful decryption proves authenticity
--   Human-centric trust or Biometric RoT
+-   사용자가 **실시간 생체 존재 = 키 재구성**을 증명
+-   생체 정보 + 저장된 무작위 값으로 **임시 키**를 재구성
+-   복호화 성공으로 진위를 증명
+-   사람 중심 신뢰 또는 생체 신뢰 루트(RoT)
 
 ---
 
-## Contract Architecture Comparison
+## 컨트랙트 아키텍처 비교
 
       WebAuthn contract
       <path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
@@ -66,7 +66,7 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
 
 ---
 
-## Properties
+## 속성
 
       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4338f5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
 
@@ -83,111 +83,111 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
     <h3 className="feature-item__title">Renewability (Revocability)</h3>
     Compromised randomness? Generate new randomness. Your biometric identity remains intact.
 
-Unlike static private keys, HumanAuthn generates ephemeral keys
+정적 개인 키와 달리 HumanAuthn은 임시 키를 생성합니다
 
 ---
 
-## How It Works
+## 작동 방식
 
-### Encryption Phase
+### 암호화 단계
 
-During encryption, also known as the enrollment phase, HumanAuthn receives a live biometric sample from the user and independently generates high-entropy random material that contains no biometric features, keys, or feature vectors. This random entropy is stored. Using the biometric sample and the stored entropy, HumanAuthn derives ephemeral cryptographic key material to encrypt identity metadata and generate a verifiable credential (VC) we named HumanID, often encoded as a QR code. All ephemeral keys are immediately discarded after HumanID creation.
+등록 단계라고도 하는 암호화 과정에서 HumanAuthn은 사용자의 실시간 생체 샘플을 받고, 생체 특징, 키, 특징 벡터를 포함하지 않는 고엔트로피 무작위 자료를 독립적으로 생성합니다. 이 무작위 엔트로피는 저장됩니다. HumanAuthn은 생체 샘플과 저장된 엔트로피를 사용해 임시 암호 키 자료를 도출하여 신원 메타데이터를 암호화하고, HumanID라고 부르는 검증 가능 자격증명(VC)을 생성합니다. HumanID는 주로 QR 코드로 인코딩됩니다. 모든 임시 키는 HumanID 생성 직후 폐기됩니다.
 
-**Summary:**
+**요약:**
 
--   Capture biometric sample (face image) with optional liveness detection
--   Ephemeral key generation
--   Generation of HumanID (verifiable credential)
--   Storage of HumanID on cloud/IPFS
--   Return of HumanID token for future verification
+-   생체 샘플(얼굴 이미지) 캡처, 선택적 라이브니스 감지 포함
+-   임시 키 생성
+-   HumanID(검증 가능 자격증명) 생성
+-   클라우드/IPFS에 HumanID 저장
+-   향후 확인을 위한 HumanID 토큰 반환
 
-### Decryption
+### 복호화
 
-During decryption, also known as authentication phase, HumanAuthn receives a live biometric sample from the individual seeking access. The system combines the biometric input with the stored random entropy to reconstruct ephemeral cryptographic key material. If the biometric sample corresponds to the enrolled individual, the correct key is reconstructed and the HumanID is successfully decrypted, revealing authorized metadata. The act of successful decryption itself constitutes authentication. If the biometric sample does not match, key reconstruction fails and decryption is impossible.
+인증 단계라고도 하는 복호화 과정에서 HumanAuthn은 접근하려는 개인의 실시간 생체 샘플을 받습니다. 시스템은 생체 입력을 저장된 무작위 엔트로피와 결합하여 임시 암호 키 자료를 재구성합니다. 생체 샘플이 등록된 개인의 것과 일치하면 올바른 키가 재구성되어 HumanID가 복호화되고 승인된 메타데이터가 공개됩니다. 성공적인 복호화 자체가 곧 인증입니다. 생체 샘플이 일치하지 않으면 키 재구성에 실패하여 복호화할 수 없습니다.
 
-**Summary:**
+**요약:**
 
--   Present HumanID token with biometric input (facial image)
--   HumanAuthn reconstructs ephemeral key
--   Returns verification result with optional metadata
+-   생체 입력(얼굴 이미지)과 함께 HumanID 토큰 제시
+-   HumanAuthn이 임시 키를 재구성
+-   확인 결과와 선택적 메타데이터 반환
 
-### Preview
+### 미리 보기
 
-At the preview phase, anyone, including user or developer, can visualize the public information of the HumanID (verifiable credential), that is any information made available to the public which is not sensitive and was configured by the developer.
+미리보기 단계에서는 사용자나 개발자를 포함한 누구나 HumanID(검증 가능 자격증명)의 공개 정보, 즉 개발자가 구성하여 대중에게 공개한 민감하지 않은 정보를 볼 수 있습니다.
 
-**Summary:**
+**요약:**
 
--   Examine HumanID contents without full verification
--   View public data and configuration settings
--   No biometric verification required
+-   전체 확인 없이 HumanID 내용 살펴보기
+-   공개 데이터 및 구성 설정 보기
+-   생체 확인 불필요
 
 ---
 
 ## HumanID
 
-Foundational ID functionality in HumanAuthn.
+HumanAuthn의 기본 ID 기능.
 
-In this section, we detail the main the components and characteristics of creating/verifying a HumanID:
+이 섹션에서는 HumanID 생성/확인의 주요 구성 요소와 특징을 자세히 설명합니다:
 
--   **HumanAuthn** - authentication and encryption primitive with live biometric presence.
--   **HumanData** - raw bytes generated and encrypted through HumanAuthn which can be stored in a database, NFC card or HumanID-QR code. During decryption, the HumanID owner's face is used to unlock the private metadata contained in the HumanData.
--   **HumanID-QR** - Portability of a HumanID in the QR code format containing HumanData, public and private metadata.
--   **Encryption and Decryption**. HumanAuthn is the only software capable of encrypting raw bytes (private metadata) into HumanData and decrypting it revealing the contents with the live biometric presence of the HumanID owner.
-
----
-
-## Use Cases
-
-### **Digital Identity**
-
--   Secure login systems
--   Identity verification for services
--   KYC (Know Your Customer) compliance
-
-### **Access Control**
-
--   Physical and digital access management
--   Event attendance verification
--   Secure document access
-
-### **Financial Services**
-
--   Banking authentication
--   Payment verification
--   Fraud prevention
-
-### **Healthcare**
-
--   Patient identity verification
--   Medical record access
--   Prescription verification
+-   **HumanAuthn** - 실시간 생체 존재를 사용하는 인증 및 암호화 프리미티브.
+-   **HumanData** - HumanAuthn을 통해 생성되고 암호화된 원시 바이트로, 데이터베이스, NFC 카드 또는 HumanID-QR 코드에 저장할 수 있습니다. 복호화할 때 HumanID 소유자의 얼굴을 사용하여 HumanData에 담긴 비공개 메타데이터의 잠금을 해제합니다.
+-   **HumanID-QR** - HumanData와 공개 및 비공개 메타데이터를 담은 QR 코드 형식으로 HumanID를 휴대할 수 있게 합니다.
+-   **암호화 및 복호화**. HumanAuthn은 원시 바이트(비공개 메타데이터)를 HumanData로 암호화하고, HumanID 소유자의 실시간 생체 존재를 통해 이를 복호화하여 내용을 공개할 수 있는 유일한 소프트웨어입니다.
 
 ---
 
-## Getting Started
+## 사용 사례
 
-To begin using HumanAuthn:
+### **디지털 신원**
 
-1. **Create a HumanID**: Use the `/encrypt` endpoint to generate your first HumanID
-2. **Verify Identity**: Use the `/decrypt` endpoint to verify against stored HumanIDs
-3. **Preview Contents**: Use the `/preview` endpoint to examine HumanID metadata
-4. **QR Code Integration**: Use `/encrypt-qr-code` for HumanID QR generation
+-   안전한 로그인 시스템
+-   서비스 이용을 위한 신원 확인
+-   KYC(Know Your Customer) 규정 준수
+
+### **접근 제어**
+
+-   물리적 및 디지털 접근 관리
+-   행사 참석 확인
+-   안전한 문서 접근
+
+### **금융 서비스**
+
+-   은행 인증
+-   결제 확인
+-   사기 방지
+
+### **의료**
+
+-   환자 신원 확인
+-   의료 기록 접근
+-   처방전 확인
 
 ---
 
-## Technical Requirements
+## 시작하기
 
--   **Authentication**: Valid API token required
--   **Image Format**: Base64 encoded images
--   **Platform Support**: Desktop, iOS, Android
--   **Liveness Detection**: Optional but recommended for security
--   **Password Protection**: Optional additional security layer
+HumanAuthn 사용을 시작하려면:
 
-## Next Steps
+1. **HumanID 생성**: `/encrypt` 엔드포인트를 사용하여 첫 HumanID를 생성하세요
+2. **신원 확인**: `/decrypt` 엔드포인트를 사용하여 저장된 HumanID와 대조하세요
+3. **내용 미리보기**: `/preview` 엔드포인트를 사용하여 HumanID 메타데이터를 살펴보세요
+4. **QR 코드 연동**: `/encrypt-qr-code`를 사용하여 HumanID QR을 생성하세요
 
-Explore the individual endpoints to understand how to implement HumanAuthn in your application:
+---
 
--   [Encrypt HumanID](/biometrics/humanID-encrypt)
--   [Encrypt HumanID QR Code](/biometrics/humanID-encrypt-qr-code)
--   [Decrypt HumanID](/biometrics/humanID-decrypt)
--   [Preview HumanID](/biometrics/humanID-preview)
+## 기술 요구 사항
+
+-   **인증**: 유효한 API 토큰 필요
+-   **이미지 형식**: Base64로 인코딩된 이미지
+-   **지원 플랫폼**: 데스크톱, iOS, Android
+-   **라이브니스 감지**: 선택 사항이지만 보안을 위해 권장
+-   **비밀번호 보호**: 선택 가능한 추가 보안 계층
+
+## 다음 단계
+
+개별 엔드포인트를 살펴보고 애플리케이션에 HumanAuthn을 구현하는 방법을 알아보세요:
+
+-   [HumanID 암호화](/verifik-ko/biometrics/humanID-encrypt)
+-   [HumanID QR 코드 암호화](/verifik-ko/biometrics/humanID-encrypt-qr-code)
+-   [HumanID 복호화](/verifik-ko/biometrics/humanID-decrypt)
+-   [HumanID 미리 보기](/verifik-ko/biometrics/humanID-preview)

@@ -94,4 +94,4 @@
 GET https://api.verifik.co/v2/co/foreigner-id/pep
 ```
 
-- Query params: `documentNumber`, `expeditionDate`
+- 查询参数：`documentNumber`、`expeditionDate`

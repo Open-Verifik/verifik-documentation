@@ -1,13 +1,13 @@
-# Retrieve an Email Validation
+# 获取邮箱验证
 
-> Retrieve a specific email validation record using its unique identifier
+> 使用唯一标识符获取特定的邮箱验证记录
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-an-email-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/email-validations/{id}`
 
-This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data.
+此服务使用唯一标识符获取特定的邮箱验证记录。响应包含邮箱验证过程的全部详情，包括状态、OTP 信息和关联的项目数据。
 
 ### Headers
 
@@ -20,7 +20,7 @@ This service retrieves a specific email validation record using its unique ident
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 唯一 ID 路径参数。 |
 
 ### Example Path Parameters
 
@@ -101,32 +101,32 @@ This service retrieves a specific email validation record using its unique ident
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**类型：** String
+**必填：** 必填
+**值：** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**类型：** String
+**必填：** 必填
+**值：** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特点
 
-- **Retrieval by ID**: Get a specific email validation using its unique ID
-- **Complete Information**: Includes all details of the validation process
-- **Related Data**: Client, project and project flow information
-- **Detailed Status**: Current status, attempts, limits and timestamps
-- **Configuration**: Redirect URLs, webhooks and security configurations
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **按 ID 获取**：使用唯一 ID 获取特定的邮箱验证
+- **完整信息**：包含验证过程的所有详情
+- **关联数据**：客户端、项目和项目流程信息
+- **详细状态**：当前状态、尝试次数、限制和时间戳
+- **配置**：重定向 URL、Webhook 和安全配置
+- **多种语言**：支持 JavaScript、Python、PHP 和 Swift
+- **错误处理**：针对不同场景提供详细的错误响应
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

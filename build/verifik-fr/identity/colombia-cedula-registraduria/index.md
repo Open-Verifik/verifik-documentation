@@ -103,7 +103,7 @@ Contrairement à [citoyen par document](/identity-validation/colombia/colombian-
 - Réponse à un seul enregistrement
 - **GET** et **POST** partagent le même handler
 
-### Notes
+### Remarques
 
 - **`documentType`** doit être **`CC`**.
 - La recherche SCCRC par document peut renvoyer **404** même si [par nom](/identity-validation/colombia/colombian-citizen-by-name) trouve la personne.
@@ -118,4 +118,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/cedula/registraduria
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

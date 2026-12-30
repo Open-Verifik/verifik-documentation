@@ -180,5 +180,5 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/rows/append
 ```
 
-- Path params: `id`
-- Body params: `rows`
+- パスパラメータ: `id`
+- 本文パラメータ: `rows`

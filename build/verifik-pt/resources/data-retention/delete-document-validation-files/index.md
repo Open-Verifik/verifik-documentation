@@ -1,13 +1,13 @@
-# Delete Document Files
+# Excluir arquivos do documento
 
-> Erase stored document images from DigitalOcean Spaces while preserving verification results
+> Apague as imagens de documentos armazenadas no DigitalOcean Spaces, preservando os resultados da verificação
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/data-retention/delete-document-validation-files/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/document-validations/{id}/files`
 
-Permanently removes document front and back image files from storage for a single validation record. The verification metadata, status, and scores are preserved for billing and reporting.
+Remove permanentemente do armazenamento os arquivos de imagem da frente e do verso do documento de um único registro de validação. Os metadados, o status e as pontuações da verificação são preservados para cobrança e relatórios.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Permanently removes document front and back image files from storage for a singl
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the document validation record |
+| `id` | `string` | Yes | — | O identificador único do registro de validação de documento |
 
 ### Example Path Parameters
 
@@ -79,4 +79,4 @@ Referência Markdown em texto simples
 DELETE https://api.verifik.co/v2/document-validations/{id}/files
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

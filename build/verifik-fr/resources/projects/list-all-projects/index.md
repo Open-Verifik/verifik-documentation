@@ -1,13 +1,13 @@
-# List Projects
+# Lister les projets
 
-> Retrieve all projects for the authenticated user
+> Récupérer tous les projets de l'utilisateur authentifié
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/projects/list-all-projects/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v3/projects`
 
-Retrieve a paginated list of all projects associated with the authenticated user.
+Récupérez une liste paginée de tous les projets associés à l'utilisateur authentifié.
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all projects associated with the authenticated user
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `likename` | `string` | No | — | Search term for project name |
-| `wherestatus` | `string` | No | — | Filter by project status (draft, active, paused) |
-| `wheretarget` | `string` | No | — | Filter by project target (personal, business) |
-| `wherecreatedAt` | `string` | No | — | Filter by creation date (ISO 8601 format) |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["active", "paused"]) |
+| `page` | `integer` | No | `1` | Numéro de page (par défaut : 1) |
+| `limit` | `integer` | No | `10` | Nombre d'éléments par page (par défaut : 10, max : 100) |
+| `likename` | `string` | No | — | Terme de recherche pour le nom du projet |
+| `wherestatus` | `string` | No | — | Filtrer par statut de projet (draft, active, paused) |
+| `wheretarget` | `string` | No | — | Filtrer par cible du projet (personal, business) |
+| `wherecreatedAt` | `string` | No | — | Filtrer par date de création (format ISO 8601) |
+| `instatus` | `array` | No | — | Filtrer par plusieurs statuts (["active", "paused"]) |
 
 ### Example Query
 
@@ -174,14 +174,14 @@ Retrieve a paginated list of all projects associated with the authenticated user
 }
 ```
 
-### Notes
+### Remarques
 
-- **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
-- **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`
-- **Search**: The `like_name` parameter performs a case-insensitive search on project names.
-- **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=active&in_status[]=paused`
-- **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
-- **Project Flows**: Each project includes its associated `projectFlows` array with complete configuration details.
+- **Pagination** : utilisez les paramètres `page` et `limit` pour parcourir les résultats. La limite par défaut est de 10 éléments par page, avec un maximum de 100.
+- **Filtrage** : combinez plusieurs paramètres de requête pour filtrer les résultats. Exemple : `?where_status=active&like_name=kyc`
+- **Recherche** : le paramètre `like_name` effectue une recherche sur le nom des projets sans tenir compte de la casse.
+- **Plusieurs statuts** : utilisez `in_status` sous forme de tableau pour filtrer par plusieurs statuts : `?in_status[]=active&in_status[]=paused`
+- **Métadonnées de la réponse** : la réponse comprend `total` (nombre total), `limit`, `page` et `pages` pour gérer la pagination.
+- **Flux de projet** : chaque projet comprend son tableau `projectFlows` associé, avec tous les détails de configuration.
 
 Référence Markdown en texte brut
 
@@ -191,4 +191,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/projects
 ```
 
-- Query params: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
+- Paramètres de requête : `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`

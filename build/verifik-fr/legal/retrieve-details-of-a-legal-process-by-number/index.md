@@ -73,4 +73,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/rama/proceso
 ```
 
-- Query params: `processNumber`
+- Paramètres de requête : `processNumber`

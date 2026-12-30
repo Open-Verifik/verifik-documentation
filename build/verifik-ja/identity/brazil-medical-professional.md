@@ -1,13 +1,13 @@
-# Brazil — Medical Professional (CRM)
+# ブラジル — 医師（CRM）
 
-> Validate and consult Brazilian medical professionals by CRM registration number and State (UF) or by full name, with optional CPF and Date of Birth cross-validation.
+> CRM 登録番号と州（UF）、または氏名でブラジルの医療専門職を検証・照会します。CPF と生年月日による相互検証も任意で行えます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity/brazil-medical-professional/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/br/medical-professional`
 
-*(Also available at alias https://api.verifik.co/v2/br/health-worker)*
+CRM 登録番号と州（UF）、または氏名でブラジルの医療専門職を検証・照会します。CPF と生年月日による相互検証も任意で行えます。エイリアス GET /v2/br/health-worker でも利用できます。
 
 ### Headers
 
@@ -20,12 +20,12 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | No | — | Set to CRM when querying by CRM registration number. |
-| `documentNumber` | `string` | No | — | Physician's CRM registration number (up to 7 digits). Alias: crm. Example: `123456`. |
-| `uf` | `string` | No | — | 2-letter Brazilian state code (AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO). |
-| `cpf` | `string` | No | — | 11-digit Brazilian CPF (with or without formatting) to cross-validate with dateOfBirth. Example: `12345678909`. |
-| `dateOfBirth` | `string` | No | — | Date of birth in DD/MM/YYYY format to cross-validate with cpf. Example: `15/05/1980`. |
-| `fullName` | `string` | No | — | Physician's full name (minimum 3 characters). Example: `CARLOS EDUARDO SILVA`. |
+| `documentType` | `string` | No | — | CRM 登録番号で照会する場合は CRM を指定します。 |
+| `documentNumber` | `string` | No | — | 医師の CRM 登録番号（最大 7 桁）。エイリアス: crm。 Example: `123456`. |
+| `uf` | `string` | No | — | ブラジルの州を表す 2 文字のコード（AC、AL、AM、AP、BA、CE、DF、ES、GO、MA、MG、MS、MT、PA、PB、PE、PI、PR、RJ、RN、RO、RR、RS、SC、SE、SP、TO）。 |
+| `cpf` | `string` | No | — | dateOfBirth と相互検証するための 11 桁のブラジル CPF（書式の有無は問いません）。 Example: `12345678909`. |
+| `dateOfBirth` | `string` | No | — | cpf と相互検証するための DD/MM/YYYY 形式の生年月日。 Example: `15/05/1980`. |
+| `fullName` | `string` | No | — | 医師の氏名（3 文字以上）。 Example: `CARLOS EDUARDO SILVA`. |
 
 ### Example Query
 
@@ -136,37 +136,37 @@
 }
 ```
 
-Validates and retrieves registration details for physicians registered in Brazil across all 27 state jurisdictions (*Unidades Federativas* — `UF`). You can query by **CRM number and State (`uf`)** or by **Full Name (`fullName`)**.
+ブラジルの全 27 の州管轄（*Unidades Federativas* — `UF`）に登録された医師の登録情報を検証・取得します。**CRM 番号と州（`uf`）**または**氏名（`fullName`）**で照会できます。
 
-When querying by CRM number and `uf`, you can also optionally provide the physician's 11-digit `cpf` and `dateOfBirth` (`DD/MM/YYYY`) to cross-validate whether those identity credentials match the registered physician (`identityValidated: true | false`).
+CRM 番号と `uf` で照会する場合、医師の 11 桁の `cpf` と `dateOfBirth`（`DD/MM/YYYY`）を任意で指定し、その本人情報が登録医師と一致するかを相互検証することもできます（`identityValidated: true | false`）。
 
-## API reference
+## API リファレンス
 
-### Registration Status Codes (`statusCode` / `status`)
+### 登録ステータスコード（`statusCode` / `status`）
 
-| Code | Status Label | `isActive` | Description |
+| Code | ステータスのラベル | `isActive` | 説明 |
 | :---: | :--- | :---: | :--- |
-| `A` | `Regular` | `true` | Physician is regularly registered and authorized to practice medicine. |
-| `B` | `Suspensão parcial permanente` | `false` | Permanent partial suspension due to disabling condition. |
-| `C` | `Cassado` | `false` | Medical license revoked following final ethical-professional judgment. |
-| `E` | `Inoperante` | `false` | Inactive for more than five years or unknown whereabouts. |
-| `F` | `Falecido` | `false` | Deceased. |
-| `G` | `Sem o exercício da profissão na UF` | `false` | Not practicing in the queried state (`UF`). |
-| `I` | `Interdição cautelar - total` | `false` | Precautionary total interdiction from practicing medicine. |
-| `J` | `Suspenso por ordem judicial - parcial` | `false` | Partial suspension by court order. |
-| `L` | `Cancelado` | `false` | Registration cancelled at holder's request or administrative deadline. |
-| `M` | `Suspensão total temporária` | `false` | Temporary total suspension due to disabling condition. |
-| `N` | `Interdição cautelar - parcial` | `false` | Precautionary partial interdiction. |
-| `O` | `Suspenso por ordem judicial - total` | `false` | Total suspension by court order. |
-| `P` | `Aposentado` | `false` | Registration cancelled due to retirement. |
-| `R` | `Suspensão temporária` | `false` | Temporary suspension (up to 30 days) due to disciplinary proceeding. |
-| `S` | `Suspenso - total` | `false` | Total suspension due to disabling condition. |
-| `T` | `Transferido` | `false` | Transferred registration to another state (`UF`). |
-| `X` | `Suspenso - parcial` | `false` | Partial suspension due to disabling condition. |
+| `A` | `Regular` | `true` | 医師は正規に登録されており、医療行為を行う資格があります。 |
+| `B` | `Suspensão parcial permanente` | `false` | 障害のある状態による恒久的な一部停止。 |
+| `C` | `Cassado` | `false` | 確定した倫理・職業上の審判により医師免許が取り消された状態。 |
+| `E` | `Inoperante` | `false` | 5 年を超えて活動していない、または所在不明。 |
+| `F` | `Falecido` | `false` | 死亡。 |
+| `G` | `Sem o exercício da profissão na UF` | `false` | 照会した州（`UF`）では診療していません。 |
+| `I` | `Interdição cautelar - total` | `false` | 医療行為の予防的な全面禁止。 |
+| `J` | `Suspenso por ordem judicial - parcial` | `false` | 裁判所の命令による一部停止。 |
+| `L` | `Cancelado` | `false` | 本人の申請または行政上の期限により登録取消。 |
+| `M` | `Suspensão total temporária` | `false` | 障害のある状態による一時的な全面停止。 |
+| `N` | `Interdição cautelar - parcial` | `false` | 予防的な一部業務禁止。 |
+| `O` | `Suspenso por ordem judicial - total` | `false` | 裁判所の命令による全面停止。 |
+| `P` | `Aposentado` | `false` | 引退による登録取消。 |
+| `R` | `Suspensão temporária` | `false` | 懲戒手続きによる一時停止（最長 30 日）。 |
+| `S` | `Suspenso - total` | `false` | 障害のある状態による全面停止。 |
+| `T` | `Transferido` | `false` | 別の州（`UF`）へ登録を移転。 |
+| `X` | `Suspenso - parcial` | `false` | 障害のある状態による一部停止。 |
 
-### Registration Types (`registrationTypeCode` / `registrationType`)
+### 登録の種類（`registrationTypeCode` / `registrationType`）
 
-| Code | Registration Type |
+| Code | 登録の種類 |
 | :---: | :--- |
 | `P` | `Principal` |
 | `S` | `Secundária` |
@@ -174,23 +174,23 @@ When querying by CRM number and `uf`, you can also optionally provide the physic
 | `T` | `Temporária` |
 | `E` | `Estudante Médico Estrangeiro` |
 
-### Sandbox Test Fixtures
+### サンドボックスのテストデータ
 
-Use these deterministic test identifiers in sandbox environments:
+サンドボックス環境では、結果が固定された次のテスト用識別子を使用してください。
 
-| `documentNumber` (`crm`) | `uf` | `fullName` | Scenario |
+| `documentNumber` (`crm`) | `uf` | `fullName` | シナリオ |
 | :--- | :---: | :--- | :--- |
-| `123456` | `SP` | `CARLOS EDUARDO SILVA` | Active physician (`statusCode: "A"`, `status: "Regular"`, `isActive: true`, Cardiology & Internal Medicine specialties). Pass `cpf=12345678909` & `dateOfBirth=15/05/1980` for `identityValidated: true`. |
-| `654321` | `RJ` | `MARIANA COSTA OLIVEIRA` | Temporarily suspended (`statusCode: "R"`, `status: "Suspensão temporária"`, `isActive: false`). |
-| `777777` | `MG` | `ROBERTO ALMEIDA SANTOS` | Retired (`statusCode: "P"`, `status: "Aposentado"`, `isActive: false`). |
-| `999999` or `90040401` | `SP` | — | Returns `404 NotFound` simulation. |
+| `123456` | `SP` | `CARLOS EDUARDO SILVA` | 有効な医師（`statusCode: "A"`、`status: "Regular"`、`isActive: true`、専門は循環器内科と内科）。`identityValidated: true` を得るには `cpf=12345678909` と `dateOfBirth=15/05/1980` を渡します。 |
+| `654321` | `RJ` | `MARIANA COSTA OLIVEIRA` | 一時停止中（`statusCode: "R"`、`status: "Suspensão temporária"`、`isActive: false`）。 |
+| `777777` | `MG` | `ROBERTO ALMEIDA SANTOS` | 引退済み（`statusCode: "P"`、`status: "Aposentado"`、`isActive: false`）。 |
+| `999999` or `90040401` | `SP` | — | `404 NotFound` のシミュレーションを返します。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/br/medical-professional
 ```
 
-- Query params: `documentType`, `documentNumber`, `uf`, `cpf`, `dateOfBirth`, `fullName`
+- クエリパラメータ: `documentType`、`documentNumber`、`uf`、`cpf`、`dateOfBirth`、`fullName`

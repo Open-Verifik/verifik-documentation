@@ -114,4 +114,4 @@ plate 쿼리 매개변수(공백이나 구두점 없음)와 함께 GET 요청을
 GET https://api.verifik.co/v2/cr/vehicle
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

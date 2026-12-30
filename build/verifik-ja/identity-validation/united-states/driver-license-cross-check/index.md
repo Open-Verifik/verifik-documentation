@@ -1,13 +1,13 @@
-# United States — Driver License Barcode Cross-Check
+# 米国 — 運転免許証バーコードの照合確認
 
-> Authenticate US driver licenses by cross-checking decoded AAMVA PDF417 barcode data against front card OCR or user-declared identity attributes.
+> デコードした AAMVA PDF417 バーコードデータを、カード表面の OCR またはユーザーが申告した本人情報と照合し、米国運転免許証の真正性を確認します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/identity-validation/united-states/driver-license-cross-check/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/usa/driver-license/cross-check`
 
-Cross-examine user-supplied or front-OCR identity fields against the cryptographic and structured payload of the rear AAMVA barcode.
+ユーザーが入力した、または表面の OCR で得た本人情報フィールドを、裏面の AAMVA バーコードの暗号化・構造化されたペイロードと照合します。
 
 ### Headers
 
@@ -21,13 +21,13 @@ Cross-examine user-supplied or front-OCR identity fields against the cryptograph
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `licenseNumber` | `string` | Yes | — | License or document number printed on front of card (e.g., D1234567). |
-| `firstName` | `string` | Yes | — | Subject first name (e.g., JOHN). |
-| `lastName` | `string` | Yes | — | Subject last name or surname (e.g., DOE). |
-| `backImage` | `string` | Conditional | — | Base64-encoded image or public HTTPS URL of rear barcode. Required if rawBarcode is omitted. Example: `https://cdn.example.com/id-back-california.jpg`. |
-| `rawBarcode` | `string` | Conditional | — | Raw ANSI/AAMVA PDF417 barcode text payload. Required if backImage is omitted. |
-| `dateOfBirth` | `string` | No | — | Date of birth in YYYY-MM-DD format (e.g., 1990-01-15). |
-| `state` | `string` | No | — | Expected two-letter US state abbreviation (e.g., CA). |
+| `licenseNumber` | `string` | Yes | — | カード表面に印字された免許証番号または書類番号（例: D1234567）。 |
+| `firstName` | `string` | Yes | — | 対象者の名（例: JOHN）。 |
+| `lastName` | `string` | Yes | — | 対象者の姓（例: DOE）。 |
+| `backImage` | `string` | Conditional | — | 裏面バーコードの Base64 エンコード画像、または公開 HTTPS URL。rawBarcode を省略する場合は必須です。 Example: `https://cdn.example.com/id-back-california.jpg`. |
+| `rawBarcode` | `string` | Conditional | — | 生の ANSI/AAMVA PDF417 バーコードのテキストペイロード。backImage を省略する場合は必須です。 |
+| `dateOfBirth` | `string` | No | — | YYYY-MM-DD 形式の生年月日（例: 1990-01-15）。 |
+| `state` | `string` | No | — | 想定される米国の州の 2 文字の略号（例: CA）。 |
 
 ### Example Request Body
 
@@ -145,39 +145,39 @@ Cross-examine user-supplied or front-OCR identity fields against the cryptograph
 }
 ```
 
-The **United States Driver License Cross-Check API** combats physical document fraud and synthetic identity fabrication by mathematically correlating data from the physical front of an ID with the encoded AAMVA PDF417 2D barcode on the reverse side.
+**米国運転免許証クロスチェック API** は、身分証明書の表面のデータと裏面にエンコードされた AAMVA PDF417 2D バーコードを数学的に照合し、物理書類の偽造や合成 ID の作成に対抗します。
 
-In identity fraud schemes, bad actors frequently alter visual front-side text or photos while leaving the reverse barcode untouched, or fabricate mismatched barcodes. This service performs subfield-by-subfield matching across license number, full name, date of birth, issuing jurisdiction, and expiration date, producing deterministic field match scores, discrepancy alerts, and an overall authenticity verdict.
-
----
-
-## API Reference
-
-### Notes
-
-- **Fraud & Tampering Defense:** Attackers often alter front card details (such as names or birth years to bypass age restrictions) using photo editing software without re-encoding the complex 2D barcode on the reverse side. Cross-checking catches 100% of these front-only alterations.
-- **Verdict Classifications:** The `verdict` property evaluates to `"confirmed"` when all critical fields meet high-confidence thresholds, `"discrepancy"` when one or more key fields diverge, or `"invalid_barcode"` if the reverse barcode payload is malformed or unreadable.
-- **Deterministic Field Scoring:** `fieldScores` provides granular confidence values from `0.0` (complete mismatch) to `1.0` (exact canonical match) for each compared identifier.
+ID 詐欺では、表面の文字や写真だけを改変して裏面のバーコードには手を付けない、あるいは一致しないバーコードを偽造するという手口が多く見られます。このサービスは、免許証番号、氏名、生年月日、発行管轄、有効期限をサブフィールド単位で照合し、決定論的なフィールド一致スコア、不一致アラート、総合的な真正性の判定を返します。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 注意事項
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **不正・改ざん対策:** 攻撃者は、裏面の複雑な 2D バーコードを再エンコードせずに、画像編集ソフトでカード表面の情報（氏名や、年齢制限を回避するための生年など）だけを改変することがよくあります。クロスチェックは、こうした表面のみの改変を 100% 検出します。
+- **判定の分類:** `verdict` プロパティは、すべての重要フィールドが高信頼度のしきい値を満たすと `"confirmed"`、1 つ以上の主要フィールドが異なると `"discrepancy"`、裏面バーコードのペイロードが不正な形式または読み取り不可の場合は `"invalid_barcode"` になります。
+- **決定論的なフィールドスコア:** `fieldScores` は、比較した各識別子について `0.0`（完全な不一致）から `1.0`（正規化後の完全一致）までの詳細な信頼度を返します。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
+
+| シナリオ | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
-| **Confirmed Authentic Match** | `licenseNumber: "D1234567"`, `firstName: "JOHN"`, `lastName: "DOE"`, `dateOfBirth: "1990-01-15"`, `state: "CA"` | `200 OK` — `verdict: "confirmed"`, `isAuthentic: true`, `matchScore: 1`, `discrepancies: []` |
-| **Tampered / Counterfeit Mismatch** | `licenseNumber: "TAMPERED999"`, `firstName: "JOHN"`, `lastName: "DOE"`, `state: "CA"` | `200 OK` — `verdict: "mismatch"`, `isAuthentic: false`, `discrepancies: ["licenseNumber"]` |
-| **Unreadable Barcode** | `licenseNumber: "UNREADABLE"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
-| **Missing Parameters** | Omit required front/barcode fields | `409 Conflict` — `code: "MissingParameter"` |
+| **真正な一致を確認** | `licenseNumber: "D1234567"`, `firstName: "JOHN"`, `lastName: "DOE"`, `dateOfBirth: "1990-01-15"`, `state: "CA"` | `200 OK` — `verdict: "confirmed"`, `isAuthentic: true`, `matchScore: 1`, `discrepancies: []` |
+| **改ざん / 偽造による不一致** | `licenseNumber: "TAMPERED999"`, `firstName: "JOHN"`, `lastName: "DOE"`, `state: "CA"` | `200 OK` — `verdict: "mismatch"`, `isAuthentic: false`, `discrepancies: ["licenseNumber"]` |
+| **読み取り不能なバーコード** | `licenseNumber: "UNREADABLE"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
+| **パラメータ不足** | 必須の表面・バーコードのフィールドを省略 | `409 Conflict` — `code: "MissingParameter"` |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/usa/driver-license/cross-check
 ```
 
-- Body params: `licenseNumber`, `firstName`, `lastName`, `backImage`, `rawBarcode`, `dateOfBirth`, `state`
+- 本文パラメータ: `licenseNumber`、`firstName`、`lastName`、`backImage`、`rawBarcode`、`dateOfBirth`、`state`

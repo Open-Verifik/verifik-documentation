@@ -1,13 +1,13 @@
-# Colombia — Health & social security affiliations
+# Colombie — Affiliations à la santé et à la sécurité sociale
 
-> Query Colombian EPS, ARL, pension (AP), compensation funds, and severance (cesantías) via GET /v2/co/afiliaciones.
+> Consultez les affiliations colombiennes EPS, ARL, pension (AP), caisses de compensation et cesantías via GET /v2/co/afiliaciones.
 > Canonical docs: https://docs.verifik.co/verifik-fr/legal/verify-colombian-affiliations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/afiliaciones`
 
-Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
+GET avec paramètres de requête uniquement ; transmettez documentType, documentNumber et date (DD/MM/YYYY).
 
 ### Headers
 
@@ -20,9 +20,9 @@ Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, PA, PE. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation (min. length enforced by API). Example: `123456789`. |
-| `date` | `string` | Yes | — | Issue date of the document in DD/MM/YYYY. Example: `05/05/2020`. |
+| `documentType` | `string` | Yes | — | L'une des valeurs CC, CE, PA, PE. |
+| `documentNumber` | `string` | Yes | — | Numéro du document sans espaces ni ponctuation (longueur minimale imposée par l'API). Example: `123456789`. |
+| `date` | `string` | Yes | — | Date de délivrance du document au format DD/MM/YYYY. Example: `05/05/2020`. |
 
 ### Example Query
 
@@ -134,36 +134,36 @@ Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY).
 }
 ```
 
-Verifik returns **affiliation and personal data** for a Colombian individual from official **health and social security** sources (including **RUAF / SISPRO** flows), using **document type**, **document number**, and **document issue date**. Typical blocks include **EPS** (health), **ARL** (occupational risk), **pension (AP)**, **caja de compensación**, and **cesantías**, plus **personal** fields when returned by the source.
+Verifik renvoie les **données d'affiliation et données personnelles** d'une personne en Colombie à partir de sources officielles de **santé et de sécurité sociale** (dont les flux **RUAF / SISPRO**), à l'aide du **type de document**, du **numéro du document** et de la **date de délivrance du document**. Les blocs habituels comprennent l'**EPS** (santé), l'**ARL** (risques professionnels), la **pension (AP)**, la **caja de compensación** et les **cesantías**, ainsi que des champs **personnels** lorsque la source les renvoie.
 
-This endpoint is **GET-only** (query parameters). Use it for **employment**, **benefits**, and **compliance** checks where this data is allowed.
+Cet endpoint accepte **uniquement GET** (paramètres de requête). Utilisez-le pour les contrôles d'**emploi**, de **prestations** et de **conformité** lorsque l'utilisation de ces données est autorisée.
 
-## What this API returns
+## Ce que renvoie cette API
 
-- **Personal** summary (names, ID line, sex, cut-off date) when available
-- **EPS**: regime, affiliation date, status, municipality, etc.
-- **ARL**: risk entries with administrator, activity, municipality
-- **Pension (AP)**: pension regimes and administrators
-- **Caja de compensación** and **cesantías** blocks (may be empty arrays)
-- A **signed** Verifik response
+- Résumé **personnel** (noms, ligne d'identité, sexe, date d'arrêté), lorsqu'il est disponible
+- **EPS** : régime, date d'affiliation, statut, municipalité, etc.
+- **ARL** : entrées de risque avec administrateur, activité et municipalité
+- **Pension (AP)** : régimes de pension et administrateurs
+- Blocs **caja de compensación** et **cesantías** (peuvent être des tableaux vides)
+- Une réponse Verifik **signée**
 
-## Features
+## Fonctionnalités
 
-- **Supported document types** at validation: **CC**, **CE**, **PA**, **PE**
-- **Issue date** must match **`DD/MM/YYYY`**
+- **Types de documents pris en charge** lors de la validation : **CC**, **CE**, **PA**, **PE**
+- La **date de délivrance** doit respecter le format **`DD/MM/YYYY`**
 
-## Use cases
+## Cas d'usage
 
-- **Employment** and **contractor** onboarding
-- **Benefits** and **payroll** eligibility checks
+- Intégration des **employés** et des **prestataires**
+- Contrôles d'éligibilité aux **prestations** et à la **paie**
 
-### Notes
+### Remarques
 
-- **`date`** is the **document issue date**, not the date of birth.
-- This route is exposed as **GET** with **query parameters** only (no **POST** in the current backend).
-- **`PE`** is **permiso especial de permanencia** (as used in the integration), not “PEP” in the sense of politically exposed persons.
-- A **404** (record not found or incorrect expedition date) is billed. Connection failures (captcha, timeout, or upstream outage) return **409** with `Unable to connect to the source. Please try again later.` and are not billed.
-- Response fields can include **special-category personal data**; use only where permitted by law and policy.
+- **`date`** est la **date de délivrance du document**, et non la date de naissance.
+- Cette route est exposée en **GET** avec des **paramètres de requête** uniquement (pas de **POST** dans le backend actuel).
+- **`PE`** désigne le **permiso especial de permanencia** (tel qu'utilisé dans l'intégration), et non « PEP » au sens de personnes politiquement exposées.
+- Un **404** (enregistrement introuvable ou date de délivrance incorrecte) est facturé. Les échecs de connexion (captcha, délai dépassé ou panne en amont) renvoient **409** avec `Unable to connect to the source. Please try again later.` et ne sont pas facturés.
+- Les champs de réponse peuvent inclure des **données personnelles de catégories particulières** ; ne les utilisez que lorsque la loi et les politiques applicables l'autorisent.
 
 Référence Markdown en texte brut
 
@@ -173,4 +173,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/afiliaciones
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- Paramètres de requête : `documentType`, `documentNumber`, `date`

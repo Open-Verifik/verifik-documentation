@@ -147,4 +147,4 @@
 GET https://api.verifik.co/v2/batch-configurations/{id}/input-schema
 ```
 
-- Path params: `id`
+- 路径参数：`id`

@@ -1,13 +1,16 @@
-# Retrieve a Collection
+# 获取集合
 
-> Fetch a collection generated using its specific _id, not to be confused with the code parameter.
+> 使用特定的 _id 获取已生成的集合，请勿与 code 参数混淆。
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-a-collection/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Fetch a collection using its unique _id. Do not confuse this with the collection code (UUID) used in some other APIs.
+使用唯一的 MongoDB _id（而非 UUID 形式的 code 参数）获取单个人脸识别集合。
+
+- 免费读取调用（0 额度）
+- 使用 _id（而非 UUID code）
 
 ### Headers
 
@@ -20,19 +23,21 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique identifier of the collection (_id in responses) |
+| `id` | `string` | Yes | — | 集合的唯一标识符（响应中的 `_id`，而非 `code`）。 Example: `65b9592267cc4f096dbe743d`. |
 
 ### Example Path Parameters
 
 ```json
 {
-  "id": "id_123456"
+  "id": "65b9592267cc4f096dbe743d"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+包装在 data 中的单个集合对象。
 
 ```json
 {
@@ -51,7 +56,7 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
@@ -60,7 +65,7 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -69,25 +74,18 @@ Fetch a collection using its unique _id. Do not confuse this with the collection
 }
 ```
 
-#### 400
+## 说明
 
-```json
-{
-  "error": "Invalid request"
-}
-```
-
-### Notes
-
-- **`id` vs `code`**: This route uses the `_id` from the collection document, not the `code` field.
-- **Single object**: The response wraps one collection in `data`.
+- **`id` 与 `code` 的区别**：此路由使用集合文档中的 `_id`，而非 `code` 字段。
+- **单个对象**：响应会将一个集合包装在 `data` 中。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Path params: `id`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填的 `_id`）。

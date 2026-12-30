@@ -221,4 +221,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/py/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`
+- Paramètres de requête : `documentNumber`, `fullName`, `documentType`, `includeFormer`

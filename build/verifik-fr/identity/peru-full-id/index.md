@@ -123,7 +123,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ### Champs de la réponse
 
-| Champ | Valeur typique | Notes |
+| Champ | Valeur typique | Remarques |
 | ----- | -------------- | ----- |
 | `address`, `department`, `province`, `district`, `homeDistrict` | Chaînes renseignées | Hiérarchie officielle : `department` (département ou région, par exemple `ANCASH`), `province` (province, par exemple `HUAYLAS`), `district` (district, par exemple `CARAZ`). `homeDistrict` a la même valeur que `district`. `area` n'est pas renvoyé. |
 | `arrayName`, `firstName`, `lastName`, `paternalLastName`, `maternalLastName`, `fullName` | Chaînes renseignées | Composantes du nom. |
@@ -172,4 +172,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/pe/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

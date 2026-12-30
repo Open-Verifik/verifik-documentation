@@ -153,4 +153,4 @@ Verifik 企业核验 API 使用官方政府数据认证巴西企业，旨在简�
 GET https://api.verifik.co/v2/br/company
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

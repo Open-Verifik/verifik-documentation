@@ -1,13 +1,13 @@
-# Colombia — Junta Central de Contadores (JCC) Disciplinary Sanctions
+# コロンビア — Junta Central de Contadores（JCC）の懲戒処分
 
-> Verify disciplinary sanctions, suspensions, and license cancellations of Colombian public accountants and auditing firms via the official JCC registry.
+> コロンビアの公認会計士および監査法人の懲戒処分、業務停止、資格取消を、JCC の公式登録簿で確認します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/colombia-jcc-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/jcc`
 
-*Alias route:* GET https://api.verifik.co/v2/co/jcc/sanctions
+*エイリアスルート:* GET https://api.verifik.co/v2/co/jcc/sanctions
 
 ### Headers
 
@@ -21,8 +21,8 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Document number to consult (5 to 15 digits, without dots or hyphens). E.g. 14322443 or 900123456. |
-| `documentType` | `string` | No | — | Document type: CC (default), CE, or NIT. |
+| `documentNumber` | `string` | Yes | — | 照会する書類番号（5～15 桁、ピリオドやハイフンなし）。例: 14322443 または 900123456。 |
+| `documentType` | `string` | No | — | 書類の種類: CC（デフォルト）、CE、NIT。 |
 
 ### Example Query
 
@@ -96,38 +96,38 @@
 }
 ```
 
-The **Junta Central de Contadores (JCC)** is the official disciplinary tribunal and regulatory authority for the accounting profession in Colombia under Law 43 of 1990 and Decree 1955 of 2010.
+**Junta Central de Contadores（JCC）** は、Ley 43 de 1990 および Decreto 1955 de 2010 に基づく、コロンビアの会計専門職の公式な懲戒審判所かつ規制機関です。
 
-Verifik provides direct integration with the official registry to verify whether an individual public accountant (*Contador Público*) or accounting firm (*Sociedad de Contadores Públicos*) has active or historical disciplinary sanctions, suspensions, or cancellations of their professional registration card (*Tarjeta Profesional*).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Vendor & Auditor Onboarding:** Ensure external audit teams, statutory auditors (*Revisores Fiscales*), and accounting advisors maintain unblemished professional standing.
-- **Corporate Compliance & SOX:** Mitigate financial reporting risk by validating that signing accountants are legally authorized to certify financial statements under Colombian law.
-- **Procurement & Tenders:** Comply with statutory requirements when contracting consulting or accounting firms for public and private tenders.
+Verifik は公式登録簿と直接連携し、公認会計士個人（*Contador Público*）や会計事務所（*Sociedad de Contadores Públicos*）に、現在または過去の懲戒処分、業務停止、専門職登録証（*Tarjeta Profesional*）の取消があるかを確認します。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use these deterministic test identifiers in sandbox environments:
+### ユースケース
 
-| Document Number | Type | Expected Result |
+- **取引先・監査人のオンボーディング:** 外部監査チーム、法定監査人（*Revisores Fiscales*）、会計アドバイザーに職業上の問題がないことを確認します。
+- **企業コンプライアンスと SOX:** 署名する会計士がコロンビア法のもとで財務諸表を証明する法的資格を持つことを確認し、財務報告リスクを軽減します。
+- **調達・入札:** 公共・民間の入札でコンサルティング会社や会計事務所と契約する際に、法的要件を満たします。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックス環境では、結果が固定された次のテスト用識別子を使用してください。
+
+| 書類番号 | 型 | 期待される結果 |
 | :--- | :--- | :--- |
-| `14322443` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, active suspension resolution `T-018-2026`). |
-| `75086330` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, 3-month suspension). |
-| `12345678` | `CC` | Clean record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `14322443` | `CC` | 制裁対象の会計士プロファイル（`hasSanctions: true`、有効な業務停止決議 `T-018-2026`）。 |
+| `75086330` | `CC` | 制裁対象の会計士プロファイル（`hasSanctions: true`、3 か月の業務停止）。 |
+| `12345678` | `CC` | 制裁なしの記録（`hasSanctions: false`、`totalSanctions: 0`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/jcc
 ```
 
-- Query params: `documentNumber`, `documentType`
+- クエリパラメータ: `documentNumber`、`documentType`

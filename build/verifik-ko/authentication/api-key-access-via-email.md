@@ -1,29 +1,43 @@
-# API Key Access via Email
+# 이메일로 API 키 받기
 
-> Request and confirm an email OTP to obtain your JWT access token
-
+> 이메일 OTP를 요청하고 확인하여 JWT 액세스 토큰을 발급받으세요
 > Canonical docs: https://docs.verifik.co/verifik-ko/authentication/api-key-access-via-email/
-### Endpoint
+
+두 단계로 Verifik JWT 액세스 토큰을 프로그래밍 방식으로 발급받으세요. 등록된 계정 이메일로 일회용 비밀번호(OTP)를 요청한 다음, OTP를 확인하여 `accessToken`을 받습니다.
+
+> **TIP: 대시보드를 통한 더 빠른 방법**
+이미 Smart-Agent에 로그인하셨나요? [**Settings → API Keys**](https://ai.verifik.co/settings/api-key)에서 바로 API 토큰을 만들거나 복사할 수 있습니다.
+
+## 1단계: 이메일 OTP 요청
+
+### 엔드포인트
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
-Request an OTP to be sent to a registered client email.
+등록된 고객 이메일로 OTP 전송을 요청합니다.
 
-### Headers
+### 헤더
 
-| Name | Value |
+| 이름 | 값 |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### 매개변수
 
-| Name | Type | Required | Description |
+| 이름 | 유형 | 필수 | 설명 |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Client email to receive the OTP. |
+| `email` | string | 예 | OTP를 받을 고객 이메일. |
 
-### Request
+### 요청
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
 
 #### Node.js
 
@@ -76,7 +90,7 @@ func main() {
 }
 ```
 
-### Response
+### 응답
 
 #### 200
 
@@ -103,28 +117,39 @@ func main() {
 
 ---
 
-### Endpoint
+## 2단계: OTP 확인 및 JWT 수신
+
+### 엔드포인트
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
-Confirm the OTP and obtain a JWT access token.
+OTP를 확인하고 JWT 액세스 토큰을 발급받습니다.
 
-### Headers
+### 헤더
 
-| Name | Value |
+| 이름 | 값 |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### 매개변수
 
-| Name | Type | Required | Description |
+| 이름 | 유형 | 필수 | 설명 |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Email used in the OTP request. |
-| `otp` | string | Yes | OTP received by email. |
+| `email` | string | 예 | OTP 요청에 사용한 이메일. |
+| `otp` | string | 예 | 이메일로 받은 OTP. |
 
-### Request
+### 요청
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
 
 #### Node.js
 
@@ -175,7 +200,7 @@ func main() {
 }
 ```
 
-### Response
+### 응답
 
 #### 200
 

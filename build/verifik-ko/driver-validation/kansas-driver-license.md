@@ -106,4 +106,4 @@ documentNumber(면허 번호), dateOfBirth(생년월일, DD/MM/YYYY), firstName,
 GET https://api.verifik.co/v2/usa/kansas/driver-license
 ```
 
-- Query params: `documentNumber`, `dateOfBirth`, `firstName`, `lastName`
+- 쿼리 매개변수: `documentNumber`, `dateOfBirth`, `firstName`, `lastName`

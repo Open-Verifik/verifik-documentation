@@ -121,4 +121,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-batches/{id}/cancel
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

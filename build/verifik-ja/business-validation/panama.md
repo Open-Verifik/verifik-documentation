@@ -173,4 +173,4 @@ Verifik は、ラテンアメリカ全域における本人確認、コンプラ
 GET https://api.verifik.co/v2/pa/company
 ```
 
-- Query params: `documentType`, `documentNumber`, `dv`
+- クエリパラメータ: `documentType`、`documentNumber`、`dv`

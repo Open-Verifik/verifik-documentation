@@ -87,7 +87,7 @@ Supprimez un modèle Smart Report personnalisé appartenant au client authentifi
 
 Dans les workflows headless et les pipelines de tests automatisés, utilisez ce point de terminaison pour nettoyer des modèles temporaires ou retirer des conceptions de rapports obsolètes. Les modèles intégrés `"System"` ne peuvent pas être supprimés et renvoient `403` (`system_template_readonly`). La suppression d'un modèle ne consomme pas de crédits et ne supprime pas les rapports `SmartBatch` générés précédemment.
 
-### Notes
+### Remarques
 
 - Les modèles intégrés `"System"` ne peuvent pas être supprimés (`403` `system_template_readonly`).
 - Une fois supprimé, les requêtes `GET`, `PUT` ou `DELETE` suivantes ciblant le même `{id}` renvoient `{ "data": null }` (pour `GET`) ou `404` `not_found` (pour `PUT`/`DELETE`).
@@ -110,4 +110,4 @@ Référence Markdown en texte brut
 DELETE https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

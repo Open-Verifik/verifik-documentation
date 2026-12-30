@@ -115,9 +115,9 @@ Os títulos da área da saúde incluem medicina, enfermagem, odontologia, farmá
 
 Trata-se de triagem de credencial, não de prova de identidade. Para todas as licenças, use [Licença profissional](/verifik-pt/identity/mexico-cedula-profesional). Para o registro civil, use [Cidadão mexicano (CURP)](/verifik-pt/identity/mexico).
 
-## API reference
+## Referência da API
 
-### How matching works
+### Como funciona a correspondência
 
 A consulta é a mesma do endpoint geral de licenças e, em seguida, aplica-se um filtro de saúde.
 
@@ -126,7 +126,7 @@ A consulta é a mesma do endpoint geral de licenças e, em seguida, aplica-se um
 - **Nome** é uma correspondência exata do nome completo. Se nenhuma das licenças correspondentes for um título da área da saúde, a resposta é **404**.
 - `nonHealthCount` é o número de licenças encontradas e excluídas. `isHealthWorker` é `true` sempre que este endpoint retorna 200.
 
-### Notes
+### Observações
 
 - **404** significa que nenhuma licença da área da saúde foi encontrada. Isso inclui um CURP válido sem nenhuma licença e uma pessoa que possui apenas licenças fora da área da saúde (por exemplo, direito).
 - No Smart Batch, esse 404 é um resultado de triagem concluído, não uma linha com falha.
@@ -147,4 +147,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/mx/health-worker
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `firstName`, `lastName`

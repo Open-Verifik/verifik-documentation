@@ -81,4 +81,4 @@
 GET https://api.verifik.co/v2/co/registraduria/votacion
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

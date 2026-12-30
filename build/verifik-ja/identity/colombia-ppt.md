@@ -97,4 +97,4 @@ documentNumber と発行日 expeditionDate（DD/MM/YYYY）が必要です。POST
 GET https://api.verifik.co/v2/co/foreigner-id/ppt
 ```
 
-- Query params: `documentNumber`, `expeditionDate`
+- クエリパラメータ: `documentNumber`、`expeditionDate`

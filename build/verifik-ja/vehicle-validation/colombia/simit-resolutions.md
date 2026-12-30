@@ -92,4 +92,4 @@ SIMIT 決議サービスは、コロンビアの特定の個人または法人�
 GET https://api.verifik.co/v2/co/simit/resoluciones
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

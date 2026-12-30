@@ -84,7 +84,7 @@ Vérifie un certificat du Registro Civil (SRCEI) avec le folio et le code de vé
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `folio` : **10 à 15** caractères.
 - En **mode sandbox** : `folio=50070080804`, `verificationCode=2aacbb9a636a` ; `folio=9004040100001` → **404**.
@@ -97,4 +97,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/registro-civil/certificado
 ```
 
-- Query params: `folio`, `verificationCode`
+- Paramètres de requête : `folio`, `verificationCode`

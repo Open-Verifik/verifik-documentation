@@ -126,10 +126,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `plate: "123456"` | 反則のある 200。 |
-| 必須値が無い | Omit `plate` | コード `409:invalid_params` の 409。 |
+| 必須値が無い | `plate` を省略 | コード `409:invalid_params` の 409。 |
 | 不明な値 | `plate: "ABC"` | COSEVI に反則が無いと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -139,4 +139,4 @@
 GET https://api.verifik.co/v2/cr/traffic-infractions
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

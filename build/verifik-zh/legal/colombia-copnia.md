@@ -125,4 +125,4 @@ Verifik 使用 **`documentType`** 和 **`documentNumber`** 查询 **COPNIA**（*
 GET https://api.verifik.co/v2/co/copnia
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

@@ -105,7 +105,7 @@
 - **CFT 管理:** 支払い審査とテロ資金供与対策の確認に結果を使います。
 - **エスカレーション:** 進める前に、一致をコンプライアンス審査へ回します。
 
-### Notes
+### 備考
 
 - `fullName` または `documentNumber` を送ってください。少なくとも一方は必須です。両方がない場合、API は HTTP 409、コード `MissingParameter`、メッセージ `Either fullName or documentNumber must be provided` を返します。
 - `foundInNetherlandsTerroristSanctions` は、このリストの記録と一致すると `true`、一致しないと `false` です。不一致のとき `details` は空のオブジェクトです。
@@ -122,4 +122,4 @@
 GET https://api.verifik.co/v2/netherlands-terrorist-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- クエリパラメータ: `fullName`、`documentNumber`

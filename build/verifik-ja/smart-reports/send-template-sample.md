@@ -148,5 +148,5 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
 POST https://api.verifik.co/v2/smart-report-templates/{id}/send-sample
 ```
 
-- Path params: `id`
-- Body params: `recipients`, `sampleData`, `subject`, `language`, `printHtml`, `pdfBase64`
+- パスパラメータ: `id`
+- 本文パラメータ: `recipients`、`sampleData`、`subject`、`language`、`printHtml`、`pdfBase64`

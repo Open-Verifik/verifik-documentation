@@ -63,7 +63,7 @@ Smart-Agent 代理（https://ai.verifik.co）暴露了完全相同的 /v2/... �
 ```json
 {
   "name": "Colombia Driver Onboarding Report",
-  "description": "Themed driver verification report for fleet onboarding",
+  "description": "用于车队准入的驾驶员核验主题报告",
   "country": "CO",
   "category": "citizen",
   "isActive": true,
@@ -95,19 +95,19 @@ Smart-Agent 代理（https://ai.verifik.co）暴露了完全相同的 /v2/... �
       "id": "sec-header",
       "type": "header",
       "order": 0,
-      "label": "Driver Verification Report"
+      "label": "驾驶员核验报告"
     },
     {
       "id": "sec-score",
       "type": "scoreGauge",
       "order": 1,
-      "label": "Verification Score"
+      "label": "核验分数"
     },
     {
       "id": "sec-subject",
       "type": "keyValueGrid",
       "order": 2,
-      "label": "Subject Details",
+      "label": "主体详情",
       "dataPath": "inputData",
       "columnsPerRow": 2
     }

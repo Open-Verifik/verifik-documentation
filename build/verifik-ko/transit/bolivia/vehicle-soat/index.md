@@ -84,7 +84,7 @@ Verifik는 **번호판**으로 볼리비아 공식 **SOAT**(*Seguro Obligatorio 
 - **`status`** — 계산된 상태: VIGENTE, VENCIDO 또는 PENDIENTE
 - Verifik **서명** 응답
 
-### Notes
+### 참고 사항
 
 - **`plate`**는 필수이며, 미들웨어가 대문자로 정규화합니다.
 - **`status`**는 현재 날짜 기준 **`validFrom`** 및 **`validTo`**에서 계산됩니다.
@@ -98,4 +98,4 @@ Verifik는 **번호판**으로 볼리비아 공식 **SOAT**(*Seguro Obligatorio 
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

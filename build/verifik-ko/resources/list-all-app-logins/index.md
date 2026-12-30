@@ -1,13 +1,13 @@
-# List All App Logins
+# 모든 앱 로그인 목록
 
-> Retrieve a list of all app login attempts with detailed validation information
+> 상세한 검증 정보와 함께 모든 앱 로그인 시도 목록을 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/list-all-app-logins/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-logins`
 
-Retrieve a list of all app login attempts with detailed validation information
+상세한 검증 정보와 함께 모든 앱 로그인 시도 목록을 조회합니다
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a list of all app login attempts with detailed validation information
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Specifies the page of the results to retrieve. Default is 1 |
-| `populates[]` | `array` | No | — | An array specifying which validations to include (e.g., emailValidation, phoneValidation, biometricValidation) |
-| `sort` | `string` | No | `by` | Field by which to sort the results. Default is by creation date (-createdAt) |
-| `where-existsemailValidation` | `number` | No | — | Filter results where email validation exists (1 to include) |
-| `where-existsphoneValidation` | `number` | No | — | Filter results where phone validation exists (1 to include) |
-| `where-existsbiometricValidation` | `number` | No | — | Filter results where biometric validation exists (1 to include) |
-| `likename` | `string` | No | — | Search results by name (supports partial matching) |
+| `page` | `number` | No | `1` | 조회할 결과 페이지를 지정합니다. 기본값은 1입니다 |
+| `populates[]` | `array` | No | — | 포함할 검증을 지정하는 배열(예: emailValidation, phoneValidation, biometricValidation) |
+| `sort` | `string` | No | `by` | 결과를 정렬할 필드. 기본값은 생성일(-createdAt)입니다 |
+| `where-existsemailValidation` | `number` | No | — | 이메일 검증이 있는 결과만 필터링(포함하려면 1) |
+| `where-existsphoneValidation` | `number` | No | — | 전화 검증이 있는 결과만 필터링(포함하려면 1) |
+| `where-existsbiometricValidation` | `number` | No | — | 생체 인증이 있는 결과만 필터링(포함하려면 1) |
+| `likename` | `string` | No | — | 이름으로 결과 검색(부분 일치 지원) |
 
 ### Example Query
 
@@ -66,12 +66,12 @@ Retrieve a list of all app login attempts with detailed validation information
         "validationMethod": "verificationCode",
         "email": "alex.rivera@example.com",
         "emailData": {
-          "firstName": "Verifik Main Account",
-          "title": "Verifik Client App",
-          "projectName": "Verifik Client App",
-          "contactEmail": "alex.rivera@example.com",
-          "logo": "https://cdn.verifik.co/projects/VerifikClientApp_1726146056389-image.png",
-          "authLink": "https://example.com/sign-in/6266193db77ccc8111730c90?email=alex.rivera@example.com&otp=",
+          "firstName": "Alex Rivera",
+          "title": "Acme Client App",
+          "projectName": "Acme Client App",
+          "contactEmail": "support@example.com",
+          "logo": "https://cdn.verifik.co/projects/example-logo.png",
+          "authLink": "https://access.verifik.co/sign-in/6266193db77ccc8111730c90?email=alex.rivera@example.com&otp=",
           "buttonColor": "#14AE5C",
           "buttonTxtColor": "#FFF"
         },
@@ -79,7 +79,7 @@ Retrieve a list of all app login attempts with detailed validation information
         "expiresAt": "2024-09-13T20:29:17.000Z",
         "extraParams": [],
         "type": "login",
-        "redirectUrl": "https://verifik.app",
+        "redirectUrl": "https://example.com/dashboard",
         "requires2FA": false,
         "ipAddress": "::ffff:172.17.0.1",
         "updatedAt": "2024-09-13T20:19:47.927Z",
@@ -93,10 +93,10 @@ Retrieve a list of all app login attempts with detailed validation information
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/app-logins
 ```
 
-- Query params: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`
+- 쿼리 매개변수: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`

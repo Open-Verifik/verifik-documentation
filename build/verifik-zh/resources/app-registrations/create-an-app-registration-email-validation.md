@@ -1,13 +1,13 @@
-# Create an App Registration Email Validation
+# 创建应用注册邮箱验证
 
-> Create an email validation for an app registration to verify user email addresses
+> 为应用注册创建邮箱验证，以核验用户的邮箱地址
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/app-registrations/create-an-app-registration-email-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/email-validations/app-registration`
 
-This endpoint creates an email validation process specifically for users who are in the middle of an app registration flow. It automatically links the email validation to the user's app registration and handles credit charging for your SmartEnroll plan. A successful response (200) indicates that Verifik has sent an email with an OTP th…
+此接口专为正处于应用注册流程中的用户创建邮箱验证流程。它会自动将邮箱验证与用户的应用注册关联，并处理 SmartEnroll 套餐的额度扣费。成功响应（200）表示 Verifik 已发送包含 OTP 的邮件…
 
 ### Headers
 
@@ -20,16 +20,16 @@ This endpoint creates an email validation process specifically for users who are
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The project ID where this email validation will be performed. This is the _id generated when creating a project Example: `6266193db77ccc8111730c90`. |
-| `validationMethod` | `string` | Yes | — | Defines how the email will be validated. Must be either manual or verificationCode |
-| `email` | `string` | Yes | — | The email address that will be validated. This field is required and will be automatically converted to lowercase and whitespace removed Example: `user@example.com`. |
-| `type` | `string` | Yes | — | The type of process this email validation is for. Must be one of: validation, login, onboarding, or oneTimeLink Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
-| `expiresAt` | `string` | No | `expiration` | Optional timestamp when the OTP code expires. If not provided, a default expiration time will be set. Format: ISO 8601 (e.g., 2024-12-31T23:59:59.000Z) |
-| `redirectUrl` | `string` | No | — | Optional URL where users will be redirected after completing the email validation process |
-| `webhookUrl` | `string` | No | — | Optional external webhook URL for receiving real-time notifications about validation status changes |
-| `requires2FA` | `boolean` | No | `s` | Optional boolean indicating whether two-factor authentication is required. Defaults to false |
-| `ipAddress` | `string` | No | — | Optional IP address of the user requesting the email validation |
-| `language` | `string` | No | `s` | OTP email locale for this send (for example en, es). Source of truth for which language the OTP email uses. Defaults to en if omitted. Not controlled by which language tab was last edited in the project-flow email template editor. |
+| `project` | `string` | Yes | — | 将执行此邮箱验证的项目 ID，即创建项目时生成的 _id Example: `6266193db77ccc8111730c90`. |
+| `validationMethod` | `string` | Yes | — | 定义邮箱的验证方式。必须为 manual 或 verificationCode |
+| `email` | `string` | Yes | — | 要验证的邮箱地址。此字段为必填项，会自动转换为小写并去除空格 Example: `user@example.com`. |
+| `type` | `string` | Yes | — | 此邮箱验证所属的流程类型。必须为以下之一：validation、login、onboarding 或 oneTimeLink Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `expiresAt` | `string` | No | `expiration` | OTP 验证码到期的时间戳（可选）。如未提供，将设置默认到期时间。格式：ISO 8601（例如 2024-12-31T23:59:59.000Z） |
+| `redirectUrl` | `string` | No | — | 用户完成邮箱验证后重定向的 URL（可选） |
+| `webhookUrl` | `string` | No | — | 用于接收验证状态变更实时通知的外部 Webhook URL（可选） |
+| `requires2FA` | `boolean` | No | `s` | 表示是否需要双因素认证的布尔值（可选）。默认为 false |
+| `ipAddress` | `string` | No | — | 请求邮箱验证的用户的 IP 地址（可选） |
+| `language` | `string` | No | `s` | 本次发送的 OTP 邮件语言区域（例如 en、es）。OTP 邮件使用的语言以此值为准。省略时默认为 en。不受项目流程邮件模板编辑器中最后编辑的语言标签页影响。 |
 
 ### Example Request Body
 
@@ -68,7 +68,7 @@ This endpoint creates an email validation process specifically for users who are
       "logo": "https://cdn.verifik.co/access/verifikprojectlogo.png",
       "authLink": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&otp="
     },
-    "otp": "<bcrypt_hashed_otp>4D1m",
+    "otp": "<bcrypt_hashed_otp>",
     "expiresAt": "2024-02-06T19:59:58.000Z",
     "client": "613375a1eab2fe01237f81e2",
     "updatedAt": "2024-02-06T19:49:59.397Z",
@@ -117,40 +117,40 @@ This endpoint creates an email validation process specifically for users who are
 ```
 
 > **WARNING**
-The JWT Token you should use when creating `App Registration Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+创建 `App Registration Email Validations` 时应使用的 JWT 令牌由 `App Registration` 在创建时提供。您必须使用创建[应用注册](/verifik-zh/resources/app-registrations/create-an-app-registration)时返回的令牌来认证此请求。
 
-#### Validation Method Values
+#### 验证方式取值
 
-| Value | Description |
+| 值 | 说明 |
 | --- | --- |
-| `verificationCode` | Send OTP code via email for user verification |
-| `manual` | Manual verification process without OTP |
+| `verificationCode` | 通过邮件发送 OTP 验证码以核验用户 |
+| `manual` | 无需 OTP 的人工核验流程 |
 
-#### Type Values
+#### 类型取值
 
-| Value | Description |
+| 值 | 说明 |
 | --- | --- |
-| `onboarding` | User registration process (recommended for app registrations) |
-| `validation` | General email validation process |
-| `login` | User authentication process |
-| `oneTimeLink` | One-time link validation |
+| `onboarding` | 用户注册流程（推荐用于应用注册） |
+| `validation` | 常规邮箱验证流程 |
+| `login` | 用户身份认证流程 |
+| `oneTimeLink` | 一次性链接验证 |
 
-### Notes
+### 说明
 
-- **App Registration Linking**: This endpoint automatically links the email validation to the user's app registration using the `appRegistrationId` from the authentication token.
-- **Credit Charging**: Each email validation request consumes credits from your SmartEnroll plan (handled automatically).
-- **Enhanced Email Data**: The system automatically populates additional email data including the user's first name from their information validation if available.
-- **Auth Link Generation**: For onboarding flows, the system generates a secure JWT token and auth link for seamless user experience.
-- **Duplicate Prevention**: If an active email validation already exists for the same email, project flow, and type, the system will resend the existing OTP instead of creating a new one.
-- **Security Features**: The system validates email security policies and identity verification requirements based on your project flow configuration.
-- **Email Format**: The email address is automatically converted to lowercase and whitespace is removed.
+- **关联应用注册**：此接口使用认证令牌中的 `appRegistrationId`，自动将邮箱验证与用户的应用注册关联。
+- **额度扣费**：每次邮箱验证请求都会消耗您 SmartEnroll 套餐的额度（自动处理）。
+- **增强的邮件数据**：系统会自动填充额外的邮件数据，包括来自用户信息验证的名字（如有）。
+- **生成认证链接**：对于开户流程，系统会生成安全的 JWT 令牌和认证链接，提供流畅的用户体验。
+- **防止重复**：如果相同邮箱、项目流程和类型已存在有效的邮箱验证，系统将重新发送现有 OTP，而不会创建新的。
+- **安全功能**：系统会根据您的项目流程配置验证邮箱安全策略和身份核验要求。
+- **邮箱格式**：邮箱地址会自动转换为小写并去除空格。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/email-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `language`
+- 请求体参数：`project`、`validationMethod`、`email`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`requires2FA`、`ipAddress`、`language`

@@ -112,7 +112,7 @@ La consultation **RENACYT** lit les diplômes SUNEDU et le registre des chercheu
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Envoyez un document, un code RENACYT, un ORCID ou un nom.
 - Les numéros de document ont par défaut le type `DNI`.
@@ -128,10 +128,10 @@ La consultation **RENACYT** lit les diplômes SUNEDU et le registre des chercheu
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentType: "DNI"`, `documentNumber: "12345678"` | 200 avec des champs de diplôme ou de chercheur. |
-| Valeur obligatoire absente | Omit every search value | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez toutes les valeurs de recherche | 409 MissingParameter. |
 | Valeur inconnue | `documentNumber: "00000000"` | 404 NotFound si ni SUNEDU ni RENACYT n'ont de ligne. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -141,4 +141,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/education/renacyt
 ```
 
-- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`
+- Paramètres de requête : `documentNumber`, `codigoRegistro`, `orcid`, `fullName`

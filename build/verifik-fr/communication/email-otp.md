@@ -109,7 +109,7 @@ Un envoi réussi renvoie la validation e-mail avec le statut sent. Confirmez le 
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Cette route est POST, pas GET.
 - `project`, `validationMethod`, `email` et `type` sont obligatoires.
@@ -124,11 +124,11 @@ Un envoi réussi renvoie la validation e-mail avec le statut sent. Confirmez le 
 
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
-| Enregistrement à la source | the example body | 200 lorsque le code est envoyé. |
-| Valeur obligatoire absente | Omit `project` | 409 MissingParameter. |
+| Enregistrement à la source | l'exemple de corps | 200 lorsque le code est envoyé. |
+| Valeur obligatoire absente | Omettez `project` | 409 MissingParameter. |
 | Valeur inconnue | `email: "not-an-email"` | 409 si le format d'e-mail est invalide. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -138,4 +138,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/communication/email
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`
+- Paramètres du corps : `project`, `validationMethod`, `email`, `type`

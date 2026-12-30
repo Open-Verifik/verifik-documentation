@@ -1,13 +1,13 @@
-# Colombia — RUI Classification
+# コロンビア — RUI 分類
 
-> Query DNP Ventanilla Social Registro Universal de Ingresos (RUI) classification via GET /v2/co/rui.
+> GET /v2/co/rui で DNP Ventanilla Social の Registro Universal de Ingresos（RUI）分類を照会します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/colombia-rui/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/rui`
 
-This endpoint is GET-only (query parameters). POST is also accepted with the same body fields.
+このエンドポイントは GET（クエリパラメータ）を使用します。同じフィールドを本文に入れた POST も受け付けます。
 
 ### Headers
 
@@ -20,8 +20,8 @@ This endpoint is GET-only (query parameters). POST is also accepted with the sam
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, TI, PPT, PEP, RC. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation (5–15 characters). Example: `10000001`. |
+| `documentType` | `string` | Yes | — | CC、CE、TI、PPT、PEP、RC のいずれか。 |
+| `documentNumber` | `string` | Yes | — | スペースや記号を含まない書類番号（5～15 文字）。 Example: `10000001`. |
 
 ### Example Query
 
@@ -76,31 +76,31 @@ This endpoint is GET-only (query parameters). POST is also accepted with the sam
 }
 ```
 
-Verifik queries the **Registro Universal de Ingresos (RUI)** via **DNP Ventanilla Social** using **`documentType`** and **`documentNumber`**.
+Verifik は、**`documentType`** と **`documentNumber`** を使い、**DNP Ventanilla Social** 経由で **Registro Universal de Ingresos（RUI）** を照会します。
 
-> **INFO: Replaces SISBEN**
-This product replaces the retired SISBEN lookup (`GET /v2/co/sisben`). Use **`GET /v2/co/rui`** for current income-group classification from Ventanilla Social.
+> **INFO: SISBEN の後継**
+この製品は、提供を終了した SISBEN 照会（`GET /v2/co/sisben`）に代わるものです。Ventanilla Social の現在の所得グループ分類を取得するには、**`GET /v2/co/rui`** を使用してください。
 
-## What this API returns
+## この API が返す内容
 
-- **`grupoIngresos`** — income-group description when returned by the source
-- **`grupRui`** / **`nivelRui`** — RUI group letter and classification level (for example `A` / `A01`)
-- **Location** — `municipio`, `departamento`, `codMpio`
-- **Person fields** — `nombre`, `sexo`, `edad` when present
-- Document identifiers (`documentType`, `documentNumber`) and a **signed** Verifik response
+- **`grupoIngresos`** — ソースから返された場合の所得グループの説明
+- **`grupRui`** / **`nivelRui`** — RUI のグループ文字と分類レベル（例: `A` / `A01`）
+- **所在地** — `municipio`、`departamento`、`codMpio`
+- **個人フィールド** — 存在する場合は `nombre`、`sexo`、`edad`
+- 書類の識別情報（`documentType`、`documentNumber`）と**署名付き**の Verifik レスポンス
 
-## Notes
+## 注意事項
 
-- **Sandbox**: use document numbers **`10000001`–`10000010`** (and standard sandbox error fixtures) to exercise classification responses without calling the live source.
-- Treat responses as **sensitive personal data**; comply with Colombian privacy rules.
-- Field presence can vary by source availability; always handle nulls for optional person/location fields.
+- **サンドボックス**: 書類番号 **`10000001`–`10000010`**（および標準のサンドボックス用エラーフィクスチャ）を使うと、実際のソースを呼び出さずに分類レスポンスを試せます。
+- レスポンスは**機微な個人データ**として扱い、コロンビアのプライバシー規則を遵守してください。
+- フィールドの有無はソースの可用性によって変わることがあります。任意の個人／所在地フィールドは、常に null を考慮して処理してください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/rui
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

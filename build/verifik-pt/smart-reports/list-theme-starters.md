@@ -130,4 +130,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/smart-report-templates/theme-starters
 ```
 
-- Query params: `theme`
+- Parâmetros de consulta: `theme`

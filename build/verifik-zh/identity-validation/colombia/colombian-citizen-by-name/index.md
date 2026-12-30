@@ -139,4 +139,4 @@
 GET https://api.verifik.co/v2/co/cedula/by-name
 ```
 
-- Query params: `primerNombre`, `primerApellido`, `sexo`, `fecha`, `segundoNombre`, `segundoApellido`
+- 查询参数：`primerNombre`、`primerApellido`、`sexo`、`fecha`、`segundoNombre`、`segundoApellido`

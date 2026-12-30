@@ -1,32 +1,36 @@
-# List All Document Validations
+# Lister toutes les validations de documents
 
-> Retrieve a list of all document validations with optional filtering and pagination
+> Récupérer la liste de toutes les validations de documents, avec filtrage et pagination facultatifs
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/list-all-document-validations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-validations`
 
-This endpoint allows you to retrieve a list of all Document Validations within the Verifik API. You can use this to get a detailed overview of multiple document validations, including their status, associated project, validation methods, and more.
+Récupérez une liste paginée et filtrable des validations de documents appartenant à votre client authentifié : filtrez par status, documentType, validationMethod, type ou inputMethod, et développez les entités associées.
+
+- Lecture gratuite (0 crédit)
+- Pagination et filtres
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Accept` | `application/json` | Yes |
+| `Content-Type` | `application/json` | Yes |
 | `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | — | Specifies the page number for pagination, starting from 1. |
-| `perPage` | `number` | No | — | Defines the number of items per page for pagination. Example: `10`. |
-| `populates[]` | `string` | No | — | Populates the specified field, transforming identifier references into full objects. Available options: appRegistration, projectFlow Values: `appRegistration`, `projectFlow`. |
-| `wherestatus` | `string` | No | — | Where condition to filter by status. Options: ASSESSING, ACTIVE, FAILED, NEEDS_MANUAL_VERIFICATION, NOT_FOUND, EXPIRED, ACTIVE_BUT_UNVERIFIED Values: `ASSESSING`, `ACTIVE`, `FAILED`, `NEEDSMANUALVERIFICATION`, `NOTFOUND`, `EXPIRED`, `ACTIVEBUTUNVERIFIED`. |
-| `wheredocumentType` | `string` | No | — | Filter by document type (e.g., "driver_license", "passport", "national_id") |
-| `wherevalidationMethod` | `string` | No | — | Filter by validation method. Options: MANUAL, OCR, SCAN_PROMPT, SCAN_STUDIO Values: `MANUAL`, `OCR`, `SCANPROMPT`, `SCANSTUDIO`. |
-| `wheretype` | `string` | No | — | Filter by validation type. Options: validation, login, signup, ocr, demo Values: `validation`, `login`, `signup`, `ocr`, `demo`. |
+| `page` | `number` | No | `1` | Numéro de page (à partir de `1`). |
+| `perPage` | `number` | No | `25` | Nombre d'éléments par page. Example: `10`. |
+| `populates[]` | `string[]` | No | — | Entités associées à développer. Values: `appRegistration`, `projectFlow`. |
+| `where_status` | `string` | No | — | Filtrer par statut de validation. Values: `ASSESSING`, `ACTIVE`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, `NOT_FOUND`, `EXPIRED`, `ACTIVE_BUT_UNVERIFIED`. Example: `ACTIVE`. |
+| `where_documentType` | `string` | No | — | Filtrer par type de document (par ex. `CC`, `driver_license`, `passport`). |
+| `where_validationMethod` | `string` | No | — | Filtrer par méthode d'extraction ou de validation. Values: `MANUAL`, `OCR`, `SCAN_PROMPT`, `SCAN_STUDIO`, `SCAN_AGENT`. Example: `OCR`. |
+| `where_type` | `string` | No | — | Filtrer par type de flux. Values: `validation`, `login`, `signup`, `ocr`, `demo`. |
+| `where_inputMethod` | `string` | No | — | Filtrer par mode de capture. Values: `CAMERA`, `FILE_UPLOAD`, `NOT_SET`. |
 
 ### Example Query
 
@@ -34,10 +38,6 @@ This endpoint allows you to retrieve a list of all Document Validations within t
 {
   "page": 1,
   "perPage": 10,
-  "populates[]": [
-    "appRegistration",
-    "projectFlow"
-  ],
   "where_status": "ACTIVE",
   "where_documentType": "driver_license",
   "where_validationMethod": "OCR"
@@ -46,59 +46,35 @@ This endpoint allows you to retrieve a list of all Document Validations within t
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Liste paginée des validations de documents.
 
 ```json
 {
   "data": [
     {
       "_id": "document_validation_123456789",
-      "age": "25",
-      "appRegistration": {
-        "_id": "reg_123456789",
-        "email": "user@example.com",
-        "status": "completed"
-      },
-      "backUrl": "https://example.com/back",
-      "client": "client_123456789",
+      "documentType": "driver_license",
+      "status": "ACTIVE",
+      "validationMethod": "OCR",
       "country": "US",
-      "createdAt": "2024-01-15T10:30:00Z",
       "documentData": {
         "firstName": "John",
         "lastName": "Doe",
-        "documentNumber": "123456789",
-        "birthDate": "1999-01-15"
+        "documentNumber": "123456789"
       },
-      "documentType": "driver_license",
-      "frontUrl": "https://example.com/front",
-      "project": "project_123456789",
-      "projectFlow": {
-        "_id": "flow_123456789",
-        "name": "Example Flow",
-        "type": "onboarding"
-      },
-      "status": "ACTIVE",
-      "updatedAt": "2024-01-15T10:32:00Z",
-      "validationResults": {
-        "documentAuthenticity": "passed",
-        "dataConsistency": "passed"
-      }
+      "createdAt": "2024-01-15T10:30:00Z"
     }
   ],
-  "pagination": {
-    "page": 1,
-    "perPage": 10,
-    "total": 1,
-    "pages": 1
-  },
-  "signature": {
-    "dateTime": "April 11, 2023 12:25 PM",
-    "message": "Certified by Verifik.co"
-  }
+  "total": 1,
+  "limit": 10,
+  "page": 1,
+  "pages": 1
 }
 ```
 
-#### 400
+#### 400 Invalid Params
 
 ```json
 {
@@ -115,4 +91,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/document-validations
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wheredocumentType`, `wherevalidationMethod`, `wheretype`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Paramètres de requête : `page`, `perPage`, `populates[]`, `where_status`, `where_documentType`, `where_validationMethod`, `where_type`, `where_inputMethod`.

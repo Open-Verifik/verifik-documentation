@@ -103,7 +103,7 @@ Envie `fullName`, `documentNumber` ou ambos. Pelo menos um dos dois é obrigató
 - **Diligência no setor financeiro:** Use o resultado ao cadastrar um correspondente, intermediário ou fornecedor.
 - **Evidência de política:** Guarde a resposta certificada quando o procedimento exigir esta fonte.
 
-### Notes
+### Observações
 
 - Envie `fullName` ou `documentNumber`. Pelo menos um é obrigatório. Se ambos faltarem, a API retorna HTTP 409 com o código `MissingParameter` e a mensagem `Either fullName or documentNumber must be provided`.
 - `foundInMalaysiaScAob` é `true` quando a consulta corresponde a um registro desta lista e `false` quando não corresponde. `details` é um objeto vazio quando não há correspondência.
@@ -120,4 +120,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/malaysia-sc-aob
 ```
 
-- Query params: `fullName`, `documentNumber`
+- Parâmetros de consulta: `fullName`, `documentNumber`

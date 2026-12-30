@@ -140,7 +140,7 @@ SmartReports 가이드 및 API 레퍼런스 섹션을 살펴보세요.
   - [헤드리스 API 가이드](/verifik-ko/smart-reports/headless-api-guide) — UI 없이 원샷 동기/비동기 실행, 웹훅, 폴링, 사용자 지정 레시피 및 오류 처리를 수행합니다.
   - [MCP 및 AI 에이전트](/verifik-ko/smart-reports/mcp-and-ai-agents) — Streamable HTTP MCP 서버(`https://ai.verifik.co/mcp`), 10개의 `smart_report_*` 도구 전체, OpenAPI 검색 및 앱 내 **Developer & AI Agent Kit**을 다룹니다.
   - [SmartReports 웹훅](/verifik-ko/resources/smart-reports-webhooks) — 6가지 `smart_batch_*` 웹훅 이벤트 전체, 페이로드 스키마, URL 결정 순서 및 재시도 일정을 다룹니다.
-- **Reports API**
+- **보고서 API**
   - [Smart Report 실행](/verifik-ko/smart-reports/run-a-smart-report) (`POST /v2/smart-reports/run`) — 종단 간 헤드리스 실행
   - [Smart Report 목록 조회](/verifik-ko/smart-reports/list-smart-reports) (`GET /v2/smart-reports`)
   - [Smart Report 생성](/verifik-ko/smart-reports/create-a-smart-report) (`POST /v2/smart-reports`)
@@ -151,7 +151,7 @@ SmartReports 가이드 및 API 레퍼런스 섹션을 살펴보세요.
   - [Smart Report PDF 다운로드](/verifik-ko/smart-reports/download-smart-report-pdf) (`GET /v2/smart-reports/{id}/download`)
   - [Smart Report HTML 조회](/verifik-ko/smart-reports/retrieve-smart-report-html) (`GET /v2/smart-reports/{id}/html`)
   - [이메일로 Smart Report 전송](/verifik-ko/smart-reports/send-smart-report-email) (`POST /v2/smart-reports/{id}/send-email`)
-- **Templates API**
+- **템플릿 API**
   - [리포트 템플릿 목록 조회](/verifik-ko/smart-reports/list-report-templates) (`GET /v2/smart-report-templates`)
   - [리포트 템플릿 생성](/verifik-ko/smart-reports/create-a-report-template) (`POST /v2/smart-report-templates`)
   - [리포트 템플릿 조회](/verifik-ko/smart-reports/retrieve-a-report-template) (`GET /v2/smart-report-templates/{id}`)
@@ -166,7 +166,7 @@ SmartReports 가이드 및 API 레퍼런스 섹션을 살펴보세요.
   - [시뮬레이션 응답 조회](/verifik-ko/smart-reports/retrieve-simulated-response) (`GET /v2/smart-report-templates/simulated-responses/{code}`)
   - [템플릿 샘플 전송](/verifik-ko/smart-reports/send-template-sample) (`POST /v2/smart-report-templates/{id}/send-sample`)
   - [템플릿 샘플 다운로드](/verifik-ko/smart-reports/download-template-sample) (`POST /v2/smart-report-templates/{id}/download-sample`)
-- **Presets & Configurations API**
+- **프리셋 및 구성 API**
   - [리포트 프리셋 목록 조회](/verifik-ko/smart-reports/list-report-presets) (`GET /v2/smart-batch-presets`)
   - [리포트 프리셋 복제](/verifik-ko/smart-reports/clone-a-report-preset) (`POST /v2/smart-batch-presets/{systemKey}/clone`)
   - [배치 구성 목록 조회](/verifik-ko/smart-reports/list-batch-configurations) (`GET /v2/batch-configurations`)
@@ -175,7 +175,7 @@ SmartReports 가이드 및 API 레퍼런스 섹션을 살펴보세요.
   - [배치 구성 입력 스키마 조회](/verifik-ko/smart-reports/retrieve-configuration-input-schema) (`GET /v2/batch-configurations/{id}/input-schema`)
   - [배치 구성 수정](/verifik-ko/smart-reports/update-a-batch-configuration) (`PUT /v2/batch-configurations/{id}`)
   - [배치 구성 삭제](/verifik-ko/smart-reports/delete-a-batch-configuration) (`DELETE /v2/batch-configurations/{id}`)
-- **Batch Execution API**
+- **배치 실행 API**
   - [Smart Batch 목록 조회](/verifik-ko/smart-reports/list-smart-batches) (`GET /v2/smart-batches`)
   - [Smart Batch 생성](/verifik-ko/smart-reports/create-a-smart-batch) (`POST /v2/smart-batches`)
   - [파일로 Smart Batch 생성](/verifik-ko/smart-reports/create-smart-batch-from-file) (`POST /v2/smart-batches/from-file`)

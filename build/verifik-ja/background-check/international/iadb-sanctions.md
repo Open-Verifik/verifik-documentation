@@ -1,13 +1,13 @@
-# Inter-American Development Bank (IDB) Sanctions
+# 米州開発銀行（IDB）の制裁
 
-> Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
+> 汚職、詐欺、強要の行為により米州開発銀行グループから制裁を受けた企業と個人を照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/iadb-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/iadb-sanctions`
 
-Screen firms and individuals sanctioned by the Inter-American Development Bank Group for corrupt, fraudulent, or coercive practices.
+汚職、詐欺、強要の行為により米州開発銀行グループから制裁を受けた企業と個人を照合します。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen firms and individuals sanctioned by the Inter-American Development Bank G
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full corporate or individual name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Corporate Tax ID or national identity number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NIT, EIN, CC, PAS). Default: CC. |
+| `fullName` | `string` | Conditional | — | 検索する企業または個人の正式名称。書類のパラメータを指定しない場合は必須です。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 法人の納税者番号または国民識別番号。fullName を指定しない場合は必須です。 |
+| `documentType` | `string` | No | `CC` | 書類の種類（例: NIT、EIN、CC、PAS）。デフォルト: CC。 |
 
 ### Example Query
 
@@ -90,35 +90,35 @@ Screen firms and individuals sanctioned by the Inter-American Development Bank G
 }
 ```
 
-The **Inter-American Development Bank (IDB / BID)** Sanctions List comprises firms and individuals that have been sanctioned by the IDB Group Sanctions Committee for engaging in prohibited practices—including fraud, corruption, collusion, and coercion—in connection with IDB-financed activities.
+**米州開発銀行（IDB / BID）** の制裁リストには、IDB が融資する活動に関連して、詐欺、汚職、談合、強要などの禁止行為を行ったとして、IDB グループの制裁委員会から制裁を受けた企業と個人が掲載されています。
 
-Sanctions imposed by the IDB Group include public debarment, conditional non-debarment, and reprimands, and are enforced globally across participating MDBs through the 2010 Cross-Debarment Agreement.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Latin American Infrastructure Due Diligence:** Screen contractors and engineering firms bidding on infrastructure projects in Latin America and the Caribbean.
-- **Cross-Debarment Verification:** Ensure compliance with multilateral bank sanctions before executing consortium or joint-venture agreements.
-- **Vendor Integrity Programs:** Maintain an automated audit trail for supplier compliance under institutional anti-corruption guidelines.
+IDB グループが科す制裁には、公開の排除措置、条件付き非排除、譴責があり、2010 年の相互排除協定により、参加する国際開発金融機関（MDB）を通じて世界的に適用されます。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Endpoint | Expected Result |
+### ユースケース
+
+- **ラテンアメリカのインフラ案件のデューデリジェンス:** ラテンアメリカ・カリブ地域のインフラ事業に入札する請負業者やエンジニアリング会社を照合します。
+- **相互排除の確認:** コンソーシアムや合弁契約を結ぶ前に、国際開発金融機関の制裁を遵守していることを確認します。
+- **取引先の健全性プログラム:** 組織の腐敗防止ガイドラインに基づき、サプライヤーのコンプライアンスに関する監査証跡を自動的に維持します。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/iadb-sanctions` | Sanction record found (`foundInIADB: true`). |
-| Even Document `10000002` | `/v2/iadb-sanctions` | Clean record (`foundInIADB: false`). |
+| 奇数の書類番号 `10000001` | `/v2/iadb-sanctions` | 制裁記録あり（`foundInIADB: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/iadb-sanctions` | 該当なし（`foundInIADB: false`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/iadb-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

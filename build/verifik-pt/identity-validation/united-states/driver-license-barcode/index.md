@@ -1,13 +1,13 @@
-# United States — Driver License Barcode (AAMVA PDF417)
+# Estados Unidos — Código de barras da carteira de motorista (AAMVA PDF417)
 
-> Parse and validate American driver license PDF417 barcodes conforming to AAMVA standards from raw barcode strings or rear document images.
+> Interprete e valide códigos de barras PDF417 de carteiras de motorista dos EUA conforme os padrões AAMVA, a partir de strings brutas do código de barras ou de imagens do verso do documento.
 > Canonical docs: https://docs.verifik.co/verifik-pt/identity-validation/united-states/driver-license-barcode/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/usa/driver-license/barcode`
 
-Parse and extract structured identity data from a rear US driver license barcode payload or image.
+Interprete e extraia dados de identidade estruturados do conteúdo ou da imagem do código de barras no verso de uma carteira de motorista dos EUA.
 
 ### Headers
 
@@ -21,10 +21,10 @@ Parse and extract structured identity data from a rear US driver license barcode
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `rawBarcode` | `string` | Conditional | — | Raw ANSI/AAMVA PDF417 text string obtained from a hardware 2D barcode scanner or client SDK. Required if backImage is omitted. |
-| `backImage` | `string` | Conditional | — | Base64-encoded image string or public HTTPS URL of the rear side of the driver license. Required if rawBarcode is omitted. Example: `https://cdn.example.com/id-back-california.jpg`. |
-| `licenseNumber` | `string` | No | — | Expected driver license number to confirm matching during parsing. |
-| `state` | `string` | No | — | Expected two-letter US state postal abbreviation (e.g., CA, FL, NY, TX). |
+| `rawBarcode` | `string` | Conditional | — | String de texto PDF417 ANSI/AAMVA bruta, obtida por um leitor físico de código de barras 2D ou SDK do cliente. Obrigatória se backImage for omitido. |
+| `backImage` | `string` | Conditional | — | String de imagem codificada em base64 ou URL HTTPS pública do verso da carteira de motorista. Obrigatória se rawBarcode for omitido. Example: `https://cdn.example.com/id-back-california.jpg`. |
+| `licenseNumber` | `string` | No | — | Número esperado da carteira de motorista, para confirmar a correspondência durante a interpretação. |
+| `state` | `string` | No | — | Sigla postal de duas letras do estado dos EUA esperada (por exemplo, CA, FL, NY, TX). |
 
 ### Example Request Body
 
@@ -121,31 +121,31 @@ Parse and extract structured identity data from a rear US driver license barcode
 }
 ```
 
-The **United States Driver License Barcode API** decodes, standardizes, and validates the PDF417 two-dimensional barcode embedded on the reverse of driver licenses and identification cards issued by all 50 US states, the District of Columbia, and US territories.
+A **API de código de barras de carteiras de motorista dos Estados Unidos** decodifica, padroniza e valida o código de barras bidimensional PDF417 presente no verso das carteiras de motorista e de identidade emitidas pelos 50 estados dos EUA, pelo Distrito de Colúmbia e pelos territórios dos EUA.
 
-Engineered to comply with the American Association of Motor Vehicle Administrators (**AAMVA**) Card Design Standard (CDS), the API extracts demographics, document identifiers, expiration dates, REAL ID compliance indicators, and machine-readable data subfiles from either raw scanner output or camera image captures.
-
----
-
-## API Reference
-
-### Notes
-
-- **AAMVA Issuer Identification Number (IIN):** The 6-digit numeric prefix identifies the issuing jurisdiction (e.g., `636014` designates California, `636010` designates Florida, `636001` designates New York) under official motor vehicle administration standards.
-- **REAL ID Verification:** Documents marked `isRealIdCompliant: true` satisfy federal statutory standards under the REAL ID Act for domestic airline boarding and federal building access.
-- **Calculated Age & Expiration:** The endpoint automatically calculates subject age from the decoded date of birth and computes real-time `isExpired` boolean status against the current UTC date.
+Projetada para atender ao Card Design Standard (CDS) da American Association of Motor Vehicle Administrators (**AAMVA**), a API extrai dados demográficos, identificadores do documento, datas de validade, indicadores de conformidade com o REAL ID e subarquivos de dados legíveis por máquina, a partir da saída bruta do leitor ou de imagens de câmera.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### Notas
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **AAMVA Issuer Identification Number (IIN):** o prefixo numérico de 6 dígitos identifica a jurisdição emissora (por exemplo, `636014` indica a Califórnia, `636010` a Flórida e `636001` Nova York) segundo os padrões oficiais de administração de veículos.
+- **Verificação REAL ID:** documentos com `isRealIdCompliant: true` atendem aos padrões legais federais do REAL ID Act para embarque em voos domésticos e acesso a prédios federais.
+- **Cálculo de idade e validade:** o endpoint calcula automaticamente a idade da pessoa a partir da data de nascimento decodificada e determina em tempo real o booleano `isExpired` em relação à data UTC atual.
+
+---
+
+## Testes no sandbox
+
+Use os seguintes parâmetros de teste no modo Sandbox para simular cada cenário de resposta sem consumir créditos de produção:
+
+| Cenário | Parâmetros a enviar | Status HTTP e resultado esperados |
 | :--- | :--- | :--- |
-| **Valid California REAL ID Barcode** | `licenseNumber: "D1234567"`, `state: "CA"` (or sample `rawBarcode`) | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
-| **Unreadable / Invalid Barcode** | `licenseNumber: "UNREADABLE"` or `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
-| **Missing Parameters** | Omit `rawBarcode`, `backImage`, and `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **Código de barras REAL ID válido da Califórnia** | `licenseNumber: "D1234567"`, `state: "CA"` (ou `rawBarcode` de exemplo) | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
+| **Código de barras ilegível / inválido** | `licenseNumber: "UNREADABLE"` or `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
+| **Parâmetros ausentes** | Omita `rawBarcode`, `backImage` e `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
 
 Referência Markdown em texto simples
 
@@ -155,4 +155,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/usa/driver-license/barcode
 ```
 
-- Body params: `rawBarcode`, `backImage`, `licenseNumber`, `state`
+- Parâmetros do corpo: `rawBarcode`, `backImage`, `licenseNumber`, `state`

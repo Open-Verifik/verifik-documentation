@@ -45,7 +45,7 @@ Verifik LLC(및 Say Shannon Colombia SAS 등 제휴·리셀러·연관·관계 �
 
 **서비스(Service(s)):** 사용자가 이용하는 Software as a Service 형태의 클라우드 컴퓨팅 제품, 서비스, API 및 앱(APP)을 의미하며, 시험 이용 또는 무료 제공되는 제품 및 서비스를 포함하되 이에 국한되지 않습니다:
 
-#### APIs
+#### API
 
 1. **Database Screening.** 공식 공공 데이터베이스와의 정보주체 교차 확인 및 검증.
 2. **Access.** 비밀번호를 더 강력한 인증으로 대체
@@ -53,7 +53,7 @@ Verifik LLC(및 Say Shannon Colombia SAS 등 제휴·리셀러·연관·관계 �
 4. **Scan Doc.** OCR로 문서 데이터 추출
 5. **HumanAuthn.** 암호화 및 감지를 위한 새로운 기본 기능
 
-#### APPS
+#### 앱
 
 1. **SmartCHECK.** 공식 공공 데이터베이스와의 정보주체 교차 확인 및 검증.
 2. **SmartACCESS.** 앱을 위한 비밀번호 없는 인증
@@ -117,9 +117,9 @@ Verifik 앱에 접근하면 제공되는 각 서비스마다 고유한 결제 �
 
 | **서비스** | **결제 요금제** | **크레딧 유효기간** |
 | --- | --- | --- |
-| **Database Screening** | **구독(Subscription):** Starter, Basic, Plus, Business, Enterprise | 월간 또는 연간 |
-| **Face Recognition** | **계약 / 구독(Subscription)** | 월간 또는 연간 |
-| **Scan Doc** | **계약/PAYG** | 월간 또는 연간 |
+| **데이터베이스 심사** | **구독(Subscription):** Starter, Basic, Plus, Business, Enterprise | 월간 또는 연간 |
+| **얼굴 인식** | **계약 / 구독(Subscription)** | 월간 또는 연간 |
+| **문서 스캔** | **계약/PAYG** | 월간 또는 연간 |
 | **HumanAuthn** | **계약** | 월간 또는 연간 |
 | **smartCHECK** | **구독(Subscription):** Starter, Basic, Plus, Business, Enterprise | 월간 또는 연간 |
 | **smartACCESS** | **구독(Subscription):** Free, Plus, Business, Enterprise | 월간 또는 연간 |
@@ -129,7 +129,7 @@ Verifik 앱에 접근하면 제공되는 각 서비스마다 고유한 결제 �
 
 사용자는 앱에서 구매하거나 계약에서 합의한 요금제 요율의 적용을 받습니다.&#x20;
 
-#### PAYG
+#### 종량제
 
 종량제(Pay-As-You-Go, PAYG) 요금제는 smartENROLL 서비스 내에 통합된 smartScan 및 scanDoc 서비스 모두에 적용됩니다. 사용자가 활성 구독 요금제 또는 사용 가능한 크레딧 잔액을 유지하는 경우, 두 서비스의 소비는 할인됩니다.
 
@@ -153,7 +153,7 @@ PAYG 요금제 하에서 앱을 통해 서비스에 대한 접근을 중단 없�
 
 서비스(smartCHECK, smartENROLL, smartACCESS, smartLINK) 중 어느 것에서든 프로젝트를 구성할 때 기능을 활성화하면, 기능이 소비된 직후 앱이 연결된 가격을 자동으로 청구합니다. 각 기능의 가격은 프로젝트 섹션 또는 대시보드에 표시됩니다.
 
-#### Enterprise
+#### 엔터프라이즈
 
 Verifik은 모든 서비스에 대해 Enterprise 요금제를 제공하며, Verifik 영업 담당자에게 연락하여만 취득할 수 있습니다. 요금 요율, 소비량 및 크레딧 조건의 세부 사항은 연간 계약에서 협의합니다.
 

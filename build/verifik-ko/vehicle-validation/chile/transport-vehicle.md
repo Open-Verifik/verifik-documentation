@@ -68,4 +68,4 @@ GET /v2/cl/transport-vehicle로 칠레 대중교통 RNT를 조회합니다.
 GET https://api.verifik.co/v2/cl/transport-vehicle
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

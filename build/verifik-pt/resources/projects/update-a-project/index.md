@@ -1,13 +1,13 @@
-# Update Project
+# Atualizar projeto
 
-> Update project configuration with step-by-step approach matching the frontend wizard
+> Atualize a configuração do projeto passo a passo, seguindo o assistente do frontend
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/projects/update-a-project/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v3/projects/{id}`
 
-Update project configuration using a step-by-step approach that matches the SmartEnroll frontend wizard. This endpoint supports partial updates, allowing you to modify specific sections without affecting others.
+Atualize a configuração do projeto passo a passo, da mesma forma que o assistente do frontend do SmartEnroll. Este endpoint aceita atualizações parciais, permitindo modificar seções específicas sem afetar as demais.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Update project configuration using a step-by-step approach that matches the Smar
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | Identificador único do projeto |
 
 ### Example Path Parameters
 
@@ -150,15 +150,15 @@ Update project configuration using a step-by-step approach that matches the Smar
 }
 ```
 
-### Notes
+### Notas
 
-- **Step-by-Step Updates**: The endpoint supports the same 6-step configuration process used in the SmartEnroll frontend wizard (Data Protection, Sign-up Form, Documents, Liveness, Integration, Branding).
-- **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others remain unchanged.
-- **Project Flow Creation**: If you update `projectFlow` fields on a project that doesn't have a projectFlow, a new one will be created automatically.
-- **Demo Mode**: Can be enabled/updated with `demoMode: true`. The system will auto-generate a 6-digit OTP if not provided, or you can set a custom `demoOTP`.
-- **Validation**: When updating a project with projectFlow configuration, all fields are validated against the complete configuration to ensure consistency.
-- **Step Values**: `steps.document` and `steps.liveness` can be `mandatory`, `optional`, or `skip`.
-- **Verification Methods**: Required when `steps.document` is not "skip". Options: `SCAN_ZERO`, `SCAN_PROMPT`, `SCAN_STUDIO`.
+- **Atualizações passo a passo**: o endpoint aceita o mesmo processo de configuração em 6 etapas usado no assistente do frontend do SmartEnroll (Proteção de dados, Formulário de cadastro, Documentos, Prova de vida, Integração, Identidade visual).
+- **Atualizações parciais**: você pode atualizar qualquer combinação de campos. Somente os campos especificados serão atualizados; os demais permanecem inalterados.
+- **Criação de fluxo de projeto**: se você atualizar campos de `projectFlow` em um projeto que não tem projectFlow, um novo será criado automaticamente.
+- **Modo de demonstração**: pode ser habilitado/atualizado com `demoMode: true`. O sistema gera automaticamente um OTP de 6 dígitos se ele não for informado, ou você pode definir um `demoOTP` personalizado.
+- **Validação**: ao atualizar um projeto com configuração projectFlow, todos os campos são validados em relação à configuração completa para garantir consistência.
+- **Valores das etapas**: `steps.document` e `steps.liveness` podem ser `mandatory`, `optional` ou `skip`.
+- **Métodos de verificação**: obrigatório quando `steps.document` não é "skip". Opções: `SCAN_ZERO`, `SCAN_PROMPT`, `SCAN_STUDIO`.
 
 Referência Markdown em texto simples
 
@@ -168,4 +168,4 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

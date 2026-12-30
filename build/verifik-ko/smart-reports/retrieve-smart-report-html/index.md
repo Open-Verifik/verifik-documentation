@@ -104,5 +104,5 @@
 GET https://api.verifik.co/v2/smart-reports/{id}/html
 ```
 
-- Path params: `id`
-- Query params: `rowIndex`, `preview`, `score`, `scoreProfile`
+- 경로 매개변수: `id`
+- 쿼리 매개변수: `rowIndex`, `preview`, `score`, `scoreProfile`

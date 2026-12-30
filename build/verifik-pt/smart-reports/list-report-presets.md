@@ -165,4 +165,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/smart-batch-presets
 ```
 
-- Query params: `country`, `category`, `tier`, `search`, `text`
+- Parâmetros de consulta: `country`, `category`, `tier`, `search`, `text`

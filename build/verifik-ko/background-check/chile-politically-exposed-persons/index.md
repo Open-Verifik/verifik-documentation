@@ -1,13 +1,13 @@
-# Chile — Politically Exposed Persons (PEP / Ley 19.913 & UAF)
+# 칠레 — 정치적 주요 인물(PEP / Ley 19.913 및 UAF)
 
-> Screen Chilean citizens (RUT) and full names against official PEP registries under Ley N° 19.913, Circular UAF N° 49/2012, and senior public officials registries with 2-year post-mandate lookback.
+> Ley N° 19.913, Circular UAF N° 49/2012 및 고위 공직자 등록부에 따른 공식 PEP 등록부에서 칠레 시민(RUT)과 전체 이름을 조회합니다. 퇴임 후 2년의 소급 기간이 적용됩니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/chile-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/cl/politically-exposed-persons`
 
-Screen Chilean citizens (RUT) and full names against official PEP registries under Ley N° 19.913, Circular UAF N° 49/2012, and senior public officials registries with 2-year post-mandate lookback.
+Ley N° 19.913, Circular UAF N° 49/2012 및 고위 공직자 등록부에 따른 공식 PEP 등록부에서 칠레 시민(RUT)과 전체 이름을 조회합니다. 퇴임 후 2년의 소급 기간이 적용됩니다.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Chilean citizens (RUT) and full names against official PEP registries und
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `rut` | `string` | Conditional | — | Chilean RUT number (e.g. 16152235-6 or 7012456-8). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for rut. Example: `16152235-6`. |
-| `documentType` | `string` | No | — | Document type: RUT (default). |
-| `fullName` | `string` | Conditional | — | Full legal name of the person to screen. Required if RUT is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to true. |
+| `rut` | `string` | Conditional | — | 칠레 RUT 번호(예: 16152235-6 또는 7012456-8). fullName을 생략하면 필수입니다. |
+| `documentNumber` | `string` | Conditional | — | rut의 별칭. Example: `16152235-6`. |
+| `documentType` | `string` | No | — | 문서 유형: RUT(기본값). |
+| `fullName` | `string` | Conditional | — | 조회할 사람의 법적 전체 이름. RUT를 생략하면 필수입니다. |
+| `includeFormer` | `boolean` | No | `s` | 법정 2년 소급 기간 내의 전직 PEP(*ex-PEP*)를 포함합니다. 기본값은 true입니다. |
 
 ### Example Query
 
@@ -115,28 +115,28 @@ Screen Chilean citizens (RUT) and full names against official PEP registries und
 }
 ```
 
-Screen Chilean citizens by **RUT (`documentNumber` or `rut`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering and terrorism financing prevention (AML/CFT) under:
+자금세탁 및 테러자금조달 방지(AML/CFT)를 위해 **RUT(`documentNumber` 또는 `rut`)** 나 **법적 전체 이름(`fullName`)** 으로 칠레 시민을 통합된 공식 정치적 주요 인물(PEP) 등록부에서 조회합니다. 근거 규정은 다음과 같습니다:
 
 - **Ley N° 19.913** (*Crea la Unidad de Análisis Financiero y modifica diversas disposiciones en materia de lavado y blanqueo de activos*)
 - **Circular UAF N° 49/2012** (Instrucciones sobre Personas Expuestas Políticamente)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public office).
+- 의무적인 **퇴임 후 2년 소급 기간**(공직 퇴임 후의 *período de carencia*).
 
 ---
 
-## API Reference
+## API 참조
 
-### Notes
+### 참고
 
-- Regulatory screening for financial institutions, fintechs, stock brokers, and reporting entities regulated by UAF Chile.
-- When `includeFormer=true`, former public officials who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test RUTs include `16152235-6` (President), `7012456-8` (Minister of Finance), and `18945612-3` (Clean / Non-PEP).
+- 금융기관, 핀테크, 증권 중개사 및 UAF Chile의 규제를 받는 보고 의무 기관을 위한 규제 스크리닝.
+- `includeFormer=true`이면 최근 2년 이내에 퇴임한 전직 공직자가 `isFormerPep: true` 및 `isPep: true`로 반환됩니다.
+- 샌드박스 모드의 테스트 RUT에는 `16152235-6`(대통령), `7012456-8`(재무부 장관), `18945612-3`(이상 없음 / PEP 아님)이 있습니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/cl/politically-exposed-persons
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- 쿼리 매개변수: `rut`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

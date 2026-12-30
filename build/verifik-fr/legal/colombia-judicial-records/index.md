@@ -77,4 +77,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/rama/juzgado/expedientes
 ```
 
-- Query params: `documentType`, `documentNumber`, `city`
+- Paramètres de requête : `documentType`, `documentNumber`, `city`

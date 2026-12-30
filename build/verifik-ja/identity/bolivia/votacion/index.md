@@ -91,7 +91,7 @@ Verifikは**CI**と**生年月日**を使用して**Yo Participo (OEP)**を照�
 - **任意フィールド** — ソースに含まれる場合 `isJury`、`jurySortDate`、`politicalMembership`、`latitude`、`longitude`
 - Verifik **署名**付きレスポンス
 
-### Notes
+### 備考
 
 - **`documentType`**は**`CI`**である必要があり、**`dateOfBirth`**は必須でOEP記録と一致する必要があります。
 - 任意の陪審員、党員、座標フィールドはソースHTML/JSONに含まれる場合のみ表示されます。
@@ -105,4 +105,4 @@ Verifikは**CI**と**生年月日**を使用して**Yo Participo (OEP)**を照�
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- クエリパラメータ: `documentType`、`documentNumber`、`dateOfBirth`

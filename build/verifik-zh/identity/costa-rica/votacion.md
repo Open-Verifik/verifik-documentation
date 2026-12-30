@@ -96,7 +96,7 @@ Verifik 通过 **CCCR**（哥斯达黎加 cédula，**9 至 13 位**）查询 **
 - **可选字段** — 数据源包含时的 `latitude`, `longitude`
 - Verifik **签名** 响应
 
-### Notes
+### 备注
 
 - **`documentType`** 必须为 **`CCCR`**；**`documentNumber`** 必须为 **9 至 13** 位数字。
 - **生产示例 ID：** `401310036`, `401310030`, `401310039`, `402330708`, `114070037`.
@@ -112,4 +112,4 @@ Verifik 通过 **CCCR**（哥斯达黎加 cédula，**9 至 13 位**）查询 **
 GET https://api.verifik.co/v2/cr/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

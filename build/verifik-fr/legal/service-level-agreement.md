@@ -59,7 +59,7 @@ Verifik notifiera par écrit, au moins sept (7) jours calendaires à l’avance,
 
 | Disponibilité | Produit |
 | --- | --- |
-| Bases de données : 90,00 % ou plus | smartCHECK, DB Screening |
+| Bases de données : 90,00 % ou plus | smartCHECK, filtrage de bases de données |
 | E-mail/téléphone : 99,00 % ou plus | smartACCESS, smartENROLL |
 | Biométrie : 99,00 % ou plus | smartACCESS, smartENROLL |
 | Numérisation de documents : 99,00 % ou plus | smartENROLL, smartACCESS |

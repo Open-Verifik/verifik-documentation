@@ -1,15 +1,15 @@
-# Health
+# 의료
 
-> RETHUS health-professional registry and social security affiliations APIs for Colombia.
+> 콜롬비아 RETHUS 보건 전문가 등록부 및 사회보장 가입 API.
 > Canonical docs: https://docs.verifik.co/verifik-ko/legal/health/
 
-## Colombia — API coverage
+## 콜롬비아 — API 지원 범위
 
-- **[Colombia — RETHUS (health professionals registry)](/legal/colombia-rethus)** — `GET /v2/co/cedula/rethus` using **document type** (CC, CE, PPT) and **document number**.
+- **[콜롬비아 — RETHUS(보건 전문가 등록부)](/verifik-ko/legal/colombia-rethus)** — **문서 유형**(CC, CE, PPT)과 **문서 번호**를 사용하는 `GET /v2/co/cedula/rethus`.
 
-- **[Colombia — Health & social security affiliations](/legal/verify-colombian-affiliations)** — `GET /v2/co/afiliaciones` (EPS, ARL, pension, compensation funds, severance) using **document type**, **document number**, and **issue date** (`DD/MM/YYYY`).
+- **[콜롬비아 — 건강 및 사회보장 가입](/verifik-ko/legal/verify-colombian-affiliations)** — **문서 유형**, **문서 번호**, **발급일**(`DD/MM/YYYY`)을 사용하는 `GET /v2/co/afiliaciones`(EPS, ARL, 연금, 가족수당기금, 퇴직금).
 
-## Use cases
+## 사용 사례
 
-- **Healthcare verification** and **credentialing** (RETHUS)
-- **Employment** and **benefits** checks (affiliations / RUAF)
+- **보건 의료 확인** 및 **자격 확인**(RETHUS)
+- **고용** 및 **복리후생** 점검(가입 정보 / RUAF)

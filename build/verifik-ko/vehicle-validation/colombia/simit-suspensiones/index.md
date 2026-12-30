@@ -93,4 +93,4 @@ SIMIT 에서 운전면허 정지 또는 취소 등 신분과 연관된 제재 �
 GET https://api.verifik.co/v2/co/simit/suspensiones
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

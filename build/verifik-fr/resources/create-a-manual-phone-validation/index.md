@@ -36,7 +36,7 @@ Crée une Phone Validation autonome et envoie un OTP par SMS ou WhatsApp. Aucun 
   "phone": "3001234567",
   "countryCode": "+57",
   "phoneGateway": "whatsapp",
-  "title": "Company ABC",
+  "title": "Entreprise ABC",
   "language": "en"
 }
 ```
@@ -46,9 +46,9 @@ Les crédits sont vérifiés **avant** l'envoi du message, selon les tarifs SMS/
 
 ### Modèles WhatsApp
 
-| `whatsappTemplate` | Meta template | Notes |
+| `whatsappTemplate` | Modèle Meta | Remarques |
 | --- | --- | --- |
-| `authentication` (default) | `authentication` | OTP dans le corps + paramètre d'URL du bouton. |
+| `authentication` (par défaut) | `authentication` | OTP dans le corps + paramètre d'URL du bouton. |
 | `flow2` | `flow2_es` / `flow2_en` | En-tête/corps de marque (`title` comme section) + code + action ; la langue choisit la variante. |
 
 ```json
@@ -90,7 +90,7 @@ Les crédits sont vérifiés **avant** l'envoi du message, selon les tarifs SMS/
 
 ### Durée de vie de l'OTP et renvoi
 
-| Règle | Défaut | Notes |
+| Règle | Défaut | Remarques |
 | --- | --- | --- |
 | TTL de l'OTP | **10 minutes** | Renvoyé comme `data.expiresAt` lors d'un envoi réussi. Après ce délai, la vérification renvoie `412` `phoneValidation_has_expired`. |
 | Délai de renvoi | **~2 minutes** | Un second envoi pour le même client + téléphone + `phoneGateway` dans ~2 minutes renvoie `409` `otp_recently_sent` (aucun nouveau message). |
@@ -101,13 +101,13 @@ Affichez la destination comme **`countryCode` + `phone` national** (ex. `+57 300
 
 ### Erreurs courantes
 
-| Status | Message / code | When |
+| Statut | Message / code | Quand |
 | --- | --- | --- |
 | 402 | `insufficient_credits` | Le solde prépayé est inférieur au tarif pays pour SMS/WhatsApp. Rien n'est envoyé. |
 | 409 | `otp_recently_sent` | Délai : un OTP a déjà été envoyé pour ce téléphone + passerelle dans ~2 minutes (et `force` n'était pas `true`). |
 | 409 | `otp_not_sent` | L'envoi côté fournisseur a échoué (message non accepté). Distinct du délai de renvoi. |
 | 409 | `MissingParameter` | Champs de corps requis manquants ou `countryCode` pas au format `+digits`. |
-| 403 | Forbidden | Fonctionnalité de communication SMS/WhatsApp non disponible sur le compte. |
+| 403 | Accès interdit | Fonctionnalité de communication SMS/WhatsApp non disponible sur le compte. |
 
 ### Étape suivante
 
@@ -121,4 +121,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/phone-validations/manual
 ```
 
-- Body params: `phone`, `countryCode`, `phoneGateway`, `title`, `language`, `whatsappTemplate`, `force`, `ipAddress`
+- Paramètres du corps : `phone`, `countryCode`, `phoneGateway`, `title`, `language`, `whatsappTemplate`, `force`, `ipAddress`

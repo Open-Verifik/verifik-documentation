@@ -95,7 +95,7 @@ Récupérez les statistiques agrégées d'exécution sur l'ensemble des enregist
 
 La consultation des statistiques de configuration n'exécute aucune vérification et ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - Les statistiques sont limitées au client authentifié (`clientId` de votre JWT).
 - `pendingRows` est calculé selon `totalRows - completedRows - failedRows - partialRows`.
@@ -118,4 +118,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/smart-batches/stats/{configId}
 ```
 
-- Path params: `configId`
+- Paramètres de chemin : `configId`

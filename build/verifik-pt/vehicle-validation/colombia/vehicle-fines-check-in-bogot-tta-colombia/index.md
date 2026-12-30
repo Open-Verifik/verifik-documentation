@@ -20,7 +20,7 @@ Este serviço permite consultar multas associadas a um veículo em Bogotá (Col�
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | `string` | Yes | — | Plate to consult, without spaces or points. Example: `ABC123`. |
+| `plate` | `string` | Yes | — | Placa a consultar, sem espaços ou pontos. Example: `ABC123`. |
 
 ### Example Query
 
@@ -104,4 +104,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/bogota/vehicle/fines
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

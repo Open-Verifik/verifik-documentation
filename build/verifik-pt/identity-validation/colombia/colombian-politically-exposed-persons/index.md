@@ -82,4 +82,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/politically-exposed-persons
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

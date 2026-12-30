@@ -96,4 +96,4 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses
 ```
 
-- Query params: `country`, `q`
+- クエリパラメータ: `country`、`q`

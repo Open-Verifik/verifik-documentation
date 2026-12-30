@@ -219,4 +219,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cu/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`
+- Parâmetros de consulta: `documentNumber`, `fullName`, `documentType`, `includeFormer`

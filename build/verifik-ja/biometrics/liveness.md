@@ -1,13 +1,17 @@
-# Liveness Detection
+# ライブネス検出
 
-> Detect if a face is live or from a static image/video
+> 顔が実物か、静止画像・動画によるものかを検出します
 > Canonical docs: https://docs.verifik.co/verifik-ja/biometrics/liveness/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/liveness`
 
-Detects whether a submitted face image comes from a live person or a spoof (photo, screen replay, printed copy). Returns a liveness score and a pass/fail outcome based on a minimum score threshold.
+送信された顔画像が実在の人物によるものか、なりすまし（印刷写真、画面の再撮影、動画の再生、3D マスク）かを検出します。1 枚の画像のライブネススコアと、liveness_min_score に基づく合否結果を返します。
+
+- iBeta レベル 2 認定
+- ISO 30107 レベル 1・2 PAD
+- 1 枚の画像によるパッシブチェック
 
 ### Headers
 
@@ -20,10 +24,10 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `os` | `string` | Yes | — | Origin of capture. Suggested: DESKTOP, IOS, ANDROID. |
-| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an https URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
-| `collectionid` | `string` | No | — | Optional collection to associate with the liveness attempt. |
-| `livenessminscore` | `number` | No | `0.6` | Threshold for pass/fail. Default: 0.6. |
+| `os` | `string` | Yes | — | キャプチャ元。推奨値: `DESKTOP`、`IOS`、`ANDROID`。 Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an `https` URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
+| `collection_id` | `string` | No | — | ライブネスの試行に関連付ける任意のコレクション ID（認証済みクライアントに対して検証されます）。 |
+| `liveness_min_score` | `number` | No | `0.6` | 合否のしきい値。合格は `liveness_score > min_score` で判定されます。 Example: `0.6`. |
 
 ### Example Request Body
 
@@ -37,7 +41,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+liveness_min_score を上回るスコアで、実在の顔が検出されました。
 
 ```json
 {
@@ -54,7 +60,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-#### 401/403
+#### 401 Unauthorized
+
+Authorization の Bearer トークンがないか、無効です。
 
 ```json
 {
@@ -63,7 +71,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-#### 401/403 (2)
+#### 403 Forbidden
+
+有効期限切れの Bearer トークン。
 
 ```json
 {
@@ -72,7 +82,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-#### 409
+#### 409 MissingParameter
+
+リクエスト本文に必須パラメータがありません。
 
 ```json
 {
@@ -81,7 +93,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-#### 500
+#### 500 Error
+
+予期しないサーバーエラーです。
 
 ```json
 {
@@ -90,32 +104,36 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-> **TIP: Looking for ID card anti-spoofing?**
-This endpoint verifies **face liveness** (live person vs. selfie spoof). To verify that an **identity document image** is a genuine physical card—not a screen replay, printed copy, swapped portrait, or digital edit—see [Document Liveness](/resources/document-liveness).
+スコアに特化したエンドポイントは、[`POST /v2/face-recognition/liveness-score`](/verifik-ja/biometrics/liveness-score) をご覧ください。
 
-### Presentation attack detection (PAD)
+> **TIP: 身分証のなりすまし対策をお探しですか？**
+このエンドポイントは**顔のライブネス**（実在の人物か、なりすましのセルフィーか）を検証します。**身分証の画像**が、画面の再撮影、印刷コピー、顔写真の差し替え、デジタル編集ではなく、本物の物理カードであることを検証するには、[書類ライブネス](/verifik-ja/resources/document-liveness)をご覧ください。
 
-Verifik’s face liveness uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.
+## 提示型攻撃の検知（PAD）
 
-### Image requirements
+Verifik の顔ライブネスは、プレゼンテーション攻撃検知（PAD）を備えた独自の生体認証技術を使用しています。**iBeta Level 2 認証済み**で、**ISO 30107 Level 1 および Level 2** に準拠しています。1 枚の画像によるライブネスチェックで、**印刷写真、動画の再生、3D マスク**などの一般的ななりすまし手法を検出できるように設計されています。
 
-Liveness rejects unusable frames before scoring them, so capture quality drives your pass rate. The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of padding from the image borders, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw. Sunglasses and fish-eye lenses are not supported.
+## 画像の要件
 
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the guidance to show users for each one.
+ライブネスでは、使用できないフレームはスコア算出前に却下されるため、撮影品質が合格率を左右します。フレームには、全体が見えている顔が 1 つだけ含まれている必要があります。顔枠は `224x224` ピクセル以上、画像の端からの余白は 25 ピクセル以上、瞳孔間は 80 ピクセル以上、ピッチまたはヨーは ±30 度以内でなければなりません。サングラスと魚眼レンズには対応していません。
 
-### Notes
+すべてのルール、却下理由コード、各コードについてユーザーに表示する案内は、[顔画像の要件](/verifik-ja/biometrics/face-image-requirements)をご覧ください。
 
-- Ensure `Authorization: Bearer <token>` is present; otherwise you will receive 401/403.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
-- Pass/fail is determined by `liveness_score > min_score` (default `min_score` is 0.6, configurable via `liveness_min_score`).
-- Optional `collection_id` is validated for the authenticated client.
+## 注意事項
+
+- `Authorization: Bearer <token>` が含まれていることを確認してください。ない場合は `401`/`403` が返されます。
+- `image` には base64 または `https` の URL を指定できます。URL の場合はサービス側で取得して変換します。
+- 合否は `liveness_score > min_score` で判定されます（`min_score` のデフォルトは `0.6` で、`liveness_min_score` で設定できます）。
+- 任意の `collection_id` は、認証されたクライアントに対して検証されます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/liveness
 ```
 
-- Body params: `os`, `image`, `collectionid`, `livenessminscore`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須パラメータ: `os`（`DESKTOP` | `IOS` | `ANDROID`）、`image`（base64 または https URL）。
+- 任意パラメータ: `collection_id`（string）、`liveness_min_score`（number、デフォルト `0.6`）。

@@ -1,13 +1,16 @@
-# Create a Person
+# Criar uma pessoa
 
-> Create a new person in the facial recognition system
+> Crie uma nova pessoa no sistema de reconhecimento facial
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/create-a-person/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/persons`
 
-Creates a new person in the facial recognition system. Provide at least a name and images (base64). You can set gender, date of birth, nationality, collections (Mongo _id or collection code strings, depending on your integration), and notes.
+Cadastre uma nova pessoa no índice de reconhecimento facial da Verifik com 1 a 3 poses do rosto em base64 puro, metadados e, opcionalmente, coleções.
+
+- Aceita de 1 a 3 poses do rosto
+- 412 Returns Existing Match
 
 ### Headers
 
@@ -20,13 +23,13 @@ Creates a new person in the facial recognition system. Provide at least a name a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Full name of the person. Example: `John Doe`. |
-| `images` | `string[]` | Yes | — | 1–3 raw base64 face images (no data: URL prefix). Sending more than one pose (front + slight profile + another light) makes enrollment more robust. |
-| `gender` | `string` | No | — | M or F. |
-| `dateofbirth` | `string` | No | — | ISO 8601 date (e.g. 1990-01-15). |
-| `nationality` | `string` | No | — | Nationality or country code. Example: `US`. |
-| `collections` | `string[]` | No | — | Collection identifiers to associate the person with. |
-| `notes` | `string` | No | — | Free-form notes. Example: `VIP customer`. |
+| `name` | `string` | Yes | — | Nome completo da pessoa. Example: `John Doe`. |
+| `images` | `string[]` | Yes | — | De 1 a 3 imagens faciais em base64 puro (sem prefixo de URL `data:`). Várias poses melhoram a precisão da correspondência. |
+| `gender` | `string` | No | — | Código de gênero (`M` ou `F`). Values: `M`, `F`. |
+| `date_of_birth` | `string` | No | — | Data ISO 8601 (`YYYY-MM-DD`). Example: `1990-01-15`. |
+| `nationality` | `string` | No | — | Nacionalidade ou código ISO do país. Example: `US`. |
+| `collections` | `string[]` | No | — | Identificadores `_id` ou `code` das coleções em que esta pessoa será cadastrada. |
+| `notes` | `string` | No | — | Observações livres opcionais. Example: `VIP customer`. |
 
 ### Example Request Body
 
@@ -49,63 +52,38 @@ Creates a new person in the facial recognition system. Provide at least a name a
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Objeto da pessoa cadastrada dentro do envelope certificado da Verifik.
 
 ```json
 {
-  "id": "…",
+  "id": "PR9K1",
   "data": {
-    "_id": "…",
+    "_id": "693c646dfd68b59e4e8d1d58",
     "name": "John Doe",
     "gender": "M",
     "date_of_birth": "1990-01-15",
     "nationality": "US",
     "thumbnails": [],
     "collections": [
-      "…"
+      "6612a020a55c329bfb3f62e6"
     ],
     "notes": "VIP customer",
-    "client": "…",
+    "client": "6158e492dd0767a2b8b3f829",
     "createdAt": "2024-01-15T10:30:00.000Z",
     "updatedAt": "2024-01-15T10:30:00.000Z"
   },
   "signature": {
     "message": "Certified by Verifik.co",
-    "dateTime": "…"
+    "dateTime": "December 9, 2026 3:00 PM"
   }
 }
 ```
 
-#### 401/403
+#### 412 Already Enrolled
 
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
-
-```json
-{
-  "message": "Validation message or missing field",
-  "code": "MissingParameter"
-}
-```
-
-#### 412
-
-Name and date of birth are already enrolled in the requested collection. `data` is the existing person so you can update or 1:1-verify instead of guessing via 1:N search.
+Nome + date_of_birth já cadastrados na coleção; retorna a pessoa existente + miniaturas.
 
 ```json
 {
@@ -133,11 +111,29 @@ Name and date of birth are already enrolled in the requested collection. `data` 
 }
 ```
 
-### Notes
+#### 409 MissingParameter
 
-- `images` must be raw base64 strings; very short payloads may be rejected (e.g. `412:only_images_in_base64`).
-- Successful responses typically include Verifik envelope fields `id`, `data`, and `signature`; the exact `data` shape matches your environment and [The Person Object](/resources/the-person-object).
-- `collections` is often required in practice so the person is enrolled in at least one face collection for search and verification.
+```json
+{
+  "message": "Validation message or missing field",
+  "code": "MissingParameter"
+}
+```
+
+#### 401 Unauthorized
+
+```json
+{
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
+}
+```
+
+## Notas
+
+- `images` deve conter strings base64 puras; payloads muito curtos podem retornar `412:only_images_in_base64`.
+- Em caso de `412 person_already_set`, `data` retorna a pessoa existente e `thumbnails`, para que você possa atualizá-la ou verificá-la em 1:1 diretamente (ou usar [Buscar uma pessoa pelo nome](/verifik-pt/resources/lookup-a-person)).
+- Consulte [O objeto Person](/verifik-pt/resources/the-person-object) para ver o schema completo.
 
 Referência Markdown em texto simples
 
@@ -147,4 +143,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/face-recognition/persons
 ```
 
-- Body params: `name`, `images`, `gender`, `dateofbirth`, `nationality`, `collections`, `notes`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corpo obrigatório: `name`, `images` (1 a 3 strings base64 puras). Opcional: `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.

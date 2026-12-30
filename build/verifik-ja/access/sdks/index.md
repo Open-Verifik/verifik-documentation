@@ -9,10 +9,10 @@
 
 | パッケージ | ランタイム & ピア要件 | 主な機能 | ガイド |
 | --- | --- | --- | --- |
-| [`@verifik/access`](/verifik-ja/access/sdks/core) | ブラウザ、Node.js `>= 18`、Edge（ランタイム依存 `0`） | `VerifikAccessClient`、OIDC + PKCE (`S256`)、オフライン ES256 JWKS、パスキー + `conditionalGet`、5 要素 Step-Up + `launchStepUp`、セッション、TOTP MFA、`validateOrigin` | [Core SDK →](/verifik-ja/access/sdks/core) |
+| [`@verifik/access`](/verifik-ja/access/sdks/core) | ブラウザ、Node.js `>= 18`、Edge（ランタイム依存 `0`） | `VerifikAccessClient`、OIDC + PKCE (`S256`)、オフライン ES256 JWKS、パスキー + `conditionalGet`、5 要素 Step-Up + `launchStepUp`、セッション、TOTP MFA、`validateOrigin` | [コア SDK →](/verifik-ja/access/sdks/core) |
 | [`@verifik/access-react`](/verifik-ja/access/sdks/react) | React `>= 18.0.0` (18 / 19) | `VerifikAccessProvider`、`useVerifikAuth()`、`useStepUp()`、`usePasskeys()`、`useSessions()`、`SignInButton`、`StepUpGuard` | [React SDK →](/verifik-ja/access/sdks/react) |
-| [`@verifik/access-nextjs`](/verifik-ja/access/sdks/nextjs) | Next.js `>= 14.0.0` App Router & Edge | BFF `createVerifikAuthHandlers`、Edge `createVerifikMiddleware`、`getServerSession`、`requireStepUp`、`__Host-` AES-GCM 封印 Cookie、CSRF 検証 | [Next.js SDK →](/verifik-ja/access/sdks/nextjs) |
-| [`@verifik/access-angular`](/verifik-ja/access/sdks/angular) | Angular `>= 17.0.0` Standalone & Signals | `provideVerifikAccess`、`VERIFIK_ACCESS_CONFIG`、Signal ベースの `VerifikAccessService`、`verifikAuthGuard`、`verifikStepUpGuard`、`verifikAuthInterceptor` | [Angular SDK →](/verifik-ja/access/sdks/angular) |
+| [`@verifik/access-nextjs`](/verifik-ja/access/sdks/nextjs) | Next.js `>= 14.0.0` App Router と Edge | BFF `createVerifikAuthHandlers`、Edge `createVerifikMiddleware`、`getServerSession`、`requireStepUp`、`__Host-` AES-GCM 封印 Cookie、CSRF 検証 | [Next.js SDK →](/verifik-ja/access/sdks/nextjs) |
+| [`@verifik/access-angular`](/verifik-ja/access/sdks/angular) | Angular `>= 17.0.0` Standalone と Signals | `provideVerifikAccess`、`VERIFIK_ACCESS_CONFIG`、Signal ベースの `VerifikAccessService`、`verifikAuthGuard`、`verifikStepUpGuard`、`verifikAuthInterceptor` | [Angular SDK →](/verifik-ja/access/sdks/angular) |
 
 ---
 
@@ -27,7 +27,7 @@
 
 ## インストール・クイックスタート
 
-### Core TypeScript / JavaScript (`@verifik/access`)
+### コア TypeScript / JavaScript（`@verifik/access`）
 
 ```bash
 npm install @verifik/access
@@ -39,7 +39,7 @@ npm install @verifik/access
 npm install @verifik/access @verifik/access-react
 ```
 
-### Next.js App Router & Edge (`@verifik/access-nextjs`)
+### Next.js App Router と Edge（`@verifik/access-nextjs`）
 
 ```bash
 npm install @verifik/access @verifik/access-nextjs

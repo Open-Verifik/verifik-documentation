@@ -91,4 +91,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/rama/certificado/vigencia
 ```
 
-- Query params: `documentType`, `documentNumber`, `quality`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `quality`

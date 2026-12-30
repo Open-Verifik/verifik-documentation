@@ -86,4 +86,4 @@
 GET https://api.verifik.co/v2/co/situacion-militar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

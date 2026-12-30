@@ -1,13 +1,13 @@
-# Retrieve a Support Ticket
+# サポートチケットを取得
 
-> Retrieve a specific support ticket using its unique identifier
+> 一意の識別子で特定のサポートチケットを取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/retrieve-a-support-ticket/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets/{id}`
 
-This endpoint allows you to retrieve a specific support ticket by its unique identifier, including all its threads and attachments.
+このエンドポイントでは、一意の識別子で特定のサポートチケットを、すべてのスレッドと添付ファイルを含めて取得できます。
 
 ### Headers
 
@@ -20,7 +20,7 @@ This endpoint allows you to retrieve a specific support ticket by its unique ide
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Example Path Parameters
 
@@ -83,10 +83,10 @@ This endpoint allows you to retrieve a specific support ticket by its unique ide
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/support-tickets/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

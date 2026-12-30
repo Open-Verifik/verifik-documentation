@@ -1,13 +1,13 @@
-# United States - Passport & U.S. entries
+# 美国 - 护照与入境记录
 
-> Query passport-related U.S. entry and exit information using traveler and passport fields
+> 使用旅客和护照字段查询与护照相关的美国出入境信息
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/united-states-passport-entries/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/passport/us/entries`
 
-Submit firstName, lastName, dateOfBirth, passportNumber, and passportCountry as query parameters. Date format should match your integration contract (commonly YYYY-MM-DD or dd/mm/yyyy).
+请以查询参数的形式提交 firstName、lastName、dateOfBirth、passportNumber 和 passportCountry。日期格式应符合您的集成约定（通常为 YYYY-MM-DD 或 dd/mm/yyyy）。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Submit firstName, lastName, dateOfBirth, passportNumber, and passportCountry as 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `firstName` | `string` | Yes | — | Traveler’s first name as on the passport. Example: `JOHN`. |
-| `lastName` | `string` | Yes | — | Traveler’s last name as on the passport. Example: `DOE`. |
-| `dateOfBirth` | `string` | Yes | — | Date of birth (use the format agreed for your project). Example: `1990-01-15`. |
-| `passportNumber` | `string` | Yes | — | Machine-readable passport number. Example: `P12345678`. |
-| `passportCountry` | `string` | Yes | — | Issuing country of the passport (ISO code or country name, per integration). Example: `CO`. |
+| `firstName` | `string` | Yes | — | 护照上的旅客名字。 Example: `JOHN`. |
+| `lastName` | `string` | Yes | — | 护照上的旅客姓氏。 Example: `DOE`. |
+| `dateOfBirth` | `string` | Yes | — | 出生日期（使用您的项目所约定的格式）。 Example: `1990-01-15`. |
+| `passportNumber` | `string` | Yes | — | 机读护照号码。 Example: `P12345678`. |
+| `passportCountry` | `string` | Yes | — | 护照签发国（ISO 代码或国家名称，视集成而定）。 Example: `CO`. |
 
 ### Example Query
 
@@ -62,21 +62,21 @@ Submit firstName, lastName, dateOfBirth, passportNumber, and passportCountry as 
 }
 ```
 
-Use this endpoint to request **passport-linked U.S. travel history** (entries and exits) for screening and compliance workflows. Provide the traveler’s identity fields and passport identifiers as query parameters.
+使用此接口请求**与护照关联的美国旅行记录**（入境和出境），用于筛查和合规流程。请以查询参数的形式提供旅客的身份字段和护照标识信息。
 
-## API Reference
+## API 参考
 
-### Notes
+### 说明
 
-- **Availability** of this product may be restricted; confirm with your account team before production use.
-- **Field formats** (especially `dateOfBirth`) must follow the contract used by your Verifik integration.
+- 此产品的**可用性**可能受到限制；在生产环境中使用前，请与您的客户团队确认。
+- **字段格式**（尤其是 `dateOfBirth`）必须遵循您的 Verifik 集成所用的约定。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/passport/us/entries
 ```
 
-- Query params: `firstName`, `lastName`, `dateOfBirth`, `passportNumber`, `passportCountry`
+- 查询参数：`firstName`、`lastName`、`dateOfBirth`、`passportNumber`、`passportCountry`

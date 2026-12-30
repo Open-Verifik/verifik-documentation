@@ -146,5 +146,5 @@ Smart-Agent 代理（https://ai.verifik.co）暴露了完全相同的 /v2/... �
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
 ```
 
-- Path params: `code`
-- Query params: `availability`, `listSize`
+- 路径参数：`code`
+- 查询参数：`availability`、`listSize`

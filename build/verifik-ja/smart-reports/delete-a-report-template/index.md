@@ -110,4 +110,4 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
 DELETE https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

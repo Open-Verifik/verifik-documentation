@@ -38,7 +38,7 @@ Cet endpoint renvoie un **dossier complet** depuis le registre **RUES** (*Regist
 
 ## Référence API
 
-### Notes
+### Remarques
 
 - Seuls les paramètres ci-dessus sont acceptés. **`municipality`**, **`chamber`** et **`page`** ne font **pas** partie de **`GET /v3/co/rues-complete`**.
 - Exemples de réponses détaillées : [RUES Complete Business Validation (v3)](https://docs.verifik.co/business-validation/rues-complete-v3) (EN).
@@ -51,4 +51,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/co/rues-complete
 ```
 
-- Query params: `documentType`, `documentNumber`, `category`
+- Paramètres de requête : `documentType`, `documentNumber`, `category`

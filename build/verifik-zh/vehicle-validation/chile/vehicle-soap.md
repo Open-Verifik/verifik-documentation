@@ -99,4 +99,4 @@
 GET https://api.verifik.co/v2/cl/vehicle-soap
 ```
 
-- Query params: `plate`, `policyNumber`
+- 查询参数：`plate`、`policyNumber`

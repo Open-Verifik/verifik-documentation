@@ -1,13 +1,13 @@
-# U.S. Health Exclusions (HHS OIG LEIE)
+# 美国医疗排除名单（HHS OIG LEIE）
 
-> Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
+> 将医疗服务提供者和实体与美国 HHS Office of Inspector General 的 List of Excluded Individuals and Entities（LEIE）进行比对。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/health-exclusions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/health-exclusions`
 
-Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
+将医疗服务提供者和实体与美国 HHS Office of Inspector General 的 List of Excluded Individuals and Entities（LEIE）进行比对。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen healthcare providers and entities against the U.S. HHS Office of Inspecto
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Healthcare provider full name or company name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | National Provider Identifier (NPI), Tax ID, or identity document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NPI, EIN, PAS, CC). Default: CC. |
+| `fullName` | `string` | Conditional | — | 要搜索的医疗服务提供者全名或公司名称。未提供证件参数时必填。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | National Provider Identifier（NPI）、税号或身份证件号码。未提供 fullName 时必填。 |
+| `documentType` | `string` | No | `CC` | 证件类型（例如 NPI、EIN、PAS、CC）。默认：CC。 |
 
 ### Example Query
 
@@ -91,35 +91,35 @@ Screen healthcare providers and entities against the U.S. HHS Office of Inspecto
 }
 ```
 
-The **List of Excluded Individuals and Entities (LEIE)** is administered by the **U.S. Department of Health and Human Services Office of Inspector General (HHS OIG)** pursuant to Sections 1128 and 1156 of the Social Security Act.
+**List of Excluded Individuals and Entities（LEIE）**由 **U.S. Department of Health and Human Services Office of Inspector General（HHS OIG）** 依据 Social Security Act 第 1128 条和第 1156 条管理。
 
-Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE are prohibited from participating in and receiving payments from federal healthcare programs—including Medicare, Medicaid, and TRICARE. Employing or contracting with an excluded party exposes healthcare organizations to mandatory Civil Monetary Penalties (CMP).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Healthcare Provider Credentialing:** Screen doctors, nurses, specialists, and administrative staff prior to onboarding and periodically during employment.
-- **Vendor & Supplier Screening:** Ensure medical equipment suppliers, pharmacies, and billing agencies are eligible to bill federal health programs.
-- **Regulatory CMP Penalty Prevention:** Prevent statutory penalties resulting from contracting with federally excluded healthcare entities.
+被列入 LEIE 的医疗从业者、诊所、药房和账单代理机构，不得参与包括 Medicare、Medicaid 和 TRICARE 在内的联邦医疗项目，也不得从中获得付款。医疗机构若雇用被排除方或与其签约，将面临强制性民事罚款（Civil Monetary Penalties，CMP）。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **医疗服务提供者资质审查：** 在入职前以及任职期间定期筛查医生、护士、专科医师和行政人员。
+- **供应商筛查：** 确保医疗设备供应商、药房和账单代理机构有资格向联邦医疗项目收费。
+- **预防 CMP 监管处罚：** 避免因与被联邦排除的医疗实体签约而受到法定处罚。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
-| Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
+| 奇数证件号 `10000001` | `/v2/health-exclusions` | 找到排除记录（`foundInHealthExclusions: true`）。 |
+| 偶数证件号 `10000002` | `/v2/health-exclusions` | 无匹配记录（`foundInHealthExclusions: false`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/health-exclusions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

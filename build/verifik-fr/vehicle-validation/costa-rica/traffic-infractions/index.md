@@ -110,7 +110,7 @@ La consultation des **infractions routières du Costa Rica** lit les amendes COS
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `plate` doit compter 3 à 6 caractères.
 - Les plaques invalides répondent avec le code `409:invalid_params`.
@@ -126,10 +126,10 @@ La consultation des **infractions routières du Costa Rica** lit les amendes COS
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `plate: "123456"` | 200 avec infractions. |
-| Valeur obligatoire absente | Omit `plate` | 409 avec le code `409:invalid_params`. |
+| Valeur obligatoire absente | Omettez `plate` | 409 avec le code `409:invalid_params`. |
 | Valeur inconnue | `plate: "ABC"` | 404 NotFound si COSEVI n'a pas d'amende. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -139,4 +139,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cr/traffic-infractions
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

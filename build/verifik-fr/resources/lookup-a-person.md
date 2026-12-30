@@ -85,7 +85,7 @@ Recherche les personnes déjà enregistrées pour votre client par nom (obligato
 }
 ```
 
-### Notes
+### Remarques
 
 - Préférez ce helper (ou l’objet `data` de `412 person_already_set`) à une recherche 1:N lorsque vous connaissez une partie du nom et, éventuellement, la date de naissance. Les deux incluent `thumbnails` pour afficher le visage enrôlé à côté d’une nouvelle capture.
 - Un prénom seul suffit (`name=Maria`). Ajoutez `date_of_birth` si beaucoup de personnes partagent ce prénom.

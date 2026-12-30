@@ -110,4 +110,4 @@
 GET https://api.verifik.co/v2/ar/vehicle
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

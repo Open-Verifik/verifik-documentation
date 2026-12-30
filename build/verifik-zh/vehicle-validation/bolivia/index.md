@@ -85,4 +85,4 @@
 GET https://api.verifik.co/v2/bo/vehicle
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

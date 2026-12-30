@@ -45,20 +45,20 @@ A ordem varia conforme o projeto (etapas opcionais, skip KYC, gateways). O diagr
 
 ```mermaid
 flowchart TD
-    start["User opens link"] -->|"app_registration_created"| form["Sign-up form"]
-    form -->|"app_registration_sync_sign_up_form"| otp["Email + Phone OTP"]
-    otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validated"]
-    otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["Instructions"]
-    instructions -->|"app_registration_sync_instructions"| doc["Document scan"]
-    doc -->|"document_liveness_failed"| dlReject["409 Document Liveness Failed"]
-    doc -->|"document_validation_created (+ documentLiveness)"| source["Official source lookup"]
-    source -->|"document_validation_source_lookup"| liveness["Liveness / biometric"]
-    liveness -->|"biometric_validation_validated"| face["Face comparison"]
+    start["Usuário abre o link"] -->|"app_registration_created"| form["Formulário de cadastro"]
+    form -->|"app_registration_sync_sign_up_form"| otp["OTP por e-mail + telefone"]
+    otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validado"]
+    otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["Instruções"]
+    instructions -->|"app_registration_sync_instructions"| doc["Leitura de documento"]
+    doc -->|"document_liveness_failed"| dlReject["409 Falha na vivacidade do documento"]
+    doc -->|"document_validation_created (+ documentLiveness)"| source["Consulta à fonte oficial"]
+    source -->|"document_validation_source_lookup"| liveness["Prova de vida / biometria"]
+    liveness -->|"biometric_validation_validated"| face["Comparação facial"]
     face -->|"face_verification_compare"| syncEnd["sync: end"]
     syncEnd -->|"app_registration_completed"| done["COMPLETED"]
-    syncEnd -->|"app_registration_needs_manual_verification"| manual["Manual review"]
-    manual -->|"resolve blockers"| syncEnd
-    skipPath["Skip KYC path"] -->|"app_registration_completed_without_kyc"| done
+    syncEnd -->|"app_registration_needs_manual_verification"| manual["Revisão manual"]
+    manual -->|"resolver bloqueios"| syncEnd
+    skipPath["Caminho sem KYC"] -->|"app_registration_completed_without_kyc"| done
 ```
 
 ---

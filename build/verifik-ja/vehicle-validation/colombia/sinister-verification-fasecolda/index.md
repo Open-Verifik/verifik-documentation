@@ -96,4 +96,4 @@ Fasecolda のデータで、車両の事故・保険金請求（sinister）履�
 GET https://api.verifik.co/v2/co/fasecolda/sinister
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

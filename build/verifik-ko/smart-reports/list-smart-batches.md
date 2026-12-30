@@ -168,4 +168,4 @@
 GET https://api.verifik.co/v2/smart-batches
 ```
 
-- Query params: `batchConfiguration`, `status`, `page`, `limit`, `perPage`, `includeRows`, `search`, `sort`, `sortBy`, `sortOrder`
+- 쿼리 매개변수: `batchConfiguration`, `status`, `page`, `limit`, `perPage`, `includeRows`, `search`, `sort`, `sortBy`, `sortOrder`

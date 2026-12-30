@@ -127,4 +127,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/smart-report-templates
 ```
 
-- Query params: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`
+- Parâmetros de consulta: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`

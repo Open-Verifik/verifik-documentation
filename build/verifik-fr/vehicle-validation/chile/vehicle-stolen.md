@@ -130,7 +130,7 @@ Charge utile signée lorsque la consultation répond :
 
 Utile pour la **souscription d'assurance**, l'**onboarding de flottes** et la **due diligence** avant d'enregistrer ou de financer un véhicule chilien.
 
-### Notes
+### Remarques
 
 - **Aucun signalement actif** renvoie **HTTP 200** avec **`hasTheftReport: false`** — ce n'est pas un 404.
 - **Mode sandbox :** la plaque **`PTKX93`** renvoie un profil sans encargo ; **`NG8245`** renvoie un signalement de vol.
@@ -145,4 +145,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cl/vehicle-stolen
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

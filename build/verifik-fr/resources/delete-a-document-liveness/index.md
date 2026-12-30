@@ -1,6 +1,6 @@
-# Delete a Document Liveness Validation
+# Supprimer une validation de Vivacité des documents
 
-> Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
+> Supprimez définitivement une validation de Vivacité des documents enregistrée et effacez l'image associée du stockage d'objets privé.
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/delete-a-document-liveness/
 
 ### Endpoint
@@ -75,8 +75,8 @@ Permanently deletes a Document Liveness record owned by your authenticated clien
 }
 ```
 
-> **WARNING: Permanent action**
-Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
+> **WARNING: Action définitive**
+La suppression est irréversible et retire immédiatement l'enregistrement de validation ainsi que tout fichier image associé.
 
 Référence Markdown en texte brut
 
@@ -86,4 +86,4 @@ Référence Markdown en texte brut
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

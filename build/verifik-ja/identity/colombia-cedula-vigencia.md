@@ -123,10 +123,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentNumber: "1121329661"` | 上の項目を含む 200。 |
-| 必須値が無い | Omit `documentNumber` | 409 MissingParameter。 |
+| 必須値が無い | `documentNumber` を省略 | 409 MissingParameter。 |
 | 不明な値 | `documentNumber: "0000000000"` | 情報源に記録が無いと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -136,4 +136,4 @@
 GET https://api.verifik.co/v2/co/cedula/vigencia
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

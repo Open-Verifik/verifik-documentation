@@ -183,4 +183,4 @@
 GET https://api.verifik.co/v2/batch-configurations
 ```
 
-- Query params: `search`, `text`, `page`, `limit`, `perPage`
+- 쿼리 매개변수: `search`, `text`, `page`, `limit`, `perPage`

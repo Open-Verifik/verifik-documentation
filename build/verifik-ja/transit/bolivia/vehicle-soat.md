@@ -84,7 +84,7 @@ Verifikは**ナンバープレート**でボリビア公式**SOAT**（*Seguro Ob
 - **`status`** — 算出ステータス：VIGENTE、VENCIDO、PENDIENTE
 - Verifik **署名**付きレスポンス
 
-### Notes
+### 備考
 
 - **`plate`**は必須で、ミドルウェアが大文字に正規化します。
 - **`status`**は現在日付に対する**`validFrom`**と**`validTo`**から算出されます。
@@ -98,4 +98,4 @@ Verifikは**ナンバープレート**でボリビア公式**SOAT**（*Seguro Ob
 GET https://api.verifik.co/v2/bo/vehicle-soat
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

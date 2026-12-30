@@ -99,4 +99,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cl/vehicle-soap
 ```
 
-- Query params: `plate`, `policyNumber`
+- Parâmetros de consulta: `plate`, `policyNumber`
