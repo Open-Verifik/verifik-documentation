@@ -1,7 +1,7 @@
 ---
 id: smartcheck-terms-and-conditions-of-use
-title: Termos e Condições de Uso do SmartCheck
-description: Termos e condições de uso do SmartCheck
+title: "Termos e Condições de Uso do SmartCheck"
+description: "Terms and conditions for SmartCheck usage"
 slug: /smartcheck-terms-and-conditions-of-use
 ---
 

@@ -1,9 +1,8 @@
 ---
 id: mexico-rfc
-title: Mexico — RFC & Tax Compliance (CURP ↔ RFC)
-description: Retrieve and validate official Mexican SAT RFC (Registro Federal de Contribuyentes), homoclave, reverse CURP resolution, and SAT Art. 69 / 69-B compliance screening with Verifik's KYC & KYB API.
-slug: /identity/mexico-rfc
-sidebar_label: 🇲🇽 Mexico — RFC by CURP / RFC
+title: "Mexico — RFC & Tax Compliance (CURP ↔ RFC)"
+sidebar_label: "🇲🇽 メキシコ — CURP による RFC 照会"
+description: "Retrieve and validate official Mexican SAT RFC (Registro Federal de Contribuyentes), homoclave, reverse CURP resolution, and SAT Art. 69 / 69-B compliance screening with Verifik's KYC & KYB API."
 hide_table_of_contents: true
 keywords:
   - v2/mx/rfc
@@ -27,6 +26,7 @@ keywords:
   - sat 69-b
   - sat articulo 69
   - tax id mexico
+slug: /identity/mexico-rfc
 ---
 
 import Head from '@docusaurus/Head';
@@ -57,7 +57,7 @@ export const structuredData = {
 	baseUrl="https://api.verifik.co"
 	path="/v2/mx/rfc"
 	title="Mexico — RFC & Tax Compliance (CURP ↔ RFC)"
-	summary="*Alias endpoint:*"
+	summary="Retrieve and validate official Mexican SAT RFC (Registro Federal de Contribuyentes), homoclave, reverse CURP resolution, and SAT Art. 69 / 69-B compliance screening. Also available via alias GET /v2/mx/sat/rfc."
 	headers={[
 		{
 			"name": "Accept",
@@ -233,9 +233,9 @@ Verifik's **Mexico RFC API** enables bidirectional resolution and tax compliance
 
 ---
 
-## Response Fields
+## レスポンスのフィールド
 
-| Field | Type | Description |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `documentType` | string | Requested or auto-detected input document type (`"CURP"` or `"RFC"`). |
 | `documentNumber` | string | Normalized uppercase input identifier (`CURP` or `RFC`). |
@@ -286,14 +286,14 @@ When testing in the **Sandbox environment** (`mode: sandbox`), no live credits a
 
 ## Related Endpoints
 
-- [🇲🇽 Mexico — CURP](/identity/mexico): Comprehensive demographic validation via CURP.
-- [🇲🇽 Mexico — Professional License](/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
-- [🇲🇽 Mexico — INE Validation](/identity/mexico-ine): Validate official Mexican voting credentials.
+- [🇲🇽 Mexico — CURP](/verifik-ja/identity/mexico): Comprehensive demographic validation via CURP.
+- [🇲🇽 Mexico — Professional License](/verifik-ja/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
+- [🇲🇽 Mexico — INE Validation](/verifik-ja/identity/mexico-ine): Validate official Mexican voting credentials.
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/mx/rfc

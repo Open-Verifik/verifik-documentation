@@ -1,6 +1,7 @@
 ---
 id: informacion-cuenta
 title: Información de Cuenta
+sidebar_label: "Información de Cuenta"
 description: Recuperar información del cliente incluyendo créditos, plan de suscripción y configuraciones
 slug: /informacion-cuenta
 hide_table_of_contents: true

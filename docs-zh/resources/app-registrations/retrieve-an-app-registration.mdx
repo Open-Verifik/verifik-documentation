@@ -1,7 +1,8 @@
 ---
 id: retrieve-an-app-registration
-title: Get App Registration
-description: Retrieve a specific app registration by ID
+title: "Get App Registration"
+sidebar_label: "获取应用注册"
+description: "Retrieve a specific app registration by ID"
 hide_table_of_contents: true
 keywords:
   - 'v2/app-registrations/{id}'
@@ -19,6 +20,7 @@ keywords:
   - 'GET /v2/app-registrations/{id}'
   - app-registrations
   - /app-registrations
+slug: /resources/app-registrations/retrieve-an-app-registration
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -141,10 +143,10 @@ GET https://api.verifik.co/v2/app-registrations/{id}?populates[]=compareFaceVeri
 
 The populated object includes fields such as `result.score`, `result.passed`, `result.compare_min_score`, and `comparedAt`. FaceVerification records use a TTL of about **90 days** in production (shorter in development); after expiry the populate may be empty even if the app registration remains.
 
-### Notes
+### 说明
 
 - **Populates**: Use `populates[]` query parameter to include related objects in the response. This reduces the need for additional API calls.
-- **No continuation URL**: This response does not include a hosted resume `link`. Use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) when the user needs to continue SmartEnroll.
+- **No continuation URL**: This response does not include a hosted resume `link`. Use [Resend an App Registration Link](/verifik-zh/resources/app-registrations/resend-an-app-registration-link) when the user needs to continue SmartEnroll.
 - **Token Access**: When using an app registration token, you can access your own registration by using the `/me` endpoint or by omitting the ID.
 - **Status Values**: Status can be `STARTED`, `ONGOING`, `COMPLETED`, `COMPLETED_WITHOUT_KYC`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, or `EXPIRED`.
 - **Related Objects**: Populated objects include full details instead of just identifier references.
@@ -152,7 +154,7 @@ The populated object includes fields such as `result.score`, `result.passed`, `r
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/app-registrations/{id}

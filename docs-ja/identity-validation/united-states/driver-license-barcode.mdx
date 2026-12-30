@@ -1,8 +1,8 @@
 ---
 id: identity-validation-usa-driver-license-barcode
-title: United States — Driver License Barcode (AAMVA PDF417)
-description: Parse and validate American driver license PDF417 barcodes conforming to AAMVA standards from raw barcode strings or rear document images.
-slug: /identity-validation/united-states/driver-license-barcode
+title: "United States — Driver License Barcode (AAMVA PDF417)"
+sidebar_label: "🇺🇸 アメリカ合衆国 — 運転免許証バーコード (AAMVA PDF417)"
+description: "Parse and validate American driver license PDF417 barcodes conforming to AAMVA standards from raw barcode strings or rear document images."
 hide_table_of_contents: true
 keywords:
   - v2/usa/driver-license/barcode
@@ -13,6 +13,7 @@ keywords:
   - aamva pdf417 parser
   - usa driver license barcode
   - us real id barcode validation
+slug: /identity-validation/united-states/driver-license-barcode
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -173,7 +174,7 @@ Engineered to comply with the American Association of Motor Vehicle Administrato
 
 ## API Reference
 
-### Notes
+### 注意事項
 
 - **AAMVA Issuer Identification Number (IIN):** The 6-digit numeric prefix identifies the issuing jurisdiction (e.g., `636014` designates California, `636010` designates Florida, `636001` designates New York) under official motor vehicle administration standards.
 - **REAL ID Verification:** Documents marked `isRealIdCompliant: true` satisfy federal statutory standards under the REAL ID Act for domestic airline boarding and federal building access.
@@ -194,7 +195,7 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/usa/driver-license/barcode

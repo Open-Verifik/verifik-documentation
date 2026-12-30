@@ -1,12 +1,13 @@
 ---
 id: create-a-person-with-liveness
-title: Create a Person with Liveness
-description: 'Enroll a person with liveness verification, face search for duplicates, and optional merge into an existing match.'
-slug: /resources/create-a-person-with-liveness
+title: "Create a Person with Liveness"
+sidebar_label: "ライブネス付きで人物を作成"
+description: "Enroll a person with liveness verification, face search for duplicates, and optional merge into an existing match."
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons/search-live-face
   - POST /v2/face-recognition/persons/search-live-face
+slug: /resources/create-a-person-with-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -24,7 +25,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "Duplicate Guard (409)", tone: "success" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	bodyParams={[
@@ -76,16 +77,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 注意事項
 
 - The route is `POST /v2/face-recognition/persons/search-live-face` (not `/persons/liveness`).
 - `collection_id` is a single collection `_id` (not a `collections` array).
 - `liveness_min_score` and `min_score` must be between `0.5` and `1`; `search_mode` must be `FAST` or `ACCURATE`.
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/persons/search-live-face

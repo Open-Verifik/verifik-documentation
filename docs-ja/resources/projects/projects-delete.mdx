@@ -1,7 +1,8 @@
 ---
 id: projects-delete
-title: Delete Project
-description: Remove a project and its associated project flows
+title: "Delete Project"
+sidebar_label: "プロジェクトの削除"
+description: "Remove a project and its associated project flows"
 hide_table_of_contents: true
 keywords:
   - 'v3/projects/{id}'
@@ -19,6 +20,7 @@ keywords:
   - 'GET /v3/projects/{id}'
   - projects
   - /projects
+slug: /resources/projects/projects-delete
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -119,7 +121,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 注意事項
 
 - **Irreversible Action**: Project deletion is permanent and cannot be undone. All associated data will be permanently removed from the system.
 - **Cascade Deletion**: When a project is deleted, the following associated resources are also removed: Project Flows, Webhooks, Project Members, and Configuration Data.
@@ -131,7 +133,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v3/projects/{id}

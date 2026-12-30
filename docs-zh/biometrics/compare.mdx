@@ -1,22 +1,13 @@
 ---
 id: compare
-title: Face Comparison
-description: '1:1 face comparison to verify identity'
-slug: /biometrics/compare
+title: "Face Comparison"
+sidebar_label: "人脸比对"
+description: "1:1 face comparison to verify identity"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare
-  - /v2/face-recognition/compare
-  - v2 face-recognition compare
-  - api/face-recognition/compare
-  - /api/face-recognition/compare
-  - api face-recognition compare
-  - api.verifik.co/v2/face-recognition/compare
-  - 'https://api.verifik.co/v2/face-recognition/compare'
-  - GET v2/face-recognition/compare
-  - GET /v2/face-recognition/compare
-  - face-recognition/compare
-  - /face-recognition/compare
+  - POST /v2/face-recognition/compare
+slug: /biometrics/compare
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -27,130 +18,47 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare"
-	title="Face Comparison"
-	summary="Compares a probe image against one or more gallery images and returns a similarity score. Use search_mode to balance speed and accuracy."
+	title="Face Comparison (1:1)"
+	summary="Compare a probe face image against one or more gallery face images (for example selfie vs ID document portrait) and return a normalized similarity score."
+	badges={[
+		{ label: "1:1 Face Matching", tone: "info" },
+		{ label: "FAST & ACCURATE modes", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	bodyParams={[
-		{
-			"name": "probe",
-			"type": "string[]",
-			"required": true,
-			"description": "Array with at least one base64 image string."
-		},
-		{
-			"name": "gallery",
-			"type": "string[]",
-			"required": true,
-			"description": "Array of base64 image strings to compare against."
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		},
-		{
-			"name": "compareminscore",
-			"type": "number",
-			"required": false,
-			"description": "Pass threshold for the comparison score (0.67–0.95). Default: 0.85.",
-			"default": 0.85
-		}
+		{ name: "probe", type: "string[]", required: true, description: "Array with at least one raw base64 face image string." },
+		{ name: "gallery", type: "string[]", required: true, description: "Array of raw base64 face image strings to compare against." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Speed vs accuracy engine mode (`FAST` or `ACCURATE`)." },
+		{ name: "compare_min_score", type: "number", required: false, default: 0.85, example: 0.85, description: "Pass threshold for the comparison score (`0.67`–`0.95`)." },
 	]}
 	sampleBody={{
-		"probe": [
-			"<base64>"
-		],
-		"gallery": [
-			"<base64>",
-			"<base64>"
-		],
-		"search_mode": "FAST"
+		probe: ["<base64>"],
+		gallery: ["<base64>", "<base64>"],
+		search_mode: "ACCURATE",
+		compare_min_score: 0.85,
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "AB12C",
-				"data": {
-					"score": 0.91
-				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "1:1 similarity score returned in certified Verifik envelope.",
+			body: {
+				id: "AB12C",
+				data: { score: 0.91 },
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "\"search_mode\" is required",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 412,
-			"id": "412-4",
-			"label": "412",
-			"body": {
-				"message": "only_images_in_base64",
-				"code": "ERROR"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-5",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"search_mode" is required', code: "MissingParameter" } },
+		{ status: 412, id: "412", label: "412 Base64 Required", body: { message: "only_images_in_base64", code: "ERROR" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 />
 
-### Image requirements
-
-Match scores degrade when either face is small, cropped, heavily rotated or occluded. Comparison is more forgiving than liveness, but the same capture guidance still raises your match rates.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the comparison, liveness and search endpoints.
-
-### Face-match thresholds
+## Face-match thresholds
 
 | Context | Typical / allowed values |
 | --- | --- |
@@ -158,24 +66,24 @@ See [Face Image Requirements](/biometrics/face-image-requirements) for the captu
 | Hosted SmartEnroll / project flow allowed range | **`0.65`–`0.95`** |
 | Direct API (`compare_min_score`) | **`0.67`–`0.95`** (default `0.85` if omitted) |
 
-Printed ID portraits are often faded, scratched, or low-resolution. Some Colombian cédulas are especially poor, and the same document-quality problem can appear in other countries. Live selfie vs printed photo scores **lower** than live-vs-live. A score around **0.65–0.75** can still be a valid match for printed-document gallery images. Lowering the hosted threshold toward **`0.65`** increases acceptance of genuine printed-doc matches and may raise false accepts. Keep `0.85` unless you see real users failing. Prefer face-focused gallery/probe images; server-side `cropFace` is **not supported** on face-recognition compare endpoints (omit the field; prepare crops client-side if needed).
+Printed ID portraits often score lower against live selfies than live-vs-live comparisons. See [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements).
 
-### Notes
+## 说明
 
-- `probe` and `gallery` must be base64 strings; images shorter than ~100 characters are rejected with `412:only_images_in_base64`.
-- `search_mode` must be `FAST` or `ACCURATE` (required by validation).
-- Response is wrapped with `id`, `data`, and `signature` per standard middleware.
-- There is **no** `GET /v2/face-verifications/:id`. To read a SmartEnroll face-compare result, use [`GET /v2/app-registrations/:id?populates[]=compareFaceVerification`](/resources/app-registrations/retrieve-an-app-registration). FaceVerification records expire after about **90 days** in production (shorter in development).
+- `probe` and `gallery` must be base64 strings; images shorter than ~100 characters return `412:only_images_in_base64`.
+- Server-side `cropFace` is not supported on compare endpoints.
+- To read a SmartEnroll face-compare result, use [`GET /v2/app-registrations/:id?populates[]=compareFaceVerification`](/verifik-zh/resources/app-registrations/retrieve-an-app-registration).
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/compare
 ```
 
-- Body params: `probe`, `gallery`, `searchmode`, `compareminscore`
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `probe` (`string[]`), `gallery` (`string[]`), `search_mode` (`FAST` | `ACCURATE`). Optional: `compare_min_score` (`0.67`–`0.95`).
 
 </details>

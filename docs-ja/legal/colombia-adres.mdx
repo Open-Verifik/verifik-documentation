@@ -1,8 +1,7 @@
 ---
 id: colombia-adres
-title: Colombia — ADRES (BDUA affiliation)
-description: Query Colombian ADRES / BDUA health affiliation status via GET /v2/co/adres.
-slug: /legal/colombia-adres
+title: "Colombia — ADRES (BDUA affiliation)"
+description: "Query Colombian ADRES / BDUA health affiliation status via GET /v2/co/adres."
 hide_table_of_contents: true
 keywords:
   - v2/co/adres
@@ -19,6 +18,7 @@ keywords:
   - /co/adres
   - ADRES
   - BDUA
+slug: /legal/colombia-adres
 ---
 
 import Head from '@docusaurus/Head';
@@ -139,7 +139,7 @@ export const structuredData = {
 
 Verifik queries **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** affiliation status using **`documentType`** and **`documentNumber`**.
 
-Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
+Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/verifik-ja/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
 
 ## What this API returns
 
@@ -148,16 +148,16 @@ Use this endpoint when you need **EPS affiliation**, **regime**, and **status** 
 - **`affiliations`** — array of affiliation rows with `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
 - A **signed** Verifik response
 
-## Notes
+## 注意事項
 
 - **`affiliations`** may be empty or contain inactive historical rows depending on the source.
 - Treat responses as **sensitive personal / health data**; comply with Colombian privacy rules.
-- For the multi-block RUAF/SISPRO product (EPS + ARL + pension + …), use [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations) instead.
+- For the multi-block RUAF/SISPRO product (EPS + ARL + pension + …), use [`GET /v2/co/afiliaciones`](/verifik-ja/legal/verify-colombian-affiliations) instead.
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/adres

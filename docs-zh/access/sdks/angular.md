@@ -1,6 +1,7 @@
 ---
 id: angular
 title: Angular SDK 开发包 (@verifik/access-angular)
+sidebar_label: "Angular SDK (@verifik/access-angular)"
 description: Angular 17+ 独立提供者、VERIFIK_ACCESS_CONFIG、基于 Signal 的 VerifikAccessService、函数式路由守卫以及来源受限拦截器 verifikAuthInterceptor
 slug: /access/sdks/angular
 ---

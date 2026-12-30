@@ -1,7 +1,8 @@
 ---
 id: create-an-app-registration-biometric-validation
-title: Create an App Registration Biometric Validation
-description: Create a biometric validation for an app registration using facial recognition and liveness detection
+title: "Create an App Registration Biometric Validation"
+sidebar_label: "Criar uma validação biométrica de cadastro"
+description: "Create a biometric validation for an app registration using facial recognition and liveness detection"
 hide_table_of_contents: true
 keywords:
   - v2/biometric-validations/app-registration
@@ -16,6 +17,7 @@ keywords:
   - GET /v2/biometric-validations/app-registration
   - biometric-validations/app-registration
   - /biometric-validations/app-registration
+slug: /resources/app-registrations/create-an-app-registration-biometric-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -156,10 +158,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when creating `App Registration Biometric Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+The JWT Token you should use when creating `App Registration Biometric Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/verifik-pt/resources/app-registrations/create-an-app-registration) to authenticate this request.
 :::
 
-### Notes
+### Notas
 
 - **App Registration Required**: This endpoint requires an active app registration session with status "STARTED" or "ONGOING".
 - **Liveness Detection**: Advanced anti-spoofing technology ensures the person being verified is physically present.

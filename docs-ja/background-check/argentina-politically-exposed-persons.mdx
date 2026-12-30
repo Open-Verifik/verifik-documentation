@@ -1,8 +1,8 @@
 ---
 id: argentina-politically-exposed-persons
-title: Argentina — Politically Exposed Persons (PEP / UIF Res. 35/2023)
-description: Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback.
-slug: /background-check/argentina-politically-exposed-persons
+title: "Argentina — Politically Exposed Persons (PEP / UIF Res. 35/2023)"
+sidebar_label: "🇦🇷 アルゼンチン — 重要な公的地位を有する者 (PEP / UIF)"
+description: "Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback."
 hide_table_of_contents: true
 keywords:
   - v2/ar/politically-exposed-persons
@@ -13,6 +13,7 @@ keywords:
   - uif resolucion 35 2023
   - personas expuestas politicamente argentina
   - aml argentina
+slug: /background-check/argentina-politically-exposed-persons
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -167,7 +168,7 @@ Screen Argentine citizens by **DNI, CUIT, or CUIL (`documentNumber`)** or **Full
 
 ## API Reference
 
-### Notes
+### 注意事項
 
 - Regulatory screening for financial institutions, fintechs, exchange houses, insurance companies, and entities supervised by UIF Argentina.
 - When `includeFormer=true`, former public officials within the 2-year statutory lookback window are returned with `isFormerPep: true` and `isPep: true`.
@@ -176,7 +177,7 @@ Screen Argentine citizens by **DNI, CUIT, or CUIL (`documentNumber`)** or **Full
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/ar/politically-exposed-persons

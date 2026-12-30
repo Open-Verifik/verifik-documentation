@@ -1,12 +1,13 @@
 ---
 id: update-a-person
-title: Update a Person
-description: Update an existing person record in the facial recognition system
-slug: /resources/persons/update-a-person
+title: "Update a Person"
+sidebar_label: "人物の更新"
+description: "Update an existing person record in the facial recognition system"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
   - 'PUT /v2/face-recognition/persons/{id}'
+slug: /resources/persons/update-a-person
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -24,7 +25,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "images[] replaces enrolled poses", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	pathParams={[
@@ -69,15 +70,15 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 注意事項
 
 - Partial updates are supported: omit fields to leave them unchanged.
 - Sending `images` **replaces** all enrolled poses; include existing poses alongside new ones if you want to keep both.
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/face-recognition/persons/{id}

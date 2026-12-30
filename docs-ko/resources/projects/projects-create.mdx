@@ -1,7 +1,8 @@
 ---
 id: projects-create
-title: Create Project
-description: Create a new KYC project with optional project flow configuration
+title: "Create Project"
+sidebar_label: "프로젝트 생성"
+description: "Create a new KYC project with optional project flow configuration"
 hide_table_of_contents: true
 keywords:
   - v3/projects
@@ -16,6 +17,7 @@ keywords:
   - GET /v3/projects
   - projects
   - /projects
+slug: /resources/projects/projects-create
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -61,7 +63,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": false,
 			"description": "Default enrollee UI / OTP locale when the request omits language (for example en, es). Default: \"en\".",
-			"default": "enrollee"
+			"default": "en"
 		},
 		{
 			"name": "contactEmail",
@@ -275,7 +277,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### Data Protection Object
 
-| Name | Type | Required | Description |
+| Name | 유형 | Required | 설명 |
 | --- | --- | --- | --- |
 | `name` | string | Yes | DPO name |
 | `email` | string | Yes | DPO email (valid email format) |
@@ -287,7 +289,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### Project Flow Object
 
-| Name | Type | Required | Description |
+| Name | 유형 | Required | 설명 |
 | --- | --- | --- | --- |
 | `target` | string | Yes | Target audience (`personal`) |
 | `type` | string | Yes | Flow type (`onboarding`) |
@@ -297,7 +299,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | `steps` | object | No | Step configuration |
 | `integrations` | object | No | Integration settings |
 
-### Notes
+### 참고
 
 - **Demo Mode**: When `demoMode: true` without `demoOTP`, the system auto-generates a random 6-digit OTP. In development environments, demo mode is automatically enabled.
 - **Project Flow**: For production use, create complete projects with projectFlow configuration in a single request to ensure consistency.
@@ -309,7 +311,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v3/projects

@@ -1,0 +1,104 @@
+---
+id: resources-document-validations-create-an-app-registration-document-validation
+title: "앱 등록용 문서 검증 생성"
+description: "앱 등록에 대한 문서 검증을 생성해 신분증을 확인합니다"
+slug: /resources/document-validations/create-an-app-registration-document-validation
+hide_table_of_contents: true
+keywords:
+  - v2/document-validations/app-registration
+  - POST /v2/document-validations/app-registration
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# 앱 등록용 문서 검증 생성
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations/app-registration"
+	title="앱 등록용 문서 검증 생성"
+	summary="활성 SmartEnroll 앱 등록 세션에 문서 앞면 및/또는 뒷면 이미지를 제출합니다. OCR 추출을 실행하고, 프로젝트에서 활성화된 경우 콜롬비아 PDF417 바코드 교차 검증을 적용하며, 검증을 등록자에게 연결합니다."
+	badges={[
+		{ label: "앱 등록 JWT 필요", tone: "warning" },
+		{ label: "콜롬비아 바코드 자동 처리 (프로젝트 플로)", tone: "info" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
+		{ name: "Authorization", value: "Bearer <app_registration_token>", required: true, description: "`POST /v2/app-registrations`가 반환한 JWT 토큰." },
+	]}
+	bodyParams={[
+		{ name: "image", type: "string", required: "conditional", example: "base64_encoded_document_image", description: "Base64로 인코딩된 문서 앞면 이미지. `image` 또는 `backImage` 중 하나가 필요합니다." },
+		{ name: "backImage", type: "string", required: "conditional", example: "base64_encoded_back_image", description: "Base64로 인코딩된 문서 뒷면 이미지. `image` 또는 `backImage` 중 하나가 필요합니다." },
+		{ name: "force", type: "boolean", required: false, default: false, example: true, description: "동일한 앱 등록의 이전 문서 검증 시도를 덮어씁니다." },
+		{ name: "barcodeReadAttempts", type: "integer", required: false, description: "프로젝트에서 콜롬비아 바코드 검증이 활성화된 경우의 바코드 판독 재시도 횟수(`1`–`20`, 선택 사항)." },
+	]}
+	paramFootnote="`image` 또는 `backImage` 중 하나 이상을 제공해야 합니다."
+	sampleBody={{
+		image: "base64_encoded_document_image",
+		backImage: "base64_encoded_back_image",
+		force: true,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "문서 검증이 생성되어 앱 등록에 연결되었습니다.",
+			body: {
+				data: {
+					documentValidation: {
+						_id: "507f1f77bcf86cd799439011",
+						appRegistration: "507f1f77bcf86cd799439012",
+						client: "507f1f77bcf86cd799439013",
+						project: "507f1f77bcf86cd799439014",
+						projectFlow: "507f1f77bcf86cd799439015",
+						documentType: "Passport",
+						documentCategory: "ID",
+						status: "ASSESSING",
+						validationMethod: "OCR",
+						inputMethod: "FILE_UPLOAD",
+						imageValidated: false,
+						namesMatch: false,
+						type: "validation",
+						createdAt: "2025-01-01T00:00:00.000Z",
+						updatedAt: "2025-01-01T00:00:00.000Z",
+					},
+				},
+			},
+		},
+		{ status: 409, id: "409-exists", label: "409 Already Exists", body: { code: "already_exists", message: "409:already_exists" } },
+		{ status: 422, id: "422-missing", label: "422 Missing Image", body: { code: "MissingParameter", message: "Either image or backImage must be provided" } },
+		{ status: 404, id: "404-reg", label: "404 Not Found", body: { code: "appRegistration_not_found", message: "404:appRegistration_not_found" } },
+	]}
+/>
+
+:::warning 앱 등록 토큰 필요
+이 엔드포인트는 [앱 등록](/verifik-ko/resources/app-registrations/create-an-app-registration)을 생성할 때 반환된 JWT `token`으로 인증해야 합니다.
+:::
+
+## 콜롬비아 세둘라 바코드 {#colombian-cedula-barcode}
+
+SmartEnroll **프로젝트**(또는 프로젝트 플로)에 <strong>`colombianBarcodeValidation`</strong>이 활성화되어 있으면, 콜롬비아 **CC** 촬영 시 <strong>`backImage`</strong>를 보낼 때 PDF417 바코드를 판독하고 OCR 및 등록 필드와 교차 검증합니다. 결과는 문서 검증 응답에(예: OCR 추출의 **`barcodeValidation`**) [콜롬비아 세둘라 바코드](/verifik-ko/identity-validation/colombia/colombian-cedula-barcode)와 동일한 판정으로 표시됩니다: `confirmed`, `mismatch`, `unreadable`.
+
+이 엔드포인트에는 별도 플래그를 보내지 않습니다. 바코드 단계의 실행 여부는 프로젝트 설정이 결정합니다. 호스팅 등록 외에 API를 직접 사용하려면 `POST /v2/co/cedula/barcode`를 사용하거나 [Scan Agent](/verifik-ko/ocr-engines/scan-agent)에서 <strong>`colombianBarcodeValidation`</strong>을 활성화하세요.
+
+## 참고
+
+- **이미지 1개 이상 필요**: `image`나 `backImage` 중 하나 또는 둘 다 제공해야 합니다.
+- **크레딧 차감**: SmartEnroll 요금제에서 크레딧이 자동으로 차감됩니다.
+- **force 플래그**: 동일한 앱 등록의 기존 문서 검증 시도를 교체하려면 `force: true`로 설정하세요.
+
+<details>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
+
+### 엔드포인트
+
+```
+POST https://api.verifik.co/v2/document-validations/app-registration
+```
+
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <app_registration_token>`
+- 본문 매개변수: `image`(조건부), `backImage`(조건부), `force`(boolean), `barcodeReadAttempts`(1–20).
+
+</details>

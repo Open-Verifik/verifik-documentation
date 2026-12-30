@@ -1,6 +1,7 @@
 ---
 id: smart-enroll-kyc-webhooks
 title: "Smart Enroll (KYC) 웹훅"
+sidebar_label: "Smart Enroll (KYC) 웹훅"
 description: "수동 검증 및 완료를 포함한 Smart Enroll 온보딩 플로우의 웹훅 타임라인과 이벤트 유형을 설명합니다."
 slug: /resources/smart-enroll-kyc-webhooks
 ---
@@ -15,7 +16,7 @@ Smart Enroll(온보딩)은 **ProjectFlow**에 연결된 **웹훅**을 사용합�
 
 :::info 페이로드 구조
 
-모든 전송은 최상위 **`type`**과 **`object`**를 포함하는 JSON입니다:
+모든 전송은 최상위 <strong>`type`</strong>과 <strong>`object`</strong>를 포함하는 JSON입니다:
 
 ```json
 {
@@ -24,7 +25,7 @@ Smart Enroll(온보딩)은 **ProjectFlow**에 연결된 **웹훅**을 사용합�
 }
 ```
 
-- **`type`** = `${projectFlow.type}_${suffix}` — Smart Enroll의 접두사는 항상 **`onboarding`**입니다.
+- **`type`** = `${projectFlow.type}_${suffix}` — Smart Enroll의 접두사는 항상 <strong>`onboarding`</strong>입니다.
 - **`object`** = 주요 엔티티 스냅샷(`appRegistration`, `emailValidation`, `documentValidation` 등). **OTP 값은 제거됩니다.**
 - **sync**에서 발생하는 `app_registration_*` 이벤트에는 플로우가 연결된 경우 `webhook` 참조도 포함됩니다.
 
@@ -36,12 +37,12 @@ Smart Enroll(온보딩)은 **ProjectFlow**에 연결된 **웹훅**을 사용합�
 
 | 패턴 | 접미사 형식 | 예시 |
 | --- | --- | --- |
-| 상태가 **`ONGOING`**으로 유지되는 **Sync** | `app_registration_sync_<step>` (snake_case) | `app_registration_sync_sign_up_form` |
+| 상태가 <strong>`ONGOING`</strong>으로 유지되는 **Sync** | `app_registration_sync_<step>` (snake_case) | `app_registration_sync_sign_up_form` |
 | 상태가 **변경되는** **Sync** (`end`, `skipKYC`) | `app_registration_<status>` | `app_registration_completed` |
 | **관리자 재정의** (`adminOverride`) | `app_registration_<new_status>` | `app_registration_completed` |
 | **이메일 / 전화번호** OTP | `email_validation_<action>` 또는 `phone_validation_<action>` | `email_validation_validated` |
 
-모든 접미사는 `onboarding_` 접두사가 붙어 전체 `type`(예: `onboarding_email_validation_created`)이 됩니다. 코드에서는 **전체 `type`**으로 분기하세요.
+모든 접미사는 `onboarding_` 접두사가 붙어 전체 `type`(예: `onboarding_email_validation_created`)이 됩니다. 코드에서는 <strong>전체 `type`</strong>으로 분기하세요.
 
 :::
 
@@ -94,8 +95,8 @@ flowchart TD
 
 :::warning 주요 동작
 
-- **`NEEDS_MANUAL_VERIFICATION`**은 운영팀이 보류 중인 확인(예: 문서 수동 검증)을 해결할 때까지 등록 완료가 **차단**된 상태를 의미합니다.
-- 요청에 `status: "COMPLETED"`가 포함된 모든 **`sync` `end`**가 `app_registration_completed`를 발생시킨다고 가정하지 **마세요**. 서버가 플로우 완료 규칙에 따라 상태를 결정하며 `app_registration_needs_manual_verification`을 보낼 수 있습니다.
+- <strong>`NEEDS_MANUAL_VERIFICATION`</strong>은 운영팀이 보류 중인 확인(예: 문서 수동 검증)을 해결할 때까지 등록 완료가 **차단**된 상태를 의미합니다.
+- 요청에 `status: "COMPLETED"`가 포함된 모든 <strong>`sync` `end`</strong>가 `app_registration_completed`를 발생시킨다고 가정하지 **마세요**. 서버가 플로우 완료 규칙에 따라 상태를 결정하며 `app_registration_needs_manual_verification`을 보낼 수 있습니다.
 - 차단 요소가 해소된 후 후속 **sync** 또는 **adminOverride**를 통해 등록이 `COMPLETED`로 전환되고 `app_registration_completed`가 발송됩니다.
 - 네트워크 상황에 따라 실제 도착 순서는 밀리초 단위로 달라질 수 있으므로 멱등성을 고려해 설계하세요.
 

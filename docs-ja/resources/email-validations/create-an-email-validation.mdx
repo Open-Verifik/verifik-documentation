@@ -1,8 +1,8 @@
 ---
 id: create-an-email-validation
-title: Create an Email Validation
-slug: /resources/create-an-email-validation
-description: Create a new email validation request
+title: "Create an Email Validation"
+sidebar_label: "メール認証の作成"
+description: "Create a new email validation request"
 hide_table_of_contents: true
 keywords:
   - v2/email-validations
@@ -17,6 +17,7 @@ keywords:
   - GET /v2/email-validations
   - email-validations
   - /email-validations
+slug: /resources/create-an-email-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -178,7 +179,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ### `validationMethod` Values
 
-| Value              | Description                                                            |
+| Value              | 説明                                                            |
 | ------------------ | ---------------------------------------------------------------------- |
 | `verificationCode` | Sends a 6-digit OTP code to the email address                        |
 | `oneTimeLink`      | Sends a single-use link to the email address                          |
@@ -196,7 +197,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/email-validations

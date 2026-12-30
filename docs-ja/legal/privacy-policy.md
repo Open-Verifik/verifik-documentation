@@ -1,7 +1,7 @@
 ---
 id: privacy-policy
-title: プライバシーポリシー
-description: "Verifik LLCのプライバシーポリシー。最終更新日：2026年12月1日。"
+title: "プライバシーポリシー"
+description: "Privacy Policy of Verifik LLC. Last updated: December 1, 2026."
 slug: /legal/privacy-policy
 ---
 

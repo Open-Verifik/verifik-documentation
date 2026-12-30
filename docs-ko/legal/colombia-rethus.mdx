@@ -1,8 +1,7 @@
 ---
 id: colombia-rethus
-title: Colombia — RETHUS (health professionals registry)
-description: Query the Colombian RETHUS registry for health-sector talent data via GET /v2/co/cedula/rethus.
-slug: /legal/colombia-rethus
+title: "Colombia — RETHUS (health professionals registry)"
+description: "Query the Colombian RETHUS registry for health-sector talent data via GET /v2/co/cedula/rethus."
 hide_table_of_contents: true
 keywords:
   - v2/co/cedula/rethus
@@ -19,6 +18,7 @@ keywords:
   - /co/cedula/rethus
   - cedula/rethus
   - /cedula/rethus
+slug: /legal/colombia-rethus
 ---
 
 import Head from '@docusaurus/Head';
@@ -169,7 +169,7 @@ Use this endpoint for **credentialing**, **compliance**, and **workforce** check
 - **Hospital** and **clinic** credentialing
 - **Regulatory** and **insurance** checks on health professionals
 
-### Notes
+### 참고
 
 - RETHUS is queried **after** a successful citizen match; if the person cannot be resolved upstream, you may see **404** or other errors.
 - **`rethus.academic`** and **`rethus.dataSSO`** may be **empty arrays** when the portal returns no rows.
@@ -179,7 +179,7 @@ Use this endpoint for **credentialing**, **compliance**, and **workforce** check
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/co/cedula/rethus

@@ -1,7 +1,8 @@
 ---
 id: project-flows-update
-title: Update Project Flow
-description: Update project flow configuration for personal target flows
+title: "Update Project Flow"
+sidebar_label: "Atualizar um fluxo de projeto"
+description: "Update project flow configuration for personal target flows"
 hide_table_of_contents: true
 keywords:
   - 'v3/project-flows/{id}'
@@ -19,6 +20,7 @@ keywords:
   - 'GET /v3/project-flows/{id}'
   - project-flows
   - /project-flows
+slug: /resources/project-flows/project-flows-update
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -59,8 +61,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"attemptLimit": 5,
 			"criminalHistoryVerification": true,
 			"verificationMethods": [
-				"SCAN_PROMPT"
+				"SCAN_AGENT"
 			],
+			"documentLiveness": {
+				"enabled": true,
+				"validateScreenReplay": true,
+				"validatePrintedCopy": true,
+				"validatePortraitSubstitution": true,
+				"validateDigitalManipulation": true,
+				"screenReplayCalibration": "REGULAR",
+				"includeForensicReport": true
+			},
 			"documentTypes": [
 				{
 					"country": "United States",
@@ -72,6 +83,22 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					]
 				}
 			]
+		},
+		"liveness": {
+			"attemptLimit": 3,
+			"minScore": 0.7,
+			"kycType": "standard"
+		},
+		"humanAuthn": {
+			"enabled": true,
+			"mode": "human_id",
+			"outputFormat": "qr_code",
+			"tolerance": "REGULAR",
+			"publicDataKeys": ["documentType", "country"],
+			"livenessAtCreation": true
+		},
+		"storage": {
+			"provider": "cloud"
 		}
 	}}
 	responses={[
@@ -220,10 +247,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### Notas
 
 - **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others will remain unchanged.
-- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents`, `liveness`, `steps`, `integrations`.
+- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents` (including `documents.documentLiveness`), `liveness` (including `kycType`), `humanAuthn`, `storage` (`provider`: `"ipfs" | "cloud" | "none"`), `onboardingSettings`, `steps`, `integrations`.
 - **Document Configuration**: `verificationMethods` required when `steps.document` is not "skip". `attemptLimit` must be between 1 and 5.
 - **Liveness Configuration**: `minScore` must be between 0.52 and 0.9; `searchMinScore` between 0.7 and 0.95; `attemptLimit` between 1 and 5.
 - **Integration Configuration**: `apiUrl`, `apiTestType`, and `apiTestValue` required when `source` is "API".

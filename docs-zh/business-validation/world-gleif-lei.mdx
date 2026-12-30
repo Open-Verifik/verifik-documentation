@@ -1,8 +1,8 @@
 ---
 id: business-validation-world-gleif-lei
-title: Global — Legal Entity Identifier (GLEIF LEI)
-description: Verify global corporate legal entities, parent relationships, and cross-border regulatory identifiers via the 20-character ISO 17442 LEI registry.
-slug: /business-validation/world-gleif-lei
+title: "Global — Legal Entity Identifier (GLEIF LEI)"
+sidebar_label: "🌐 全球 — 法人机构识别编码 (GLEIF LEI)"
+description: "Verify global corporate legal entities, parent relationships, and cross-border regulatory identifiers via the 20-character ISO 17442 LEI registry."
 hide_table_of_contents: true
 keywords:
   - v2/world/lei
@@ -13,6 +13,7 @@ keywords:
   - gleif lei verification
   - legal entity identifier api
   - global corporate lei lookup
+slug: /business-validation/world-gleif-lei
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -144,7 +145,7 @@ Verify international financial counterparties, multinational corporations, subsi
 
 ## API Reference
 
-### Notes
+### 说明
 
 - **ISO 17442 Structure:** An LEI code is a 20-character alphanumeric string: 4 characters identifying the Local Operating Unit (LOU), 2 reserved characters (`00`), 12 characters for the entity identifier, and 2 check digits (modulo 97).
 - **Jurisdiction ISO Codes:** The `jurisdiction` string adopts ISO 3166-2 sub-entity codes where applicable (e.g., `US-DE` for Delaware, USA).
@@ -166,7 +167,7 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/world/lei

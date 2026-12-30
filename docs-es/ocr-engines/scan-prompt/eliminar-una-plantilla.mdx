@@ -1,0 +1,98 @@
+---
+id: ocr-engines-scan-prompt-eliminar-una-plantilla
+title: "Eliminar una Plantilla de Scan Prompt"
+description: "Elimina una plantilla de Scan Prompt"
+slug: /ocr-engines/scan-prompt/eliminar-una-plantilla-scan-prompt
+hide_table_of_contents: true
+keywords:
+  - 'v2/ocr/scan-prompt/template/:id'
+  - '/v2/ocr/scan-prompt/template/:id'
+  - 'v2 ocr scan-prompt template :id'
+  - 'api/ocr/scan-prompt/template/:id'
+  - '/api/ocr/scan-prompt/template/:id'
+  - 'api ocr scan-prompt template :id'
+  - 'api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'https://api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'DELETE v2/ocr/scan-prompt/template/:id'
+  - 'DELETE /v2/ocr/scan-prompt/template/:id'
+  - 'ocr/scan-prompt/template/:id'
+  - '/ocr/scan-prompt/template/:id'
+  - 'scan-prompt/template/:id'
+  - '/scan-prompt/template/:id'
+  - 'template/:id'
+  - '/template/:id'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Eliminar una Plantilla de Scan Prompt
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/template/{id}"
+	title="Eliminar una Plantilla de Scan Prompt"
+	summary="Elimina de forma permanente una plantilla de Scan Prompt del cliente. Las plantillas del sistema no se pueden eliminar con tokens de cliente."
+	badges={[
+		{ label: "Eliminación permanente", tone: "warning" },
+		{ label: "Plantillas del sistema protegidas", tone: "info" },
+	]}
+	headers={[
+		{ name: "Accept", value: "application/json", required: true, description: "Formato de la respuesta." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Tu token JWT Bearer de Verifik." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "ObjectId único de la plantilla que se va a eliminar." },
+	]}
+	sampleParams={{ id: "template_id_123" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Confirmación de la plantilla eliminada.",
+			body: {
+				data: {
+					_id: "template_id_123",
+					name: "Custom CC Template",
+					deleted: true,
+				},
+			},
+		},
+		{
+			status: 403,
+			id: "403",
+			label: "403 Forbidden",
+			description: "Se intentó eliminar una plantilla del sistema.",
+			body: { code: "FORBIDDEN", message: "Clients cannot delete system templates" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "No se encontró la plantilla.",
+			body: { code: "NOT_FOUND", message: "Template not found" },
+		},
+	]}
+/>
+
+## Características
+
+- **Eliminación de plantillas**: elimina plantillas de forma permanente
+- **Control de acceso**: los clientes solo pueden eliminar sus propias plantillas
+- **Protección de plantillas del sistema**: los clientes no pueden eliminar las plantillas del sistema
+- **Eliminación segura**: comprueba a quién pertenece la plantilla antes de eliminarla
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
+```
+
+- Encabezados: `Accept: application/json`, `Authorization: Bearer <token>`
+- Parámetros de ruta: `id` (requerido).
+
+</details>

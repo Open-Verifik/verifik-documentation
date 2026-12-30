@@ -1,12 +1,13 @@
 ---
 id: retrieve-a-document-liveness
-title: Retrieve a Document Liveness Validation
-description: Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs.
-slug: /resources/retrieve-a-document-liveness
+title: "Retrieve a Document Liveness Validation"
+sidebar_label: "문서 라이브니스 검증 조회"
+description: "Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs."
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness/{id}
   - retrieve document liveness
+slug: /resources/retrieve-a-document-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -18,104 +19,102 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
 	title="Retrieve a Document Liveness Validation"
-	summary="Retrieves a single stored Document Liveness validation owned by your client (or active onboarding AppRegistration). If the check was created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL."
+	summary="Retrieves a single stored Document Liveness validation owned by your authenticated client (or active onboarding AppRegistration). If created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL."
+	badges={[
+		{ label: "Free read call (0 credits)", tone: "success" },
+		{ label: "Tenant-scoped isolation", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT or onboarding flow token." },
 	]}
 	pathParams={[
 		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "24-character hexadecimal MongoDB ObjectId of the Document Liveness record (e.g., 69001b0d3440483cbaae2d68). Malformed IDs return 400:invalid_id."
-		}
+			name: "id",
+			type: "string",
+			required: true,
+			example: "69001b0d3440483cbaae2d68",
+			description: "24-character hexadecimal MongoDB ObjectId of the Document Liveness record. Malformed IDs return `400:invalid_id`.",
+		},
 	]}
 	queryParams={[
 		{
-			"name": "populates[]",
-			"type": "string[]",
-			"required": false,
-			"description": "Optional related objects to expand (client, appRegistration)."
-		}
+			name: "populates[]",
+			type: "string[]",
+			required: false,
+			enum: ["client", "appRegistration"],
+			description: "Optional related objects to expand (`client`, `appRegistration`).",
+		},
 	]}
-	sampleParams={{"id":"69001b0d3440483cbaae2d68"}}
+	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200 OK",
-			"body": {
-				"data": {
-					"_id": "69001b0d3440483cbaae2d68",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": true,
-					"imageUrl": "https://storage.verifik.co/document-liveness/69001b0d3440483cbaae2d68.jpg?X-Amz-Signature=...",
-					"validateScreenReplay": true,
-					"validatePrintedCopy": true,
-					"validatePortraitSubstitution": true,
-					"validateDigitalManipulation": true,
-					"screenReplayProbability": 0.9412,
-					"printedCopyProbability": 0.7764,
-					"portraitSubstitutionProbability": 0.9688,
-					"digitalManipulationProbability": 0.9521,
-					"isLive": true,
-					"aggregatedScore": 0.7764,
-					"aggregateWarnings": [],
-					"decisionConfidence": {
-						"screenReplay": 0.9412,
-						"printedCopy": 0.8841,
-						"portraitSubstitution": 0.9688,
-						"digitalManipulation": 0.9521,
-						"overall": 0.8841
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Stored Document Liveness validation with presigned imageUrl when retained.",
+			body: {
+				data: {
+					_id: "69001b0d3440483cbaae2d68",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: true,
+					imageUrl: "https://storage.verifik.co/document-liveness/69001b0d3440483cbaae2d68.jpg?X-Amz-Signature=...",
+					validateScreenReplay: true,
+					validatePrintedCopy: true,
+					validatePortraitSubstitution: true,
+					validateDigitalManipulation: true,
+					screenReplayProbability: 0.9412,
+					printedCopyProbability: 0.7764,
+					portraitSubstitutionProbability: 0.9688,
+					digitalManipulationProbability: 0.9521,
+					isLive: true,
+					aggregatedScore: 0.7764,
+					aggregateWarnings: [],
+					decisionConfidence: {
+						screenReplay: 0.9412,
+						printedCopy: 0.8841,
+						portraitSubstitution: 0.9688,
+						digitalManipulation: 0.9521,
+						overall: 0.8841,
 					},
-					"forensicAnalysis": null,
-					"createdAt": "2026-12-08T17:30:00.000Z",
-					"updatedAt": "2026-12-08T17:30:00.000Z"
-				}
-			}
+					forensicAnalysis: null,
+					createdAt: "2026-12-08T17:30:00.000Z",
+					updatedAt: "2026-12-08T17:30:00.000Z",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400 Invalid ID",
-			"body": {
-				"code": "BadRequest",
-				"message": "invalid_id"
-			}
+			status: 400,
+			id: "400-invalid",
+			label: "400 Invalid ID",
+			description: "Malformed ObjectId parameter.",
+			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
-			"status": 404,
-			"id": "404-2",
-			"label": "404 Not Found",
-			"body": {
-				"code": "NotFound",
-				"message": "The endpoint does not contain the data requested"
-			}
-		}
+			status: 404,
+			id: "404-not-found",
+			label: "404 Not Found",
+			description: "Record not found or belongs to another tenant.",
+			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
+		},
 	]}
 />
+
+:::info Tenant isolation
+Requests are strictly scoped to the authenticated client (or flow `appRegistration`). Querying a record ID belonging to another tenant returns `404 Not Found`.
+:::
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (24-hex ObjectId, required)
+- Query params: `populates[]` (`client`, `appRegistration`)
 
 </details>

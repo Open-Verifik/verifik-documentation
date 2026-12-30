@@ -1,8 +1,8 @@
 ---
 id: create-a-document-liveness
-title: Create a Document Liveness Validation
-description: Run real-time document presentation attack detection (screen replay, printed copy, portrait substitution, digital manipulation) and optional AI forensic analysis via POST /v2/document-liveness.
-slug: /resources/create-a-document-liveness
+title: "Create a Document Liveness Validation"
+sidebar_label: "문서 라이브니스 검증 생성"
+description: "Run real-time document presentation attack detection (screen replay, printed copy, portrait substitution, digital manipulation) and optional AI forensic analysis via POST /v2/document-liveness."
 hide_table_of_contents: true
 keywords:
   - POST /v2/document-liveness
@@ -10,6 +10,7 @@ keywords:
   - /v2/document-liveness
   - api.verifik.co/v2/document-liveness
   - document-liveness
+slug: /resources/create-a-document-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -22,272 +23,290 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	path="/v2/document-liveness"
 	title="Create a Document Liveness Validation"
 	summary="Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report."
+	badges={[
+		{ label: "Credits returned if the source can't be reached", tone: "success" },
+		{ label: "Forensic report: no separate charge", tone: "info" },
+		{ label: "$0.24 per document with all 4 pipelines (list) → $0.04 enterprise", tone: "neutral" },
+	]}
+	timeoutMs={30000}
 	headers={[
 		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
+			name: "Content-Type",
+			value: "application/json",
+			required: true,
+			description: "요청 본문 인코딩.",
 		},
 		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+			name: "Authorization",
+			value: "Bearer <token>",
+			required: true,
+			description: "Your Verifik client JWT Bearer token.",
+		},
 	]}
 	bodyParams={[
 		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Document photo as raw Base64, data:image/...;base64,... data URI, or allowlisted Verifik HTTPS URL (cdn.verifik.co, storage.verifik.co, Verifik Spaces). Max 8 MB (JPEG, PNG, WebP, HEIC).",
-			"example": "<base64-or-allowlisted-https-url>"
+			name: "image",
+			type: "string",
+			required: true,
+			example: "<base64-or-allowlisted-https-url>",
+			description:
+				"Document photo as raw Base64, `data:image/...;base64,...` data URI, or allowlisted Verifik HTTPS URL (`cdn.verifik.co`, `storage.verifik.co`, Verifik Spaces). Max **8 MB** (`JPEG`, `PNG`, `WebP`, `HEIC`).",
 		},
 		{
-			"name": "validateScreenReplay",
-			"type": "boolean",
-			"required": "conditional",
-			"description": "Detect photographs of screens, monitors, tablets, or smartphones.",
-			"default": false,
-			"example": "true"
+			name: "validateScreenReplay",
+			type: "boolean",
+			required: "conditional",
+			default: false,
+			description: "Detect photographs of screens, monitors, tablets, or smartphones.",
 		},
 		{
-			"name": "validatePrintedCopy",
-			"type": "boolean",
-			"required": "conditional",
-			"description": "Detect photocopies and printed reproductions.",
-			"default": false,
-			"example": "true"
+			name: "validatePrintedCopy",
+			type: "boolean",
+			required: "conditional",
+			default: false,
+			description: "Detect photocopies and printed reproductions.",
 		},
 		{
-			"name": "validatePortraitSubstitution",
-			"type": "boolean",
-			"required": "conditional",
-			"description": "Detect physically pasted or digitally swapped portraits.",
-			"default": false,
-			"example": "true"
+			name: "validatePortraitSubstitution",
+			type: "boolean",
+			required: "conditional",
+			default: false,
+			description: "Detect physically pasted or digitally swapped portraits.",
 		},
 		{
-			"name": "validateDigitalManipulation",
-			"type": "boolean",
-			"required": "conditional",
-			"description": "Detect edited text fields, cloned backgrounds, and synthetic templates.",
-			"default": false,
-			"example": "true"
+			name: "validateDigitalManipulation",
+			type: "boolean",
+			required: "conditional",
+			default: false,
+			description: "Detect edited text fields, cloned backgrounds, and synthetic templates.",
 		},
 		{
-			"name": "screenReplayCalibration",
-			"type": "\"SOFT\" | \"REGULAR\" | \"HARD\"",
-			"required": false,
-			"description": "Threshold for Screen Replay (SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70). Legacy alias sreenReplayCalibration is also accepted.",
-			"default": "REGULAR",
-			"example": "REGULAR"
+			name: "screenReplayCalibration",
+			type: "string",
+			required: false,
+			default: "REGULAR",
+			enum: ["SOFT", "REGULAR", "HARD"],
+			description:
+				"Threshold for Screen Replay (`SOFT >= 0.35`, `REGULAR >= 0.50`, `HARD >= 0.70`). Legacy alias `sreenReplayCalibration` is also accepted.",
 		},
 		{
-			"name": "printedCopyCalibration",
-			"type": "\"SOFT\" | \"REGULAR\" | \"HARD\"",
-			"required": false,
-			"description": "Threshold for Printed Copy (0.35 / 0.50 / 0.70).",
-			"default": "REGULAR",
-			"example": "REGULAR"
+			name: "printedCopyCalibration",
+			type: "string",
+			required: false,
+			default: "REGULAR",
+			enum: ["SOFT", "REGULAR", "HARD"],
+			description: "Threshold for Printed Copy (`0.35` / `0.50` / `0.70`).",
 		},
 		{
-			"name": "portraitSubstitutionCalibration",
-			"type": "\"SOFT\" | \"REGULAR\" | \"HARD\"",
-			"required": false,
-			"description": "Threshold for Portrait Substitution (0.35 / 0.50 / 0.70).",
-			"default": "REGULAR",
-			"example": "HARD"
+			name: "portraitSubstitutionCalibration",
+			type: "string",
+			required: false,
+			default: "REGULAR",
+			enum: ["SOFT", "REGULAR", "HARD"],
+			description: "Threshold for Portrait Substitution (`0.35` / `0.50` / `0.70`).",
 		},
 		{
-			"name": "digitalManipulationCalibration",
-			"type": "\"SOFT\" | \"REGULAR\" | \"HARD\"",
-			"required": false,
-			"description": "Threshold for Digital Manipulation (0.35 / 0.50 / 0.70).",
-			"default": "REGULAR",
-			"example": "HARD"
+			name: "digitalManipulationCalibration",
+			type: "string",
+			required: false,
+			default: "REGULAR",
+			enum: ["SOFT", "REGULAR", "HARD"],
+			description: "Threshold for Digital Manipulation (`0.35` / `0.50` / `0.70`).",
 		},
 		{
-			"name": "ignoreDocumentCroppedValidation",
-			"type": "boolean",
-			"required": false,
-			"description": "Suppress advisory DOCUMENT_CROPPED warnings.",
-			"default": false
+			name: "ignoreDocumentCroppedValidation",
+			type: "boolean",
+			required: false,
+			default: false,
+			description: "Suppress advisory `DOCUMENT_CROPPED` warnings.",
 		},
 		{
-			"name": "ignoreColourLessValidation",
-			"type": "boolean",
-			"required": false,
-			"description": "Suppress advisory COLORLESS_DOCUMENT warnings.",
-			"default": false
+			name: "ignoreColourLessValidation",
+			type: "boolean",
+			required: false,
+			default: false,
+			description: "Suppress advisory `COLORLESS_DOCUMENT` warnings.",
 		},
 		{
-			"name": "includeForensicReport",
-			"type": "boolean",
-			"required": false,
-			"description": "Include a structured forensicAnalysis report (summary, suspiciousRegions, visualIndicators, recommendation) at no extra fee. Increases typical latency from ~1s to ~6s.",
-			"default": false,
-			"example": "true"
+			name: "includeForensicReport",
+			type: "boolean",
+			required: false,
+			default: false,
+			description:
+				"Include a structured `forensicAnalysis` report (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) at no extra fee. Increases typical latency from `~1s` to `~6s`.",
 		},
 		{
-			"name": "saveImage",
-			"type": "boolean",
-			"required": false,
-			"description": "Persist the submitted image in private storage (uploaded only on success, governed by Data Retention policy).",
-			"default": false,
-			"example": "false"
+			name: "saveImage",
+			type: "boolean",
+			required: false,
+			default: false,
+			description:
+				"Persist the submitted image in private storage (uploaded only on success, governed by Data Retention policy).",
 		},
 		{
-			"name": "documentValidationId",
-			"type": "string",
-			"required": false,
-			"description": "Optional 24-hex DocumentValidation ID (owned by your tenant) to link this liveness check to."
-		}
+			name: "documentValidationId",
+			type: "string",
+			required: false,
+			description: "Optional 24-hex `DocumentValidation` ID (owned by your tenant) to link this liveness check to.",
+		},
 	]}
+	paramFootnote="*At least one of the four `validate*` parameters must be `true`, otherwise the API returns `409 Conflict`."
 	sampleBody={{
-		"image": "<base64-or-allowlisted-https-url>",
-		"validateScreenReplay": true,
-		"validatePrintedCopy": true,
-		"validatePortraitSubstitution": true,
-		"validateDigitalManipulation": true,
-		"screenReplayCalibration": "REGULAR",
-		"printedCopyCalibration": "REGULAR",
-		"portraitSubstitutionCalibration": "HARD",
-		"digitalManipulationCalibration": "HARD",
-		"includeForensicReport": true,
-		"saveImage": false
+		image: "<base64-or-allowlisted-https-url>",
+		validateScreenReplay: true,
+		validatePrintedCopy: true,
+		validatePortraitSubstitution: true,
+		validateDigitalManipulation: true,
+		screenReplayCalibration: "REGULAR",
+		printedCopyCalibration: "REGULAR",
+		portraitSubstitutionCalibration: "HARD",
+		digitalManipulationCalibration: "HARD",
+		includeForensicReport: true,
+		saveImage: false,
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200 OK (Live)",
-			"body": {
-				"id": "DL9X2",
-				"data": {
-					"_id": "69001b0d3440483cbaae2d68",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": false,
-					"imageUrl": null,
-					"validateScreenReplay": true,
-					"validatePrintedCopy": true,
-					"validatePortraitSubstitution": true,
-					"validateDigitalManipulation": true,
-					"sreenReplayCalibration": "REGULAR",
-					"printedCopyCalibration": "REGULAR",
-					"portraitSubstitutionCalibration": "HARD",
-					"digitalManipulationCalibration": "HARD",
-					"screenReplayProbability": 0.9412,
-					"printedCopyProbability": 0.7764,
-					"portraitSubstitutionProbability": 0.9688,
-					"digitalManipulationProbability": 0.9521,
-					"isLive": true,
-					"aggregatedScore": 0.7764,
-					"aggregateWarnings": [],
-					"chargesCount": 4,
-					"decisionConfidence": {
-						"screenReplay": 0.9412,
-						"printedCopy": 0.8841,
-						"portraitSubstitution": 0.9688,
-						"digitalManipulation": 0.9521,
-						"overall": 0.8841
+			status: 200,
+			id: "200-live",
+			label: "200 OK (Live)",
+			description: "Genuine physical ID card passing all 4 pipelines with AI forensic analysis.",
+			body: {
+				id: "DL9X2",
+				data: {
+					_id: "69001b0d3440483cbaae2d68",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: false,
+					imageUrl: null,
+					validateScreenReplay: true,
+					validatePrintedCopy: true,
+					validatePortraitSubstitution: true,
+					validateDigitalManipulation: true,
+					sreenReplayCalibration: "REGULAR",
+					printedCopyCalibration: "REGULAR",
+					portraitSubstitutionCalibration: "HARD",
+					digitalManipulationCalibration: "HARD",
+					screenReplayProbability: 0.9412,
+					printedCopyProbability: 0.7764,
+					portraitSubstitutionProbability: 0.9688,
+					digitalManipulationProbability: 0.9521,
+					isLive: true,
+					aggregatedScore: 0.7764,
+					aggregateWarnings: [],
+					chargesCount: 4,
+					decisionConfidence: {
+						screenReplay: 0.9412,
+						printedCopy: 0.8841,
+						portraitSubstitution: 0.9688,
+						digitalManipulation: 0.9521,
+						overall: 0.8841,
 					},
-					"forensicAnalysis": {
-						"summary": "Document exhibits natural physical card texture, consistent field typography, and an intact portrait region with no signs of screen replay or digital tampering.",
-						"suspiciousRegions": [],
-						"visualIndicators": [
+					forensicAnalysis: {
+						summary:
+							"Document exhibits natural physical card texture, consistent field typography, and an intact portrait region with no signs of screen replay or digital tampering.",
+						suspiciousRegions: [],
+						visualIndicators: [
 							"Natural surface specular response",
-							"Uniform typography and baseline alignment"
+							"Uniform typography and baseline alignment",
 						],
-						"recommendation": "APPROVE"
-					}
+						recommendation: "APPROVE",
+					},
 				},
-				"signature": {
-					"dateTime": "December 8, 2026 5:30 PM",
-					"message": "Certified by Verifik.co"
-				}
-			}
+				signature: {
+					dateTime: "December 8, 2026 5:30 PM",
+					message: "Certified by Verifik.co",
+				},
+			},
 		},
 		{
-			"status": 200,
-			"id": "200-1",
-			"label": "200 OK (Spoof Detected)",
-			"body": {
-				"id": "DL9X3",
-				"data": {
-					"_id": "69001b0d3440483cbaae2d69",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": false,
-					"imageUrl": null,
-					"validateScreenReplay": true,
-					"validatePrintedCopy": true,
-					"validatePortraitSubstitution": true,
-					"validateDigitalManipulation": true,
-					"screenReplayProbability": 0.085,
-					"printedCopyProbability": 0.842,
-					"portraitSubstitutionProbability": 0.911,
-					"digitalManipulationProbability": 0.887,
-					"isLive": false,
-					"aggregatedScore": 0.085,
-					"aggregateWarnings": [],
-					"chargesCount": 4,
-					"decisionConfidence": {
-						"screenReplay": 0.962,
-						"printedCopy": 0.891,
-						"portraitSubstitution": 0.914,
-						"digitalManipulation": 0.889,
-						"overall": 0.889
+			status: 200,
+			id: "200-spoof",
+			label: "200 OK (Spoof)",
+			description: "Screen replay presentation attack detected with suspicious regions highlighted.",
+			body: {
+				id: "DL9X3",
+				data: {
+					_id: "69001b0d3440483cbaae2d69",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: false,
+					imageUrl: null,
+					validateScreenReplay: true,
+					validatePrintedCopy: true,
+					validatePortraitSubstitution: true,
+					validateDigitalManipulation: true,
+					screenReplayProbability: 0.085,
+					printedCopyProbability: 0.842,
+					portraitSubstitutionProbability: 0.911,
+					digitalManipulationProbability: 0.887,
+					isLive: false,
+					aggregatedScore: 0.085,
+					aggregateWarnings: [],
+					chargesCount: 4,
+					decisionConfidence: {
+						screenReplay: 0.962,
+						printedCopy: 0.891,
+						portraitSubstitution: 0.914,
+						digitalManipulation: 0.889,
+						overall: 0.889,
 					},
-					"forensicAnalysis": {
-						"summary": "Visible RGB moire interference and dark display bezel along the upper border indicate a photograph of an electronic screen rather than a physical ID card.",
-						"suspiciousRegions": [
+					forensicAnalysis: {
+						summary:
+							"Visible RGB moire interference and dark display bezel along the upper border indicate a photograph of an electronic screen rather than a physical ID card.",
+						suspiciousRegions: [
 							{
-								"region": "Upper border",
-								"finding": "Visible LCD bezel and backlit glow",
-								"severity": "HIGH"
+								region: "Upper border",
+								finding: "Visible LCD bezel and backlit glow",
+								severity: "HIGH",
 							},
 							{
-								"region": "Card background",
-								"finding": "Repeating diagonal subpixel moire grid",
-								"severity": "HIGH"
-							}
+								region: "Card background",
+								finding: "Repeating diagonal subpixel moire grid",
+								severity: "HIGH",
+							},
 						],
-						"visualIndicators": [
-							"LCD subpixel moire grid",
-							"Monitor bezel visible at top edge"
-						],
-						"recommendation": "REJECT"
-					}
+						visualIndicators: ["LCD subpixel moire grid", "Monitor bezel visible at top edge"],
+						recommendation: "REJECT",
+					},
 				},
-				"signature": {
-					"dateTime": "December 8, 2026 5:31 PM",
-					"message": "Certified by Verifik.co"
-				}
-			}
+				signature: {
+					dateTime: "December 8, 2026 5:31 PM",
+					message: "Certified by Verifik.co",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-2",
-			"label": "400 / 409 / 413 / 422",
-			"body": {
-				"code": "PayloadTooLarge",
-				"message": "IMAGE_TOO_LARGE"
-			}
+			status: 413,
+			id: "413-too-large",
+			label: "413 / 409 / 400",
+			description: "Validation or payload size error (never billed).",
+			body: {
+				code: "PayloadTooLarge",
+				message: "IMAGE_TOO_LARGE",
+			},
 		},
 		{
-			"status": 503,
-			"id": "503-3",
-			"label": "503 Unavailable",
-			"body": {
-				"code": "ServiceUnavailable",
-				"message": "document_liveness_unavailable"
-			}
-		}
+			status: 503,
+			id: "503-unavailable",
+			label: "503 Unavailable",
+			description: "Transient upstream unavailability or 25s deadline exceeded (never billed).",
+			body: {
+				code: "ServiceUnavailable",
+				message: "document_liveness_unavailable",
+			},
+		},
+	]}
+	aiNotes={[
+		"One price per document with all four pipelines ($0.24 list, scaling down to $0.04 on SmartEnterprise); each enabled pipeline costs a quarter of it; includeForensicReport: true has no separate charge.",
+		"At least one of validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, or validateDigitalManipulation must be true.",
+		"If Verifik can't query the main source (validation errors, 503, or the 25s timeout), the credits are returned, so the call costs $0. Once the check has been requested from the source, the credits are charged.",
 	]}
 />
 
-### Error Reference
+## Pricing & Reliability
+
+- **Billing**: One price per document with all four pipelines (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). Each enabled pipeline costs a quarter of it. `includeForensicReport: true` has no separate charge. See [Pricing & Reliability](/verifik-ko/resources/document-liveness/capture-pricing-and-reliability).
+- **Credits returned when the check can't run**: if Verifik can't query the main source (validation errors `4xx`, `503`, or the 25s timeout), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
+
+## Error Reference
 
 | HTTP Status | `code` | Typical `message` | Meaning & Action | Billed? |
 | :--- | :--- | :--- | :--- | :--- |
@@ -302,12 +321,15 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/document-liveness
 ```
 
-- Body params: `image`, `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`, `screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`, `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`, `includeForensicReport`, `saveImage`, `documentValidationId`
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `image` (Base64 / data URI / allowlisted Verifik HTTPS URL, max 8 MB) plus at least one of `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`.
+- Optional calibration (`SOFT` | `REGULAR` | `HARD`, default `REGULAR`): `screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`.
+- Optional flags: `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`, `includeForensicReport`, `saveImage`, `documentValidationId`.
 
 </details>

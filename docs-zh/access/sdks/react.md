@@ -1,6 +1,7 @@
 ---
 id: react
 title: React SDK 开发包 (@verifik/access-react)
+sidebar_label: "React SDK (@verifik/access-react)"
 description: 面向 SmartAccess 的 React Context 提供者、Hooks（useVerifikAuth、useStepUp、usePasskeys、useSessions）、SignInButton 与 StepUpGuard 组件
 slug: /access/sdks/react
 ---

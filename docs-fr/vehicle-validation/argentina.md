@@ -1,6 +1,7 @@
 ---
 id: argentina
 title: 🇦🇷 Argentine — véhicule
+sidebar_label: "Aperçu"
 description: Consultez les informations de véhicules en Argentine à partir de la plaque d'immatriculation.
 slug: /vehicle-validation/argentina
 hide_table_of_contents: true

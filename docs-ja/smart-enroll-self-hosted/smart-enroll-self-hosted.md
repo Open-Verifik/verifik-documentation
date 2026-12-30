@@ -1,7 +1,8 @@
 ---
 id: smart-enroll-self-hosted
 title: "SmartEnroll: Self Hosted"
-description: Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows
+sidebar_label: "SmartEnroll：セルフホスト"
+description: "Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows"
 slug: /smart-enroll-self-hosted
 ---
 
@@ -96,12 +97,12 @@ All API requests require a valid JWT token. Include the token in the Authorizati
 Authorization: Bearer <your_jwt_token>
 ```
 
-### Base URLs
+### Base URL
 
--   **本番・サンドボックスモード**: `https://api.verifik.co`
+-   **Production & Sandbox Mode**: `https://api.verifik.co`
 
-:::tip Environment Selection
-Use the appropriate base URL based on your environment. All examples in this documentation use the production URL.
+:::tip Sandbox Mode
+There is no separate staging or sandbox host. All SmartEnroll API calls target `https://api.verifik.co`—toggle **Sandbox Mode** on your account in Smart-Agent to test without spending credits. See [MAU Metering & Sandbox Mode](/verifik-ja/access/usage-mau-and-sandbox).
 :::
 
 ### Quick Start Example
@@ -125,11 +126,11 @@ The SmartEnroll API provides two main resources:
 
 Manage your KYC projects with complete control over configuration, branding, and verification settings.
 
--   **[List Projects](/resources/projects/list-all-projects)** - Retrieve all projects
--   **[Get Project](/resources/projects/retrieve-a-project)** - Get project details
--   **[Create Project](/resources/projects/projects-create)** - Create new projects
--   **[Update Project](/resources/projects/update-a-project)** - Update project configuration
--   **[Delete Project](/resources/projects/projects-delete)** - Remove projects
+-   **[List Projects](/verifik-ja/resources/projects/list-all-projects)** - Retrieve all projects
+-   **[Get Project](/verifik-ja/resources/projects/retrieve-a-project)** - Get project details
+-   **[Create Project](/verifik-ja/resources/projects/projects-create)** - Create new projects
+-   **[Update Project](/verifik-ja/resources/projects/update-a-project)** - Update project configuration
+-   **[Delete Project](/verifik-ja/resources/projects/projects-delete)** - Remove projects
 
 #### Project Flows
 
@@ -209,7 +210,7 @@ The first step establishes the foundation of your KYC project. This includes bas
 ### Example: Create a Basic Project
 
 <CodeExamples
-url="/v3/projects"
+url="/projects"
 method="POST"
 body={{
     name: "Customer Onboarding - North America",
@@ -532,7 +533,7 @@ body={{
 Here's a complete example showing how to create a fully configured KYC project in a single request:
 
 <CodeExamples
-url="/v3/projects"
+url="/projects"
 method="POST"
 body={{
     name: "Customer Onboarding - North America",

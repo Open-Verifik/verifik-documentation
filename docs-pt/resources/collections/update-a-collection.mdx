@@ -1,0 +1,85 @@
+---
+id: update-a-collection
+title: "Atualizar uma coleção"
+description: "Atualize uma coleção de reconhecimento facial existente pelo id único. Você pode alterar o nome, a descrição e o projeto e, opcionalmente, sincronizar quais pessoas pertencem à coleção."
+slug: /resources/update-a-collection
+hide_table_of_contents: true
+keywords:
+  - 'v2/face-recognition/collections/{id}'
+  - 'PUT /v2/face-recognition/collections/{id}'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Atualizar uma coleção
+
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/collections/{id}"
+	title="Atualizar uma coleção"
+	summary="Atualize uma coleção de reconhecimento facial sua pelo _id único. Permite alterar o nome, a descrição ou o projeto vinculado e conciliar os membros da coleção com o array opcional people."
+	badges={[
+		{ label: "Sincroniza com o motor facial", tone: "info" },
+		{ label: "Conciliação opcional de pessoas", tone: "warning" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Identificador único da coleção a atualizar (`_id` nas respostas)." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: true, example: "Updated name", description: "Nome de exibição da coleção (obrigatório em toda requisição de atualização)." },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "Descrição opcional." },
+		{ name: "project", type: "string", required: false, description: "ObjectId opcional do projeto a associar à coleção." },
+		{ name: "people", type: "object[]", required: false, description: "Lista opcional de objetos de pessoa com `_id` ou `id`; quando enviada, os membros da coleção são conciliados." },
+	]}
+	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
+	sampleBody={{ name: "Updated name", description: "Updated description" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Objeto da coleção atualizada.",
+			body: {
+				data: {
+					__v: 0,
+					_id: "65b9592267cc4f096dbe743d",
+					code: "d96db430-27d2-4f43-bcff-c4b239ac6d2e",
+					name: "Updated name",
+					client: "6158e492dd0767a2b8b3f829",
+					deleted: false,
+					createdAt: "2024-01-30T20:16:34.841Z",
+					updatedAt: "2024-01-30T21:00:00.000Z",
+					description: "Updated description",
+				},
+			},
+		},
+		{ status: 403, id: "403", label: "401 / 403", body: { message: "Access forbidden", code: "Forbidden" } },
+		{ status: 404, id: "404", label: "404 Not Found", body: { message: "invalid_collection", code: "ERROR" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: "Validation message from server", code: "MissingParameter" } },
+	]}
+/>
+
+## Notas
+
+- **`name`**: obrigatório no corpo de toda requisição de atualização.
+- **`people`**: quando enviado, a API concilia os membros da coleção com os IDs de pessoas da lista.
+- **Sincronização do reconhecimento facial**: o servidor também sincroniza os metadados da coleção com o serviço de reconhecimento facial da Verifik quando o nome ou a descrição mudam.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/face-recognition/collections/{id}
+```
+
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de rota: `id` (obrigatório). Corpo: `name` (obrigatório), `description`, `project`, `people`.
+
+</details>

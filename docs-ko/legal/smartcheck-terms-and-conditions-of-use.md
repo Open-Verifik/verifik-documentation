@@ -1,11 +1,11 @@
 ---
 id: smartcheck-terms-and-conditions-of-use
-title: SmartCheck 이용약관
-description: SmartCheck 이용 약관
+title: "SmartCheck 이용약관"
+description: "Terms and conditions for SmartCheck usage"
 slug: /smartcheck-terms-and-conditions-of-use
 ---
 
-# SmartCheck 이용약관
+# SmartCheck Terms and Conditions of Use
 
 ## **Terms and Conditions of Use**
 

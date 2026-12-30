@@ -1,8 +1,8 @@
 ---
 id: api-and-permissions-reference
-title: API, Permissions Matrix & MCP Reference
-description: Complete 27-module by 8-role RBAC permission matrix, REST API endpoint reference, structured error catalog, and 24 MCP tools for automated access control.
-slug: /team-and-access/api-and-permissions-reference
+title: "API, Permissions Matrix & MCP Reference"
+sidebar_label: "Referência de API, matriz de permissões e MCP"
+description: "Complete 27-module by 8-role RBAC permission matrix, REST API endpoint reference, structured error catalog, and 24 MCP tools for automated access control."
 keywords:
   - permission matrix
   - staff endpoints
@@ -11,6 +11,7 @@ keywords:
   - team_out_of_scope
   - team_api_key_required
   - mcp tools
+slug: /team-and-access/api-and-permissions-reference
 ---
 
 import Tabs from '@theme/Tabs';
@@ -87,7 +88,7 @@ Base URL: `https://api.verifik.co` (identical `/v2/...` routes on `https://ai.ve
 
 ### Staff & Sessions
 
-| Method | Path | Description |
+| Method | Path | Descrição |
 | --- | --- | --- |
 | `GET` | `/v2/staff/me/permissions` | Inspect caller's effective matrix, teams, CECO policy, and request policy |
 | `GET` | `/v2/staff` | List workspace staff (scoped for `team_manager`) |
@@ -101,7 +102,7 @@ Base URL: `https://api.verifik.co` (identical `/v2/...` routes on `https://ai.ve
 
 ### Custom Roles & System Catalog
 
-| Method | Path | Description |
+| Method | Path | Descrição |
 | --- | --- | --- |
 | `GET` | `/v2/client-roles/resources` | List all 27 resource definitions and 10 actions |
 | `GET` | `/v2/client-roles/catalog` | Retrieve resources, built-in role presets, and custom roles |
@@ -113,7 +114,7 @@ Base URL: `https://api.verifik.co` (identical `/v2/...` routes on `https://ai.ve
 
 ### Sub-Teams, Budgets, API Keys & Assignments
 
-| Method | Path | Description |
+| Method | Path | Descrição |
 | --- | --- | --- |
 | `GET` | `/v2/teams` | List Sub-Teams (`parentTeam`, spend, member counts) |
 | `GET` | `/v2/teams/:id` | Show Sub-Team details |
@@ -126,7 +127,7 @@ Base URL: `https://api.verifik.co` (identical `/v2/...` routes on `https://ai.ve
 
 ### Access Requests, Audit Logs, CECOs & Signed Links
 
-| Method | Path | Description |
+| Method | Path | Descrição |
 | --- | --- | --- |
 | `POST` | `/v2/staff-access-requests` | Submit JIT request (`resource_access`, `role_upgrade`, `budget_increase`) |
 | `GET` | `/v2/staff-access-requests/mine` | List caller's own submitted access requests |

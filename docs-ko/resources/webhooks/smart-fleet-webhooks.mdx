@@ -1,6 +1,7 @@
 ---
 id: smart-fleet-webhooks
 title: "SmartFleet 웹훅"
+sidebar_label: "SmartFleet 웹훅"
 description: "SmartFleet 차량 모니터링 알림의 웹훅 이벤트 유형 및 페이로드 구조를 설명합니다."
 slug: /resources/smart-fleet-webhooks
 ---
@@ -13,9 +14,9 @@ SmartFleet은 다른 Verifik 제품과 동일한 **Webhook** 레지스트리를 
 
 :::info 대상 URL 선택 방식
 
-1. 감시 규칙에 **`webhookUrl`**이 설정된 경우 Verifik은 해당 URL과 일치하는 **활성** 클라이언트 웹훅을 찾습니다(없으면 첫 번째 활성 웹훅으로 폴백).
+1. 감시 규칙에 <strong>`webhookUrl`</strong>이 설정된 경우 Verifik은 해당 URL과 일치하는 **활성** 클라이언트 웹훅을 찾습니다(없으면 첫 번째 활성 웹훅으로 폴백).
 2. 설정되지 않은 경우 클라이언트의 첫 번째 활성 웹훅 엔드포인트를 사용합니다.
-3. 사용할 웹훅이 없으면 전달 상태가 `no_webhook_configured` 사유와 함께 **`skipped`**로 기록됩니다.
+3. 사용할 웹훅이 없으면 전달 상태가 `no_webhook_configured` 사유와 함께 <strong>`skipped`</strong>로 기록됩니다.
 
 대시보드의 **Webhooks**에서 엔드포인트를 등록한 뒤 SmartFleet 감시 규칙에서 webhook 채널을 선택하세요.
 

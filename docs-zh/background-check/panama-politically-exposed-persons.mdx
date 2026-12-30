@@ -1,8 +1,8 @@
 ---
 id: panama-politically-exposed-persons
-title: Panama — Politically Exposed Persons (PEP / Ley 23 de 2015 & SBP 10-2015)
-description: Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
-slug: /background-check/panama-politically-exposed-persons
+title: "Panama — Politically Exposed Persons (PEP / Ley 23 de 2015 & SBP 10-2015)"
+sidebar_label: "🇵🇦 巴拿马 — 政治公众人物 (PEP / SBP)"
+description: "Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back."
 hide_table_of_contents: true
 keywords:
   - v2/pa/politically-exposed-persons
@@ -13,6 +13,7 @@ keywords:
   - acuerdo sbp 10 2015
   - asamblea nacional panama pep
   - aml panama
+slug: /background-check/panama-politically-exposed-persons
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -167,7 +168,7 @@ Screen Panamanian citizens by **Cédula (`documentNumber` or `cedula`)** or **Fu
 
 ## API Reference
 
-### Notes
+### 说明
 
 - Mandatory compliance tool for financial entities, lawyers, accountants, real estate developers, and designated non-financial businesses (*APNFD*) regulated under Panamanian AML laws.
 - When `includeFormer=true`, individuals who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
@@ -176,7 +177,7 @@ Screen Panamanian citizens by **Cédula (`documentNumber` or `cedula`)** or **Fu
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/pa/politically-exposed-persons

@@ -1,8 +1,7 @@
 ---
 id: health-exclusions
-title: U.S. Health Exclusions (HHS OIG LEIE)
-description: Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
-slug: /background-check/international/health-exclusions
+title: "U.S. Health Exclusions (HHS OIG LEIE)"
+description: "Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE)."
 hide_table_of_contents: true
 keywords:
   - v2/health-exclusions
@@ -11,6 +10,7 @@ keywords:
   - hhs oig leie
   - medicare exclusions
   - exclusions list
+slug: /background-check/international/health-exclusions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -144,7 +144,7 @@ Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE 
 
 ## Sandbox Probes
 
-| Subject Query | Endpoint | Expected Result |
+| Subject Query | エンドポイント | Expected Result |
 | :--- | :--- | :--- |
 | Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
 | Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
@@ -152,7 +152,7 @@ Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/health-exclusions

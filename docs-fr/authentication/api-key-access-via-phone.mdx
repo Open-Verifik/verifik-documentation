@@ -1,8 +1,8 @@
 ---
 id: api-key-access-via-phone
-title: API Key Access via Phone
-description: 'Get your API Key to access Verifik services via phone authentication. Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.'
-slug: /authentication/api-key-access-via-phone
+title: "API Key Access via Phone"
+sidebar_label: "Accès par clé API via téléphone"
+description: "Obtain a Verifik JWT access token programmatically via SMS or WhatsApp Phone OTP verification."
 keywords:
   - v2/projects/phone-login
   - /v2/projects/phone-login
@@ -16,6 +16,7 @@ keywords:
   - GET /v2/projects/phone-login
   - projects/phone-login
   - /projects/phone-login
+slug: /authentication/api-key-access-via-phone
 ---
 
 import Tabs from '@theme/Tabs';
@@ -23,15 +24,21 @@ import TabItem from '@theme/TabItem';
 
 # API Key Access via Phone
 
+Obtain a Verifik JWT access token programmatically in two steps: request a one-time password (OTP) to your registered account phone number, then confirm the OTP to receive your Bearer JWT.
+
+:::tip Faster option via dashboard
+Already signed in to Smart-Agent? You can create or copy an API token directly under [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+:::
+
+## Step 1: Request a Phone OTP
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/phone-login
+POST https://api.verifik.co/v2/projects/phone-login
 ```
 
-Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.
-
-These services create an OTP (One Time Password) request necessary to validate that the phone or email belongs to a Verifik client.
+Sends a one-time password (OTP) to verify that the phone number belongs to your registered Verifik client account.
 
 ### Headers
 
@@ -181,7 +188,7 @@ echo $response->getBody();
         "countryCode": "+1",
         "phone": "1234566663",
         "phoneGateway": "whatsapp",
-        "otp": "<bcrypt_hashed_otp>",
+        "otp": "$2a$10$fdoxDgtv6J7E4nnZoCORSOiUbpCGOOE5JWghrvAUNZIoX5h81zJLq",
         "expiresAt": "2024-05-29T03:51:26.000Z",
         "phoneData": {
             "title": "Verifik Client"
@@ -410,7 +417,7 @@ echo $response->getBody();
   </TabItem>
 </Tabs>
 
-### Features
+### Fonctionnalités
 
 -   **Phone Authentication**: Login using phone number with OTP verification
 -   **OTP Generation**: Secure one-time password sent via WhatsApp/SMS

@@ -1,7 +1,7 @@
 ---
 id: privacy-policy
-title: 隐私政策
-description: "Verifik LLC隐私政策。最后更新：2026年12月1日。"
+title: "隐私政策"
+description: "Privacy Policy of Verifik LLC. Last updated: December 1, 2026."
 slug: /legal/privacy-policy
 ---
 

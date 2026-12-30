@@ -1,7 +1,8 @@
 ---
 id: account-information
-title: Account Information
-description: 'Retrieve client information including credits, subscription plan and settings'
+title: "Account Information"
+sidebar_label: "账户信息"
+description: "Retrieve client information including credits, subscription plan and settings"
 hide_table_of_contents: true
 keywords:
   - v2/clients/me
@@ -16,6 +17,7 @@ keywords:
   - GET /v2/clients/me
   - clients/me
   - /clients/me
+slug: /clients/account-information
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -85,7 +87,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					"emailOTPCount": 0,
 					"isBiometricVerified": false,
 					"language": "es",
-					"otp": "<bcrypt_hashed_otp>",
+					"otp": "$2a$10$Q3wDasZgVWLuhEoYatVun.RBdItctOPNZ5lnXNWisZI0L.cFqM5b.",
 					"phoneOTPCount": 0,
 					"emailOTPSentAt": "2023-08-03T05:21:42.000Z",
 					"status": "joined",
@@ -164,9 +166,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Response Fields
+## 响应字段
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 |-------|------|-------------|
 | `_id` | String | Client ID |
 | `email` | String | Client email address |
@@ -182,7 +184,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/clients/me

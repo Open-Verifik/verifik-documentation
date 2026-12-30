@@ -1,7 +1,8 @@
 ---
 id: api-key-access-via-email
-title: API Key Access via Email
-description: Request and confirm an email OTP to obtain your JWT access token
+title: "API Key Access via Email"
+sidebar_label: "通过邮箱获取 API Key"
+description: "Request and confirm an email OTP to obtain your JWT access token"
 keywords:
   - v2/projects/email-login
   - /v2/projects/email-login
@@ -15,15 +16,26 @@ keywords:
   - GET /v2/projects/email-login
   - projects/email-login
   - /projects/email-login
+slug: /authentication/api-key-access-via-email
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-### Endpoint
+# API Key Access via Email
+
+Obtain a Verifik JWT access token programmatically in two steps: request a one-time password (OTP) to your registered account email, then confirm the OTP to receive your `accessToken`.
+
+:::tip Faster option via dashboard
+Already signed in to Smart-Agent? You can create or copy an API token directly under [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+:::
+
+## Step 1: Request an Email OTP
+
+### 端点
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
 Request an OTP to be sent to a registered client email.
@@ -36,13 +48,21 @@ Request an OTP to be sent to a registered client email.
 
 ### Params
 
-| Name | Type | Required | Description |
+| Name | 类型 | Required | 说明 |
 | --- | --- | --- | --- |
 | `email` | string | Yes | Client email to receive the OTP. |
 
 ### Request
 
 <Tabs>
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
+
+  </TabItem>
   <TabItem value="node" label="Node.js">
 
 ```javascript
@@ -132,10 +152,12 @@ func main() {
 
 ---
 
-### Endpoint
+## Step 2: Confirm OTP & Receive JWT
+
+### 端点
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
 Confirm the OTP and obtain a JWT access token.
@@ -148,7 +170,7 @@ Confirm the OTP and obtain a JWT access token.
 
 ### Params
 
-| Name | Type | Required | Description |
+| Name | 类型 | Required | 说明 |
 | --- | --- | --- | --- |
 | `email` | string | Yes | Email used in the OTP request. |
 | `otp` | string | Yes | OTP received by email. |
@@ -156,6 +178,16 @@ Confirm the OTP and obtain a JWT access token.
 ### Request
 
 <Tabs>
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
+
+  </TabItem>
   <TabItem value="node" label="Node.js">
 
 ```javascript
@@ -237,3 +269,4 @@ func main() {
 
   </TabItem>
 </Tabs>
+

@@ -45,7 +45,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": ""
 		}
@@ -201,7 +201,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 선별된 시스템 Smart Report 프리셋을 클라이언트 계정으로 복제합니다. 이 작업은 즉시 실행하거나 추가로 사용자 지정할 수 있는 `BatchConfiguration`과 연결된 `SmartReportTemplate`을 모두 반환합니다.
 
-이 엔드포인트는 클라이언트 계정에 대해 **멱등성(idempotent)**을 가집니다. `{systemKey}`에서 복제된 활성 클라이언트 템플릿이 이미 존재하면 서버는 해당 구성과 템플릿을 재사용하고(필요한 경우 단계 순서를 다시 매핑) `reused: true`를 반환합니다. 그렇지 않으면 새 `BatchConfiguration`(`inputFormat: "csv"`, `outputFormat: "csv"`, `mergeStrategy: "sequential"`)과 `preferredReportTemplate`로 연결된 새 클라이언트 `SmartReportTemplate`(`clonedFromSystemKey`가 `{systemKey}`로 설정됨)을 생성하고 `reused: false`를 반환합니다. 이 엔드포인트는 `smart_report_clone_preset` MCP 도구로도 노출됩니다.
+이 엔드포인트는 클라이언트 계정에 대해 <strong>멱등성(idempotent)</strong>을 가집니다. `{systemKey}`에서 복제된 활성 클라이언트 템플릿이 이미 존재하면 서버는 해당 구성과 템플릿을 재사용하고(필요한 경우 단계 순서를 다시 매핑) `reused: true`를 반환합니다. 그렇지 않으면 새 `BatchConfiguration`(`inputFormat: "csv"`, `outputFormat: "csv"`, `mergeStrategy: "sequential"`)과 `preferredReportTemplate`로 연결된 새 클라이언트 `SmartReportTemplate`(`clonedFromSystemKey`가 `{systemKey}`로 설정됨)을 생성하고 `reused: false`를 반환합니다. 이 엔드포인트는 `smart_report_clone_preset` MCP 도구로도 노출됩니다.
 
 ### 참고
 

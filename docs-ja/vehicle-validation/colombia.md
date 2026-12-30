@@ -1,6 +1,7 @@
 ---
-title: Colombia
-description: Colombian vehicle validation service
+title: "Colombia"
+sidebar_label: "概要"
+description: "Colombian vehicle validation service"
 slug: /vehicle-validation/colombia
 ---
 
@@ -12,35 +13,35 @@ Comprehensive Colombian vehicle validation services providing access to multiple
 
 ### 🏛️ **Bogotá Municipal Services**
 
--   **[Taxes in Bogotá](/vehicle-validation/colombia/bogota-taxes)** - Check vehicle tax status and payment history in Bogotá
--   **[Vehicle Fines Check](/vehicle-validation/colombia/bogota-vehicle-fines)** - Query outstanding traffic fines and violations
--   **[Vehicle Accidentality](/vehicle-validation/colombia/bogota-vehicle-accidentality)** - Access accident history and records
--   **[Pico y Placa](/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa)** - Check vehicle restrictions and circulation schedules
+-   **[Taxes in Bogotá](/verifik-ja/vehicle-validation/colombia/bogota-taxes)** - Check vehicle tax status and payment history in Bogotá
+-   **[Vehicle Fines Check](/verifik-ja/vehicle-validation/colombia/bogota-vehicle-fines)** - Query outstanding traffic fines and violations
+-   **[Vehicle Accidentality](/verifik-ja/vehicle-validation/colombia/bogota-vehicle-accidentality)** - Access accident history and records
+-   **[Pico y Placa](/verifik-ja/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa)** - Check vehicle restrictions and circulation schedules
 
 ### 🚗 **Fasecolda Services**
 
--   **[Vehicle Values by Plate](/vehicle-validation/colombia-fasecolda-values-by-plate)** - Get current market values and appraisal data
+-   **[Vehicle Values by Plate](/verifik-ja/vehicle-validation/colombia-fasecolda-values-by-plate)** - Get current market values and appraisal data
 -   **[Vehicle by Code](/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - Retrieve detailed vehicle information using unique codes
 -   **[Claims Verification](/vehicle-validation/colombia-fasecolda-claims-verification)** - Verify accident reports and insurance claims
 
 ### 🚙 **RUNT (National Traffic Registry)**
 
--   **[Driver's License](/vehicle-validation/colombia/runt-drivers-license)** - Validate Colombian driver's license information
--   **[Vehicle records by plate number](/vehicle-validation/colombia/runt-vehicle-by-plate)** - Complete vehicle registration data
--   **[Vehicle records by plate number (simplified)](/vehicle-validation/colombia/runt-vehicle-by-plate-simplified)** - Essential vehicle information
--   **[Vehicle records by VIN](/vehicle-validation/colombia/runt-vehicle-by-vin)** - Vehicle identification using VIN numbers
+-   **[Driver's License](/verifik-ja/vehicle-validation/colombia/runt-drivers-license)** - Validate Colombian driver's license information
+-   **[Vehicle records by plate number](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate)** - Complete vehicle registration data
+-   **[Vehicle records by plate number (simplified)](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate-simplified)** - Essential vehicle information
+-   **[Vehicle records by VIN](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-vin)** - Vehicle identification using VIN numbers
 
 ### ⚖️ **SIMIT (Traffic Infractions System)**
 
--   **[SIMIT - Fines](/vehicle-validation/colombia/simit-fines)** - Query traffic fines and penalties
--   **[SIMIT - Agreements](/vehicle-validation/colombia/simit-agreements)** - Check payment agreements and settlements
--   **[SIMIT - Resolutions](/vehicle-validation/colombia/simit-resolutions)** - Access administrative resolutions
--   **[General query by identification document](/vehicle-validation/colombia/simit-general-query-by-document)** - Search by driver's ID number
--   **[General query by plate number](/vehicle-validation/colombia/simit-general-query-by-plate)** - Search by vehicle plate number
+-   **[SIMIT - Fines](/verifik-ja/vehicle-validation/colombia/simit-fines)** - Query traffic fines and penalties
+-   **[SIMIT - Agreements](/verifik-ja/vehicle-validation/colombia/simit-agreements)** - Check payment agreements and settlements
+-   **[SIMIT - Resolutions](/verifik-ja/vehicle-validation/colombia/simit-resolutions)** - Access administrative resolutions
+-   **[General query by identification document](/verifik-ja/vehicle-validation/colombia/simit-general-query-by-document)** - Search by driver's ID number
+-   **[General query by plate number](/verifik-ja/vehicle-validation/colombia/simit-general-query-by-plate)** - Search by vehicle plate number
 
 ### 🎓 **SISCONMP Training Records**
 
--   **[SISCONMP Training Records](/vehicle-validation/colombia/sisconmp-trainings)** - Access professional driver training certifications
+-   **[SISCONMP Training Records](/verifik-ja/vehicle-validation/colombia/sisconmp-trainings)** - Access professional driver training certifications
 
 ## Service Categories
 

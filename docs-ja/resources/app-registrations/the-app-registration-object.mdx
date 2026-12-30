@@ -1,7 +1,8 @@
 ---
 id: the-app-registration-object
-title: The App Registration Object
-description: The App Registration object represents user registration processes within your Verifik projects
+title: "The App Registration Object"
+sidebar_label: "アプリ登録オブジェクト"
+description: "The App Registration object represents user registration processes within your Verifik projects"
 slug: /resources/the-app-registration-object
 ---
 
@@ -33,7 +34,7 @@ The specific flow configuration for this registration.
 **Type:** String  
 **Required:** No
 
-Reference to a **OneTimeLink** (`link.verifik.co`) when the registration was created through that product. This is **not** the hosted SmartEnroll continuation URL. To resume an incomplete `/verify/{projectId}` session, call [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
+Reference to a **OneTimeLink** (`link.verifik.co`) when the registration was created through that product. This is **not** the hosted SmartEnroll continuation URL. To resume an incomplete `/verify/{projectId}` session, call [Resend an App Registration Link](/verifik-ja/resources/app-registrations/resend-an-app-registration-link).
 
 #### `status`
 **Type:** String  
@@ -138,6 +139,18 @@ Reference to the Person object created during biometric validation.
 
 Reference to the Collection assigned for storing biometric data.
 
+#### `zelfKey`
+**Type:** Object | null  
+**Required:** No
+
+Populated when unified **HumanID (`humanAuthn`)** is enabled on the `ProjectFlow`. Contains the generated HumanID credential metadata (`enabled`, `mode`, `outputFormat`, `storageProvider` `"ipfs" | "cloud" | "none"`, and proof URI / QR reference). Also included in the `onboarding_app_registration_completed` webhook payload.
+
+#### `manualReviewLog`
+**Type:** Array of Object  
+**Required:** No
+
+Immutable audit trail of staff manual verification decisions and `adminOverride` status transitions (reviewer ID, previous status, new status, reason/note, and timestamp).
+
 #### `createdAt`
 **Type:** Date  
 **Required:** Yes
@@ -159,7 +172,7 @@ Timestamp when the app registration was last updated.
   "project": "project_123456789",
   "projectFlow": "flow_123456789",
   "smartLink": "smart_link_123456789",
-  "status": "completed",
+  "status": "COMPLETED",
   "email": "user@example.com",
   "phone": "1234567890",
   "countryCode": "+1",
@@ -170,6 +183,13 @@ Timestamp when the app registration was last updated.
   "phoneValidation": "phone_validation_123456789",
   "biometricValidation": "biometric_validation_123456789",
   "documentValidation": "document_validation_123456789",
+  "zelfKey": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "storageProvider": "cloud"
+  },
+  "manualReviewLog": [],
   "ipAddress": "192.168.1.1",
   "userAgent": "Mozilla/5.0...",
   "expiresAt": "2024-01-15T11:30:00Z",

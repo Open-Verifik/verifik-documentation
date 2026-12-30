@@ -1,9 +1,13 @@
 ---
 id: retrieve-a-biometric-validation
-title: Retrieve a Biometric Validation
-description: Retrieve a specific biometric validation record using its unique identifier
-slug: /resources/retrieve-a-biometric-validation
+title: "Retrieve a Biometric Validation"
+sidebar_label: "Récupérer une validation biométrique"
+description: "Retrieve a specific biometric validation record using its unique identifier"
 hide_table_of_contents: true
+keywords:
+  - GET /v2/biometric-validations/{id}
+  - retrieve biometric validation
+slug: /resources/retrieve-a-biometric-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -15,155 +19,58 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/{id}"
 	title="Retrieve a Biometric Validation"
-	summary="A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This endpoint retrieves a specific biometric validation record by its unique identifier, including all associated data and relationships."
+	summary="Retrieve a specific biometric validation record by its unique ObjectId, including liveness scores, verification results, and optional populated relationships."
+	badges={[
+		{ label: "Lecture gratuite (0 crédit)", tone: "success" },
+		{ label: "Supports populates[]", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Accept",
-			"value": "application/json",
-			"required": true,
-			"description": "Response format."
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": "Your Verifik JWT Bearer token."
-		}
+		{ name: "Accept", value: "application/json", required: true, description: "Format de la réponse." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	pathParams={[
-		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "Unique id path parameter."
-		}
+		{ name: "id", type: "string", required: true, example: "biometric_validation_123456789", description: "Unique ObjectId of the biometric validation to retrieve." },
 	]}
 	queryParams={[
-		{
-			"name": "populates[]",
-			"type": "Array",
-			"required": false,
-			"description": "Fields to populate with related data.",
-			"example": "populates[]=client&populates[]=project"
-		},
-		{
-			"name": "sort",
-			"type": "String",
-			"required": false,
-			"description": "Sort order for results. Prefix with - for descending.",
-			"example": "-createdAt"
-		},
-		{
-			"name": "limit",
-			"type": "Number",
-			"required": false,
-			"description": "Maximum number of results to return.",
-			"example": "10"
-		},
-		{
-			"name": "whereclient",
-			"type": "String",
-			"required": false,
-			"description": "Filter by client ID.",
-			"example": "where_client=507f1f77bcf86cd799439013"
-		},
-		{
-			"name": "whereproject",
-			"type": "String",
-			"required": false,
-			"description": "Filter by project ID.",
-			"example": "where_project=507f1f77bcf86cd799439011"
-		},
-		{
-			"name": "whereprojectFlow",
-			"type": "String",
-			"required": false,
-			"description": "Filter by project flow ID.",
-			"example": "where_projectFlow=507f1f77bcf86cd799439015"
-		},
-		{
-			"name": "wherestatus",
-			"type": "String",
-			"required": false,
-			"description": "Filter by validation status.",
-			"example": "where_status=validated"
-		},
-		{
-			"name": "wheretype",
-			"type": "String",
-			"required": false,
-			"description": "Filter by validation type.",
-			"example": "where_type=login"
-		}
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow", "appRegistration"], description: "Related entities to expand in the response." },
+		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], description: "Optional status filter." },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "Optional validation type filter." },
 	]}
-	sampleParams={{"id":"biometric_validation_123456789"}}
-	sampleQuery={{"populates[]":["client","project","projectFlow"],"sort":"-createdAt","limit":10,"whereclient":"where_client=507f1f77bcf86cd799439013","whereproject":"where_project=507f1f77bcf86cd799439011","whereprojectFlow":"where_projectFlow=507f1f77bcf86cd799439015","wherestatus":"where_status=validated","wheretype":"where_type=login"}}
+	sampleParams={{ id: "biometric_validation_123456789" }}
+	sampleQuery={{ "populates[]": ["client", "project", "projectFlow"] }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"success": true,
-				"data": {
-					"_id": "biometric_validation_123456789",
-					"client": {
-						"_id": "client_123456789",
-						"name": "Example Client",
-						"email": "client@example.com"
-					},
-					"project": {
-						"_id": "project_123456789",
-						"name": "Example Project",
-						"description": "Example project description"
-					},
-					"projectFlow": {
-						"_id": "flow_123456789",
-						"name": "Example Flow",
-						"type": "onboarding"
-					},
-					"livenessSession": "liveness_123456789",
-					"appRegistration": "reg_123456789",
-					"status": "completed",
-					"identifier": "user@example.com",
-					"type": "validation",
-					"expiresAt": "2024-01-15T11:30:00Z",
-					"redirectUrl": "https://example.com/success",
-					"webhookUrl": "https://example.com/webhook",
-					"requires2FA": false,
-					"ipAddress": "192.168.1.1",
-					"sendViaEmail": true,
-					"email": "user@example.com",
-					"language": "en",
-					"biometricData": {
-						"faceImage": "base64_encoded_image",
-						"template": "biometric_template_data",
-						"quality": "good",
-						"livenessScore": 0.95
-					},
-					"verificationResults": {
-						"livenessDetection": "passed",
-						"identityMatch": "passed",
-						"qualityScore": 0.95,
-						"antiSpoofing": "passed"
-					},
-					"riskScore": 0.05,
-					"createdAt": "2024-01-15T10:30:00Z",
-					"updatedAt": "2024-01-15T10:32:00Z",
-					"completedAt": "2024-01-15T10:32:00Z"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Biometric validation record with populated relations and liveness scores.",
+			body: {
+				success: true,
+				data: {
+					_id: "biometric_validation_123456789",
+					client: { _id: "client_123456789", name: "Example Client", email: "client@example.com" },
+					project: { _id: "project_123456789", name: "Example Project" },
+					projectFlow: { _id: "flow_123456789", name: "Example Flow", type: "onboarding" },
+					livenessSession: "liveness_123456789",
+					appRegistration: "reg_123456789",
+					status: "validated",
+					identifier: "user@example.com",
+					type: "validation",
+					biometricData: { quality: "good", livenessScore: 0.95 },
+					verificationResults: { livenessDetection: "passed", identityMatch: "passed", qualityScore: 0.95, antiSpoofing: "passed" },
+					riskScore: 0.05,
+					createdAt: "2026-12-09T10:30:00Z",
+					updatedAt: "2026-12-09T10:32:00Z",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400",
-			"body": {
-				"success": false,
-				"error": "Biometric validation not found",
-				"code": "BIOMETRIC_VALIDATION_NOT_FOUND"
-			}
-		}
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "Biometric validation record not found.",
+			body: { success: false, error: "Biometric validation not found", code: "BIOMETRIC_VALIDATION_NOT_FOUND" },
+		},
 	]}
 />
 
@@ -176,7 +83,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`, `sort`, `limit`, `whereclient`, `whereproject`, `whereprojectFlow`, `wherestatus`, `wheretype`
+- En-têtes : `Accept: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Query params: `populates[]`, `where_status`, `where_type`.
 
 </details>

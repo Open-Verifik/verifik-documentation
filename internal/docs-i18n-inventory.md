@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-20T20:22:10.028Z
+Generated: 2026-12-30T03:08:35.376Z
 
-- **Files scanned:** 913
-- **Unique endpoint URLs:** 531
+- **Files scanned:** 916
+- **Unique endpoint URLs:** 532
 - **Duplicate URL groups (SEO / aliases):** 59
-- **Docs without `### Endpoint` block:** 303
+- **Docs without `### Endpoint` block:** 305
 
 ## Summary by priority (canonical primary path only)
 
@@ -13,7 +13,7 @@ Generated: 2026-12-20T20:22:10.028Z
 | --- | ---: | --- |
 | P0 | 27 | vehicle-validation/colombia |
 | P1 | 30 | vehicle-validation (other countries) |
-| P2 | 474 | identity, biometrics, resources, etc. |
+| P2 | 475 | identity, biometrics, resources, etc. |
 
 ## Duplicate URLs (keep one canonical; others are usually SEO)
 
@@ -260,6 +260,7 @@ Generated: 2026-12-20T20:22:10.028Z
 | P2 | `v2/au/company` | `business-validation/australia-company-lookup.mdx` |
 | P2 | `v2/australia-sanctions` | `background-check/international/australia-sanctions.mdx` |
 | P2 | `v2/austria-sanctions` | `background-check/international/austria-sanctions.mdx` |
+| P2 | `v2/auth/renew-and-revoke` | `authentication/create-new-token-and-revoke-previous-tokens.md` |
 | P2 | `v2/auth/session` | `authentication/renew-your-token-jwt.mdx` |
 | P2 | `v2/azerbaijan-fms-sanctions` | `background-check/international/azerbaijan-fms-sanctions.mdx` |
 | P2 | `v2/batch-configurations` | `smart-reports/create-a-batch-configuration.mdx` |
@@ -779,7 +780,6 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `api-reference/overview.mdx`
 - `api/projects/projects-update.mdx`
 - `authentication/authentication.md`
-- `authentication/create-new-token-and-revoke-previous-tokens.md`
 - `background-check.mdx`
 - `background-check/chile-antecedentes.mdx`
 - `background-check/chile-d80.mdx`
@@ -1032,8 +1032,11 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `smartenroll/smartenroll-admin-kyc-review.md`
 - `smartenroll/smartenroll-api-companion.md`
 - `smartenroll/smartenroll-kyc-flow.md`
+- `smartenroll/smartenroll-new-screens.mdx`
 - `smartenroll/smartenroll-resume.mdx`
 - `smartenroll/smartenroll.md`
+- `smartsign/signer-guide.mdx`
+- `smartsign/smartsign.mdx`
 - `team-and-access/api-and-permissions-reference.mdx`
 - `team-and-access/multi-country-setup-guide.mdx`
 - `team-and-access/overview-and-roles.mdx`

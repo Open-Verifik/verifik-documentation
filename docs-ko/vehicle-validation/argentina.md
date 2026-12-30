@@ -1,6 +1,7 @@
 ---
 id: argentina
 title: 🇦🇷 아르헨티나 — 차량 정보
+sidebar_label: "개요"
 description: 번호판으로 아르헨티나 차량 정보를 조회합니다.
 slug: /vehicle-validation/argentina
 hide_table_of_contents: true

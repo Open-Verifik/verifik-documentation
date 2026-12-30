@@ -14,8 +14,6 @@ keywords:
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 import PremiumAccessCallout from '@site/src/components/PremiumAccessCallout';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -50,7 +48,6 @@ export const structuredData = {
   simpleHref="/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate-simplified"
   footerTail=" funcionam em qualquer plano."
 />
-
 
 <ApiEndpointWorkbench
 	method="GET"
@@ -216,41 +213,6 @@ Use-o quando precisar dos blocos de identidade, técnicos e de status de uma pla
 - Outros blocos RUNT (`solicitudes`, `polizasResponsabilidadCivil` e semelhantes) quando a resposta os inclui
 - **`documentType`** e **`documentNumber`** podem ser `null`
 - Resposta **assinada** pela Verifik
-
-## Referência da API
-
-### Solicitação
-
-<Tabs>
-  <TabItem value="node" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehicle-by-plate-only", {
-	params: { plate: "AA123BA" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehicle-by-plate-only"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-response = requests.get(url, headers=headers, params={"plate": "AA123BA"})
-print(response.json())
-```
-
-  </TabItem>
-</Tabs>
 
 ### Notas
 

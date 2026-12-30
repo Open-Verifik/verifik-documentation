@@ -1,8 +1,8 @@
 ---
 id: usage
-title: Usage API
-description: Request counts and cost for your account by day, month, endpoint, country, or cost center, plus monthly SmartCheck availability. Reading usage does not spend credits.
-slug: /resources/usage
+title: "Usage API"
+sidebar_label: "API d'utilisation"
+description: "Request counts and cost for your account by day, month, endpoint, country, or cost center, plus monthly SmartCheck availability. Reading usage does not spend credits."
 keywords:
   - v2/usage
   - GET /v2/usage
@@ -10,6 +10,7 @@ keywords:
   - usage CSV
   - v2/usage/availability
   - SmartCheck availability
+slug: /resources/usage
 ---
 
 import Tabs from '@theme/Tabs';
@@ -17,9 +18,9 @@ import TabItem from '@theme/TabItem';
 
 # Usage API
 
-The Usage API returns how many requests your account made, how many succeeded, and what they cost. You can group the totals by day, month, endpoint, country, or [cost center](/resources/cost-centers), and download the same report as CSV. A second endpoint returns monthly SmartCheck availability against your target.
+The Usage API returns how many requests your account made, how many succeeded, and what they cost. You can group the totals by day, month, endpoint, country, or [cost center](/verifik-fr/resources/cost-centers), and download the same report as CSV. A second endpoint returns monthly SmartCheck availability against your target.
 
-To attach a cost center to those requests before you read the report, follow [Link cost centers to your consumption](/resources/cost-centers#link-cost-centers-to-your-consumption).
+To attach a cost center to those requests before you read the report, follow [Link cost centers to your consumption](/verifik-fr/resources/cost-centers#link-cost-centers-to-your-consumption).
 
 - Calls to these endpoints **do not spend credits**.
 - Each account can make **60 requests per minute** across both endpoints.
@@ -179,7 +180,7 @@ echo $response->getBody();
 
 ### Response fields
 
-| Field                | Description                                                                                                                                         |
+| Champ                | Description                                                                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `source`             | `apiRequests` when the figures come from request logs. `credits` when the window has no request logs and the totals come from your billing ledger. |
 | `totals`             | Sums for the whole window.                                                                                                                          |
@@ -286,6 +287,6 @@ curl -G "https://api.verifik.co/v2/usage/availability" \
 }
 ```
 
-The same figures appear in the client panel under **Status Check**. See the [Service Level Agreement](/legal/service-level-agreement) for the commitments these figures are measured against. The published smartCHECK reference target in that agreement is **90%**. The `target` field is the figure configured for the account.
+The same figures appear in the client panel under [Status Check](https://ai.verifik.co/smart-monitor/status-check). See the [Service Level Agreement](/verifik-fr/legal/service-level-agreement) for the commitments these figures are measured against. The published smartCHECK reference target in that agreement is **90%**. The `target` field is the figure configured for the account.
 
-How credits are charged, including the `includeCost=true` parameter on eligible queries, is described in the [Billing and Credit Consumption Policy](/legal/billing-policy#include-cost).
+How credits are charged, including the `includeCost=true` parameter on eligible queries, is described in the [Billing and Credit Consumption Policy](/verifik-fr/legal/billing-policy#include-cost).

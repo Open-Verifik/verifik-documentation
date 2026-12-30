@@ -1,8 +1,8 @@
 ---
 id: guatemala-extra
-title: Guatemala Extra
-description: Validate the identity of individuals in Guatemala with additional details such as birth date and gender.
-slug: /identity/guatemala-extra
+title: "Guatemala Extra"
+sidebar_label: "🇬🇹 危地马拉 — 扩展信息"
+description: "Validate the identity of individuals in Guatemala with additional details such as birth date and gender."
 hide_table_of_contents: true
 keywords:
   - v2/gt/cedula/extra
@@ -19,6 +19,7 @@ keywords:
   - /gt/cedula/extra
   - cedula/extra
   - /cedula/extra
+slug: /identity/guatemala-extra
 ---
 
 import Head from '@docusaurus/Head';
@@ -163,7 +164,7 @@ By verifying these details, you can be confident that the person you're dealing 
 
 ## API Reference
 
-### Notes
+### 说明
 
 - `documentType` must be `CUI`.
 - `dateOfBirth` is required and must use **`DD/MM/YYYY`** format (for example, `12/03/1984`), even though birth date in the response is sourced from a separate SAT lookup.
@@ -203,7 +204,7 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/gt/cedula/extra

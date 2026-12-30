@@ -1,6 +1,7 @@
 ---
 id: smart-enroll-self-hosted
 title: "SmartEnroll: Self Hosted"
+sidebar_label: "SmartEnroll: auto-hospedado"
 description: Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows
 slug: /smart-enroll-self-hosted
 ---

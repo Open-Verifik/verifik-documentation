@@ -1,0 +1,104 @@
+---
+id: crear-validacion-documento-registro-aplicacion
+title: "Crear una Validación de Documento para un Registro de Aplicación"
+description: "Crea una validación de documento para un registro de aplicación y verifica documentos de identidad"
+slug: /resources/validaciones-documentos/crear-validacion-documento-registro-aplicacion
+hide_table_of_contents: true
+keywords:
+  - v2/document-validations/app-registration
+  - POST /v2/document-validations/app-registration
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Crear una Validación de Documento para un Registro de Aplicación
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations/app-registration"
+	title="Crear una Validación de Documento para un Registro de Aplicación"
+	summary="Envía imágenes del frente y/o el reverso del documento para una sesión activa de Registro de Aplicación de SmartEnroll. Ejecuta la extracción OCR, aplica la verificación cruzada del código de barras PDF417 colombiano cuando el proyecto la tiene activa y vincula la validación a la persona registrada."
+	badges={[
+		{ label: "Requiere JWT de Registro de Aplicación", tone: "warning" },
+		{ label: "Código de barras colombiano automático (flujo de proyecto)", tone: "info" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificación del cuerpo de la solicitud." },
+		{ name: "Authorization", value: "Bearer <app_registration_token>", required: true, description: "Token JWT que devuelve `POST /v2/app-registrations`." },
+	]}
+	bodyParams={[
+		{ name: "image", type: "string", required: "conditional", example: "base64_encoded_document_image", description: "Imagen del frente del documento en Base64. Se requiere `image` o `backImage`." },
+		{ name: "backImage", type: "string", required: "conditional", example: "base64_encoded_back_image", description: "Imagen del reverso del documento en Base64. Se requiere `image` o `backImage`." },
+		{ name: "force", type: "boolean", required: false, default: false, example: true, description: "Sobrescribe un intento anterior de validación de documento en el mismo Registro de Aplicación." },
+		{ name: "barcodeReadAttempts", type: "integer", required: false, description: "Número opcional de reintentos de lectura del código de barras (`1`–`20`) cuando el proyecto tiene activa la validación del código de barras colombiano." },
+	]}
+	paramFootnote="Debes enviar al menos uno: `image` o `backImage`."
+	sampleBody={{
+		image: "base64_encoded_document_image",
+		backImage: "base64_encoded_back_image",
+		force: true,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Validación de documento creada y vinculada al Registro de Aplicación.",
+			body: {
+				data: {
+					documentValidation: {
+						_id: "507f1f77bcf86cd799439011",
+						appRegistration: "507f1f77bcf86cd799439012",
+						client: "507f1f77bcf86cd799439013",
+						project: "507f1f77bcf86cd799439014",
+						projectFlow: "507f1f77bcf86cd799439015",
+						documentType: "Passport",
+						documentCategory: "ID",
+						status: "ASSESSING",
+						validationMethod: "OCR",
+						inputMethod: "FILE_UPLOAD",
+						imageValidated: false,
+						namesMatch: false,
+						type: "validation",
+						createdAt: "2025-01-01T00:00:00.000Z",
+						updatedAt: "2025-01-01T00:00:00.000Z",
+					},
+				},
+			},
+		},
+		{ status: 409, id: "409-exists", label: "409 Already Exists", body: { code: "already_exists", message: "409:already_exists" } },
+		{ status: 422, id: "422-missing", label: "422 Missing Image", body: { code: "MissingParameter", message: "Either image or backImage must be provided" } },
+		{ status: 404, id: "404-reg", label: "404 Not Found", body: { code: "appRegistration_not_found", message: "404:appRegistration_not_found" } },
+	]}
+/>
+
+:::warning Se requiere el token del Registro de Aplicación
+Debes autenticar este endpoint con el `token` JWT que recibes al crear un [Registro de Aplicación](/verifik-es/resources/registros-aplicacion/crear-un-registro-aplicacion).
+:::
+
+## Código de barras de la cédula colombiana {#colombian-cedula-barcode}
+
+Cuando el **proyecto** de SmartEnroll (o el flujo de proyecto) tiene activo **`colombianBarcodeValidation`**, enviar **`backImage`** en una captura de **CC** colombiana inicia la lectura del código de barras PDF417 y su verificación cruzada con los datos del OCR y del registro. Los resultados aparecen en la validación de documento (por ejemplo, dentro de la extracción OCR como **`barcodeValidation`**) con los mismos veredictos que [Colombia: código de barras de la cédula](/verifik-es/validacion-identidad/colombia/cedula-codigo-barras): `confirmed`, `mismatch` o `unreadable`.
+
+No se envía un indicador aparte en este endpoint: la configuración del proyecto decide si se ejecuta el paso del código de barras. Para usar la API directamente, fuera del registro alojado, usa `POST /v2/co/cedula/barcode` o activa **`colombianBarcodeValidation`** en [Scan Agent](/verifik-es/ocr-engines/scan-agent).
+
+## Notas
+
+- **Se requiere al menos una imagen**: envía `image`, `backImage` o ambas.
+- **Cobro de créditos**: los créditos se cobran automáticamente de tu plan de SmartEnroll.
+- **Indicador force**: usa `force: true` para reemplazar un intento anterior de validación de documento en el mismo Registro de Aplicación.
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/document-validations/app-registration
+```
+
+- Encabezados: `Content-Type: application/json`, `Authorization: Bearer <app_registration_token>`
+- Parámetros del cuerpo: `image` (condicional), `backImage` (condicional), `force` (booleano), `barcodeReadAttempts` (1–20).
+
+</details>

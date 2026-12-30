@@ -1,7 +1,9 @@
 ---
 id: smartenroll-admin-kyc-review
-title: SmartEnroll Admin - KYC Review & Management
-description: Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects
+title: "SmartEnroll Admin - KYC Review & Management"
+sidebar_label: "SmartEnroll 관리자 - KYC 검토 및 관리"
+description: "Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects"
+slug: /smartenroll/smartenroll-admin-kyc-review
 ---
 
 import { Users, FileText, CheckCircle, XCircle, AlertCircle, Search, Filter, Eye, Send } from 'lucide-react';

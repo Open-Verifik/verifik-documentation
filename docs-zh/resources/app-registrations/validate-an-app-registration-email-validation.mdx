@@ -1,7 +1,8 @@
 ---
 id: validate-an-app-registration-email-validation
-title: Validate an App Registration Email Validation
-description: Validate an OTP sent to a user's email address during the app registration process
+title: "Validate an App Registration Email Validation"
+sidebar_label: "校验应用注册的邮箱验证"
+description: "Validate an OTP sent to a user's email address during the app registration process"
 hide_table_of_contents: true
 keywords:
   - 'v2/email-validations/{id}'
@@ -19,6 +20,7 @@ keywords:
   - 'GET /v2/email-validations/{id}'
   - email-validations
   - /email-validations
+slug: /resources/app-registrations/validate-an-app-registration-email-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -129,10 +131,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when validating `Onboarding Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+The JWT Token you should use when validating `Onboarding Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/verifik-zh/resources/app-registrations/create-an-app-registration) to authenticate this request.
 :::
 
-### Notes
+### 说明
 
 - **Onboarding Flow**: This endpoint is specifically designed for users in the app registration process, where email validation is part of the onboarding journey.
 - **OTP Expiration**: OTPs have a limited lifespan (typically 10 minutes) and will expire after the predefined time. Expired OTPs cannot be validated.
@@ -145,7 +147,7 @@ The JWT Token you should use when validating `Onboarding Email Validations` is p
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/email-validations/{id}

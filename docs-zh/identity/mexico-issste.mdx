@@ -1,9 +1,8 @@
 ---
 id: mexico-issste
-title: Mexico — ISSSTE Social Security Affiliation
-description: Verify Mexican public sector social security affiliation (ISSSTE) and official non-affiliation certificates by CURP, including labor status, official folio, certificate UUID, and digital seal.
-slug: /identity/mexico-issste
-sidebar_label: 🇲🇽 Mexico — ISSSTE Affiliation
+title: "Mexico — ISSSTE Social Security Affiliation"
+sidebar_label: "🇲🇽 墨西哥 — ISSSTE 参保信息"
+description: "Verify Mexican public sector social security affiliation (ISSSTE) and official non-affiliation certificates by CURP, including labor status, official folio, certificate UUID, and digital seal."
 hide_table_of_contents: true
 keywords:
   - v2/mx/issste/affiliation
@@ -24,6 +23,7 @@ keywords:
   - constancia de no afiliacion
   - seguridad social mexico
   - kyc mexico
+slug: /identity/mexico-issste
 ---
 
 import Head from '@docusaurus/Head';
@@ -179,7 +179,7 @@ Verifik's **Mexico ISSSTE Affiliation API** allows organizations, employers, and
 
 ## API Reference
 
-### Notes
+### 说明
 
 - This endpoint carries a starting price of **`0.50` credits**.
 - Queries that return 404 (Record not found) or 409 (Validation errors) do not deduct credits.
@@ -191,7 +191,7 @@ Verifik's **Mexico ISSSTE Affiliation API** allows organizations, employers, and
 
 When testing in the **Sandbox environment** (`mode: sandbox`), no credits are deducted and deterministic mock data is returned:
 
-| Test Profile / Probe | Document Number | Expected Result | Description |
+| Test Profile / Probe | Document Number | Expected Result | 说明 |
 | --- | --- | --- | --- |
 | **Standard Inactive Profile** | `LOPE900501HDFGRN01` | `200 OK` | Valid test persona `MARIA ELENA LOPEZ GARCIA`, status `INACTIVO`, certified folio `082603377`. |
 | **With Base64 PDF Certificate** | `LOPE900501HDFGRN01` (`includePdf=true`) | `200 OK` | Includes official signed certificate PDF in `certificate.pdfBase64`. |
@@ -212,14 +212,14 @@ When testing in the **Sandbox environment** (`mode: sandbox`), no credits are de
 
 ## Related Endpoints
 
-- [🇲🇽 Mexico — CURP](/identity/mexico): Comprehensive demographic validation via CURP.
-- [🇲🇽 Mexico — RFC & Tax Compliance](/identity/mexico-rfc): Bidirectional RFC and SAT Article 69 / 69-B compliance validation.
-- [🇲🇽 Mexico — Professional License](/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
+- [🇲🇽 Mexico — CURP](/verifik-zh/identity/mexico): Comprehensive demographic validation via CURP.
+- [🇲🇽 Mexico — RFC & Tax Compliance](/verifik-zh/identity/mexico-rfc): Bidirectional RFC and SAT Article 69 / 69-B compliance validation.
+- [🇲🇽 Mexico — Professional License](/verifik-zh/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/mx/issste/affiliation

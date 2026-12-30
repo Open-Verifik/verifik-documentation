@@ -1,0 +1,128 @@
+---
+id: ocr-engines-scan-prompt-update-a-scan-prompt-template
+title: "Atualizar um modelo Scan Prompt"
+description: "Atualize um modelo Scan Prompt existente"
+slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
+hide_table_of_contents: true
+keywords:
+  - 'v2/ocr/scan-prompt/template/:id'
+  - '/v2/ocr/scan-prompt/template/:id'
+  - 'v2 ocr scan-prompt template :id'
+  - 'api/ocr/scan-prompt/template/:id'
+  - '/api/ocr/scan-prompt/template/:id'
+  - 'api ocr scan-prompt template :id'
+  - 'api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'https://api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'PUT v2/ocr/scan-prompt/template/:id'
+  - 'PUT /v2/ocr/scan-prompt/template/:id'
+  - 'ocr/scan-prompt/template/:id'
+  - '/ocr/scan-prompt/template/:id'
+  - 'scan-prompt/template/:id'
+  - '/scan-prompt/template/:id'
+  - 'template/:id'
+  - '/template/:id'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Atualizar um modelo Scan Prompt
+
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/template/{id}"
+	title="Atualizar um modelo Scan Prompt"
+	summary="Atualize um modelo Scan Prompt existente. Os clientes podem atualizar seus próprios modelos personalizados; os modelos do sistema são protegidos."
+	badges={[
+		{ label: "Apenas modelos do cliente", tone: "info" },
+		{ label: "Modelos do sistema protegidos", tone: "warning" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "ObjectId único do modelo a atualizar." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: false, example: "Updated CC Template", description: "Nome do modelo." },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "Descrição do modelo." },
+		{ name: "prompt", type: "string", required: false, description: "Texto do prompt (mínimo de `50` caracteres)." },
+		{ name: "documentTypes", type: "string[]", required: false, description: "Array de tipos de documento aos quais o modelo se aplica." },
+		{ name: "fields", type: "string[]", required: false, description: "Array de campos a extrair." },
+		{ name: "format", type: "string", required: false, example: "json", description: "Formato de saída (por exemplo, `json`)." },
+		{ name: "requiresBackSide", type: "boolean", required: false, description: "Indica se o modelo exige uma imagem do verso." },
+		{ name: "active", type: "boolean", required: false, description: "Indica se o modelo está ativo." },
+	]}
+	sampleParams={{ id: "template_id_123" }}
+	sampleBody={{
+		name: "Updated CC Template",
+		description: "Updated description",
+		prompt: "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
+		documentTypes: ["CC"],
+		fields: ["firstName", "lastName", "documentNumber"],
+		format: "json",
+		requiresBackSide: false,
+		active: true,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Modelo Scan Prompt atualizado.",
+			body: {
+				data: {
+					_id: "template_id_123",
+					name: "Updated CC Template",
+					description: "Updated description",
+					documentTypes: ["CC"],
+					fields: ["firstName", "lastName", "documentNumber"],
+					prompt: "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
+					format: "json",
+					requiresBackSide: false,
+					system: false,
+					client: "client_id_789",
+					active: true,
+					version: 1,
+					updatedAt: "2024-01-15T10:30:00Z",
+				},
+			},
+		},
+		{
+			status: 403,
+			id: "403",
+			label: "403 Forbidden",
+			description: "Tentativa de modificar um modelo do sistema.",
+			body: { code: "FORBIDDEN", message: "Clients cannot update system templates" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "ID do modelo não encontrado.",
+			body: { code: "NOT_FOUND", message: "Template not found" },
+		},
+	]}
+/>
+
+## Recursos
+
+- **Atualização de modelos**: atualize as propriedades de um modelo existente
+- **Controle de acesso**: os clientes só podem atualizar os próprios modelos
+- **Proteção de modelos do sistema**: os clientes não podem atualizar os modelos do sistema
+- **Atualizações flexíveis**: atualize qualquer propriedade do modelo conforme necessário
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
+```
+
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de rota: `id` (obrigatório). Parâmetros do corpo: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
+
+</details>

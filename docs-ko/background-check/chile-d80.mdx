@@ -1,21 +1,22 @@
 ---
 id: chile-d80
-title: Chile - Vehicle in the transport register (D80)
-description: Confirm a Chilean taxi or D80 vehicle by plate in the Ministry of Transport (MTT) register. Returns serviceType, vehicleStatus, and service expiry from the transport vehicle endpoint.
-slug: /background-check/chile-d80
+title: "Chile - Vehicle in the transport register (D80)"
+sidebar_label: "🇨🇱 칠레 — 운송 등록부 (D80)"
+description: "Confirm a Chilean taxi or D80 vehicle by plate in the Ministry of Transport (MTT) register. Returns serviceType, vehicleStatus, and service expiry from the transport vehicle endpoint."
 keywords:
   - D80 Chile
   - taxi Chile plate
   - MTT registro transporte
   - v2/cl/transport-vehicle
   - driver onboarding Chile
+slug: /background-check/chile-d80
 ---
 
 # Chile - Vehicle in the transport register (D80)
 
 Ride-hailing platforms in Chile ask drivers whether they use a private car, a taxi, or a **D80** vehicle. Taxis and D80 vehicles must be registered with the Ministry of Transport and Telecommunications (MTT).
 
-Verifik checks that registration by plate with the [Chile Transport Vehicle](/vehicle-validation/chile/transport-vehicle) endpoint. You don't need a separate product.
+Verifik checks that registration by plate with the [Chile Transport Vehicle](/verifik-ko/vehicle-validation/chile/transport-vehicle) endpoint. You don't need a separate product.
 
 ## Request
 
@@ -29,7 +30,7 @@ Send the plate without spaces, dots, or dashes.
 
 ## What to check in the response
 
-| Field               | Use it to                                                                                  |
+| 필드               | Use it to                                                                                  |
 | ------------------- | ------------------------------------------------------------------------------------------ |
 | `serviceType`       | Confirm the category the vehicle is registered for, such as `TRANSPORTE URBANO DE PASAJEROS`. Compare it with the categories your program accepts. |
 | `vehicleStatus`     | Accept only vehicles whose status is `VIGENTE`.                                            |
@@ -39,9 +40,9 @@ Send the plate without spaces, dots, or dashes.
 
 A plate that isn't in the MTT register returns `404`. That means the vehicle isn't registered for passenger transport, which is the expected result for a private car.
 
-See the [full reference](/vehicle-validation/chile/transport-vehicle) for every field and error.
+See the [full reference](/verifik-ko/vehicle-validation/chile/transport-vehicle) for every field and error.
 
 ## Related
 
-- [Chile - Certificado de Antecedentes](/background-check/chile-antecedentes)
-- [Usage API](/resources/usage) to report how many checks each country ran
+- [Chile - Certificado de Antecedentes](/verifik-ko/background-check/chile-antecedentes)
+- [Usage API](/verifik-ko/resources/usage) to report how many checks each country ran

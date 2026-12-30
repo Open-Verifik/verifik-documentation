@@ -1,8 +1,8 @@
 ---
 id: business-validation-european-union-vies-vat
-title: European Union — VIES VAT Validation
-description: Validate European Union VAT identification numbers in real time against the official European VAT Information Exchange System (VIES).
-slug: /business-validation/european-union-vies-vat
+title: "European Union — VIES VAT Validation"
+sidebar_label: "🇪🇺 União Europeia — Validação de IVA (VIES)"
+description: "Validate European Union VAT identification numbers in real time against the official European VAT Information Exchange System (VIES)."
 hide_table_of_contents: true
 keywords:
   - v2/eu/vat
@@ -13,6 +13,7 @@ keywords:
   - eu vat validation
   - vies vat validation
   - european vat lookup
+slug: /business-validation/european-union-vies-vat
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -132,7 +133,7 @@ By querying the official European VAT Information Exchange System, this endpoint
 
 ## API Reference
 
-### Notes
+### Notas
 
 - **Intra-Community Tax Exemption:** Validating VAT registration through the official European authority is mandatory to apply 0% VAT reverse charges on cross-border transactions between EU member states.
 - **Country Prefix Handling:** Provide `countryCode` as the ISO code (e.g., `IE`) and `vatNumber` without the country prefix (e.g., `6388047V`). The API automatically constructs `fullVatNumber`.

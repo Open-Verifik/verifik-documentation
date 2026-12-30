@@ -1,8 +1,8 @@
 ---
 id: app-features
-title: Smart-Agent App Features
-sidebar_label: App Features
-description: Comprehensive guide to the Verifik App Features catalog, endpoint definitions, dynamic parameter dependencies, pricing, and execution modes.
+title: "Smart-Agent App Features"
+sidebar_label: "앱 기능"
+description: "Comprehensive guide to the Verifik App Features catalog, endpoint definitions, dynamic parameter dependencies, pricing, and execution modes."
 slug: /resources/app-features
 ---
 
@@ -65,7 +65,7 @@ Each App Feature record contains rich structural metadata that dictates its life
 
 ### Core Schema Fields
 
-| Field | Type | Description |
+| 필드 | 유형 | 설명 |
 |---|---|---|
 | `code` | `string` | Unique alphanumeric identifier for the feature (e.g., `co_citizen`, `world_api_dea`, `mx_curp`). |
 | `name` / `nameES` | `string` | Human-readable title in English and Spanish for display in catalogs and dashboards. |
@@ -98,7 +98,7 @@ The `dependencies` array allows clients to build dynamic, self-validating interf
 
 ## Dynamic UI Generation in Smart-Agent
 
-Smart-Agent ([ai.verifik.co/postman](https://ai.verifik.co/postman)) uses the App Features catalog to provide zero-code verification workflows:
+Smart-Agent ([ai.verifik.co/chat](https://ai.verifik.co/chat)) uses the App Features catalog to provide zero-code verification workflows:
 
 1. **Catalog Exploration**: Users browse services by country, category, and pricing.
 2. **Form Synthesis**: When a service is selected, the Smart-Agent UI dynamically constructs inputs based on the `dependencies` array, attaching appropriate regex validators and dropdown selectors.

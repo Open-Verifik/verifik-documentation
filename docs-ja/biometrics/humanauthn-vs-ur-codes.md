@@ -1,7 +1,8 @@
 ---
 id: humanauthn-vs-ur-codes
-title: HumanAuthn vs UR Codes
-description: Comparison between HumanAuthn and UR Codes - a new generation of privacy-preserving identity
+title: "HumanAuthn vs UR Codes"
+sidebar_label: "HumanAuthn と UR Codes の比較"
+description: "Comparison between HumanAuthn and UR Codes - a new generation of privacy-preserving identity"
 slug: /biometrics/humanauthn-vs-ur-codes
 ---
 
@@ -194,6 +195,6 @@ HumanAuthn introduces:
 - Offline verification
 - Unlinkable identities
 - ECDSA secp256k1 cryptography
-- SensePrint-based identity containers
+- HumanID / HumanData-based cryptographic identity containers
 
 This represents the next evolution of biometric identity — from stored templates to **human-conditioned cryptographic authentication**.

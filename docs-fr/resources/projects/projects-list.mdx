@@ -1,8 +1,8 @@
 ---
 id: projects-list
-title: List Projects
-description: Retrieve all projects for the authenticated user
-slug: /resources/projects/list-all-projects
+title: "List Projects"
+sidebar_label: "Lister les projets"
+description: "Retrieve all projects for the authenticated user"
 hide_table_of_contents: true
 keywords:
   - v3/projects
@@ -17,6 +17,7 @@ keywords:
   - GET /v3/projects
   - projects
   - /projects
+slug: /resources/projects/list-all-projects
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -231,7 +232,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### Remarques
 
 - **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
 - **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`

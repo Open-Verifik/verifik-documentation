@@ -1,7 +1,8 @@
 ---
 id: project-flows-delete
-title: Delete Project Flow
-description: Remove a project flow and its associated configuration
+title: "Delete Project Flow"
+sidebar_label: "删除项目流程"
+description: "Remove a project flow and its associated configuration"
 hide_table_of_contents: true
 keywords:
   - 'v3/project-flows/{id}'
@@ -19,6 +20,7 @@ keywords:
   - 'GET /v3/project-flows/{id}'
   - project-flows
   - /project-flows
+slug: /resources/project-flows/project-flows-delete
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -107,7 +109,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 说明
 
 - **Irreversible Action**: Project flow deletion is permanent and cannot be undone. All associated configuration data will be permanently removed from the system.
 - **Soft Delete Behavior**: In development environments, project flows are soft-deleted (marked as deleted but remain in database). In production, they are permanently removed.
@@ -120,7 +122,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v3/project-flows/{id}

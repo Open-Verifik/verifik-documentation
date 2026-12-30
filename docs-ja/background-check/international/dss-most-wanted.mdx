@@ -1,8 +1,8 @@
 ---
 id: dss-most-wanted
-title: Diplomatic Security Service (DSS) Most Wanted
-description: Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
-slug: /background-check/international/dss-most-wanted
+title: "Diplomatic Security Service (DSS) Most Wanted"
+sidebar_label: "🌐 DSS 最重要指名手配 (Rewards for Justice)"
+description: "Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program."
 hide_table_of_contents: true
 keywords:
   - v2/dss-most-wanted
@@ -10,6 +10,7 @@ keywords:
   - dss most wanted
   - rewards for justice
   - diplomatic security service
+slug: /background-check/international/dss-most-wanted
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -138,7 +139,7 @@ Through the **Rewards for Justice (RFJ)** program, the State Department offers s
 
 ## Sandbox Probes
 
-| Subject Query | Endpoint | Expected Result |
+| Subject Query | エンドポイント | Expected Result |
 | :--- | :--- | :--- |
 | Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
 | Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
@@ -146,7 +147,7 @@ Through the **Rewards for Justice (RFJ)** program, the State Department offers s
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/dss-most-wanted

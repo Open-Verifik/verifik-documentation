@@ -1,6 +1,7 @@
 ---
 id: smart-reports-webhooks
 title: SmartReports 웹훅
+sidebar_label: "SmartReports 웹훅"
 description: SmartReports 및 SmartBatch 수명 주기 콜백을 위한 웹훅 이벤트 카탈로그, 대상 URL 결정 순서, 재시도 일정 및 페이로드 스키마를 설명합니다.
 slug: /resources/smart-reports-webhooks
 ---
@@ -45,8 +46,8 @@ SmartReports 및 SmartBatch는 Verifik의 공용 **Webhook** 및 **Smart Monitor
    2. 배치의 `BatchConfiguration`에 설정된 **`batchConfiguration.notification.webhookUrl`**.
    3. 둘 다 존재하지 않으면 **웹훅이 전송되지 않습니다**.
 2. **배치 및 행 실행 이벤트**(`smart_batch_row_completed`, `smart_batch_batch_completed`):
-   - 명시적으로 전달된 경우 `options.webhookUrl`을 사용하거나, **`batchConfiguration.notification.webhook`** / **`batchConfiguration.notification.webhookUrl`**을 사용합니다.
-   - *참고*: 비동기 `FeatureRunner` 실행(`smart-batch-run-sync`)은 **`batchConfiguration.notification.webhookUrl`**을 사용하여 `smart_batch_batch_completed`를 발송하며 `object`에 `runId`와 `creditsSpent`를 포함합니다.
+   - 명시적으로 전달된 경우 `options.webhookUrl`을 사용하거나, **`batchConfiguration.notification.webhook`** / <strong>`batchConfiguration.notification.webhookUrl`</strong>을 사용합니다.
+   - *참고*: 비동기 `FeatureRunner` 실행(`smart-batch-run-sync`)은 <strong>`batchConfiguration.notification.webhookUrl`</strong>을 사용하여 `smart_batch_batch_completed`를 발송하며 `object`에 `runId`와 `creditsSpent`를 포함합니다.
 
 `webhookUrl`이 결정되면 Verifik은 자동으로 활성 클라이언트 `Webhook` 레코드(`Smart Batch — <name>`)를 조회하거나 생성하고 `BatchConfiguration`에 연결하여 **Smart Monitor**에 전송 내역이 표시되도록 합니다.
 

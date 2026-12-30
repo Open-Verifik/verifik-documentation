@@ -1,6 +1,7 @@
 ---
 id: nextjs
 title: Next.js SDK (@verifik/access-nextjs)
+sidebar_label: "SDK Next.js (@verifik/access-nextjs)"
 description: Gestionnaires BFF Next.js App Router axés sécurité, Edge Middleware, getServerSession, requireStepUp, cookies HttpOnly AES-GCM __Host- et protection CSRF/open-redirect
 slug: /access/sdks/nextjs
 ---

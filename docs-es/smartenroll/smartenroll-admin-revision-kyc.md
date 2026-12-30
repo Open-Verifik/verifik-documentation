@@ -1,6 +1,7 @@
 ---
 id: smartenroll-admin-revision-kyc
 title: SmartEnroll Admin - Revisión y Gestión KYC
+sidebar_label: "SmartEnroll Admin - Revisión y Gestión KYC"
 description: Guía completa para revisar y gestionar verificaciones KYC de usuarios registrados en proyectos SmartEnroll
 ---
 

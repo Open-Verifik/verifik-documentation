@@ -21,8 +21,6 @@ keywords:
 
 import Head from '@docusaurus/Head';
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
 
 export const structuredData = {
 	"@context": "https://schema.org",
@@ -148,46 +146,6 @@ Consulte [RUES empresa completa (v3)](/verifik-pt/business-validation/rues-compl
 - Dados mapeados pelo esquema de resposta RUES usado na integração
 - **Cache** pode ser aplicado
 - Uma resposta Verifik **assinada**
-
-## Referência da API
-
-### Solicitação
-
-<Tabs>
-  <TabItem value="javascript" label="JavaScript">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v3/co/rues", {
-	params: {
-		documentType: "NIT",
-		documentNumber: "800096561",
-		category: "RM",
-	},
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-  </TabItem>
-  <TabItem value="python" label="Python">
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v3/co/rues"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-params = {"documentType": "NIT", "documentNumber": "800096561", "category": "RM"}
-r = requests.get(url, headers=headers, params=params)
-print(r.json())
-```
-
-  </TabItem>
-</Tabs>
 
 ## Recursos
 

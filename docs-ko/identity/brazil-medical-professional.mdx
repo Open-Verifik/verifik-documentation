@@ -1,8 +1,7 @@
 ---
 id: brazil-medical-professional
-title: Brazil — Medical Professional (CRM)
-description: Validate and consult Brazilian medical professionals by CRM registration number and State (UF) or by full name, with optional CPF and Date of Birth cross-validation.
-slug: /identity/brazil-medical-professional
+title: "Brazil — Medical Professional (CRM)"
+description: "Validate and consult Brazilian medical professionals by CRM registration number and State (UF) or by full name, with optional CPF and Date of Birth cross-validation."
 hide_table_of_contents: true
 keywords:
   - v2/br/medical-professional
@@ -17,6 +16,7 @@ keywords:
   - brazil medical professional
   - brazil crm validation
   - brazil doctor license
+slug: /identity/brazil-medical-professional
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -28,7 +28,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/br/medical-professional"
 	title="Brazil — Medical Professional (CRM)"
-	summary="*(Also available at alias https://api.verifik.co/v2/br/health-worker)*"
+	summary="Validate and consult Brazilian medical professionals by CRM registration number and State (UF) or by full name, with optional CPF and date of birth cross-validation. Also available via alias GET /v2/br/health-worker."
 	headers={[
 		{
 			"name": "Accept",
@@ -194,7 +194,7 @@ When querying by CRM number and `uf`, you can also optionally provide the physic
 
 ### Registration Status Codes (`statusCode` / `status`)
 
-| Code | Status Label | `isActive` | Description |
+| Code | Status Label | `isActive` | 설명 |
 | :---: | :--- | :---: | :--- |
 | `A` | `Regular` | `true` | Physician is regularly registered and authorized to practice medicine. |
 | `B` | `Suspensão parcial permanente` | `false` | Permanent partial suspension due to disabling condition. |
@@ -238,7 +238,7 @@ Use these deterministic test identifiers in sandbox environments:
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/br/medical-professional

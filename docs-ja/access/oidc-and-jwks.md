@@ -1,6 +1,7 @@
 ---
 id: oidc-and-jwks
 title: OAuth 2.0 / OIDC & ES256 JWKS
+sidebar_label: "OAuth 2.0 / OIDC と ES256 JWKS"
 description: ES256 非対称 JWT 署名、PKCE S256、リフレッシュトークンローテーションに対応した標準準拠の OpenID Connect プロバイダーとして SmartAccess を統合します
 slug: /access/oidc-and-jwks
 ---

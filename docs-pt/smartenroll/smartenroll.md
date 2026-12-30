@@ -1,7 +1,7 @@
 ---
 id: smartenroll
-title: SmartEnroll
-description: A no-code solution designed to provide secure and seamless user onboarding
+title: "SmartEnroll"
+description: "A no-code solution designed to provide secure and seamless user onboarding"
 slug: /smartenroll
 ---
 
@@ -9,11 +9,23 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 
 # SmartEnroll
 
-**SmartEnroll** is a no-code solution designed to provide secure and seamless user onboarding. This platform enables businesses to offer various onboarding checks, including email, phone, and biometric verification, document validations, AML checks, tampering checks and more. All those features are integrated into our project ensuring a user-friendly and secure experience. With SmartEnroll, companies can easily integrate these KYC solutions without the need for complex coding or infrastructure development.
+**SmartEnroll** is a no-code solution designed to provide secure and seamless user onboarding. The platform enables businesses to combine email, phone, and biometric verification, document validation, AML screening, document tampering checks, and more in one branded flow—without complex custom UI development.
+
+:::tip Hosted vs. Self-Hosted
+Use this guide to configure a **hosted SmartEnroll flow** in [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Need full backend control or custom frontend UI? See [SmartEnroll API Companion](/smartenroll/api-companion) and [SmartEnroll Self-Hosted](/verifik-pt/smart-enroll-self-hosted).
+:::
 
 ## Overview
 
-SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that streamlines the user onboarding process while maintaining the highest security standards. The platform offers a complete suite of verification tools that can be customized to meet your specific business requirements.
+SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that streamlines the user onboarding process while maintaining the highest security standards. The platform offers a complete suite of verification tools — including **Document Liveness** in Step 2 and integrated **HumanID (HumanAuthn)** zero-knowledge biometric credentials — that can be customized via the dashboard, REST API, or [Verifik MCP](/verifik-pt/ai/mcp).
+
+:::info HumanID (HumanAuthn) Is Now Unified Inside SmartEnroll
+**HumanAuthn** is now built directly into SmartEnroll ProjectFlows (`projectFlow.humanAuthn`, `projectFlow.liveness.kycType`, and `projectFlow.storage.provider: "ipfs" | "cloud" | "none"`). When enabled, completing a SmartEnroll flow automatically mints a privacy-preserving **HumanID** credential (attached to `AppRegistration.zelfKey` and emitted on `onboarding_app_registration_completed`) without running a separate product flow.
+:::
+
+:::tip Step 2 Automatic Document Liveness
+Enable `projectFlow.documents.documentLiveness` to run 4-pipeline presentation attack detection (Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation) automatically during document capture. Failed checks emit `onboarding_document_liveness_failed` before returning HTTP `409 document_liveness_failed`; passing checks attach the `documentLiveness` forensic summary directly to the `DocumentValidation` record.
+:::
 
 ## Key Features
 
@@ -57,7 +69,7 @@ SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that stre
         <h3><FileText size={20} style={{display: 'inline', marginRight: '8px'}} />Document Scanning &amp; Liveness</h3>
       </div>
       <div className="card__body">
-        <p>Scan government-issued documents and detect screen replays, printed copies, portrait swaps, and digital edits with <a href="/resources/document-liveness">Document Liveness</a>.</p>
+        <p>Scan government-issued documents and detect screen replays, printed copies, portrait swaps, and digital edits with <a href="/verifik-pt/resources/document-liveness">Document Liveness</a>.</p>
       </div>
     </div>
   </div>
@@ -269,6 +281,7 @@ This section enables full customization of the KYC flow's visual elements:
     -   Button Color
     -   Background Color
     -   Right Background Color (for specific UI components).
+-   **Verification look**: Choose a design for the pages. The newest one is **Pass**, which works out the other colors from your button color. See [its screens](/verifik-pt/smartenroll/new-screens).
 
 :::tip Key Note
 Customization ensures that the Verifik Client App seamlessly aligns with the user's branding guidelines.
@@ -319,7 +332,7 @@ Changing the client account language in the Verifik admin does **not** drive Sma
 
 If a user starts hosted SmartEnroll and leaves before finishing, store the App Registration `_id` and later call `POST /v2/app-registrations/{id}/resend-link`. Redirect them to `data.link`. Do not reuse an expired create token or submit the sign-up form again with the same email — that shows **already registered**.
 
-Full guide: [Resume an Incomplete Enrollment](/smartenroll/resume). API: [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
+Full guide: [Resume an Incomplete Enrollment](/verifik-pt/smartenroll/resume). API: [Resend an App Registration Link](/verifik-pt/resources/app-registrations/resend-an-app-registration-link).
 
 ---
 

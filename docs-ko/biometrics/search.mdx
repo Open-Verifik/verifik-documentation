@@ -1,21 +1,13 @@
 ---
 id: search
-title: 'Face Search (1:N)'
-description: 'Search for a face in a collection (1:N identification)'
+title: "Face Search (1:N)"
+sidebar_label: "얼굴 검색 (1:N)"
+description: "Search for a face in a collection (1:N identification)"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search
-  - /v2/face-recognition/search
-  - v2 face-recognition search
-  - api/face-recognition/search
-  - /api/face-recognition/search
-  - api face-recognition search
-  - api.verifik.co/v2/face-recognition/search
-  - 'https://api.verifik.co/v2/face-recognition/search'
-  - GET v2/face-recognition/search
-  - GET /v2/face-recognition/search
-  - face-recognition/search
-  - /face-recognition/search
+  - POST /v2/face-recognition/search
+slug: /biometrics/search
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -26,149 +18,70 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search"
-	title="Face Search (1:N)"
-	summary="Searches one or more images against a face collection and returns potential matches ranked by similarity."
+	title="Face Search (1:N Identification)"
+	summary="Search one or more probe face images against an enrolled collection (1:N) and return matching persons ranked by descending similarity score above min_score."
+	badges={[
+		{ label: "1:N Deduplication & Identification", tone: "info" },
+		{ label: "Up to 100 Ranked Matches", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	bodyParams={[
-		{
-			"name": "images",
-			"type": "string[]",
-			"required": true,
-			"description": "Array of base64 images (max suggested: 3) of the same person."
-		},
-		{
-			"name": "collectionid",
-			"type": "string",
-			"required": false,
-			"description": "Restrict search to this collection."
-		},
-		{
-			"name": "maxresults",
-			"type": "number",
-			"required": false,
-			"description": "Maximum results to return. Default 10, up to 100.",
-			"default": 10
-		},
-		{
-			"name": "minscore",
-			"type": "number",
-			"required": true,
-			"description": "Match threshold (0.2–1.0). No default — the request fails with 409 MissingParameter if omitted."
-		},
-		{
-			"name": "searchmode",
-			"type": "string",
-			"required": true,
-			"description": "One of FAST or ACCURATE."
-		}
+		{ name: "images", type: "string[]", required: true, description: "Array of 1–3 base64 face images of the same person." },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.2`–`1.0`). Required — omitted returns `409 MissingParameter`." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Search engine mode (`FAST` or `ACCURATE`)." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code` to scope the search." },
+		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Maximum number of ranked matches to return (up to `100`)." },
 	]}
 	sampleBody={{
-		"images": [
-			"<base64>"
-		],
-		"collection_id": "<collection_id>",
-		"min_score": 0.7,
-		"search_mode": "FAST",
-		"max_results": 10
+		images: ["<base64>"],
+		collection_id: "<collection_uuid_code>",
+		min_score: 0.7,
+		search_mode: "FAST",
+		max_results: 10,
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "SRCH1",
-				"data": [
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Ranked array of matching enrolled persons above min_score.",
+			body: {
+				id: "SRCH1",
+				data: [
 					{
-						"id": "person_id",
-						"name": "John Doe",
-						"score": 0.93,
-						"thumbnails": [
-							{
-								"id": "thumb_id",
-								"thumbnail": "<base64>"
-							}
-						]
-					}
+						id: "person_id",
+						name: "John Doe",
+						score: 0.93,
+						thumbnails: [{ id: "thumb_id", thumbnail: "<base64>" }],
+					},
 				],
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 403,
-			"id": "403-2",
-			"label": "403",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "\"min_score\" is required",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-4",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"min_score" is required', code: "MissingParameter" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 />
 
-### Image requirements
+## 참고
 
-Results are ranked by descending similarity score, and only entries above `min_score` are returned. Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- Provide 1–3 images of the same person in `images` for better recall.
-- Use `ACCURATE` for higher precision at the cost of latency; use `FAST` for speed.
+- Provide 1–3 images of the same person in `images` for higher recall.
+- Use `collections[].code` (36-character UUID) as `collection_id`.
+- See [Face Image Requirements](/verifik-ko/biometrics/face-image-requirements).
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/face-recognition/search
 ```
 
-- Body params: `images`, `collectionid`, `maxresults`, `minscore`, `searchmode`
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `images`, `min_score` (`0.2`–`1.0`), `search_mode` (`FAST` | `ACCURATE`). Optional: `collection_id`, `max_results`.
 
 </details>

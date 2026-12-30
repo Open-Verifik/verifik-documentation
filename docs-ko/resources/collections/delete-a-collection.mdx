@@ -1,12 +1,13 @@
 ---
 id: delete-a-collection
-title: Delete a Collection
-description: Permanently delete a face recognition collection by its unique id. Removes the collection record and detaches it from related projects and persons.
-slug: /resources/delete-a-collection
+title: "Delete a Collection"
+sidebar_label: "컬렉션 삭제"
+description: "Permanently delete a face recognition collection by its unique id. Removes the collection record and detaches it from related projects and persons."
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
   - 'DELETE /v2/face-recognition/collections/{id}'
+slug: /resources/delete-a-collection
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -57,16 +58,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 참고
 
 - **Irreversible**: Deletion removes the collection record and unlinks it from projects and persons.
 - **No body**: Only the path `id` is required; do not send a JSON body.
 - **Response**: `data` contains a snapshot of the deleted collection object for audit or UI confirmation.
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v2/face-recognition/collections/{id}

@@ -1,12 +1,13 @@
 ---
 id: delete-a-person
-title: Delete a Person
-description: Delete a person record from the facial recognition system
-slug: /resources/persons/delete-a-person
+title: "Delete a Person"
+sidebar_label: "人物の削除"
+description: "Delete a person record from the facial recognition system"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
   - 'DELETE /v2/face-recognition/persons/{id}'
+slug: /resources/persons/delete-a-person
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -55,15 +56,15 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 注意事項
 
 - **Permanent deletion**: when the full person is removed, face encodings and related enrollment data are permanently deleted.
 - **`collection` query**: use when you only need to detach membership from one collection.
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v2/face-recognition/persons/{id}

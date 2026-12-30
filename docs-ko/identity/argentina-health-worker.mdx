@@ -1,8 +1,7 @@
 ---
 id: argentina-health-worker
-title: Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)
-description: Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA / Ministerio de Salud).
-slug: /identity/argentina-health-worker
+title: "Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)"
+description: "Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA / Ministerio de Salud)."
 hide_table_of_contents: true
 keywords:
   - v2/ar/health-worker
@@ -14,6 +13,7 @@ keywords:
   - argentina refeps
   - argentina sisa
   - matricula medica argentina
+slug: /identity/argentina-health-worker
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -25,7 +25,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/ar/health-worker"
 	title="Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)"
-	summary="*(Also available via alias https://api.verifik.co/v2/ar/cedula/medico-profesional)*"
+	summary="Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA). Also available via alias GET /v2/ar/cedula/medico-profesional."
 	headers={[
 		{
 			"name": "Accept",
@@ -144,7 +144,7 @@ The service queries the official **Registro Federal de Profesionales de la Salud
 
 ## API Reference
 
-### Notes
+### 참고
 
 - Use either `documentNumber` (DNI) or `fullName`.
 - `matricula` can be supplied alongside `documentNumber` or `fullName` to narrow down provincial registrations.
@@ -153,7 +153,7 @@ The service queries the official **Registro Federal de Profesionales de la Salud
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/ar/health-worker

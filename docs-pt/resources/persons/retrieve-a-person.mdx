@@ -1,25 +1,13 @@
 ---
 id: retrieve-a-person
-title: Retrieve a Person
-description: Retrieve a specific person record using its unique identifier
-slug: /resources/retrieve-a-person
+title: "Retrieve a Person"
+sidebar_label: "Consultar uma pessoa"
+description: "Retrieve a specific person record using its unique identifier"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
-  - '/v2/face-recognition/persons/{id}'
-  - v2/face-recognition/persons
-  - /v2/face-recognition/persons
-  - v2 face-recognition persons
-  - 'v2 face-recognition persons {id}'
-  - api/face-recognition/persons
-  - /api/face-recognition/persons
-  - api face-recognition persons
-  - 'api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'https://api.verifik.co/v2/face-recognition/persons/{id}'
-  - 'GET v2/face-recognition/persons/{id}'
   - 'GET /v2/face-recognition/persons/{id}'
-  - face-recognition/persons
-  - /face-recognition/persons
+slug: /resources/retrieve-a-person
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -31,123 +19,52 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/{id}"
 	title="Retrieve a Person"
-	summary="Returns one person by MongoDB _id (the {id} path segment)."
+	summary="Fetch a single enrolled person record by MongoDB _id, including collections, notes, status, and enrollment metadata."
+	badges={[
+		{ label: "Consulta gratuita (0 créditos)", tone: "success" },
+		{ label: "Tenant-scoped", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Formato da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	pathParams={[
-		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "Person ID in the URL path (/persons/{id})."
-		}
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "`_id` do MongoDB da pessoa." },
 	]}
-	sampleParams={{"id":"id_123456"}}
+	sampleParams={{ id: "person_123456789" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "…",
-				"data": {
-					"_id": "person_123456789",
-					"name": "John Doe",
-					"gender": "M",
-					"date_of_birth": {
-						"year": 1990,
-						"month": 1,
-						"day": 15
-					},
-					"nationality": "US",
-					"images": [
-						"<base64>",
-						"<base64>"
-					],
-					"collections": [
-						"collection_123456789"
-					],
-					"notes": "VIP customer",
-					"client": "client_123456789",
-					"status": "active",
-					"faceEncodings": [
-						"…",
-						"…"
-					],
-					"createdAt": "2024-01-15T10:30:00.000Z",
-					"updatedAt": "2024-01-15T10:30:00.000Z"
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Enrolled person object.",
+			body: {
+				id: "PR2K9",
+				data: {
+					_id: "person_123456789",
+					name: "John Doe",
+					gender: "M",
+					date_of_birth: { year: 1990, month: 1, day: 15 },
+					nationality: "US",
+					collections: ["collection_123456789"],
+					notes: "VIP customer",
+					client: "client_123456789",
+					status: "active",
+					createdAt: "2024-01-15T10:30:00.000Z",
+					updatedAt: "2024-01-15T10:30:00.000Z",
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "…"
-				}
-			}
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 404,
-			"id": "404-3",
-			"label": "404",
-			"body": {
-				"error": "Person not found",
-				"message": "PERSON_NOT_FOUND"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-4",
-			"label": "409",
-			"body": {
-				"message": "Validation message or missing parameter",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-5",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 />
 
-### Notes
+## Notas
 
-- `{id}` is the person’s `_id` returned from create or list endpoints.
-- Successful payloads follow [The Person Object](/resources/the-person-object); `faceEncodings` and other fields depend on enrollment and API version.
-- **404** indicates no person exists for that ID (or it is outside your client scope).
+- `{id}` is the person's `_id` returned from create, lookup, or list endpoints.
+- See [The Person Object](/verifik-pt/resources/the-person-object) for all fields.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -158,6 +75,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Path params: `id`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de rota: `id` (obrigatório).
 
 </details>

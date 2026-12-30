@@ -1,8 +1,8 @@
 ---
 id: business-validation-france-company-sirene
-title: France — SIRENE Company Registry
-description: Verify French legal entities and establishments using official SIRENE registry data via SIREN, SIRET, or corporate legal name.
-slug: /business-validation/france-company-sirene
+title: "France — SIRENE Company Registry"
+sidebar_label: "🇫🇷 フランス — SIRENE 企業登記"
+description: "Verify French legal entities and establishments using official SIRENE registry data via SIREN, SIRET, or corporate legal name."
 hide_table_of_contents: true
 keywords:
   - v2/fr/company
@@ -13,6 +13,7 @@ keywords:
   - france company verification
   - siren siret verification
   - french business registry
+slug: /business-validation/france-company-sirene
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -138,7 +139,7 @@ Verify legal entity status, 9-digit SIREN codes, 14-digit SIRET identifiers, Eur
 
 ## API Reference
 
-### Notes
+### 注意事項
 
 - **SIREN vs SIRET:** A **SIREN** is a unique 9-digit identifier assigned to the overarching legal entity. A **SIRET** is 14 digits consisting of the 9-digit SIREN plus a 5-digit NIC (*Numéro Interne de Classement*) representing an individual branch or facility.
 - **Intra-Community VAT Calculation:** In France, the European VAT identification number is derived directly from the SIREN code via modulo 97 arithmetic: `FR + [12 + 3 * (SIREN % 97)] % 97 + SIREN`.
@@ -160,7 +161,7 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/fr/company

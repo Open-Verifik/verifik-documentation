@@ -1,8 +1,8 @@
 ---
 id: colombia-paco-anticorruption
-title: Colombia — PACO Anti-Corruption Observatory
-description: Check consolidated integrity records, SIRI disciplinary sanctions, fiscal liabilities, and SECOP public contract penalties via the official Colombian anti-corruption portal.
-slug: /background-check/colombia-paco-anticorruption
+title: "Colombia — PACO Anti-Corruption Observatory"
+sidebar_label: "🇨🇴 콜롬비아 — 반부패 투명성 (PACO)"
+description: "Check consolidated integrity records, SIRI disciplinary sanctions, fiscal liabilities, and SECOP public contract penalties via the official Colombian anti-corruption portal."
 hide_table_of_contents: true
 keywords:
   - v2/co/paco
@@ -13,6 +13,7 @@ keywords:
   - sanciones secop colombia
   - siri sanciones disciplinarias paco
   - antecedentes fiscales contraloria paco
+slug: /background-check/colombia-paco-anticorruption
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -194,7 +195,7 @@ PACO unifies and cross-references data across Colombia's primary oversight bodie
 
 Test deterministic behaviors in sandbox environments using these profiles:
 
-| Document Number | Type | Expected Behavior |
+| Document Number | 유형 | Expected Behavior |
 | :--- | :--- | :--- |
 | `900123456` | `NIT` | Corporate contractor profile with 1 fiscal liability and 1 SECOP penalty record (`hasSanctions: true`). |
 | `75086330` | `CC` | Individual contractor profile with active SIRI disciplinary sanction. |
@@ -203,7 +204,7 @@ Test deterministic behaviors in sandbox environments using these profiles:
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/co/paco

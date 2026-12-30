@@ -1,6 +1,7 @@
 ---
 id: react
 title: React SDK (@verifik/access-react)
+sidebar_label: "SDK React (@verifik/access-react)"
 description: Fournisseur React Context, hooks (useVerifikAuth, useStepUp, usePasskeys, useSessions), composants SignInButton et StepUpGuard pour SmartAccess
 slug: /access/sdks/react
 ---

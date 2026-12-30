@@ -1,8 +1,8 @@
 ---
 id: projects-list
-title: List Projects
-description: Retrieve all projects for the authenticated user
-slug: /resources/projects/list-all-projects
+title: "List Projects"
+sidebar_label: "列出项目"
+description: "Retrieve all projects for the authenticated user"
 hide_table_of_contents: true
 keywords:
   - v3/projects
@@ -17,6 +17,7 @@ keywords:
   - GET /v3/projects
   - projects
   - /projects
+slug: /resources/projects/list-all-projects
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -231,7 +232,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 说明
 
 - **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
 - **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`
@@ -243,7 +244,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v3/projects

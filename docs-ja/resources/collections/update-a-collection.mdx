@@ -1,12 +1,13 @@
 ---
 id: update-a-collection
-title: Update a Collection
-description: 'Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection.'
-slug: /resources/update-a-collection
+title: "Update a Collection"
+sidebar_label: "コレクションの更新"
+description: "Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection."
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
   - 'PUT /v2/face-recognition/collections/{id}'
+slug: /resources/update-a-collection
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -24,7 +25,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "Optional people reconciliation", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	pathParams={[
@@ -64,16 +65,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 注意事項
 
 - **`name`**: Required on every update request body.
 - **`people`**: When provided, the API reconciles collection membership against the listed person IDs.
 - **Face recognition sync**: The server also syncs collection metadata with Verifik's face recognition service when name or description change.
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/face-recognition/collections/{id}

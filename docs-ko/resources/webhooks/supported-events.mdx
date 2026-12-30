@@ -11,7 +11,7 @@ import { WebhookEventTable } from "@site/src/components/WebhookEventExplorer";
 
 ### 개요
 
-이 페이지는 Verifik이 발행하는 **웹훅 이벤트**를 정리합니다. ProjectFlow 기반 이벤트의 경우 수신 서버는 **`${projectFlow.type}_${suffix}`** 형식의 **`type`**을 받습니다(Smart Enroll에서는 일반적으로 `onboarding_email_validation_created`).
+이 페이지는 Verifik이 발행하는 **웹훅 이벤트**를 정리합니다. ProjectFlow 기반 이벤트의 경우 수신 서버는 **`${projectFlow.type}_${suffix}`** 형식의 <strong>`type`</strong>을 받습니다(Smart Enroll에서는 일반적으로 `onboarding_email_validation_created`).
 
 :::info HTTP 요청 본문
 
@@ -62,7 +62,7 @@ flowchart TD
 
 :::warning 수동 검증 vs. 완료
 
-등록 또는 문서가 **`NEEDS_MANUAL_VERIFICATION`** 상태이면 `step: "end"` **`sync`** 호출 시 **`app_registration_completed`** 대신 **`app_registration_needs_manual_verification`**이 발송될 수 있으며, 차단 해제 후 완료 이벤트가 이어서 도착합니다.
+등록 또는 문서가 **`NEEDS_MANUAL_VERIFICATION`** 상태이면 `step: "end"` **`sync`** 호출 시 **`app_registration_completed`** 대신 <strong>`app_registration_needs_manual_verification`</strong>이 발송될 수 있으며, 차단 해제 후 완료 이벤트가 이어서 도착합니다.
 
 :::
 
@@ -90,7 +90,7 @@ flowchart TD
   </TabItem>
   <TabItem value="login" label="로그인 플로우">
 
-`projectFlow.type`이 **`login`**이면 동일한 접미사가 `login_email_validation_created`와 같이 됩니다.
+`projectFlow.type`이 <strong>`login`</strong>이면 동일한 접미사가 `login_email_validation_created`와 같이 됩니다.
 
   </TabItem>
 </Tabs>

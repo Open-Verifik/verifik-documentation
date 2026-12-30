@@ -1,8 +1,8 @@
 ---
 id: business-validation-spain-tax-id-validation
-title: Spain — Tax ID Validation (NIF / NIE / CIF)
-description: Validate Spanish fiscal identification codes (NIF, NIE, CIF) with cryptographic checksum validation, entity type breakdown, and VIES registration status.
-slug: /business-validation/spain-tax-id-validation
+title: "Spain — Tax ID Validation (NIF / NIE / CIF)"
+sidebar_label: "🇪🇸 스페인 — 세금 번호 검증 (NIF / NIE / CIF)"
+description: "Validate Spanish fiscal identification codes (NIF, NIE, CIF) with cryptographic checksum validation, entity type breakdown, and VIES registration status."
 hide_table_of_contents: true
 keywords:
   - v2/es/tax-id/validate
@@ -13,6 +13,7 @@ keywords:
   - spain nif validation
   - spain cif validation
   - spanish tax id verification
+slug: /business-validation/spain-tax-id-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -134,7 +135,7 @@ The service evaluates official check-digit algorithms (modulo 23 control letters
 
 ## API Reference
 
-### Notes
+### 참고
 
 - **Entity Types in CIFs:** The initial letter designates the legal form (`A`: Sociedad Anónima, `B`: Sociedad de Responsabilidad Limitada, `C`: Sociedad Colectiva, `G`: Asociaciones, etc.).
 - **Province Determination:** The first two digits of the numerical block identify the provincial delegation of incorporation (e.g., `28` for Madrid, `08` for Barcelona).
@@ -157,7 +158,7 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/es/tax-id/validate

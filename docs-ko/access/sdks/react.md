@@ -1,6 +1,7 @@
 ---
 id: react
 title: React SDK (@verifik/access-react)
+sidebar_label: "React SDK (@verifik/access-react)"
 description: SmartAccess용 React Context 공급자, 훅(useVerifikAuth, useStepUp, usePasskeys, useSessions), SignInButton 및 StepUpGuard 컴포넌트
 slug: /access/sdks/react
 ---

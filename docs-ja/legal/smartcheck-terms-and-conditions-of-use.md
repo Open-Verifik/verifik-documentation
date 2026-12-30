@@ -1,11 +1,11 @@
 ---
 id: smartcheck-terms-and-conditions-of-use
-title: SmartCheck利用規約
-description: SmartCheckの利用規約
+title: "SmartCheck利用規約"
+description: "Terms and conditions for SmartCheck usage"
 slug: /smartcheck-terms-and-conditions-of-use
 ---
 
-# SmartCheck利用規約
+# SmartCheck Terms and Conditions of Use
 
 ## **Terms and Conditions of Use**
 

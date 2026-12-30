@@ -1,22 +1,13 @@
 ---
 id: list-all-persons
-title: List All Persons
-description: Retrieve a list of all persons in the facial recognition system
-slug: /resources/list-all-persons
+title: "List All Persons"
+sidebar_label: "すべての人物の一覧"
+description: "Retrieve a list of all persons in the facial recognition system"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
-  - /v2/face-recognition/persons
-  - v2 face-recognition persons
-  - api/face-recognition/persons
-  - /api/face-recognition/persons
-  - api face-recognition persons
-  - api.verifik.co/v2/face-recognition/persons
-  - 'https://api.verifik.co/v2/face-recognition/persons'
-  - GET v2/face-recognition/persons
   - GET /v2/face-recognition/persons
-  - face-recognition/persons
-  - /face-recognition/persons
+slug: /resources/list-all-persons
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -28,163 +19,68 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons"
 	title="List All Persons"
-	summary="Returns persons stored in Verifik for your project. Supports pagination, filters, and optional population of related collections or client data."
+	summary="Returns enrolled persons stored for your client with pagination, collection/status filters, and optional relationship population."
+	badges={[
+		{ label: "Free read call (0 credits)", tone: "success" },
+		{ label: "Paginated (max 100/page)", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	queryParams={[
-		{
-			"name": "page",
-			"type": "number",
-			"required": false,
-			"description": "Page number (default: 1).",
-			"default": 1,
-			"example": "1"
-		},
-		{
-			"name": "limit",
-			"type": "number",
-			"required": false,
-			"description": "Page size (default: 10, max: 100).",
-			"default": 10,
-			"example": "10"
-		},
-		{
-			"name": "collection",
-			"type": "string",
-			"required": false,
-			"description": "Filter by collection ID."
-		},
-		{
-			"name": "status",
-			"type": "string",
-			"required": false,
-			"description": "One of active, inactive, pending.",
-			"example": "active"
-		},
-		{
-			"name": "populates[]",
-			"type": "string[]",
-			"required": false,
-			"description": "Related data to include: collections, client. Repeat the query key or pass an array per your HTTP client.",
-			"example": "collections"
-		}
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number." },
+		{ name: "limit", type: "number", required: false, default: 10, example: 10, description: "Page size (max `100`)." },
+		{ name: "collection", type: "string", required: false, description: "Filter by collection ID." },
+		{ name: "status", type: "string", required: false, enum: ["active", "inactive", "pending"], example: "active", description: "Filter by enrollment status." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["collections", "client"], description: "Related data to include (`collections`, `client`)." },
 	]}
-	sampleQuery={{"page":1,"limit":10,"status":"active","populates[]":"collections"}}
+	sampleQuery={{ page: 1, limit: 10, status: "active", "populates[]": ["collections"] }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "…",
-				"data": [
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Paginated array of enrolled persons.",
+			body: {
+				id: "PL7Q1",
+				data: [
 					{
-						"_id": "person_123456789",
-						"name": "John Doe",
-						"gender": "M",
-						"date_of_birth": {
-							"year": 1990,
-							"month": 1,
-							"day": 15
-						},
-						"nationality": "US",
-						"images": [
-							"<base64>",
-							"<base64>"
-						],
-						"collections": [
-							{
-								"_id": "collection_123456789",
-								"name": "VIP Customers",
-								"description": "High-value customers"
-							}
-						],
-						"notes": "VIP customer",
-						"client": "client_123456789",
-						"status": "active",
-						"createdAt": "2024-01-15T10:30:00.000Z",
-						"updatedAt": "2024-01-15T10:30:00.000Z"
-					}
+						_id: "person_123456789",
+						name: "John Doe",
+						gender: "M",
+						date_of_birth: { year: 1990, month: 1, day: 15 },
+						nationality: "US",
+						collections: [{ _id: "collection_123456789", name: "VIP Customers" }],
+						notes: "VIP customer",
+						status: "active",
+						createdAt: "2024-01-15T10:30:00.000Z",
+					},
 				],
-				"pagination": {
-					"page": 1,
-					"limit": 10,
-					"total": 1,
-					"pages": 1
-				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "…"
-				}
-			}
+				pagination: { page: 1, limit: 10, total: 1, pages: 1 },
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "Invalid query parameters",
-				"code": "INVALID_PARAMETERS"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-4",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 409, id: "409", label: "409 Invalid Params", body: { message: "Invalid query parameters", code: "INVALID_PARAMETERS" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 />
 
-### Notes
+## 注意事項
 
-- Typical responses use the Verifik envelope (`id`, `data`, `signature`); list payloads may also include `pagination` at the top level—confirm the exact shape in your environment.
 - `limit` is capped at **100**; use `page` to walk large result sets.
-- Use `populates[]` when you need embedded **collections** or **client** instead of raw IDs only.
-- Each item in `data` follows [The Person Object](/resources/the-person-object) (fields may vary with population and API version).
+- Use `populates[]` when you need embedded `collections` or `client` objects instead of raw IDs.
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/face-recognition/persons
 ```
 
-- Query params: `page`, `limit`, `collection`, `status`, `populates[]`
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Query params: `page`, `limit`, `collection`, `status`, `populates[]`.
 
 </details>

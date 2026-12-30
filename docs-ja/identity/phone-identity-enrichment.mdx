@@ -1,9 +1,8 @@
 ---
 id: identity-phone-identity-enrichment
 title: "Global - Phone Identity Enrichment"
+sidebar_label: "🌐 グローバル — 電話番号による本人情報の補完"
 description: "Owner identity for a phone number worldwide via GET or POST /v2/look-ups/id-enrichment: listed name, gender and known addresses. Fixed price per successful lookup."
-sidebar_label: "🌐 Global - Phone Identity Enrichment"
-slug: /identity/phone-identity-enrichment
 hide_table_of_contents: true
 keywords:
   - v2/look-ups/id-enrichment
@@ -12,6 +11,7 @@ keywords:
   - 'https://api.verifik.co/v2/look-ups/id-enrichment'
   - GET /v2/look-ups/id-enrichment
   - POST /v2/look-ups/id-enrichment
+slug: /identity/phone-identity-enrichment
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -122,20 +122,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### Pricing
 
-**Fixed price per successful lookup** — the same price as the **Identity** component of [Phone Lookup](/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
+**Fixed price per successful lookup** — the same price as the **Identity** component of [Phone Lookup](/verifik-ja/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
 
-[Phone Lookup](/identity/phone-lookup) (`/v2/look-ups/phone`) returns identity, line details and online presence together with **dynamic pricing** (you pay for each component returned). The single-component endpoints are:
+[Phone Lookup](/verifik-ja/identity/phone-lookup) (`/v2/look-ups/phone`) returns identity, line details and online presence together with **dynamic pricing** (you pay for each component returned). The single-component endpoints are:
 
-| Endpoint | Returns | Price |
+| エンドポイント | Returns | Price |
 | --- | --- | --- |
-| [`/v2/look-ups/id-enrichment`](/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
-| [`/v2/look-ups/phone-basic`](/identity/phone-basic) | Line details: carrier, line type, activity, porting | Fixed |
-| [`/v2/look-ups/phone-social`](/identity/phone-social) | Online presence: registered online services | Fixed |
-| [`/v2/look-ups/phone`](/identity/phone-lookup) | All of the above when available | Dynamic (sum of components returned) |
+| [`/v2/look-ups/id-enrichment`](/verifik-ja/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
+| [`/v2/look-ups/phone-basic`](/verifik-ja/identity/phone-basic) | Line details: carrier, line type, activity, porting | Fixed |
+| [`/v2/look-ups/phone-social`](/verifik-ja/identity/phone-social) | Online presence: registered online services | Fixed |
+| [`/v2/look-ups/phone`](/verifik-ja/identity/phone-lookup) | All of the above when available | Dynamic (sum of components returned) |
 
 Per-plan prices are listed on your dashboard pricing page.
 
-### Notes
+### 注意事項
 
 - **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
 - `countryCode` is the **numeric calling code** (for example `57`), not an ISO2 country code such as `CO`.
@@ -143,12 +143,12 @@ Per-plan prices are listed on your dashboard pricing page.
 - `gender` and `addresses` are omitted when unknown. A number with no identity match returns **404** and is not charged.
 - **Fixed price** per successful lookup. A **404** means nothing was found and is **never charged**.
 - The request answers within 55 seconds. A slow lookup returns **409** with `Endpoint timed out, try again later.` and is not charged.
-- This endpoint does **not** prove the caller owns the handset. For OTP verification, use [Phone Validations](/resources/phone-validations).
+- This endpoint does **not** prove the caller owns the handset. For OTP verification, use [Phone Validations](/verifik-ja/resources/phone-validations).
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/look-ups/id-enrichment

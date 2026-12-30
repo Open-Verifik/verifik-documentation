@@ -1,6 +1,7 @@
 ---
 id: crear-nuevo-token-y-revocar-tokens-previos
 title: Crear nuevo token y revocar tokens previos
+sidebar_label: "Crear nuevo token y revocar tokens previos"
 description: Crea un nuevo token y revoca todos los tokens anteriores por seguridad
 slug: /autenticacion/crear-nuevo-token-y-revocar-tokens
 hide_table_of_contents: true

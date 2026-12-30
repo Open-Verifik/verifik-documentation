@@ -1,0 +1,89 @@
+---
+id: update-a-person
+title: "Atualizar uma pessoa"
+description: "Atualize o registro de uma pessoa no sistema de reconhecimento facial"
+slug: /resources/persons/update-a-person
+hide_table_of_contents: true
+keywords:
+  - 'v2/face-recognition/persons/{id}'
+  - 'PUT /v2/face-recognition/persons/{id}'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Atualizar uma pessoa
+
+<ApiEndpointWorkbench
+	method="PUT"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/{id}"
+	title="Atualizar uma pessoa"
+	summary="Atualize parcialmente uma pessoa cadastrada pelo _id do MongoDB. Envie só os campos que quer alterar; enviar images substitui todo o conjunto de rostos cadastrados."
+	badges={[
+		{ label: "Permite atualizações parciais", tone: "info" },
+		{ label: "images[] substitui as poses cadastradas", tone: "warning" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "`_id` do MongoDB da pessoa." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: false, example: "John Doe Updated", description: "Nome completo (os dígitos podem ser removidos no servidor)." },
+		{ name: "images", type: "string[]", required: false, description: "1 a 3 imagens do rosto em base64 puro. **Substitui** todos os rostos cadastrados por este conjunto (não acrescenta)." },
+		{ name: "gender", type: "string", required: false, enum: ["M", "F"], example: "M", description: "Código de gênero (`M` ou `F`)." },
+		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "Data ISO 8601 (`YYYY-MM-DD`)." },
+		{ name: "nationality", type: "string", required: false, example: "US", description: "Nacionalidade ou código do país." },
+		{ name: "collections", type: "string[]", required: false, description: "IDs das coleções a associar à pessoa." },
+		{ name: "notes", type: "string", required: false, example: "Updated VIP customer", description: "Notas livres." },
+	]}
+	sampleParams={{ id: "person_123456789" }}
+	sampleBody={{ name: "John Doe Updated", gender: "M", notes: "Updated VIP customer" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Objeto da pessoa atualizada.",
+			body: {
+				id: "PU4R2",
+				data: {
+					_id: "person_123456789",
+					name: "John Doe Updated",
+					gender: "M",
+					date_of_birth: { year: 1990, month: 1, day: 15 },
+					nationality: "US",
+					collections: ["collection_123456789"],
+					notes: "Updated VIP customer",
+					status: "active",
+					updatedAt: "2024-01-16T14:20:00.000Z",
+				},
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 412, id: "412", label: "412 Base64 Required", body: { message: "only_images_in_base64", code: "ERROR" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: "Validation message or missing field", code: "MissingParameter" } },
+	]}
+/>
+
+## Notas
+
+- Atualizações parciais são permitidas: omita os campos que não devem mudar.
+- Enviar `images` **substitui** todas as poses cadastradas; inclua as poses existentes junto com as novas se quiser manter ambas.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+PUT https://api.verifik.co/v2/face-recognition/persons/{id}
+```
+
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de rota: `id` (obrigatório). Corpo opcional: `name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+
+</details>

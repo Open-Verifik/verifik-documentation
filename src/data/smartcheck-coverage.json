@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-20T20:22:10.268Z",
+  "generatedAt": "2026-12-30T03:08:35.676Z",
   "source": "English docs sidebar",
   "countryCount": 51,
-  "documentedEndpointCount": 240,
+  "documentedEndpointCount": 241,
   "categoryCount": 8,
   "countries": [
     {
@@ -334,7 +334,7 @@
       "name": "Colombia",
       "flag": "🇨🇴",
       "code": "CO",
-      "endpointCount": 55,
+      "endpointCount": 56,
       "categories": [
         {
           "name": "Background",
@@ -347,7 +347,7 @@
         },
         {
           "name": "Business",
-          "endpointCount": 7,
+          "endpointCount": 8,
           "docId": "business-validation/colombia-dian-verification",
           "href": "/business-validation/colombia-dian-verification/",
           "hrefs": {

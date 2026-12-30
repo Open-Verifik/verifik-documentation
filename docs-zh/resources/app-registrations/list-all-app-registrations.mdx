@@ -1,7 +1,8 @@
 ---
 id: list-all-app-registrations
-title: List App Registrations
-description: Retrieve all app registrations with optional filtering and pagination
+title: "List App Registrations"
+sidebar_label: "列出应用注册"
+description: "Retrieve all app registrations with optional filtering and pagination"
 hide_table_of_contents: true
 keywords:
   - v2/app-registrations
@@ -16,6 +17,7 @@ keywords:
   - GET /v2/app-registrations
   - app-registrations
   - /app-registrations
+slug: /resources/app-registrations/list-all-app-registrations
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -140,7 +142,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 说明
 
 -   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
 -   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
@@ -151,7 +153,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/app-registrations

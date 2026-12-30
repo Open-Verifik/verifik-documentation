@@ -1,8 +1,8 @@
 ---
 id: peru-politically-exposed-persons
-title: Peru — Politically Exposed Persons (PEP / SBS 2660-2015 & 4349-2016)
-description: Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP directories under SBS Resolution 2660-2015, SBS Resolution 4349-2016 (modified by Res. SBS 00199-2025 & 02868-2025), and PLAFT regulations.
-slug: /background-check/peru-politically-exposed-persons
+title: "Peru — Politically Exposed Persons (PEP / SBS 2660-2015 & 4349-2016)"
+sidebar_label: "🇵🇪 秘鲁 — 政治公众人物 (PEP / SBS)"
+description: "Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP directories under SBS Resolution 2660-2015, SBS Resolution 4349-2016 (modified by Res. SBS 00199-2025 & 02868-2025), and PLAFT regulations."
 hide_table_of_contents: true
 keywords:
   - v2/pe/politically-exposed-persons
@@ -14,6 +14,7 @@ keywords:
   - sbs 02868-2025
   - plaft peru
   - personas expuestas politicamente peru
+slug: /background-check/peru-politically-exposed-persons
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -201,7 +202,7 @@ Each matched record is automatically classified into the corresponding **SBS Res
 
 Use these deterministic test identifiers in sandbox environments (`isSandbox` enabled):
 
-| Document Number | Type | Full Name | Expected Result |
+| Document Number | 类型 | Full Name | Expected Result |
 | :--- | :--- | :--- | :--- |
 | `06256217` | `DNI` | `DINA ERCILIA BOLUARTE ZEGARRA` | Active PEP (`isPep: true`, Categories `a`, `b`) |
 | `10000001` | `DNI` | `GUSTAVO LINO ADRIANZEN OLAYA` | Active PEP — President of the Council of Ministers (`isPep: true`, Category `b`) |
@@ -218,7 +219,7 @@ Use these deterministic test identifiers in sandbox environments (`isSandbox` en
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/pe/politically-exposed-persons

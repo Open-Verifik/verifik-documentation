@@ -1,6 +1,7 @@
 ---
 id: oidc-and-jwks
 title: OAuth 2.0 / OIDC 与 ES256 JWKS
+sidebar_label: "OAuth 2.0 / OIDC 与 ES256 JWKS"
 description: 将 SmartAccess 作为符合标准的 OpenID Connect 提供商进行集成，支持 ES256 非对称 JWT 签名、PKCE S256 与刷新令牌轮换
 slug: /access/oidc-and-jwks
 ---

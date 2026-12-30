@@ -220,7 +220,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 ### How matching works
 
 - **CURP.** 해당 CURP에 연결된 면허를 먼저 반환합니다(`matchMethod: "curp"`). 직접 연결된 면허가 없으면 Verifik이 CURP 소지자의 공식 이름을 확인한 뒤 전체 이름이 정확히 일치하는 항목을 검색합니다. 이 단계는 추가 비용이 없습니다(`matchMethod: "curp_to_name"`, `matchNote` 포함). 같은 CURP를 가진 행이 우선합니다. 그렇지 않으면 CURP가 없고 이름이 정확히 일치하는 행을 반환합니다.
-- **`ambiguous: true`**는 해당 행이 둘 이상의 기관·등록 연도 그룹에 속해 동명이인일 수 있음을 뜻합니다. 행을 검토하거나 면허 번호를 요청하세요.
+- <strong>`ambiguous: true`</strong>는 해당 행이 둘 이상의 기관·등록 연도 그룹에 속해 동명이인일 수 있음을 뜻합니다. 행을 검토하거나 면허 번호를 요청하세요.
 - **CEDULA.** 면허 번호의 완전 일치입니다(`matchMethod: "license"`).
 - **이름.** 악센트와 대소문자를 무시한 전체 이름 완전 일치입니다(`matchMethod: "name"`). `ambiguous`는 같은 기관/연도 규칙을 사용합니다. CURP를 우선하세요.
 

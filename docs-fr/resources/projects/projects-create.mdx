@@ -1,7 +1,8 @@
 ---
 id: projects-create
-title: Create Project
-description: Create a new KYC project with optional project flow configuration
+title: "Create Project"
+sidebar_label: "Créer un projet"
+description: "Create a new KYC project with optional project flow configuration"
 hide_table_of_contents: true
 keywords:
   - v3/projects
@@ -16,6 +17,7 @@ keywords:
   - GET /v3/projects
   - projects
   - /projects
+slug: /resources/projects/projects-create
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -61,7 +63,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"type": "string",
 			"required": false,
 			"description": "Default enrollee UI / OTP locale when the request omits language (for example en, es). Default: \"en\".",
-			"default": "enrollee"
+			"default": "en"
 		},
 		{
 			"name": "contactEmail",
@@ -297,7 +299,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | `steps` | object | No | Step configuration |
 | `integrations` | object | No | Integration settings |
 
-### Notes
+### Remarques
 
 - **Demo Mode**: When `demoMode: true` without `demoOTP`, the system auto-generates a random 6-digit OTP. In development environments, demo mode is automatically enabled.
 - **Project Flow**: For production use, create complete projects with projectFlow configuration in a single request to ensure consistency.

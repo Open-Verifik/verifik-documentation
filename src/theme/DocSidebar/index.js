@@ -138,6 +138,16 @@ const PRIMARY_LABELS = {
 	},
 };
 
+const POLITICALLY_EXPOSED_LABELS = {
+	en: "Politically Exposed Persons (PEP)",
+	es: "Personas Expuestas Políticamente (PEP)",
+	fr: "Personnes politiquement exposées (PEP)",
+	pt: "Pessoas politicamente expostas (PEP)",
+	ko: "정치적 주요 인물 (PEP)",
+	ja: "重要な公的地位を有する者 (PEP)",
+	"zh-CN": "政治公众人物 (PEP)",
+};
+
 const EXACT_ACRONYM_LABELS = {
 	CE: {
 		es: "Documento de residente extranjero (CE)",
@@ -465,18 +475,17 @@ function categoryKind(category) {
 	return bestKind;
 }
 
-function endpointLabel(label, locale, flag) {
+function endpointLabel(label, locale, flag, kind) {
 	const withoutFlag = label.replace(flag, "").trim();
 	const parts = withoutFlag.split(/\s+(?:—|–|-)\s+/);
 	const suffix = parts.length > 1 ? parts.slice(1).join(" ").trim() : withoutFlag;
 
-	for (const [acronym, translations] of Object.entries(EXACT_ACRONYM_LABELS)) {
-		if (suffix === acronym || suffix.endsWith(` ${acronym}`) || suffix.startsWith(`${acronym} `)) {
-			return translations[locale] || translations.en || suffix;
-		}
+	// In background checks "PEP" means politically exposed persons, not the Colombian stay permit
+	if (kind === "background" && suffix === "PEP") {
+		return POLITICALLY_EXPOSED_LABELS[locale] || suffix;
 	}
 
-	return suffix;
+	return EXACT_ACRONYM_LABELS[suffix]?.[locale] || suffix;
 }
 
 function countryName(flag, locale) {
@@ -506,7 +515,7 @@ function driverEndpointLabel(item, locale, fallback) {
 function childEndpointLabel(kind, entry, locale, flag, fallback) {
 	if (kind === "driver") return driverEndpointLabel(entry, locale, fallback);
 	if (kind === "background" || kind === "voting" || kind === "health") {
-		return endpointLabel(entry.label, locale, flag);
+		return endpointLabel(entry.label, locale, flag, kind);
 	}
 	return fallback;
 }
@@ -514,6 +523,9 @@ function childEndpointLabel(kind, entry, locale, flag, fallback) {
 // Non-endpoint overview/conceptual doc slugs that should never get an HTTP method badge
 const NON_ENDPOINT_SLUG_RE =
 	/(overview|guide|the-[a-z-]+-object|supported-events|sla-ans-policy|pricing|scoring-and-forensics|face-image-requirements|humanauthn-vs-ur-codes|sms-and-whatsapp-prices|webhook-integration|kyc-webhooks|fleet-webhooks|reports-webhooks|email-access-example|api-companion|data-retention-overview|mcp-and-ai-agents|headless-api-guide|smart-enroll-self-hosted|endpoint-doc-index|roadmap|privacy-policy|terms-and-conditions|service-level-agreement|billing-policy|enterprise|sandbox|^\/biometrics\/?$|^\/resources\/document-liveness\/?$|^\/resources\/persons\/?$|^\/resources\/collections\/?$|^\/resources\/biometric-validations\/?$|^\/resources\/document-validations\/?$|^\/smart-scan\/?$)/i;
+
+const GUIDE_SLUG_RE =
+	/\/(?:services|servicios)\/|(?:pricing|precios|visual-walkthrough|recorrido-visual|new-screens|signer-guide|api-companion|guia-api)\/?$/;
 
 const DELETE_METHOD_RE =
 	/(?:^|\/|-)(?:delete|erase|remove|revoke)(?:-|\/|$)|-delete\/?$/i;
@@ -557,6 +569,9 @@ function stripLocalePrefix(normalizedLowerHref) {
 function detectHttpMethod(item) {
 	if (!item || item.type !== "link" || !item.href) return null;
 	const href = normalizePath(item.href).toLocaleLowerCase();
+
+	// Guides and overviews can mention an endpoint without being one
+	if (GUIDE_SLUG_RE.test(href)) return null;
 
 	// 1. Exact O(1) lookup from prebuild-generated endpoint-methods.json (EN + all 6 locales)
 	const exactMethod =
@@ -639,7 +654,7 @@ function groupCountries(category, locale) {
 									entry,
 									locale,
 									flag,
-									index === 0 ? primary : endpointLabel(entry.label, locale, flag),
+									index === 0 ? primary : endpointLabel(entry.label, locale, flag, kind),
 								),
 							})),
 						}
@@ -668,7 +683,7 @@ function groupCountries(category, locale) {
 				child,
 				locale,
 				flag,
-				group.items.length === 0 ? primary : endpointLabel(child.label, locale, flag),
+				group.items.length === 0 ? primary : endpointLabel(child.label, locale, flag, kind),
 			),
 		});
 		grouped.set(flag, group);

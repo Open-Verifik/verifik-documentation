@@ -1,8 +1,8 @@
 ---
 id: sub-teams-and-visibility
-title: Sub-Teams, Hierarchy & Visibility
-description: Isolate data by country or business unit using hierarchical Sub-Teams (parentTeam), secondary memberships (additionalTeams), monthly & per-endpoint budgets, Cost Center locking, and Team API Keys.
-slug: /team-and-access/sub-teams-and-visibility
+title: "Sub-Teams, Hierarchy & Visibility"
+sidebar_label: "Sous-équipes, hiérarchie et visibilité"
+description: "Isolate data by country or business unit using hierarchical Sub-Teams (parentTeam), secondary memberships (additionalTeams), monthly & per-endpoint budgets, Cost Center locking, and Team API Keys."
 keywords:
   - sub-teams
   - parentTeam
@@ -12,6 +12,7 @@ keywords:
   - monthlyBudget
   - featureBudgets
   - enforceCostCenter
+slug: /team-and-access/sub-teams-and-visibility
 ---
 
 import Tabs from '@theme/Tabs';
@@ -64,7 +65,7 @@ For any staff member, the effective visible Sub-Team set (`teamIds`) is the unio
 
 Each Sub-Team tracks live credit consumption across UTC billing months and enforces limits before upstream verification providers are invoked:
 
-| Field | Purpose | Behavior |
+| Champ | Purpose | Behavior |
 | --- | --- | --- |
 | `status` | `"active"` or `"paused"` | Paused teams immediately return `403 team_paused` |
 | `monthlyBudget` | Workspace credit cap (USD) or `null` for unlimited | Evaluated before execution on API lookups and metered SmartReports |
@@ -185,6 +186,6 @@ const payload = await res.json();
 When **`staffAccessPolicy.requireTeamApiKeys: true`** is enabled in workspace settings, plain client API keys lacking a `teamId` claim are rejected from API execution endpoints with `403 team_api_key_required`.
 
 :::tip Next in this section
-- Ready to roll this out across countries? Read [Multi-Country Enterprise Setup Guide](/team-and-access/multi-country-setup-guide).
-- Need exact matrix codes, error payloads, or MCP tool names? See [API, Full Matrix & MCP Reference](/team-and-access/api-and-permissions-reference).
+- Ready to roll this out across countries? Read [Multi-Country Enterprise Setup Guide](/verifik-fr/team-and-access/multi-country-setup-guide).
+- Need exact matrix codes, error payloads, or MCP tool names? See [API, Full Matrix & MCP Reference](/verifik-fr/team-and-access/api-and-permissions-reference).
 :::

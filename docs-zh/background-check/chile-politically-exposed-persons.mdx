@@ -1,8 +1,8 @@
 ---
 id: chile-politically-exposed-persons
-title: Chile — Politically Exposed Persons (PEP / Ley 19.913 & UAF)
-description: Screen Chilean citizens (RUT) and full names against official PEP registries under Ley N° 19.913, Circular UAF N° 49/2012, and senior public officials registries with 2-year post-mandate lookback.
-slug: /background-check/chile-politically-exposed-persons
+title: "Chile — Politically Exposed Persons (PEP / Ley 19.913 & UAF)"
+sidebar_label: "🇨🇱 智利 — 政治公众人物 (PEP / UAF)"
+description: "Screen Chilean citizens (RUT) and full names against official PEP registries under Ley N° 19.913, Circular UAF N° 49/2012, and senior public officials registries with 2-year post-mandate lookback."
 hide_table_of_contents: true
 keywords:
   - v2/cl/politically-exposed-persons
@@ -13,6 +13,7 @@ keywords:
   - uaf chile
   - circular uaf 49
   - aml chile
+slug: /background-check/chile-politically-exposed-persons
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -167,7 +168,7 @@ Screen Chilean citizens by **RUT (`documentNumber` or `rut`)** or **Full Legal N
 
 ## API Reference
 
-### Notes
+### 说明
 
 - Regulatory screening for financial institutions, fintechs, stock brokers, and reporting entities regulated by UAF Chile.
 - When `includeFormer=true`, former public officials who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
@@ -176,7 +177,7 @@ Screen Chilean citizens by **RUT (`documentNumber` or `rut`)** or **Full Legal N
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/cl/politically-exposed-persons

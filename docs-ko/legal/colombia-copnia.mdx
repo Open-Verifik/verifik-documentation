@@ -104,13 +104,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Verifik는 **`documentType`**과 **`documentNumber`**로 **COPNIA**(*Consejo Profesional Nacional de Ingeniería*)를 조회합니다. 실시간 소스는 COPNIA 유효 증명 포털입니다. 콜롬비아 엔지니어의 **채용**, **자격 확인**, **컴플라이언스**에 사용하세요.
+Verifik는 <strong>`documentType`</strong>과 <strong>`documentNumber`</strong>로 **COPNIA**(*Consejo Profesional Nacional de Ingeniería*)를 조회합니다. 실시간 소스는 COPNIA 유효 증명 포털입니다. 콜롬비아 엔지니어의 **채용**, **자격 확인**, **컴플라이언스**에 사용하세요.
 
 ## 이 API가 반환하는 내용
 
 - **신원** 필드: `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, `arrayName`
 - **`licenses[]`** — 해당 인물의 전문 등록 목록
-- 각 면허는 **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, **`resolutionNumber`**를 포함할 수 있습니다
+- 각 면허는 **`licenseNumber`**, **`licenseStatus`**, **`licenseType`**, **`profession`**, **`resolutionDate`**, <strong>`resolutionNumber`</strong>를 포함할 수 있습니다
 - **서명된** Verifik 응답
 
 ## 기능
@@ -128,9 +128,9 @@ Verifik는 **`documentType`**과 **`documentNumber`**로 **COPNIA**(*Consejo Pro
 
 ### 참고
 
-- 샌드박스 예: **`CC` / `80176161`**. 샌드박스 면허 번호는 **`091132-0839078 CNDC`**입니다.
+- 샌드박스 예: **`CC` / `80176161`**. 샌드박스 면허 번호는 <strong>`091132-0839078 CNDC`</strong>입니다.
 - 상세 조회는 최대 **10**건입니다. 추가 행은 `licenseNumber`와 `profession`만 유지합니다. 상세 조회 실패는 조용히 무시됩니다(목록 행은 유지).
-- 소스 또는 세션 실패는 `timeout_data_source`와 함께 **`409`**를 반환할 수 있습니다.
+- 소스 또는 세션 실패는 `timeout_data_source`와 함께 <strong>`409`</strong>를 반환할 수 있습니다.
 - 응답은 **민감한 개인정보**로 취급하세요.
 - 등록 번호로 한 건을 조회하려면 [면허 번호로 COPNIA 조회](/verifik-ko/legal/colombia-copnia-license)를 사용하세요.
 

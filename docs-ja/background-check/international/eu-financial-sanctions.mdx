@@ -1,8 +1,8 @@
 ---
 id: eu-financial-sanctions
-title: EU Consolidated Financial Sanctions (FSF)
-description: Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA.
-slug: /background-check/international/eu-financial-sanctions
+title: "EU Consolidated Financial Sanctions (FSF)"
+sidebar_label: "🇪🇺 EU 金融制裁 (FSF)"
+description: "Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA."
 hide_table_of_contents: true
 keywords:
   - v2/eu-financial-sanctions
@@ -11,6 +11,7 @@ keywords:
   - eu fsf
   - sanciones financieras ue
   - eeas sanctions
+slug: /background-check/international/eu-financial-sanctions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -146,7 +147,7 @@ It contains all individuals, groups, and entities subject to EU financial sancti
 
 ## Sandbox Probes
 
-| Subject Query | Endpoint | Expected Result |
+| Subject Query | エンドポイント | Expected Result |
 | :--- | :--- | :--- |
 | Odd Document `10000001` | `/v2/eu-financial-sanctions` | Sanction record found (`foundInEUFinancialSanctions: true`). |
 | Even Document `10000002` | `/v2/eu-financial-sanctions` | Clean record (`foundInEUFinancialSanctions: false`). |
@@ -154,7 +155,7 @@ It contains all individuals, groups, and entities subject to EU financial sancti
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/eu-financial-sanctions

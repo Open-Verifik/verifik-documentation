@@ -1,7 +1,7 @@
 ---
 id: privacy-policy
-title: 개인정보 처리방침
-description: "Verifik LLC 개인정보 처리방침. 최종 업데이트: 2026년 12월 1일."
+title: "개인정보 처리방침"
+description: "Privacy Policy of Verifik LLC. Last updated: December 1, 2026."
 slug: /legal/privacy-policy
 ---
 

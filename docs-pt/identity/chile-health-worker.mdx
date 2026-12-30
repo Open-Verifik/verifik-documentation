@@ -1,8 +1,7 @@
 ---
 id: chile-health-worker
-title: Chile — Health Worker & Medical Professional Verification (SIS / RNPI)
-description: Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI / Superintendencia de Salud).
-slug: /identity/chile-health-worker
+title: "Chile — Health Worker & Medical Professional Verification (SIS / RNPI)"
+description: "Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI / Superintendencia de Salud)."
 hide_table_of_contents: true
 keywords:
   - v2/cl/health-worker
@@ -14,6 +13,7 @@ keywords:
   - chile rnpi
   - chile superintendencia de salud
   - registro nacional de prestadores individuales chile
+slug: /identity/chile-health-worker
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -25,7 +25,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/cl/health-worker"
 	title="Chile — Health Worker & Medical Professional Verification (SIS / RNPI)"
-	summary="*(Also available via alias https://api.verifik.co/v2/cl/medical-professional)*"
+	summary="Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI). Also available via alias GET /v2/cl/medical-professional."
 	headers={[
 		{
 			"name": "Accept",
@@ -149,7 +149,7 @@ The service checks the official **Registro Nacional de Prestadores Individuales 
 
 ## API Reference
 
-### Notes
+### Notas
 
 - Use either `rut` / `documentNumber` or `fullName`.
 - RUT numbers can be provided with or without dots and dash (e.g., `4.738.039-1` or `4738039-1`).

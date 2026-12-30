@@ -1,8 +1,7 @@
 ---
 id: verify-colombian-affiliations
-title: Colombia — Health & social security affiliations
-description: 'Query Colombian EPS, ARL, pension (AP), compensation funds, and severance (cesantías) via GET /v2/co/afiliaciones.'
-slug: /legal/verify-colombian-affiliations
+title: "Colombia — Health & social security affiliations"
+description: "Query Colombian EPS, ARL, pension (AP), compensation funds, and severance (cesantías) via GET /v2/co/afiliaciones."
 hide_table_of_contents: true
 keywords:
   - v2/co/afiliaciones
@@ -17,6 +16,7 @@ keywords:
   - GET /v2/co/afiliaciones
   - co/afiliaciones
   - /co/afiliaciones
+slug: /legal/verify-colombian-affiliations
 ---
 
 import Head from '@docusaurus/Head';
@@ -201,7 +201,7 @@ This endpoint is **GET-only** (query parameters). Use it for **employment**, **b
 - **Caja de compensación** and **cesantías** blocks (may be empty arrays)
 - A **signed** Verifik response
 
-## Features
+## Recursos
 
 - **Supported document types** at validation: **CC**, **CE**, **PA**, **PE**
 - **Issue date** must match **`DD/MM/YYYY`**
@@ -211,7 +211,7 @@ This endpoint is **GET-only** (query parameters). Use it for **employment**, **b
 - **Employment** and **contractor** onboarding
 - **Benefits** and **payroll** eligibility checks
 
-### Notes
+### Notas
 
 - **`date`** is the **document issue date**, not the date of birth.
 - This route is exposed as **GET** with **query parameters** only (no **POST** in the current backend).

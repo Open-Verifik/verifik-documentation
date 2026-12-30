@@ -7,7 +7,7 @@ slug: /access/security-portal
 
 # 호스팅 보안 포털 및 셀프 서비스 API
 
-SmartAccess는 `https://access.verifik.co/account/security`에 호스팅 **최종 사용자 보안 포털(End-User Security Portal)**을 기본 제공하므로, 별도의 프론트엔드 설정 페이지를 직접 구축하지 않고도 최종 사용자가 활성 세션을 확인하고 FIDO2 패스키를 관리하며 TOTP 인증 앱 MFA를 설정할 수 있습니다. 모든 기능은 셀프 서비스 `/v3/*` API와 [`@verifik/access`](/verifik-ko/access/sdks/core)를 통해서도 동일하게 제공됩니다.
+SmartAccess는 `https://access.verifik.co/account/security`에 호스팅 <strong>최종 사용자 보안 포털(End-User Security Portal)</strong>을 기본 제공하므로, 별도의 프론트엔드 설정 페이지를 직접 구축하지 않고도 최종 사용자가 활성 세션을 확인하고 FIDO2 패스키를 관리하며 TOTP 인증 앱 MFA를 설정할 수 있습니다. 모든 기능은 셀프 서비스 `/v3/*` API와 [`@verifik/access`](/verifik-ko/access/sdks/core)를 통해서도 동일하게 제공됩니다.
 
 ---
 
@@ -97,8 +97,8 @@ https://access.verifik.co/account/security?token=<END_USER_SESSION_JWT>&tab=pass
   - `account.passkey.delete` — 기존 패스키 삭제 (`DELETE /v3/passkeys/:id` 및 `DELETE /v3/auth/passkeys/:id`)
 - **Step-Up 필수 (`403 step_up_required`):** Step-Up 검증이 필요하지만 유효한 증명이 첨부되지 않은 경우, 엔드포인트는 `403`과 `code: "step_up_required"` 및 검증이 필요한 셀프 서비스 작업을 나타내는 `action_type`을 반환합니다.
 - **증명 전달 (`stepUpProof` / `x-step-up-proof`):** 챌린지를 완료한 후 `proofToken`을 `x-step-up-proof` 요청 헤더 또는 `stepUpProof` JSON 본문 필드로 전달합니다.
-- **등록 시 단일 증명 바인딩:** `register/options`와 `register/verify`는 WebAuthn 등록 절차의 두 단계에 걸쳐 동일한 일회용 `stepUpProof`를 바인딩합니다. 이미 소비된 증명을 다른 등록이나 변경 작업에 재사용하면 **`409` (`step_up_proof_replayed`)**로 fail-closed 처리됩니다.
-- **마지막 인증 수단 및 세션 보호:** 사용자의 마지막 남은 인증 수단을 제거하려고 하면 **`409` (`last_factor_cannot_be_removed`)**로 실패하며, 만료·취소·누락된 세션은 **`401` (`session_invalid`)**로 실패합니다.
+- **등록 시 단일 증명 바인딩:** `register/options`와 `register/verify`는 WebAuthn 등록 절차의 두 단계에 걸쳐 동일한 일회용 `stepUpProof`를 바인딩합니다. 이미 소비된 증명을 다른 등록이나 변경 작업에 재사용하면 <strong>`409` (`step_up_proof_replayed`)</strong>로 fail-closed 처리됩니다.
+- **마지막 인증 수단 및 세션 보호:** 사용자의 마지막 남은 인증 수단을 제거하려고 하면 <strong>`409` (`last_factor_cannot_be_removed`)</strong>로 실패하며, 만료·취소·누락된 세션은 <strong>`401` (`session_invalid`)</strong>로 실패합니다.
 
 ---
 

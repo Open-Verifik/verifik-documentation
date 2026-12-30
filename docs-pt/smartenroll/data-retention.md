@@ -1,7 +1,8 @@
 ---
 id: data-retention
-title: Data Retention & Privacy
-description: Configure automated storage lifecycle, PII redaction, encryption, and GDPR/Habeas Data compliance in Verifik.
+title: "Data Retention & Privacy"
+sidebar_label: "Retenção de dados e privacidade"
+description: "Configure automated storage lifecycle, PII redaction, encryption, and GDPR/Habeas Data compliance in Verifik."
 slug: /smartenroll/data-retention
 ---
 

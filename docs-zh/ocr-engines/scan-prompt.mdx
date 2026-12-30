@@ -1,8 +1,7 @@
 ---
 id: scan-prompt
-title: Scan Prompt
-description: OCR API with prompt-based text extraction for legal documents
-slug: /ocr-engines/scan-prompt
+title: "Scan Prompt"
+description: "OCR API with prompt-based text extraction for legal documents"
 hide_table_of_contents: true
 keywords:
   - v2/ocr/scan-prompt
@@ -13,10 +12,11 @@ keywords:
   - api ocr scan-prompt
   - api.verifik.co/v2/ocr/scan-prompt
   - 'https://api.verifik.co/v2/ocr/scan-prompt'
-  - GET v2/ocr/scan-prompt
-  - GET /v2/ocr/scan-prompt
+  - POST v2/ocr/scan-prompt
+  - POST /v2/ocr/scan-prompt
   - ocr/scan-prompt
   - /ocr/scan-prompt
+slug: /ocr-engines/scan-prompt
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -27,104 +27,117 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt"
-	title="Scan Prompt"
-	summary="Scan Prompt Document Scanning with AI Integration is a powerful tool designed to streamline the extraction of text from legal documents, supporting your Know Your Customer (KYC) process. This service harnesses advanced AI to automatically detect document types and utilizes proprietary technology for accurate data extraction."
+	title="Scan Prompt OCR"
+	summary="Prompt-driven AI OCR extraction for identity and legal documents. Automatically detects document types, applies system or custom prompt templates, supports back-side capture, and classifies Colombian CC vs DRCC mismatches."
+	badges={[
+		{ label: "Custom Prompt Templates", tone: "info" },
+		{ label: "Auto Document Classification", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	bodyParams={[
 		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Image in Base64 encoded format or a URL where the image is hosted.",
-			"example": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ..."
+			name: "image",
+			type: "string",
+			required: true,
+			example: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+			description: "Front document image in Base64 encoded format (data URI or raw Base64) or an HTTPS URL.",
 		},
 		{
-			"name": "cropFace",
-			"type": "boolean",
-			"required": false,
-			"description": "If you want to crop the face out of the document, pass this as true.",
-			"example": "true"
+			name: "backImage",
+			type: "string",
+			required: false,
+			description: "Optional rear document image for two-sided IDs.",
 		},
 		{
-			"name": "documentType",
-			"type": "string",
-			"required": false,
-			"description": "You could specify the documentType so the AI doesn't have to guess what document type are we extracting.",
-			"example": "DNI"
-		}
+			name: "documentType",
+			type: "string",
+			required: false,
+			example: "DNI",
+			description: "Specify the document type (e.g. `CC`, `DRCC`, `DNI`) so the AI validates and extracts without guessing.",
+		},
+		{
+			name: "template",
+			type: "string",
+			required: false,
+			description: "Optional 24-hex Scan Prompt Template ObjectId created via `POST /v2/ocr/scan-prompt/template`.",
+		},
+		{
+			name: "cropFace",
+			type: "boolean",
+			required: false,
+			default: false,
+			example: true,
+			description: "Pass `true` to crop the portrait face out of the document.",
+		},
 	]}
 	sampleBody={{
-		"image": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
-		"cropFace": true,
-		"documentType": "DNI"
+		image: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
+		cropFace: true,
+		documentType: "DNI",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "xjicp",
-				"data": {
-					"__v": 0,
-					"_id": "64d3ed6aed1c7d7ea391e617",
-					"url": "https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1691610471704-image.jpeg",
-					"type": "ocr",
-					"client": "64404b1f9856cc8cebd762e7",
-					"status": "ACTIVE_BUT_UNVERIFIED",
-					"deleted": false,
-					"createdAt": "2023-08-09T19:47:54.214Z",
-					"updatedAt": "2023-08-09T19:47:54.214Z",
-					"requires2FA": false,
-					"documentType": "CUSTOM",
-					"OCRExtraction": {
-						"fullName": "Juan Miguel Rodríguez López",
-						"lastName": "Rodríguez López",
-						"firstName": "Juan Miguel",
-						"documentNumber": "01101101 01100001"
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Extracted structured fields and validation metadata.",
+			body: {
+				id: "xjicp",
+				data: {
+					__v: 0,
+					_id: "64d3ed6aed1c7d7ea391e617",
+					url: "https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1691610471704-image.jpeg",
+					type: "ocr",
+					client: "64404b1f9856cc8cebd762e7",
+					status: "ACTIVE_BUT_UNVERIFIED",
+					deleted: false,
+					createdAt: "2023-08-09T19:47:54.214Z",
+					updatedAt: "2023-08-09T19:47:54.214Z",
+					requires2FA: false,
+					documentType: "CUSTOM",
+					OCRExtraction: {
+						fullName: "Juan Miguel Rodríguez López",
+						lastName: "Rodríguez López",
+						firstName: "Juan Miguel",
+						documentNumber: "01101101 01100001",
 					},
-					"documentNumber": "01101101 01100001",
-					"imageValidated": false,
-					"validationMethod": "SCAN_GPT"
+					documentNumber: "01101101 01100001",
+					imageValidated: false,
+					validationMethod: "SCAN_GPT",
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "August 9, 2023 7:47 PM"
-				}
-			}
+				signature: {
+					message: "Certified by Verifik.co",
+					dateTime: "August 9, 2023 7:47 PM",
+				},
+			},
 		},
 		{
-			"status": 404,
-			"id": "404-1",
-			"label": "404",
-			"body": {
-				"message": "Document not found",
-				"code": "DOCUMENT_NOT_FOUND"
-			}
-		}
+			status: 404,
+			id: "404-not-found",
+			label: "404 Not Found",
+			description: "Document could not be extracted.",
+			body: { message: "Document not found", code: "DOCUMENT_NOT_FOUND" },
+		},
+		{
+			status: 409,
+			id: "409-missing",
+			label: "409 MissingParameter",
+			description: "Required image parameter missing.",
+			body: { code: "MissingParameter", message: '"image" is required' },
+		},
 	]}
 />
 
-### Features
+## Features
 
 1. **AI-Powered Document Type Extraction**: Automatically identifies the type of legal document.
 2. **Precise data extraction**: Employs custom technology to extract relevant information with high accuracy.
 3. **Flexible prompt templates**: Uses pre-designed system prompts for efficient out-of-the-box extraction. Also allows users to create custom templates to refine logic, adjust extracted fields, or enhance the process by adding/removing data points.
 
-### Document match
+## Document match
 
 When `documentType` is `CC` (Colombian cédula) or `DRCC` (Colombian driver's license), `OCRExtraction` includes `documentClassification`:
 
@@ -145,9 +158,9 @@ When `documentType` is `CC` (Colombian cédula) or `DRCC` (Colombian driver's li
 - A cédula sent as `DRCC` is the same in the other direction.
 - A passport, a vehicle card (`TLCC`), or a classification that could not run is `UNKNOWN`, with `isMatch` false.
 
-The same scan can continue into a SmartCheck from [SmartScan](https://ai.verifik.co/smart-enroll/smart-scan). The photo is read, and a check configured on that document type, such as the Colombian cédula lookup, can run from the number OCR extracted.
+The same scan can continue into a SmartCheck from [SmartScan in Smart-Agent](https://ai.verifik.co/smart-enroll/smart-scan). The photo is read, and a check configured on that document type, such as the Colombian cédula lookup, can run from the number OCR extracted.
 
-### Notes
+## 说明
 
 - Use Base64 encoded images or direct URLs for the `image` parameter.
 - The `cropFace` parameter helps improve accuracy by focusing on document content.
@@ -156,12 +169,13 @@ The same scan can continue into a SmartCheck from [SmartScan](https://ai.verifik
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/ocr/scan-prompt
 ```
 
-- Body params: `image`, `cropFace`, `documentType`
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Required body: `image`. Optional: `backImage`, `documentType`, `template`, `cropFace`.
 
 </details>

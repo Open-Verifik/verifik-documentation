@@ -1,8 +1,7 @@
 ---
 id: panama-health-worker
-title: Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud)
-description: Verify Panamanian physicians, specialists, dentists, nurses, pharmacists, and medical technologists by Cédula or full name against the official Ministry of Health (MINSA) personnel and health professional registries.
-slug: /identity/panama-health-worker
+title: "Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud)"
+description: "Verify Panamanian physicians, specialists, dentists, nurses, pharmacists, and medical technologists by Cédula or full name against the official Ministry of Health (MINSA) personnel and health professional registries."
 hide_table_of_contents: true
 keywords:
   - v2/pa/health-worker
@@ -13,6 +12,7 @@ keywords:
   - panama medical professional
   - panama minsa
   - panama idoneidad medica
+slug: /identity/panama-health-worker
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -24,7 +24,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/pa/health-worker"
 	title="Panama — Health Worker & Medical Professional Verification (MINSA / Consejo Técnico de Salud)"
-	summary="*(Also available via alias https://api.verifik.co/v2/pa/medical-professional)*"
+	summary="Verify Panamanian physicians, specialists, dentists, nurses, pharmacists, and medical technologists by Cédula or full name against official Ministry of Health (MINSA) registries. Also available via alias GET /v2/pa/medical-professional."
 	headers={[
 		{
 			"name": "Accept",
@@ -148,7 +148,7 @@ The verification checks official registries maintained by the Ministry of Health
 
 ## API Reference
 
-### Notes
+### 注意事項
 
 - Use either `cedula` / `documentNumber` or `fullName` per query.
 - Panamanian cédula numbers are accepted in hyphenated (`8-224-2444`), zero-padded (`8-0224-02444`), or raw digit format.
@@ -157,7 +157,7 @@ The verification checks official registries maintained by the Ministry of Health
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/pa/health-worker

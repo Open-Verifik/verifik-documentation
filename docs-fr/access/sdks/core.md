@@ -1,6 +1,7 @@
 ---
 id: core
 title: Core SDK (@verifik/access)
+sidebar_label: "SDK Core (@verifik/access)"
 description: Client TypeScript sans dépendance pour SmartAccess OIDC + PKCE, JWKS ES256 hors ligne, Passkeys WebAuthn, Step-Up Auth 5 méthodes, sessions libre-service et MFA TOTP
 slug: /access/sdks/core
 ---

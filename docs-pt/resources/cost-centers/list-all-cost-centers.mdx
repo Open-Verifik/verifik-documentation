@@ -10,8 +10,6 @@ keywords:
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 # Listar centros de custo
 
@@ -83,65 +81,6 @@ import TabItem from '@theme/TabItem';
 		}
 	]}
 />
-
-### Exemplo de solicitação
-
-<Tabs groupId="language">
-<TabItem value="curl" label="cURL">
-
-```bash
-curl "https://api.verifik.co/v2/cost-centers?active=true&country=ES&page=1&limit=50" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN"
-```
-
-</TabItem>
-<TabItem value="node" label="Node.js">
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "get",
-  url: "https://api.verifik.co/v2/cost-centers",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  params: {
-    active: true,
-    country: "ES",
-    page: 1,
-    limit: 50
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-</TabItem>
-<TabItem value="python" label="Python">
-
-```python
-import os
-import requests
-
-response = requests.get(
-    "https://api.verifik.co/v2/cost-centers",
-    headers={"Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}"},
-    params={"active": "true", "country": "ES", "page": 1, "limit": 50},
-)
-
-print(response.json())
-```
-
-</TabItem>
-</Tabs>
 
 <details>
 <summary>Referência Markdown em texto simples</summary>

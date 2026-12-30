@@ -1,7 +1,8 @@
 ---
 id: verifik-for-enterprises-hub-eng
-title: Verifik for Enterprises HUB
-description: 조직을 위한 Verifik for Enterprises Hub 프로그램
+title: "Verifik for Enterprises HUB"
+sidebar_label: "기업용 Verifik HUB"
+description: "Verifik enterprises hub program for organizations"
 slug: /verifik-for-enterprises-hub
 ---
 

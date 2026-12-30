@@ -1,6 +1,7 @@
 ---
 id: smartenroll-flujo-kyc
 title: Flujo KYC de SmartEnroll - Guía para Usuarios Finales
+sidebar_label: "Flujo KYC de SmartEnroll - Guía para Usuarios Finales"
 description: Guía completa paso a paso del proceso de verificación KYC de SmartEnroll desde la perspectiva del usuario final
 ---
 

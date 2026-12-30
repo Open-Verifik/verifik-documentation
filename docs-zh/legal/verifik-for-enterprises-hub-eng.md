@@ -1,7 +1,8 @@
 ---
 id: verifik-for-enterprises-hub-eng
-title: Verifik for Enterprises HUB
-description: 面向组织的Verifik for Enterprises Hub计划
+title: "Verifik for Enterprises HUB"
+sidebar_label: "Verifik 企业 HUB"
+description: "Verifik enterprises hub program for organizations"
 slug: /verifik-for-enterprises-hub
 ---
 

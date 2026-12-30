@@ -1,8 +1,8 @@
 ---
 id: usage
-title: Usage API
-description: Request counts and cost for your account by day, month, endpoint, country, or cost center, plus monthly SmartCheck availability. Reading usage does not spend credits.
-slug: /resources/usage
+title: "Usage API"
+sidebar_label: "用量 API"
+description: "Request counts and cost for your account by day, month, endpoint, country, or cost center, plus monthly SmartCheck availability. Reading usage does not spend credits."
 keywords:
   - v2/usage
   - GET /v2/usage
@@ -10,6 +10,7 @@ keywords:
   - usage CSV
   - v2/usage/availability
   - SmartCheck availability
+slug: /resources/usage
 ---
 
 import Tabs from '@theme/Tabs';
@@ -17,9 +18,9 @@ import TabItem from '@theme/TabItem';
 
 # Usage API
 
-The Usage API returns how many requests your account made, how many succeeded, and what they cost. You can group the totals by day, month, endpoint, country, or [cost center](/resources/cost-centers), and download the same report as CSV. A second endpoint returns monthly SmartCheck availability against your target.
+The Usage API returns how many requests your account made, how many succeeded, and what they cost. You can group the totals by day, month, endpoint, country, or [cost center](/verifik-zh/resources/cost-centers), and download the same report as CSV. A second endpoint returns monthly SmartCheck availability against your target.
 
-To attach a cost center to those requests before you read the report, follow [Link cost centers to your consumption](/resources/cost-centers#link-cost-centers-to-your-consumption).
+To attach a cost center to those requests before you read the report, follow [Link cost centers to your consumption](/verifik-zh/resources/cost-centers#link-cost-centers-to-your-consumption).
 
 - Calls to these endpoints **do not spend credits**.
 - Each account can make **60 requests per minute** across both endpoints.
@@ -27,7 +28,7 @@ To attach a cost center to those requests before you read the report, follow [Li
 
 ## Get usage
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/usage
@@ -42,7 +43,7 @@ GET https://api.verifik.co/v2/usage
 
 ### Parameters
 
-| Name         | Type    | Required | Description                                                                                                                               |
+| Name         | 类型    | Required | 说明                                                                                                                               |
 | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `startDate`  | string  | No       | ISO 8601 start of the window. Defaults to 30 days before `endDate`.                                                                       |
 | `endDate`    | string  | No       | ISO 8601 end of the window. Defaults to now. The window can't be longer than 12 months.                                                   |
@@ -179,7 +180,7 @@ echo $response->getBody();
 
 ### Response fields
 
-| Field                | Description                                                                                                                                         |
+| 字段                | 说明                                                                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `source`             | `apiRequests` when the figures come from request logs. `credits` when the window has no request logs and the totals come from your billing ledger. |
 | `totals`             | Sums for the whole window.                                                                                                                          |
@@ -218,7 +219,7 @@ Every response from the Usage endpoints on this page (`/v2/usage…`) includes `
 
 ## Get monthly availability
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/usage/availability
@@ -228,7 +229,7 @@ Returns SmartCheck availability for your account for each calendar month (UTC), 
 
 ### Parameters
 
-| Name     | Type   | Required | Description                                             |
+| Name     | 类型   | Required | 说明                                             |
 | -------- | ------ | -------- | ------------------------------------------------------- |
 | `months` | number | No       | How many months to return, 1 to 12. Defaults to 6.      |
 | `code`   | string | No       | Limit the breakdown to one service code.                |
@@ -286,6 +287,6 @@ curl -G "https://api.verifik.co/v2/usage/availability" \
 }
 ```
 
-The same figures appear in the client panel under **Status Check**. See the [Service Level Agreement](/legal/service-level-agreement) for the commitments these figures are measured against. The published smartCHECK reference target in that agreement is **90%**. The `target` field is the figure configured for the account.
+The same figures appear in the client panel under [Status Check](https://ai.verifik.co/smart-monitor/status-check). See the [Service Level Agreement](/verifik-zh/legal/service-level-agreement) for the commitments these figures are measured against. The published smartCHECK reference target in that agreement is **90%**. The `target` field is the figure configured for the account.
 
-How credits are charged, including the `includeCost=true` parameter on eligible queries, is described in the [Billing and Credit Consumption Policy](/legal/billing-policy#include-cost).
+How credits are charged, including the `includeCost=true` parameter on eligible queries, is described in the [Billing and Credit Consumption Policy](/verifik-zh/legal/billing-policy#include-cost).

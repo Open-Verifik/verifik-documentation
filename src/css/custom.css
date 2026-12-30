@@ -1594,6 +1594,30 @@
   text-transform: uppercase;
 }
 
+.plugin-id-docs-es .table-of-contents::before {
+  content: "En esta página";
+}
+
+.plugin-id-docs-fr .table-of-contents::before {
+  content: "Sur cette page";
+}
+
+.plugin-id-docs-pt .table-of-contents::before {
+  content: "Nesta página";
+}
+
+.plugin-id-docs-ko .table-of-contents::before {
+  content: "이 페이지에서";
+}
+
+.plugin-id-docs-ja .table-of-contents::before {
+  content: "このページの見出し";
+}
+
+.plugin-id-docs-zh .table-of-contents::before {
+  content: "本页总览";
+}
+
 .table-of-contents li {
   margin: 0.25rem 0;
 }

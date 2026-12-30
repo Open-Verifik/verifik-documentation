@@ -1,0 +1,120 @@
+---
+id: ocr-engines-scan-prompt-listar-plantillas
+title: "Listar Plantillas de Scan Prompt"
+description: "Consulta la lista de plantillas de Scan Prompt disponibles"
+slug: /ocr-engines/scan-prompt/listar-plantillas-scan-prompt
+hide_table_of_contents: true
+keywords:
+  - v2/ocr/scan-prompt/templates
+  - /v2/ocr/scan-prompt/templates
+  - v2 ocr scan-prompt templates
+  - api/ocr/scan-prompt/templates
+  - /api/ocr/scan-prompt/templates
+  - api ocr scan-prompt templates
+  - api.verifik.co/v2/ocr/scan-prompt/templates
+  - 'https://api.verifik.co/v2/ocr/scan-prompt/templates'
+  - GET v2/ocr/scan-prompt/templates
+  - GET /v2/ocr/scan-prompt/templates
+  - ocr/scan-prompt/templates
+  - /ocr/scan-prompt/templates
+  - scan-prompt/templates
+  - /scan-prompt/templates
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Listar Plantillas de Scan Prompt
+
+<ApiEndpointWorkbench
+	method="GET"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/templates"
+	title="Listar Plantillas de Scan Prompt"
+	summary="Consulta la lista de plantillas de Scan Prompt disponibles. Cada cliente ve sus propias plantillas personalizadas junto con las plantillas del sistema de Verifik."
+	badges={[
+		{ label: "Consulta gratuita (0 créditos)", tone: "success" },
+		{ label: "Plantillas del sistema y del cliente", tone: "info" },
+	]}
+	headers={[
+		{ name: "Accept", value: "application/json", required: true, description: "Formato de la respuesta." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Tu token JWT Bearer de Verifik." },
+	]}
+	queryParams={[
+		{
+			name: "documentType",
+			type: "string",
+			required: false,
+			example: "CC",
+			description: "Filtro opcional por tipo de documento (por ejemplo `CC`, `DNI`).",
+		},
+	]}
+	sampleQuery={{ documentType: "CC" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Lista de plantillas del sistema y del cliente que coinciden.",
+			body: {
+				data: [
+					{
+						_id: "template_id_123",
+						name: "CC - Escaneo de cédulas de Colombia",
+						description: "Template for scanning Colombian ID cards",
+						documentTypes: ["CC"],
+						fields: ["firstName", "lastName", "documentNumber", "dateOfBirth"],
+						prompt: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
+						format: "json",
+						requiresBackSide: true,
+						system: true,
+						active: true,
+						version: 1,
+					},
+					{
+						_id: "template_id_456",
+						name: "Custom CC Template",
+						description: "Custom template for CC documents",
+						documentTypes: ["CC"],
+						fields: ["firstName", "lastName", "documentNumber"],
+						prompt: "Extract these fields from the document: {{fields}} in {{format}} format.",
+						format: "json",
+						requiresBackSide: false,
+						system: false,
+						client: "client_id_789",
+						active: true,
+						version: 1,
+					},
+				],
+			},
+		},
+		{
+			status: 401,
+			id: "401",
+			label: "401 Unauthorized",
+			description: "Falta el token Bearer o no es válido.",
+			body: { error: "Unauthorized", message: "UNAUTHORIZED" },
+		},
+	]}
+/>
+
+## Características
+
+- **Gestión de plantillas**: consulta todas las plantillas disponibles
+- **Filtros**: filtra las plantillas por tipo de documento
+- **Control de acceso**: los superadministradores ven todas las plantillas; los clientes ven las propias y las del sistema
+- **Plantillas del sistema**: acceso a plantillas del sistema ya configuradas
+- **Plantillas del cliente**: acceso a plantillas personalizadas creadas por el cliente
+
+<details>
+<summary>Referencia Markdown en texto plano</summary>
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/ocr/scan-prompt/templates
+```
+
+- Encabezados: `Accept: application/json`, `Authorization: Bearer <token>`
+- Parámetros de consulta opcionales: `documentType`.
+
+</details>

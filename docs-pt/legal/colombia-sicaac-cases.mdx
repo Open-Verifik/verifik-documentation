@@ -1,9 +1,8 @@
 ---
 id: colombia-sicaac-cases
-title: Colombia — Pre-Litigation & Conciliation Cases
-description: Query pre-litigation conciliation records and personal insolvency filings in Colombia by document number.
-sidebar_label: Colombia — Pre-Litigation & Conciliation
-slug: /legal/colombia-sicaac-cases
+title: "Colombia — Pre-Litigation & Conciliation Cases"
+sidebar_label: "🇨🇴 Colômbia — Conciliação e insolvência"
+description: "Query pre-litigation conciliation records and personal insolvency filings in Colombia by document number."
 keywords:
   - v2/co/sicaac/cases
   - /v2/co/sicaac/cases
@@ -13,6 +12,7 @@ keywords:
   - /v2/co/sicaac/insolvency
   - pre-litigation conciliation colombia
   - insolvency persona natural colombia
+slug: /legal/colombia-sicaac-cases
 ---
 
 import Tabs from "@theme/Tabs";
@@ -45,7 +45,7 @@ GET https://api.verifik.co/v2/co/sicaac/cases
 
 ### Query Parameters
 
-| Parameter | Type | Required | Description |
+| Parameter | Tipo | Required | Descrição |
 | :--- | :--- | :--- | :--- |
 | `documentType` | string | No | Document type: `CC` (default), `CE`, `TI`, `RC`, `PAS`, `NIT`, `NIE`, `PPT`. |
 | `documentNumber` | string | **Yes** | Document number (e.g. `75086330` or `900123456`). |
@@ -133,9 +133,10 @@ GET https://api.verifik.co/v2/co/sicaac/insolvency
 
 Test in sandbox mode using these deterministic mock profiles:
 
-| Document Number | Type | Expected Behavior |
+| Document Number | Tipo | Expected Behavior |
 | :--- | :--- | :--- |
 | `75086330` | `CC` | Active dispute record as `CONVOCADO` (High Risk) / Active Insolvency (Critical). |
 | `10254228` | `CC` | Conciliation record as `CONVOCANTE` (Low Risk). |
 | `900123456` | `NIT` | Corporate commercial conciliation cases (Medium Risk). |
 | `12345678` | `CC` | Clean record (`hasRecords: false`, `totalCases: 0`). |
+

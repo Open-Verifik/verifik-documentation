@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 # SmartReports
 
-**SmartReports**는 다단계 Verifik 카탈로그 검증(`SmartCheck` + `SmartBatch`)을 자동화된 **검증 점수(Verification Scores)**, 이메일 전송, 실시간 웹훅이 포함된 구조화된 HTML 및 PDF 리포트로 변환합니다. **Smart-Agent** 포털에서 리포트를 설계 및 검토하거나, **헤드리스 REST API**를 통해 백엔드에서 종단 간 실행을 트리거하거나, **Model Context Protocol (MCP)**을 통해 자율 에이전트를 연결할 수 있습니다.
+**SmartReports**는 다단계 Verifik 카탈로그 검증(`SmartCheck` + `SmartBatch`)을 자동화된 **검증 점수(Verification Scores)**, 이메일 전송, 실시간 웹훅이 포함된 구조화된 HTML 및 PDF 리포트로 변환합니다. **Smart-Agent** 포털에서 리포트를 설계 및 검토하거나, **헤드리스 REST API**를 통해 백엔드에서 종단 간 실행을 트리거하거나, <strong>Model Context Protocol (MCP)</strong>을 통해 자율 에이전트를 연결할 수 있습니다.
 
 :::info 테넌트 격리 및 클라이언트별 인증
 모든 SmartReports, 템플릿, 구성, 프리셋 및 배치 엔드포인트는 **클라이언트별 Verifik Bearer JWT**(`Authorization: Bearer <VERIFIK_JWT>`)가 필요합니다. 공유 x402 서비스 계정을 통한 실행은 엄격히 차단되며(`403 Forbidden`), 실행된 카탈로그 단계마다 Verifik 계정 잔액에서 크레딧이 직접 차감됩니다.
@@ -71,7 +71,7 @@ flowchart LR
 Authorization: Bearer <VERIFIK_JWT>
 ```
 
-- **Smart-Agent 프록시 가드(`smartReportAuthGuard`)**: 유효한 클라이언트별 Bearer JWT 없이 `/v2/smart-reports*`, `/v2/smart-report-templates*`, `/v2/batch-configurations*`, `/v2/smart-batches*`, `/v2/smart-batch-presets*`(또는 `/api/...` / `/api/proxy` 대응 경로)로 요청을 보내면 x402 결제 처리 전에 **HTTP `403 Forbidden`**으로 거부됩니다.
+- **Smart-Agent 프록시 가드(`smartReportAuthGuard`)**: 유효한 클라이언트별 Bearer JWT 없이 `/v2/smart-reports*`, `/v2/smart-report-templates*`, `/v2/batch-configurations*`, `/v2/smart-batches*`, `/v2/smart-batch-presets*`(또는 `/api/...` / `/api/proxy` 대응 경로)로 요청을 보내면 x402 결제 처리 전에 <strong>HTTP `403 Forbidden`</strong>으로 거부됩니다.
 
 ```json
 {

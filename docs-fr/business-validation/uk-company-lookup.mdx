@@ -1,8 +1,8 @@
 ---
 id: business-validation-uk-company-lookup
-title: United Kingdom — Company Lookup
-description: Lookup and verify British corporations, directors, status, LEI, and public notices through the official corporate registry.
-slug: /business-validation/uk-company-lookup
+title: "United Kingdom — Company Lookup"
+sidebar_label: "🇬🇧 Royaume-Uni — Recherche d'entreprise"
+description: "Lookup and verify British corporations, directors, status, LEI, and public notices through the official corporate registry."
 hide_table_of_contents: true
 keywords:
   - v2/gb/company
@@ -13,6 +13,7 @@ keywords:
   - uk company lookup
   - uk corporate registry verification
   - british business validation
+slug: /business-validation/uk-company-lookup
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -132,7 +133,7 @@ Retrieve real-time legal status, 8-character company numbers, Legal Entity Ident
 
 ## API Reference
 
-### Notes
+### Remarques
 
 - **Company Number Normalization:** Standard English company numbers are 8 digits long with leading zeroes preserved (e.g., `00048839`). Scottish corporations begin with `SC`, Northern Irish companies with `NI`, and Limited Liability Partnerships with `OC`.
 - **Global LEI Integration:** When available, the response cross-references the 20-character ISO 17442 Legal Entity Identifier (`lei`) associated with the entity for financial reporting compliance under MiFID II and EMIR.

@@ -1,8 +1,8 @@
 ---
 id: vehicle-validation-colombia-runt-vehicle-soat-rtm
-title: SOAT and RTM Validation in RUNT
-description: Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance.
-slug: /vehicle-validation/colombia/runt-vehicle-soat-rtm
+title: "SOAT and RTM Validation in RUNT"
+sidebar_label: "RUNT - SOAT et RTM"
+description: "Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance."
 hide_table_of_contents: true
 keywords:
   - v2/co/runt/vehiculo
@@ -19,6 +19,7 @@ keywords:
   - /co/runt/vehiculo
   - runt/vehiculo
   - /runt/vehiculo
+slug: /vehicle-validation/colombia/runt-vehicle-soat-rtm
 ---
 
 import Head from '@docusaurus/Head';

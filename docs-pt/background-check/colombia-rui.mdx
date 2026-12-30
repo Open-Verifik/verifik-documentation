@@ -1,8 +1,8 @@
 ---
 id: colombia-rui
-title: Colombia — RUI Classification
-description: Query DNP Ventanilla Social Registro Universal de Ingresos (RUI) classification via GET /v2/co/rui.
-slug: /background-check/colombia-rui
+title: "Colombia — RUI Classification"
+sidebar_label: "🇨🇴 Colômbia — Classificação RUI"
+description: "Query DNP Ventanilla Social Registro Universal de Ingresos (RUI) classification via GET /v2/co/rui."
 hide_table_of_contents: true
 keywords:
   - v2/co/rui
@@ -21,6 +21,7 @@ keywords:
   - Registro Universal de Ingresos
   - Ventanilla Social
   - SISBEN
+slug: /background-check/colombia-rui
 ---
 
 import Head from '@docusaurus/Head';
@@ -143,7 +144,7 @@ This product replaces the retired SISBEN lookup (`GET /v2/co/sisben`). Use **`GE
 - **Person fields** — `nombre`, `sexo`, `edad` when present
 - Document identifiers (`documentType`, `documentNumber`) and a **signed** Verifik response
 
-## Notes
+## Notas
 
 - **Sandbox**: use document numbers **`10000001`–`10000010`** (and standard sandbox error fixtures) to exercise classification responses without calling the live source.
 - Treat responses as **sensitive personal data**; comply with Colombian privacy rules.

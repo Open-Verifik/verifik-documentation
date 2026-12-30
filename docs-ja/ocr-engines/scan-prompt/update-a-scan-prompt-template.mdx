@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-update-a-scan-prompt-template
-title: Update a Scan Prompt Template
-description: Update an existing scan prompt template
-slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
+title: "Update a Scan Prompt Template"
+sidebar_label: "Scan Prompt テンプレートの更新"
+description: "Update an existing scan prompt template"
 hide_table_of_contents: true
 keywords:
   - 'v2/ocr/scan-prompt/template/:id'
@@ -21,6 +21,7 @@ keywords:
   - '/scan-prompt/template/:id'
   - 'template/:id'
   - '/template/:id'
+slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -38,7 +39,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "System Templates Protected", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	pathParams={[
@@ -114,9 +115,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **Flexible Updates**: Update any template property as needed
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}

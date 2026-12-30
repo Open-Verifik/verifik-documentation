@@ -1,8 +1,7 @@
 ---
 id: document-liveness
-title: Document Liveness
-description: Real-time document presentation attack detection (PAD) and tampering analysis. Detect screen replays, printed copies, portrait substitutions, and digital edits in a single API call.
-slug: /resources/document-liveness
+title: "書類ライブネス"
+description: "Real-time document presentation attack detection (PAD) and tampering analysis. Detect screen replays, printed copies, portrait substitutions, and digital edits in a single API call."
 keywords:
   - document liveness
   - document presentation attack detection
@@ -13,6 +12,7 @@ keywords:
   - digital manipulation detection
   - ID fraud detection API
   - POST /v2/document-liveness
+slug: /resources/document-liveness
 ---
 
 import { Card } from '@site/src/components/Card';
@@ -27,7 +27,7 @@ import {
   Bot,
 } from 'lucide-react';
 
-# Document Liveness
+# 書類ライブネス
 
 **Document Liveness verifies that a submitted identity document image comes from a real, unaltered physical document** — not a photograph of a screen, a photocopy or printout, a physical card with a pasted portrait, or a digitally edited template.
 
@@ -38,7 +38,7 @@ In a single `POST /v2/document-liveness` request, you choose any combination of 
     <strong>Ready to run your first check?</strong>
     <span>Send a single base64 image or allowlisted URL to <code>POST /v2/document-liveness</code> — or discover the schema safely via Verifik MCP.</span>
   </div>
-  <a href="/resources/create-a-document-liveness">Create a check <span aria-hidden="true">→</span></a>
+  <a href="/verifik-ja/resources/create-a-document-liveness">Create a check <span aria-hidden="true">→</span></a>
 </div>
 
 ## What Document Liveness detects
@@ -78,9 +78,11 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       Registry Lookup]
 ```
 
-- Pair with **[SmartScan](/smart-scan)** for structured OCR extraction after authenticity passes.
-- Pair with **[Face Liveness](/biometrics/liveness)** and **[Face Comparison](/biometrics/compare-with-liveness)** to prove the person holding the ID matches the authentic document portrait.
-- Or run the entire journey out of the box with **[SmartEnroll](/smartenroll)**.
+- Pair with **[SmartScan](/verifik-ja/smart-scan)** for structured OCR extraction after authenticity passes, or re-run Document Liveness directly against any stored SmartScan record by passing `documentValidationId` in `POST /v2/document-liveness` (which links and updates `DocumentValidation.documentLiveness` and can emit standalone `document_liveness_completed` / `document_liveness_failed` webhooks).
+- Pair with **[Face Liveness](/verifik-ja/biometrics/liveness)** and **[Face Comparison](/verifik-ja/biometrics/compare-with-liveness)** to prove the person holding the ID matches the authentic document portrait.
+- Or run the entire journey out of the box with **[SmartEnroll](/verifik-ja/smartenroll)**. When `projectFlow.documents.documentLiveness.enabled` is turned on in SmartEnroll Step 2:
+  - Failing checks emit the **`onboarding_document_liveness_failed`** webhook (with the forensic summary) **before** returning HTTP `409 document_liveness_failed`.
+  - Passing checks attach the populated **`documentLiveness`** summary onto the `DocumentValidation` record and the `onboarding_document_validation_created` webhook payload.
 
 ## Deep-dive guides
 
@@ -91,7 +93,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       icon={<SlidersHorizontal />}
       title="Scoring, Calibrations & Forensic Analysis"
       description="Understand 0–1 liveness probabilities, SOFT/REGULAR/HARD thresholds, decisionConfidence, and opt-in forensicAnalysis reports."
-      link="/resources/document-liveness/scoring-and-forensics"
+      link="/verifik-ja/resources/document-liveness/scoring-and-forensics"
       cta="Read scoring guide"
     />
   </div>
@@ -101,7 +103,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       icon={<ShieldCheck />}
       title="Capture, Pricing, Sandbox & Reliability"
       description="Image requirements (8 MB cap), quality warnings, per-plan pricing ($0.04–$0.24 per document), Sandbox Mode, 25s fail-fast guarantees, and retention."
-      link="/resources/document-liveness/capture-pricing-and-reliability"
+      link="/verifik-ja/resources/document-liveness/capture-pricing-and-reliability"
       cta="Read operational guide"
     />
   </div>
@@ -109,7 +111,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
 
 ## API reference
 
-| Endpoint | Method | Purpose |
+| エンドポイント | Method | Purpose |
 | :--- | :--- | :--- |
 | `https://api.verifik.co/v2/document-liveness` | `POST` | Run Document Liveness across 1–4 enabled pipelines with optional forensic report |
 | `https://api.verifik.co/v2/document-liveness/{id}` | `GET` | Retrieve a single stored Document Liveness record (with presigned image URL if saved) |
@@ -123,7 +125,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       icon={<FileCode2 />}
       title="The Document Liveness Object"
       description="Complete field-by-field reference for scores, probabilities, calibrations, quality warnings, confidence, and forensicAnalysis."
-      link="/resources/the-document-liveness-object"
+      link="/verifik-ja/resources/the-document-liveness-object"
       cta="View object schema"
     />
   </div>
@@ -133,7 +135,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       icon={<Send />}
       title="Create a Validation"
       description="Run a live or sandbox liveness check with cURL, Node.js, Python, PHP, and Go examples plus full error codes."
-      link="/resources/create-a-document-liveness"
+      link="/verifik-ja/resources/create-a-document-liveness"
       cta="Create a validation"
     />
   </div>
@@ -146,7 +148,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       icon={<Search />}
       title="Retrieve a Validation"
       description="Fetch an individual validation by 24-character ID with tenant scoping and time-limited presigned image URLs."
-      link="/resources/retrieve-a-document-liveness"
+      link="/verifik-ja/resources/retrieve-a-document-liveness"
       cta="Retrieve a validation"
     />
   </div>
@@ -156,7 +158,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       icon={<List />}
       title="List All Validations"
       description="Query historical validations with pagination, status/verdict filters, and optional relationship population."
-      link="/resources/list-all-document-liveness"
+      link="/verifik-ja/resources/list-all-document-liveness"
       cta="List validations"
     />
   </div>
@@ -169,7 +171,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       icon={<Trash2 />}
       title="Delete a Validation"
       description="Permanently delete a record and automatically remove any saved document image from private storage."
-      link="/resources/delete-a-document-liveness"
+      link="/verifik-ja/resources/delete-a-document-liveness"
       cta="Delete a validation"
     />
   </div>
@@ -179,7 +181,7 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       icon={<Bot />}
       title="Use with Verifik MCP"
       description="Inspect document-liveness inputs and your account-specific plan pricing safely via verifik_get_feature before calling."
-      link="/ai/mcp"
+      link="/verifik-ja/ai/mcp"
       cta="Connect MCP"
     />
   </div>

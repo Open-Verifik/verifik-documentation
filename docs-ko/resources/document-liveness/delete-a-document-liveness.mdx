@@ -1,12 +1,13 @@
 ---
 id: delete-a-document-liveness
-title: Delete a Document Liveness Validation
-description: Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
-slug: /resources/delete-a-document-liveness
+title: "Delete a Document Liveness Validation"
+sidebar_label: "문서 라이브니스 검증 삭제"
+description: "Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage."
 hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-liveness/{id}
   - delete document liveness
+slug: /resources/delete-a-document-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -18,74 +19,68 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
 	title="Delete a Document Liveness Validation"
-	summary="Permanently deletes a Document Liveness record owned by your authenticated client. If the validation was created with saveImage: true, Verifik also removes the stored document image object from private storage."
+	summary="Permanently deletes a Document Liveness record owned by your authenticated client. If created with saveImage: true, Verifik also removes the stored document image object from private storage."
+	badges={[
+		{ label: "Permanent irreversible purge", tone: "warning" },
+		{ label: "Removes stored image & metadata", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT with delete permission." },
 	]}
 	pathParams={[
 		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return 400:invalid_id."
-		}
+			name: "id",
+			type: "string",
+			required: true,
+			example: "69001b0d3440483cbaae2d68",
+			description: "24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return `400:invalid_id`.",
+		},
 	]}
-	sampleParams={{"id":"69001b0d3440483cbaae2d68"}}
+	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200 OK",
-			"body": {
-				"data": {
-					"_id": "69001b0d3440483cbaae2d68",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": true,
-					"isLive": true,
-					"aggregatedScore": 0.7764,
-					"createdAt": "2026-12-08T17:30:00.000Z",
-					"updatedAt": "2026-12-08T17:30:00.000Z"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Deleted Document Liveness record confirmation.",
+			body: {
+				data: {
+					_id: "69001b0d3440483cbaae2d68",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: true,
+					isLive: true,
+					aggregatedScore: 0.7764,
+					createdAt: "2026-12-08T17:30:00.000Z",
+					updatedAt: "2026-12-08T17:30:00.000Z",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400 Invalid ID",
-			"body": {
-				"code": "BadRequest",
-				"message": "invalid_id"
-			}
+			status: 400,
+			id: "400-invalid",
+			label: "400 Invalid ID",
+			description: "Malformed ObjectId parameter.",
+			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
-			"status": 403,
-			"id": "403-2",
-			"label": "403 Forbidden",
-			"body": {
-				"code": "Forbidden",
-				"message": "forbidden"
-			}
+			status: 403,
+			id: "403-forbidden",
+			label: "403 Forbidden",
+			description: "Staff/token lacks delete permission.",
+			body: { code: "Forbidden", message: "forbidden" },
 		},
 		{
-			"status": 404,
-			"id": "404-3",
-			"label": "404 Not Found",
-			"body": {
-				"code": "NotFound",
-				"message": "The endpoint does not contain the data requested"
-			}
-		}
+			status: 404,
+			id: "404-not-found",
+			label: "404 Not Found",
+			description: "Record not found or owned by another tenant.",
+			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
+		},
+	]}
+	aiNotes={[
+		"Destructive operation: confirm explicit user intent before executing DELETE /v2/document-liveness/{id}.",
+		"Document Liveness records are immutable forensic evaluations (no PUT endpoint exists).",
 	]}
 />
 
@@ -96,12 +91,13 @@ Deletion is irreversible and immediately removes both the validation record and 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (24-hex ObjectId, required)
 
 </details>

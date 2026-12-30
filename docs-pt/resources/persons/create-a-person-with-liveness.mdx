@@ -1,0 +1,97 @@
+---
+id: create-a-person-with-liveness
+title: "Criar uma pessoa com prova de vida"
+description: "Cadastre uma pessoa com prova de vida, busca facial de duplicados e união opcional com uma correspondência existente."
+slug: /resources/create-a-person-with-liveness
+hide_table_of_contents: true
+keywords:
+  - v2/face-recognition/persons/search-live-face
+  - POST /v2/face-recognition/persons/search-live-face
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Criar uma pessoa com prova de vida
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/search-live-face"
+	title="Criar uma pessoa com prova de vida e deduplicação"
+	summary="Cadastre uma pessoa em uma única chamada atômica que combina prova de vida facial passiva, deduplicação por similaridade 1:N em uma coleção e a criação da pessoa."
+	badges={[
+		{ label: "Prova de vida + deduplicação 1:N + cadastro", tone: "info" },
+		{ label: "Proteção contra duplicados (409)", tone: "success" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	bodyParams={[
+		{ name: "name", type: "string", required: true, example: "Jane Doe", description: "Nome completo (os dígitos são removidos no servidor)." },
+		{ name: "images", type: "string[]", required: true, description: "Imagens do rosto em base64 puro (sem o prefixo de URL `data:`)." },
+		{ name: "gender", type: "string", required: true, enum: ["M", "F"], example: "F", description: "Código de gênero (`M` ou `F`)." },
+		{ name: "date_of_birth", type: "string", required: true, example: "1990-01-15", description: "Data de nascimento (`YYYY-MM-DD`)." },
+		{ name: "collection_id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "`_id` único da coleção em que a pessoa será cadastrada e os duplicados serão buscados." },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Pontuação mínima da prova de vida (`0.5`–`1.0`)." },
+		{ name: "min_score", type: "number", required: true, example: 0.8, description: "Pontuação mínima de correspondência facial para a busca interna de duplicados (`0.5`–`1.0`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Modo do motor de busca (`FAST` ou `ACCURATE`)." },
+		{ name: "nationality", type: "string", required: false, example: "CO", description: "Nacionalidade opcional." },
+	]}
+	sampleBody={{
+		name: "Jane Doe",
+		gender: "F",
+		date_of_birth: "1990-01-15",
+		nationality: "CO",
+		collection_id: "65b9592267cc4f096dbe743d",
+		liveness_min_score: 0.65,
+		min_score: 0.8,
+		search_mode: "FAST",
+		images: ["<base64>", "<base64>"],
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Prova de vida aprovada, nenhum duplicado encontrado, pessoa cadastrada.",
+			body: {
+				id: "PL8A2",
+				data: {
+					_id: "65175da13e81e4fabc12345",
+					name: "Jane Doe",
+					gender: "F",
+					date_of_birth: "1990-01-15T00:00:00.000Z",
+					collections: ["65b9592267cc4f096dbe743d"],
+					deleted: false,
+					createdAt: "2024-01-30T20:16:34.841Z",
+					updatedAt: "2024-01-30T20:16:34.841Z",
+				},
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 409, id: "409-dup", label: "409 Duplicate / Liveness", body: { message: "409:duplicated_person", code: "ERROR" } },
+		{ status: 412, id: "412", label: "412 Base64 Required", body: { message: "only_images_in_base64", code: "ERROR" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+	]}
+/>
+
+## Notas
+
+- A rota é `POST /v2/face-recognition/persons/search-live-face` (não `/persons/liveness`).
+- `collection_id` é um único `_id` de coleção (não um array `collections`).
+- `liveness_min_score` e `min_score` devem estar entre `0.5` e `1`; `search_mode` deve ser `FAST` ou `ACCURATE`.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/persons/search-live-face
+```
+
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corpo obrigatório: `name`, `images`, `gender`, `date_of_birth`, `collection_id`, `liveness_min_score`, `min_score`, `search_mode`.
+
+</details>

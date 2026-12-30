@@ -1,6 +1,7 @@
 ---
 id: angular
 title: Angular SDK (@verifik/access-angular)
+sidebar_label: "SDK Angular (@verifik/access-angular)"
 description: Provedor standalone Angular 17+, VERIFIK_ACCESS_CONFIG, VerifikAccessService baseado em Signals, guards funcionais de rota e verifikAuthInterceptor restrito por origem
 slug: /access/sdks/angular
 ---

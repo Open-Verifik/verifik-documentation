@@ -1,8 +1,8 @@
 ---
 id: world-bank
-title: World Bank Debarred Firms & Individuals
-description: Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices.
-slug: /background-check/international/world-bank
+title: "World Bank Debarred Firms & Individuals"
+sidebar_label: "🌐 세계은행 자격 정지 목록"
+description: "Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices."
 hide_table_of_contents: true
 keywords:
   - v2/world-bank
@@ -10,6 +10,7 @@ keywords:
   - world bank debarred firms
   - inhabilitados banco mundial
   - multilateral cross-debarment
+slug: /background-check/international/world-bank
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -142,7 +143,7 @@ Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multil
 
 ## Sandbox Probes
 
-| Subject Query | Endpoint | Expected Result |
+| Subject Query | 엔드포인트 | Expected Result |
 | :--- | :--- | :--- |
 | Odd Document `10000001` | `/v2/world-bank` | Debarred record found (`foundInWorldBank: true`). |
 | Even Document `10000002` | `/v2/world-bank` | Clean record (`foundInWorldBank: false`). |
@@ -150,7 +151,7 @@ Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multil
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/world-bank

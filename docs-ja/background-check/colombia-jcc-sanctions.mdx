@@ -1,8 +1,8 @@
 ---
 id: colombia-jcc-sanctions
-title: Colombia — Junta Central de Contadores (JCC) Sanctions
-description: Verify disciplinary sanctions, suspensions, and license cancellations of Colombian public accountants and auditing firms via the official JCC registry.
-slug: /background-check/colombia-jcc-sanctions
+title: "Colombia — Junta Central de Contadores (JCC) Sanctions"
+sidebar_label: "🇨🇴 コロンビア — 懲戒処分 (JCC)"
+description: "Verify disciplinary sanctions, suspensions, and license cancellations of Colombian public accountants and auditing firms via the official JCC registry."
 hide_table_of_contents: true
 keywords:
   - v2/co/jcc
@@ -12,6 +12,7 @@ keywords:
   - junta central de contadores
   - antecedentes contadores colombia
   - sanciones jcc
+slug: /background-check/colombia-jcc-sanctions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -146,7 +147,7 @@ Verifik provides direct integration with the official registry to verify whether
 
 Use these deterministic test identifiers in sandbox environments:
 
-| Document Number | Type | Expected Result |
+| Document Number | 型 | Expected Result |
 | :--- | :--- | :--- |
 | `14322443` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, active suspension resolution `T-018-2026`). |
 | `75086330` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, 3-month suspension). |
@@ -155,7 +156,7 @@ Use these deterministic test identifiers in sandbox environments:
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/jcc

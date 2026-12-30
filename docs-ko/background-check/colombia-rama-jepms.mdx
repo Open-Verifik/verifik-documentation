@@ -1,8 +1,8 @@
 ---
 id: colombia-rama-jepms
-title: Colombia — Sentence Execution Courts (JEPMS)
-description: Query penal execution dockets, sentence compliance, custodial status (PPL), and parole orders across 25 Colombian JEPMS judicial districts.
-slug: /background-check/colombia-rama-jepms
+title: "Colombia — Sentence Execution Courts (JEPMS)"
+sidebar_label: "🇨🇴 콜롬비아 — 형 집행 법원 (JEPMS)"
+description: "Query penal execution dockets, sentence compliance, custodial status (PPL), and parole orders across 25 Colombian JEPMS judicial districts."
 hide_table_of_contents: true
 keywords:
   - v2/co/rama/jepms
@@ -13,6 +13,7 @@ keywords:
   - jepms rama judicial
   - antecedentes penales rama judicial
   - consulta reclusos ppl colombia
+slug: /background-check/colombia-rama-jepms
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -173,7 +174,7 @@ The API connects directly to the official judicial information system across **2
 
 Test deterministic execution scenarios in sandbox environments:
 
-| Identifier | Type | City | Expected Behavior |
+| Identifier | 유형 | City | Expected Behavior |
 | :--- | :--- | :--- | :--- |
 | `75086330` | `CC` | `bogota` | Active penal execution docket (`hasRecords: true`, `pplStatus: "EN_LIBERTAD_CONDICIONAL"`). |
 | `10254228` | `CC` | `medellin` | Historical docket with completed/extinguished penalty (`pplStatus: "EXTINGUIDA"`). |
@@ -182,7 +183,7 @@ Test deterministic execution scenarios in sandbox environments:
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/co/rama/jepms

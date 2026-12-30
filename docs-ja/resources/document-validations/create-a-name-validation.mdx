@@ -1,9 +1,13 @@
 ---
 id: create-a-name-validation
-title: Create a Name Validation
-description: Perform name validation by comparing names extracted from documents with official government records
-slug: /resources/create-a-name-validation
+title: "Create a Name Validation"
+sidebar_label: "氏名検証の作成"
+description: "Perform name validation by comparing names extracted from documents with official government records"
 hide_table_of_contents: true
+keywords:
+  - PUT /v2/document-validations/{id}/validate
+  - name validation
+slug: /resources/create-a-name-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -15,110 +19,73 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}/validate"
 	title="Create a Name Validation"
-	summary="This endpoint performs name validation by comparing the names extracted from a user's document with official government records. It validates that the user's provided names match their official identity records through government API integrations."
+	summary="Compare the names extracted from a Document Validation against official government registry records (Colombia CC/DRCC, Panama CCPA, Chile CL) and return per-field match confidence scores."
+	badges={[
+		{ label: "Official Government Cross-Check", tone: "success" },
+		{ label: "Requires completed signUpForm + document", tone: "warning" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": "Request payload format."
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": "Your Verifik JWT Bearer token."
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	pathParams={[
-		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "Unique id path parameter."
-		}
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation record to cross-check." },
 	]}
-	sampleParams={{"id":"document_validation_123456789"}}
-	sampleQuery={{"force":false}}
+	queryParams={[
+		{ name: "force", type: "boolean", required: false, default: false, example: false, description: "Force re-validation even if already validated." },
+	]}
+	sampleParams={{ id: "document_validation_123456789" }}
+	sampleQuery={{ force: "false" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"success": true,
-				"data": {
-					"_id": "document_validation_123456789",
-					"status": "ACTIVE",
-					"nameValidation": {
-						"firstName": {
-							"provided": "John",
-							"official": "John",
-							"match": true,
-							"confidence": 0.95
-						},
-						"lastName": {
-							"provided": "Doe",
-							"official": "Doe",
-							"match": true,
-							"confidence": 0.95
-						},
-						"overallMatch": true,
-						"validationDate": "2024-01-15T10:32:00Z"
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Official name comparison result and confidence scores.",
+			body: {
+				success: true,
+				data: {
+					_id: "document_validation_123456789",
+					status: "ACTIVE",
+					nameValidation: {
+						firstName: { provided: "John", official: "John", match: true, confidence: 0.95 },
+						lastName: { provided: "Doe", official: "Doe", match: true, confidence: 0.95 },
+						overallMatch: true,
+						validationDate: "2024-01-15T10:32:00Z",
 					},
-					"updatedAt": "2024-01-15T10:32:00Z"
+					updatedAt: "2024-01-15T10:32:00Z",
 				},
-				"signature": {
-					"dateTime": "April 11, 2023 12:25 PM",
-					"message": "Certified by Verifik.co"
-				}
-			}
+				signature: { dateTime: "April 11, 2023 12:25 PM", message: "Certified by Verifik.co" },
+			},
 		},
-		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400",
-			"body": {
-				"error": "Name validation not supported for this document type",
-				"message": "UNSUPPORTED_DOCUMENT_TYPE"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-2",
-			"label": "409",
-			"body": {
-				"error": "Prerequisites not met",
-				"message": "MISSING_PREREQUISITES"
-			}
-		}
+		{ status: 400, id: "400", label: "400 Unsupported Type", body: { error: "Name validation not supported for this document type", message: "UNSUPPORTED_DOCUMENT_TYPE" } },
+		{ status: 409, id: "409", label: "409 Prerequisites", body: { error: "Prerequisites not met", message: "MISSING_PREREQUISITES" } },
 	]}
 />
 
-### Supported Regions and Document Types
+## Supported Regions & Document Types
 
-Name validation is currently supported for the following regions and document types:
-
-| Region       | Document Type | Description                  |
+| Region       | Document Type | 説明                  |
 | ------------ | ------------- | ---------------------------- |
 | **Panama**   | `CCPA`        | Panama National ID Card      |
 | **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Diplomatic ID Card |
+| **Colombia** | `DRCC`        | Colombian Driver's License   |
 | **Chile**    | `CL`          | Chilean National ID Card     |
 
-:::info
-**Note**: Support for additional regions and document types may be available. Contact your account manager for the most up-to-date list of supported countries and document types.
+:::warning Prerequisites & Billing
+Users must complete both the `signUpForm` step and the `document` step before name validation can run. Name validations incur a per-validation fee based on your SmartEnroll plan.
 :::
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Path params: `id`
+- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Path params: `id` (required). Optional query: `force` (boolean).
 
 </details>

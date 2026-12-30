@@ -118,7 +118,7 @@ export const structuredData = {
 	]}
 />
 
-Verifik는 **RUES**(*Registro Único Empresarial y Social*)에서 **`NIT`**와 **등록 구분(category)**에 따라 구분별 **정규화된 기본 레코드**(상업 등기, RUP 제안자, 관광, 비영리 등)를 반환합니다. 이는 **경량** **`/v3/co/rues`** 연동입니다. 대표자·경제 활동·사업장 등 **전체** 정보가 필요하면 **`/v3/co/rues-complete`**를 사용하세요.
+Verifik는 **RUES**(*Registro Único Empresarial y Social*)에서 <strong>`NIT`</strong>와 <strong>등록 구분(category)</strong>에 따라 구분별 **정규화된 기본 레코드**(상업 등기, RUP 제안자, 관광, 비영리 등)를 반환합니다. 이는 **경량** **`/v3/co/rues`** 연동입니다. 대표자·경제 활동·사업장 등 **전체** 정보가 필요하면 <strong>`/v3/co/rues-complete`</strong>를 사용하세요.
 
 ## 어떤 엔드포인트를 사용해야 하나요?
 
@@ -153,10 +153,10 @@ Verifik는 **RUES**(*Registro Único Empresarial y Social*)에서 **`NIT`**와 *
 
 ### 참고
 
-- **`category`**는 생략 가능(**기본값 `RM`**). **Registro Mercantil**이 아닌 구분을 조회할 때는 명시적으로 지정하세요.
+- <strong>`category`</strong>는 생략 가능(**기본값 `RM`**). **Registro Mercantil**이 아닌 구분을 조회할 때는 명시적으로 지정하세요.
 - 본 엔드포인트는 **요약**을 반환하며 전체 RUES 파일이 아닙니다. 대표자·활동·사업장은 **`GET /v3/co/rues-complete`**([RUES 전체 (v3)](/verifik-ko/business-validation/rues-complete-v3))를 사용하세요.
-- 검증에서 허용되는 일부 구분 코드는 모듈 내부 **레거시** 경로를 따를 수 있습니다. 결과가 예상과 다르면 **`RM`** 또는 **`rues-complete`**를 시도하세요.
-- 구 연동용 **`/v2/co/rues`**도 존재합니다. 신규 개발에는 **v3**를 권장합니다.
+- 검증에서 허용되는 일부 구분 코드는 모듈 내부 **레거시** 경로를 따를 수 있습니다. 결과가 예상과 다르면 **`RM`** 또는 <strong>`rues-complete`</strong>를 시도하세요.
+- 구 연동용 <strong>`/v2/co/rues`</strong>도 존재합니다. 신규 개발에는 **v3**를 권장합니다.
 - RUES 가용성 및 captcha/속도 제한으로 **404** / **409** / **5xx**가 발생할 수 있습니다.
 
 <details>

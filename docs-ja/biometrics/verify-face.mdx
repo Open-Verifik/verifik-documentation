@@ -1,12 +1,13 @@
 ---
 id: verify-face
-title: 'Verify Face (1:1 vs enrolled person)'
-description: Match probe face images against a specific enrolled person by ID
-slug: /biometrics/verify-face
+title: "Verify Face (1:1 vs enrolled person)"
+sidebar_label: "顔の確認 (登録済みの人物と 1:1)"
+description: "Match probe face images against a specific enrolled person by ID"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/verify
   - POST /v2/face-recognition/verify
+slug: /biometrics/verify-face
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -24,7 +25,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "Optional Collection Scope", tone: "success" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
 	]}
 	bodyParams={[
@@ -67,15 +68,15 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 注意事項
 
 - Unlike [Face Search (1:N)](/verifik-ja/biometrics/search), use this when you already know which enrolled person `id` to test against.
 - For comparing two arbitrary image sets without an enrolled `id`, use [Face Comparison](/verifik-ja/biometrics/compare).
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/verify

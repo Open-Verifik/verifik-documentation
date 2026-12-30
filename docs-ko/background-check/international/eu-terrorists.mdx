@@ -1,8 +1,8 @@
 ---
 id: eu-terrorists
-title: EU Terrorists Sanctions (CP931)
-description: Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism.
-slug: /background-check/international/eu-terrorists
+title: "EU Terrorists Sanctions (CP931)"
+sidebar_label: "🇪🇺 EU 테러리스트 (CP931)"
+description: "Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism."
 hide_table_of_contents: true
 keywords:
   - v2/eu-terrorists
@@ -10,6 +10,7 @@ keywords:
   - eu terrorists
   - common position 2001/931/cfsp
   - terroristas union europea
+slug: /background-check/international/eu-terrorists
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -144,7 +145,7 @@ The **EU Common Position 2001/931/CFSP** and Council Regulation (EC) No 2580/200
 
 ## Sandbox Probes
 
-| Subject Query | Endpoint | Expected Result |
+| Subject Query | 엔드포인트 | Expected Result |
 | :--- | :--- | :--- |
 | Odd Document `10000001` | `/v2/eu-terrorists` | Designation found (`foundInEUTerrorists: true`). |
 | Even Document `10000002` | `/v2/eu-terrorists` | Clean record (`foundInEUTerrorists: false`). |
@@ -152,7 +153,7 @@ The **EU Common Position 2001/931/CFSP** and Council Regulation (EC) No 2580/200
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/eu-terrorists

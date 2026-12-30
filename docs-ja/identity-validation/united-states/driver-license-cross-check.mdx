@@ -1,8 +1,8 @@
 ---
 id: identity-validation-usa-driver-license-cross-check
-title: United States — Driver License Barcode Cross-Check
-description: Authenticate US driver licenses by cross-checking decoded AAMVA PDF417 barcode data against front card OCR or user-declared identity attributes.
-slug: /identity-validation/united-states/driver-license-cross-check
+title: "United States — Driver License Barcode Cross-Check"
+sidebar_label: "🇺🇸 アメリカ合衆国 — 運転免許証バーコードの照合"
+description: "Authenticate US driver licenses by cross-checking decoded AAMVA PDF417 barcode data against front card OCR or user-declared identity attributes."
 hide_table_of_contents: true
 keywords:
   - v2/usa/driver-license/cross-check
@@ -13,6 +13,7 @@ keywords:
   - driver license cross check
   - aamva fraud detection
   - identity tampering check
+slug: /identity-validation/united-states/driver-license-cross-check
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -216,7 +217,7 @@ In identity fraud schemes, bad actors frequently alter visual front-side text or
 
 ## API Reference
 
-### Notes
+### 注意事項
 
 - **Fraud & Tampering Defense:** Attackers often alter front card details (such as names or birth years to bypass age restrictions) using photo editing software without re-encoding the complex 2D barcode on the reverse side. Cross-checking catches 100% of these front-only alterations.
 - **Verdict Classifications:** The `verdict` property evaluates to `"confirmed"` when all critical fields meet high-confidence thresholds, `"discrepancy"` when one or more key fields diverge, or `"invalid_barcode"` if the reverse barcode payload is malformed or unreadable.
@@ -238,7 +239,7 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/usa/driver-license/cross-check

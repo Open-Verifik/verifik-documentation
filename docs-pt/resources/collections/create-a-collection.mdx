@@ -1,22 +1,15 @@
 ---
 id: create-a-collection
-title: Create a Collection
-description: Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
-slug: /resources/create-a-collection
+title: "Create a Collection"
+sidebar_label: "Criar uma coleção"
+description: "Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services."
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/collections
   - /v2/face-recognition/collections
-  - v2 face-recognition collections
-  - api/face-recognition/collections
-  - /api/face-recognition/collections
-  - api face-recognition collections
-  - api.verifik.co/v2/face-recognition/collections
-  - 'https://api.verifik.co/v2/face-recognition/collections'
-  - GET v2/face-recognition/collections
-  - GET /v2/face-recognition/collections
+  - POST /v2/face-recognition/collections
   - face-recognition/collections
-  - /face-recognition/collections
+slug: /resources/create-a-collection
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -28,90 +21,47 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections"
 	title="Create a Collection"
-	summary="Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services."
+	summary="Create a new face recognition collection to organize enrolled persons for 1:N biometric searches, deduplication, and liveness verification workflows."
+	badges={[
+		{ label: "Face Recognition Namespace", tone: "info" },
+		{ label: "Client-scoped", tone: "success" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{
-			"name": "name",
-			"type": "string",
-			"required": true,
-			"description": "Display name for the collection",
-			"example": "Test Example"
-		},
-		{
-			"name": "description",
-			"type": "string",
-			"required": false,
-			"description": "Optional description",
-			"example": "Example on how to create a collection"
-		}
+		{ name: "name", type: "string", required: true, example: "Test Example", description: "Display name for the collection." },
+		{ name: "description", type: "string", required: false, example: "Example on how to create a collection", description: "Optional human-readable description." },
 	]}
-	sampleBody={{
-		"name": "Test Example",
-		"description": "Example on how to create a collection"
-	}}
+	sampleBody={{ name: "Test Example", description: "Example on how to create a collection" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"data": {
-					"__v": 0,
-					"_id": "65175da13e81e4fabc12345",
-					"code": "dac2c81b-96a6-4f19-ab54-d1a72d55b64b",
-					"name": "Test Example",
-					"client": "65175da13e81e4fabc12345",
-					"deleted": false,
-					"createdAt": "2023-09-29T23:28:33.894Z",
-					"updatedAt": "2023-09-29T23:28:33.894Z",
-					"description": "Example on how to create a collection"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Newly created face recognition collection.",
+			body: {
+				data: {
+					__v: 0,
+					_id: "65175da13e81e4fabc12345",
+					code: "dac2c81b-96a6-4f19-ab54-d1a72d55b64b",
+					name: "Test Example",
+					client: "65175da13e81e4fabc12345",
+					deleted: false,
+					createdAt: "2023-09-29T23:28:33.894Z",
+					updatedAt: "2023-09-29T23:28:33.894Z",
+					description: "Example on how to create a collection",
+				},
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Access forbidden",
-				"code": "Forbidden"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-2",
-			"label": "409",
-			"body": {
-				"message": "Validation message from server",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 400,
-			"id": "400-3",
-			"label": "400",
-			"body": {
-				"error": "Invalid request"
-			}
-		}
+		{ status: 403, id: "403", label: "401 / 403", body: { message: "Access forbidden", code: "Forbidden" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: "Validation message from server", code: "MissingParameter" } },
+		{ status: 400, id: "400", label: "400 Bad Request", body: { error: "Invalid request" } },
 	]}
 />
 
-### Notes
+## Notas
 
 - **Authentication**: Send a valid bearer token; the new collection is associated with your client.
 - **Name**: `name` is required; `description` is optional but recommended for organization.
@@ -126,6 +76,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/collections
 ```
 
-- Body params: `name`, `description`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Body: `name` (required), `description` (optional).
 
 </details>

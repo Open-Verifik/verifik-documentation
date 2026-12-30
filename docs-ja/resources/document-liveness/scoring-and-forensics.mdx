@@ -1,8 +1,8 @@
 ---
 id: scoring-and-forensics
-title: Scoring, Calibrations & Forensic Analysis
-description: Deep dive into Document Liveness probabilities, SOFT/REGULAR/HARD thresholds, aggregatedScore, decisionConfidence, and opt-in AI forensicAnalysis reports.
-slug: /resources/document-liveness/scoring-and-forensics
+title: "Scoring, Calibrations & Forensic Analysis"
+sidebar_label: "スコア、キャリブレーション、フォレンジック分析"
+description: "Deep dive into Document Liveness probabilities, SOFT/REGULAR/HARD thresholds, aggregatedScore, decisionConfidence, and opt-in AI forensicAnalysis reports."
 keywords:
   - document liveness scoring
   - SOFT REGULAR HARD calibration
@@ -10,6 +10,7 @@ keywords:
   - decisionConfidence
   - forensicAnalysis
   - includeForensicReport
+slug: /resources/document-liveness/scoring-and-forensics
 ---
 
 # Scoring, Calibrations & Forensic Analysis
@@ -141,7 +142,7 @@ Set `"includeForensicReport": true` to attach a structured, reviewer-ready **`fo
 
 ### Forensic report fields
 
-| Field | Type | Description |
+| フィールド | 型 | 説明 |
 | :--- | :--- | :--- |
 | `summary` | `string` | Concise forensic narrative summarizing the visual evidence (never repeats sensitive PII from the card) |
 | `suspiciousRegions` | `Array<{ region, finding, severity }>` | Specific document areas exhibiting anomalies, each tagged `LOW`, `MEDIUM`, or `HIGH` |
@@ -160,6 +161,6 @@ Set `"includeForensicReport": true` to attach a structured, reviewer-ready **`fo
 
 ## Next steps
 
-- Review [Capture Guidelines, Pricing, Sandbox & Reliability](/resources/document-liveness/capture-pricing-and-reliability) before going live.
-- Inspect the complete field reference in [The Document Liveness Object](/resources/the-document-liveness-object).
-- Send a test request via [Create a Document Liveness Validation](/resources/create-a-document-liveness).
+- Review [Capture Guidelines, Pricing, Sandbox & Reliability](/verifik-ja/resources/document-liveness/capture-pricing-and-reliability) before going live.
+- Inspect the complete field reference in [The Document Liveness Object](/verifik-ja/resources/the-document-liveness-object).
+- Send a test request via [Create a Document Liveness Validation](/verifik-ja/resources/create-a-document-liveness).

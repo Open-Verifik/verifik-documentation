@@ -1,0 +1,104 @@
+---
+id: resources-document-validations-create-an-app-registration-document-validation
+title: "Criar uma validação de documento para um cadastro de aplicativo"
+description: "Crie uma validação de documento para um cadastro de aplicativo e verifique documentos de identidade"
+slug: /resources/document-validations/create-an-app-registration-document-validation
+hide_table_of_contents: true
+keywords:
+  - v2/document-validations/app-registration
+  - POST /v2/document-validations/app-registration
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Criar uma validação de documento para um cadastro de aplicativo
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/document-validations/app-registration"
+	title="Criar uma validação de documento para um cadastro de aplicativo"
+	summary="Envie imagens da frente e/ou do verso do documento para uma sessão ativa de cadastro do SmartEnroll. Executa a extração OCR, aplica a verificação cruzada do código de barras PDF417 colombiano quando ativada no projeto e vincula a validação à pessoa cadastrada."
+	badges={[
+		{ label: "Requer JWT do cadastro de aplicativo", tone: "warning" },
+		{ label: "Código de barras colombiano automático (fluxo do projeto)", tone: "info" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
+		{ name: "Authorization", value: "Bearer <app_registration_token>", required: true, description: "Token JWT retornado por `POST /v2/app-registrations`." },
+	]}
+	bodyParams={[
+		{ name: "image", type: "string", required: "conditional", example: "base64_encoded_document_image", description: "Imagem da frente do documento em Base64. É obrigatório enviar `image` ou `backImage`." },
+		{ name: "backImage", type: "string", required: "conditional", example: "base64_encoded_back_image", description: "Imagem do verso do documento em Base64. É obrigatório enviar `image` ou `backImage`." },
+		{ name: "force", type: "boolean", required: false, default: false, example: true, description: "Substitui uma tentativa anterior de validação de documento no mesmo cadastro de aplicativo." },
+		{ name: "barcodeReadAttempts", type: "integer", required: false, description: "Número opcional de novas tentativas de leitura do código de barras (`1`–`20`) quando a validação do código de barras colombiano está ativa no projeto." },
+	]}
+	paramFootnote="É preciso enviar pelo menos um: `image` ou `backImage`."
+	sampleBody={{
+		image: "base64_encoded_document_image",
+		backImage: "base64_encoded_back_image",
+		force: true,
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Validação de documento criada e vinculada ao cadastro de aplicativo.",
+			body: {
+				data: {
+					documentValidation: {
+						_id: "507f1f77bcf86cd799439011",
+						appRegistration: "507f1f77bcf86cd799439012",
+						client: "507f1f77bcf86cd799439013",
+						project: "507f1f77bcf86cd799439014",
+						projectFlow: "507f1f77bcf86cd799439015",
+						documentType: "Passport",
+						documentCategory: "ID",
+						status: "ASSESSING",
+						validationMethod: "OCR",
+						inputMethod: "FILE_UPLOAD",
+						imageValidated: false,
+						namesMatch: false,
+						type: "validation",
+						createdAt: "2025-01-01T00:00:00.000Z",
+						updatedAt: "2025-01-01T00:00:00.000Z",
+					},
+				},
+			},
+		},
+		{ status: 409, id: "409-exists", label: "409 Already Exists", body: { code: "already_exists", message: "409:already_exists" } },
+		{ status: 422, id: "422-missing", label: "422 Missing Image", body: { code: "MissingParameter", message: "Either image or backImage must be provided" } },
+		{ status: 404, id: "404-reg", label: "404 Not Found", body: { code: "appRegistration_not_found", message: "404:appRegistration_not_found" } },
+	]}
+/>
+
+:::warning Token do cadastro de aplicativo obrigatório
+Autentique este endpoint com o `token` JWT retornado ao criar um [cadastro de aplicativo](/verifik-pt/resources/app-registrations/create-an-app-registration).
+:::
+
+## Código de barras da cédula colombiana {#colombian-cedula-barcode}
+
+Quando o **projeto** do SmartEnroll (ou o fluxo do projeto) tem **`colombianBarcodeValidation`** ativo, enviar **`backImage`** em uma captura de **CC** colombiana inicia a leitura do código de barras PDF417 e a verificação cruzada com os dados do OCR e do cadastro. Os resultados aparecem na validação de documento (por exemplo, dentro da extração OCR como **`barcodeValidation`**) com os mesmos vereditos de [Colômbia: código de barras da cédula](/verifik-pt/identity-validation/colombia/colombian-cedula-barcode): `confirmed`, `mismatch` ou `unreadable`.
+
+Não é preciso enviar um indicador separado neste endpoint: a configuração do projeto define se a etapa do código de barras é executada. Para acesso direto à API fora do cadastro hospedado, use `POST /v2/co/cedula/barcode` ou ative **`colombianBarcodeValidation`** no [Scan Agent](/verifik-pt/ocr-engines/scan-agent).
+
+## Notas
+
+- **Pelo menos uma imagem obrigatória**: envie `image`, `backImage` ou ambas.
+- **Cobrança de créditos**: os créditos são cobrados automaticamente do seu plano SmartEnroll.
+- **Indicador force**: defina `force: true` para substituir uma tentativa existente de validação de documento no mesmo cadastro de aplicativo.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/document-validations/app-registration
+```
+
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <app_registration_token>`
+- Parâmetros do corpo: `image` (condicional), `backImage` (condicional), `force` (booleano), `barcodeReadAttempts` (1–20).
+
+</details>

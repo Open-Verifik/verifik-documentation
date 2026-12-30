@@ -1,8 +1,8 @@
 ---
 id: sec-sanctions
-title: U.S. SEC Sanctions & Enforcement
-description: Screen individuals and entities against U.S. Securities and Exchange Commission enforcement actions, trading suspensions, and the PAUSE alert list.
-slug: /background-check/international/sec-sanctions
+title: "U.S. SEC Sanctions & Enforcement"
+sidebar_label: "🌐 SEC 制裁と執行"
+description: "Screen individuals and entities against U.S. Securities and Exchange Commission enforcement actions, trading suspensions, and the PAUSE alert list."
 hide_table_of_contents: true
 keywords:
   - v2/sec
@@ -12,6 +12,7 @@ keywords:
   - sec sanctions
   - sec pause list
   - securities enforcement
+slug: /background-check/international/sec-sanctions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
@@ -146,7 +147,7 @@ The SEC enforcement registry tracks civil injunctive actions, administrative pro
 
 ## Sandbox Probes
 
-| Subject Query | Endpoint | Expected Result |
+| Subject Query | エンドポイント | Expected Result |
 | :--- | :--- | :--- |
 | Odd Document `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
 | Even Document `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
@@ -154,7 +155,7 @@ The SEC enforcement registry tracks civil injunctive actions, administrative pro
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/sec

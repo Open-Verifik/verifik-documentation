@@ -1,6 +1,7 @@
 ---
 id: humanauthn-vs-ur-codes
 title: HumanAuthn vs UR Codes
+sidebar_label: "HumanAuthn vs UR Codes"
 description: Comparación entre HumanAuthn y UR Codes - una nueva generación de identidad con preservación de privacidad
 slug: /biometrics/humanauthn-vs-ur-codes
 ---

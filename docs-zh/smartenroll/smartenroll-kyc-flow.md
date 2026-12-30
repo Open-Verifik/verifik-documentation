@@ -1,7 +1,9 @@
 ---
 id: smartenroll-kyc-flow
-title: SmartEnroll KYC Flow - End User Guide
-description: Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective
+title: "SmartEnroll KYC Flow - End User Guide"
+sidebar_label: "SmartEnroll KYC 流程 - 最终用户指南"
+description: "Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective"
+slug: /smartenroll/smartenroll-kyc-flow
 ---
 
 import { User, Mail, Phone, FileText, ScanFace, CheckCircle, AlertCircle } from 'lucide-react';
@@ -9,6 +11,10 @@ import { User, Mail, Phone, FileText, ScanFace, CheckCircle, AlertCircle } from 
 # SmartEnroll KYC Flow - End User Guide
 
 The **SmartEnroll KYC Flow** is a comprehensive identity verification process that guides end-users through a secure onboarding experience. This flow combines multiple verification methods including email validation, phone verification, document scanning, and biometric authentication to ensure the highest level of security and compliance.
+
+:::tip Projects with the Pass design
+The screens look different there. See [SmartEnroll's new look](/verifik-zh/smartenroll/new-screens), with pictures of every step.
+:::
 
 ## Overview
 
@@ -630,7 +636,7 @@ Yes, the SmartEnroll KYC Flow is designed to work on both desktop and mobile dev
 ---
 
 :::tip Left mid-flow?
-Partners should not send the user back through the sign-up form. Store the App Registration id and mint a continuation URL with [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link). See [Resume an Incomplete Enrollment](/smartenroll/resume).
+Partners should not send the user back through the sign-up form. Store the App Registration id and mint a continuation URL with [Resend an App Registration Link](/verifik-zh/resources/app-registrations/resend-an-app-registration-link). See [Resume an Incomplete Enrollment](/verifik-zh/smartenroll/resume).
 :::
 
 :::tip Pro Tip
