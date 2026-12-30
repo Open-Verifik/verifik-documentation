@@ -1,8 +1,8 @@
 ---
 id: search-active-user
-title: "Face Search 1:N (Active User)"
+title: "Recherche faciale 1:N (utilisateur actif)"
 sidebar_label: "Recherche faciale 1:N (utilisateur actif)"
-description: "1:N search variant without liveness, for active sessions"
+description: "Variante de recherche 1:N sans vivacité, pour les sessions actives"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-active-user
@@ -12,25 +12,25 @@ slug: /biometrics/search-active-user
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Active User)
+# Recherche faciale 1:N (utilisateur actif)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-active-user"
-	title="Face Search 1:N (Active User)"
-	summary="Fast 1:N face identification using a single probe image without liveness — designed for trusted active-user sessions and repeat authentication flows."
+	title="Recherche faciale 1:N (utilisateur actif)"
+	summary="Identification faciale 1:N rapide à partir d'une seule image, sans vivacité, conçue pour les sessions d'utilisateurs actifs de confiance et les authentifications répétées."
 	badges={[
-		{ label: "Fast 1:N Active-Session Search", tone: "info" },
-		{ label: "No liveness overhead", tone: "neutral" },
+		{ label: "Recherche 1:N rapide en session active", tone: "info" },
+		{ label: "Sans surcoût de détection de vivacité", tone: "neutral" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{ name: "image", type: "string", required: true, example: "<base64>", description: "Base64 face image string." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Capture origin (`ANDROID`, `IOS`, or `DESKTOP`)." },
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "Chaîne de l'image du visage en base64." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origine de la capture (`ANDROID`, `IOS` ou `DESKTOP`)." },
 		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Seuil de correspondance (`0.5`–`1.0`)." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Mode du moteur de recherche (`FAST` ou `ACCURATE`)." },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` de collection facultatif pour limiter la recherche." },
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked active-user matches above min_score.",
+			description: "Correspondances d'utilisateurs actifs classées, au-dessus de min_score.",
 			body: {
 				id: "SAU01",
 				data: [{ id: "person_id", score: 0.93 }],
@@ -60,8 +60,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Remarques
 
-- No liveness check is performed; use when you already trust the capture context.
-- See [Face Image Requirements](/verifik-fr/biometrics/face-image-requirements).
+- Aucun contrôle de vivacité n'est effectué ; à utiliser lorsque vous faites déjà confiance au contexte de capture.
+- Consultez [Exigences relatives aux images de visage](/verifik-fr/biometrics/face-image-requirements).
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -73,6 +73,6 @@ POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `image`, `os`, `min_score`, `search_mode`. Optional: `collection_id`.
+- Corps requis : `image`, `os`, `min_score`, `search_mode`. Facultatif : `collection_id`.
 
 </details>

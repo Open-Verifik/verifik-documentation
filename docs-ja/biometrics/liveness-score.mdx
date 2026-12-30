@@ -1,8 +1,8 @@
 ---
 id: liveness-score
-title: "Liveness Score"
+title: "ライブネススコア"
 sidebar_label: "ライブネススコア"
-description: "Liveness score for a single face image (stable public API)"
+description: "1 枚の顔画像のライブネススコア（安定版の公開 API）"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/liveness-score
@@ -12,28 +12,28 @@ slug: /biometrics/liveness-score
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Liveness Score
+# ライブネススコア
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/liveness-score"
-	title="Face Liveness Score"
-	summary="Returns a single-image passive presentation attack detection (PAD) liveness score and pass/fail outcome using Verifik's iBeta Level 2 certified biometric stack."
+	title="顔ライブネススコア"
+	summary="iBeta Level 2 認証を取得した Verifik の生体認証技術により、1 枚の画像からパッシブなプレゼンテーション攻撃検知（PAD）のライブネススコアと合否結果を返します。"
 	badges={[
-		{ label: "iBeta Level 2 Certified", tone: "success" },
-		{ label: "ISO 30107 Level 1 & 2 PAD", tone: "info" },
-		{ label: "Same AppFeature billing as /liveness", tone: "neutral" },
+		{ label: "iBeta レベル 2 認定", tone: "success" },
+		{ label: "ISO 30107 レベル 1・2 PAD", tone: "info" },
+		{ label: "/liveness と同じ AppFeature 課金", tone: "neutral" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origin of capture (`DESKTOP`, `IOS`, `ANDROID`)." },
-		{ name: "image", type: "string", required: true, example: "<base64 or https url>", description: "Base64 image data (data URI or raw base64) or `https` URL (downloaded and converted internally)." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "キャプチャ元（`DESKTOP`、`IOS`、`ANDROID`）。" },
+		{ name: "image", type: "string", required: true, example: "<base64 or https url>", description: "Base64 画像データ（data URI または生の base64）、または `https` URL（内部でダウンロード・変換）。" },
 		{ name: "collection_id", type: "string", required: false, description: "ライブネス判定に関連付けるコレクション（任意）。" },
-		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "Threshold for pass/fail (`liveness_score > min_score`)." },
+		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "合否のしきい値（`liveness_score > min_score`）。" },
 	]}
 	sampleBody={{ os: "DESKTOP", image: "<base64 or https url>", liveness_min_score: 0.6 }}
 	responses={[
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Passive face liveness score and pass/fail decision.",
+			description: "パッシブな顔ライブネススコアと合否判定。",
 			body: {
 				id: "JQ4RM",
 				data: { passed: true, min_score: 0.6, liveness_score: 0.98 },
@@ -57,13 +57,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | | `POST .../liveness` | `POST .../liveness-score` |
 | --- | --- | --- |
-| Use | Standard liveness detection | Score-focused liveness response |
-| Billing | Liveness AppFeature | Same liveness AppFeature (path rewritten for credits) |
-| Body | `os`, `image`, optional `collection_id`, `liveness_min_score` | Same |
+| 用途 | 標準のライブネス検出 | スコアに特化したライブネスレスポンス |
+| 課金 | ライブネス AppFeature | 同じライブネスの AppFeature（クレジット計上のためパスを書き換え） |
+| 本文 | `os`、`image`、任意: `collection_id`、`liveness_min_score` | 同じ |
 
-## Image requirements
+## 画像の要件
 
-The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30° pitch or yaw. See [Face Image Requirements](/verifik-ja/biometrics/face-image-requirements).
+フレームには、全体が見えている顔が 1 つだけ含まれている必要があります。顔枠は `224x224` ピクセル以上、余白は 25 ピクセル以上、瞳孔間は 80 ピクセル以上、ピッチまたはヨーは ±30° 以内でなければなりません。[顔画像の要件](/verifik-ja/biometrics/face-image-requirements)をご覧ください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -74,7 +74,7 @@ The frame must contain a single fully visible face with a face box of at least `
 POST https://api.verifik.co/v2/face-recognition/liveness-score
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `os`, `image`. Optional: `collection_id`, `liveness_min_score` (default `0.6`).
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `os`、`image`。任意: `collection_id`、`liveness_min_score`（デフォルト `0.6`）。
 
 </details>

@@ -6,11 +6,11 @@ description: "The Support Ticket object represents customer support tickets and 
 slug: /resources/the-support-ticket-object
 ---
 
-### Overview
+### 概述
 
 The Support Ticket object represents customer support tickets and their threads for customer support and issue tracking. This object contains all the information needed to manage and track support requests.
 
-### Attributes
+### 属性
 
 #### `title`
 
@@ -36,7 +36,7 @@ Current status of the support ticket. Can be:
 * `open` - Ticket is open and awaiting response
 * `pending` - Ticket is pending action
 * `in_progress` - Ticket is being worked on
-* `resolved` - Ticket has been resolved
+* `resolved` - 工单已解决
 * `closed` - Ticket is closed
 
 #### `priority`
@@ -46,10 +46,10 @@ Current status of the support ticket. Can be:
 
 Priority level of the ticket. Can be:
 
-* `low` - Low priority
-* `medium` - Medium priority
-* `high` - High priority
-* `urgent` - Urgent priority
+* `low` - 低优先级
+* `medium` - 中优先级
+* `high` - 高优先级
+* `urgent` - 紧急优先级
 
 #### `category`
 
@@ -58,11 +58,11 @@ Priority level of the ticket. Can be:
 
 Category of the support ticket. Can be:
 
-* `technical` - Technical issues
+* `technical` - 技术问题
 * `billing` - Billing and payment issues
-* `account` - Account-related issues
-* `feature_request` - Feature requests
-* `general` - General inquiries
+* `account` - 账户相关问题
+* `feature_request` - 功能请求
+* `general` - 一般咨询
 
 #### `client`
 
@@ -86,7 +86,7 @@ Reference to the support agent assigned to handle the ticket.
 Array of message threads in the ticket:
 
 * `author` - Author of the message
-* `message` - Message content
+* `message` - 消息内容
 * `timestamp` - When the message was sent
 * `type` - Type of message (user, agent, system)
 
@@ -169,7 +169,7 @@ The timestamp when the first qualifying staff response was sent to the client.
 
 **类型：** Boolean  
 **Required:** No  
-**Default:** `false`
+**默认值：** `false`
 
 Indicates whether either the first response deadline or the resolution deadline was missed.
 
@@ -177,7 +177,7 @@ Indicates whether either the first response deadline or the resolution deadline 
 
 **类型：** Boolean  
 **Required:** No  
-**Default:** `false`
+**默认值：** `false`
 
 Indicates whether the SLA clock runs 24/7 continuously (e.g. for Critical priority or Enterprise Premium Support contracts) rather than pausing outside business hours.
 

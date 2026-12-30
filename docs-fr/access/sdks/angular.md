@@ -1,12 +1,12 @@
 ---
 id: angular
-title: Angular SDK (@verifik/access-angular)
+title: "SDK Angular (@verifik/access-angular)"
 sidebar_label: "SDK Angular (@verifik/access-angular)"
 description: Fournisseur autonome Angular 17+, VERIFIK_ACCESS_CONFIG, VerifikAccessService basé sur Signals, gardes de route fonctionnels et verifikAuthInterceptor restreint par origine
 slug: /access/sdks/angular
 ---
 
-# Angular SDK (`@verifik/access-angular`)
+# SDK Angular (`@verifik/access-angular`)
 
 `@verifik/access-angular` fournit l'injection de dépendances autonome Angular 17+, des **Angular Signals** en lecture seule, des gardes de route fonctionnels (`CanActivateFn`) et un intercepteur HTTP restreint par origine basés sur [`@verifik/access`](/verifik-fr/access/sdks/core). Requiert `@angular/core`, `@angular/common` et `@angular/router` (`>= 17.0.0`).
 

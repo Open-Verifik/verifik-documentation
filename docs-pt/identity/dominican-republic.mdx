@@ -1,7 +1,7 @@
 ---
 id: dominican-republic
-title: "Dominican Citizen"
-description: "Validate the identity of individuals in the Dominican Republic with Verifik's KYC API. Connect with official sources and verify personal data in seconds."
+title: "Cidadão dominicano"
+description: "Valide a identidade de pessoas na República Dominicana com a API de KYC da Verifik. Conecte-se a fontes oficiais e verifique dados pessoais em segundos."
 hide_table_of_contents: true
 keywords:
   - v2/do/cedula
@@ -40,14 +40,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Identity Verification in Dominican Republic
+# Verificação de identidade na República Dominicana
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/do/cedula"
-	title="Dominican Citizen"
-	summary="Validate the identity of individuals in the Dominican Republic with Verifik's KYC API. Connect with official sources and verify personal data in seconds."
+	title="Cidadão dominicano"
+	summary="Valide a identidade de pessoas na República Dominicana com a API de KYC da Verifik. Conecte-se a fontes oficiais e verifique dados pessoais em segundos."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -67,7 +67,7 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "Document type. Allowed value: CIE.",
+			"description": "Tipo de documento. Valor permitido: CIE.",
 			"enum": [
 				"CIE"
 			],
@@ -145,7 +145,7 @@ export const structuredData = {
 	]}
 />
 
-Verifik's Identity Verification API helps you authenticate Dominican citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+A API de verificação de identidade da Verifik ajuda você a autenticar cidadãos dominicanos com dados oficiais do governo. Ela foi projetada para agilizar seus processos de KYC (Know Your Customer), prevenir fraudes e garantir o cumprimento de todas as exigências regulatórias sem esforço.
 
 Criamos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a verdadeira identidade de usuários, funcionários ou clientes.
 
@@ -153,47 +153,47 @@ Criamos esta integração para empresas que precisam de uma forma rápida, segur
 
 Nossa API se conecta diretamente aos registros oficiais para validar:
 
--   **Full Name & CIE Number**: Supports *Cédula de Identidad y Electoral* (CIE).
--   **Identity Match**: Confirms that the name provided matches the CIE number.
+-   **Nome completo e número da CIE**: aceita a *Cédula de Identidad y Electoral* (CIE).
+-   **Correspondência de identidade**: confirma que o nome informado corresponde ao número da CIE.
 
 Ao verificar esses dados, você tem a certeza de que a pessoa é real e possui um documento válido, reduzindo significativamente o risco de falsidade ideológica e fraude.
 
-## API Reference
+## Referência da API
 
 ### Notas
 
-- `documentType` must be `CIE`.
+- `documentType` deve ser `CIE`.
 
 ---
 
-## Common Use Cases
+## Casos de uso comuns
 
 -   **Fintechs e bancos**: verifique identidades instantaneamente na abertura de contas ou em pedidos de empréstimo.
 -   **E-commerce e entregas**: autentique usuários e entregadores antes que fiquem ativos na sua plataforma.
 -   **RH e recrutamento**: valide os documentos dos candidatos no seu processo de contratação.
 -   **Seguros e saúde**: confirme identidades antes de emitir apólices ou conceder benefícios médicos.
 
-## Official Sources & Reliability
+## Fontes oficiais e confiabilidade
 
-We connect directly with official Dominican government sources to ensure you receive verified, up-to-the-minute information.
+Conectamos diretamente a fontes oficiais do governo dominicano para que você receba informações verificadas e atualizadas em tempo real.
 Cada consulta é tratada com estrita observância dos padrões de segurança e regulatórios.
 
-## Key Benefits
+## Principais benefícios
 
 -   **Conformidade automatizada**: agilize suas verificações KYC para prevenir fraudes sem criar atrito para seus usuários.
 -   **Resultados instantâneos**: processe verificações em segundos, ideal para onboarding digital em tempo real.
 -   **Dados confiáveis**: conte com dados obtidos diretamente dos registros oficiais.
 -   **Integração fácil**: conecte-se facilmente pela nossa API REST ou use nossos SDKs compatíveis.
 
-## Compliance & Security
+## Conformidade e segurança
 
 Priorizamos a segurança dos seus dados. A Verifik usa criptografia avançada (HTTPS/TLS 1.3) e padrões rigorosos de gestão de privacidade para garantir a confidencialidade.
 Nosso serviço é monitorado 24 horas por dia, 7 dias por semana, e oferece controle de acesso por função para manter seguro o acesso da sua equipe.
 
-## About Verifik
+## Sobre a Verifik
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção de fraudes na América Latina.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Dominican Republic, and beyond.
+Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais de dados na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, República Dominicana e outros países.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -204,6 +204,6 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 GET https://api.verifik.co/v2/do/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`
 
 </details>

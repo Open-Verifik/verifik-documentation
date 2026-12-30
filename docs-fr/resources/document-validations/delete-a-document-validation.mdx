@@ -1,8 +1,8 @@
 ---
 id: delete-a-document-validation
-title: "Delete a Document Validation"
+title: "Supprimer une validation de document"
 sidebar_label: "Supprimer une validation de document"
-description: "Permanently remove a specific document validation record"
+description: "Supprimer définitivement une validation de document précise"
 hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-validations/{id}
@@ -12,24 +12,24 @@ slug: /resources/delete-a-document-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Document Validation
+# Supprimer une validation de document
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}"
-	title="Delete a Document Validation"
-	summary="Permanently delete a specific Document Validation record from your Verifik account. To purge only the stored document images while keeping audit metadata, use DELETE /v2/document-validations/{id}/files."
+	title="Supprimer une validation de document"
+	summary="Supprimez définitivement une validation de document précise de votre compte Verifik. Pour effacer uniquement les images stockées tout en conservant les métadonnées d'audit, utilisez DELETE /v2/document-validations/{id}/files."
 	badges={[
-		{ label: "Permanent irreversible delete", tone: "warning" },
-		{ label: "Tenant-scoped", tone: "info" },
+		{ label: "Suppression définitive et irréversible", tone: "warning" },
+		{ label: "Limité au locataire", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Format de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation to permanently remove." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "ObjectId unique de la validation de document à supprimer définitivement." },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Document validation deleted.",
+			description: "Validation de document supprimée.",
 			body: {
 				success: true,
 				message: "Document validation deleted successfully",
@@ -50,7 +50,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning Suppression définitive
-This action cannot be undone and may affect related App Registrations or project flow records. Consider exporting audit data before deleting.
+Cette action est irréversible et peut avoir une incidence sur les inscriptions d'application ou les enregistrements de flux de projet associés. Pensez à exporter les données d'audit avant de supprimer.
 :::
 
 <details>

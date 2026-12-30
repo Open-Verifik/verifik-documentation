@@ -1,8 +1,8 @@
 ---
 id: search-active-user
-title: "Face Search 1:N (Active User)"
+title: "Busca facial 1:N (usuário ativo)"
 sidebar_label: "Busca facial 1:N (usuário ativo)"
-description: "1:N search variant without liveness, for active sessions"
+description: "Variante de busca 1:N sem prova de vida, para sessões ativas"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-active-user
@@ -12,25 +12,25 @@ slug: /biometrics/search-active-user
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Active User)
+# Busca facial 1:N (usuário ativo)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-active-user"
-	title="Face Search 1:N (Active User)"
-	summary="Fast 1:N face identification using a single probe image without liveness — designed for trusted active-user sessions and repeat authentication flows."
+	title="Busca facial 1:N (usuário ativo)"
+	summary="Identificação facial 1:N rápida com uma única imagem e sem prova de vida, projetada para sessões confiáveis de usuários ativos e fluxos de autenticação recorrente."
 	badges={[
-		{ label: "Fast 1:N Active-Session Search", tone: "info" },
-		{ label: "No liveness overhead", tone: "neutral" },
+		{ label: "Busca 1:N rápida em sessão ativa", tone: "info" },
+		{ label: "Sem sobrecarga de prova de vida", tone: "neutral" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{ name: "image", type: "string", required: true, example: "<base64>", description: "Base64 face image string." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Capture origin (`ANDROID`, `IOS`, or `DESKTOP`)." },
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "String da imagem facial em base64." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origem da captura (`ANDROID`, `IOS` ou `DESKTOP`)." },
 		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Limite de correspondência (`0.5`–`1.0`)." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Modo do motor de busca (`FAST` ou `ACCURATE`)." },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` opcional da coleção para limitar a busca." },
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked active-user matches above min_score.",
+			description: "Correspondências de usuários ativos classificadas, acima de min_score.",
 			body: {
 				id: "SAU01",
 				data: [{ id: "person_id", score: 0.93 }],
@@ -60,8 +60,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Notas
 
-- No liveness check is performed; use when you already trust the capture context.
-- See [Face Image Requirements](/verifik-pt/biometrics/face-image-requirements).
+- Nenhuma prova de vida é realizada; use quando você já confiar no contexto da captura.
+- Consulte [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements).
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -73,6 +73,6 @@ POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
 - Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `image`, `os`, `min_score`, `search_mode`. Optional: `collection_id`.
+- Corpo obrigatório: `image`, `os`, `min_score`, `search_mode`. Opcional: `collection_id`.
 
 </details>

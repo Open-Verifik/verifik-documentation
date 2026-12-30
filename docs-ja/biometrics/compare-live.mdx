@@ -1,8 +1,8 @@
 ---
 id: compare-live
-title: "Face Comparison (Live)"
+title: "顔比較（ライブ）"
 sidebar_label: "顔比較 (ライブ)"
-description: "1:1 comparison with live probe and liveness threshold"
+description: "ライブプローブとライブネスしきい値による 1:1 比較"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare-live
@@ -12,29 +12,29 @@ slug: /biometrics/compare-live
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Comparison (Live)
+# 顔比較（ライブ）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare-live"
-	title="Face Comparison (Live)"
-	summary="Compare a single live probe image against a gallery of reference face images while enforcing a configurable passive liveness threshold on the probe."
+	title="顔比較（ライブ）"
+	summary="1 枚のライブプローブ画像を参照用の顔画像ギャラリーと比較し、同時にプローブに対して設定可能なパッシブライブネスのしきい値を適用します。"
 	badges={[
-		{ label: "Combined 1:1 Compare + Liveness", tone: "info" },
-		{ label: "iBeta Level 2 PAD", tone: "success" },
+		{ label: "1:1 比較 + ライブネスの一括実行", tone: "info" },
+		{ label: "iBeta レベル 2 PAD", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "probe", type: "string", required: true, example: "<base64>", description: "Single base64 image string for the live capture." },
+		{ name: "probe", type: "string", required: true, example: "<base64>", description: "ライブキャプチャの base64 画像文字列（1 件）。" },
 		{ name: "gallery", type: "string[]", required: true, description: "比較対象となる base64 画像文字列の配列。" },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origin of capture (`DESKTOP`, `IOS`, `ANDROID`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Comparison engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Required passive liveness threshold (`0.52`–`1.0`)." },
-		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "Optional comparison pass threshold (`0.67`–`0.95`)." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "キャプチャ元（`DESKTOP`、`IOS`、`ANDROID`）。" },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "比較エンジンのモード（`FAST` または `ACCURATE`）。" },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "必須のパッシブライブネスしきい値（`0.52`～`1.0`）。" },
+		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "比較の合格しきい値（任意、`0.67`–`0.95`）。" },
 	]}
 	sampleBody={{
 		probe: "<base64>",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "1:1 comparison score alongside passive liveness evaluation.",
+			description: "パッシブライブネス評価とあわせた 1:1 比較スコア。",
 			body: {
 				id: "XYZ12",
 				data: {
@@ -65,9 +65,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Image requirements
+## 画像の要件
 
-Stricter liveness capture rules apply to the live `probe` frame (`>= 224x224` face box, `>= 25px` border padding, `>= 80px` inter-pupillary distance, `<= ±30°` pitch/yaw). See [Face Image Requirements](/verifik-ja/biometrics/face-image-requirements).
+ライブの `probe` フレームには、より厳しいライブネス撮影ルールが適用されます（顔枠 `>= 224x224`、余白 `>= 25px`、瞳孔間距離 `>= 80px`、ピッチ／ヨー `<= ±30°`）。[顔画像の要件](/verifik-ja/biometrics/face-image-requirements)をご覧ください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -78,7 +78,7 @@ Stricter liveness capture rules apply to the live `probe` frame (`>= 224x224` fa
 POST https://api.verifik.co/v2/face-recognition/compare-live
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `probe` (string), `gallery` (`string[]`), `os`, `search_mode`, `liveness_min_score` (`0.52`–`1.0`). Optional: `compare_min_score` (`0.67`–`0.95`).
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `probe`（string）、`gallery`（`string[]`）、`os`、`search_mode`、`liveness_min_score`（`0.52`～`1.0`）。任意: `compare_min_score`（`0.67`～`0.95`）。
 
 </details>

@@ -45,7 +45,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		"phone": "3001234567",
 		"countryCode": "+57",
 		"phoneGateway": "whatsapp",
-		"title": "Company ABC",
+		"title": "Empresa ABC",
 		"language": "en"
 	}}
 />
@@ -56,11 +56,11 @@ Os créditos são verificados **antes** do envio da mensagem, usando os preços 
 
 ### Parâmetros do body
 
-| Parameter | Tipo | Obrigatório | Description |
+| Parâmetro | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `phone` | string | Yes | Apenas o número nacional (espaços são removidos). Não inclua o código de discagem aqui. |
-| `countryCode` | string | Yes | Código de discagem começando com `+` (ex.: `+57`). Sempre envie este campo; mostre-o ao usuário junto com o telefone (ex.: `+57 3001234567`). |
-| `phoneGateway` | string | Yes | `sms` ou `whatsapp`. |
+| `phone` | string | Sim | Apenas o número nacional (espaços são removidos). Não inclua o código de discagem aqui. |
+| `countryCode` | string | Sim | Código de discagem começando com `+` (ex.: `+57`). Sempre envie este campo; mostre-o ao usuário junto com o telefone (ex.: `+57 3001234567`). |
+| `phoneGateway` | string | Sim | `sms` ou `whatsapp`. |
 | `title` | string | No | Nome da empresa / remetente no template (1–15 caracteres). O padrão é o nome do seu cliente. Usado pelo WhatsApp `flow2` e pelo texto do SMS. |
 | `language` | string | No | Idioma do template (`en`, `es`, …). Seleciona `flow2_en` / `flow2_es` quando `whatsappTemplate` é `flow2`. |
 | `whatsappTemplate` | string | No | Apenas WhatsApp. `authentication` (**padrão**) ou `flow2`. Ignorado para SMS. |
@@ -69,9 +69,9 @@ Os créditos são verificados **antes** do envio da mensagem, usando os preços 
 
 ### Templates de WhatsApp
 
-| `whatsappTemplate` | Meta template | Notes |
+| `whatsappTemplate` | Modelo da Meta | Observações |
 | --- | --- | --- |
-| `authentication` (default) | `authentication` | OTP no corpo + parâmetro de URL do botão. |
+| `authentication` (padrão) | `authentication` | OTP no corpo + parâmetro de URL do botão. |
 | `flow2` | `flow2_es` / `flow2_en` | Cabeçalho/corpo com marca (`title` como seção) + código + ação; o idioma escolhe a variante. |
 
 ```json
@@ -115,7 +115,7 @@ Os créditos são verificados **antes** do envio da mensagem, usando os preços 
 
 | Regra | Padrão | Observações |
 | --- | --- | --- |
-| OTP TTL | **10 minutos** | Retornado como `data.expiresAt` em um envio bem-sucedido. Após esse tempo, a verificação retorna `412` `phoneValidation_has_expired`. |
+| TTL do OTP | **10 minutos** | Retornado como `data.expiresAt` em um envio bem-sucedido. Após esse tempo, a verificação retorna `412` `phoneValidation_has_expired`. |
 | Intervalo de reenvio | **~2 minutos** | Um segundo envio para o mesmo cliente + telefone + `phoneGateway` em ~2 minutos retorna `409` `otp_recently_sent` (sem nova mensagem). |
 | Forçar reenvio | `"force": true` | Ignora o intervalo de 2 minutos para que você possa enviar um novo código imediatamente (ex.: “Reenviar” na UI). Cada envio/reenvio bem-sucedido redefine `expiresAt` para +10 minutos. |
 
@@ -125,13 +125,13 @@ Mostre o destino como **`countryCode` + `phone` nacional** (ex.: `+57 3001234567
 
 ### Erros comuns
 
-| Status | Message / code | When |
+| Status | Mensagem / código | Quando |
 | --- | --- | --- |
 | 402 | `insufficient_credits` | O saldo pré-pago está abaixo do preço do país para SMS/WhatsApp. Nada é enviado. |
 | 409 | `otp_recently_sent` | Intervalo: um OTP já foi enviado para este telefone + gateway em ~2 minutos (e `force` não era `true`). |
 | 409 | `otp_not_sent` | Falha no envio pelo provedor (a mensagem não foi aceita). Diferente do intervalo de reenvio. |
 | 409 | `MissingParameter` | Campos obrigatórios do body ausentes ou `countryCode` fora do formato `+digits`. |
-| 403 | Forbidden | O recurso de comunicação SMS/WhatsApp não está disponível na conta. |
+| 403 | Proibido | O recurso de comunicação SMS/WhatsApp não está disponível na conta. |
 
 ### Próximo passo
 

@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-biometric-validation
-title: "Retrieve a Biometric Validation"
+title: "获取生物识别验证"
 sidebar_label: "获取生物识别验证"
-description: "Retrieve a specific biometric validation record using its unique identifier"
+description: "使用唯一标识符获取特定的生物识别验证记录"
 hide_table_of_contents: true
 keywords:
   - GET /v2/biometric-validations/{id}
@@ -12,29 +12,29 @@ slug: /resources/retrieve-a-biometric-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Biometric Validation
+# 获取生物识别验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/{id}"
-	title="Retrieve a Biometric Validation"
-	summary="Retrieve a specific biometric validation record by its unique ObjectId, including liveness scores, verification results, and optional populated relationships."
+	title="获取生物识别验证"
+	summary="通过唯一 ObjectId 获取特定的生物识别验证记录，包括活体检测分数、验证结果以及可选展开的关联数据。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Supports populates[]", tone: "info" },
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "支持 populates[]", tone: "info" },
 	]}
 	headers={[
 		{ name: "Accept", value: "application/json", required: true, description: "响应格式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "biometric_validation_123456789", description: "Unique ObjectId of the biometric validation to retrieve." },
+		{ name: "id", type: "string", required: true, example: "biometric_validation_123456789", description: "要获取的生物识别验证的唯一 ObjectId。" },
 	]}
 	queryParams={[
-		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow", "appRegistration"], description: "Related entities to expand in the response." },
-		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], description: "Optional status filter." },
-		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "Optional validation type filter." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow", "appRegistration"], description: "要在响应中展开的关联实体。" },
+		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], description: "可选的状态筛选条件。" },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "可选的验证类型筛选条件。" },
 	]}
 	sampleParams={{ id: "biometric_validation_123456789" }}
 	sampleQuery={{ "populates[]": ["client", "project", "projectFlow"] }}
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Biometric validation record with populated relations and liveness scores.",
+			description: "包含已展开关联数据和活体检测分数的生物识别验证记录。",
 			body: {
 				success: true,
 				data: {
@@ -68,7 +68,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Biometric validation record not found.",
+			description: "未找到生物识别验证记录。",
 			body: { success: false, error: "Biometric validation not found", code: "BIOMETRIC_VALIDATION_NOT_FOUND" },
 		},
 	]}
@@ -83,7 +83,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Query params: `populates[]`, `where_status`, `where_type`.
+- 标头：`Accept: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。查询参数：`populates[]`、`where_status`、`where_type`。
 
 </details>

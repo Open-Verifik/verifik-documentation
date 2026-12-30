@@ -298,7 +298,7 @@ Lors d'une requête par numéro de document, l'API renvoie des données à jour 
 
 -   Nom complet du conducteur et informations du document
 -   Statut du permis (actif, suspendu, annulé)
--   License categories (e.g., B1, C1, A2)
+-   Catégories de permis (par exemple, B1, C1, A2)
 -   Dates d'expiration de chaque catégorie
 -   Statut du certificat médical et d'aptitude
 -   Historique des amendes et infractions routières (SIMIT/RUNT)
@@ -327,12 +327,12 @@ L'API se connecte directement à des sources officielles telles que le RUNT, ce 
 
 ### Informations techniques complémentaires
 
--   **Method**: GET
+-   **Méthode** : GET
 -   **Format de réponse** : JSON
 -   **Fréquence de mise à jour** : temps réel, selon la source RUNT
--   **Official source**: Registro Único Nacional de Tránsito (RUNT), Colombia
--   **Coverage**: Nationwide
--   License categories include B1 (cars), A2 (motorcycles), C1 (trucks), etc.
+-   **Source officielle** : Registro Único Nacional de Tránsito (RUNT), Colombie
+-   **Couverture** : nationale
+-   Les catégories de permis comprennent B1 (voitures), A2 (motos), C1 (camions), etc.
 -   Le statut « ACTIVA » indique que le permis est actuellement valide.
 -   Un même conducteur peut avoir plusieurs catégories de permis.
 
@@ -350,6 +350,6 @@ Ses API automatisent les processus KYC, KYB, AML et de vérification d'antécéd
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`
 
 </details>

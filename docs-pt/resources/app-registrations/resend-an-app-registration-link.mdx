@@ -1,8 +1,8 @@
 ---
 id: resend-an-app-registration-link
-title: "Resend an App Registration Link"
+title: "Reenviar um link de registro de aplicativo"
 sidebar_label: "Reenviar um link de cadastro"
-description: "Generate a fresh hosted SmartEnroll continuation URL for an incomplete App Registration"
+description: "Gere uma nova URL hospedada do SmartEnroll para continuar um registro de aplicativo incompleto"
 hide_table_of_contents: true
 keywords:
   - 'v2/app-registrations/{id}/resend-link'
@@ -25,14 +25,14 @@ slug: /resources/app-registrations/resend-an-app-registration-link
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Resend an App Registration Link
+# Reenviar um link de registro de aplicativo
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations/{id}/resend-link"
-	title="Resend an App Registration Link"
-	summary="Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App Registration. Redirect the end user to data.link so they resume from the current step instead of starting a new sign-up."
+	title="Reenviar um link de registro de aplicativo"
+	summary="Gere uma nova URL hospedada do SmartEnroll para continuar um registro de aplicativo existente e incompleto. Redirecione o usuário final para data.link para que ele retome da etapa atual em vez de iniciar um novo cadastro."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "App Registration _id to resume. Path parameter."
+			"description": "_id do registro de aplicativo a ser retomado. Parâmetro de caminho."
 		}
 	]}
 	bodyParams={[
@@ -60,14 +60,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "sendEmail",
 			"type": "boolean",
 			"required": false,
-			"description": "If true (or \"true\"), email the continuation link to the enrollee. If omitted or false, only return token and link.",
+			"description": "Se true (ou \"true\"), envia o link de continuação por e-mail à pessoa cadastrada. Se omitido ou false, retorna apenas token e link.",
 			"example": "false"
 		},
 		{
 			"name": "recipientEmail",
 			"type": "string",
 			"required": false,
-			"description": "Override the email recipient. Super-admin only. Client tokens must omit this field; the enrollee email on the registration is used."
+			"description": "Substitui o destinatário do e-mail. Somente para superadministradores. Tokens de cliente devem omitir este campo; será usado o e-mail da pessoa cadastrada no registro."
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -147,10 +147,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 ### Notas
 
 - **Hosted URL**: `data.link` is `{accessAppUrl}/verify/{projectId}?token={token}`. Production host is `https://access.verifik.co`.
-- **Resume, do not recreate**: Do not call `POST /v2/app-registrations` again with the same email or phone. That returns `409:email_is_registered_already` or `409:phone_is_registered_already`.
-- **Create token window**: The JWT from create is valid for **120 minutes**. After it expires, mint a new link here instead of reusing the original URL.
-- **Not a resume URL**: [`GET /v2/app-registrations/{id}`](/verifik-pt/resources/app-registrations/retrieve-an-app-registration) and [`PUT /{id}/sync`](/verifik-pt/resources/app-registrations/sync-app-registration-status) do not generate a hosted continuation URL. `smartLink` on the App Registration object is the OneTimeLink product (`link.verifik.co`), not this flow.
-- **Authorization**: Enrollee session tokens cannot call this endpoint. Use the client API token that owns the project.
+- **Retome, não recrie**: não chame `POST /v2/app-registrations` novamente com o mesmo e-mail ou telefone. Isso retorna `409:email_is_registered_already` ou `409:phone_is_registered_already`.
+- **Validade do token de criação**: o JWT da criação é válido por **120 minutos**. Depois que expirar, gere um novo link aqui em vez de reutilizar a URL original.
+- **Não é uma URL de retomada**: [`GET /v2/app-registrations/{id}`](/verifik-pt/resources/app-registrations/retrieve-an-app-registration) e [`PUT /{id}/sync`](/verifik-pt/resources/app-registrations/sync-app-registration-status) não geram uma URL hospedada de continuação. `smartLink` no objeto App Registration é o produto OneTimeLink (`link.verifik.co`), não este fluxo.
+- **Autorização**: tokens de sessão da pessoa cadastrada não podem chamar este endpoint. Use o token de API do cliente proprietário do projeto.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -161,7 +161,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/app-registrations/{id}/resend-link
 ```
 
-- Path params: `id`
-- Body params: `sendEmail`, `recipientEmail`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `sendEmail`, `recipientEmail`
 
 </details>

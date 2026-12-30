@@ -1,8 +1,8 @@
 ---
 id: list-all-app-registrations
-title: "List App Registrations"
+title: "Listar registros de aplicativo"
 sidebar_label: "Listar cadastros de aplicativo"
-description: "Retrieve all app registrations with optional filtering and pagination"
+description: "Obtenha todos os registros de aplicativo, com filtros e paginação opcionais"
 hide_table_of_contents: true
 keywords:
   - v2/app-registrations
@@ -22,14 +22,14 @@ slug: /resources/app-registrations/list-all-app-registrations
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List App Registrations
+# Listar registros de aplicativo
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations"
-	title="List App Registrations"
-	summary="Retrieve a paginated list of all app registrations associated with the authenticated user. You can filter by status, project, and other criteria."
+	title="Listar registros de aplicativo"
+	summary="Obtenha uma lista paginada de todos os registros de aplicativo associados ao usuário autenticado. Você pode filtrar por status, projeto e outros critérios."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "integer",
 			"required": false,
-			"description": "Page number (default: 1)",
+			"description": "Número da página (padrão: 1)",
 			"default": 1,
 			"example": "1"
 		},
@@ -65,31 +65,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherestatus",
 			"type": "string",
 			"required": false,
-			"description": "Filter by status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED)"
+			"description": "Filtrar por status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED)"
 		},
 		{
 			"name": "whereproject",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project ID"
+			"description": "Filtrar por ID do projeto"
 		},
 		{
 			"name": "whereprojectFlow",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project flow ID"
+			"description": "Filtrar por ID do fluxo de projeto"
 		},
 		{
 			"name": "instatus",
 			"type": "array",
 			"required": false,
-			"description": "Filter by multiple statuses ([\"ONGOING\", \"COMPLETED\"])"
+			"description": "Filtrar por vários status ([\"ONGOING\", \"COMPLETED\"])"
 		},
 		{
 			"name": "populates[]",
 			"type": "array",
 			"required": false,
-			"description": "Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person"
+			"description": "Inclui objetos relacionados. Disponíveis: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person"
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10,"where_status":"ONGOING"}}
@@ -144,11 +144,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ### Notas
 
--   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
--   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
--   **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=ONGOING&in_status[]=COMPLETED`
--   **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
--   **Populates**: Use `populates[]` to include related objects in the response, reducing the need for additional API calls.
+-   **Paginação**: use os parâmetros `page` e `limit` para navegar pelos resultados. O limite padrão é de 10 itens por página, com máximo de 100.
+-   **Filtragem**: combine vários parâmetros de consulta para filtrar os resultados. Exemplo: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
+-   **Vários status**: use `in_status` como array para filtrar por vários status: `?in_status[]=ONGOING&in_status[]=COMPLETED`
+-   **Metadados da resposta**: a resposta inclui `total` (contagem total), `limit`, `page` e `pages` para controle da paginação.
+-   **Populates**: use `populates[]` para incluir objetos relacionados na resposta, reduzindo a necessidade de chamadas adicionais à API.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -159,6 +159,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-- Query params: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
+- Parâmetros de consulta: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
 
 </details>

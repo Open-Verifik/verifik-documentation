@@ -298,7 +298,7 @@ Ao consultar por número de documento, a API retorna dados atualizados diretamen
 
 -   Nome completo do motorista e dados do documento
 -   Status da carteira (ativa, suspensa, cancelada)
--   License categories (e.g., B1, C1, A2)
+-   Categorias da carteira (por exemplo, B1, C1, A2)
 -   Datas de vencimento de cada categoria
 -   Status do certificado médico e de aptidão
 -   Histórico de multas e infrações de trânsito (SIMIT/RUNT)
@@ -327,12 +327,12 @@ A API se conecta diretamente a fontes oficiais como o RUNT, garantindo:
 
 ### Informações técnicas adicionais
 
--   **Method**: GET
+-   **Método**: GET
 -   **Formato da resposta**: JSON
 -   **Frequência de atualização**: tempo real, conforme a fonte RUNT
--   **Official source**: Registro Único Nacional de Tránsito (RUNT), Colombia
--   **Coverage**: Nationwide
--   License categories include B1 (cars), A2 (motorcycles), C1 (trucks), etc.
+-   **Fonte oficial**: Registro Único Nacional de Tránsito (RUNT), Colômbia
+-   **Cobertura**: nacional
+-   As categorias da carteira incluem B1 (carros), A2 (motocicletas), C1 (caminhões) etc.
 -   O status "ACTIVA" indica que a carteira está válida no momento.
 -   Um motorista pode ter várias categorias de carteira.
 
@@ -350,6 +350,6 @@ Suas soluções de API automatizam KYC, KYB, AML e verificação de antecedentes
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: business-validation-spain-tax-id-validation
-title: "Spain — Tax ID Validation (NIF / NIE / CIF)"
+title: "Espagne — Validation d'identifiant fiscal (NIF / NIE / CIF)"
 sidebar_label: "🇪🇸 Espagne — Validation du numéro fiscal (NIF / NIE / CIF)"
-description: "Validate Spanish fiscal identification codes (NIF, NIE, CIF) with cryptographic checksum validation, entity type breakdown, and VIES registration status."
+description: "Validez les codes d'identification fiscale espagnols (NIF, NIE, CIF) : somme de contrôle cryptographique, type d'entité et enregistrement VIES."
 hide_table_of_contents: true
 keywords:
   - v2/es/tax-id/validate
@@ -18,14 +18,14 @@ slug: /business-validation/spain-tax-id-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Spain — Tax ID Validation (NIF / NIE / CIF)
+# Espagne — Validation d'identifiant fiscal (NIF / NIE / CIF)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/es/tax-id/validate"
-	title="Spain — Tax ID Validation (NIF / NIE / CIF)"
-	summary="Validate a Spanish tax identifier against official cryptographic control formulas and the official tax authority database."
+	title="Espagne — Validation d'identifiant fiscal (NIF / NIE / CIF)"
+	summary="Validez un identifiant fiscal espagnol avec les formules de contrôle cryptographiques officielles et la base de données de l'administration fiscale."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Jeton d'authentification JWT du client"
 		}
 	]}
 	queryParams={[
@@ -51,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Spanish fiscal identifier to validate (e.g., A28015865, 12345678Z, Y1234567X).",
+			"description": "Identifiant fiscal espagnol à valider (par ex. A28015865, 12345678Z, Y1234567X).",
 			"example": "A28015865"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Explicit document classification (NIF, NIE, or CIF). If omitted, the service infers type automatically from syntax.",
+			"description": "Classification explicite du document (NIF, NIE ou CIF). Si elle est omise, le service déduit automatiquement le type d'après la syntaxe.",
 			"example": "CIF"
 		}
 	]}
@@ -127,33 +127,33 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Spain Tax ID Validation API** authenticates Spanish fiscal identification codes, verifying natural citizens (*NIF*), foreign residents (*NIE*), and corporate entities (*CIF*).
+L'**API de validation des identifiants fiscaux espagnols** authentifie les codes d'identification fiscale espagnols des citoyens (*NIF*), des résidents étrangers (*NIE*) et des sociétés (*CIF*).
 
-The service evaluates official check-digit algorithms (modulo 23 control letters for personal NIF/NIE and modulo 11 checksums for corporate CIFs), classifies the legal structure and province of incorporation, and cross-references registration in the European VIES database.
+Le service applique les algorithmes officiels de clé de contrôle (lettres de contrôle modulo 23 pour les NIF/NIE des personnes et sommes de contrôle modulo 11 pour les CIF des sociétés), détermine la forme juridique et la province de constitution, et recoupe l'enregistrement dans la base européenne VIES.
 
 ---
 
-## API Reference
+## Référence de l'API
 
 ### Remarques
 
-- **Entity Types in CIFs:** The initial letter designates the legal form (`A`: Sociedad Anónima, `B`: Sociedad de Responsabilidad Limitada, `C`: Sociedad Colectiva, `G`: Asociaciones, etc.).
-- **Province Determination:** The first two digits of the numerical block identify the provincial delegation of incorporation (e.g., `28` for Madrid, `08` for Barcelona).
-- **VIES Registration:** The `viesRegistered` flag indicates whether the entity has an active intra-Community VAT operator listing with the official tax authority.
+- **Types d'entités dans les CIF :** la lettre initiale désigne la forme juridique (`A` : Sociedad Anónima, `B` : Sociedad de Responsabilidad Limitada, `C` : Sociedad Colectiva, `G` : Asociaciones, etc.).
+- **Détermination de la province :** les deux premiers chiffres du bloc numérique identifient la délégation provinciale de constitution (par ex. `28` pour Madrid, `08` pour Barcelone).
+- **Enregistrement VIES :** l'indicateur `viesRegistered` précise si l'entité est inscrite comme opérateur intracommunautaire de TVA actif auprès de l'administration fiscale.
 
 ---
 
-## Sandbox Probes
+## Tests en sandbox
 
 Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque scénario de réponse sans consommer de crédits de production :
 
-| Scenario | Paramètres à envoyer | Statut HTTP et résultat attendus |
+| Scénario | Paramètres à envoyer | Statut HTTP et résultat attendus |
 | :--- | :--- | :--- |
-| **Valid Corporate CIF (Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
-| **Valid Individual DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
-| **Invalid Check Digit** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
+| **CIF de société valide (Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
+| **DNI / NIF valide d'une personne physique** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
+| **Clé de contrôle non valide** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
 | **Introuvable** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Paramètres manquants** | Omit `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **Paramètres manquants** | Omettez `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -164,6 +164,6 @@ Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque sc
 GET https://api.verifik.co/v2/es/tax-id/validate
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Paramètres de requête : `documentNumber`, `documentType`
 
 </details>

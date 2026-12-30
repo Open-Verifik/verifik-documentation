@@ -1,8 +1,8 @@
 ---
 id: identity-phone-identity-enrichment
-title: "Global - Phone Identity Enrichment"
+title: "Mondial - Enrichissement d'identité par téléphone"
 sidebar_label: "🌐 Monde — Enrichissement d'identité par téléphone"
-description: "Owner identity for a phone number worldwide via GET or POST /v2/look-ups/id-enrichment: listed name, gender and known addresses. Fixed price per successful lookup."
+description: "Identité du titulaire d'un numéro de téléphone dans le monde entier via GET ou POST /v2/look-ups/id-enrichment : nom répertorié, genre et adresses connues. Prix fixe par recherche réussie."
 hide_table_of_contents: true
 keywords:
   - v2/look-ups/id-enrichment
@@ -16,14 +16,14 @@ slug: /identity/phone-identity-enrichment
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Global - Phone Identity Enrichment
+# Mondial - Enrichissement d'identité par téléphone
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/look-ups/id-enrichment"
-	title="Global - Phone Identity Enrichment"
-	summary="The Phone Identity Enrichment service returns the owner identity linked to a worldwide phone number: listed name, gender and known addresses. It does not return line details or online presence. Send countryCode (numeric calling code) and phone (national number, no country prefix) via GET (query) or POST (JSON body)."
+	title="Mondial - Enrichissement d'identité par téléphone"
+	summary="Le service Phone Identity Enrichment renvoie l'identité du titulaire associé à un numéro de téléphone dans le monde entier : nom répertorié, genre et adresses connues. Il ne renvoie ni les informations de ligne ni la présence en ligne. Envoyez countryCode (indicatif numérique) et phone (numéro national, sans indicatif de pays) via GET (requête) ou POST (corps JSON)."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -118,19 +118,19 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## API Reference
+## Référence de l'API
 
-#### Pricing
+#### Tarifs
 
-**Fixed price per successful lookup** — the same price as the **Identity** component of [Phone Lookup](/verifik-fr/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
+**Prix fixe par recherche réussie** — le même que celui du composant **Identité** de [Phone Lookup](/verifik-fr/identity/phone-lookup). Utilisez cet endpoint lorsque vous n'avez besoin que de ces données et souhaitez un coût prévisible par appel. Un **404** (aucun résultat) n'est jamais facturé.
 
 [Recherche téléphonique](/verifik-fr/identity/phone-lookup) (`/v2/look-ups/phone`) renvoie ensemble l'identité, les détails de la ligne et la présence en ligne, avec une **tarification dynamique** (vous payez chaque composant renvoyé). Les endpoints à composant unique sont :
 
-| Endpoint | Returns | Price |
+| Endpoint | Renvoie | Prix |
 | --- | --- | --- |
-| [`/v2/look-ups/id-enrichment`](/verifik-fr/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
-| [`/v2/look-ups/phone-basic`](/verifik-fr/identity/phone-basic) | Détails de la ligne : opérateur, type, activité, portabilité | Fixed |
-| [`/v2/look-ups/phone-social`](/verifik-fr/identity/phone-social) | Online presence: registered online services | Fixed |
+| [`/v2/look-ups/id-enrichment`](/verifik-fr/identity/phone-identity-enrichment) | Identité du titulaire : `name`, `gender`, `addresses` | Fixe |
+| [`/v2/look-ups/phone-basic`](/verifik-fr/identity/phone-basic) | Détails de la ligne : opérateur, type, activité, portabilité | Fixe |
+| [`/v2/look-ups/phone-social`](/verifik-fr/identity/phone-social) | Présence en ligne : services en ligne associés au numéro | Fixe |
 | [`/v2/look-ups/phone`](/verifik-fr/identity/phone-lookup) | Tout ce qui précède, si disponible | Dynamique (somme des composants renvoyés) |
 
 Les prix par plan figurent sur la page de tarification de votre tableau de bord.
@@ -140,7 +140,7 @@ Les prix par plan figurent sur la page de tarification de votre tableau de bord.
 - **GET** et **POST** sont tous deux pris en charge. POST accepte les mêmes champs dans un corps JSON.
 - `countryCode` est l'**indicatif téléphonique numérique** (par exemple `57`), et non un code pays ISO2 comme `CO`.
 - Envoyez `phone` comme **numéro national uniquement** : n'ajoutez pas à nouveau l'indicatif du pays.
-- `gender` and `addresses` are omitted when unknown. A number with no identity match returns **404** and is not charged.
+- `gender` et `addresses` sont omis lorsqu'ils sont inconnus. Un numéro sans correspondance d'identité renvoie **404** et n'est pas facturé.
 - **Prix fixe** par recherche aboutie. Un **404** signifie que rien n'a été trouvé et n'est **jamais facturé**.
 - La requête répond en 55 secondes au maximum. Une recherche trop lente renvoie **409** avec `Endpoint timed out, try again later.` et n'est pas facturée.
 - Cet endpoint ne prouve **pas** que l'appelant possède le téléphone. Pour une vérification par OTP, utilisez les [validations téléphoniques](/verifik-fr/resources/phone-validations).
@@ -154,6 +154,6 @@ Les prix par plan figurent sur la page de tarification de votre tableau de bord.
 GET https://api.verifik.co/v2/look-ups/id-enrichment
 ```
 
-- Query params: `countryCode`, `phone`
+- Paramètres de requête : `countryCode`, `phone`
 
 </details>

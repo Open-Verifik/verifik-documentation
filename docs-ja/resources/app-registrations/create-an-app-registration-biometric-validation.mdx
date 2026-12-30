@@ -1,8 +1,8 @@
 ---
 id: create-an-app-registration-biometric-validation
-title: "Create an App Registration Biometric Validation"
+title: "アプリ登録の生体認証を作成"
 sidebar_label: "アプリ登録の生体認証を作成"
-description: "Create a biometric validation for an app registration using facial recognition and liveness detection"
+description: "顔認証とライブネス検知を使って、アプリ登録用の生体認証を作成します"
 hide_table_of_contents: true
 keywords:
   - v2/biometric-validations/app-registration
@@ -22,14 +22,14 @@ slug: /resources/app-registrations/create-an-app-registration-biometric-validati
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Registration Biometric Validation
+# アプリ登録の生体認証を作成
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/app-registration"
-	title="Create an App Registration Biometric Validation"
-	summary="A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the onboarding process. This process ensures the authenticity of users by verifying their unique biometric characteristics through advanced security technology. T…"
+	title="アプリ登録の生体認証を作成"
+	summary="生体認証（Biometric Validation）は、オンボーディング時に顔認証とライブネス検知でユーザーの本人確認を処理・検証する、Verifik システム内のインスタンスです。高度なセキュリティ技術でユーザー固有の生体特徴を確認し、本人であることを保証します…"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,21 +49,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "image",
 			"type": "string",
 			"required": true,
-			"description": "Base64 encoded facial image that will be used for biometric validation and liveness detection. The image should be in data URI format (e.g., data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...)",
+			"description": "生体認証とライブネス検知に使用する、Base64 エンコードされた顔画像。データ URI 形式で指定してください（例: data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...）",
 			"example": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ..."
 		},
 		{
 			"name": "os",
 			"type": "string",
 			"required": true,
-			"description": "Operating system of the device. Valid values: DESKTOP, IOS, ANDROID",
+			"description": "デバイスのオペレーティングシステム。有効な値: DESKTOP、IOS、ANDROID",
 			"example": "DESKTOP"
 		},
 		{
 			"name": "force",
 			"type": "boolean",
 			"required": false,
-			"description": "Optional flag to force creation even if a person already exists. Defaults to false. When set to true, this will override existing person records if needed",
+			"description": "人物がすでに存在する場合でも強制的に作成する任意のフラグ。デフォルトは false です。true にすると、必要に応じて既存の人物レコードを上書きします",
 			"default": "s"
 		}
 	]}
@@ -158,19 +158,19 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when creating `App Registration Biometric Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/verifik-ja/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Biometric Validations` の作成時に使用する JWT トークンは、`App Registration` の作成時に発行されます。このリクエストの認証には、[アプリ登録](/verifik-ja/resources/app-registrations/create-an-app-registration)の作成時に返されたトークンを使用する必要があります。
 :::
 
 ### 注意事項
 
-- **App Registration Required**: This endpoint requires an active app registration session with status "STARTED" or "ONGOING".
-- **Liveness Detection**: Advanced anti-spoofing technology ensures the person being verified is physically present.
-- **Collection Integration**: The project must have an assigned collection for biometric data storage.
-- **Person Creation**: A person record is automatically created and linked to the app registration.
+- **アプリ登録が必須**: このエンドポイントには、ステータスが "STARTED" または "ONGOING" の有効なアプリ登録セッションが必要です。
+- **ライブネス検知**: 高度ななりすまし防止技術により、確認対象の本人がその場に実在することを保証します。
+- **コレクション連携**: 生体データを保存するため、プロジェクトにコレクションが割り当てられている必要があります。
+- **人物の作成**: 人物レコードが自動的に作成され、アプリ登録に紐づけられます。
 - **クレジットの消費**: このエンドポイントは SmartEnroll プランから自動的にクレジットを消費します。
-- **Image Processing**: Facial images are processed for both biometric matching and liveness detection.
-- **Force Flag**: Use the force flag to override existing person records if needed.
-- **Liveness Configuration**: The system uses default liveness settings from the project flow (minimum score: 0.6, search mode: ACCURATE, search minimum score: 0.9). These can be customized in your project flow configuration.
+- **画像処理**: 顔画像は、生体照合とライブネス検知の両方のために処理されます。
+- **force フラグ**: 必要に応じて force フラグを使い、既存の人物レコードを上書きします。
+- **ライブネスの設定**: システムはプロジェクトフローのデフォルトのライブネス設定（最小スコア: 0.6、検索モード: ACCURATE、検索の最小スコア: 0.9）を使用します。プロジェクトフローの設定で変更できます。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -181,6 +181,6 @@ The JWT Token you should use when creating `App Registration Biometric Validatio
 POST https://api.verifik.co/v2/biometric-validations/app-registration
 ```
 
-- Body params: `image`, `os`, `force`
+- 本文パラメータ: `image`、`os`、`force`
 
 </details>

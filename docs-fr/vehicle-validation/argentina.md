@@ -124,6 +124,6 @@ Le service d'information véhicule en Argentine fournit des détails sur les vé
 GET https://api.verifik.co/v2/ar/vehicle
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: api-key-access-via-email
-title: "API Key Access via Email"
+title: "メールで API キーを取得"
 sidebar_label: "メールによる API キー取得"
-description: "Request and confirm an email OTP to obtain your JWT access token"
+description: "メール OTP をリクエストして確認し、JWT アクセストークンを取得します"
 keywords:
   - v2/projects/email-login
   - /v2/projects/email-login
@@ -22,15 +22,15 @@ slug: /authentication/api-key-access-via-email
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# API Key Access via Email
+# メールで API キーを取得
 
-Obtain a Verifik JWT access token programmatically in two steps: request a one-time password (OTP) to your registered account email, then confirm the OTP to receive your `accessToken`.
+Verifik の JWT アクセストークンを、2 つのステップでプログラムから取得できます。登録済みアカウントのメールアドレス宛にワンタイムパスワード（OTP）をリクエストし、その OTP を確認して `accessToken` を受け取ります。
 
-:::tip Faster option via dashboard
-Already signed in to Smart-Agent? You can create or copy an API token directly under [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+:::tip より早い方法: ダッシュボードから取得
+すでに Smart-Agent にサインインしていますか？[**Settings → API Keys**](https://ai.verifik.co/settings/api-key) で API トークンを直接作成またはコピーできます。
 :::
 
-## Step 1: Request an Email OTP
+## ステップ 1: メール OTP をリクエストする
 
 ### エンドポイント
 
@@ -38,19 +38,19 @@ Already signed in to Smart-Agent? You can create or copy an API token directly u
 POST https://api.verifik.co/v2/projects/email-login
 ```
 
-Request an OTP to be sent to a registered client email.
+登録済みクライアントのメールアドレス宛に OTP の送信をリクエストします。
 
-### Headers
+### ヘッダー
 
-| 名前 | Value |
+| 名前 | 値 |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### パラメータ
 
 | 名前 | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Client email to receive the OTP. |
+| `email` | string | はい | OTP を受け取るクライアントのメールアドレス。 |
 
 ### リクエスト
 
@@ -152,7 +152,7 @@ func main() {
 
 ---
 
-## Step 2: Confirm OTP & Receive JWT
+## ステップ 2: OTP を確認して JWT を受け取る
 
 ### エンドポイント
 
@@ -160,20 +160,20 @@ func main() {
 POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
-Confirm the OTP and obtain a JWT access token.
+OTP を確認し、JWT アクセストークンを取得します。
 
-### Headers
+### ヘッダー
 
-| 名前 | Value |
+| 名前 | 値 |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### パラメータ
 
 | 名前 | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Email used in the OTP request. |
-| `otp` | string | Yes | OTP received by email. |
+| `email` | string | はい | OTP のリクエストに使用したメールアドレス。 |
+| `otp` | string | はい | メールで受け取った OTP。 |
 
 ### リクエスト
 

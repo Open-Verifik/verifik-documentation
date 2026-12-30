@@ -124,6 +124,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/ar/vehicle
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`
 
 </details>

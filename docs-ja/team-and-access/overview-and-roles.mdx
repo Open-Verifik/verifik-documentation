@@ -1,8 +1,8 @@
 ---
 id: overview-and-roles
-title: "Overview & System Roles"
+title: "概要とシステムロール"
 sidebar_label: "概要とシステムロール"
-description: "Comprehensive guide to Verifik's Staff RBAC model — actors, evaluation pipeline, 8 built-in roles, custom roles, endpoint policies, JIT access requests, and the immutable audit log."
+description: "Verifik のスタッフ RBAC モデルの総合ガイド。アクター、評価パイプライン、8 つの組み込みロール、カスタムロール、エンドポイントポリシー、JIT アクセス申請、変更不可の監査ログを説明します。"
 keywords:
   - team roles
   - rbac
@@ -18,34 +18,34 @@ slug: /team-and-access/overview-and-roles
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Team & Access Overview and System Roles
+# Team & Access の概要とシステムロール
 
-Verifik workspaces separate billing ownership (**Workspace Owner**) from delegated human operators (**Staff**) and scoped machine credentials (**Sub-Team API Keys**). Every protected `/v2/...` request passes through a deterministic multi-layer access control pipeline that combines **module & action RBAC**, **endpoint allowlists/blocklists**, **Sub-Team scope & monthly budgets**, **Cost Center (CECO) policies**, **Just-in-Time (JIT) temporary grants**, and an **immutable audit trail**.
+Verifik のワークスペースでは、請求の所有者（**ワークスペースオーナー**）、委任された担当者（**スタッフ**）、スコープ付きのマシン認証情報（**サブチーム API キー**）が分離されています。保護されたすべての `/v2/...` リクエストは、**モジュールとアクションの RBAC**、**エンドポイントの許可リスト/ブロックリスト**、**サブチームのスコープと月次予算**、**コストセンター（CECO）ポリシー**、**ジャストインタイム（JIT）の一時的な権限付与**、**変更不可の監査証跡**を組み合わせた、決定論的な多層アクセス制御パイプラインを通過します。
 
-:::info Zero-impact backward compatibility
-Workspaces that have not configured Staff RBAC policies, custom roles, or Sub-Teams continue working with zero breaking changes:
-- **Workspace Owners** and **SuperAdmins** bypass all staff role caps, team scopes, and budget locks.
-- **Unconfigured accounts** (`ClientSettings` absent or `staffAccessPolicy.teamScopedVisibility` disabled) apply zero team-scope filtering on reads or writes.
-- **Legacy Spanish role slugs** (`administrador`, `desarrollador`, `contabilidad`, `empleado`) normalize transparently to their canonical system presets.
-- **Non-staff end-user session JWTs** (for example SmartEnroll or SmartAccess applicant sessions without `staffId`) pass RBAC staff middleware cleanly while remaining blocked on `owner_only` endpoints.
+:::info 影響のない後方互換性
+スタッフ RBAC ポリシー、カスタムロール、サブチームを設定していないワークスペースは、破壊的変更なしでこれまでどおり動作します。
+- **ワークスペースオーナー**と **SuperAdmin** には、スタッフのロール制限、チームスコープ、予算ロックは一切適用されません。
+- **未設定のアカウント**（`ClientSettings` がない、または `staffAccessPolicy.teamScopedVisibility` が無効）では、読み取りにも書き込みにもチームスコープによる絞り込みは適用されません。
+- **従来のスペイン語のロールスラッグ**（`administrador`、`desarrollador`、`contabilidad`、`empleado`）は、対応する正規のシステムプリセットに自動的に変換されます。
+- **スタッフではないエンドユーザーのセッション JWT**（`staffId` のない SmartEnroll や SmartAccess の申請者セッションなど）は、スタッフ用 RBAC ミドルウェアを問題なく通過しますが、`owner_only` エンドポイントでは引き続きブロックされます。
 :::
 
 ---
 
-## Actors & Token Types
+## アクターとトークンの種類
 
-| Actor / Credential | JWT Claim Signature | Role / Scope Behavior | Typical Use Case |
+| アクター / 認証情報 | JWT クレームの構成 | ロール / スコープの動作 | 代表的なユースケース |
 | --- | --- | --- | --- |
-| **Workspace Owner** | `clientId` without `staffId` or `teamId` | Full permissions (`*`), can delete workspace settings and manage all teams/roles | Account creator, root security & billing admin |
-| **Staff Member** | `clientId` + `staffId` | Subject to effective role/override/JIT permissions, endpoint policy, and team scope | Human portal users, country managers, auditors |
-| **Team-Scoped API Key** | `clientId` + `teamId` | Bound to one Sub-Team's `monthlyBudget`, `endpointPolicy`, CECO lock, and ownership | Backend microservices, country workers, batch scripts |
-| **End-User Session JWT** | Session token without `staffId` (`appRegistrationId`, etc.) | Exempt from staff permission checks; blocked from `owner_only` administrative actions | End-user KYC, liveness, and login flows |
+| **ワークスペースオーナー** | `staffId` も `teamId` もない `clientId` | 全権限（`*`）。ワークスペース設定の削除と、すべてのチーム・ロールの管理が可能 | アカウント作成者、セキュリティと請求の最上位管理者 |
+| **スタッフ** | `clientId` + `staffId` | 有効なロール/個別設定/JIT 権限、エンドポイントポリシー、チームスコープに従う | ポータルの利用者、国の責任者、監査担当者 |
+| **チームスコープの API キー** | `clientId` + `teamId` | 1 つのサブチームの `monthlyBudget`、`endpointPolicy`、CECO ロック、所有権に紐づく | バックエンドのマイクロサービス、国別ワーカー、バッチスクリプト |
+| **エンドユーザーのセッション JWT** | `staffId` のないセッショントークン（`appRegistrationId` など） | スタッフ権限チェックの対象外。`owner_only` の管理操作はブロック | エンドユーザーの KYC、ライブネス、ログインのフロー |
 
 ---
 
-## Access Evaluation Pipeline
+## アクセス評価パイプライン
 
-Every request from an authenticated Staff member or Team API key is evaluated in strict order before touching upstream registries or billing:
+認証済みスタッフまたはチーム API キーからのリクエストはすべて、外部の登録機関への照会や課金が行われる前に、厳密な順序で評価されます。
 
 ```text
 Incoming Request (Authorization: Bearer <JWT>)
@@ -78,53 +78,53 @@ Incoming Request (Authorization: Bearer <JWT>)
 
 ---
 
-## Permission Resolution Precedence & Guardrails
+## 権限決定の優先順位とガードレール
 
-When computing a staff member's effective permissions (`GET /v2/staff/me/permissions`):
+スタッフの有効な権限を計算する場合（`GET /v2/staff/me/permissions`）:
 
-1. **Custom Role (`customRole`)**: If the staff member references a `ClientRole`, that role's normalized matrix serves as the base; otherwise the built-in system preset (`DEFAULT_MATRIX_CODES[role]`) is used.
-2. **Per-Staff Override (`customPermissions`)**: When set directly on the `Staff` record, `customPermissions` replaces the role's matrix as the base.
-3. **Temporary Grants (`temporaryGrants`)**: Active, non-revoked grants whose `expiresAt` is in the future (or `null` for permanent grants) are merged additively (`true` unlocks the granted `(resource, action)` pair without widening unrelated modules).
-4. **Legacy Custom Role Compatibility**: Custom roles created before `smartReportsResults` was introduced automatically inherit `smartReportsBatch` flags unless `smartReportsResults` is explicitly configured.
-5. **Owner-Only Guardrail**: `workspaceSettings.delete` is always forced to `false` for all staff roles and overrides.
-6. **Anti-Escalation Protection**: No staff actor (including `admin` or `team_manager`) can create a role, assign a role, or grant overrides exceeding their own effective permission set — attempts throw `403 cannot_escalate_permissions`.
+1. **カスタムロール（`customRole`）**: スタッフが `ClientRole` を参照している場合は、そのロールの正規化されたマトリクスが基準になります。それ以外の場合は組み込みのシステムプリセット（`DEFAULT_MATRIX_CODES[role]`）が使われます。
+2. **スタッフ個別の設定（`customPermissions`）**: `Staff` レコードに直接設定した場合、ロールのマトリクスに代わって `customPermissions` が基準になります。
+3. **一時的な権限付与（`temporaryGrants`）**: `expiresAt` が未来の日時（恒久的な付与の場合は `null`）で、取り消されていない有効な権限が加算的に統合されます（`true` は付与された `(resource, action)` の組だけを許可し、無関係なモジュールは広げません）。
+4. **従来のカスタムロールとの互換性**: `smartReportsResults` の導入前に作成されたカスタムロールは、`smartReportsResults` を明示的に設定しない限り、`smartReportsBatch` のフラグを自動的に引き継ぎます。
+5. **オーナー専用の保護**: `workspaceSettings.delete` は、すべてのスタッフロールと個別設定で常に `false` に固定されます。
+6. **権限昇格の防止**: どのスタッフも（`admin` や `team_manager` を含む）、自分の有効な権限を超えるロールの作成・割り当てや個別設定の付与はできません。試みると `403 cannot_escalate_permissions` が返されます。
 
 ---
 
-## Built-In System Roles
+## 組み込みシステムロール
 
-Every invited staff member receives one of **8 immutable built-in system presets** (or a tenant-specific custom role via `POST /v2/client-roles`):
+招待されたスタッフには、**変更不可の 8 つの組み込みシステムプリセット**のいずれか（または `POST /v2/client-roles` で作成したテナント固有のカスタムロール）が割り当てられます。
 
-| Role Slug | Persona | Core Capabilities | Key Restrictions & Boundaries |
+| ロールスラッグ | 担当者像 | 主な権限 | 主な制限と境界 |
 | --- | --- | --- | --- |
-| `admin` | Workspace Administrator | Full CRUD, execute, approve, and export across all operational modules; `team.readAll` + `team.manageOwnTeam`; API key management | Cannot delete workspace settings (`workspaceSettings.delete`) or escalate above own ceiling |
-| `team_manager` | Country / Department Lead | Manages staff, child sub-teams, monthly budgets, access requests (`team.manageOwnTeam`), operations, and CECO statement export (`billingUsage.export`) | Scoped strictly to own `team`, `additionalTeams`, and `parentTeam` descendants; no workspace credits/cards, API key creation, or sibling team access |
-| `compliance_officer` | KYC / KYB & Fleet Reviewer | Approves/rejects KYC & KYB dossiers, acknowledges SmartFleet rules/alerts, executes checks, exports compliance reports | No API key management, billing mutations, or team admin |
-| `developer` | Integration Engineer | Full SmartCheck Playground, projects/flows, templates, webhooks (`manageKeys`), API keys (`create`/`delete`/`manageKeys`), technical lookups | No manual KYC/KYB approval and no billing or team management |
-| `finance` | Billing & Accounting | Manages credits, cards, subscriptions, invoices, Cost Centers (`CO`/`CECO`), and Usage/CECO statement exports | Zero access to PII records (`SmartEnroll`, `SmartBusiness`), API Playground, or API keys |
-| `operator` | Day-to-Day Verification Ops | Executes API checks, SmartScan, biometrics, SmartBatch presets/jobs, SmartLinks, and fleet operational updates | Cannot manage teams, billing, API keys, or delete core configurations |
-| `report_builder` | Document Template Designer | Designs SmartReport templates and Batch Configurations (`smartReportsTemplates` & `smartReportsBatch`) | Zero access to executed report results (`smartReportsResults`), applicant PII, API keys, or billing (`allowAccessRequests: false`) |
-| `viewer` | Strict Read-Only Auditor | Read-only visibility into dashboards, records, monitoring status, usage summaries, and non-PII reports | Zero mutations, executions, exports, or administrative controls |
+| `admin` | ワークスペース管理者 | 全運用モジュールの CRUD、実行、承認、エクスポート。`team.readAll` + `team.manageOwnTeam`。API キーの管理 | ワークスペース設定の削除（`workspaceSettings.delete`）と、自身の権限上限を超える昇格は不可 |
+| `team_manager` | 国 / 部門の責任者 | スタッフ、配下のサブチーム、月次予算、アクセス申請（`team.manageOwnTeam`）、運用、CECO 明細書のエクスポート（`billingUsage.export`）を管理 | 自分の `team`、`additionalTeams`、`parentTeam` の配下に厳密に限定。ワークスペースのクレジット/カード、API キーの作成、同列チームへのアクセスは不可 |
+| `compliance_officer` | KYC / KYB と車両の審査担当者 | KYC・KYB 案件の承認/却下、SmartFleet のルール/アラートの確認、チェックの実行、コンプライアンスレポートのエクスポート | API キーの管理、請求の変更、チームの管理は不可 |
+| `developer` | 連携エンジニア | SmartCheck Playground の全機能、プロジェクト/フロー、テンプレート、Webhook（`manageKeys`）、API キー（`create`/`delete`/`manageKeys`）、技術的な照会 | KYC/KYB の手動承認、請求管理、チーム管理は不可 |
+| `finance` | 請求と会計 | クレジット、カード、サブスクリプション、請求書、コストセンター（`CO`/`CECO`）、利用状況/CECO 明細書のエクスポートを管理 | 個人情報の記録（`SmartEnroll`、`SmartBusiness`）、API Playground、API キーへのアクセスは一切不可 |
+| `operator` | 日常の検証業務 | API チェック、SmartScan、生体認証、SmartBatch のプリセット/ジョブ、SmartLinks、車両の運用更新を実行 | チーム、請求、API キーの管理と、主要な設定の削除は不可 |
+| `report_builder` | ドキュメントテンプレート設計者 | SmartReport テンプレートとバッチ設定を設計（`smartReportsTemplates` と `smartReportsBatch`） | 実行済みレポートの結果（`smartReportsResults`）、申請者の個人情報、API キー、請求へのアクセスは一切不可（`allowAccessRequests: false`） |
+| `viewer` | 完全読み取り専用の監査担当者 | ダッシュボード、記録、モニタリング状況、利用サマリー、個人情報を含まないレポートの閲覧のみ | 変更、実行、エクスポート、管理操作は一切不可 |
 
-### Legacy Role Slug Normalization
+### 従来のロールスラッグの変換
 
-| Legacy Slug | Canonical Role Normalized To |
+| 従来のスラッグ | 変換先の正規ロール |
 | --- | --- |
 | `administrador` | `admin` |
 | `desarrollador` | `developer` |
 | `contabilidad` | `finance` |
 | `empleado` | `operator` |
-| *Any unrecognized string* | `viewer` (fail-safe least privilege) |
+| *認識されない文字列すべて* | `viewer`（安全のための最小権限） |
 
-:::tip Need the full 27-module matrix?
-See [API, Permissions Matrix & MCP Reference](/verifik-ja/team-and-access/api-and-permissions-reference) for every module resource key, action code (`RCUDEAXKLM`), endpoint list, error catalog, and all 24 MCP tools.
+:::tip 27 モジュールの全マトリクスが必要ですか？
+全モジュールのリソースキー、アクションコード（`RCUDEAXKLM`）、エンドポイント一覧、エラー一覧、24 個の MCP ツールについては、[API・権限マトリクス・MCP リファレンス](/verifik-ja/team-and-access/api-and-permissions-reference)をご覧ください。
 :::
 
 ---
 
-## Custom Roles & Endpoint Policies
+## カスタムロールとエンドポイントポリシー
 
-Workspace admins and Owners can inspect all built-in presets, duplicate one as a starting point, or create custom roles with per-endpoint URL policies (`mode: "all" | "allowlist" | "blocklist"`).
+ワークスペースの管理者とオーナーは、すべての組み込みプリセットの確認、プリセットを複製しての利用、エンドポイントごとの URL ポリシー（`mode: "all" | "allowlist" | "blocklist"`）を設定したカスタムロールの作成ができます。
 
 <Tabs groupId="http-js">
 <TabItem value="curl" label="cURL" default>
@@ -194,18 +194,18 @@ console.log("Created role:", data._id);
 
 ---
 
-## Just-in-Time (JIT) Access Requests & Revocation
+## ジャストインタイム（JIT）のアクセス申請と取り消し
 
-When a staff member hits a restricted resource or an exhausted Sub-Team budget, Verifik returns `403` with `canRequestAccess: true` (unless disabled on the role, such as `report_builder` where `allowAccessRequests` defaults to `false`).
+スタッフが制限されたリソースにアクセスした場合や、サブチームの予算を使い切った場合、Verifik は `canRequestAccess: true` とともに `403` を返します（`allowAccessRequests` の既定値が `false` の `report_builder` のように、ロールで無効になっている場合を除く）。
 
-1. **Submit a request (`POST /v2/staff-access-requests`)**: Supports `type`: `"resource_access"`, `"role_upgrade"`, or `"budget_increase"`, with requested duration `"24h"`, `"7d"`, `"30d"`, or `"permanent"`.
-2. **Inspect own requests (`GET /v2/staff-access-requests/mine`)** or **cancel (`POST /v2/staff-access-requests/:id/cancel`)**.
-3. **Scoped approval/rejection**:
-   - Workspace Owners and `team.readAll` admins review all workspace requests.
-   - `team_manager` leads can approve or reject requests **only** for staff belonging to their own/additional/descendant Sub-Teams (`403 team_out_of_scope` otherwise).
-4. **Immediate revocation**:
-   - Call `POST /v2/staff-access-requests/:id/revoke` (or `DELETE /v2/staff/:id/grants/:grantId`) to immediately expire a temporary grant.
-   - Call `POST /v2/staff/:id/revoke-session` to rotate the staff member's `JWTPhrase` and invalidate all active Staff JWTs immediately.
+1. **申請の送信（`POST /v2/staff-access-requests`）**: `type` には `"resource_access"`、`"role_upgrade"`、`"budget_increase"` を、希望期間には `"24h"`、`"7d"`、`"30d"`、`"permanent"` を指定できます。
+2. **自分の申請の確認（`GET /v2/staff-access-requests/mine`）** または **取り消し（`POST /v2/staff-access-requests/:id/cancel`）**。
+3. **スコープに応じた承認/却下**:
+   - ワークスペースオーナーと `team.readAll` を持つ管理者は、ワークスペースのすべての申請を審査します。
+   - `team_manager` の責任者は、自分のサブチーム、追加のサブチーム、配下のサブチームに属するスタッフの申請**のみ**を承認または却下できます（それ以外は `403 team_out_of_scope`）。
+4. **即時の取り消し**:
+   - 一時的な権限を直ちに失効させるには、`POST /v2/staff-access-requests/:id/revoke`（または `DELETE /v2/staff/:id/grants/:grantId`）を呼び出します。
+   - `POST /v2/staff/:id/revoke-session` を呼び出すと、スタッフの `JWTPhrase` が更新され、有効なスタッフ JWT がすべて直ちに無効になります。
 
 <Tabs groupId="http-js">
 <TabItem value="curl" label="cURL" default>
@@ -262,20 +262,20 @@ await fetch(`https://api.verifik.co/v2/staff/${staffId}/revoke-session`, {
 
 ---
 
-## Immutable RBAC & Team Audit Trail
+## 変更不可の RBAC・チーム監査証跡
 
-Every security-sensitive mutation records an immutable `StaffAuditLog` document containing actor identity, target resource, Sub-Team context, IP address, user agent, and structured diff metadata.
+セキュリティ上重要な変更はすべて、実行者の身元、対象リソース、サブチームのコンテキスト、IP アドレス、ユーザーエージェント、構造化された差分メタデータを含む変更不可の `StaffAuditLog` ドキュメントとして記録されます。
 
-- **Endpoint**: `GET https://api.verifik.co/v2/staff-audit-logs`
-- **Required permission**: `team.read`
-- **Scoped visibility**: Global admins (`team.readAll`) view all workspace logs; `team_manager` callers see only events tied to their managed sub-teams (`team` + `additionalTeams` + descendants) or triggered by themselves.
-- **Query parameters**:
-  - `team`: Filter by Sub-Team ObjectId
-  - `action`: Filter by exact event action (for example `staff.update`, `staff.invite`, `team.create`, `team.api_key_create`, `access_request.approve`, `smart_report.signed_download`)
+- **エンドポイント**: `GET https://api.verifik.co/v2/staff-audit-logs`
+- **必要な権限**: `team.read`
+- **スコープに基づく表示範囲**: 全体管理者（`team.readAll`）はワークスペースの全ログを閲覧できます。`team_manager` は、自分が管理するサブチーム（`team` + `additionalTeams` + 配下）に関連するイベントか、自分が発生させたイベントのみを閲覧できます。
+- **クエリパラメータ**:
+  - `team`: サブチームの ObjectId で絞り込み
+  - `action`: イベントのアクション名の完全一致で絞り込み（例: `staff.update`、`staff.invite`、`team.create`、`team.api_key_create`、`access_request.approve`、`smart_report.signed_download`）
   - `resourceType`: `staff` | `team` | `clientRole` | `staffAccessRequest` | `clientSettings` | `smartReport` | `smartReportTemplate` | `batchConfiguration`
-  - `startDate`, `endDate`: ISO-8601 date/time bounds
-  - `page`, `limit`: Pagination (`limit <= 200`)
-  - `format`: `json` (default) or `csv` (neutralizes spreadsheet formula prefixes `=`, `+`, `-`, `@`, tab, CR)
+  - `startDate`、`endDate`: ISO-8601 形式の日時の範囲
+  - `page`、`limit`: ページネーション（`limit <= 200`）
+  - `format`: `json`（既定）または `csv`（表計算の数式接頭辞 `=`、`+`、`-`、`@`、タブ、CR を無害化）
 
 ```json
 {
@@ -299,6 +299,6 @@ Every security-sensitive mutation records an immutable `StaffAuditLog` document 
 
 ## 次のステップ
 
-- [Sub-Teams, Hierarchy & Scoped Visibility](/verifik-ja/team-and-access/sub-teams-and-visibility)
-- [Multi-Country Enterprise Setup Guide](/verifik-ja/team-and-access/multi-country-setup-guide)
-- [API, Full Matrix & MCP Reference](/verifik-ja/team-and-access/api-and-permissions-reference)
+- [サブチーム、階層、表示範囲](/verifik-ja/team-and-access/sub-teams-and-visibility)
+- [複数国エンタープライズの設定ガイド](/verifik-ja/team-and-access/multi-country-setup-guide)
+- [API・全権限マトリクス・MCP リファレンス](/verifik-ja/team-and-access/api-and-permissions-reference)

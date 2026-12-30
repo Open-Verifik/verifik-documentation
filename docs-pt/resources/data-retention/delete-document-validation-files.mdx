@@ -1,21 +1,21 @@
 ---
 id: delete-document-validation-files
-title: Delete Document Files
+title: "Excluir arquivos do documento"
 sidebar_label: "Excluir arquivos de documentos"
-description: Erase stored document images from DigitalOcean Spaces while preserving verification results
+description: "Apague as imagens de documentos armazenadas no DigitalOcean Spaces, preservando os resultados da verificação"
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete Document Files
+# Excluir arquivos do documento
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}/files"
-	title="Delete Document Files"
-	summary="Permanently removes document front and back image files from storage for a single validation record. The verification metadata, status, and scores are preserved for billing and reporting."
+	title="Excluir arquivos do documento"
+	summary="Remove permanentemente do armazenamento os arquivos de imagem da frente e do verso do documento de um único registro de validação. Os metadados, o status e as pontuações da verificação são preservados para cobrança e relatórios."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the document validation record"
+			"description": "O identificador único do registro de validação de documento"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -91,6 +91,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 DELETE https://api.verifik.co/v2/document-validations/{id}/files
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: delete-a-document-liveness
-title: "Delete a Document Liveness Validation"
+title: "删除证件活体检测验证"
 sidebar_label: "删除证件活体检测"
-description: "Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage."
+description: "永久删除已存储的证件活体检测验证记录，并从私有对象存储中清除其关联的证件图像。"
 hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-liveness/{id}
@@ -12,21 +12,21 @@ slug: /resources/delete-a-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Document Liveness Validation
+# 删除证件活体检测验证
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Delete a Document Liveness Validation"
-	summary="Permanently deletes a Document Liveness record owned by your authenticated client. If created with saveImage: true, Verifik also removes the stored document image object from private storage."
+	title="删除证件活体检测验证"
+	summary="永久删除您已认证客户端所拥有的证件活体检测记录。如果创建时使用了 saveImage: true，Verifik 还会从私有存储中移除已保存的证件图像对象。"
 	badges={[
-		{ label: "Permanent irreversible purge", tone: "warning" },
-		{ label: "Removes stored image & metadata", tone: "info" },
+		{ label: "永久清除，不可恢复", tone: "warning" },
+		{ label: "移除已存储的图像与元数据", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT with delete permission." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "具有删除权限的客户端 JWT。" },
 	]}
 	pathParams={[
 		{
@@ -34,7 +34,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: true,
 			example: "69001b0d3440483cbaae2d68",
-			description: "24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return `400:invalid_id`.",
+			description: "要删除的证件活体检测记录的 24 位十六进制 MongoDB ObjectId。格式错误的 ID 会返回 `400:invalid_id`。",
 		},
 	]}
 	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Deleted Document Liveness record confirmation.",
+			description: "证件活体检测记录的删除确认。",
 			body: {
 				data: {
 					_id: "69001b0d3440483cbaae2d68",
@@ -60,32 +60,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 400,
 			id: "400-invalid",
 			label: "400 Invalid ID",
-			description: "Malformed ObjectId parameter.",
+			description: "ObjectId 参数格式错误。",
 			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
 			status: 403,
 			id: "403-forbidden",
 			label: "403 Forbidden",
-			description: "Staff/token lacks delete permission.",
+			description: "员工/令牌缺少删除权限。",
 			body: { code: "Forbidden", message: "forbidden" },
 		},
 		{
 			status: 404,
 			id: "404-not-found",
 			label: "404 Not Found",
-			description: "Record not found or owned by another tenant.",
+			description: "未找到记录，或记录归其他租户所有。",
 			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
 		},
 	]}
 	aiNotes={[
-		"Destructive operation: confirm explicit user intent before executing DELETE /v2/document-liveness/{id}.",
-		"Document Liveness records are immutable forensic evaluations (no PUT endpoint exists).",
+		"破坏性操作：在执行 DELETE /v2/document-liveness/{id} 之前，请确认用户的明确意图。",
+		"证件活体检测记录是不可变的取证评估结果（不存在 PUT 接口）。",
 	]}
 />
 
-:::warning Permanent action
-Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
+:::warning 永久性操作
+删除不可恢复，会立即移除验证记录以及与之关联的所有已保存图像文件。
 :::
 
 <details>
@@ -97,7 +97,7 @@ Deletion is irreversible and immediately removes both the validation record and 
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (24-hex ObjectId, required)
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（24 位十六进制 ObjectId，必填）
 
 </details>

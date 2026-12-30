@@ -1,67 +1,67 @@
 ---
 id: identity-verification
-title: "Identity Verification API Guide | Verify Identity with Government Data"
-sidebar_label: "Identity Verification"
-description: "Learn how to verify identities using Verifik's Identity Verification API. Validate government IDs, personal information and identity data through a single developer-friendly integration."
+title: "신원 확인 API 가이드 | 정부 데이터로 신원 확인"
+sidebar_label: "신원 확인"
+description: "Verifik 신원 확인 API로 신원을 확인하는 방법을 알아보세요. 개발자 친화적인 단일 연동으로 정부 발급 신분증, 개인 정보, 신원 데이터를 검증할 수 있습니다."
 slug: /identity/ekyc-identity-verification-guide
 ---
 
-# Identity Verification API Guide
+# 신원 확인 API 가이드
 
-**Fast, secure and automated verification**
+**빠르고 안전한 자동 확인**
 
-Properly verifying official documents is key to complying with KYC (Know your customer) / AML (anti-money laundering) regulations, preventing fraud, and building trust in digital transactions.
+공식 문서를 제대로 확인하는 것은 KYC(Know your customer) / AML(자금세탁 방지) 규정을 준수하고, 사기를 예방하며, 디지털 거래의 신뢰를 구축하는 핵심입니다.
 
-With Verifik, you can validate official documents in seconds by cross-checking the information captured from the document against local and international government sources.
+Verifik을 사용하면 문서에서 캡처한 정보를 국내외 정부 출처와 교차 확인하여 몇 초 만에 공식 문서를 검증할 수 있습니다.
 
-In the digital age, this data is essential for:
+디지털 시대에 이 데이터는 다음에 필수적입니다:
 
-- User authentication.
-- Digital onboarding.
-- Fraud prevention.
-- Regulatory compliance.
-- Electronic signatures and contracts.
-- Access to financial services, insurance, education, telecommunications, and more.
+- 사용자 인증.
+- 디지털 온보딩.
+- 사기 방지.
+- 규정 준수.
+- 전자 서명 및 계약.
+- 금융 서비스, 보험, 교육, 통신 등의 이용.
 
-## Types of official documents
+## 공식 문서 유형
 
-Each country has a set of official documents. Among the most common are:
+국가마다 공식 문서가 있습니다. 가장 흔한 문서는 다음과 같습니다:
 
-- **Identity document (national ID card):** primary identification in most Latin American and European countries, but less common where the legal system follows common law. It includes a photo, signature, unique number, personal data, and sometimes fingerprints.
-- **Passport:** international travel document issued by the competent authority of the country.
-- **Identity cards for minors:** official identification for people under legal age.
-- **Driver license:** in some countries, especially the United States and Canada, it is widely used as a primary identification document.
+- **신분증(국가 신분증):** 대부분의 라틴아메리카 및 유럽 국가에서 주된 신분 증명 수단이지만, 영미법 체계를 따르는 곳에서는 덜 일반적입니다. 사진, 서명, 고유 번호, 개인 정보가 포함되며 지문이 포함되기도 합니다.
+- **여권:** 해당 국가의 관할 당국이 발급하는 국제 여행 문서입니다.
+- **미성년자 신분증:** 법정 성년에 이르지 않은 사람을 위한 공식 신분증입니다.
+- **운전면허증:** 일부 국가, 특히 미국과 캐나다에서는 주된 신분증으로 널리 사용됩니다.
 
-## What is an identity document?
+## 신분증이란 무엇인가요?
 
-An identity document is an official record issued by a governmental authority (Latin American or European) that uniquely identifies a person or citizen of that country. In most Ibero-American and European countries the national ID is mandatory and is the main mechanism for validating identity or confirming citizenship—whereas in jurisdictions rooted in Anglo-American legal traditions it tends to play a smaller everyday role.
+신분증은 (라틴아메리카 또는 유럽의) 정부 기관이 발급하는 공식 기록으로, 해당 국가의 개인 또는 국민을 고유하게 식별합니다. 대부분의 이베로아메리카 및 유럽 국가에서는 국가 신분증이 의무이며 신원 검증이나 시민권 확인의 주된 수단입니다. 반면 영미법 전통을 따르는 관할 지역에서는 일상에서의 역할이 상대적으로 작은 편입니다.
 
-The document typically includes information such as name, date of birth, identification number, photograph, and signature. Each country uses its own terminology; the following guide summarizes the usual identifiers.
+문서에는 일반적으로 이름, 생년월일, 식별 번호, 사진, 서명 등의 정보가 포함됩니다. 국가마다 고유한 용어를 사용하며, 다음 가이드에서 일반적인 식별자를 요약합니다.
 
-## Identity Document Guide
+## 신분증 가이드
 
-Different countries use different citizen identification systems with their respective terms. Verifik unifies these under a single search parameter.
+국가마다 서로 다른 국민 식별 체계와 용어를 사용합니다. Verifik은 이를 하나의 검색 매개변수로 통합합니다.
 
-**Identifiers by country:**
+**국가별 식별자:**
 
-- [**CI** (Cédula de Identidad) or Identity Card:](https://verifik.co/en/identity-verification-latam/) Bolivia, Brazil, Chile, Costa Rica, Ecuador, Nicaragua, Uruguay, Venezuela.
-- [**DNI** (Documento Nacional de Identidad) or National Identity Document:](https://verifik.co/en/dni-verification-latin-america/) Argentina, Spain, Honduras, Peru.
-- [**CC** (Cédula de Ciudadanía) or Citizen Card:](https://verifik.co/en/identity-verification-colombia/) Colombia.
-- [**CURP** (Clave Única de Registro de Población) or Unique Population Registry Code:](https://verifik.co/en/identity-verification-curp-mexico/) Mexico.
-- [**DPI** (Documento Personal de Identificación) or Personal Identification Document:](https://verifik.co/en/identity-verification-dpi-guatemala/) Guatemala.
-- [**DUI** (Documento Único de Identidad) or Unique Identity Document:](https://verifik.co/en/identity-verification-dui-el-salvador/) El Salvador.
-- [**CIE** (Cédula de Identidad y Electoral) or Identity and Electoral Card:](https://verifik.co/en/identity-verification-cie-dominican-republic/) Dominican Republic.
-- [**CIC** (Cédula de Identidad Civil) or Civil Identity Card:](https://verifik.co/en/identity-verification-cic-paraguay/) Paraguay.
-- [**CID** (Cédula de Identidad Personal) or Personal ID Card:](https://verifik.co/en/identity-verification-cip-panama/) Panama.
-- **Carné de Identidad or Identity Card:** Cuba.
+- [**CI** (Cédula de Identidad) 또는 신분증:](https://verifik.co/en/identity-verification-latam/) 볼리비아, 브라질, 칠레, 코스타리카, 에콰도르, 니카라과, 우루과이, 베네수엘라.
+- [**DNI** (Documento Nacional de Identidad) 또는 국가 신분증:](https://verifik.co/en/dni-verification-latin-america/) 아르헨티나, 스페인, 온두라스, 페루.
+- [**CC** (Cédula de Ciudadanía) 또는 시민권 카드:](https://verifik.co/en/identity-verification-colombia/) 콜롬비아.
+- [**CURP** (Clave Única de Registro de Población) 또는 고유 인구 등록 코드:](https://verifik.co/en/identity-verification-curp-mexico/) 멕시코.
+- [**DPI** (Documento Personal de Identificación) 또는 개인 식별 문서:](https://verifik.co/en/identity-verification-dpi-guatemala/) 과테말라.
+- [**DUI** (Documento Único de Identidad) 또는 고유 신분증:](https://verifik.co/en/identity-verification-dui-el-salvador/) 엘살바도르.
+- [**CIE** (Cédula de Identidad y Electoral) 또는 신분 및 선거인 카드:](https://verifik.co/en/identity-verification-cie-dominican-republic/) 도미니카 공화국.
+- [**CIC** (Cédula de Identidad Civil) 또는 시민 신분증:](https://verifik.co/en/identity-verification-cic-paraguay/) 파라과이.
+- [**CID** (Cédula de Identidad Personal) 또는 개인 신분증:](https://verifik.co/en/identity-verification-cip-panama/) 파나마.
+- **Carné de Identidad 또는 신분증:** 쿠바.
 
-<img src="/img/regional-identity-document-guide.png" alt="Regional guide to identity document identifiers" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
+<img src="/img/regional-identity-document-guide.png" alt="지역별 신분증 식별자 가이드" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
 
-## Which identity documents can be validated with Verifik?
+## Verifik으로 어떤 신분증을 검증할 수 있나요?
 
-Verifik supports official identity document verification for **20 countries**, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Honduras, Mexico, Panama, Paraguay, Peru, Spain, United States, Uruguay, and Venezuela.
+Verifik은 아르헨티나, 볼리비아, 브라질, 캐나다, 칠레, 콜롬비아, 코스타리카, 도미니카 공화국, 에콰도르, 엘살바도르, 과테말라, 온두라스, 멕시코, 파나마, 파라과이, 페루, 스페인, 미국, 우루과이, 베네수엘라를 포함한 **20개국**의 공식 신분증 확인을 지원합니다.
 
-## How We Do It
+## 처리 방식
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -147,7 +147,7 @@ Verifik supports official identity document verification for **20 countries**, i
   </div>
 </div>
 
-## Industries We Serve
+## 지원 산업
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -316,15 +316,15 @@ Verifik supports official identity document verification for **20 countries**, i
 
 ## 기업을 위한 이점
 
-Proper document validation allows our clients to:
+문서를 제대로 검증하면 다음과 같은 이점이 있습니다:
 
-- Reduce onboarding fraud
-- Meet KYC and AML regulatory requirements
-- Automate processes and lower operating costs
-- Improve user registration time
-- Simple and secure API integration
-- Verification in seconds
+- 온보딩 사기 감소
+- KYC 및 AML 규제 요건 충족
+- 프로세스 자동화 및 운영 비용 절감
+- 사용자 등록 시간 단축
+- 간편하고 안전한 API 연동
+- 몇 초 만에 확인
 
-## Ready to validate identity documents securely?
+## 신분증을 안전하게 검증할 준비가 되셨나요?
 
-👉 [**Request a personalized demo**](https://verifik.co/agendar-sesion/)
+👉 [**맞춤 데모 신청하기**](https://verifik.co/agendar-sesion/)

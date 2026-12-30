@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-encrypt-qr-code
-title: "Encrypt HumanID QR Code"
+title: "加密 HumanID 二维码"
 sidebar_label: "加密 HumanID 二维码"
-description: "Create a HumanID and encapsulate it in a QR code"
+description: "创建 HumanID 并将其封装到二维码中"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/encrypt-qr-code
@@ -12,33 +12,33 @@ slug: /biometrics/humanID-encrypt-qr-code
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Encrypt HumanID QR Code
+# 加密 HumanID 二维码
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/encrypt-qr-code"
-	title="Encrypt HumanID QR Code"
-	summary="Create a Zero-Knowledge HumanID verifiable credential and return it encapsulated inside a scannable base64 PNG QR code (humanIDQR) for offline sharing, mobile wallets, and physical access cards."
+	title="加密 HumanID 二维码"
+	summary="创建零知识 HumanID 可验证凭证，并将其封装在可扫描的 base64 PNG 二维码（humanIDQR）中返回，可用于离线共享、移动钱包和实体门禁卡。"
 	badges={[
-		{ label: "Returns Base64 PNG QR (humanIDQR)", tone: "info" },
-		{ label: "Zero Biometric Template Storage", tone: "success" },
+		{ label: "返回 Base64 PNG 二维码（humanIDQR）", tone: "info" },
+		{ label: "不存储生物特征模板", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "具有 `humanAuthn:execute` 权限的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "publicData", type: "object", required: true, description: "Public string key-value map stored with the HumanID." },
-		{ name: "metadata", type: "object", required: true, description: "Private string key-value map encrypted into the HumanID." },
-		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "Unique alphanumeric identifier (no spaces or special characters)." },
-		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "Require a live face when decrypting later." },
-		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Require a live face during HumanID creation." },
-		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Liveness anti-spoof strictness." },
-		{ name: "password", type: "string", required: false, description: "Optional password layer." },
-		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "cloud", "none"], description: "Store in IPFS (`ipfs`), Verifik managed cloud storage (`cloud`), or return without Verifik persistence (`none`)." },
+		{ name: "publicData", type: "object", required: true, description: "与 HumanID 一起存储的公开字符串键值映射。" },
+		{ name: "metadata", type: "object", required: true, description: "加密到 HumanID 中的私有字符串键值映射。" },
+		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64 编码的人脸图像。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "采集所用操作系统（`DESKTOP`、`ANDROID`、`IOS`）。" },
+		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "唯一的字母数字标识符（不含空格或特殊字符）。" },
+		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "要求日后解密时必须为真人人脸。" },
+		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "要求创建 HumanID 时必须为真人人脸。" },
+		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "活体检测防伪严格程度。" },
+		{ name: "password", type: "string", required: false, description: "可选的密码保护层。" },
+		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "cloud", "none"], description: "存储到 IPFS（`ipfs`）、Verifik 托管的云存储（`cloud`），或直接返回而不在 Verifik 保存（`none`）。" },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",
@@ -59,7 +59,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Base64 PNG QR code data URI (humanIDQR) plus IPFS metadata.",
+			description: "Base64 PNG 二维码数据 URI（humanIDQR）及 IPFS 元数据。",
 			body: {
 				data: {
 					humanIDQR: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAI...",
@@ -81,8 +81,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- `humanIDQR` is a `data:image/png;base64,...` image ready to display directly in web/mobile UIs or save as a PNG file.
-- Contains the exact same encrypted zero-knowledge payload as `POST /v2/human-id/encrypt`.
+- `humanIDQR` 是 `data:image/png;base64,...` 格式的图像，可直接在网页/移动端界面中显示，或保存为 PNG 文件。
+- 包含与 `POST /v2/human-id/encrypt` 完全相同的加密零知识载荷。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -93,7 +93,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/human-id/encrypt-qr-code
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `publicData`, `metadata`, `faceBase64`, `os`, `identifier`, `requireLiveness`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`publicData`、`metadata`、`faceBase64`、`os`、`identifier`、`requireLiveness`。
 
 </details>

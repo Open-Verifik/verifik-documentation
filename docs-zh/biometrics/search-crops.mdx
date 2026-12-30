@@ -1,8 +1,8 @@
 ---
 id: search-crops
-title: "Face Search 1:N (Crops)"
+title: "人脸搜索 1:N（裁剪图）"
 sidebar_label: "人脸检索 1:N（裁剪图）"
-description: "1:N search optimized for small face crops (e.g. max ~120×120)"
+description: "针对小尺寸人脸裁剪图优化的 1:N 搜索（例如最大 ~120×120）"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search/crops
@@ -12,28 +12,28 @@ slug: /biometrics/search-crops
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Crops)
+# 人脸搜索 1:N（裁剪图）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search/crops"
-	title="Face Search 1:N (Crops)"
-	summary="1:N face identification tuned specifically for tight face crops (around 120×120) produced by detection pipelines or low-resolution cameras. Supports Base64 crops or HTTPS image URLs."
+	title="人脸搜索 1:N（裁剪图）"
+	summary="专门针对检测流水线或低分辨率摄像头生成的紧凑人脸裁剪图（约 120×120）调优的 1:N 人脸识别。支持 Base64 裁剪图或 HTTPS 图像 URL。"
 	badges={[
-		{ label: "Tuned for Tight Face Crops (~120×120)", tone: "info" },
-		{ label: "Accepts Base64 or HTTPS URLs", tone: "success" },
+		{ label: "针对紧凑人脸裁剪图调优（~120×120）", tone: "info" },
+		{ label: "接受 Base64 或 HTTPS URL", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "images", type: "string[]", required: true, description: "Base64 face crops and/or HTTPS image URLs of the same subject." },
-		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.5`–`1.0`)." },
+		{ name: "images", type: "string[]", required: true, description: "同一人的 Base64 人脸裁剪图和/或 HTTPS 图像 URL。" },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "匹配阈值（`0.5`–`1.0`）。" },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "搜索引擎模式（`FAST` 或 `ACCURATE`）。" },
-		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code`." },
-		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Maximum results to return (up to `100`)." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "可选的集合 UUID `code`。" },
+		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "返回的最大结果数（最多 `100`）。" },
 	]}
 	sampleBody={{
 		images: ["<base64-small>"],
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked candidate persons matching the face crop.",
+			description: "与人脸裁剪图匹配的候选人员排名列表。",
 			body: {
 				id: "SC01",
 				data: [{ id: "person_id", name: "John Doe", score: 0.91, thumbnails: [{ id: "thumb_id", thumbnail: "<base64>" }] }],
@@ -59,14 +59,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Related documentation
+## 相关文档
 
-1. **[Face Search (1:N)](/verifik-zh/biometrics/search)** — Standard gallery search with full face images (`min_score` `0.2`–`1`).
-2. **[Face Search 1:N (Live)](/verifik-zh/biometrics/search-live-face)** — Liveness on the probe image, then 1:N search.
-3. **[Face Search 1:N (Active User)](/verifik-zh/biometrics/search-active-user)** — 1:N search for active-session flows without liveness.
-4. **[Verify Face (1:1)](/verifik-zh/biometrics/verify-face)** — Match crops or images against a known enrolled person ID.
-5. **[Face Detection](/verifik-zh/biometrics/face-validation)** — Detect faces in an image before calling search.
-6. **[List all persons](/verifik-zh/resources/list-all-persons)** — Inspect enrolled persons and metadata for your client.
+1. **[人脸搜索（1:N）](/verifik-zh/biometrics/search)** — 使用完整人脸图像的标准图库搜索（`min_score` `0.2`–`1`）。
+2. **[人脸搜索 1:N（实时）](/verifik-zh/biometrics/search-live-face)** — 先对探测图像进行活体检测，再执行 1:N 搜索。
+3. **[人脸搜索 1:N（活跃用户）](/verifik-zh/biometrics/search-active-user)** — 面向活跃会话流程的无活体检测 1:N 搜索。
+4. **[人脸验证（1:1）](/verifik-zh/biometrics/verify-face)** — 将裁剪图或图像与已注册的人员 ID 进行匹配。
+5. **[人脸检测](/verifik-zh/biometrics/face-validation)** — 在调用搜索之前检测图像中的人脸。
+6. **[列出所有人员](/verifik-zh/resources/list-all-persons)** — 查看您客户账户下已注册的人员和元数据。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -77,7 +77,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/search/crops
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Optional: `collection_id`, `max_results`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`images`、`min_score`（`0.5`–`1.0`）、`search_mode`。可选：`collection_id`、`max_results`。
 
 </details>

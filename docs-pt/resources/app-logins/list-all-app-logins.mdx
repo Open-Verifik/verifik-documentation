@@ -1,8 +1,8 @@
 ---
 id: list-all-app-logins
-title: "List All App Logins"
+title: "Listar todos os logins de aplicativo"
 sidebar_label: "Listar todos os logins de aplicativo"
-description: "Retrieve a list of all app login attempts with detailed validation information"
+description: "Obtenha uma lista de todas as tentativas de login de aplicativo com informações detalhadas de validação"
 hide_table_of_contents: true
 keywords:
   - v2/app-logins
@@ -22,14 +22,14 @@ slug: /resources/list-all-app-logins
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All App Logins
+# Listar todos os logins de aplicativo
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-logins"
-	title="List All App Logins"
-	summary="Retrieve a list of all app login attempts with detailed validation information"
+	title="Listar todos os logins de aplicativo"
+	summary="Obtenha uma lista de todas as tentativas de login de aplicativo com informações detalhadas de validação"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "number",
 			"required": false,
-			"description": "Specifies the page of the results to retrieve. Default is 1",
+			"description": "Especifica a página de resultados a ser obtida. O padrão é 1",
 			"default": 1,
 			"example": "1"
 		},
@@ -57,13 +57,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "array",
 			"required": false,
-			"description": "An array specifying which validations to include (e.g., emailValidation, phoneValidation, biometricValidation)"
+			"description": "Array que especifica quais validações incluir (por exemplo, emailValidation, phoneValidation, biometricValidation)"
 		},
 		{
 			"name": "sort",
 			"type": "string",
 			"required": false,
-			"description": "Field by which to sort the results. Default is by creation date (-createdAt)",
+			"description": "Campo pelo qual ordenar os resultados. O padrão é a data de criação (-createdAt)",
 			"default": "by",
 			"example": "-createdAt"
 		},
@@ -71,25 +71,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "where-existsemailValidation",
 			"type": "number",
 			"required": false,
-			"description": "Filter results where email validation exists (1 to include)"
+			"description": "Filtra resultados em que existe validação de e-mail (1 para incluir)"
 		},
 		{
 			"name": "where-existsphoneValidation",
 			"type": "number",
 			"required": false,
-			"description": "Filter results where phone validation exists (1 to include)"
+			"description": "Filtra resultados em que existe validação de telefone (1 para incluir)"
 		},
 		{
 			"name": "where-existsbiometricValidation",
 			"type": "number",
 			"required": false,
-			"description": "Filter results where biometric validation exists (1 to include)"
+			"description": "Filtra resultados em que existe validação biométrica (1 para incluir)"
 		},
 		{
 			"name": "likename",
 			"type": "string",
 			"required": false,
-			"description": "Search results by name (supports partial matching)"
+			"description": "Busca resultados por nome (aceita correspondência parcial)"
 		}
 	]}
 	sampleQuery={{"page":1,"populates[]":["emailValidation","phoneValidation","biometricValidation"],"sort":"-createdAt"}}
@@ -153,6 +153,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/app-logins
 ```
 
-- Query params: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`
+- Parâmetros de consulta: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: create-a-name-validation
-title: "Create a Name Validation"
+title: "创建姓名验证"
 sidebar_label: "创建姓名验证"
-description: "Perform name validation by comparing names extracted from documents with official government records"
+description: "将从证件中提取的姓名与政府官方记录进行比对，以验证姓名"
 hide_table_of_contents: true
 keywords:
   - PUT /v2/document-validations/{id}/validate
@@ -12,27 +12,27 @@ slug: /resources/create-a-name-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Name Validation
+# 创建姓名验证
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}/validate"
-	title="Create a Name Validation"
-	summary="Compare the names extracted from a Document Validation against official government registry records (Colombia CC/DRCC, Panama CCPA, Chile CL) and return per-field match confidence scores."
+	title="创建姓名验证"
+	summary="将从证件验证中提取的姓名与政府官方登记记录（哥伦比亚 CC/DRCC、巴拿马 CCPA、智利 CL）进行比对，并返回各字段的匹配置信度分数。"
 	badges={[
-		{ label: "Official Government Cross-Check", tone: "success" },
-		{ label: "Requires completed signUpForm + document", tone: "warning" },
+		{ label: "政府官方记录交叉核验", tone: "success" },
+		{ label: "需先完成 signUpForm 和 document", tone: "warning" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation record to cross-check." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "要交叉核对的证件验证记录的唯一 ObjectId。" },
 	]}
 	queryParams={[
-		{ name: "force", type: "boolean", required: false, default: false, example: false, description: "Force re-validation even if already validated." },
+		{ name: "force", type: "boolean", required: false, default: false, example: false, description: "即使已验证，也强制重新验证。" },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	sampleQuery={{ force: "false" }}
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Official name comparison result and confidence scores.",
+			description: "官方姓名比对结果和置信度分数。",
 			body: {
 				success: true,
 				data: {
@@ -63,17 +63,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Supported Regions & Document Types
+## 支持的地区和证件类型
 
-| Region       | Document Type | 说明                  |
+| 地区       | 证件类型 | 说明                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Driver's License   |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **巴拿马**   | `CCPA`        | 巴拿马国民身份证      |
+| **哥伦比亚** | `CC`          | 哥伦比亚国民身份证   |
+| **哥伦比亚** | `DRCC`        | 哥伦比亚驾驶证   |
+| **智利**    | `CL`          | 智利国民身份证     |
 
-:::warning Prerequisites & Billing
-Users must complete both the `signUpForm` step and the `document` step before name validation can run. Name validations incur a per-validation fee based on your SmartEnroll plan.
+:::warning 前提条件与计费
+用户必须先完成 `signUpForm` 和 `document` 两个步骤，才能运行姓名验证。姓名验证会根据您的 SmartEnroll 套餐按次收费。
 :::
 
 <details>
@@ -85,7 +85,7 @@ Users must complete both the `signUpForm` step and the `document` step before na
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional query: `force` (boolean).
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。可选查询参数：`force`（布尔值）。
 
 </details>

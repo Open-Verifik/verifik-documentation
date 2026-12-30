@@ -1,82 +1,82 @@
 ---
-title: "Colombia"
+title: "Colômbia"
 sidebar_label: "Visão geral"
-description: "Colombian vehicle validation service"
+description: "Serviço de validação de veículos da Colômbia"
 slug: /vehicle-validation/colombia
 ---
 
-# Colombia
+# Colômbia
 
-Comprehensive Colombian vehicle validation services providing access to multiple government databases and systems for vehicle verification, driver validation, and traffic-related information.
+Serviços completos de validação de veículos na Colômbia, com acesso a várias bases de dados e sistemas governamentais para verificação de veículos, validação de condutores e informações de trânsito.
 
-## Available Services
+## Serviços disponíveis
 
-### 🏛️ **Bogotá Municipal Services**
+### 🏛️ **Serviços municipais de Bogotá**
 
--   **[Taxes in Bogotá](/verifik-pt/vehicle-validation/colombia/bogota-taxes)** - Check vehicle tax status and payment history in Bogotá
--   **[Vehicle Fines Check](/verifik-pt/vehicle-validation/colombia/bogota-vehicle-fines)** - Query outstanding traffic fines and violations
--   **[Vehicle Accidentality](/verifik-pt/vehicle-validation/colombia/bogota-vehicle-accidentality)** - Access accident history and records
--   **[Pico y Placa](/verifik-pt/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa)** - Check vehicle restrictions and circulation schedules
+-   **[Impostos em Bogotá](/verifik-pt/vehicle-validation/colombia/bogota-taxes)** - Consulte a situação do imposto do veículo e o histórico de pagamentos em Bogotá
+-   **[Consulta de multas do veículo](/verifik-pt/vehicle-validation/colombia/bogota-vehicle-fines)** - Consulte multas e infrações de trânsito pendentes
+-   **[Acidentes do veículo](/verifik-pt/vehicle-validation/colombia/bogota-vehicle-accidentality)** - Acesse o histórico e os registros de acidentes
+-   **[Pico y Placa](/verifik-pt/vehicle-validation/colombia/vehicle-validation-colombia-bogota-pico-y-placa)** - Consulte as restrições do veículo e os horários de circulação
 
-### 🚗 **Fasecolda Services**
+### 🚗 **Serviços Fasecolda**
 
--   **[Vehicle Values by Plate](/verifik-pt/vehicle-validation/colombia-fasecolda-values-by-plate)** - Get current market values and appraisal data
--   **[Vehicle by Code](/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - Retrieve detailed vehicle information using unique codes
--   **[Claims Verification](/vehicle-validation/colombia-fasecolda-claims-verification)** - Verify accident reports and insurance claims
+-   **[Valores do veículo por placa](/verifik-pt/vehicle-validation/colombia-fasecolda-values-by-plate)** - Obtenha valores de mercado atuais e dados de avaliação
+-   **[Veículo por código](/verifik-pt/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - Obtenha informações detalhadas do veículo usando códigos únicos
+-   **[Verificação de sinistros](/verifik-pt/vehicle-validation/colombia-fasecolda-claims-verification)** - Verifique relatórios de acidentes e sinistros de seguro
 
-### 🚙 **RUNT (National Traffic Registry)**
+### 🚙 **RUNT (registro nacional de trânsito)**
 
--   **[Driver's License](/verifik-pt/vehicle-validation/colombia/runt-drivers-license)** - Validate Colombian driver's license information
--   **[Vehicle records by plate number](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate)** - Complete vehicle registration data
--   **[Vehicle records by plate number (simplified)](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate-simplified)** - Essential vehicle information
--   **[Vehicle records by VIN](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-vin)** - Vehicle identification using VIN numbers
+-   **[Carteira de motorista](/verifik-pt/vehicle-validation/colombia/runt-drivers-license)** - Valide as informações da carteira de motorista colombiana
+-   **[Registros do veículo por número da placa](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate)** - Dados completos de registro do veículo
+-   **[Registros do veículo por número da placa (simplificado)](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-plate-simplified)** - Informações essenciais do veículo
+-   **[Registros do veículo por VIN](/verifik-pt/vehicle-validation/colombia/runt-vehicle-by-vin)** - Identificação do veículo pelo número VIN
 
-### ⚖️ **SIMIT (Traffic Infractions System)**
+### ⚖️ **SIMIT (sistema de infrações de trânsito)**
 
--   **[SIMIT - Fines](/verifik-pt/vehicle-validation/colombia/simit-fines)** - Query traffic fines and penalties
--   **[SIMIT - Agreements](/verifik-pt/vehicle-validation/colombia/simit-agreements)** - Check payment agreements and settlements
--   **[SIMIT - Resolutions](/verifik-pt/vehicle-validation/colombia/simit-resolutions)** - Access administrative resolutions
--   **[General query by identification document](/verifik-pt/vehicle-validation/colombia/simit-general-query-by-document)** - Search by driver's ID number
--   **[General query by plate number](/verifik-pt/vehicle-validation/colombia/simit-general-query-by-plate)** - Search by vehicle plate number
+-   **[SIMIT - Multas](/verifik-pt/vehicle-validation/colombia/simit-fines)** - Consulte multas e penalidades de trânsito
+-   **[SIMIT - Acordos](/verifik-pt/vehicle-validation/colombia/simit-agreements)** - Consulte acordos de pagamento e quitações
+-   **[SIMIT - Resoluções](/verifik-pt/vehicle-validation/colombia/simit-resolutions)** - Acesse resoluções administrativas
+-   **[Consulta geral por documento de identificação](/verifik-pt/vehicle-validation/colombia/simit-general-query-by-document)** - Pesquise pelo número de identificação do condutor
+-   **[Consulta geral por número da placa](/verifik-pt/vehicle-validation/colombia/simit-general-query-by-plate)** - Pesquise pelo número da placa do veículo
 
-### 🎓 **SISCONMP Training Records**
+### 🎓 **Registros de treinamento SISCONMP**
 
--   **[SISCONMP Training Records](/verifik-pt/vehicle-validation/colombia/sisconmp-trainings)** - Access professional driver training certifications
+-   **[Registros de treinamento SISCONMP](/verifik-pt/vehicle-validation/colombia/sisconmp-trainings)** - Acesse certificações de treinamento de motoristas profissionais
 
-## Service Categories
+## Categorias de serviços
 
-### **Vehicle Information Services**
+### **Serviços de informações de veículos**
 
--   Vehicle registration data
--   Market values and appraisals
--   Accident history
--   Insurance verification
+-   Dados de registro de veículos
+-   Valores de mercado e avaliações
+-   Histórico de acidentes
+-   Verificação de seguro
 
-### **Driver Validation Services**
+### **Serviços de validação de condutores**
 
--   Driver's license verification
--   Professional training records
--   Driver history and status
+-   Verificação da carteira de motorista
+-   Registros de treinamento profissional
+-   Histórico e status do condutor
 
-### **Traffic & Legal Services**
+### **Serviços de trânsito e jurídicos**
 
--   Traffic fines and violations
--   Payment agreements
--   Administrative resolutions
--   Circulation restrictions
+-   Multas e infrações de trânsito
+-   Acordos de pagamento
+-   Resoluções administrativas
+-   Restrições de circulação
 
-### **Municipal Services**
+### **Serviços municipais**
 
--   Tax status and payments
--   Local traffic regulations
--   City-specific restrictions
+-   Situação dos impostos e pagamentos
+-   Normas de trânsito locais
+-   Restrições específicas de cada cidade
 
-## Integration Benefits
+## Benefícios da integração
 
--   **Real-time Data**: Access to live government databases
--   **Comprehensive Coverage**: Multiple systems in one API
--   **Reliable Sources**: Direct integration with official Colombian systems
--   **Complete Vehicle History**: From registration to current status
--   **Driver Verification**: Complete driver validation services
+-   **Dados em tempo real**: acesso a bases de dados governamentais ao vivo
+-   **Cobertura abrangente**: vários sistemas em uma única API
+-   **Fontes confiáveis**: integração direta com os sistemas oficiais da Colômbia
+-   **Histórico completo do veículo**: do registro à situação atual
+-   **Verificação do condutor**: serviços completos de validação de condutores
 
-For detailed API documentation and integration guides, please contact Verifik support.
+Para obter documentação detalhada da API e guias de integração, entre em contato com o suporte da Verifik.

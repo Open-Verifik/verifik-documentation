@@ -187,24 +187,24 @@ Comece pela [visão geral de Validações de Telefone](/verifik-pt/resources/pho
 
 **Tipo:** String  
 **Obrigatório:** Obrigatório  
-**Value:** `application/json`
+**Valor:** `application/json`
 
 #### `Authorization`
 
 **Tipo:** String  
 **Obrigatório:** Obrigatório  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Valor:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### Valores de `validationMethod`
 
-| Value              | Description                                                           |
+| Valor              | Descrição                                                           |
 | ------------------ | --------------------------------------------------------------------- |
 | `verificationCode` | Envia uma senha de uso único (OTP) ao número de telefone para verificação. |
 | `manual`           | Processo de verificação manual sem OTP.                              |
 
 ### Valores de `type`
 
-| Value        | Description                                                                                                                                                                                                                  |
+| Valor        | Descrição                                                                                                                                                                                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `validation` | Validação geral de número de telefone.                                                                                                                                                                                             |
 | `login`      | Verificação de telefone durante o login do usuário.                                                                                                                                                                                        |
@@ -219,6 +219,6 @@ Comece pela [visão geral de Validações de Telefone](/verifik-pt/resources/pho
 POST https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
+- Parâmetros do corpo: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
 
 </details>

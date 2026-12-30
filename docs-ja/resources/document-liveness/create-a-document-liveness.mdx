@@ -1,8 +1,8 @@
 ---
 id: create-a-document-liveness
-title: "Create a Document Liveness Validation"
+title: "書類ライブネス検証を作成する"
 sidebar_label: "書類ライブネス検証の作成"
-description: "Run real-time document presentation attack detection (screen replay, printed copy, portrait substitution, digital manipulation) and optional AI forensic analysis via POST /v2/document-liveness."
+description: "POST /v2/document-liveness で、書類の提示型攻撃（画面の再撮影、印刷コピー、顔写真の差し替え、デジタル改ざん）のリアルタイム検知と、任意の AI フォレンジック分析を実行します。"
 hide_table_of_contents: true
 keywords:
   - POST /v2/document-liveness
@@ -15,18 +15,18 @@ slug: /resources/create-a-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Document Liveness Validation
+# 書類ライブネス検証を作成する
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness"
-	title="Create a Document Liveness Validation"
-	summary="Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report."
+	title="書類ライブネス検証を作成する"
+	summary="1 枚の身分証画像を、画面の再撮影、印刷コピー、顔写真の差し替え、デジタル改ざんの各パイプラインの任意の組み合わせで評価します。SOFT / REGULAR / HARD のしきい値を個別に設定でき、構造化された AI の forensicAnalysis レポートも任意で利用できます。"
 	badges={[
-		{ label: "Credits returned if the source can't be reached", tone: "success" },
-		{ label: "Forensic report: no separate charge", tone: "info" },
-		{ label: "$0.24 per document with all 4 pipelines (list) → $0.04 enterprise", tone: "neutral" },
+		{ label: "ソースに接続できない場合はクレジットを返却", tone: "success" },
+		{ label: "フォレンジックレポート: 追加料金なし", tone: "info" },
+		{ label: "4 つのパイプラインすべてで書類 1 件あたり $0.24（定価）→ エンタープライズは $0.04", tone: "neutral" },
 	]}
 	timeoutMs={30000}
 	headers={[
@@ -57,28 +57,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect photographs of screens, monitors, tablets, or smartphones.",
+			description: "画面、モニター、タブレット、スマートフォンを撮影した写真を検知します。",
 		},
 		{
 			name: "validatePrintedCopy",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect photocopies and printed reproductions.",
+			description: "コピーや印刷による複製を検知します。",
 		},
 		{
 			name: "validatePortraitSubstitution",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect physically pasted or digitally swapped portraits.",
+			description: "物理的に貼り付けられた、またはデジタルで差し替えられた顔写真を検知します。",
 		},
 		{
 			name: "validateDigitalManipulation",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect edited text fields, cloned backgrounds, and synthetic templates.",
+			description: "編集されたテキスト欄、複製された背景、合成テンプレートを検知します。",
 		},
 		{
 			name: "screenReplayCalibration",
@@ -95,7 +95,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Printed Copy (`0.35` / `0.50` / `0.70`).",
+			description: "印刷コピーのしきい値（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
 			name: "portraitSubstitutionCalibration",
@@ -103,7 +103,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Portrait Substitution (`0.35` / `0.50` / `0.70`).",
+			description: "顔写真の差し替えのしきい値（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
 			name: "digitalManipulationCalibration",
@@ -111,21 +111,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Digital Manipulation (`0.35` / `0.50` / `0.70`).",
+			description: "デジタル改ざんのしきい値（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
 			name: "ignoreDocumentCroppedValidation",
 			type: "boolean",
 			required: false,
 			default: false,
-			description: "Suppress advisory `DOCUMENT_CROPPED` warnings.",
+			description: "参考用の `DOCUMENT_CROPPED` 警告を抑制します。",
 		},
 		{
 			name: "ignoreColourLessValidation",
 			type: "boolean",
 			required: false,
 			default: false,
-			description: "Suppress advisory `COLORLESS_DOCUMENT` warnings.",
+			description: "参考用の `COLORLESS_DOCUMENT` 警告を抑制します。",
 		},
 		{
 			name: "includeForensicReport",
@@ -147,10 +147,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "documentValidationId",
 			type: "string",
 			required: false,
-			description: "Optional 24-hex `DocumentValidation` ID (owned by your tenant) to link this liveness check to.",
+			description: "このライブネスチェックを紐付ける、24 文字の 16 進数の `DocumentValidation` ID（任意。お使いのテナントが所有するもの）。",
 		},
 	]}
-	paramFootnote="*At least one of the four `validate*` parameters must be `true`, otherwise the API returns `409 Conflict`."
+	paramFootnote="4 つの `validate*` パラメータのうち少なくとも 1 つは `true` にする必要があります。そうでない場合、API は `409 Conflict` を返します。"
 	sampleBody={{
 		image: "<base64-or-allowlisted-https-url>",
 		validateScreenReplay: true,
@@ -169,7 +169,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-live",
 			label: "200 OK (Live)",
-			description: "Genuine physical ID card passing all 4 pipelines with AI forensic analysis.",
+			description: "4 つのパイプラインすべてを通過した本物の身分証（AI フォレンジック分析付き）。",
 			body: {
 				id: "DL9X2",
 				data: {
@@ -221,7 +221,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-spoof",
 			label: "200 OK (Spoof)",
-			description: "Screen replay presentation attack detected with suspicious regions highlighted.",
+			description: "画面の再撮影による提示型攻撃を検知し、疑わしい領域を強調表示。",
 			body: {
 				id: "DL9X3",
 				data: {
@@ -277,7 +277,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 413,
 			id: "413-too-large",
 			label: "413 / 409 / 400",
-			description: "Validation or payload size error (never billed).",
+			description: "検証エラーまたはペイロードサイズのエラー（課金されません）。",
 			body: {
 				code: "PayloadTooLarge",
 				message: "IMAGE_TOO_LARGE",
@@ -287,7 +287,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 503,
 			id: "503-unavailable",
 			label: "503 Unavailable",
-			description: "Transient upstream unavailability or 25s deadline exceeded (never billed).",
+			description: "上流サービスの一時的な利用不可、または 25 秒の制限時間超過（課金されません）。",
 			body: {
 				code: "ServiceUnavailable",
 				message: "document_liveness_unavailable",
@@ -295,28 +295,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"One price per document with all four pipelines ($0.24 list, scaling down to $0.04 on SmartEnterprise); each enabled pipeline costs a quarter of it; includeForensicReport: true has no separate charge.",
-		"At least one of validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, or validateDigitalManipulation must be true.",
-		"If Verifik can't query the main source (validation errors, 503, or the 25s timeout), the credits are returned, so the call costs $0. Once the check has been requested from the source, the credits are charged.",
+		"4 つのパイプラインすべてを含む、書類 1 件ごとの料金です（定価 $0.24、SmartEnterprise では $0.04 まで低下）。有効にしたパイプラインごとにその 4 分の 1 がかかり、includeForensicReport: true に追加料金はかかりません。",
+		"validateScreenReplay、validatePrintedCopy、validatePortraitSubstitution、validateDigitalManipulation のうち少なくとも 1 つは true にする必要があります。",
+		"Verifik が主要ソースに照会できない場合（検証エラー、503、または 25 秒のタイムアウト）は、クレジットが返却され、その呼び出しの費用は $0 になります。ソースにチェックを依頼した後は、クレジットが課金されます。",
 	]}
 />
 
-## Pricing & Reliability
+## 料金と信頼性
 
-- **Billing**: One price per document with all four pipelines (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). Each enabled pipeline costs a quarter of it. `includeForensicReport: true` has no separate charge. See [Pricing & Reliability](/verifik-ja/resources/document-liveness/capture-pricing-and-reliability).
-- **Credits returned when the check can't run**: if Verifik can't query the main source (validation errors `4xx`, `503`, or the 25s timeout), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
+- **課金**: 4 つのパイプラインすべてを含む、書類 1 件ごとの料金です（定価 `$0.24`、SmartEnterprise では `$0.04` まで低下）。有効にしたパイプラインごとにその 4 分の 1 がかかります。`includeForensicReport: true` に追加料金はかかりません。[料金と信頼性](/verifik-ja/resources/document-liveness/capture-pricing-and-reliability)をご覧ください。
+- **チェックを実行できない場合はクレジットを返却**: Verifik が主要ソースに照会できない場合（検証エラー `4xx`、`503`、または 25 秒のタイムアウト）は、クレジットが返却され、その呼び出しの費用は `$0` になります。ソースにチェックを依頼した後は、クレジットが課金されます。
 
-## Error Reference
+## エラーリファレンス
 
-| HTTP ステータス | `code` | Typical `message` | Meaning & Action | Billed? |
+| HTTP ステータス | `code` | 一般的な `message` | 意味と対処 | 課金の有無 |
 | :--- | :--- | :--- | :--- | :--- |
-| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | Unsupported image bytes, non-allowlisted URL, or URL fetch exceeded 10s cap. | No |
+| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | 画像データが未対応の形式である、URL が許可リストにない、または URL の取得が 10 秒の上限を超えました。 | No |
 | `401` | `Unauthorized` | `Authentication required` | Bearer トークンがないか無効です。 | No |
-| `403` | `Forbidden` | `forbidden` | Token/staff lacks permission for Document Liveness. | No |
-| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | Enable at least one `validate*` flag, or top up account/team credits. | No |
-| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | Decoded image exceeds the `8 MB` limit. Resize/compress before sending. | No |
-| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | Submitted image could not be processed due to safety/content restrictions. | No |
-| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | Transient upstream error or 25s deadline exceeded. Safe to retry with backoff. | No |
+| `403` | `Forbidden` | `forbidden` | トークンまたはスタッフに書類ライブネスの権限がありません。 | No |
+| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | `validate*` フラグを少なくとも 1 つ有効にするか、アカウントまたはチームのクレジットを追加してください。 | No |
+| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | デコード後の画像が `8 MB` の上限を超えています。送信前にサイズを縮小するか圧縮してください。 | No |
+| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | 安全性またはコンテンツの制限により、送信された画像を処理できませんでした。 | No |
+| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | 上流サービスの一時的なエラー、または 25 秒の制限時間超過。バックオフを入れて安全に再試行できます。 | No |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -327,9 +327,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/document-liveness
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `image` (Base64 / data URI / allowlisted Verifik HTTPS URL, max 8 MB) plus at least one of `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`.
-- Optional calibration (`SOFT` | `REGULAR` | `HARD`, default `REGULAR`): `screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`.
-- Optional flags: `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`, `includeForensicReport`, `saveImage`, `documentValidationId`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `image`（Base64 / データ URI / 許可リストに登録された Verifik の HTTPS URL、最大 8 MB）に加えて、`validateScreenReplay`、`validatePrintedCopy`、`validatePortraitSubstitution`、`validateDigitalManipulation` のうち少なくとも 1 つ。
+- 任意のキャリブレーション（`SOFT` | `REGULAR` | `HARD`、既定値 `REGULAR`）: `screenReplayCalibration`、`printedCopyCalibration`、`portraitSubstitutionCalibration`、`digitalManipulationCalibration`。
+- 任意のフラグ: `ignoreDocumentCroppedValidation`、`ignoreColourLessValidation`、`includeForensicReport`、`saveImage`、`documentValidationId`。
 
 </details>

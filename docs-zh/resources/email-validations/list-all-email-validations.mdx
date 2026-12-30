@@ -1,8 +1,8 @@
 ---
 id: list-all-email-validations
-title: "List All Email Validations"
+title: "列出所有邮箱验证"
 sidebar_label: "列出所有邮箱验证"
-description: "Retrieve a list of all email validations with optional filtering and pagination"
+description: "获取所有邮箱验证的列表，可选择筛选和分页"
 hide_table_of_contents: true
 keywords:
   - v2/email-validations
@@ -22,14 +22,14 @@ slug: /resources/list-all-email-validations
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Email Validations
+# 列出所有邮箱验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations"
-	title="List All Email Validations"
-	summary="This service retrieves a list of all email validations with optional filtering and pagination. You can filter by project, status, type, and other parameters to find specific email validations."
+	title="列出所有邮箱验证"
+	summary="此服务获取所有邮箱验证的列表，可选择筛选和分页。您可以按项目、状态、类型及其他参数筛选，以查找特定的邮箱验证。"
 	headers={[
 		{
 			"name": "Accept",
@@ -49,41 +49,41 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "Number",
 			"required": false,
-			"description": "Page number for pagination (default: 1).",
+			"description": "分页页码（默认值：1）。",
 			"example": "1"
 		},
 		{
 			"name": "limit",
 			"type": "Number",
 			"required": false,
-			"description": "Number of records per page (default: 10, max: 100).",
+			"description": "每页记录数（默认值：10，最大值：100）。",
 			"example": "10"
 		},
 		{
 			"name": "project",
 			"type": "String",
 			"required": false,
-			"description": "Filter by project ID."
+			"description": "按项目 ID 筛选。"
 		},
 		{
 			"name": "status",
 			"type": "String",
 			"required": false,
-			"description": "Filter by status: new, sent, validated, expired, failed.",
+			"description": "按状态筛选：new、sent、validated、expired、failed。",
 			"example": "validated"
 		},
 		{
 			"name": "type",
 			"type": "String",
 			"required": false,
-			"description": "Filter by type: validation, login, onboarding, oneTimeLink.",
+			"description": "按类型筛选：validation、login、onboarding、oneTimeLink。",
 			"example": "validation"
 		},
 		{
 			"name": "email",
 			"type": "String",
 			"required": false,
-			"description": "Filter by email address."
+			"description": "按邮箱地址筛选。"
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10,"status":"validated","type":"validation","populates[]":["client","project"]}}
@@ -148,23 +148,23 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 **类型：** String  
 **必填：** 必填  
-**Value:** `application/json`
+**值：** `application/json`
 
 #### `Authorization`
 
 **类型：** String  
 **必填：** 必填  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**值：** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特点
 
-- **Complete Listing**: Retrieves all email validations from your account
-- **Pagination**: Support for pagination with page and limit control
-- **Advanced Filtering**: Filter by project, status, type and email address
-- **Data Population**: Includes related information such as client and project data
-- **Multiple States**: Filter by status (new, sent, validated, expired, failed)
+- **完整列表**：获取您账户中的所有邮箱验证
+- **分页**：支持通过页码和条数限制进行分页
+- **高级筛选**：按项目、状态、类型和邮箱地址筛选
+- **数据展开**：包含客户端和项目数据等关联信息
+- **多种状态**：按状态筛选（new、sent、validated、expired、failed）
 - **多种语言**：支持 JavaScript、Python、PHP 和 Swift
-- **Detailed Information**: Includes attempts, limits and validation timestamps
+- **详细信息**：包含尝试次数、限制和验证时间戳
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -175,6 +175,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/email-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `email`
+- 查询参数：`page`、`limit`、`project`、`status`、`type`、`email`
 
 </details>

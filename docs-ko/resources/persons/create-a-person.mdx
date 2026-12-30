@@ -1,8 +1,8 @@
 ---
 id: create-a-person
-title: "Create a Person"
+title: "인물 생성"
 sidebar_label: "사람 생성"
-description: "Create a new person in the facial recognition system"
+description: "얼굴 인식 시스템에 새 인물을 생성합니다"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
@@ -12,16 +12,16 @@ slug: /resources/create-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Person
+# 인물 생성
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons"
-	title="Create a Person"
-	summary="Enroll a new person into Verifik's facial recognition index with 1–3 raw base64 face poses, metadata, and optional collection memberships."
+	title="인물 생성"
+	summary="원시 base64 얼굴 포즈 1~3개, 메타데이터, 선택적 컬렉션 소속으로 Verifik의 얼굴 인식 인덱스에 새 인물을 등록합니다."
 	badges={[
-		{ label: "Supports 1–3 Face Poses", tone: "info" },
+		{ label: "얼굴 포즈 1~3개 지원", tone: "info" },
 		{ label: "412 Returns Existing Match", tone: "success" },
 	]}
 	headers={[
@@ -29,13 +29,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "John Doe", description: "Full name of the person." },
-		{ name: "images", type: "string[]", required: true, description: "1–3 raw base64 face images (no `data:` URL prefix). Multiple poses improve matching accuracy." },
+		{ name: "name", type: "string", required: true, example: "John Doe", description: "인물의 전체 이름입니다." },
+		{ name: "images", type: "string[]", required: true, description: "원시 base64 얼굴 이미지 1~3개(`data:` URL 접두사 없음). 여러 포즈를 제공하면 매칭 정확도가 높아집니다." },
 		{ name: "gender", type: "string", required: false, enum: ["M", "F"], example: "M", description: "성별 코드 (`M` 또는 `F`)." },
-		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 date (`YYYY-MM-DD`)." },
-		{ name: "nationality", type: "string", required: false, example: "US", description: "Nationality or ISO country code." },
-		{ name: "collections", type: "string[]", required: false, description: "Collection `_id` or `code` identifiers to enroll this person into." },
-		{ name: "notes", type: "string", required: false, example: "VIP customer", description: "Optional free-form notes." },
+		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 날짜입니다(`YYYY-MM-DD`)." },
+		{ name: "nationality", type: "string", required: false, example: "US", description: "국적 또는 ISO 국가 코드입니다." },
+		{ name: "collections", type: "string[]", required: false, description: "이 인물을 등록할 컬렉션의 `_id` 또는 `code` 식별자입니다." },
+		{ name: "notes", type: "string", required: false, example: "VIP customer", description: "자유 형식 메모(선택 사항)." },
 	]}
 	sampleBody={{
 		name: "John Doe",
@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Enrolled person object wrapped in Verifik certified envelope.",
+			description: "Verifik 인증 봉투에 담긴 등록된 인물 객체입니다.",
 			body: {
 				id: "PR9K1",
 				data: {
@@ -74,7 +74,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 412,
 			id: "412-exists",
 			label: "412 Already Enrolled",
-			description: "Name + date_of_birth already enrolled in collection; returns existing person + thumbnails.",
+			description: "이름 + date_of_birth가 이미 컬렉션에 등록되어 있으며, 기존 인물과 썸네일을 반환합니다.",
 			body: {
 				message: "person_already_set",
 				code: "PreconditionFailed",
@@ -95,9 +95,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 참고
 
-- `images` must be raw base64 strings; very short payloads may return `412:only_images_in_base64`.
-- On `412 person_already_set`, `data` returns the existing person and `thumbnails` so you can update or 1:1-verify directly (or use [Lookup a Person by Name](/verifik-ko/resources/lookup-a-person)).
-- See [The Person Object](/verifik-ko/resources/the-person-object) for the full object schema.
+- `images`는 원시 base64 문자열이어야 합니다. 페이로드가 매우 짧으면 `412:only_images_in_base64`가 반환될 수 있습니다.
+- `412 person_already_set`인 경우 `data`가 기존 인물과 `thumbnails`를 반환하므로 바로 업데이트하거나 1:1 검증할 수 있습니다(또는 [이름으로 인물 조회](/verifik-ko/resources/lookup-a-person) 사용).
+- 전체 객체 스키마는 [Person 객체](/verifik-ko/resources/the-person-object)를 참조하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -108,7 +108,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/persons
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `images` (1–3 raw base64 strings). Optional: `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `name`, `images`(원시 base64 문자열 1~3개). 선택 사항: `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
 
 </details>

@@ -1,6 +1,6 @@
 ---
 id: data-retention
-title: "Data Retention & Privacy"
+title: "数据保留与隐私"
 sidebar_label: "数据保留与隐私"
 description: "Configure automated storage lifecycle, PII redaction, encryption, and GDPR/Habeas Data compliance in Verifik."
 slug: /smartenroll/data-retention
@@ -8,7 +8,7 @@ slug: /smartenroll/data-retention
 
 import { Shield, Clock, Lock, Trash2, Key, Database, RefreshCw, AlertTriangle } from 'lucide-react';
 
-# Data Retention & Privacy
+# 数据保留与隐私
 
 Verifik provides configurable data retention policies and automated purge mechanisms to help organizations comply with global privacy regulations, including **GDPR (General Data Protection Regulation)**, **Colombia Ley 1581 (Habeas Data)**, and **ISO 27001** data minimization standards.
 
@@ -16,7 +16,7 @@ With granular per-media retention controls, organizations can store images for t
 
 ---
 
-## Key Features
+## 主要功能
 
 <div className="row">
   <div className="col col--4">
@@ -86,19 +86,19 @@ With granular per-media retention controls, organizations can store images for t
 
 ---
 
-## Retention Modes
+## 保留模式
 
 Verifik supports three operational storage modes configured at the account, project, or project flow level:
 
-| Mode | Behavior | Best Used For |
+| 模式 | 行为 | Best Used For |
 | :--- | :--- | :--- |
 | **`store`** | Persists files in DigitalOcean Spaces for a specified duration (`retentionHours`). If `retentionHours` is not set, files are kept indefinitely until policy change or manual deletion. | Long-term auditing, KYC re-verification, regulated banking compliance. |
 | **`ephemeral`** | Retains images temporarily during the active session. Once the webhook is delivered or the session reaches a terminal state (plus the webhook hold window), objects are purged. | Short-term verification where downstream systems archive the assets. |
-| **`none`** | **Zero-storage mode**. Document scans are processed in-memory. Image files are not permanently stored in DigitalOcean Spaces. Results are returned synchronously to the caller. | High-security, strict GDPR compliance, zero-persistence requirements. |
+| **`none`** | **Zero-storage mode**. Document scans are processed in-memory. Image files are not permanently stored in DigitalOcean Spaces. Results are returned synchronously to the caller. | 高安全性、严格遵守 GDPR、零持久化要求。 |
 
 ---
 
-## Granular Media Types
+## 细分的媒体类型
 
 Retention settings can be customized per media type:
 
@@ -109,7 +109,7 @@ Retention settings can be customized per media type:
 
 ---
 
-## OCR Masking & AES-256-GCM Encryption
+## OCR 脱敏与 AES-256-GCM 加密
 
 To balance compliance and operational review capabilities, Verifik employs a two-tier OCR security model:
 
@@ -121,7 +121,7 @@ To balance compliance and operational review capabilities, Verifik employs a two
 
 ---
 
-## Webhook Hold Safety Floor
+## Webhook 暂存的安全下限
 
 When records are configured in `ephemeral` or `none` mode, Verifik enforces a minimum **24-hour webhook hold window** (configurable up to 72 hours). 
 
@@ -131,7 +131,7 @@ This guarantees:
 
 ---
 
-## Policy Inheritance Hierarchy
+## 策略继承层级
 
 Policies resolve hierarchically with strict safety clamping:
 
@@ -146,7 +146,7 @@ System Defaults ➔ Client Account ➔ Project Override ➔ Project Flow Overrid
 
 ## Right to Erasure & Manual Deletion
 
-Organizations can trigger immediate erasure via API:
+组织可通过 API 触发立即清除：
 
 - **Erase Images Only**: `DELETE /v2/document-validations/:id/files` removes Spaces objects while keeping the verification score and status for billing.
 - **Erase Enrollee Data (GDPR)**: `DELETE /v2/app-registrations/:id/data` permanently wipes all images, selfies, and PII fields for an enrollee.

@@ -1,8 +1,8 @@
 ---
 id: sync-app-registration-status
-title: "Sync App Registration Status"
+title: "Sincronizar o status de um registro de aplicativo"
 sidebar_label: "Sincronizar o status de um cadastro"
-description: "Update the status and step of an app registration process"
+description: "Atualize o status e a etapa de um processo de registro de aplicativo"
 hide_table_of_contents: true
 keywords:
   - 'v2/app-registrations/{id}/sync'
@@ -25,14 +25,14 @@ slug: /resources/app-registrations/sync-app-registration-status
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Sync App Registration Status
+# Sincronizar o status de um registro de aplicativo
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations/{id}/sync"
-	title="Sync App Registration Status"
-	summary="The App Registration Sync endpoint updates the status and step of an app registration process. This endpoint is useful for syncing the registration status, especially when specific conditions or criteria have been met."
+	title="Sincronizar o status de um registro de aplicativo"
+	summary="O endpoint App Registration Sync atualiza o status e a etapa de um processo de registro de aplicativo. Ele é útil para sincronizar o status do registro, especialmente quando determinadas condições ou critérios foram atendidos."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the App Registration record you would like to sync. This is the _id returned when creating the app registration"
+			"description": "Identificador único do registro de aplicativo que você deseja sincronizar. É o _id retornado na criação do registro de aplicativo"
 		}
 	]}
 	bodyParams={[
@@ -60,14 +60,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "step",
 			"type": "string",
 			"required": true,
-			"description": "Specifies the step to update. Valid values: skipKYC, instructions, signUpForm, basicInformation, document, liveness, form, end",
+			"description": "Especifica a etapa a ser atualizada. Valores válidos: skipKYC, instructions, signUpForm, basicInformation, document, liveness, form, end",
 			"example": "end"
 		},
 		{
 			"name": "status",
 			"type": "string",
 			"required": true,
-			"description": "The new status of the registration. Valid values depend on the step: For skipKYC: COMPLETED_WITHOUT_KYC. For instructions, signUpForm, basicInformation, document, liveness, form: ONGOING. For end: COMPLETED, FAILED, or NEEDS_MANUAL_VERIFICATION",
+			"description": "O novo status do registro. Os valores válidos dependem da etapa. Para skipKYC: COMPLETED_WITHOUT_KYC. Para instructions, signUpForm, basicInformation, document, liveness, form: ONGOING. Para end: COMPLETED, FAILED ou NEEDS_MANUAL_VERIFICATION",
 			"example": "COMPLETED"
 		}
 	]}
@@ -131,128 +131,128 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when running the `Sync` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/verifik-pt/resources/app-registrations/create-an-app-registration) to authenticate this request.
+O token JWT que você deve usar ao executar o `Sync` é fornecido na criação do `App Registration`. Use o token retornado ao criar um [registro de aplicativo](/verifik-pt/resources/app-registrations/create-an-app-registration) para autenticar esta requisição.
 :::
 
-### Step Options and Status Combinations
+### Opções de etapa e combinações de status
 
-#### `skipKYC` Step
+#### Etapa `skipKYC`
 
 **Status:** `COMPLETED_WITHOUT_KYC`
 
-**Description:** Skip KYC verification
+**Descrição:** pular a verificação KYC
 
-**What Happens:**
-- Validates sign-up form requirements
-- Updates status to ONGOING if KYC steps are not mandatory
-- Sends data to HubSpot integration
-- Returns sign-up form response with token
+**O que acontece:**
+- Valida os requisitos do formulário de cadastro
+- Atualiza o status para ONGOING se as etapas de KYC não forem obrigatórias
+- Envia os dados para a integração com o HubSpot
+- Retorna a resposta do formulário de cadastro com um token
 
-**Note:** This step only works if all mandatory KYC steps (basicInformation, document, form, liveness) are not set to "mandatory" in the project flow configuration.
+**Observação:** esta etapa só funciona se nenhuma das etapas de KYC (basicInformation, document, form, liveness) estiver definida como "mandatory" na configuração do fluxo de projeto.
 
 :::warning
-**IMPORTANT**: The `skipKYC` step is crucial for `onboarding` type flows as it provides the authentication token that users need to login to your system. This will provide your users with the token for accessing your application.
+**IMPORTANTE**: a etapa `skipKYC` é essencial para fluxos do tipo `onboarding`, pois fornece o token de autenticação de que os usuários precisam para entrar no seu sistema. É esse token que dá a eles acesso ao seu aplicativo.
 :::
 
-#### `instructions` Step
+#### Etapa `instructions`
 
 **Status:** `ONGOING`
 
-**Description:** Continue with instructions
+**Descrição:** continuar com as instruções
 
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
+**O que acontece:**
+- Atualiza o status para ONGOING
+- Avança para a próxima etapa do fluxo
 
-#### `signUpForm` Step
-
-**Status:** `ONGOING`
-
-**Description:** Continue with sign-up form
-
-**What Happens:**
-- Validates sign-up form requirements
-- Updates status to ONGOING
-- Returns sign-up form response with token
-
-#### `basicInformation` Step
+#### Etapa `signUpForm`
 
 **Status:** `ONGOING`
 
-**Description:** Continue with basic information
+**Descrição:** continuar com o formulário de cadastro
 
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
+**O que acontece:**
+- Valida os requisitos do formulário de cadastro
+- Atualiza o status para ONGOING
+- Retorna a resposta do formulário de cadastro com um token
 
-#### `document` Step
-
-**Status:** `ONGOING`
-
-**Description:** Continue with document verification
-
-**What Happens:**
-- Updates status to ONGOING
-- Returns sign-up form response with token
-
-#### `liveness` Step
+#### Etapa `basicInformation`
 
 **Status:** `ONGOING`
 
-**Description:** Continue with liveness verification
+**Descrição:** continuar com as informações básicas
 
-**What Happens:**
-- Updates status to ONGOING
-- Returns liveness response with token
+**O que acontece:**
+- Atualiza o status para ONGOING
+- Avança para a próxima etapa do fluxo
 
-#### `form` Step
+#### Etapa `document`
 
 **Status:** `ONGOING`
 
-**Description:** Continue with form completion
+**Descrição:** continuar com a verificação do documento
 
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
+**O que acontece:**
+- Atualiza o status para ONGOING
+- Retorna a resposta do formulário de cadastro com um token
 
-#### `end` Step ⭐ **CRUCIAL FOR ONBOARDING FLOWS**
+#### Etapa `liveness`
 
-**Status:** `COMPLETED`, `FAILED`, or `NEEDS_MANUAL_VERIFICATION`
+**Status:** `ONGOING`
 
-**Description:** Complete registration successfully
+**Descrição:** continuar com a prova de vida
 
-**What Happens:**
-- **Validates all required fields and verifications**
-- **Updates status to COMPLETED, FAILED, or NEEDS_MANUAL_VERIFICATION**
-- **Returns authentication token for user login**
-- Sends completion data to HubSpot integration
-- Triggers webhook events
+**O que acontece:**
+- Atualiza o status para ONGOING
+- Retorna a resposta da prova de vida com um token
+
+#### Etapa `form`
+
+**Status:** `ONGOING`
+
+**Descrição:** continuar com o preenchimento do formulário
+
+**O que acontece:**
+- Atualiza o status para ONGOING
+- Avança para a próxima etapa do fluxo
+
+#### Etapa `end` ⭐ **ESSENCIAL PARA FLUXOS DE ONBOARDING**
+
+**Status:** `COMPLETED`, `FAILED` ou `NEEDS_MANUAL_VERIFICATION`
+
+**Descrição:** concluir o registro com sucesso
+
+**O que acontece:**
+- **Valida todos os campos e verificações obrigatórios**
+- **Atualiza o status para COMPLETED, FAILED ou NEEDS_MANUAL_VERIFICATION**
+- **Retorna o token de autenticação para o login do usuário**
+- Envia os dados de conclusão para a integração com o HubSpot
+- Aciona eventos de webhook
 
 :::warning
-**IMPORTANT**: The `end` step is crucial for `onboarding` type flows as it provides the authentication token that users need to login to your system. Without completing this step, users cannot access their accounts.
+**IMPORTANTE**: a etapa `end` é essencial para fluxos do tipo `onboarding`, pois fornece o token de autenticação de que os usuários precisam para entrar no seu sistema. Sem concluir esta etapa, eles não conseguem acessar suas contas.
 :::
 
 ### Notas
 
-- **Not a hosted resume URL**: This endpoint updates step and status **inside** an active session. It does not mint `https://access.verifik.co/verify/{projectId}?token=...`. To send a user back into hosted SmartEnroll, use [Resend an App Registration Link](/verifik-pt/resources/app-registrations/resend-an-app-registration-link).
-- **Token Generation**: The `end` step is the only step that guarantees token generation for user authentication
-- **Validation Requirements**: Each step may have specific validation requirements that must be met
-- **KYC Skip Logic**: Skipping KYC only works if no mandatory verification steps are configured
-- **Webhook Integration**: All status changes trigger webhook events if configured in the project flow
-- **Status Flow Control**: 
-  - `ONGOING` - Continues the registration process to the next step
-  - `COMPLETED` - Finalizes registration and provides full access
-  - `FAILED` - Marks registration as unsuccessful but still provides access token
-  - `NEEDS_MANUAL_VERIFICATION` - Requires human review before completion
+- **Não é uma URL hospedada de retomada**: este endpoint atualiza a etapa e o status **dentro** de uma sessão ativa. Ele não gera `https://access.verifik.co/verify/{projectId}?token=...`. Para levar um usuário de volta ao SmartEnroll hospedado, use [Reenviar um link de registro de aplicativo](/verifik-pt/resources/app-registrations/resend-an-app-registration-link).
+- **Geração de token**: a etapa `end` é a única que garante a geração de token para a autenticação do usuário
+- **Requisitos de validação**: cada etapa pode ter requisitos de validação específicos que devem ser atendidos
+- **Lógica para pular o KYC**: só é possível pular o KYC se nenhuma etapa de verificação obrigatória estiver configurada
+- **Integração com webhook**: todas as mudanças de status disparam eventos de webhook, se configurados no fluxo de projeto
+- **Controle do fluxo de status**: 
+  - `ONGOING` - Continua o processo de registro para a próxima etapa
+  - `COMPLETED` - Finaliza o registro e concede acesso total
+  - `FAILED` - Marca o registro como malsucedido, mas ainda fornece o token de acesso
+  - `NEEDS_MANUAL_VERIFICATION` - Exige revisão humana antes da conclusão
 
-### Common Use Cases
+### Casos de uso comuns
 
-- **Complete Registration**: Use `end` step with `COMPLETED` status to finalize user registration
-- **Skip Verification**: Use `skipKYC` step to bypass verification requirements when appropriate
-- **Manual Review**: Use `end` step with `NEEDS_MANUAL_VERIFICATION` status for flagged registrations
-- **Step Progression**: Use intermediate steps to move users through the registration flow
+- **Concluir o registro**: use a etapa `end` com o status `COMPLETED` para finalizar o registro do usuário
+- **Pular a verificação**: use a etapa `skipKYC` para dispensar os requisitos de verificação quando apropriado
+- **Revisão manual**: use a etapa `end` com o status `NEEDS_MANUAL_VERIFICATION` para registros sinalizados
+- **Progressão das etapas**: use as etapas intermediárias para conduzir os usuários pelo fluxo de registro
 
-This endpoint provides comprehensive control over the app registration process, allowing you to manage user progression, handle edge cases, and ensure proper authentication token generation for onboarding flows.
+Este endpoint oferece controle completo sobre o processo de registro de aplicativo, permitindo gerenciar o avanço dos usuários, tratar casos excepcionais e garantir a geração correta do token de autenticação nos fluxos de onboarding.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -263,7 +263,7 @@ This endpoint provides comprehensive control over the app registration process, 
 PUT https://api.verifik.co/v2/app-registrations/{id}/sync
 ```
 
-- Path params: `id`
-- Body params: `step`, `status`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `step`, `status`
 
 </details>

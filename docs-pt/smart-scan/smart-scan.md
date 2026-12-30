@@ -15,15 +15,15 @@ Before extracting fields or running official registry lookups, validate that the
 
 ---
 
-## OCR Engines
+## Motores de OCR
 
-| Engine | Endpoint | Ideal para | Status |
+| Motor | Endpoint | Ideal para | Status |
 | --- | --- | --- | --- |
-| **[Scan Agent](/verifik-pt/ocr-engines/scan-agent)** *(Recommended)* | `POST /v2/ocr/scan-agent` | Primary engine for global IDs, passports, driver licenses, MRZ, PDF417 Colombian barcodes (`colombianBarcodeValidation`), and structured JSON extraction | **Primary (Recommended)** |
-| **[Scan Prompt](/verifik-pt/ocr-engines/scan-prompt)** | `POST /v2/ocr/scan-prompt` | Custom prompt/template-driven extraction for invoices, certificates, contracts, and arbitrary documents | **Active** |
-| **[Scan Studio](/verifik-pt/ocr-engines/scan-studio)** | `POST /v3/ocr/scan-studio` | Legacy OCR endpoint | **Deprecated — migrate to Scan Agent** |
+| **[Scan Agent](/verifik-pt/ocr-engines/scan-agent)** *(recomendado)* | `POST /v2/ocr/scan-agent` | Primary engine for global IDs, passports, driver licenses, MRZ, PDF417 Colombian barcodes (`colombianBarcodeValidation`), and structured JSON extraction | **Principal (recomendado)** |
+| **[Scan Prompt](/verifik-pt/ocr-engines/scan-prompt)** | `POST /v2/ocr/scan-prompt` | Custom prompt/template-driven extraction for invoices, certificates, contracts, and arbitrary documents | **Ativo** |
+| **[Scan Studio](/verifik-pt/ocr-engines/scan-studio)** | `POST /v3/ocr/scan-studio` | Endpoint de OCR legado | **Deprecated — migrate to Scan Agent** |
 
-### Quick Start: Scan Agent (`POST /v2/ocr/scan-agent`)
+### Início rápido: Scan Agent (`POST /v2/ocr/scan-agent`)
 
 ```bash
 curl -X POST https://api.verifik.co/v2/ocr/scan-agent \
@@ -45,9 +45,9 @@ See the full [Scan Agent API Reference](/verifik-pt/ocr-engines/scan-agent) for 
 
 Every document processed through SmartScan or SmartEnroll creates a persistent `DocumentValidation` record with extracted OCR fields, presigned image URLs, official source verification results, and linked `documentLiveness` forensics.
 
-### Key Endpoints
+### Principais endpoints
 
-| Method | Endpoint | Purpose |
+| Método | Endpoint | Finalidade |
 | --- | --- | --- |
 | `GET` | `/v2/document-validations` | List and search document scans with pagination and liveness filters |
 | `GET` | `/v2/document-validations/summary` | Retrieve KPI summary counts and Document Liveness pass/spoof breakdown |
@@ -57,14 +57,14 @@ Every document processed through SmartScan or SmartEnroll creates a persistent `
 
 ### Query Filters on `GET /v2/document-validations`
 
-| Query Parameter | Tipo | Descrição |
+| Parâmetro de consulta | Tipo | Descrição |
 | --- | --- | --- |
 | `search` | `string` | Search across extracted full name, document number, or record ID |
 | `status` | `string` | Filter by validation status (e.g. `VALIDATED`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, `ASSESSING`) |
 | `documentType` | `string` | Filter by document type (`CC`, `CE`, `PA`, `DNI`, `INE`, `RG`, etc.) |
 | `hasDocumentLiveness` | `boolean` | Filter to records that have (`true`) or lack (`false`) a linked `DocumentLiveness` check |
 | `livenessStatus` | `string` | Filter by Document Liveness verdict: `live`, `spoof`, or `none` |
-| `page` / `perPage` | `number` | Pagination controls |
+| `page` / `perPage` | `number` | Controles de paginação |
 
 ```bash
 # List SmartScan records where Document Liveness flagged a spoof
@@ -99,7 +99,7 @@ The new `DocumentLiveness` record automatically links to `DocumentValidation.doc
 
 ---
 
-## SmartScan via Verifik MCP
+## SmartScan pelo MCP da Verifik
 
 AI agents connected to `https://mcp.verifik.co/mcp` can manage SmartScan history directly using dedicated tools:
 - `verifik_list_document_scans` · `verifik_document_scans_summary` · `verifik_get_document_scan`
@@ -110,10 +110,10 @@ See the [AI & MCP Guide](/verifik-pt/ai/mcp) for setup instructions.
 
 ---
 
-## Related Documentation
+## Documentação relacionada
 
-- [Scan Agent API Reference](/verifik-pt/ocr-engines/scan-agent) — Primary OCR engine (`POST /v2/ocr/scan-agent`)
-- [Scan Prompt API Reference](/verifik-pt/ocr-engines/scan-prompt) — Custom prompt-based extraction (`POST /v2/ocr/scan-prompt`)
+- [Referência da API Scan Agent](/verifik-pt/ocr-engines/scan-agent) — Motor de OCR principal (`POST /v2/ocr/scan-agent`)
+- [Referência da API Scan Prompt](/verifik-pt/ocr-engines/scan-prompt) — Extração com prompt personalizado (`POST /v2/ocr/scan-prompt`)
 - [Document Liveness Overview](/verifik-pt/resources/document-liveness) — 4-pipeline document anti-spoofing
 - [The Document Validation Object](/verifik-pt/resources/the-document-validation-object) — Full schema including `documentLiveness` and `manualReviewLog`
 - [Plans & Pricing](/verifik-pt/plans-and-pricing) — Unified global subscription discounts across SmartScan and Document Liveness

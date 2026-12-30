@@ -1,8 +1,8 @@
 ---
 id: create-a-collection
-title: "Create a Collection"
+title: "Criar uma coleção"
 sidebar_label: "Criar uma coleção"
-description: "Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services."
+description: "Crie uma nova coleção para armazenar os rostos gerados com os serviços de prova de vida da Verifik. As coleções são obrigatórias para a maioria dos serviços biométricos."
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/collections
@@ -14,33 +14,33 @@ slug: /resources/create-a-collection
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Collection
+# Criar uma coleção
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections"
-	title="Create a Collection"
-	summary="Create a new face recognition collection to organize enrolled persons for 1:N biometric searches, deduplication, and liveness verification workflows."
+	title="Criar uma coleção"
+	summary="Crie uma nova coleção de reconhecimento facial para organizar as pessoas cadastradas em buscas biométricas 1:N, deduplicação e fluxos de prova de vida."
 	badges={[
-		{ label: "Face Recognition Namespace", tone: "info" },
-		{ label: "Client-scoped", tone: "success" },
+		{ label: "Namespace de reconhecimento facial", tone: "info" },
+		{ label: "Restrito ao cliente", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "Test Example", description: "Display name for the collection." },
-		{ name: "description", type: "string", required: false, example: "Example on how to create a collection", description: "Optional human-readable description." },
+		{ name: "name", type: "string", required: true, example: "Test Example", description: "Nome de exibição da coleção." },
+		{ name: "description", type: "string", required: false, example: "Example on how to create a collection", description: "Descrição legível opcional." },
 	]}
-	sampleBody={{ name: "Test Example", description: "Example on how to create a collection" }}
+	sampleBody={{ name: "Test Example", description: "Exemplo de como criar uma coleção" }}
 	responses={[
 		{
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Newly created face recognition collection.",
+			description: "Coleção de reconhecimento facial recém-criada.",
 			body: {
 				data: {
 					__v: 0,
@@ -63,9 +63,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Notas
 
-- **Authentication**: Send a valid bearer token; the new collection is associated with your client.
-- **Name**: `name` is required; `description` is optional but recommended for organization.
-- **Errors**: `409` / `MissingParameter` typically indicates missing or invalid body fields per API validation.
+- **Autenticação**: envie um token Bearer válido; a nova coleção é associada ao seu cliente.
+- **Nome**: `name` é obrigatório; `description` é opcional, mas recomendado para organização.
+- **Erros**: `409` / `MissingParameter` normalmente indica campos do corpo ausentes ou inválidos segundo a validação da API.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>

@@ -1,93 +1,93 @@
 ---
 id: the-email-validation-object
-title: "The Email Validation Object"
+title: "L'objet Email Validation"
 sidebar_label: "L'objet Validation d'e-mail"
-description: "The Email Validation object represents the process of verifying email addresses within your Verifik projects"
+description: "L'objet Email Validation représente le processus de vérification des adresses e-mail dans vos projets Verifik"
 slug: /resources/the-email-validation-object
 ---
 
-### Overview
+### Présentation
 
-The Email Validation object represents the process of verifying email addresses within your Verifik projects. This object contains all the information needed to track and manage email validation requests.
+L'objet Email Validation représente le processus de vérification des adresses e-mail dans vos projets Verifik. Il contient toutes les informations nécessaires pour suivre et gérer les demandes de validation d'e-mail.
 
-### Attributes
+### Attributs
 
 #### `client`
 
 **Type :** string (identifiant de référence)  
 **Requis :** Facultatif
 
-The client account that owns this email validation. This is automatically set based on your authentication token.
+Compte client propriétaire de cette validation d'e-mail. Défini automatiquement à partir de votre jeton d'authentification.
 
 #### `project`
 
 **Type :** string (identifiant de référence)  
 **Requis :** Facultatif
 
-The project where this email validation is being performed. This is the `_id` generated when creating a project.
+Projet dans lequel cette validation d'e-mail est effectuée. Il s'agit du `_id` généré à la création du projet.
 
 #### `projectFlow`
 
 **Type :** string (identifiant de référence)  
 **Requis :** Requis
 
-The project flow where this email validation is being performed. This is the `_id` generated when creating a project flow.
+Flux de projet dans lequel cette validation d'e-mail est effectuée. Il s'agit du `_id` généré à la création du flux de projet.
 
 #### `status`
 
 **Type :** String  
 **Requis :** Requis
 
-The current status of the email validation process. Can be:
+Statut actuel du processus de validation d'e-mail. Valeurs possibles :
 
 * `"new"` - Demande de validation créée mais pas encore traitée (par défaut)
-* `"sent"` - Verification email has been sent to the user
-* `"validated"` - Email validation completed successfully
-* `"expired"` - Validation code has expired
-* `"failed"` - Validation failed or was rejected
+* `"sent"` - L'e-mail de vérification a été envoyé à l'utilisateur
+* `"validated"` - Validation par e-mail terminée avec succès
+* `"expired"` - Le code de validation a expiré
+* `"failed"` - La validation a échoué ou a été rejetée
 
 #### `email`
 
 **Type :** String  
 **Requis :** Requis
 
-The email address being validated. Spaces are automatically removed and converted to lowercase.
+Adresse e-mail à valider. Les espaces sont supprimés et l'adresse est convertie en minuscules automatiquement.
 
 #### `type`
 
 **Type :** String  
 **Requis :** Requis
 
-The type of email validation being performed:
+Type de validation d'e-mail effectuée :
 
-* `"validation"` - Standard email verification
-* `"login"` - Email verification for login
-* `"onboarding"` - Email verification for new user registration
-* `"oneTimeLink"` - Single-use access link verification
+* `"validation"` - Vérification d'e-mail standard
+* `"login"` - Vérification d'e-mail pour la connexion
+* `"onboarding"` - Vérification d'e-mail pour l'inscription de nouveaux utilisateurs
+* `"oneTimeLink"` - Vérification par lien d'accès à usage unique
 
 #### `validationMethod`
 
 **Type :** String  
 **Requis :** Requis
 
-The method used for email validation:
+Méthode utilisée pour la validation d'e-mail :
 
-* `"verificationCode"` - OTP code sent via email
-* `"oneTimeLink"` - Single-use link sent via email
+* `"verificationCode"` - Code OTP envoyé par e-mail
+* `"oneTimeLink"` - Lien à usage unique envoyé par e-mail
 
 #### `verificationCode`
 
 **Type :** String  
 **Requis :** Facultatif
 
-The OTP code generated for email verification (only present when `validationMethod` is `"verificationCode"`).
+Code OTP généré pour la vérification d'e-mail (présent uniquement lorsque `validationMethod` vaut `"verificationCode"`).
 
 #### `expiresAt`
 
 **Type :** Date  
 **Requis :** Facultatif
 
-The expiration date and time for the validation code.
+Date et heure d'expiration du code de validation.
 
 #### `redirectUrl`
 
@@ -108,7 +108,7 @@ URL de webhook pour les notifications d'état de la validation.
 **Type :** String  
 **Requis :** Facultatif
 
-Identity verification URL for additional verification steps.
+URL de vérification d'identité pour des étapes de vérification supplémentaires.
 
 #### `requires2FA`
 
@@ -129,35 +129,35 @@ Adresse IP de l'utilisateur qui effectue la validation.
 **Type :** Number  
 **Requis :** Facultatif
 
-Number of validation attempts made.
+Nombre de tentatives de validation effectuées.
 
 #### `maxAttempts`
 
 **Type :** Number  
 **Requis :** Facultatif
 
-Maximum number of validation attempts allowed.
+Nombre maximal de tentatives de validation autorisées.
 
 #### `createdAt`
 
 **Type :** Date  
 **Requis :** Requis
 
-Timestamp when the email validation was created.
+Horodatage de création de la validation d'e-mail.
 
 #### `updatedAt`
 
 **Type :** Date  
 **Requis :** Requis
 
-Timestamp when the email validation was last updated.
+Horodatage de la dernière mise à jour de la validation d'e-mail.
 
 #### `validatedAt`
 
 **Type :** Date  
 **Requis :** Facultatif
 
-Timestamp when the email validation was completed successfully.
+Horodatage auquel la validation d'e-mail a été terminée avec succès.
 
 ### Exemple d'objet
 

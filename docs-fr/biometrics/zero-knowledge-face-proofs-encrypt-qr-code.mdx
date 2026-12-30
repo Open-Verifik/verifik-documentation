@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-encrypt-qr-code
-title: "Encrypt HumanID QR Code"
+title: "Chiffrer un code QR HumanID"
 sidebar_label: "Chiffrer un HumanID en code QR"
-description: "Create a HumanID and encapsulate it in a QR code"
+description: "Créez un HumanID et encapsulez-le dans un code QR"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/encrypt-qr-code
@@ -12,33 +12,33 @@ slug: /biometrics/humanID-encrypt-qr-code
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Encrypt HumanID QR Code
+# Chiffrer un code QR HumanID
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/encrypt-qr-code"
-	title="Encrypt HumanID QR Code"
-	summary="Create a Zero-Knowledge HumanID verifiable credential and return it encapsulated inside a scannable base64 PNG QR code (humanIDQR) for offline sharing, mobile wallets, and physical access cards."
+	title="Chiffrer un code QR HumanID"
+	summary="Créez un justificatif vérifiable HumanID à divulgation nulle de connaissance et obtenez-le encapsulé dans un code QR PNG en base64 (humanIDQR), pour le partage hors ligne, les portefeuilles mobiles et les cartes d'accès physiques."
 	badges={[
-		{ label: "Returns Base64 PNG QR (humanIDQR)", tone: "info" },
-		{ label: "Zero Biometric Template Storage", tone: "success" },
+		{ label: "Renvoie un QR PNG en base64 (humanIDQR)", tone: "info" },
+		{ label: "Aucun stockage de gabarit biométrique", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik avec la permission `humanAuthn:execute`." },
 	]}
 	bodyParams={[
-		{ name: "publicData", type: "object", required: true, description: "Public string key-value map stored with the HumanID." },
-		{ name: "metadata", type: "object", required: true, description: "Private string key-value map encrypted into the HumanID." },
-		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "Unique alphanumeric identifier (no spaces or special characters)." },
-		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "Require a live face when decrypting later." },
-		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Require a live face during HumanID creation." },
-		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Liveness anti-spoof strictness." },
-		{ name: "password", type: "string", required: false, description: "Optional password layer." },
-		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "cloud", "none"], description: "Store in IPFS (`ipfs`), Verifik managed cloud storage (`cloud`), or return without Verifik persistence (`none`)." },
+		{ name: "publicData", type: "object", required: true, description: "Paires clé-valeur publiques (chaînes) stockées avec le HumanID." },
+		{ name: "metadata", type: "object", required: true, description: "Paires clé-valeur privées (chaînes) chiffrées dans le HumanID." },
+		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Image du visage encodée en base64." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Système d'exploitation de capture (`DESKTOP`, `ANDROID`, `IOS`)." },
+		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "Identifiant alphanumérique unique (sans espaces ni caractères spéciaux)." },
+		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "Exiger un visage vivant lors du déchiffrement ultérieur." },
+		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Exiger un visage vivant lors de la création du HumanID." },
+		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Niveau d'exigence antifraude de la détection de vivacité." },
+		{ name: "password", type: "string", required: false, description: "Couche de mot de passe facultative." },
+		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "cloud", "none"], description: "Stocker dans IPFS (`ipfs`), dans le stockage cloud géré par Verifik (`cloud`) ou renvoyer sans conservation par Verifik (`none`)." },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",
@@ -59,7 +59,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Base64 PNG QR code data URI (humanIDQR) plus IPFS metadata.",
+			description: "URI de données d'un code QR PNG en base64 (humanIDQR), avec métadonnées IPFS.",
 			body: {
 				data: {
 					humanIDQR: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAI...",
@@ -81,8 +81,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Remarques
 
-- `humanIDQR` is a `data:image/png;base64,...` image ready to display directly in web/mobile UIs or save as a PNG file.
-- Contains the exact same encrypted zero-knowledge payload as `POST /v2/human-id/encrypt`.
+- `humanIDQR` est une image `data:image/png;base64,...` prête à être affichée directement dans une interface web/mobile ou enregistrée en fichier PNG.
+- Contient exactement la même charge chiffrée à divulgation nulle de connaissance que `POST /v2/human-id/encrypt`.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -94,6 +94,6 @@ POST https://api.verifik.co/v2/human-id/encrypt-qr-code
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `publicData`, `metadata`, `faceBase64`, `os`, `identifier`, `requireLiveness`.
+- Corps requis : `publicData`, `metadata`, `faceBase64`, `os`, `identifier`, `requireLiveness`.
 
 </details>

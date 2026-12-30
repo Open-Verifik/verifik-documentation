@@ -1,8 +1,8 @@
 ---
 id: search-crops
-title: "Face Search 1:N (Crops)"
+title: "Busca facial 1:N (recortes)"
 sidebar_label: "Busca facial 1:N (recortes)"
-description: "1:N search optimized for small face crops (e.g. max ~120×120)"
+description: "Busca 1:N otimizada para recortes pequenos de rosto (ex.: máx. ~120×120)"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search/crops
@@ -12,28 +12,28 @@ slug: /biometrics/search-crops
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Crops)
+# Busca facial 1:N (recortes)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search/crops"
-	title="Face Search 1:N (Crops)"
-	summary="1:N face identification tuned specifically for tight face crops (around 120×120) produced by detection pipelines or low-resolution cameras. Supports Base64 crops or HTTPS image URLs."
+	title="Busca facial 1:N (recortes)"
+	summary="Identificação facial 1:N ajustada especificamente para recortes fechados de rosto (cerca de 120×120) produzidos por pipelines de detecção ou câmeras de baixa resolução. Aceita recortes em Base64 ou URLs de imagem HTTPS."
 	badges={[
-		{ label: "Tuned for Tight Face Crops (~120×120)", tone: "info" },
-		{ label: "Accepts Base64 or HTTPS URLs", tone: "success" },
+		{ label: "Ajustada para recortes fechados de rosto (~120×120)", tone: "info" },
+		{ label: "Aceita Base64 ou URLs HTTPS", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{ name: "images", type: "string[]", required: true, description: "Base64 face crops and/or HTTPS image URLs of the same subject." },
+		{ name: "images", type: "string[]", required: true, description: "Recortes de rosto em Base64 e/ou URLs de imagem HTTPS da mesma pessoa." },
 		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Limite de correspondência (`0.5`–`1.0`)." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Modo do motor de busca (`FAST` ou `ACCURATE`)." },
-		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code`." },
-		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Maximum results to return (up to `100`)." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` da coleção, opcional." },
+		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Número máximo de resultados a retornar (até `100`)." },
 	]}
 	sampleBody={{
 		images: ["<base64-small>"],
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked candidate persons matching the face crop.",
+			description: "Pessoas candidatas ordenadas por correspondência com o recorte do rosto.",
 			body: {
 				id: "SC01",
 				data: [{ id: "person_id", name: "John Doe", score: 0.91, thumbnails: [{ id: "thumb_id", thumbnail: "<base64>" }] }],
@@ -59,14 +59,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Related documentation
+## Documentação relacionada
 
-1. **[Face Search (1:N)](/verifik-pt/biometrics/search)** — Standard gallery search with full face images (`min_score` `0.2`–`1`).
-2. **[Face Search 1:N (Live)](/verifik-pt/biometrics/search-live-face)** — Liveness on the probe image, then 1:N search.
-3. **[Face Search 1:N (Active User)](/verifik-pt/biometrics/search-active-user)** — 1:N search for active-session flows without liveness.
-4. **[Verify Face (1:1)](/verifik-pt/biometrics/verify-face)** — Match crops or images against a known enrolled person ID.
-5. **[Face Detection](/verifik-pt/biometrics/face-validation)** — Detect faces in an image before calling search.
-6. **[List all persons](/verifik-pt/resources/list-all-persons)** — Inspect enrolled persons and metadata for your client.
+1. **[Busca facial (1:N)](/verifik-pt/biometrics/search)** — busca padrão em galeria com imagens faciais completas (`min_score` `0.2`–`1`).
+2. **[Busca facial 1:N (ao vivo)](/verifik-pt/biometrics/search-live-face)** — prova de vida na imagem probe e, em seguida, busca 1:N.
+3. **[Busca facial 1:N (usuário ativo)](/verifik-pt/biometrics/search-active-user)** — busca 1:N sem prova de vida para sessões ativas.
+4. **[Verificar rosto (1:1)](/verifik-pt/biometrics/verify-face)** — compare recortes ou imagens com o ID de uma pessoa já cadastrada.
+5. **[Detecção facial](/verifik-pt/biometrics/face-validation)** — detecte rostos em uma imagem antes de chamar a busca.
+6. **[Listar todas as pessoas](/verifik-pt/resources/list-all-persons)** — consulte as pessoas cadastradas e os metadados do seu cliente.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -78,6 +78,6 @@ POST https://api.verifik.co/v2/face-recognition/search/crops
 ```
 
 - Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Optional: `collection_id`, `max_results`.
+- Corpo obrigatório: `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Opcional: `collection_id`, `max_results`.
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-person
-title: "Retrieve a Person"
+title: "人物を取得する"
 sidebar_label: "人物の取得"
-description: "Retrieve a specific person record using its unique identifier"
+description: "一意の識別子を使って特定の人物レコードを取得します"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
@@ -12,24 +12,24 @@ slug: /resources/retrieve-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Person
+# 人物を取得する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/{id}"
-	title="Retrieve a Person"
-	summary="Fetch a single enrolled person record by MongoDB _id, including collections, notes, status, and enrollment metadata."
+	title="人物を取得する"
+	summary="MongoDB の _id で登録済みの人物レコードを 1 件取得します。コレクション、メモ、ステータス、登録メタデータが含まれます。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Tenant-scoped", tone: "info" },
+		{ label: "無料の読み取り呼び出し（0 クレジット）", tone: "success" },
+		{ label: "テナント単位", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "人物の MongoDB `_id`。" },
 	]}
 	sampleParams={{ id: "person_123456789" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Enrolled person object.",
+			description: "登録された人物のオブジェクト。",
 			body: {
 				id: "PR2K9",
 				data: {
@@ -63,8 +63,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- `{id}` is the person's `_id` returned from create, lookup, or list endpoints.
-- See [The Person Object](/verifik-ja/resources/the-person-object) for all fields.
+- `{id}` は、作成、検索、一覧の各エンドポイントから返される人物の `_id` です。
+- すべてのフィールドは [Person オブジェクト](/verifik-ja/resources/the-person-object)をご覧ください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -75,7 +75,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
 - パスパラメータ: `id`（必須）。
 
 </details>

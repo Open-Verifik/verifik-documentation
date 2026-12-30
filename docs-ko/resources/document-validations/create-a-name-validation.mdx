@@ -1,8 +1,8 @@
 ---
 id: create-a-name-validation
-title: "Create a Name Validation"
+title: "이름 검증 생성"
 sidebar_label: "이름 검증 생성"
-description: "Perform name validation by comparing names extracted from documents with official government records"
+description: "문서에서 추출한 이름을 정부 공식 기록과 비교하여 이름을 검증합니다"
 hide_table_of_contents: true
 keywords:
   - PUT /v2/document-validations/{id}/validate
@@ -12,27 +12,27 @@ slug: /resources/create-a-name-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Name Validation
+# 이름 검증 생성
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}/validate"
-	title="Create a Name Validation"
-	summary="Compare the names extracted from a Document Validation against official government registry records (Colombia CC/DRCC, Panama CCPA, Chile CL) and return per-field match confidence scores."
+	title="이름 검증 생성"
+	summary="문서 검증에서 추출한 이름을 정부 공식 등록 기록(콜롬비아 CC/DRCC, 파나마 CCPA, 칠레 CL)과 비교하고 필드별 일치 신뢰도 점수를 반환합니다."
 	badges={[
-		{ label: "Official Government Cross-Check", tone: "success" },
-		{ label: "Requires completed signUpForm + document", tone: "warning" },
+		{ label: "정부 공식 기록 교차 확인", tone: "success" },
+		{ label: "signUpForm 및 document 완료 필요", tone: "warning" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation record to cross-check." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "교차 확인할 문서 검증 레코드의 고유 ObjectId입니다." },
 	]}
 	queryParams={[
-		{ name: "force", type: "boolean", required: false, default: false, example: false, description: "Force re-validation even if already validated." },
+		{ name: "force", type: "boolean", required: false, default: false, example: false, description: "이미 검증되었더라도 강제로 다시 검증합니다." },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	sampleQuery={{ force: "false" }}
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Official name comparison result and confidence scores.",
+			description: "공식 이름 비교 결과와 신뢰도 점수입니다.",
 			body: {
 				success: true,
 				data: {
@@ -63,17 +63,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Supported Regions & Document Types
+## 지원 지역 및 문서 유형
 
-| Region       | Document Type | 설명                  |
+| 지역       | 문서 유형 | 설명                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Driver's License   |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **파나마**   | `CCPA`        | 파나마 국가 신분증      |
+| **콜롬비아** | `CC`          | 콜롬비아 국가 신분증   |
+| **콜롬비아** | `DRCC`        | 콜롬비아 운전면허증   |
+| **칠레**    | `CL`          | 칠레 국가 신분증     |
 
-:::warning Prerequisites & Billing
-Users must complete both the `signUpForm` step and the `document` step before name validation can run. Name validations incur a per-validation fee based on your SmartEnroll plan.
+:::warning 사전 요구 사항 및 과금
+이름 검증을 실행하려면 사용자가 `signUpForm` 단계와 `document` 단계를 모두 완료해야 합니다. 이름 검증에는 SmartEnroll 요금제에 따라 검증 건당 요금이 부과됩니다.
 :::
 
 <details>
@@ -85,7 +85,7 @@ Users must complete both the `signUpForm` step and the `document` step before na
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional query: `force` (boolean).
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 선택적 쿼리: `force`(불리언).
 
 </details>

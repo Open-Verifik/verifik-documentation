@@ -1,8 +1,8 @@
 ---
 id: compare-live
-title: "Face Comparison (Live)"
+title: "人脸比对（实时）"
 sidebar_label: "人脸比对（实时）"
-description: "1:1 comparison with live probe and liveness threshold"
+description: "使用实时探测图像和活体阈值的 1:1 比对"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare-live
@@ -12,29 +12,29 @@ slug: /biometrics/compare-live
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Comparison (Live)
+# 人脸比对（实时）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare-live"
-	title="Face Comparison (Live)"
-	summary="Compare a single live probe image against a gallery of reference face images while enforcing a configurable passive liveness threshold on the probe."
+	title="人脸比对（实时）"
+	summary="将单张实时探测图像与参考人脸图库进行比对，同时对探测图像执行可配置的被动活体检测阈值。"
 	badges={[
-		{ label: "Combined 1:1 Compare + Liveness", tone: "info" },
-		{ label: "iBeta Level 2 PAD", tone: "success" },
+		{ label: "1:1 比对 + 活体检测组合", tone: "info" },
+		{ label: "iBeta 二级 PAD", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "probe", type: "string", required: true, example: "<base64>", description: "Single base64 image string for the live capture." },
+		{ name: "probe", type: "string", required: true, example: "<base64>", description: "实时采集图像的单个 base64 字符串。" },
 		{ name: "gallery", type: "string[]", required: true, description: "用于比对的 base64 图片字符串数组。" },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origin of capture (`DESKTOP`, `IOS`, `ANDROID`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Comparison engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Required passive liveness threshold (`0.52`–`1.0`)." },
-		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "Optional comparison pass threshold (`0.67`–`0.95`)." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "采集来源（`DESKTOP`、`IOS`、`ANDROID`）。" },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "比对引擎模式（`FAST` 或 `ACCURATE`）。" },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "必填的被动活体检测阈值（`0.52`–`1.0`）。" },
+		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "可选的比对通过阈值（`0.67`–`0.95`）。" },
 	]}
 	sampleBody={{
 		probe: "<base64>",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "1:1 comparison score alongside passive liveness evaluation.",
+			description: "1:1 比对分数，同时进行被动活体检测评估。",
 			body: {
 				id: "XYZ12",
 				data: {
@@ -65,9 +65,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Image requirements
+## 图像要求
 
-Stricter liveness capture rules apply to the live `probe` frame (`>= 224x224` face box, `>= 25px` border padding, `>= 80px` inter-pupillary distance, `<= ±30°` pitch/yaw). See [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements).
+实时 `probe` 帧适用更严格的活体采集规则（人脸框 `>= 224x224`、边缘留白 `>= 25px`、瞳距 `>= 80px`、俯仰/偏航角 `<= ±30°`）。请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -78,7 +78,7 @@ Stricter liveness capture rules apply to the live `probe` frame (`>= 224x224` fa
 POST https://api.verifik.co/v2/face-recognition/compare-live
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `probe` (string), `gallery` (`string[]`), `os`, `search_mode`, `liveness_min_score` (`0.52`–`1.0`). Optional: `compare_min_score` (`0.67`–`0.95`).
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`probe`（string）、`gallery`（`string[]`）、`os`、`search_mode`、`liveness_min_score`（`0.52`–`1.0`）。可选：`compare_min_score`（`0.67`–`0.95`）。
 
 </details>

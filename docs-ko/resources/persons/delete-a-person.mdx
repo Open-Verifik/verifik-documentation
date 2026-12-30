@@ -1,8 +1,8 @@
 ---
 id: delete-a-person
-title: "Delete a Person"
+title: "인물 삭제"
 sidebar_label: "사람 삭제"
-description: "Delete a person record from the facial recognition system"
+description: "얼굴 인식 시스템에서 인물 레코드를 삭제합니다"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
@@ -12,16 +12,16 @@ slug: /resources/persons/delete-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Person
+# 인물 삭제
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/{id}"
-	title="Delete a Person"
-	summary="Permanently delete a person and their enrolled face encodings from the facial recognition index, or pass optional query param collection to detach from one collection only."
+	title="인물 삭제"
+	summary="얼굴 인식 인덱스에서 인물과 등록된 얼굴 인코딩을 영구 삭제하거나, 선택적 쿼리 매개변수 collection을 전달하여 하나의 컬렉션에서만 분리합니다."
 	badges={[
-		{ label: "Permanent biometric purge", tone: "warning" },
+		{ label: "생체 정보 영구 제거", tone: "warning" },
 		{ label: "MCP: face_recognition_persons_delete", tone: "info" },
 	]}
 	mcpTool="face_recognition_persons_delete"
@@ -30,10 +30,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "인물의 MongoDB `_id`." },
 	]}
 	queryParams={[
-		{ name: "collection", type: "string", required: false, description: "Optional collection ID to detach the person from that single collection rather than deleting the full record when other collections remain." },
+		{ name: "collection", type: "string", required: false, description: "다른 컬렉션이 남아 있을 때 전체 레코드를 삭제하지 않고 해당 컬렉션에서만 인물을 분리하기 위한 컬렉션 ID입니다(선택 사항)." },
 	]}
 	sampleParams={{ id: "person_123456789" }}
 	responses={[
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Deleted person confirmation.",
+			description: "삭제된 인물 확인 정보.",
 			body: {
 				id: "PD5M1",
 				data: { _id: "person_123456789" },
@@ -52,14 +52,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
 	]}
 	aiNotes={[
-		"Destructive operation: requires explicit human confirmation (and confirm: true when using MCP tool face_recognition_persons_delete).",
+		"파괴적 작업입니다. 사람의 명시적인 확인이 필요합니다(MCP 도구 face_recognition_persons_delete 사용 시 confirm: true도 필요).",
 	]}
 />
 
 ## 참고
 
-- **Permanent deletion**: when the full person is removed, face encodings and related enrollment data are permanently deleted.
-- **`collection` query**: use when you only need to detach membership from one collection.
+- **영구 삭제**: 인물 전체를 제거하면 얼굴 인코딩과 관련 등록 데이터가 영구 삭제됩니다.
+- **`collection` 쿼리**: 한 컬렉션의 소속만 해제하면 될 때 사용하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -70,7 +70,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 DELETE https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional query: `collection`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 선택적 쿼리: `collection`.
 
 </details>

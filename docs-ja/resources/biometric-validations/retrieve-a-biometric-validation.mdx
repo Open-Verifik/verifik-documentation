@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-biometric-validation
-title: "Retrieve a Biometric Validation"
+title: "生体認証検証を取得する"
 sidebar_label: "生体認証の検証を取得"
-description: "Retrieve a specific biometric validation record using its unique identifier"
+description: "一意の識別子を使って特定の生体認証検証レコードを取得します"
 hide_table_of_contents: true
 keywords:
   - GET /v2/biometric-validations/{id}
@@ -12,29 +12,29 @@ slug: /resources/retrieve-a-biometric-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Biometric Validation
+# 生体認証検証を取得する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/{id}"
-	title="Retrieve a Biometric Validation"
-	summary="Retrieve a specific biometric validation record by its unique ObjectId, including liveness scores, verification results, and optional populated relationships."
+	title="生体認証検証を取得する"
+	summary="一意の ObjectId で特定の生体認証検証レコードを取得します。ライブネススコア、検証結果、および任意で展開した関連データが含まれます。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Supports populates[]", tone: "info" },
+		{ label: "無料の読み取り呼び出し（0 クレジット）", tone: "success" },
+		{ label: "populates[] に対応", tone: "info" },
 	]}
 	headers={[
 		{ name: "Accept", value: "application/json", required: true, description: "レスポンス形式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "biometric_validation_123456789", description: "Unique ObjectId of the biometric validation to retrieve." },
+		{ name: "id", type: "string", required: true, example: "biometric_validation_123456789", description: "取得する生体認証検証の一意の ObjectId。" },
 	]}
 	queryParams={[
-		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow", "appRegistration"], description: "Related entities to expand in the response." },
-		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], description: "Optional status filter." },
-		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "Optional validation type filter." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow", "appRegistration"], description: "レスポンスで展開する関連エンティティ。" },
+		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], description: "ステータスのフィルター（任意）。" },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "検証の種類のフィルター（任意）。" },
 	]}
 	sampleParams={{ id: "biometric_validation_123456789" }}
 	sampleQuery={{ "populates[]": ["client", "project", "projectFlow"] }}
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Biometric validation record with populated relations and liveness scores.",
+			description: "展開された関連データとライブネススコアを含む生体認証検証レコード。",
 			body: {
 				success: true,
 				data: {
@@ -68,7 +68,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Biometric validation record not found.",
+			description: "生体認証検証レコードが見つかりません。",
 			body: { success: false, error: "Biometric validation not found", code: "BIOMETRIC_VALIDATION_NOT_FOUND" },
 		},
 	]}
@@ -83,7 +83,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Query params: `populates[]`, `where_status`, `where_type`.
+- ヘッダー: `Accept: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。クエリパラメータ: `populates[]`、`where_status`、`where_type`。
 
 </details>

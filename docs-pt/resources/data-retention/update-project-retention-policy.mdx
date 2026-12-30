@@ -1,22 +1,22 @@
 ---
 id: update-project-retention-policy
-title: "Update Project Retention Policy"
+title: "Atualizar política de retenção do projeto"
 sidebar_label: "Atualizar a política de retenção do projeto"
-description: "Configure project-specific data retention and storage override settings"
+description: "Configure as substituições de retenção e armazenamento de dados específicas do projeto"
 hide_table_of_contents: true
 slug: /resources/data-retention/update-project-retention-policy
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Project Retention Policy
+# Atualizar política de retenção do projeto
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/projects/{id}/data-retention"
-	title="Update Project Retention Policy"
-	summary="Configures a project-level data retention override. When saved, enrollments and validations conducted under this project will honor these settings instead of account defaults."
+	title="Atualizar política de retenção do projeto"
+	summary="Configura uma substituição de retenção de dados no nível do projeto. Depois de salva, os cadastros e validações realizados neste projeto seguirão essas configurações em vez dos padrões da conta."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -44,25 +44,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "mode",
 			"type": "string",
 			"required": false,
-			"description": "Override storage mode (store, ephemeral, none)"
+			"description": "Modo de armazenamento substituto (store, ephemeral, none)"
 		},
 		{
 			"name": "types",
 			"type": "object",
 			"required": false,
-			"description": "Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness"
+			"description": "Configurações detalhadas para documentImages, faceImages, ocrExtraction e documentLiveness"
 		},
 		{
 			"name": "webhookHoldHours",
 			"type": "number",
 			"required": false,
-			"description": "Webhook hold duration (24 to 72 hours)"
+			"description": "Tempo de retenção para webhooks (24 a 72 horas)"
 		},
 		{
 			"name": "allowManualDelete",
 			"type": "boolean",
 			"required": false,
-			"description": "Whether manual erasure routes are enabled for this project"
+			"description": "Indica se as rotas de apagamento manual estão habilitadas para este projeto"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -118,7 +118,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/projects/{id}/data-retention
 ```
 
-- Path params: `id`
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
 
 </details>

@@ -15,15 +15,15 @@ Before extracting fields or running official registry lookups, validate that the
 
 ---
 
-## OCR Engines
+## OCR 엔진
 
-| Engine | 엔드포인트 | 추천 대상 | 상태 |
+| 엔진 | 엔드포인트 | 추천 대상 | 상태 |
 | --- | --- | --- | --- |
-| **[Scan Agent](/verifik-ko/ocr-engines/scan-agent)** *(Recommended)* | `POST /v2/ocr/scan-agent` | Primary engine for global IDs, passports, driver licenses, MRZ, PDF417 Colombian barcodes (`colombianBarcodeValidation`), and structured JSON extraction | **Primary (Recommended)** |
-| **[Scan Prompt](/verifik-ko/ocr-engines/scan-prompt)** | `POST /v2/ocr/scan-prompt` | Custom prompt/template-driven extraction for invoices, certificates, contracts, and arbitrary documents | **Active** |
-| **[Scan Studio](/verifik-ko/ocr-engines/scan-studio)** | `POST /v3/ocr/scan-studio` | Legacy OCR endpoint | **Deprecated — migrate to Scan Agent** |
+| **[Scan Agent](/verifik-ko/ocr-engines/scan-agent)** *(권장)* | `POST /v2/ocr/scan-agent` | Primary engine for global IDs, passports, driver licenses, MRZ, PDF417 Colombian barcodes (`colombianBarcodeValidation`), and structured JSON extraction | **기본(권장)** |
+| **[Scan Prompt](/verifik-ko/ocr-engines/scan-prompt)** | `POST /v2/ocr/scan-prompt` | Custom prompt/template-driven extraction for invoices, certificates, contracts, and arbitrary documents | **활성** |
+| **[Scan Studio](/verifik-ko/ocr-engines/scan-studio)** | `POST /v3/ocr/scan-studio` | 레거시 OCR 엔드포인트 | **Deprecated — migrate to Scan Agent** |
 
-### Quick Start: Scan Agent (`POST /v2/ocr/scan-agent`)
+### 빠른 시작: Scan Agent(`POST /v2/ocr/scan-agent`)
 
 ```bash
 curl -X POST https://api.verifik.co/v2/ocr/scan-agent \
@@ -45,9 +45,9 @@ See the full [Scan Agent API Reference](/verifik-ko/ocr-engines/scan-agent) for 
 
 Every document processed through SmartScan or SmartEnroll creates a persistent `DocumentValidation` record with extracted OCR fields, presigned image URLs, official source verification results, and linked `documentLiveness` forensics.
 
-### Key Endpoints
+### 주요 엔드포인트
 
-| Method | 엔드포인트 | Purpose |
+| 메서드 | 엔드포인트 | 용도 |
 | --- | --- | --- |
 | `GET` | `/v2/document-validations` | List and search document scans with pagination and liveness filters |
 | `GET` | `/v2/document-validations/summary` | Retrieve KPI summary counts and Document Liveness pass/spoof breakdown |
@@ -57,14 +57,14 @@ Every document processed through SmartScan or SmartEnroll creates a persistent `
 
 ### Query Filters on `GET /v2/document-validations`
 
-| Query Parameter | 유형 | 설명 |
+| 쿼리 매개변수 | 유형 | 설명 |
 | --- | --- | --- |
 | `search` | `string` | Search across extracted full name, document number, or record ID |
 | `status` | `string` | Filter by validation status (e.g. `VALIDATED`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, `ASSESSING`) |
 | `documentType` | `string` | Filter by document type (`CC`, `CE`, `PA`, `DNI`, `INE`, `RG`, etc.) |
 | `hasDocumentLiveness` | `boolean` | Filter to records that have (`true`) or lack (`false`) a linked `DocumentLiveness` check |
 | `livenessStatus` | `string` | Filter by Document Liveness verdict: `live`, `spoof`, or `none` |
-| `page` / `perPage` | `number` | Pagination controls |
+| `page` / `perPage` | `number` | 페이지 매김 제어 |
 
 ```bash
 # List SmartScan records where Document Liveness flagged a spoof
@@ -99,7 +99,7 @@ The new `DocumentLiveness` record automatically links to `DocumentValidation.doc
 
 ---
 
-## SmartScan via Verifik MCP
+## Verifik MCP를 통한 SmartScan
 
 AI agents connected to `https://mcp.verifik.co/mcp` can manage SmartScan history directly using dedicated tools:
 - `verifik_list_document_scans` · `verifik_document_scans_summary` · `verifik_get_document_scan`
@@ -110,10 +110,10 @@ See the [AI & MCP Guide](/verifik-ko/ai/mcp) for setup instructions.
 
 ---
 
-## Related Documentation
+## 관련 문서
 
-- [Scan Agent API Reference](/verifik-ko/ocr-engines/scan-agent) — Primary OCR engine (`POST /v2/ocr/scan-agent`)
-- [Scan Prompt API Reference](/verifik-ko/ocr-engines/scan-prompt) — Custom prompt-based extraction (`POST /v2/ocr/scan-prompt`)
+- [Scan Agent API 참조](/verifik-ko/ocr-engines/scan-agent) — 기본 OCR 엔진(`POST /v2/ocr/scan-agent`)
+- [Scan Prompt API 참조](/verifik-ko/ocr-engines/scan-prompt) — 사용자 지정 프롬프트 기반 추출(`POST /v2/ocr/scan-prompt`)
 - [Document Liveness Overview](/verifik-ko/resources/document-liveness) — 4-pipeline document anti-spoofing
 - [The Document Validation Object](/verifik-ko/resources/the-document-validation-object) — Full schema including `documentLiveness` and `manualReviewLog`
 - [Plans & Pricing](/verifik-ko/plans-and-pricing) — Unified global subscription discounts across SmartScan and Document Liveness

@@ -87,14 +87,14 @@ Besoin d'appeler un chemin du catalogue en file depuis votre backend ? Voir [App
   </div>
 </div>
 
-## Async vs Sync
+## Asynchrone ou synchrone
 
 L'assistant et le tableau de bord utilisent les libellés produit **Async** et **Sync**.
 
 | Mode d'exécution | Ce qui se passe | Quand l'utiliser |
 | --- | --- | --- |
 | **Async** (par défaut) | Le lot s'exécute en arrière-plan. Vous pouvez fermer l'onglet Smart-Agent. Un worker revendique chaque ligne, appelle l'URL de la fonctionnalité et enregistre la tentative. | Consultations fire-and-forget, gros fichiers, flux webhook. |
-| **Sync** | Le serveur exécute les étapes en chaîne et attend chaque résultat. Les étapes suivantes peuvent utiliser les sorties précédentes. | Recettes multi-étapes où l'étape 2 dépend de l'étape 1. |
+| **Synchrone** | Le serveur exécute les étapes en chaîne et attend chaque résultat. Les étapes suivantes peuvent utiliser les sorties précédentes. | Recettes multi-étapes où l'étape 2 dépend de l'étape 1. |
 
 Les crédits sont débités lorsque la fonctionnalité s'exécute réellement (appel du worker pour Async, appel de l'étape pour Sync), pas lorsque vous enfilez une ligne.
 

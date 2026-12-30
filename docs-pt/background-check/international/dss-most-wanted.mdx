@@ -1,8 +1,8 @@
 ---
 id: dss-most-wanted
-title: "Diplomatic Security Service (DSS) Most Wanted"
+title: "Mais procurados do Diplomatic Security Service (DSS)"
 sidebar_label: "🌐 Mais procurados do DSS (Rewards for Justice)"
-description: "Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program."
+description: "Consulte foragidos e suspeitos procurados por falsificação de passaporte, fraude de visto, contrainteligência e terrorismo, com recompensas ativas do programa Rewards for Justice."
 hide_table_of_contents: true
 keywords:
   - v2/dss-most-wanted
@@ -15,14 +15,14 @@ slug: /background-check/international/dss-most-wanted
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Diplomatic Security Service (DSS) Most Wanted
+# Mais procurados do Diplomatic Security Service (DSS)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/dss-most-wanted"
-	title="Diplomatic Security Service (DSS) Most Wanted"
-	summary="Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program."
+	title="Mais procurados do Diplomatic Security Service (DSS)"
+	summary="Consulte foragidos e suspeitos procurados por falsificação de passaporte, fraude de visto, contrainteligência e terrorismo, com recompensas ativas do programa Rewards for Justice."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -40,7 +40,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Token de autenticação JWT do cliente"
 		}
 	]}
 	queryParams={[
@@ -48,7 +48,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name or known alias of the individual to search. Required if document parameters are not provided.",
+			"description": "Nome completo ou apelido conhecido da pessoa a pesquisar. Obrigatório se os parâmetros do documento não forem informados.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
@@ -121,28 +121,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Diplomatic Security Service (DSS)** is the law enforcement and security arm of the **U.S. Department of State**. DSS investigates transnational crimes that threaten diplomatic security, including international passport and visa fraud, human smuggling, counterintelligence, and international terrorism.
+O **Diplomatic Security Service (DSS)** é o braço policial e de segurança do **U.S. Department of State**. O DSS investiga crimes transnacionais que ameaçam a segurança diplomática, incluindo fraudes internacionais de passaporte e visto, contrabando de pessoas, contrainteligência e terrorismo internacional.
 
-Through the **Rewards for Justice (RFJ)** program, the State Department offers substantial monetary rewards for information leading to the arrest or conviction of high-profile international fugitives.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Identity Verification & Travel Screening:** Flag individuals suspected of passport tampering, visa falsification, or stolen credentials.
-- **High-Risk Background Checks:** Identify subjects with active federal bounties under the Rewards for Justice program.
-- **Immigration & Onboarding Due Diligence:** Screen foreign nationals and contractor candidates against international diplomatic security registries.
+Por meio do programa **Rewards for Justice (RFJ)**, o Department of State oferece recompensas financeiras significativas por informações que levem à prisão ou condenação de foragidos internacionais de grande notoriedade.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Verificação de identidade e triagem de viagens:** sinalize pessoas suspeitas de adulteração de passaporte, falsificação de visto ou uso de credenciais roubadas.
+- **Verificação de antecedentes de alto risco:** identifique pessoas com recompensas federais ativas no programa Rewards for Justice.
+- **Due diligence de imigração e onboarding:** consulte estrangeiros e candidatos a prestadores nos registros internacionais de segurança diplomática.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Documento ímpar `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Documento par `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| Documento ímpar `10000001` | `/v2/dss-most-wanted` | Registro encontrado (`foundInDSS: true`). |
+| Documento par `10000002` | `/v2/dss-most-wanted` | Registro limpo (`foundInDSS: false`). |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -153,6 +153,6 @@ Through the **Rewards for Justice (RFJ)** program, the State Department offers s
 GET https://api.verifik.co/v2/dss-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`
 
 </details>

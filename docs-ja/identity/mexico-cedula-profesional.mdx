@@ -215,16 +215,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 一人が複数の免許を持てるため、`cedulas` は配列です。CURP 保有者の身分記録は [メキシコ市民（CURP）](/verifik-ja/identity/mexico) を参照してください。有権者証は [INE 検証](/verifik-ja/identity/mexico-ine) を参照してください。保健分野の免許のみが必要な場合は [医療従事者の免許](/verifik-ja/identity/mexico-health-worker) を参照してください。
 
-## API reference
+## API リファレンス
 
-### How matching works
+### 照合の仕組み
 
 - **CURP。** その CURP に紐づく免許を先に返します（`matchMethod: "curp"`）。直接紐づく免許がない場合、Verifik は CURP 保有者の公式氏名を解決し、完全な氏名が一致する行を検索します。この段階に追加料金はありません（`matchMethod: "curp_to_name"`、`matchNote` 付き）。同じ CURP を持つ行が優先されます。そうでなければ、CURP がなく氏名が完全一致する行を返します。
 - **`ambiguous: true`** は、それらの行が複数の機関と登録年のグループにまたがるため、同名異人の可能性があることを意味します。行を確認するか、免許番号を尋ねてください。
 - **CEDULA。** 免許番号の完全一致です（`matchMethod: "license"`）。
 - **氏名。** アクセントと大文字小文字を区別しない完全な氏名の一致です（`matchMethod: "name"`）。`ambiguous` は同じ機関／年の規則を使います。CURP を優先してください。
 
-### Notes
+### 備考
 
 - 有効な CURP でも保有者に免許がなければ **404** を返します。サンドボックスでも同様です。空の `cedulas` 配列は成功応答ではありません。
 - `ambiguous: true` は、行が複数の機関と登録年にまたがることを意味します。行を確認するか、免許番号で照会してください。
@@ -247,6 +247,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/mx/cedula-profesional
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- クエリパラメータ: `documentType`、`documentNumber`、`firstName`、`lastName`
 
 </details>

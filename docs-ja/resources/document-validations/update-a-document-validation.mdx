@@ -1,8 +1,8 @@
 ---
 id: update-a-document-validation
-title: "Update a Document Validation"
+title: "書類検証を更新する"
 sidebar_label: "書類検証の更新"
-description: "Update an existing document validation record via PUT /v2/document-validations/{id}."
+description: "PUT /v2/document-validations/{id} で既存の書類検証レコードを更新します。"
 hide_table_of_contents: true
 keywords:
   - PUT /v2/document-validations/{id}
@@ -12,29 +12,29 @@ slug: /resources/update-a-document-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Document Validation
+# 書類検証を更新する
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}"
-	title="Update a Document Validation"
-	summary="Update an existing Document Validation record by its _id. Note: generic updates currently return method_not_set; use dedicated action endpoints such as PUT /v2/document-validations/{id}/validate (Name Validation) for supported state transitions."
+	title="書類検証を更新する"
+	summary="_id を指定して既存の書類検証レコードを更新します。注: 現在、汎用的な更新は method_not_set を返します。対応している状態遷移には、PUT /v2/document-validations/{id}/validate（氏名検証）などの専用アクションエンドポイントを使用してください。"
 	badges={[
-		{ label: "See PUT .../validate for Name Validation", tone: "warning" },
-		{ label: "Tenant-scoped", tone: "info" },
+		{ label: "氏名検証は PUT .../validate を参照", tone: "warning" },
+		{ label: "テナント単位", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "書類検証の一意の ObjectId。" },
 	]}
 	bodyParams={[
-		{ name: "status", type: "string", required: false, description: "Target validation status." },
-		{ name: "documentData", type: "object", required: false, description: "Document data payload." },
-		{ name: "riskScore", type: "number", required: false, description: "Risk assessment score." },
+		{ name: "status", type: "string", required: false, description: "変更後の検証ステータス。" },
+		{ name: "documentData", type: "object", required: false, description: "書類データのペイロード。" },
+		{ name: "riskScore", type: "number", required: false, description: "リスク評価スコア。" },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	sampleBody={{ status: "ACTIVE" }}
@@ -43,16 +43,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 405,
 			id: "405-not-set",
 			label: "405 Not Implemented",
-			description: "Generic Document Validation update returns method_not_set.",
+			description: "書類検証の汎用的な更新は method_not_set を返します。",
 			body: { error: "Method not allowed", message: "method_not_set" },
 		},
 	]}
 />
 
-:::warning Current Update Behavior
-Generic updates on `PUT /v2/document-validations/{id}` currently return `method_not_set`. Use dedicated action endpoints instead:
-- [Create a Name Validation](/verifik-ja/resources/create-a-name-validation) (`PUT /v2/document-validations/{id}/validate`)
-- [Create a Document Validation](/verifik-ja/resources/create-a-document-validation) (`POST /v2/document-validations`)
+:::warning 現在の更新動作
+`PUT /v2/document-validations/{id}` での汎用的な更新は、現在 `method_not_set` を返します。代わりに専用のアクションエンドポイントを使用してください。
+- [氏名検証を作成する](/verifik-ja/resources/create-a-name-validation)（`PUT /v2/document-validations/{id}/validate`）
+- [書類検証を作成する](/verifik-ja/resources/create-a-document-validation)（`POST /v2/document-validations`）
 :::
 
 <details>
@@ -64,7 +64,7 @@ Generic updates on `PUT /v2/document-validations/{id}` currently return `method_
 PUT https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Note: returns `method_not_set`; use `PUT /v2/document-validations/{id}/validate` for name validation.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。注: `method_not_set` を返します。氏名検証には `PUT /v2/document-validations/{id}/validate` を使用してください。
 
 </details>

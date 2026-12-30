@@ -1,8 +1,8 @@
 ---
 id: project-flows-update
-title: "Update Project Flow"
+title: "プロジェクトフローの更新"
 sidebar_label: "プロジェクトフローの更新"
-description: "Update project flow configuration for personal target flows"
+description: "個人を対象とするフローのプロジェクトフロー設定を更新します"
 hide_table_of_contents: true
 keywords:
   - 'v3/project-flows/{id}'
@@ -25,14 +25,14 @@ slug: /resources/project-flows/project-flows-update
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Project Flow
+# プロジェクトフローの更新
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v3/project-flows/{id}"
-	title="Update Project Flow"
-	summary="Update the configuration of an existing project flow. This endpoint supports partial updates and focuses on personal target flows."
+	title="プロジェクトフローの更新"
+	summary="既存のプロジェクトフローの設定を更新します。このエンドポイントは部分的な更新に対応しており、主に個人を対象とするフロー向けです。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the project flow to update"
+			"description": "更新するプロジェクトフローの一意の識別子"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -249,13 +249,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ### 注意事項
 
-- **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others will remain unchanged.
-- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents` (including `documents.documentLiveness`), `liveness` (including `kycType`), `humanAuthn`, `storage` (`provider`: `"ipfs" | "cloud" | "none"`), `onboardingSettings`, `steps`, `integrations`.
-- **Document Configuration**: `verificationMethods` required when `steps.document` is not "skip". `attemptLimit` must be between 1 and 5.
-- **Liveness Configuration**: `minScore` must be between 0.52 and 0.9; `searchMinScore` between 0.7 and 0.95; `attemptLimit` between 1 and 5.
-- **Integration Configuration**: `apiUrl`, `apiTestType`, and `apiTestValue` required when `source` is "API".
-- **Active Flows**: Be cautious when updating active project flows, as changes may affect users currently going through the process.
-- **Validation**: All updates are validated against the complete project flow configuration to ensure consistency and proper functionality.
+- **部分的な更新**: 任意のフィールドの組み合わせを更新できます。指定したフィールドだけが更新され、その他は変更されません。
+- **更新可能なフィールド**: `status`、`target`、`type`、`version`、`signUpForm`、`documents`（`documents.documentLiveness` を含む）、`liveness`（`kycType` を含む）、`humanAuthn`、`storage`（`provider`: `"ipfs" | "cloud" | "none"`）、`onboardingSettings`、`steps`、`integrations`。
+- **書類の設定**: `steps.document` が "skip" でない場合、`verificationMethods` は必須です。`attemptLimit` は 1 から 5 の範囲で指定します。
+- **ライブネスの設定**: `minScore` は 0.52 から 0.9、`searchMinScore` は 0.7 から 0.95、`attemptLimit` は 1 から 5 の範囲で指定します。
+- **連携の設定**: `source` が "API" の場合、`apiUrl`、`apiTestType`、`apiTestValue` は必須です。
+- **有効なフロー**: 変更はプロセスの途中にいるユーザーに影響する可能性があるため、有効なプロジェクトフローの更新は慎重に行ってください。
+- **検証**: 整合性と正常な動作を確保するため、すべての更新はプロジェクトフローの設定全体に照らして検証されます。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -266,6 +266,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v3/project-flows/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

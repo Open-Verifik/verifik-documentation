@@ -1,8 +1,8 @@
 ---
 id: retrieve-an-email-validation
-title: "Retrieve an Email Validation"
+title: "メール検証を取得する"
 sidebar_label: "メール認証の取得"
-description: "Retrieve a specific email validation record using its unique identifier"
+description: "一意の識別子を使って特定のメール検証レコードを取得します"
 hide_table_of_contents: true
 keywords:
   - 'v2/email-validations/{id}'
@@ -25,14 +25,14 @@ slug: /resources/retrieve-an-email-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve an Email Validation
+# メール検証を取得する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations/{id}"
-	title="Retrieve an Email Validation"
-	summary="This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data."
+	title="メール検証を取得する"
+	summary="このサービスは、一意の識別子を使って特定のメール検証レコードを取得します。レスポンスには、ステータス、OTP 情報、関連するプロジェクトデータなど、メール検証プロセスの詳細がすべて含まれます。"
 	headers={[
 		{
 			"name": "Accept",
@@ -120,21 +120,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 **型:** String  
 **必須:** 必須  
-**Value:** `application/json`
+**値:** `application/json`
 
 #### `Authorization`
 
 **型:** String  
 **必須:** 必須  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特徴
 
-- **Retrieval by ID**: Get a specific email validation using its unique ID
-- **Complete Information**: Includes all details of the validation process
-- **Related Data**: Client, project and project flow information
-- **Detailed Status**: Current status, attempts, limits and timestamps
-- **Configuration**: Redirect URLs, webhooks and security configurations
+- **ID による取得**: 一意の ID を使って特定のメール検証を取得します
+- **完全な情報**: 検証プロセスの詳細がすべて含まれます
+- **関連データ**: クライアント、プロジェクト、プロジェクトフローの情報
+- **詳細なステータス**: 現在のステータス、試行回数、上限、タイムスタンプ
+- **設定**: リダイレクト URL、Webhook、セキュリティ設定
 - **複数の言語**: JavaScript、Python、PHP、Swift に対応
 - **エラー処理**: ケースごとの詳細なエラーレスポンス
 
@@ -147,6 +147,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

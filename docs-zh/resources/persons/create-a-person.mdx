@@ -1,8 +1,8 @@
 ---
 id: create-a-person
-title: "Create a Person"
+title: "创建人员"
 sidebar_label: "创建人员"
-description: "Create a new person in the facial recognition system"
+description: "在人脸识别系统中创建新人员"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
@@ -12,16 +12,16 @@ slug: /resources/create-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Person
+# 创建人员
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons"
-	title="Create a Person"
-	summary="Enroll a new person into Verifik's facial recognition index with 1–3 raw base64 face poses, metadata, and optional collection memberships."
+	title="创建人员"
+	summary="使用 1–3 张原始 base64 人脸姿态图像、元数据及可选的集合归属，将新人员注册到 Verifik 的人脸识别索引。"
 	badges={[
-		{ label: "Supports 1–3 Face Poses", tone: "info" },
+		{ label: "支持 1–3 个人脸姿态", tone: "info" },
 		{ label: "412 Returns Existing Match", tone: "success" },
 	]}
 	headers={[
@@ -29,13 +29,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "John Doe", description: "Full name of the person." },
-		{ name: "images", type: "string[]", required: true, description: "1–3 raw base64 face images (no `data:` URL prefix). Multiple poses improve matching accuracy." },
+		{ name: "name", type: "string", required: true, example: "John Doe", description: "人员的全名。" },
+		{ name: "images", type: "string[]", required: true, description: "1–3 张原始 base64 人脸图像（不含 `data:` URL 前缀）。多个姿态可提高匹配准确度。" },
 		{ name: "gender", type: "string", required: false, enum: ["M", "F"], example: "M", description: "性别代码（`M` 或 `F`）。" },
-		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 date (`YYYY-MM-DD`)." },
-		{ name: "nationality", type: "string", required: false, example: "US", description: "Nationality or ISO country code." },
-		{ name: "collections", type: "string[]", required: false, description: "Collection `_id` or `code` identifiers to enroll this person into." },
-		{ name: "notes", type: "string", required: false, example: "VIP customer", description: "Optional free-form notes." },
+		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 日期（`YYYY-MM-DD`）。" },
+		{ name: "nationality", type: "string", required: false, example: "US", description: "国籍或 ISO 国家/地区代码。" },
+		{ name: "collections", type: "string[]", required: false, description: "要将此人员注册到的集合的 `_id` 或 `code` 标识符。" },
+		{ name: "notes", type: "string", required: false, example: "VIP customer", description: "可选的自由格式备注。" },
 	]}
 	sampleBody={{
 		name: "John Doe",
@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Enrolled person object wrapped in Verifik certified envelope.",
+			description: "包装在 Verifik 认证信封中的已注册人员对象。",
 			body: {
 				id: "PR9K1",
 				data: {
@@ -74,7 +74,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 412,
 			id: "412-exists",
 			label: "412 Already Enrolled",
-			description: "Name + date_of_birth already enrolled in collection; returns existing person + thumbnails.",
+			description: "姓名 + date_of_birth 已在集合中注册；返回现有人员及缩略图。",
 			body: {
 				message: "person_already_set",
 				code: "PreconditionFailed",
@@ -95,9 +95,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- `images` must be raw base64 strings; very short payloads may return `412:only_images_in_base64`.
-- On `412 person_already_set`, `data` returns the existing person and `thumbnails` so you can update or 1:1-verify directly (or use [Lookup a Person by Name](/verifik-zh/resources/lookup-a-person)).
-- See [The Person Object](/verifik-zh/resources/the-person-object) for the full object schema.
+- `images` 必须为原始 base64 字符串；载荷过短可能会返回 `412:only_images_in_base64`。
+- 返回 `412 person_already_set` 时，`data` 会包含现有人员和 `thumbnails`，以便您直接更新或进行 1:1 验证（也可使用[按姓名查找人员](/verifik-zh/resources/lookup-a-person)）。
+- 完整的对象模式请参阅 [Person 对象](/verifik-zh/resources/the-person-object)。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -108,7 +108,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/persons
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `images` (1–3 raw base64 strings). Optional: `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`name`、`images`（1–3 个原始 base64 字符串）。可选：`gender`、`date_of_birth`、`nationality`、`collections`、`notes`。
 
 </details>

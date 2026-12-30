@@ -194,7 +194,7 @@ Effacez et remettez en file d'attente uniquement les `sequences` spécifiées su
 
 Le serveur rejette la requête avec `409 Conflict` si le lot, la ligne cible, l'exécution `FeatureRunner` sous-jacente ou l'élément d'exécution est en cours de traitement (`batch_is_processing`, `row_is_processing`, `run_is_processing`, `item_is_processing`).
 
-### Notes
+### Remarques
 
 - Les champs `results` et `errors` stockés ne sont effacés que pour les `sequences` spécifiées sur `rowIndex` ; les résultats de toutes les autres séquences d'étapes restent intacts.
 - Les motifs possibles pour `409 Conflict` sont `batch_is_processing`, `row_is_processing`, `run_is_processing` et `item_is_processing`.
@@ -219,7 +219,7 @@ Le serveur rejette la requête avec `409 Conflict` si le lot, la ligne cible, l'
 POST https://api.verifik.co/v2/smart-batches/{id}/retry-steps
 ```
 
-- Path params: `id`
-- Body params: `rowIndex`, `sequences`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `rowIndex`, `sequences`
 
 </details>

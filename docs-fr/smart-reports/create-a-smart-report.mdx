@@ -179,7 +179,7 @@ La création d'un enregistrement brouillon renvoie HTTP **`200 OK`** avec le nou
 - **Webhooks** : Enregistrer `webhookUrl` et `externalRefId` sur le brouillon `SmartReport` garantit que les appels ultérieurs de génération (`smart_batch_report_generated`, `smart_batch_report_generation_failed`) et d'envoi par e-mail (`smart_batch_report_sent`, `smart_batch_report_delivery_failed`) héritent de votre destination de callback et de votre identifiant de corrélation propres au rapport. Consultez [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks).
 - **Intégration MCP** : Pour une exécution headless de rapport en un seul appel dans des agents IA, utilisez `smart_report_run`. Consultez [MCP et Agents IA](/verifik-fr/smart-reports/mcp-and-ai-agents).
 
-### Notes
+### Remarques
 
 - Une création réussie renvoie HTTP `200` (et non `201`) avec `status: "draft"`.
 - Conservez `data._id` pour les appels ultérieurs vers [Récupérer un Smart Report](/verifik-fr/smart-reports/retrieve-a-smart-report), [Générer le PDF d'un Smart Report](/verifik-fr/smart-reports/generate-smart-report-pdf), [Télécharger le PDF d'un Smart Report](/verifik-fr/smart-reports/download-smart-report-pdf), [Récupérer le HTML d'un Smart Report](/verifik-fr/smart-reports/retrieve-smart-report-html) et [Envoyer un Smart Report par e-mail](/verifik-fr/smart-reports/send-smart-report-email).
@@ -202,6 +202,6 @@ La création d'un enregistrement brouillon renvoie HTTP **`200 OK`** avec le nou
 POST https://api.verifik.co/v2/smart-reports
 ```
 
-- Body params: `template`, `smartBatch`, `name`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`
+- Paramètres du corps : `template`, `smartBatch`, `name`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`
 
 </details>

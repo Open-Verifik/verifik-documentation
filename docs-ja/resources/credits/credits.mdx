@@ -1,38 +1,38 @@
 ---
 id: credits
-title: "Credits"
+title: "クレジット"
 sidebar_label: "クレジット"
-description: "Credits serve as the universal currency for accessing and consuming Verifik's suite of services"
+description: "クレジットは、Verifik の各種サービスを利用するための共通通貨です"
 slug: /resources/credits
 ---
 
-### Overview
+### 概要
 
-Credits serve as the universal currency for accessing and consuming our suite of services, including SmartCheck, SmartAccess, SmartEnroll, and more. Credits simplify billing and usage tracking by consolidating all interactions—whether via API or no-code solutions—into a single, manageable account. This system is designed to provide flexibility and scalability for clients, allowing both their staff and integrated systems to seamlessly utilize Verifik's offerings.
+クレジットは、SmartCheck、SmartAccess、SmartEnroll などの各種サービスを利用するための共通通貨です。API でもノーコードソリューションでも、すべての利用を管理しやすい 1 つのアカウントに集約し、請求と利用状況の把握を簡素化します。柔軟性と拡張性を備えた仕組みで、お客様のスタッフと連携システムの両方が Verifik のサービスをスムーズに利用できます。
 
-### Why We Use Credits
+### クレジットを使う理由
 
-Credits are the backbone of Verifik's service consumption model. Here's why:
+クレジットは Verifik のサービス利用モデルの基盤です。その理由は次のとおりです。
 
-* **Unified Access:** Credits allow clients to access all Verifik services—such as SmartCheck (verification), SmartAccess (secure entry), and SmartEnroll (enrollment automation)—under one account. This eliminates the need for separate billing or tracking mechanisms per service.
-* **Team Collaboration:** Clients can assign staff to their account, and all team members can utilize credits for their respective tasks, whether through API calls or pre-built no-code solutions.
-* **API-Driven Flexibility:** Most interactions with Verifik occur via our APIs, and credits are deducted based on usage (e.g., API requests). This ensures a pay-as-you-go model that scales with your needs.
-* **No-Code Simplicity:** For clients who prefer plug-and-play solutions, our no-code tools integrate seamlessly with the same credit system, allowing non-technical users to leverage Verifik's features without custom development.
-* **Transparency and Control:** Credits provide a clear way to monitor usage, manage budgets, and track service consumption over time.
+* **統一されたアクセス:** クレジットにより、SmartCheck（検証）、SmartAccess（安全なアクセス）、SmartEnroll（登録の自動化）など、すべての Verifik サービスを 1 つのアカウントで利用できます。サービスごとに請求や利用状況を個別に管理する必要はありません。
+* **チームでの利用:** アカウントにスタッフを割り当てることができ、チームメンバー全員が API 呼び出しや既製のノーコードソリューションを通じて、それぞれの業務にクレジットを使用できます。
+* **API による柔軟性:** Verifik の利用の多くは API を通じて行われ、クレジットは使用量（API リクエストなど）に応じて差し引かれます。ニーズに合わせて拡張できる従量課金モデルです。
+* **ノーコードの手軽さ:** すぐに使えるソリューションを希望するお客様向けのノーコードツールも、同じクレジットの仕組みで利用できます。技術者でないユーザーも、独自開発なしで Verifik の機能を活用できます。
+* **透明性と管理:** クレジットにより、使用状況の監視、予算の管理、サービス利用の推移の把握を明確に行えます。
 
-### API Endpoints
+### API エンドポイント
 
-#### List All Credit Records
+#### すべてのクレジットレコードを一覧表示する
 ```http
 GET https://api.verifik.co/v2/credits
 ```
 
-#### Retrieve a Credit Record
+#### クレジットレコードを取得する
 ```http
 GET https://api.verifik.co/v2/credits/{creditId}
 ```
 
-### Credit Object Structure
+### クレジットオブジェクトの構造
 
 ```json
 {
@@ -48,32 +48,32 @@ GET https://api.verifik.co/v2/credits/{creditId}
 }
 ```
 
-### Credit Types
+### クレジットの種類
 
-- **SmartCheck Credits**: For identity and document verification
-- **SmartAccess Credits**: For secure access and authentication
-- **SmartEnroll Credits**: For user enrollment and onboarding
-- **API Credits**: For direct API usage
-- **Biometric Credits**: For biometric verification services
+- **SmartCheck クレジット**: 本人確認と書類検証用
+- **SmartAccess クレジット**: 安全なアクセスと認証用
+- **SmartEnroll クレジット**: ユーザー登録とオンボーディング用
+- **API クレジット**: API の直接利用用
+- **生体認証クレジット**: 生体認証サービス用
 
-### Credit Management
+### クレジット管理
 
-#### Purchasing Credits
-Credits can be purchased through the Verifik dashboard or via API integration with your billing system.
+#### クレジットの購入
+クレジットは、Verifik のダッシュボード、またはお使いの請求システムとの API 連携を通じて購入できます。
 
-#### Usage Tracking
-All credit usage is tracked in real-time and can be monitored through:
-- Dashboard analytics
-- API endpoints
-- Webhook notifications
+#### 利用状況の追跡
+クレジットの使用状況はすべてリアルタイムで記録され、次の方法で確認できます。
+- ダッシュボードの分析
+- API エンドポイント
+- Webhook 通知
 
-#### Expiration
-Credits have expiration dates to ensure active usage and prevent accumulation of unused credits.
+#### 有効期限
+継続的な利用を促し、未使用のクレジットが蓄積しないように、クレジットには有効期限があります。
 
-### Use Cases
+### ユースケース
 
-- **Pay-as-you-go**: Scale your usage based on actual needs
-- **Team Management**: Share credits across team members
-- **Budget Control**: Set limits and monitor spending
-- **Service Integration**: Use credits across all Verifik services
-- **Transparency**: Clear visibility into service consumption
+- **従量課金**: 実際のニーズに応じて利用規模を調整できます
+- **チーム管理**: チームメンバー間でクレジットを共有
+- **予算管理**: 上限を設定し、支出を監視できます
+- **サービス連携**: すべての Verifik サービスでクレジットを利用
+- **透明性**: サービスの消費状況を明確に把握

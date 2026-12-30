@@ -172,7 +172,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `documentNumber: "900123456"` | 원천이 대상을 올리면 isFictitiousSupplier가 true인 200. |
-| 필수 값 누락 | Omit every search value | 검색 값이 없으면 409 MissingParameter. |
+| 필수 값 누락 | 모든 검색 값 생략 | 검색 값이 없으면 409 MissingParameter. |
 | 알 수 없는 값 | `documentNumber: "00000000"` | isFictitiousSupplier가 false인 200. 단순히 없음은 HTTP 200이며 404가 아닙니다. |
 
 Bearer 토큰이 없거나 거부되면 401을 반환합니다.
@@ -186,6 +186,6 @@ Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 GET https://api.verifik.co/v2/co/dian/proveedores-ficticios
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- 쿼리 매개변수: `documentNumber`, `businessName`, `documentType`
 
 </details>

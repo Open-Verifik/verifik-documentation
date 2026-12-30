@@ -100,7 +100,7 @@ X-Verifik-Attempt: 1
 | --- | --- | --- | --- |
 | `type` | `string` | 예 | Exact event type string (`smart_batch_batch_completed`). |
 | `object.event` | `string` | 예 | Always `"batch.completed"`. |
-| `object.batchId` | `string` | 예 | SmartBatch ObjectId. |
+| `object.batchId` | `string` | 예 | SmartBatch의 ObjectId. |
 | `object.status` | `string` | 예 | Terminal batch status (`completed` or `failed`). |
 | `object.stats` | `object` | 예 | Aggregate row counters (`totalRows`, `completedRows`, `failedRows`, `partialRows`). |
 | `object.creditsSpent` | `number` | 아니오 | Total Verifik credits spent on the run. |

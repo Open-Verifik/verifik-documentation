@@ -1,8 +1,8 @@
 ---
 id: list-all-document-validations
-title: "List All Document Validations"
+title: "Lister toutes les validations de documents"
 sidebar_label: "Lister toutes les validations de documents"
-description: "Retrieve a list of all document validations with optional filtering and pagination"
+description: "Récupérer la liste de toutes les validations de documents, avec filtrage et pagination facultatifs"
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-validations
@@ -12,31 +12,31 @@ slug: /resources/list-all-document-validations
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Document Validations
+# Lister toutes les validations de documents
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations"
-	title="List All Document Validations"
-	summary="Retrieve a paginated, filterable list of Document Validations owned by your authenticated client — filter by status, documentType, validationMethod, type, or inputMethod, and populate related entities."
+	title="Lister toutes les validations de documents"
+	summary="Récupérez une liste paginée et filtrable des validations de documents appartenant à votre client authentifié : filtrez par status, documentType, validationMethod, type ou inputMethod, et développez les entités associées."
 	badges={[
 		{ label: "Lecture gratuite (0 crédit)", tone: "success" },
-		{ label: "Paginated & filterable", tone: "info" },
+		{ label: "Pagination et filtres", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Format de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	queryParams={[
-		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number (starts at `1`)." },
-		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "Number of items per page." },
-		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "Related entities to expand." },
-		{ name: "where_status", type: "string", required: false, enum: ["ASSESSING", "ACTIVE", "FAILED", "NEEDS_MANUAL_VERIFICATION", "NOT_FOUND", "EXPIRED", "ACTIVE_BUT_UNVERIFIED"], example: "ACTIVE", description: "Filter by validation status." },
-		{ name: "where_documentType", type: "string", required: false, example: "driver_license", description: "Filter by document type (e.g. `CC`, `driver_license`, `passport`)." },
-		{ name: "where_validationMethod", type: "string", required: false, enum: ["MANUAL", "OCR", "SCAN_PROMPT", "SCAN_STUDIO", "SCAN_AGENT"], example: "OCR", description: "Filter by extraction/validation method." },
-		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "signup", "ocr", "demo"], description: "Filter by workflow type." },
-		{ name: "where_inputMethod", type: "string", required: false, enum: ["CAMERA", "FILE_UPLOAD", "NOT_SET"], description: "Filter by capture input method." },
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Numéro de page (à partir de `1`)." },
+		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "Nombre d'éléments par page." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "Entités associées à développer." },
+		{ name: "where_status", type: "string", required: false, enum: ["ASSESSING", "ACTIVE", "FAILED", "NEEDS_MANUAL_VERIFICATION", "NOT_FOUND", "EXPIRED", "ACTIVE_BUT_UNVERIFIED"], example: "ACTIVE", description: "Filtrer par statut de validation." },
+		{ name: "where_documentType", type: "string", required: false, example: "driver_license", description: "Filtrer par type de document (par ex. `CC`, `driver_license`, `passport`)." },
+		{ name: "where_validationMethod", type: "string", required: false, enum: ["MANUAL", "OCR", "SCAN_PROMPT", "SCAN_STUDIO", "SCAN_AGENT"], example: "OCR", description: "Filtrer par méthode d'extraction ou de validation." },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "signup", "ocr", "demo"], description: "Filtrer par type de flux." },
+		{ name: "where_inputMethod", type: "string", required: false, enum: ["CAMERA", "FILE_UPLOAD", "NOT_SET"], description: "Filtrer par mode de capture." },
 	]}
 	sampleQuery={{ page: 1, perPage: 10, where_status: "ACTIVE", where_documentType: "driver_license", where_validationMethod: "OCR" }}
 	responses={[
@@ -44,7 +44,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Paginated list of Document Validation records.",
+			description: "Liste paginée des validations de documents.",
 			body: {
 				data: [
 					{
@@ -77,6 +77,6 @@ GET https://api.verifik.co/v2/document-validations
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Query params: `page`, `perPage`, `populates[]`, `where_status`, `where_documentType`, `where_validationMethod`, `where_type`, `where_inputMethod`.
+- Paramètres de requête : `page`, `perPage`, `populates[]`, `where_status`, `where_documentType`, `where_validationMethod`, `where_type`, `where_inputMethod`.
 
 </details>

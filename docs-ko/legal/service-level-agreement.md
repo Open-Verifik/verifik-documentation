@@ -63,7 +63,7 @@ Verifik은 게시된 반복 창 밖의 예정 유지보수에 대해 최소 칠(
 
 | 가용성 | 제품 |
 | --- | --- |
-| 데이터베이스: 90.00% 이상 | smartCHECK, DB Screening |
+| 데이터베이스: 90.00% 이상 | smartCHECK, DB 심사 |
 | 이메일/전화: 99.00% 이상 | smartACCESS, smartENROLL |
 | 생체 인식: 99.00% 이상 | smartACCESS, smartENROLL |
 | 문서 스캔: 99.00% 이상 | smartENROLL, smartACCESS |

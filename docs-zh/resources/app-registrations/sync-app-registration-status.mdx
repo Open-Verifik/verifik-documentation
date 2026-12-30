@@ -1,8 +1,8 @@
 ---
 id: sync-app-registration-status
-title: "Sync App Registration Status"
+title: "同步应用注册状态"
 sidebar_label: "同步应用注册状态"
-description: "Update the status and step of an app registration process"
+description: "更新应用注册流程的状态和步骤"
 hide_table_of_contents: true
 keywords:
   - 'v2/app-registrations/{id}/sync'
@@ -25,14 +25,14 @@ slug: /resources/app-registrations/sync-app-registration-status
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Sync App Registration Status
+# 同步应用注册状态
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations/{id}/sync"
-	title="Sync App Registration Status"
-	summary="The App Registration Sync endpoint updates the status and step of an app registration process. This endpoint is useful for syncing the registration status, especially when specific conditions or criteria have been met."
+	title="同步应用注册状态"
+	summary="App Registration Sync 接口用于更新应用注册流程的状态和步骤。当满足特定条件或标准时，可用它来同步注册状态。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the App Registration record you would like to sync. This is the _id returned when creating the app registration"
+			"description": "要同步的应用注册记录的唯一标识符，即创建应用注册时返回的 _id"
 		}
 	]}
 	bodyParams={[
@@ -60,14 +60,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "step",
 			"type": "string",
 			"required": true,
-			"description": "Specifies the step to update. Valid values: skipKYC, instructions, signUpForm, basicInformation, document, liveness, form, end",
+			"description": "指定要更新的步骤。有效值：skipKYC、instructions、signUpForm、basicInformation、document、liveness、form、end",
 			"example": "end"
 		},
 		{
 			"name": "status",
 			"type": "string",
 			"required": true,
-			"description": "The new status of the registration. Valid values depend on the step: For skipKYC: COMPLETED_WITHOUT_KYC. For instructions, signUpForm, basicInformation, document, liveness, form: ONGOING. For end: COMPLETED, FAILED, or NEEDS_MANUAL_VERIFICATION",
+			"description": "注册的新状态。有效值取决于步骤。skipKYC：COMPLETED_WITHOUT_KYC。instructions、signUpForm、basicInformation、document、liveness、form：ONGOING。end：COMPLETED、FAILED 或 NEEDS_MANUAL_VERIFICATION",
 			"example": "COMPLETED"
 		}
 	]}
@@ -131,128 +131,128 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when running the `Sync` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/verifik-zh/resources/app-registrations/create-an-app-registration) to authenticate this request.
+执行 `Sync` 时应使用的 JWT 令牌在创建 `App Registration` 时提供。您必须使用创建[应用注册](/verifik-zh/resources/app-registrations/create-an-app-registration)时返回的令牌来认证此请求。
 :::
 
-### Step Options and Status Combinations
+### 步骤选项与状态组合
 
-#### `skipKYC` Step
+#### `skipKYC` 步骤
 
-**Status:** `COMPLETED_WITHOUT_KYC`
+**状态：** `COMPLETED_WITHOUT_KYC`
 
-**Description:** Skip KYC verification
+**说明：** 跳过 KYC 验证
 
-**What Happens:**
-- Validates sign-up form requirements
-- Updates status to ONGOING if KYC steps are not mandatory
-- Sends data to HubSpot integration
-- Returns sign-up form response with token
+**执行内容：**
+- 验证注册表单要求
+- 如果 KYC 步骤不是必需的，则将状态更新为 ONGOING
+- 将数据发送到 HubSpot 集成
+- 返回带令牌的注册表单响应
 
-**Note:** This step only works if all mandatory KYC steps (basicInformation, document, form, liveness) are not set to "mandatory" in the project flow configuration.
+**注意：** 只有当项目流程配置中的所有 KYC 步骤（basicInformation、document、form、liveness）均未设置为 "mandatory" 时，此步骤才有效。
 
 :::warning
-**IMPORTANT**: The `skipKYC` step is crucial for `onboarding` type flows as it provides the authentication token that users need to login to your system. This will provide your users with the token for accessing your application.
+**重要**：`skipKYC` 步骤对 `onboarding` 类型的流程至关重要，因为它提供用户登录您系统所需的身份验证令牌。用户将凭此令牌访问您的应用。
 :::
 
-#### `instructions` Step
+#### `instructions` 步骤
 
-**Status:** `ONGOING`
+**状态：** `ONGOING`
 
-**Description:** Continue with instructions
+**说明：** 继续进行说明步骤
 
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
+**执行内容：**
+- 将状态更新为 ONGOING
+- 进入流程的下一步
 
-#### `signUpForm` Step
+#### `signUpForm` 步骤
 
-**Status:** `ONGOING`
+**状态：** `ONGOING`
 
-**Description:** Continue with sign-up form
+**说明：** 继续填写注册表单
 
-**What Happens:**
-- Validates sign-up form requirements
-- Updates status to ONGOING
-- Returns sign-up form response with token
+**执行内容：**
+- 验证注册表单要求
+- 将状态更新为 ONGOING
+- 返回带令牌的注册表单响应
 
-#### `basicInformation` Step
+#### `basicInformation` 步骤
 
-**Status:** `ONGOING`
+**状态：** `ONGOING`
 
-**Description:** Continue with basic information
+**说明：** 继续填写基本信息
 
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
+**执行内容：**
+- 将状态更新为 ONGOING
+- 进入流程的下一步
 
-#### `document` Step
+#### `document` 步骤
 
-**Status:** `ONGOING`
+**状态：** `ONGOING`
 
-**Description:** Continue with document verification
+**说明：** 继续进行证件验证
 
-**What Happens:**
-- Updates status to ONGOING
-- Returns sign-up form response with token
+**执行内容：**
+- 将状态更新为 ONGOING
+- 返回带令牌的注册表单响应
 
-#### `liveness` Step
+#### `liveness` 步骤
 
-**Status:** `ONGOING`
+**状态：** `ONGOING`
 
-**Description:** Continue with liveness verification
+**说明：** 继续进行活体检测
 
-**What Happens:**
-- Updates status to ONGOING
-- Returns liveness response with token
+**执行内容：**
+- 将状态更新为 ONGOING
+- 返回带令牌的活体检测响应
 
-#### `form` Step
+#### `form` 步骤
 
-**Status:** `ONGOING`
+**状态：** `ONGOING`
 
-**Description:** Continue with form completion
+**说明：** 继续完成表单
 
-**What Happens:**
-- Updates status to ONGOING
-- Moves to next step in the flow
+**执行内容：**
+- 将状态更新为 ONGOING
+- 进入流程的下一步
 
-#### `end` Step ⭐ **CRUCIAL FOR ONBOARDING FLOWS**
+#### `end` 步骤 ⭐ **对 onboarding 流程至关重要**
 
-**Status:** `COMPLETED`, `FAILED`, or `NEEDS_MANUAL_VERIFICATION`
+**状态：** `COMPLETED`、`FAILED` 或 `NEEDS_MANUAL_VERIFICATION`
 
-**Description:** Complete registration successfully
+**说明：** 成功完成注册
 
-**What Happens:**
-- **Validates all required fields and verifications**
-- **Updates status to COMPLETED, FAILED, or NEEDS_MANUAL_VERIFICATION**
-- **Returns authentication token for user login**
-- Sends completion data to HubSpot integration
-- Triggers webhook events
+**执行内容：**
+- **验证所有必填字段和必需的核验项**
+- **将状态更新为 COMPLETED、FAILED 或 NEEDS_MANUAL_VERIFICATION**
+- **返回用于用户登录的身份验证令牌**
+- 将完成数据发送到 HubSpot 集成
+- 触发 Webhook 事件
 
 :::warning
-**IMPORTANT**: The `end` step is crucial for `onboarding` type flows as it provides the authentication token that users need to login to your system. Without completing this step, users cannot access their accounts.
+**重要**：`end` 步骤对 `onboarding` 类型的流程至关重要，因为它提供用户登录您系统所需的身份验证令牌。如果未完成此步骤，用户将无法访问其账户。
 :::
 
 ### 说明
 
-- **Not a hosted resume URL**: This endpoint updates step and status **inside** an active session. It does not mint `https://access.verifik.co/verify/{projectId}?token=...`. To send a user back into hosted SmartEnroll, use [Resend an App Registration Link](/verifik-zh/resources/app-registrations/resend-an-app-registration-link).
-- **Token Generation**: The `end` step is the only step that guarantees token generation for user authentication
-- **Validation Requirements**: Each step may have specific validation requirements that must be met
-- **KYC Skip Logic**: Skipping KYC only works if no mandatory verification steps are configured
-- **Webhook Integration**: All status changes trigger webhook events if configured in the project flow
-- **Status Flow Control**: 
-  - `ONGOING` - Continues the registration process to the next step
-  - `COMPLETED` - Finalizes registration and provides full access
-  - `FAILED` - Marks registration as unsuccessful but still provides access token
-  - `NEEDS_MANUAL_VERIFICATION` - Requires human review before completion
+- **不是托管的续接 URL**：此接口在活动会话**内部**更新步骤和状态，不会生成 `https://access.verifik.co/verify/{projectId}?token=...`。若要让用户返回托管的 SmartEnroll，请使用[重新发送应用注册链接](/verifik-zh/resources/app-registrations/resend-an-app-registration-link)。
+- **令牌生成**：`end` 步骤是唯一保证生成用户身份验证令牌的步骤
+- **验证要求**：每个步骤可能都有必须满足的特定验证要求
+- **跳过 KYC 的逻辑**：仅当未配置必需的验证步骤时，才能跳过 KYC
+- **Webhook 集成**：如果在项目流程中进行了配置，所有状态变更都会触发 Webhook 事件
+- **状态流转控制**： 
+  - `ONGOING` - 将注册流程推进到下一步
+  - `COMPLETED` - 完成注册并授予完整访问权限
+  - `FAILED` - 将注册标记为未成功，但仍提供访问令牌
+  - `NEEDS_MANUAL_VERIFICATION` - 完成前需要人工审核
 
-### Common Use Cases
+### 常见使用场景
 
-- **Complete Registration**: Use `end` step with `COMPLETED` status to finalize user registration
-- **Skip Verification**: Use `skipKYC` step to bypass verification requirements when appropriate
-- **Manual Review**: Use `end` step with `NEEDS_MANUAL_VERIFICATION` status for flagged registrations
-- **Step Progression**: Use intermediate steps to move users through the registration flow
+- **完成注册**：使用 `end` 步骤和 `COMPLETED` 状态完成用户注册
+- **跳过验证**：在适当情况下，使用 `skipKYC` 步骤绕过验证要求
+- **人工审核**：对被标记的注册，使用 `end` 步骤和 `NEEDS_MANUAL_VERIFICATION` 状态
+- **步骤推进**：使用中间步骤引导用户完成注册流程
 
-This endpoint provides comprehensive control over the app registration process, allowing you to manage user progression, handle edge cases, and ensure proper authentication token generation for onboarding flows.
+此接口可全面控制应用注册流程，让您能够管理用户进度、处理边缘情况，并确保为 onboarding 流程正确生成身份验证令牌。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -263,7 +263,7 @@ This endpoint provides comprehensive control over the app registration process, 
 PUT https://api.verifik.co/v2/app-registrations/{id}/sync
 ```
 
-- Path params: `id`
-- Body params: `step`, `status`
+- 路径参数：`id`
+- 请求体参数：`step`、`status`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-document-liveness
-title: "Retrieve a Document Liveness Validation"
+title: "문서 라이브니스 검증 조회"
 sidebar_label: "문서 라이브니스 검증 조회"
-description: "Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs."
+description: "ID로 저장된 문서 라이브니스 검증 하나를 조회합니다. 테넌트 범위로 제한되며 유효 시간이 있는 사전 서명 이미지 URL이 제공됩니다."
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness/{id}
@@ -12,21 +12,21 @@ slug: /resources/retrieve-a-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Document Liveness Validation
+# 문서 라이브니스 검증 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Retrieve a Document Liveness Validation"
-	summary="Retrieves a single stored Document Liveness validation owned by your authenticated client (or active onboarding AppRegistration). If created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL."
+	title="문서 라이브니스 검증 조회"
+	summary="인증된 클라이언트(또는 활성 온보딩 AppRegistration)가 소유한 저장된 문서 라이브니스 검증 하나를 조회합니다. saveImage: true로 생성되어 데이터 보관 정책에 따라 보관 중이면 imageUrl이 자동으로 유효 시간이 제한된 사전 서명 URL로 반환됩니다."
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Tenant-scoped isolation", tone: "info" },
+		{ label: "무료 읽기 호출(0 크레딧)", tone: "success" },
+		{ label: "테넌트 범위 격리", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT or onboarding flow token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "클라이언트 JWT 또는 온보딩 플로우 토큰." },
 	]}
 	pathParams={[
 		{
@@ -34,7 +34,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: true,
 			example: "69001b0d3440483cbaae2d68",
-			description: "24-character hexadecimal MongoDB ObjectId of the Document Liveness record. Malformed IDs return `400:invalid_id`.",
+			description: "문서 라이브니스 레코드의 24자리 16진수 MongoDB ObjectId입니다. 형식이 잘못된 ID는 `400:invalid_id`를 반환합니다.",
 		},
 	]}
 	queryParams={[
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string[]",
 			required: false,
 			enum: ["client", "appRegistration"],
-			description: "Optional related objects to expand (`client`, `appRegistration`).",
+			description: "확장할 관련 객체입니다(선택 사항: `client`, `appRegistration`).",
 		},
 	]}
 	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Stored Document Liveness validation with presigned imageUrl when retained.",
+			description: "저장된 문서 라이브니스 검증이며, 이미지가 보관 중이면 사전 서명된 imageUrl이 포함됩니다.",
 			body: {
 				data: {
 					_id: "69001b0d3440483cbaae2d68",
@@ -87,21 +87,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 400,
 			id: "400-invalid",
 			label: "400 Invalid ID",
-			description: "Malformed ObjectId parameter.",
+			description: "잘못된 형식의 ObjectId 매개변수.",
 			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
 			status: 404,
 			id: "404-not-found",
 			label: "404 Not Found",
-			description: "Record not found or belongs to another tenant.",
+			description: "레코드를 찾을 수 없거나 다른 테넌트에 속해 있습니다.",
 			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
 		},
 	]}
 />
 
-:::info Tenant isolation
-Requests are strictly scoped to the authenticated client (or flow `appRegistration`). Querying a record ID belonging to another tenant returns `404 Not Found`.
+:::info 테넌트 격리
+요청은 인증된 클라이언트(또는 플로우의 `appRegistration`)로 엄격히 제한됩니다. 다른 테넌트에 속한 레코드 ID를 조회하면 `404 Not Found`가 반환됩니다.
 :::
 
 <details>
@@ -113,8 +113,8 @@ Requests are strictly scoped to the authenticated client (or flow `appRegistrati
 GET https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (24-hex ObjectId, required)
-- Query params: `populates[]` (`client`, `appRegistration`)
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(24자리 16진수 ObjectId, 필수)
+- 쿼리 매개변수: `populates[]`(`client`, `appRegistration`)
 
 </details>

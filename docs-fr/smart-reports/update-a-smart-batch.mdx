@@ -188,7 +188,7 @@ Mettez à jour des champs d'un `SmartBatch` existant détenu par le client authe
 
 Utilisez le point de terminaison dédié [Mettre en pause un Smart Batch](/verifik-fr/smart-reports/pause-a-smart-batch) pour faire passer un lot à `"paused"`. La modification de `executor` ne prend effet que lorsque le lot est actuellement au statut `"draft"`, `"pending"` ou `"cancelled"`.
 
-### Notes
+### Remarques
 
 - `"paused"` n'est pas accepté dans `PUT /v2/smart-batches/{id}` ; appelez plutôt [Mettre en pause un Smart Batch](/verifik-fr/smart-reports/pause-a-smart-batch).
 - La mise à jour de `executor` est ignorée sauf si le lot est actuellement au statut `"draft"`, `"pending"` ou `"cancelled"`.
@@ -212,7 +212,7 @@ Utilisez le point de terminaison dédié [Mettre en pause un Smart Batch](/verif
 PUT https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `status`, `executor`, `rows`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `name`, `status`, `executor`, `rows`
 
 </details>

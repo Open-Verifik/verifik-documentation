@@ -273,7 +273,7 @@ A API de Valores de Veículos por Placa Fasecolda da Verifik recupera avaliaçõ
 1. **Resolução Primária (Índice Direto Placa-Código)**: Resolve a placa diretamente quando há um código Fasecolda associado.
 2. **Resolução Secundária (Cruzamento de Especificações Técnicas entre Fontes)**: Quando a placa não possui código direto, a Verifik consulta as especificações técnicas verificadas (`brand`, `line`, `cylinderCapacity`, `year`, `vehicleClass`) em um registro oficial secundário e as cruza com o catálogo Fasecolda (`matchSource: "runt_fallback"`), retornando `matchConfidence`, `matchNote`, `matchDetails` e `runtVehicle`.
 
-### Notes
+### Observações
 
 - **Cobertura de Dupla Fonte (Carros e Motos)**: Combina o índice direto por placa e o cruzamento de especificações técnicas oficiais com o catálogo Fasecolda (`matchSource: "runt_fallback"`).
 - **Fórmula de Confiança (`matchConfidence` e `matchDetails`)**: Calculada como `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` (mínimo `0.60`), detalhando as deduções em `matchDetails.penalties`.
@@ -288,6 +288,6 @@ A API de Valores de Veículos por Placa Fasecolda da Verifik recupera avaliaçõ
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`
 
 </details>

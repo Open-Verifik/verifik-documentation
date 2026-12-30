@@ -1,8 +1,8 @@
 ---
 id: delete-a-collection
-title: "Delete a Collection"
+title: "컬렉션 삭제"
 sidebar_label: "컬렉션 삭제"
-description: "Permanently delete a face recognition collection by its unique id. Removes the collection record and detaches it from related projects and persons."
+description: "고유 ID로 얼굴 인식 컬렉션을 영구 삭제합니다. 컬렉션 레코드를 제거하고 관련 프로젝트 및 인물과의 연결을 해제합니다."
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
@@ -12,24 +12,24 @@ slug: /resources/delete-a-collection
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Collection
+# 컬렉션 삭제
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections/{id}"
-	title="Delete a Collection"
-	summary="Permanently delete a face recognition collection owned by your client by its unique _id. Hard-deletes the collection document and cleanly detaches it from related projects and persons."
+	title="컬렉션 삭제"
+	summary="클라이언트가 소유한 얼굴 인식 컬렉션을 고유 _id로 영구 삭제합니다. 컬렉션 문서를 완전히 삭제하고 관련 프로젝트 및 인물과의 연결을 깔끔하게 해제합니다."
 	badges={[
-		{ label: "Permanent hard delete", tone: "warning" },
-		{ label: "Detaches projects & persons", tone: "info" },
+		{ label: "영구 완전 삭제", tone: "warning" },
+		{ label: "프로젝트 및 인물 연결 해제", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection to delete (`_id` in responses)." },
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "삭제할 컬렉션의 고유 식별자입니다(응답의 `_id`)." },
 	]}
 	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Snapshot of the deleted collection document.",
+			description: "삭제된 컬렉션 문서의 스냅샷입니다.",
 			body: {
 				data: {
 					_id: "65b9592267cc4f096dbe743d",
@@ -60,9 +60,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 참고
 
-- **Irreversible**: Deletion removes the collection record and unlinks it from projects and persons.
-- **No body**: Only the path `id` is required; do not send a JSON body.
-- **Response**: `data` contains a snapshot of the deleted collection object for audit or UI confirmation.
+- **되돌릴 수 없음**: 삭제하면 컬렉션 레코드가 제거되고 프로젝트 및 인물과의 연결이 해제됩니다.
+- **본문 없음**: 경로의 `id`만 필요합니다. JSON 본문을 전송하지 마세요.
+- **응답**: `data`에는 감사 또는 UI 확인용으로 삭제된 컬렉션 객체의 스냅샷이 포함됩니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -73,7 +73,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 DELETE https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
 - 경로 매개변수: `id` (필수).
 
 </details>

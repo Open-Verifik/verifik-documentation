@@ -217,16 +217,16 @@ Envie **um documento** ou **um nome**:
 
 Uma pessoa pode ter várias licenças, por isso `cedulas` é um array. Para o registro civil do titular do CURP, consulte [Cidadão mexicano (CURP)](/verifik-pt/identity/mexico). Para uma credencial de eleitor, consulte [Validação INE](/verifik-pt/identity/mexico-ine). Para licenças apenas da área da saúde, consulte [Licença de profissional de saúde](/verifik-pt/identity/mexico-health-worker).
 
-## API reference
+## Referência da API
 
-### How matching works
+### Como funciona a correspondência
 
 - **CURP.** As licenças vinculadas a esse CURP são retornadas primeiro (`matchMethod: "curp"`). Se nenhuma estiver vinculada diretamente, a Verifik resolve o nome oficial do titular do CURP e busca uma correspondência exata do nome completo. Essa etapa não tem custo adicional (`matchMethod: "curp_to_name"`, com `matchNote`). Prevalecem as linhas que trazem o mesmo CURP. Caso contrário, são retornadas as linhas sem CURP que correspondem ao nome exato.
 - **`ambiguous: true`** significa que essas linhas pertencem a mais de um grupo de instituição e ano de registro, então um homônimo é possível. Revise as linhas ou solicite o número da licença.
 - **CEDULA.** Correspondência exata do número da licença (`matchMethod: "license"`).
 - **Nome.** Correspondência exata do nome completo, sem diferenciar acentos nem maiúsculas (`matchMethod: "name"`). `ambiguous` usa a mesma regra de instituição e ano. Prefira o CURP.
 
-### Notes
+### Observações
 
 - Um CURP válido cujo titular não tem licença retorna **404**, inclusive no sandbox. Um array `cedulas` vazio não é uma resposta de sucesso.
 - `ambiguous: true` significa que as linhas abrangem mais de uma instituição e ano de registro. Revise-as ou consulte o número da licença.
@@ -249,6 +249,6 @@ Uma pessoa pode ter várias licenças, por isso `cedulas` é um array. Para o re
 GET https://api.verifik.co/v2/mx/cedula-profesional
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `firstName`, `lastName`
 
 </details>

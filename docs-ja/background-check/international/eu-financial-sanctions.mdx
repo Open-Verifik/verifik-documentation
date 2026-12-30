@@ -1,8 +1,8 @@
 ---
 id: eu-financial-sanctions
-title: "EU Consolidated Financial Sanctions (FSF)"
+title: "EU 統合金融制裁（FSF）"
 sidebar_label: "🇪🇺 EU 金融制裁 (FSF)"
-description: "Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA."
+description: "EEAS と DG FISMA が管理する欧州連合の統合金融制裁ファイル（FSF）で、個人と団体を照合します。"
 hide_table_of_contents: true
 keywords:
   - v2/eu-financial-sanctions
@@ -16,14 +16,14 @@ slug: /background-check/international/eu-financial-sanctions
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# EU Consolidated Financial Sanctions (FSF)
+# EU 統合金融制裁（FSF）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/eu-financial-sanctions"
-	title="EU Consolidated Financial Sanctions (FSF)"
-	summary="Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA."
+	title="EU 統合金融制裁（FSF）"
+	summary="EEAS と DG FISMA が管理する欧州連合の統合金融制裁ファイル（FSF）で、個人と団体を照合します。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "クライアントの JWT 認証トークン"
 		}
 	]}
 	queryParams={[
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name or company name to search. Required if document parameters are not provided.",
+			"description": "検索する氏名または会社名。書類のパラメータを指定しない場合は必須です。",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
@@ -62,7 +62,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI, NIT). Default: CC.",
+			"description": "書類の種類（例: PAS、CC、DNI、NIT）。デフォルト: CC。",
 			"default": "CC"
 		}
 	]}
@@ -129,28 +129,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **European Union Consolidated Financial Sanctions Database (FSF)** is the official database maintained by the **European External Action Service (EEAS)** and Directorate-General for Financial Stability, Financial Services and Capital Markets Union (**DG FISMA**).
+**欧州連合の統合金融制裁データベース（FSF）** は、**欧州対外行動庁（EEAS）** と金融安定・金融サービス・資本市場同盟総局（**DG FISMA**）が管理する公式データベースです。
 
-It contains all individuals, groups, and entities subject to EU financial sanctions under Council Regulations, including asset freezes, prohibitions on providing funds or economic resources, and sector-specific restrictions.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Mandatory EU Sanctions Screening:** Comply with European Union asset freezing orders and trade restrictions across financial institutions.
-- **Trade & Export Due Diligence:** Screen trading partners, consignees, and buyers to avoid prohibited transactions with EU-sanctioned actors.
-- **Vendor & Corporate KYC:** Screen beneficial owners and corporate entities against European restrictive measures.
+資産凍結、資金や経済資源の提供禁止、分野別の制限など、理事会規則に基づく EU の金融制裁の対象となるすべての個人、グループ、団体を収録しています。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | エンドポイント | Expected Result |
+### ユースケース
+
+- **必須の EU 制裁スクリーニング:** 金融機関において、欧州連合の資産凍結命令と貿易制限を遵守します。
+- **貿易・輸出のデューデリジェンス:** 取引先、荷受人、買い手を照合し、EU の制裁対象者との禁止取引を防ぎます。
+- **取引先・法人の KYC:** 実質的支配者と法人を、欧州の制限措置と照合します。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| 奇数の書類番号 `10000001` | `/v2/eu-financial-sanctions` | Sanction record found (`foundInEUFinancialSanctions: true`). |
-| 偶数の書類番号 `10000002` | `/v2/eu-financial-sanctions` | Clean record (`foundInEUFinancialSanctions: false`). |
+| 奇数の書類番号 `10000001` | `/v2/eu-financial-sanctions` | 制裁記録あり（`foundInEUFinancialSanctions: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/eu-financial-sanctions` | 該当なし（`foundInEUFinancialSanctions: false`）。 |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -161,6 +161,6 @@ It contains all individuals, groups, and entities subject to EU financial sancti
 GET https://api.verifik.co/v2/eu-financial-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`
 
 </details>

@@ -171,7 +171,7 @@ Récupérez un résumé léger de la progression d'un `SmartBatch` sans transfé
 
 Les exécutions `FeatureRunner` côté serveur émettent également un événement webhook `smart_batch_batch_completed` (incluant `runId` et `creditsSpent`) à la fin du traitement lorsque `batchConfiguration.notification.webhookUrl` est configuré. L'interrogation de ce point de terminaison ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - `run` et `spend` sont inclus lorsque le lot est associé à une exécution `FeatureRunner` (`run` vaut `null` si l'enregistrement d'exécution référencé n'est pas renvoyé).
 - Les exécutions `FeatureRunner` côté serveur émettent l'événement webhook `smart_batch_batch_completed` (avec `runId` et `creditsSpent`) lorsqu'elles se terminent si `batchConfiguration.notification.webhookUrl` est défini. Voir [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks).
@@ -195,6 +195,6 @@ Les exécutions `FeatureRunner` côté serveur émettent également un événeme
 GET https://api.verifik.co/v2/smart-batches/{id}/progress
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: compare-live
-title: "Face Comparison (Live)"
+title: "Comparaison faciale (en direct)"
 sidebar_label: "Comparaison faciale (en direct)"
-description: "1:1 comparison with live probe and liveness threshold"
+description: "Comparaison 1:1 avec capture en direct et seuil de vivacité"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare-live
@@ -12,29 +12,29 @@ slug: /biometrics/compare-live
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Comparison (Live)
+# Comparaison faciale (en direct)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare-live"
-	title="Face Comparison (Live)"
-	summary="Compare a single live probe image against a gallery of reference face images while enforcing a configurable passive liveness threshold on the probe."
+	title="Comparaison faciale (en direct)"
+	summary="Comparez une seule image capturée en direct à une galerie d'images de visage de référence, en appliquant à cette capture un seuil configurable de vivacité passive."
 	badges={[
-		{ label: "Combined 1:1 Compare + Liveness", tone: "info" },
-		{ label: "iBeta Level 2 PAD", tone: "success" },
+		{ label: "Comparaison 1:1 + détection de vivacité combinées", tone: "info" },
+		{ label: "PAD iBeta niveau 2", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{ name: "probe", type: "string", required: true, example: "<base64>", description: "Single base64 image string for the live capture." },
+		{ name: "probe", type: "string", required: true, example: "<base64>", description: "Chaîne d'image base64 unique pour la capture en direct." },
 		{ name: "gallery", type: "string[]", required: true, description: "Tableau de chaînes d'images base64 à comparer." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origin of capture (`DESKTOP`, `IOS`, `ANDROID`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Comparison engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Required passive liveness threshold (`0.52`–`1.0`)." },
-		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "Optional comparison pass threshold (`0.67`–`0.95`)." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origine de la capture (`DESKTOP`, `IOS`, `ANDROID`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Mode du moteur de comparaison (`FAST` ou `ACCURATE`)." },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Seuil de vivacité passive requis (`0.52`–`1.0`)." },
+		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "Seuil de réussite facultatif de la comparaison (`0.67`–`0.95`)." },
 	]}
 	sampleBody={{
 		probe: "<base64>",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "1:1 comparison score alongside passive liveness evaluation.",
+			description: "Score de comparaison 1:1 accompagné d'une évaluation passive de la vivacité.",
 			body: {
 				id: "XYZ12",
 				data: {
@@ -65,9 +65,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Image requirements
+## Exigences relatives à l'image
 
-Stricter liveness capture rules apply to the live `probe` frame (`>= 224x224` face box, `>= 25px` border padding, `>= 80px` inter-pupillary distance, `<= ±30°` pitch/yaw). See [Face Image Requirements](/verifik-fr/biometrics/face-image-requirements).
+Des règles de capture plus strictes s'appliquent à l'image en direct `probe` (cadre du visage `>= 224x224`, marge `>= 25px`, distance interpupillaire `>= 80px`, inclinaison/rotation `<= ±30°`). Consultez les [exigences relatives aux images de visage](/verifik-fr/biometrics/face-image-requirements).
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -79,6 +79,6 @@ POST https://api.verifik.co/v2/face-recognition/compare-live
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `probe` (string), `gallery` (`string[]`), `os`, `search_mode`, `liveness_min_score` (`0.52`–`1.0`). Optional: `compare_min_score` (`0.67`–`0.95`).
+- Corps requis : `probe` (string), `gallery` (`string[]`), `os`, `search_mode`, `liveness_min_score` (`0.52`–`1.0`). Facultatif : `compare_min_score` (`0.67`–`0.95`).
 
 </details>

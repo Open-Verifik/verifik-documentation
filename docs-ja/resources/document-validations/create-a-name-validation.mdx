@@ -1,8 +1,8 @@
 ---
 id: create-a-name-validation
-title: "Create a Name Validation"
+title: "氏名検証を作成する"
 sidebar_label: "氏名検証の作成"
-description: "Perform name validation by comparing names extracted from documents with official government records"
+description: "書類から抽出した氏名を政府の公式記録と照合して検証します"
 hide_table_of_contents: true
 keywords:
   - PUT /v2/document-validations/{id}/validate
@@ -12,27 +12,27 @@ slug: /resources/create-a-name-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Name Validation
+# 氏名検証を作成する
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}/validate"
-	title="Create a Name Validation"
-	summary="Compare the names extracted from a Document Validation against official government registry records (Colombia CC/DRCC, Panama CCPA, Chile CL) and return per-field match confidence scores."
+	title="氏名検証を作成する"
+	summary="書類検証で抽出した氏名を政府の公式登録記録（コロンビア CC/DRCC、パナマ CCPA、チリ CL）と照合し、フィールドごとの一致信頼度スコアを返します。"
 	badges={[
-		{ label: "Official Government Cross-Check", tone: "success" },
-		{ label: "Requires completed signUpForm + document", tone: "warning" },
+		{ label: "政府の公式記録との照合", tone: "success" },
+		{ label: "signUpForm と document の完了が必要", tone: "warning" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation record to cross-check." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "照合する書類検証レコードの一意の ObjectId。" },
 	]}
 	queryParams={[
-		{ name: "force", type: "boolean", required: false, default: false, example: false, description: "Force re-validation even if already validated." },
+		{ name: "force", type: "boolean", required: false, default: false, example: false, description: "すでに検証済みでも再検証を強制します。" },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	sampleQuery={{ force: "false" }}
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Official name comparison result and confidence scores.",
+			description: "公式記録との氏名照合の結果と信頼度スコア。",
 			body: {
 				success: true,
 				data: {
@@ -63,17 +63,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Supported Regions & Document Types
+## 対応地域と書類の種類
 
-| Region       | Document Type | 説明                  |
+| 地域       | 書類の種類 | 説明                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Driver's License   |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **パナマ**   | `CCPA`        | パナマの国民身分証      |
+| **コロンビア** | `CC`          | コロンビアの国民身分証   |
+| **コロンビア** | `DRCC`        | コロンビアの運転免許証   |
+| **チリ**    | `CL`          | チリの国民身分証     |
 
-:::warning Prerequisites & Billing
-Users must complete both the `signUpForm` step and the `document` step before name validation can run. Name validations incur a per-validation fee based on your SmartEnroll plan.
+:::warning 前提条件と課金
+氏名検証を実行するには、ユーザーが `signUpForm` ステップと `document` ステップの両方を完了している必要があります。氏名検証には、SmartEnroll プランに応じて 1 件ごとの料金がかかります。
 :::
 
 <details>
@@ -85,7 +85,7 @@ Users must complete both the `signUpForm` step and the `document` step before na
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional query: `force` (boolean).
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。任意のクエリ: `force`（ブール値）。
 
 </details>

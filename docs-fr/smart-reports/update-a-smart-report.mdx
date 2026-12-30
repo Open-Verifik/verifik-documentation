@@ -241,7 +241,7 @@ Si l'ID du rapport n'existe pas ou appartient à un autre client, le point de te
 - La mise à jour de `webhookUrl` ou `externalRefId` actualise l'URL de callback cible et l'identifiant de corrélation utilisés par les appels ultérieurs à [Générer le PDF d'un Smart Report](/verifik-fr/smart-reports/generate-smart-report-pdf) et [Envoyer un Smart Report par e-mail](/verifik-fr/smart-reports/send-smart-report-email). Consultez [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks).
 - Pour inspecter l'enregistrement mis à jour ou exécuter des opérations de rapport headless via un agent IA, consultez [MCP et Agents IA](/verifik-fr/smart-reports/mcp-and-ai-agents).
 
-### Notes
+### Remarques
 
 - La mise à jour d'un `SmartReport` modifie uniquement les champs enregistrés sur le rapport ; elle ne régénère pas automatiquement de PDF et n'envoie pas d'e-mails. Appelez [Générer le PDF d'un Smart Report](/verifik-fr/smart-reports/generate-smart-report-pdf) ou [Envoyer un Smart Report par e-mail](/verifik-fr/smart-reports/send-smart-report-email) lorsque vous souhaitez effectuer un nouveau rendu ou une livraison.
 
@@ -263,7 +263,7 @@ Si l'ID du rapport n'existe pas ou appartient à un autre client, le point de te
 PUT https://api.verifik.co/v2/smart-reports/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `status`, `pdfUrl`, `pdfSize`, `htmlSnapshot`, `pageCount`, `pdfEngine`, `generatedAt`, `generationDurationMs`, `dataSnapshot`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`, `verificationScoreSummary`, `error`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `name`, `status`, `pdfUrl`, `pdfSize`, `htmlSnapshot`, `pageCount`, `pdfEngine`, `generatedAt`, `generationDurationMs`, `dataSnapshot`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`, `verificationScoreSummary`, `error`
 
 </details>

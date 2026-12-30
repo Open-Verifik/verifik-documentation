@@ -159,9 +159,9 @@ Les titres de santé comprennent la médecine, les soins infirmiers, l'art denta
 
 Il s'agit d'un contrôle de titres, pas d'une preuve d'identité. Pour l'ensemble des licences, utilisez [Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional). Pour l'état civil, utilisez [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico).
 
-## API reference
+## Référence de l'API
 
-### How matching works
+### Fonctionnement de la correspondance
 
 La recherche est identique à celle de l'endpoint de licence générale, puis un filtre santé est appliqué.
 
@@ -170,7 +170,7 @@ La recherche est identique à celle de l'endpoint de licence générale, puis un
 - **Nom** est une correspondance exacte du nom complet. Si aucune des licences correspondantes n'est un titre de santé, la réponse est **404**.
 - `nonHealthCount` est le nombre de licences trouvées puis exclues. `isHealthWorker` vaut `true` chaque fois que cet endpoint retourne 200.
 
-### Notes
+### Remarques
 
 - **404** signifie qu'aucune licence de santé n'a été trouvée. Cela couvre un CURP valide sans aucune licence, ainsi qu'une personne qui ne détient que des licences hors santé (par exemple le droit).
 - Dans Smart Batch, ce 404 est un résultat de contrôle abouti, pas une ligne en échec.
@@ -192,6 +192,6 @@ La recherche est identique à celle de l'endpoint de licence générale, puis un
 GET https://api.verifik.co/v2/mx/health-worker
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- Paramètres de requête : `documentType`, `documentNumber`, `firstName`, `lastName`
 
 </details>

@@ -218,7 +218,7 @@ En cas de succès, ce point de terminaison passe le rapport à `status: "generat
 - **Webhooks** : Émet `smart_batch_report_generated` en cas de création PDF réussie, ou `smart_batch_report_generation_failed` en cas d'erreur de rendu (et met à jour `status` à `"failed"`). Consultez [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks).
 - **Équivalent MCP** : Les agents IA peuvent générer le PDF d'un rapport directement via l'outil MCP `smart_report_generate_pdf`. Consultez [MCP et Agents IA](/verifik-fr/smart-reports/mcp-and-ai-agents).
 
-### Notes
+### Remarques
 
 - `pdf.buffer` contient les octets PDF encodés en base64 directement dans la réponse JSON ; si vous préférez un flux PDF binaire, appelez [Télécharger le PDF d'un Smart Report](/verifik-fr/smart-reports/download-smart-report-pdf).
 - `verificationScore` est inclus dans la réponse lorsque `score` est activé.
@@ -241,7 +241,7 @@ En cas de succès, ce point de terminaison passe le rapport à `status: "generat
 POST https://api.verifik.co/v2/smart-reports/{id}/generate
 ```
 
-- Path params: `id`
-- Body params: `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`
 
 </details>

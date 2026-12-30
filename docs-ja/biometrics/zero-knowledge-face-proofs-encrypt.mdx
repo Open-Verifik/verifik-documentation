@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-encrypt
-title: "Encrypt HumanID"
+title: "HumanID の暗号化"
 sidebar_label: "HumanID の暗号化"
-description: "Create a HumanID (verifiable credential) by encrypting metadata and storing it in IPFS"
+description: "メタデータを暗号化して IPFS に保存し、HumanID（検証可能クレデンシャル）を作成します"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/encrypt
@@ -13,36 +13,36 @@ slug: /biometrics/humanID-encrypt
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Encrypt HumanID
+# HumanID の暗号化
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/encrypt"
-	title="Encrypt HumanID (Zero-Knowledge Face Proof)"
-	summary="Create a Zero-Knowledge HumanID verifiable credential by encrypting private metadata directly to the owner's face without storing any biometric template on disk. Optionally pins the encrypted proof to IPFS."
+	title="HumanID の暗号化（ゼロ知識の顔証明）"
+	summary="生体テンプレートをディスクに保存せず、非公開メタデータを所有者の顔に直接結び付けて暗号化し、ゼロ知識の HumanID 検証可能クレデンシャルを作成します。暗号化された証明は、任意で IPFS にピン留めできます。"
 	badges={[
-		{ label: "Zero Biometric Template Storage", tone: "success" },
-		{ label: "Optional IPFS Pinning", tone: "info" },
-		{ label: "Powered by zelf.world ZK encryption", tone: "neutral" },
+		{ label: "生体テンプレートの保存なし", tone: "success" },
+		{ label: "IPFS へのピン留め（任意）", tone: "info" },
+		{ label: "zelf.world の ZK 暗号化を採用", tone: "neutral" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "`humanAuthn:execute` 権限を持つ Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "publicData", type: "object", required: true, description: "Public key-value map (string values only) stored alongside the HumanID." },
-		{ name: "metadata", type: "object", required: true, description: "Private key-value map (string values only) encrypted into the HumanID." },
-		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image of the owner." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "Unique alphanumeric identifier (no spaces or special characters)." },
-		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "Require a live face when decrypting this HumanID later." },
-		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Require a live face check during HumanID creation." },
-		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Liveness anti-spoof strictness. Defaults to `HARDENED` when `requireLiveness` is `true`." },
-		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "Optional password layer for additional security." },
-		{ name: "referenceFaceBase64", type: "string", required: false, description: "Optional reference face image." },
-		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key." },
-		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "none"], description: "Store in IPFS (`ipfs`) or return without Verifik persistence (`none`)." },
+		{ name: "publicData", type: "object", required: true, description: "HumanID とともに保存される公開キーバリューマップ（値は文字列のみ）。" },
+		{ name: "metadata", type: "object", required: true, description: "HumanID 内に暗号化される非公開キーバリューマップ（値は文字列のみ）。" },
+		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "所有者の Base64 エンコードされた顔画像。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "撮影時の OS（`DESKTOP`、`ANDROID`、`IOS`）。" },
+		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "一意の英数字識別子（スペースや特殊文字は不可）。" },
+		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "後でこの HumanID を復号する際に、実在の顔を必須とします。" },
+		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "HumanID の作成時に、実在の顔であることの確認を必須とします。" },
+		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "ライブネスのなりすまし対策の厳格さ。`requireLiveness` が `true` の場合、デフォルトは `HARDENED` です。" },
+		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "セキュリティを高めるための任意のパスワード層。" },
+		{ name: "referenceFaceBase64", type: "string", required: false, description: "参照用の顔画像（任意）。" },
+		{ name: "verifierKey", type: "string", required: false, description: "検証者キー（任意）。" },
+		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "none"], description: "IPFS に保存するか（`ipfs`）、Verifik に保存せずに返します（`none`）。" },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",
@@ -66,7 +66,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Encrypted HumanID token, IPFS pinning metadata, and credit usage record.",
+			description: "暗号化された HumanID トークン、IPFS のピン留めメタデータ、クレジット使用記録。",
 			body: {
 				data: {
 					humanID: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4LkYwr2BfVwko8OvAqFCavD2S5o62IsxIH8...",
@@ -89,10 +89,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- HumanAuthn uses encryption from [zelf.world](https://zelf.world). The Verifik product field is `humanID`.
-- The `humanID` token contains encrypted private `metadata` accessible only to the face owner.
-- `identifier` must be alphanumeric only; `publicData` and `metadata` accept string key-value pairs only.
-- Use `tolerance` (not `livenessLevel`, which is ignored by this proxy).
+- HumanAuthn は [zelf.world](https://zelf.world) の暗号化を使用しています。Verifik の製品フィールドは `humanID` です。
+- `humanID` トークンには、顔の所有者のみがアクセスできる、暗号化された非公開の `metadata` が含まれます。
+- `identifier` には英数字のみを使用できます。`publicData` と `metadata` で指定できるのは、文字列のキーと値のペアのみです。
+- `tolerance` を使用してください（`livenessLevel` はこのプロキシでは無視されます）。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -103,7 +103,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/human-id/encrypt
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `publicData`, `metadata`, `faceBase64`, `os`, `identifier`, `requireLiveness`. Optional: `livenessDetectionPriorCreation`, `tolerance`, `password`, `referenceFaceBase64`, `verifierKey`, `storageProvider`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `publicData`、`metadata`、`faceBase64`、`os`、`identifier`、`requireLiveness`。任意: `livenessDetectionPriorCreation`、`tolerance`、`password`、`referenceFaceBase64`、`verifierKey`、`storageProvider`。
 
 </details>

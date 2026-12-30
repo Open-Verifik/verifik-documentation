@@ -1,8 +1,8 @@
 ---
 id: account-information
-title: "Account Information"
+title: "アカウント情報"
 sidebar_label: "アカウント情報"
-description: "Retrieve client information including credits, subscription plan and settings"
+description: "クレジット、サブスクリプションプラン、設定を含むクライアント情報を取得します"
 hide_table_of_contents: true
 keywords:
   - v2/clients/me
@@ -22,14 +22,14 @@ slug: /clients/account-information
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Account Information
+# アカウント情報
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/clients/me"
-	title="Account Information"
-	summary="With this service, you can obtain your client information along with more information about your credits, subscription plan and settings."
+	title="アカウント情報"
+	summary="このサービスでは、クライアント情報に加え、クレジット、サブスクリプションプラン、設定の詳細を取得できます。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "string",
 			"required": false,
-			"description": "With this option you can include populates to know more information linked to your client account. Values: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings",
+			"description": "このオプションで populates を含めると、クライアントアカウントに紐づく詳細情報を取得できます。値: clientSubscriptionPlan、clientSubscriptionPlan.subscriptionPlan、clientSettings",
 			"enum": [
 				"clientSubscriptionPlan"
 			]
@@ -170,16 +170,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | フィールド | 型 | 説明 |
 |-------|------|-------------|
-| `_id` | String | Client ID |
-| `email` | String | Client email address |
-| `phone` | String | Client phone number |
-| `name` | String | Client full name |
-| `credits` | Number | Available credits |
-| `totalRequestsCount` | Number | Total API requests made |
-| `isEmailVerified` | Boolean | Email verification status |
-| `isPhoneVerified` | Boolean | Phone verification status |
-| `isBiometricVerified` | Boolean | Biometric verification status |
-| `clientSubscriptionPlan` | Object | Subscription plan details |
+| `_id` | String | クライアント ID |
+| `email` | String | クライアントのメールアドレス |
+| `phone` | String | クライアントの電話番号 |
+| `name` | String | クライアントの氏名 |
+| `credits` | Number | 利用可能なクレジット |
+| `totalRequestsCount` | Number | API リクエストの合計数 |
+| `isEmailVerified` | Boolean | メールアドレスの認証状況 |
+| `isPhoneVerified` | Boolean | 電話番号の認証状況 |
+| `isBiometricVerified` | Boolean | 生体認証の状況 |
+| `clientSubscriptionPlan` | Object | サブスクリプションプランの詳細 |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -190,6 +190,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/clients/me
 ```
 
-- Query params: `populates[]`
+- クエリパラメータ: `populates[]`
 
 </details>

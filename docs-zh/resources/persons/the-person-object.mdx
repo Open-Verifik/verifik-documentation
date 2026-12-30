@@ -1,104 +1,104 @@
 ---
 id: the-person-object
-title: "The Person Object"
+title: "Person 对象"
 sidebar_label: "人员对象"
-description: "The Person object represents individuals in the facial recognition system"
+description: "Person 对象表示人脸识别系统中的个人"
 slug: /resources/the-person-object
 ---
 
-### Overview
+### 概述
 
-The Person object represents individuals in the facial recognition system. This object contains all the information needed to manage and track people within your Verifik projects.
+Person 对象表示人脸识别系统中的个人。该对象包含在您的 Verifik 项目中管理和跟踪人员所需的全部信息。
 
-### Attributes
+### 属性
 
 #### `name`
 
 **类型：** String  
 **必填：** 必填
 
-Name of the person that you are going to add to the DB.
+要添加到数据库的人员姓名。
 
 #### `gender`
 
 **类型：** String  
 **必填：** 必填
 
-Gender of the person that you are going to add to the DB. Options: `M` (Male) or `F` (Female).
+要添加到数据库的人员性别。选项：`M`（男）或 `F`（女）。
 
 #### `date_of_birth`
 
 **类型：** Object  
 **必填：** 必填
 
-Date of birth of the person that you are going to add to the DB.
+要添加到数据库的人员出生日期。
 
 #### `nationality`
 
 **类型：** String  
 **必填：** 必填
 
-Nationality of the person that you are going to add to the DB.
+要添加到数据库的人员国籍。
 
 #### `images`
 
-**Type:** Array of String  
+**类型：** String 数组  
 **必填：** 必填
 
-Base64-encoded images for facial recognition. Multiple images can be provided for better recognition accuracy.
+用于人脸识别的 Base64 编码图像。可提供多张图像以提高识别准确率。
 
 #### `collections`
 
-**Type:** Array of string (reference id)  
+**类型：** string 数组（引用 ID）  
 **必填：** 可选
 
-Array of collection IDs related to this person. Collections help organize people into groups.
+与此人员相关的集合 ID 数组。集合有助于将人员分组管理。
 
 #### `notes`
 
 **类型：** String  
 **必填：** 可选
 
-Additional notes about the person.
+关于该人员的附加备注。
 
 #### `client`
 
 **类型：** string（引用 ID）  
 **必填：** 必填
 
-Reference to the client who owns this person record.
+对拥有此人员记录的客户端的引用。
 
 #### `status`
 
 **类型：** String  
 **必填：** 可选
 
-Status of the person record. Can be:
+人员记录的状态。可以是：
 
-* `active` - Person is active in the system
-* `inactive` - Person is inactive
-* `pending` - Person record is pending approval
+* `active` - 人员在系统中处于活动状态
+* `inactive` - 人员处于非活动状态
+* `pending` - 人员记录等待批准
 
 #### `faceEncodings`
 
 **类型：** Array  
 **必填：** 可选
 
-Computed face encodings for facial recognition (automatically generated).
+为人脸识别计算的人脸编码（自动生成）。
 
 #### `createdAt`
 
 **类型：** Date  
 **必填：** 必填
 
-Timestamp when the person record was created.
+人员记录的创建时间。
 
 #### `updatedAt`
 
 **类型：** Date  
 **必填：** 必填
 
-Timestamp when the person record was last updated.
+人员记录的最后更新时间。
 
 ### 对象示例
 
@@ -130,11 +130,11 @@ Timestamp when the person record was last updated.
 }
 ```
 
-### Related endpoints
+### 相关接口
 
 - [创建人员](/verifik-zh/resources/create-a-person)
 - [通过活体检测创建人员](/verifik-zh/resources/create-a-person-with-liveness)
-- [List All Persons](/verifik-zh/resources/list-all-persons)
-- [Retrieve a Person](/verifik-zh/resources/retrieve-a-person)
-- [Update a Person](/verifik-zh/resources/persons/update-a-person)
+- [列出所有人员](/verifik-zh/resources/list-all-persons)
+- [获取人员](/verifik-zh/resources/retrieve-a-person)
+- [更新人员](/verifik-zh/resources/persons/update-a-person)
 - [删除人员](/verifik-zh/resources/persons/delete-a-person)

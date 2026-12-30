@@ -1,8 +1,8 @@
 ---
 id: vehicle-validation-colombia-runt-vehicle-soat-rtm
-title: "SOAT and RTM Validation in RUNT"
+title: "RUNT SOAT 및 RTM 검증"
 sidebar_label: "RUNT - SOAT 및 RTM"
-description: "Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance."
+description: "콜롬비아 차량의 의무보험(SOAT)과 기술 검사(RTM) 상태를 확인하세요. 교통 규정 준수를 위한 실시간 API입니다."
 hide_table_of_contents: true
 keywords:
   - v2/co/runt/vehiculo
@@ -38,14 +38,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# SOAT and RTM Validation in RUNT
+# RUNT SOAT 및 RTM 검증
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/runt/vehiculo"
-	title="SOAT and RTM Validation in RUNT"
-	summary="Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance."
+	title="RUNT SOAT 및 RTM 검증"
+	summary="콜롬비아 차량의 의무보험(SOAT)과 기술 검사(RTM) 상태를 확인하세요. 교통 규정 준수를 위한 실시간 API입니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -65,21 +65,21 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "Document type. Allowed values are: CC, CE, PA, RC, NIT.",
+			"description": "문서 유형. 허용되는 값: CC, CE, PA, RC, NIT.",
 			"example": "CC"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number of the owner of the vehicle, without spaces or periods.",
+			"description": "공백이나 마침표 없이 입력한 차량 소유자의 문서 번호.",
 			"example": "123456789"
 		},
 		{
 			"name": "plate",
 			"type": "string",
 			"required": true,
-			"description": "Vehicle plate to consult.",
+			"description": "조회할 차량 번호판.",
 			"example": "ABC123"
 		}
 	]}
@@ -154,29 +154,29 @@ export const structuredData = {
 	]}
 />
 
-Verifik’s SOAT and RTM Validation API provides real-time access to the status of mandatory documents for vehicles registered in Colombia: the Mandatory Traffic Accident Insurance (SOAT) and the Mechanical Technical Review (RTM).
+Verifik의 SOAT 및 RTM 검증 API는 콜롬비아에 등록된 차량의 필수 문서인 교통사고 의무보험(SOAT)과 기술·기계 검사(RTM) 상태를 실시간으로 제공합니다.
 
-This service is critical for ensuring that vehicles comply with Colombian traffic regulations, helping to prevent fines and legal issues.
+이 서비스는 차량이 콜롬비아 교통 규정을 준수하는지 확인하는 데 매우 중요하며 과태료와 법적 문제를 예방하는 데 도움이 됩니다.
 
 ## API는 어떤 정보를 반환하나요?
 
-When a query is made using the license plate and owner's document, the API returns:
+번호판과 소유자 문서로 조회하면 API가 다음을 반환합니다:
 
--   **SOAT Status**: Validity, policy number, insurer, issuance and expiration dates.
--   **RTM Status**: Validity, certificate number, diagnostic center, issuance and expiration dates.
--   **Vehicle Details**: Make, line, model, color, and registration status.
--   **Owner Verification**: Confirmation of the document number associated with the vehicle.
+-   **SOAT 상태**: 유효 여부, 증권 번호, 보험사, 발급일 및 만료일.
+-   **RTM 상태**: 유효 여부, 인증서 번호, 진단 센터, 발급일 및 만료일.
+-   **차량 정보**: 제조사, 라인, 모델, 색상, 등록 상태.
+-   **소유자 확인**: 차량과 연결된 문서 번호 확인.
 
-## Business Use Cases
+## 비즈니스 사용 사례
 
-The RUNT SOAT and RTM query API is widely used for:
+RUNT SOAT 및 RTM 조회 API는 다음과 같은 용도로 널리 사용됩니다:
 
--   **Insurance Companies**: To verify current coverage before issuing new policies or processing claims.
--   **Fleet Management**: To automatically monitor expiration dates and schedule renewals.
--   **Ride-Hailing Apps**: To ensure that drivers' vehicles are legally compliant to operate.
--   **Traffic Authorities**: To automate compliance checks and enforcement.
+-   **보험사**: 신규 증권 발급이나 보험금 청구 처리 전에 현재 보장 내용을 확인합니다.
+-   **차량 관리**: 만료일을 자동으로 모니터링하고 갱신 일정을 잡습니다.
+-   **차량 호출 앱**: 운전자의 차량이 법적으로 운행 요건을 갖췄는지 확인합니다.
+-   **교통 당국**: 규정 준수 확인과 단속을 자동화합니다.
 
-## Compliance & Data Quality
+## 규정 준수 및 데이터 품질
 
 ### 규정 준수, 가용성 및 정확성
 
@@ -184,17 +184,17 @@ API는 RUNT 같은 공식 출처에 직접 연결하여 다음을 보장합니�
 
 -   검증된 최신 정보.
 -   높은 가용성과 최적의 응답 시간.
--   Regulatory compliance with traffic laws.
+-   교통 법규 준수.
 
 ### 추가 기술 정보
 
--   **Method**: GET
+-   **메서드**: GET
 -   **응답 형식**: JSON
--   **Update frequency**: Real-time
--   **Official source**: RUNT Colombia
--   **Coverage**: Nationwide
+-   **업데이트 주기**: 실시간
+-   **공식 출처**: 콜롬비아 RUNT
+-   **범위**: 전국
 
-## About Verifik
+## Verifik 소개
 
 Verifik은 라틴아메리카 전역의 공식 데이터 출처와 기업을 연결하는 신원 확인 및 규정 준수 플랫폼입니다.
 
@@ -207,6 +207,6 @@ Verifik은 라틴아메리카 전역의 공식 데이터 출처와 기업을 연
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `plate`
 
 </details>

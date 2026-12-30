@@ -29,7 +29,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/app-registration"
 	title="Créer une validation de document pour une inscription d'application"
-	summary="A Document Validation is an instance within Verifik's system that allows you to process and validate identity documents during the app registration process. This process ensures the authenticity of user documents and provides secure verification through various analysis methods."
+	summary="Une validation de document est une instance du système Verifik qui permet de traiter et de valider des pièces d'identité pendant l'inscription d'application. Ce processus garantit l'authenticité des documents des utilisateurs et assure une vérification sécurisée grâce à différentes méthodes d'analyse."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,21 +49,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "image",
 			"type": "string",
 			"required": false,
-			"description": "The base64 encoded image of the document that will be scanned and analyzed. Either image or backImage is required",
+			"description": "L'image du document encodée en base64, qui sera numérisée et analysée. image ou backImage est requis",
 			"example": "base64_encoded_document_image"
 		},
 		{
 			"name": "backImage",
 			"type": "string",
 			"required": false,
-			"description": "The base64 encoded image of the back side of the document that will be scanned and analyzed. Either image or backImage is required",
+			"description": "L'image du verso du document encodée en base64, qui sera numérisée et analysée. image ou backImage est requis",
 			"example": "base64_encoded_back_image"
 		},
 		{
 			"name": "force",
 			"type": "boolean",
 			"required": false,
-			"description": "Use force to overwrite values from previous attempts. When set to true, this will allow creating a new document validation even if one already exists for the app registration. Defaults to false",
+			"description": "Utilisez force pour remplacer les valeurs des tentatives précédentes. Avec true, une nouvelle validation de document peut être créée même s'il en existe déjà une pour l'inscription d'application. Par défaut : false",
 			"default": "s",
 			"example": "true"
 		}
@@ -169,20 +169,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when creating `App Registration Document Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/verifik-fr/resources/app-registrations/create-an-app-registration) to authenticate this request.
+Le jeton JWT à utiliser pour créer des `App Registration Document Validations` est fourni par l'`App Registration` lors de sa création. Vous devez authentifier cette requête avec le jeton renvoyé lors de la création d'une [inscription d'application](/verifik-fr/resources/app-registrations/create-an-app-registration).
 :::
 
 ### Remarques
 
 - **Inscription d'application requise** : cet endpoint exige une session d'inscription d'application active. Vous devez utiliser le jeton renvoyé lors de la création de l'inscription d'application.
-- **At Least One Image Required**: Either `image` or `backImage` (or both) must be provided in the request.
-- **Document Processing**: Documents are processed using OCR (Optical Character Recognition) to extract and validate information.
-- **Status Values**: The document validation status can be `ASSESSING`, `VALIDATED`, `FAILED`, or other status values depending on the validation process.
+- **Au moins une image requise** : la requête doit contenir `image` ou `backImage` (ou les deux).
+- **Traitement du document** : les documents sont traités par OCR (reconnaissance optique de caractères) pour extraire et valider les informations.
+- **Valeurs de statut** : le statut de la validation de document peut être `ASSESSING`, `VALIDATED`, `FAILED` ou une autre valeur selon le processus de validation.
 - **Débit de crédits** : cet endpoint débite automatiquement les crédits de votre plan SmartEnroll.
-- **SmartEnroll Step 2 Document Liveness**: When `projectFlow.documents.documentLiveness.enabled` is `true`, Verifik automatically runs Document Liveness on the submitted ID image before OCR and registry lookup.
-  - On spoof detection (`isLive: false`), Verifik dispatches the **`onboarding_document_liveness_failed`** webhook (with the forensic summary) **before** returning HTTP `409 document_liveness_failed`.
-  - On pass (`isLive: true`), the populated **`documentLiveness`** summary is attached to the `DocumentValidation` record and included in the `onboarding_document_validation_created` webhook.
-- **Force Flag**: Use the `force` parameter to overwrite existing document validations if needed.
+- **Vivacité des documents à l'étape 2 de SmartEnroll** : lorsque `projectFlow.documents.documentLiveness.enabled` vaut `true`, Verifik exécute automatiquement la Vivacité des documents sur l'image de la pièce d'identité envoyée, avant l'OCR et la recherche dans les registres.
+  - En cas de détection d'usurpation (`isLive: false`), Verifik envoie le webhook **`onboarding_document_liveness_failed`** (avec le résumé d'analyse forensique) **avant** de renvoyer HTTP `409 document_liveness_failed`.
+  - En cas de succès (`isLive: true`), le résumé **`documentLiveness`** renseigné est joint à l'enregistrement `DocumentValidation` et inclus dans le webhook `onboarding_document_validation_created`.
+- **Indicateur force** : utilisez le paramètre `force` pour remplacer les validations de documents existantes si nécessaire.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -193,6 +193,6 @@ The JWT Token you should use when creating `App Registration Document Validation
 POST https://api.verifik.co/v2/document-validations/app-registration
 ```
 
-- Body params: `image`, `backImage`, `force`
+- Paramètres du corps : `image`, `backImage`, `force`
 
 </details>

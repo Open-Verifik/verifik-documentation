@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-biometric-validation
-title: "Retrieve a Biometric Validation"
+title: "Obter uma validação biométrica"
 sidebar_label: "Consultar uma validação biométrica"
-description: "Retrieve a specific biometric validation record using its unique identifier"
+description: "Obtenha um registro de validação biométrica específico pelo seu identificador único"
 hide_table_of_contents: true
 keywords:
   - GET /v2/biometric-validations/{id}
@@ -12,29 +12,29 @@ slug: /resources/retrieve-a-biometric-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Biometric Validation
+# Obter uma validação biométrica
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/{id}"
-	title="Retrieve a Biometric Validation"
-	summary="Retrieve a specific biometric validation record by its unique ObjectId, including liveness scores, verification results, and optional populated relationships."
+	title="Obter uma validação biométrica"
+	summary="Obtenha um registro de validação biométrica específico pelo seu ObjectId único, incluindo pontuações de prova de vida, resultados da verificação e, opcionalmente, relacionamentos populados."
 	badges={[
 		{ label: "Consulta gratuita (0 créditos)", tone: "success" },
-		{ label: "Supports populates[]", tone: "info" },
+		{ label: "Aceita populates[]", tone: "info" },
 	]}
 	headers={[
 		{ name: "Accept", value: "application/json", required: true, description: "Formato da resposta." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "biometric_validation_123456789", description: "Unique ObjectId of the biometric validation to retrieve." },
+		{ name: "id", type: "string", required: true, example: "biometric_validation_123456789", description: "ObjectId único da validação biométrica a ser obtida." },
 	]}
 	queryParams={[
-		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow", "appRegistration"], description: "Related entities to expand in the response." },
-		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], description: "Optional status filter." },
-		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "Optional validation type filter." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow", "appRegistration"], description: "Entidades relacionadas a expandir na resposta." },
+		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], description: "Filtro de status opcional." },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "Filtro opcional por tipo de validação." },
 	]}
 	sampleParams={{ id: "biometric_validation_123456789" }}
 	sampleQuery={{ "populates[]": ["client", "project", "projectFlow"] }}
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Biometric validation record with populated relations and liveness scores.",
+			description: "Registro de validação biométrica com relações populadas e pontuações de prova de vida.",
 			body: {
 				success: true,
 				data: {
@@ -68,7 +68,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Biometric validation record not found.",
+			description: "Registro de validação biométrica não encontrado.",
 			body: { success: false, error: "Biometric validation not found", code: "BIOMETRIC_VALIDATION_NOT_FOUND" },
 		},
 	]}
@@ -84,6 +84,6 @@ GET https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
 - Cabeçalhos: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Query params: `populates[]`, `where_status`, `where_type`.
+- Parâmetros de caminho: `id` (obrigatório). Parâmetros de consulta: `populates[]`, `where_status`, `where_type`.
 
 </details>

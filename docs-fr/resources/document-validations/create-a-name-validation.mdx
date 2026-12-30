@@ -1,21 +1,21 @@
 ---
 id: create-a-name-validation
-title: Create a Name Validation
+title: "Créer une validation de nom"
 sidebar_label: "Créer une validation de nom"
-description: Perform name validation by comparing names extracted from documents with official government records
+description: "Validez un nom en comparant les noms extraits des documents avec les registres officiels de l'État"
 slug: /resources/create-a-name-validation
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Name Validation
+# Créer une validation de nom
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}/validate"
-	title="Create a Name Validation"
+	title="Créer une validation de nom"
 	summary="This endpoint performs name validation by comparing the names extracted from a user's document with official government records. It validates that the user's provided names match their official identity records through government API integrations."
 	headers={[
 		{
@@ -100,12 +100,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 Name validation is currently supported for the following regions and document types:
 
-| Region       | Document Type | Description                  |
+| Région       | Type de document | Description                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Diplomatic ID Card |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **Panama**   | `CCPA`        | Carte d'identité nationale panaméenne      |
+| **Colombie** | `CC`          | Carte d'identité nationale colombienne   |
+| **Colombie** | `DRCC`        | Colombian Diplomatic ID Card |
+| **Chili**    | `CL`          | Carte d'identité nationale chilienne     |
 
 :::info
 **Note**: Support for additional regions and document types may be available. Contact your account manager for the most up-to-date list of supported countries and document types.
@@ -120,6 +120,6 @@ Name validation is currently supported for the following regions and document ty
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

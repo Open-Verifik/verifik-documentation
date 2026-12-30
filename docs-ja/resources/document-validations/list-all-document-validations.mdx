@@ -1,8 +1,8 @@
 ---
 id: list-all-document-validations
-title: "List All Document Validations"
+title: "すべての書類検証を一覧表示する"
 sidebar_label: "すべての書類検証の一覧"
-description: "Retrieve a list of all document validations with optional filtering and pagination"
+description: "すべての書類検証の一覧を取得します。フィルタリングとページ分割も利用できます"
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-validations
@@ -12,31 +12,31 @@ slug: /resources/list-all-document-validations
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Document Validations
+# すべての書類検証を一覧表示する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations"
-	title="List All Document Validations"
-	summary="Retrieve a paginated, filterable list of Document Validations owned by your authenticated client — filter by status, documentType, validationMethod, type, or inputMethod, and populate related entities."
+	title="すべての書類検証を一覧表示する"
+	summary="認証済みクライアントが所有する書類検証の一覧を、ページ分割とフィルター付きで取得します。status、documentType、validationMethod、type、inputMethod で絞り込み、関連エンティティを展開できます。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Paginated & filterable", tone: "info" },
+		{ label: "無料の読み取り呼び出し（0 クレジット）", tone: "success" },
+		{ label: "ページネーションと絞り込みに対応", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	queryParams={[
-		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number (starts at `1`)." },
-		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "Number of items per page." },
-		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "Related entities to expand." },
-		{ name: "where_status", type: "string", required: false, enum: ["ASSESSING", "ACTIVE", "FAILED", "NEEDS_MANUAL_VERIFICATION", "NOT_FOUND", "EXPIRED", "ACTIVE_BUT_UNVERIFIED"], example: "ACTIVE", description: "Filter by validation status." },
-		{ name: "where_documentType", type: "string", required: false, example: "driver_license", description: "Filter by document type (e.g. `CC`, `driver_license`, `passport`)." },
-		{ name: "where_validationMethod", type: "string", required: false, enum: ["MANUAL", "OCR", "SCAN_PROMPT", "SCAN_STUDIO", "SCAN_AGENT"], example: "OCR", description: "Filter by extraction/validation method." },
-		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "signup", "ocr", "demo"], description: "Filter by workflow type." },
-		{ name: "where_inputMethod", type: "string", required: false, enum: ["CAMERA", "FILE_UPLOAD", "NOT_SET"], description: "Filter by capture input method." },
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "ページ番号（`1` から開始）。" },
+		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "1 ページあたりの件数。" },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "展開する関連エンティティ。" },
+		{ name: "where_status", type: "string", required: false, enum: ["ASSESSING", "ACTIVE", "FAILED", "NEEDS_MANUAL_VERIFICATION", "NOT_FOUND", "EXPIRED", "ACTIVE_BUT_UNVERIFIED"], example: "ACTIVE", description: "検証ステータスで絞り込みます。" },
+		{ name: "where_documentType", type: "string", required: false, example: "driver_license", description: "書類の種類で絞り込みます（例: `CC`、`driver_license`、`passport`）。" },
+		{ name: "where_validationMethod", type: "string", required: false, enum: ["MANUAL", "OCR", "SCAN_PROMPT", "SCAN_STUDIO", "SCAN_AGENT"], example: "OCR", description: "抽出／検証方法で絞り込みます。" },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "signup", "ocr", "demo"], description: "ワークフローの種類で絞り込みます。" },
+		{ name: "where_inputMethod", type: "string", required: false, enum: ["CAMERA", "FILE_UPLOAD", "NOT_SET"], description: "撮影・入力方法で絞り込みます。" },
 	]}
 	sampleQuery={{ page: 1, perPage: 10, where_status: "ACTIVE", where_documentType: "driver_license", where_validationMethod: "OCR" }}
 	responses={[
@@ -44,7 +44,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Paginated list of Document Validation records.",
+			description: "ページ分割された書類検証レコードの一覧。",
 			body: {
 				data: [
 					{
@@ -76,7 +76,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/document-validations
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Query params: `page`, `perPage`, `populates[]`, `where_status`, `where_documentType`, `where_validationMethod`, `where_type`, `where_inputMethod`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- クエリパラメータ: `page`、`perPage`、`populates[]`、`where_status`、`where_documentType`、`where_validationMethod`、`where_type`、`where_inputMethod`。
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: list-all-email-validations
-title: "List All Email Validations"
+title: "모든 이메일 검증 목록 조회"
 sidebar_label: "전체 이메일 인증 목록"
-description: "Retrieve a list of all email validations with optional filtering and pagination"
+description: "모든 이메일 검증 목록을 조회합니다. 필터링과 페이지 나누기를 선택적으로 사용할 수 있습니다"
 hide_table_of_contents: true
 keywords:
   - v2/email-validations
@@ -22,14 +22,14 @@ slug: /resources/list-all-email-validations
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Email Validations
+# 모든 이메일 검증 목록 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations"
-	title="List All Email Validations"
-	summary="This service retrieves a list of all email validations with optional filtering and pagination. You can filter by project, status, type, and other parameters to find specific email validations."
+	title="모든 이메일 검증 목록 조회"
+	summary="이 서비스는 모든 이메일 검증 목록을 조회하며 필터링과 페이지 나누기를 선택적으로 지원합니다. 프로젝트, 상태, 유형 등의 매개변수로 필터링하여 특정 이메일 검증을 찾을 수 있습니다."
 	headers={[
 		{
 			"name": "Accept",
@@ -49,41 +49,41 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "Number",
 			"required": false,
-			"description": "Page number for pagination (default: 1).",
+			"description": "페이지 나누기용 페이지 번호입니다(기본값: 1).",
 			"example": "1"
 		},
 		{
 			"name": "limit",
 			"type": "Number",
 			"required": false,
-			"description": "Number of records per page (default: 10, max: 100).",
+			"description": "페이지당 레코드 수입니다(기본값: 10, 최대: 100).",
 			"example": "10"
 		},
 		{
 			"name": "project",
 			"type": "String",
 			"required": false,
-			"description": "Filter by project ID."
+			"description": "프로젝트 ID로 필터링합니다."
 		},
 		{
 			"name": "status",
 			"type": "String",
 			"required": false,
-			"description": "Filter by status: new, sent, validated, expired, failed.",
+			"description": "상태로 필터링합니다: new, sent, validated, expired, failed.",
 			"example": "validated"
 		},
 		{
 			"name": "type",
 			"type": "String",
 			"required": false,
-			"description": "Filter by type: validation, login, onboarding, oneTimeLink.",
+			"description": "유형으로 필터링합니다: validation, login, onboarding, oneTimeLink.",
 			"example": "validation"
 		},
 		{
 			"name": "email",
 			"type": "String",
 			"required": false,
-			"description": "Filter by email address."
+			"description": "이메일 주소로 필터링합니다."
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10,"status":"validated","type":"validation","populates[]":["client","project"]}}
@@ -148,23 +148,23 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 **유형:** String  
 **필수:** 필수  
-**Value:** `application/json`
+**값:** `application/json`
 
 #### `Authorization`
 
 **유형:** String  
 **필수:** 필수  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**값:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 특징
 
-- **Complete Listing**: Retrieves all email validations from your account
-- **Pagination**: Support for pagination with page and limit control
-- **Advanced Filtering**: Filter by project, status, type and email address
-- **Data Population**: Includes related information such as client and project data
-- **Multiple States**: Filter by status (new, sent, validated, expired, failed)
+- **전체 목록**: 계정의 모든 이메일 검증을 조회합니다
+- **페이지 나누기**: 페이지와 개수 제한을 제어할 수 있습니다
+- **고급 필터링**: 프로젝트, 상태, 유형, 이메일 주소로 필터링합니다
+- **데이터 populate**: 클라이언트 및 프로젝트 데이터 같은 관련 정보를 포함합니다
+- **다양한 상태**: 상태(new, sent, validated, expired, failed)로 필터링합니다
 - **다양한 언어**: JavaScript, Python, PHP, Swift 지원
-- **Detailed Information**: Includes attempts, limits and validation timestamps
+- **상세 정보**: 시도 횟수, 제한, 검증 타임스탬프를 포함합니다
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -175,6 +175,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/email-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `email`
+- 쿼리 매개변수: `page`, `limit`, `project`, `status`, `type`, `email`
 
 </details>

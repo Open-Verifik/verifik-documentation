@@ -225,7 +225,7 @@ Listez les enregistrements `SmartBatch` appartenant au compte client authentifi�
 
 Envoyez `page` pour activer la sortie paginée avec les métadonnées `total`, `limit`, `page` et `pages`. Omettez `page` pour recevoir `{ data }` contenant le tableau des lots correspondants sans champs de pagination. Le listage des lots n'exécute aucune vérification et ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - Les résultats sont limités au client authentifié (`clientId` de votre JWT).
 - Laisser `includeRows` omis ou à `false` garde les réponses de liste légères ; récupérez l'ensemble des `rows` d'un lot via [Récupérer un Smart Batch](/verifik-fr/smart-reports/retrieve-a-smart-batch).
@@ -250,6 +250,6 @@ Envoyez `page` pour activer la sortie paginée avec les métadonnées `total`, `
 GET https://api.verifik.co/v2/smart-batches
 ```
 
-- Query params: `batchConfiguration`, `status`, `page`, `limit`, `perPage`, `includeRows`, `search`, `sort`, `sortBy`, `sortOrder`
+- Paramètres de requête : `batchConfiguration`, `status`, `page`, `limit`, `perPage`, `includeRows`, `search`, `sort`, `sortBy`, `sortOrder`
 
 </details>

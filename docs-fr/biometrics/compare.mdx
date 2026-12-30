@@ -1,8 +1,8 @@
 ---
 id: compare
-title: "Face Comparison"
+title: "Comparaison faciale"
 sidebar_label: "Comparaison faciale"
-description: "1:1 face comparison to verify identity"
+description: "Comparaison faciale 1:1 pour vérifier l'identité"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare
@@ -12,27 +12,27 @@ slug: /biometrics/compare
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Comparison
+# Comparaison faciale
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare"
-	title="Face Comparison (1:1)"
-	summary="Compare a probe face image against one or more gallery face images (for example selfie vs ID document portrait) and return a normalized similarity score."
+	title="Comparaison faciale (1:1)"
+	summary="Comparez une image de visage à une ou plusieurs images de visage d'une galerie (par exemple un selfie et le portrait d'une pièce d'identité) et obtenez un score de similarité normalisé."
 	badges={[
-		{ label: "1:1 Face Matching", tone: "info" },
-		{ label: "FAST & ACCURATE modes", tone: "success" },
+		{ label: "Correspondance faciale 1:1", tone: "info" },
+		{ label: "Modes FAST et ACCURATE", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{ name: "probe", type: "string[]", required: true, description: "Array with at least one raw base64 face image string." },
-		{ name: "gallery", type: "string[]", required: true, description: "Array of raw base64 face image strings to compare against." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Speed vs accuracy engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "compare_min_score", type: "number", required: false, default: 0.85, example: 0.85, description: "Pass threshold for the comparison score (`0.67`–`0.95`)." },
+		{ name: "probe", type: "string[]", required: true, description: "Tableau contenant au moins une chaîne d'image de visage en base64 brut." },
+		{ name: "gallery", type: "string[]", required: true, description: "Tableau de chaînes d'images de visage en base64 brut servant de référence pour la comparaison." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Mode du moteur : vitesse ou précision (`FAST` ou `ACCURATE`)." },
+		{ name: "compare_min_score", type: "number", required: false, default: 0.85, example: 0.85, description: "Seuil de réussite pour le score de comparaison (`0.67`–`0.95`)." },
 	]}
 	sampleBody={{
 		probe: ["<base64>"],
@@ -45,7 +45,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "1:1 similarity score returned in certified Verifik envelope.",
+			description: "Score de similarité 1:1 renvoyé dans l'enveloppe certifiée Verifik.",
 			body: {
 				id: "AB12C",
 				data: { score: 0.91 },
@@ -58,21 +58,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Face-match thresholds
+## Seuils de correspondance faciale
 
-| Context | Typical / allowed values |
+| Contexte | Valeurs habituelles / autorisées |
 | --- | --- |
-| Hosted SmartEnroll / project flow default | **`0.85`** (`compareMinScore`) |
-| Hosted SmartEnroll / project flow allowed range | **`0.65`–`0.95`** |
-| Direct API (`compare_min_score`) | **`0.67`–`0.95`** (default `0.85` if omitted) |
+| Valeur par défaut du SmartEnroll hébergé / flux de projet | **`0.85`** (`compareMinScore`) |
+| Plage autorisée du SmartEnroll hébergé / flux de projet | **`0.65`–`0.95`** |
+| API directe (`compare_min_score`) | **`0.67`–`0.95`** (par défaut `0.85` si omis) |
 
-Printed ID portraits often score lower against live selfies than live-vs-live comparisons. See [Face Image Requirements](/verifik-fr/biometrics/face-image-requirements).
+Les portraits imprimés des pièces d'identité obtiennent souvent un score plus faible face à un selfie en direct que les comparaisons entre deux images en direct. Consultez [Exigences relatives aux images de visage](/verifik-fr/biometrics/face-image-requirements).
 
 ## Remarques
 
-- `probe` and `gallery` must be base64 strings; images shorter than ~100 characters return `412:only_images_in_base64`.
-- Server-side `cropFace` is not supported on compare endpoints.
-- To read a SmartEnroll face-compare result, use [`GET /v2/app-registrations/:id?populates[]=compareFaceVerification`](/verifik-fr/resources/app-registrations/retrieve-an-app-registration).
+- `probe` et `gallery` doivent être des chaînes base64 ; les images de moins d'environ 100 caractères renvoient `412:only_images_in_base64`.
+- Le paramètre `cropFace` côté serveur n'est pas pris en charge sur les endpoints de comparaison.
+- Pour lire un résultat de comparaison faciale SmartEnroll, utilisez [`GET /v2/app-registrations/:id?populates[]=compareFaceVerification`](/verifik-fr/resources/app-registrations/retrieve-an-app-registration).
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -84,6 +84,6 @@ POST https://api.verifik.co/v2/face-recognition/compare
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `probe` (`string[]`), `gallery` (`string[]`), `search_mode` (`FAST` | `ACCURATE`). Optional: `compare_min_score` (`0.67`–`0.95`).
+- Corps requis : `probe` (`string[]`), `gallery` (`string[]`), `search_mode` (`FAST` | `ACCURATE`). Facultatif : `compare_min_score` (`0.67`–`0.95`).
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: update-a-person
-title: "Update a Person"
+title: "人物を更新する"
 sidebar_label: "人物の更新"
-description: "Update an existing person record in the facial recognition system"
+description: "顔認識システム内の既存の人物レコードを更新します"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
@@ -12,33 +12,33 @@ slug: /resources/persons/update-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Person
+# 人物を更新する
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/{id}"
-	title="Update a Person"
-	summary="Partially update an existing enrolled person by MongoDB _id. Send only the fields you want to change; sending images replaces the entire enrolled face set."
+	title="人物を更新する"
+	summary="MongoDB の _id を指定して、登録済みの人物を部分的に更新します。変更したいフィールドだけを送信してください。images を送信すると、登録済みの顔セット全体が置き換えられます。"
 	badges={[
-		{ label: "Partial updates supported", tone: "info" },
-		{ label: "images[] replaces enrolled poses", tone: "warning" },
+		{ label: "部分更新に対応", tone: "info" },
+		{ label: "images[] で登録済みのポーズを置き換え", tone: "warning" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "人物の MongoDB `_id`。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: false, example: "John Doe Updated", description: "Full name (digits may be stripped server-side)." },
-		{ name: "images", type: "string[]", required: false, description: "1–3 raw base64 face images. **Replaces** every enrolled face with this set (does not append)." },
+		{ name: "name", type: "string", required: false, example: "John Doe Updated", description: "氏名（数字はサーバー側で削除される場合があります）。" },
+		{ name: "images", type: "string[]", required: false, description: "生の base64 形式の顔画像 1～3 枚。登録済みのすべての顔をこのセットで**置き換えます**（追加はされません）。" },
 		{ name: "gender", type: "string", required: false, enum: ["M", "F"], example: "M", description: "性別コード（`M` または `F`）。" },
-		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 date (`YYYY-MM-DD`)." },
-		{ name: "nationality", type: "string", required: false, example: "US", description: "Nationality or country code." },
-		{ name: "collections", type: "string[]", required: false, description: "Collection IDs to associate with the person." },
-		{ name: "notes", type: "string", required: false, example: "Updated VIP customer", description: "Free-form notes." },
+		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 形式の日付（`YYYY-MM-DD`）。" },
+		{ name: "nationality", type: "string", required: false, example: "US", description: "国籍または国コード。" },
+		{ name: "collections", type: "string[]", required: false, description: "人物に関連付けるコレクション ID。" },
+		{ name: "notes", type: "string", required: false, example: "Updated VIP customer", description: "自由記述のメモ。" },
 	]}
 	sampleParams={{ id: "person_123456789" }}
 	sampleBody={{ name: "John Doe Updated", gender: "M", notes: "Updated VIP customer" }}
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Updated person object.",
+			description: "更新された人物オブジェクト。",
 			body: {
 				id: "PU4R2",
 				data: {
@@ -72,8 +72,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- Partial updates are supported: omit fields to leave them unchanged.
-- Sending `images` **replaces** all enrolled poses; include existing poses alongside new ones if you want to keep both.
+- 部分的な更新に対応しています。変更しないフィールドは省略してください。
+- `images` を送信すると、登録済みのすべてのポーズが**置き換えられます**。両方を残したい場合は、既存のポーズも新しいポーズと一緒に含めてください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -84,7 +84,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Optional body: `name`, `images`, `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。任意の本文: `name`、`images`、`gender`、`date_of_birth`、`nationality`、`collections`、`notes`。
 
 </details>

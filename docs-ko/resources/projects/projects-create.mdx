@@ -1,8 +1,8 @@
 ---
 id: projects-create
-title: "Create Project"
+title: "프로젝트 생성"
 sidebar_label: "프로젝트 생성"
-description: "Create a new KYC project with optional project flow configuration"
+description: "선택적 프로젝트 플로우 설정으로 새 KYC 프로젝트를 생성합니다"
 hide_table_of_contents: true
 keywords:
   - v3/projects
@@ -22,14 +22,14 @@ slug: /resources/projects/projects-create
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create Project
+# 프로젝트 생성
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects"
-	title="Create Project"
-	summary="Create a new KYC project with complete configuration. You can create a basic project with minimal fields or include a complete project flow configuration in a single request."
+	title="프로젝트 생성"
+	summary="전체 설정을 갖춘 새 KYC 프로젝트를 생성합니다. 최소한의 필드로 기본 프로젝트를 생성하거나, 한 번의 요청에 전체 프로젝트 플로우 설정을 포함할 수 있습니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,96 +49,96 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "name",
 			"type": "string",
 			"required": true,
-			"description": "Project name (max 60 characters)",
+			"description": "프로젝트 이름(최대 60자)",
 			"example": "My KYC Project"
 		},
 		{
 			"name": "allowedCountries",
 			"type": "array",
 			"required": true,
-			"description": "Countries allowed to enroll. Use country names (for example \"United States\") or \"All\" for every country. Document acceptance is still configured per country on the project flow."
+			"description": "등록이 허용되는 국가입니다. 국가 이름(예: \"United States\")을 사용하거나, 모든 국가를 허용하려면 \"All\"을 사용하세요. 허용 문서는 여전히 프로젝트 플로우에서 국가별로 설정합니다."
 		},
 		{
 			"name": "defaultLanguage",
 			"type": "string",
 			"required": false,
-			"description": "Default enrollee UI / OTP locale when the request omits language (for example en, es). Default: \"en\".",
+			"description": "요청에 language가 없을 때 등록자의 UI/OTP에 사용되는 기본 언어입니다(예: en, es). 기본값: \"en\".",
 			"default": "en"
 		},
 		{
 			"name": "contactEmail",
 			"type": "string",
 			"required": true,
-			"description": "Contact email (valid email format)",
+			"description": "연락처 이메일(유효한 이메일 형식)",
 			"example": "admin@example.com"
 		},
 		{
 			"name": "privacyUrl",
 			"type": "string",
 			"required": true,
-			"description": "Privacy policy URL (valid URL format)",
+			"description": "개인정보 처리방침 URL(유효한 URL 형식)",
 			"example": "https://example.com/privacy"
 		},
 		{
 			"name": "termsAndConditionsUrl",
 			"type": "string",
 			"required": true,
-			"description": "Terms and conditions URL (valid URL format)",
+			"description": "이용 약관 URL(유효한 URL 형식)",
 			"example": "https://example.com/terms"
 		},
 		{
 			"name": "dataProtection",
 			"type": "object",
 			"required": true,
-			"description": "Data protection officer information"
+			"description": "개인정보 보호 책임자 정보"
 		},
 		{
 			"name": "identifier",
 			"type": "string",
 			"required": false,
-			"description": "Project identifier"
+			"description": "프로젝트 식별자"
 		},
 		{
 			"name": "currentStep",
 			"type": "number",
 			"required": false,
-			"description": "Current configuration step"
+			"description": "현재 구성 단계"
 		},
 		{
 			"name": "lastStep",
 			"type": "number",
 			"required": false,
-			"description": "Last completed step"
+			"description": "마지막으로 완료한 단계"
 		},
 		{
 			"name": "demoMode",
 			"type": "boolean",
 			"required": false,
-			"description": "Enable demo mode for testing"
+			"description": "테스트용 데모 모드 활성화"
 		},
 		{
 			"name": "demoOTP",
 			"type": "string",
 			"required": false,
-			"description": "Demo OTP (6 digits) - auto-generated if not provided"
+			"description": "데모 OTP(6자리) - 제공하지 않으면 자동 생성"
 		},
 		{
 			"name": "branding",
 			"type": "object",
 			"required": false,
-			"description": "Project branding configuration"
+			"description": "프로젝트 브랜딩 구성"
 		},
 		{
 			"name": "projectFlow",
 			"type": "object",
 			"required": false,
-			"description": "Project flow configuration"
+			"description": "프로젝트 플로우 구성"
 		},
 		{
 			"name": "projectFlowType",
 			"type": "string",
 			"required": false,
-			"description": "Project flow type (required if projectFlow provided)"
+			"description": "프로젝트 플로우 유형(projectFlow를 제공하면 필수)"
 		}
 	]}
 	sampleBody={{
@@ -275,38 +275,38 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-#### Data Protection Object
+#### 데이터 보호 객체
 
 | 이름 | 유형 | 필수 | 설명 |
 | --- | --- | --- | --- |
-| `name` | string | Yes | DPO name |
-| `email` | string | Yes | DPO email (valid email format) |
-| `address` | string | Yes | Primary address |
-| `address2` | string | No | Secondary address |
-| `city` | string | Yes | City |
-| `country` | string | Yes | Country |
-| `postalCode` | string | Yes | Postal code (3-12 characters, alphanumeric with spaces and hyphens) |
+| `name` | string | 예 | DPO 이름 |
+| `email` | string | 예 | DPO 이메일(유효한 이메일 형식) |
+| `address` | string | 예 | 기본 주소 |
+| `address2` | string | No | 보조 주소 |
+| `city` | string | 예 | 도시 |
+| `country` | string | 예 | 국가 |
+| `postalCode` | string | 예 | 우편번호(3~12자, 영숫자, 공백 및 하이픈 허용) |
 
-#### Project Flow Object
+#### 프로젝트 플로우 객체
 
 | 이름 | 유형 | 필수 | 설명 |
 | --- | --- | --- | --- |
-| `target` | string | Yes | Target audience (`personal`) |
-| `type` | string | Yes | Flow type (`onboarding`) |
-| `signUpForm` | object | No | Sign-up form configuration |
-| `documents` | object | No | Document verification settings |
-| `liveness` | object | No | Biometric verification settings |
-| `steps` | object | No | Step configuration |
-| `integrations` | object | No | Integration settings |
+| `target` | string | 예 | 대상(`personal`) |
+| `type` | string | 예 | 플로우 유형(`onboarding`) |
+| `signUpForm` | object | No | 가입 양식 구성 |
+| `documents` | object | No | 문서 검증 설정 |
+| `liveness` | object | No | 생체 인증 설정 |
+| `steps` | object | No | 단계 구성 |
+| `integrations` | object | No | 연동 설정 |
 
 ### 참고
 
-- **Demo Mode**: When `demoMode: true` without `demoOTP`, the system auto-generates a random 6-digit OTP. In development environments, demo mode is automatically enabled.
-- **Project Flow**: For production use, create complete projects with projectFlow configuration in a single request to ensure consistency.
-- **Validation**: All fields are validated; missing required fields or invalid values result in validation errors.
-- **Data Protection**: The `postalCode` must be 3-12 characters, alphanumeric with spaces and hyphens allowed.
-- **Document Types**: When `steps.document` is not "skip", `verificationMethods` and `documentTypes` are required.
-- **Liveness**: `minScore` range: 0.52–0.9; `searchMinScore` range: 0.7–0.95.
+- **데모 모드**: `demoOTP` 없이 `demoMode: true`로 설정하면 시스템이 무작위 6자리 OTP를 자동 생성합니다. 개발 환경에서는 데모 모드가 자동으로 활성화됩니다.
+- **프로젝트 플로우**: 프로덕션에서 사용할 때는 일관성을 위해 한 번의 요청으로 projectFlow 설정을 포함한 완전한 프로젝트를 생성하세요.
+- **검증**: 모든 필드가 검증되며, 필수 필드가 없거나 값이 유효하지 않으면 검증 오류가 발생합니다.
+- **데이터 보호**: `postalCode`는 3~12자의 영숫자여야 하며 공백과 하이픈이 허용됩니다.
+- **문서 유형**: `steps.document`가 "skip"이 아니면 `verificationMethods`와 `documentTypes`가 필수입니다.
+- **라이브니스**: `minScore` 범위: 0.52–0.9, `searchMinScore` 범위: 0.7–0.95.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -317,6 +317,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v3/projects
 ```
 
-- Body params: `name`, `allowedCountries`, `defaultLanguage`, `contactEmail`, `privacyUrl`, `termsAndConditionsUrl`, `dataProtection`, `identifier`, `currentStep`, `lastStep`, `demoMode`, `demoOTP`, `branding`, `projectFlow`, `projectFlowType`
+- 본문 매개변수: `name`, `allowedCountries`, `defaultLanguage`, `contactEmail`, `privacyUrl`, `termsAndConditionsUrl`, `dataProtection`, `identifier`, `currentStep`, `lastStep`, `demoMode`, `demoOTP`, `branding`, `projectFlow`, `projectFlowType`
 
 </details>

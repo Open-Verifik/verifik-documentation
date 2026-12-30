@@ -1,58 +1,58 @@
 ---
 id: zero-knowledge-face-proofs-overview
-title: "HumanAuthn Overview"
+title: "HumanAuthn の概要"
 sidebar_label: "HumanAuthn の概要"
-description: "Introduction to HumanAuthn - a revolutionary authentication primitive combining Biometrics + Cryptography + Randomness"
+description: "HumanAuthn の紹介 - 生体認証 + 暗号技術 + ランダム性を組み合わせた革新的な認証プリミティブ"
 slug: /biometrics/humanauthn
 ---
 
 import CodeBlock from '@theme/CodeBlock';
 
-# HumanAuthn Overview
+# HumanAuthn の概要
 
-HumanAuthn represents a step forward from authentication standards like WebAuthn, created by the FIDO Alliance.
+HumanAuthn は、FIDO Alliance が策定した WebAuthn などの認証標準から一歩進んだ技術です。
 
-As its name implies, HumanAuthn is dependent on human presence, a revolutionary approach to the old standard of hardware-root-of trust, based on authenticating users by verifying the device they previously enrolled.
+その名のとおり、HumanAuthn は人間が実際にその場にいることを前提とします。これは、ユーザーが以前に登録したデバイスを検証して認証する、従来のハードウェア信頼の基点という標準に対する革新的なアプローチです。
 
-HumanAuthn is both an authentication and cryptographic primitive that combines Biometrics + Cryptography + Randomness (stored entropy), that enables the creation of IDs, and privacy-preserving data structures, that works as verifiable credentials. Rather than storing biometric templates, feature vectors, or keys, HumanAuthn relies on stored random entropy and face-conditioned cryptographic operations to perform authentication.
+HumanAuthn は、生体認証 + 暗号技術 + ランダム性（保存されたエントロピー）を組み合わせた、認証プリミティブであり暗号プリミティブでもあります。検証可能クレデンシャルとして機能する ID や、プライバシーを保護するデータ構造を作成できます。生体テンプレート、特徴ベクトル、鍵を保存する代わりに、保存されたランダムなエントロピーと、顔を条件とする暗号処理によって認証を行います。
 
-A core property of HumanAuthn is **zero-knowledge disclosure at the system level**: the system reveals no biometric information beyond a binary authentication outcome. This is a system property, not a cryptographic zero-knowledge proof primitive. As a result, users can be authenticated using face recognition without their biometric data ever being stored, reconstructed, or exposed to verifiers.
+HumanAuthn の中核的な特性は、**システムレベルでのゼロ知識開示**です。システムは、成否という 2 値の認証結果以外に、生体情報を一切明かしません。これはシステムの特性であり、暗号学的なゼロ知識証明プリミティブではありません。そのため、生体データが保存、再構築、検証者へ公開されることなく、顔認識でユーザーを認証できます。
 
 ---
 
 <div className="humanauthn-table">
 
-| Layer | FIDO Alliance | Verifik |
+| レイヤー | FIDO Alliance | Verifik |
 | --- | --- | --- |
-| Framework | FIDO Framework | Proprietary Framework |
-| Primitive | WebAuthn | HumanAuthn |
-| Type of Primitive | Authentication | Authentication + Encryption |
-| Implementations | PassKeys | <span className="badge">smartENROLL</span> <span className="badge">smartACCESS</span> <span className="badge">Access Control</span> |
-| Consumer Product | Products built on Passkeys (Apple, Google, Microsoft integrations) | Products built on Verifik's implementations |
+| フレームワーク | FIDO フレームワーク | 独自フレームワーク |
+| プリミティブ | WebAuthn | HumanAuthn |
+| プリミティブの種類 | 認証 | 認証 + 暗号化 |
+| 実装 | PassKeys | <span className="badge">smartENROLL</span> <span className="badge">smartACCESS</span> <span className="badge">Access Control</span> |
+| 消費者向け製品 | Passkeys を基盤とする製品（Apple、Google、Microsoft との連携） | Verifik の実装を基盤とする製品 |
 
 </div>
 
 ---
 
-## Differences between WebAuthn and HumanAuthn
+## WebAuthn と HumanAuthn の違い
 
 ### WebAuthn
 
--   User proves possession of a **device, where private key resides**
--   Biometric / PIN unlocks the device authenticator
--   Signature proves authenticity
--   Device-centric trust or Hardware RoT
+-   ユーザーは**秘密鍵が格納されたデバイス**を所有していることを証明します
+-   生体認証／PIN でデバイスの認証器を解除
+-   署名により真正性を証明
+-   デバイス中心の信頼、またはハードウェア RoT（信頼の基点）
 
 ### HumanAuthn
 
--   User proves **live biometric presence = key reconstruction**
--   Biometric + stored randomness reconstructs an **ephemeral key**
--   Successful decryption proves authenticity
--   Human-centric trust or Biometric RoT
+-   ユーザーは**生体のライブ存在 = 鍵の再構築**を証明
+-   生体情報 + 保存されたランダム値から**一時的な鍵**を再構築
+-   復号の成功により真正性を証明
+-   人間中心の信頼、または生体 RoT（信頼の基点）
 
 ---
 
-## Contract Architecture Comparison
+## コントラクトアーキテクチャの比較
 
 <div className="contract-comparison">
   <div className="contract-cards">
@@ -89,28 +89,28 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
 
 ---
 
-## Comparison Table
+## 比較表
 
 <div className="comparison-table">
 
-| Security | WebAuthn | HumanAuthn |
+| セキュリティ | WebAuthn | HumanAuthn |
 | --- | --- | --- |
-| Anchor Trust | Hardware | Biometric/Human |
-| Stored element | Private Keys | Randomness |
-| Private Key lifetime | Long-term | Ephemeral |
-| Private Key storage | Secure Enclave / TPM | Never stored |
-| Private Key Reuse | Yes | No |
-| Biometric data stored | No | No |
-| Biometric templates | No | No |
-| Encrypted metadata | No | ✅ |
-| Credentials correlation | Sometimes (per RP ID) | No (structurally unlinkable) |
-| Offline verification | Limited | Native |
+| トラストアンカー | ハードウェア | 生体情報/人 |
+| 保存される要素 | 秘密鍵 | 乱数 |
+| 秘密鍵の有効期間 | 長期 | 一時的 |
+| 秘密鍵の保存先 | Secure Enclave / TPM | 保存しない |
+| 秘密鍵の再利用 | はい | No |
+| 保存される生体データ | No | No |
+| 生体テンプレート | No | No |
+| 暗号化されたメタデータ | No | ✅ |
+| 認証情報の相関 | 場合による（RP ID ごと） | いいえ（構造上、紐づけ不可） |
+| オフライン検証 | 限定的 | ネイティブ対応 |
 
 </div>
 
 ---
 
-## Benefits
+## メリット
 
 <div className="feature-grid feature-grid--4">
   <div className="feature-item">
@@ -145,7 +145,7 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
 
 ---
 
-## Properties
+## 特性
 
 <div className="feature-grid feature-grid--3">
   <div className="feature-item">
@@ -171,111 +171,111 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
   </div>
 </div>
 
-Unlike static private keys, HumanAuthn generates ephemeral keys
+静的な秘密鍵と異なり、HumanAuthn は一時鍵を生成します
 
 ---
 
-## How It Works
+## 仕組み
 
-### Encryption Phase
+### 暗号化フェーズ
 
-During encryption, also known as the enrollment phase, HumanAuthn receives a live biometric sample from the user and independently generates high-entropy random material that contains no biometric features, keys, or feature vectors. This random entropy is stored. Using the biometric sample and the stored entropy, HumanAuthn derives ephemeral cryptographic key material to encrypt identity metadata and generate a verifiable credential (VC) we named HumanID, often encoded as a QR code. All ephemeral keys are immediately discarded after HumanID creation.
+登録フェーズとも呼ばれる暗号化では、HumanAuthn はユーザーからライブの生体サンプルを受け取り、生体特徴、鍵、特徴ベクトルを含まない高エントロピーのランダムデータを独立して生成します。このランダムなエントロピーは保存されます。HumanAuthn は、生体サンプルと保存されたエントロピーから一時的な暗号鍵素材を導出し、本人情報のメタデータを暗号化して、HumanID と呼ぶ検証可能クレデンシャル（VC）を生成します。HumanID は多くの場合 QR コードとしてエンコードされます。一時的な鍵はすべて、HumanID の作成後すぐに破棄されます。
 
-**Summary:**
+**概要:**
 
--   Capture biometric sample (face image) with optional liveness detection
--   Ephemeral key generation
--   Generation of HumanID (verifiable credential)
--   Storage of HumanID on cloud/IPFS
--   Return of HumanID token for future verification
+-   生体サンプル（顔画像）を取得。ライブネス検出は任意
+-   一時鍵の生成
+-   HumanID（検証可能クレデンシャル）の生成
+-   HumanID をクラウド／IPFS に保存
+-   今後の検証のために HumanID トークンを返す
 
-### Decryption
+### 復号
 
-During decryption, also known as authentication phase, HumanAuthn receives a live biometric sample from the individual seeking access. The system combines the biometric input with the stored random entropy to reconstruct ephemeral cryptographic key material. If the biometric sample corresponds to the enrolled individual, the correct key is reconstructed and the HumanID is successfully decrypted, revealing authorized metadata. The act of successful decryption itself constitutes authentication. If the biometric sample does not match, key reconstruction fails and decryption is impossible.
+認証フェーズとも呼ばれる復号では、HumanAuthn はアクセスを求める個人からライブの生体サンプルを受け取ります。システムは、その生体情報と保存されたランダムなエントロピーを組み合わせ、一時的な暗号鍵素材を再構築します。生体サンプルが登録された本人のものであれば、正しい鍵が再構築されて HumanID が復号され、許可されたメタデータが開示されます。復号の成功そのものが認証となります。生体サンプルが一致しない場合は、鍵の再構築に失敗し、復号できません。
 
-**Summary:**
+**概要:**
 
--   Present HumanID token with biometric input (facial image)
--   HumanAuthn reconstructs ephemeral key
--   Returns verification result with optional metadata
+-   HumanID トークンを生体情報（顔画像）とともに提示
+-   HumanAuthn が一時鍵を再構築
+-   検証結果と任意のメタデータを返す
 
-### Preview
+### プレビュー
 
-At the preview phase, anyone, including user or developer, can visualize the public information of the HumanID (verifiable credential), that is any information made available to the public which is not sensitive and was configured by the developer.
+プレビューフェーズでは、ユーザーや開発者を含む誰でも、HumanID（検証可能クレデンシャル）の公開情報を閲覧できます。公開情報とは、開発者が設定し、一般に公開された機微ではない情報のことです。
 
-**Summary:**
+**概要:**
 
--   Examine HumanID contents without full verification
--   View public data and configuration settings
--   No biometric verification required
+-   完全な検証を行わずに HumanID の内容を確認
+-   公開データと設定内容の表示
+-   生体検証は不要
 
 ---
 
 ## HumanID
 
-Foundational ID functionality in HumanAuthn.
+HumanAuthn の基本となる ID 機能。
 
-In this section, we detail the main the components and characteristics of creating/verifying a HumanID:
+このセクションでは、HumanID の作成／検証における主な構成要素と特徴を詳しく説明します。
 
--   **HumanAuthn** - authentication and encryption primitive with live biometric presence.
--   **HumanData** - raw bytes generated and encrypted through HumanAuthn which can be stored in a database, NFC card or HumanID-QR code. During decryption, the HumanID owner's face is used to unlock the private metadata contained in the HumanData.
--   **HumanID-QR** - Portability of a HumanID in the QR code format containing HumanData, public and private metadata.
--   **Encryption and Decryption**. HumanAuthn is the only software capable of encrypting raw bytes (private metadata) into HumanData and decrypting it revealing the contents with the live biometric presence of the HumanID owner.
-
----
-
-## Use Cases
-
-### **Digital Identity**
-
--   Secure login systems
--   Identity verification for services
--   KYC (Know Your Customer) compliance
-
-### **Access Control**
-
--   Physical and digital access management
--   Event attendance verification
--   Secure document access
-
-### **Financial Services**
-
--   Banking authentication
--   Payment verification
--   Fraud prevention
-
-### **Healthcare**
-
--   Patient identity verification
--   Medical record access
--   Prescription verification
+-   **HumanAuthn** - 本人のライブな生体情報を用いる認証・暗号化プリミティブ。
+-   **HumanData** - HumanAuthn によって生成・暗号化された生のバイトデータ。データベース、NFC カード、HumanID-QR コードに保存できます。復号時には、HumanID 所有者の顔を使って、HumanData に含まれる非公開メタデータのロックを解除します。
+-   **HumanID-QR** - HumanData、公開メタデータ、非公開メタデータを含む QR コード形式で、HumanID を持ち運べるようにしたもの。
+-   **暗号化と復号**。HumanAuthn は、生のバイトデータ（非公開メタデータ）を HumanData に暗号化し、HumanID 所有者本人のライブな生体情報によって復号して内容を開示できる唯一のソフトウェアです。
 
 ---
 
-## Getting Started
+## ユースケース
 
-To begin using HumanAuthn:
+### **デジタル ID**
 
-1. **Create a HumanID**: Use the `/encrypt` endpoint to generate your first HumanID
-2. **Verify Identity**: Use the `/decrypt` endpoint to verify against stored HumanIDs
-3. **Preview Contents**: Use the `/preview` endpoint to examine HumanID metadata
-4. **QR Code Integration**: Use `/encrypt-qr-code` for HumanID QR generation
+-   安全なログインシステム
+-   サービス利用時の本人確認
+-   KYC（Know Your Customer）コンプライアンス
+
+### **アクセス制御**
+
+-   物理的・デジタルなアクセス管理
+-   イベント参加の確認
+-   安全な文書アクセス
+
+### **金融サービス**
+
+-   銀行での認証
+-   支払いの確認
+-   不正防止
+
+### **医療**
+
+-   患者の本人確認
+-   医療記録へのアクセス
+-   処方箋の確認
 
 ---
 
-## Technical Requirements
+## はじめに
 
--   **Authentication**: Valid API token required
--   **Image Format**: Base64 encoded images
--   **Platform Support**: Desktop, iOS, Android
--   **Liveness Detection**: Optional but recommended for security
--   **Password Protection**: Optional additional security layer
+HumanAuthn の利用を始めるには:
+
+1. **HumanID を作成する**: `/encrypt` エンドポイントで最初の HumanID を生成します
+2. **本人確認を行う**: `/decrypt` エンドポイントで、保存済みの HumanID と照合します
+3. **内容をプレビューする**: `/preview` エンドポイントで HumanID のメタデータを確認します
+4. **QR コード連携**: `/encrypt-qr-code` で HumanID の QR を生成します
+
+---
+
+## 技術要件
+
+-   **認証**: 有効な API トークンが必要
+-   **画像形式**: Base64 でエンコードした画像
+-   **対応プラットフォーム**: デスクトップ、iOS、Android
+-   **ライブネス検出**: 任意ですが、セキュリティのため推奨
+-   **パスワード保護**: 任意で追加できるセキュリティ層
 
 ## 次のステップ
 
-Explore the individual endpoints to understand how to implement HumanAuthn in your application:
+各エンドポイントを参照し、アプリケーションに HumanAuthn を実装する方法を確認してください。
 
--   [Encrypt HumanID](/verifik-ja/biometrics/humanID-encrypt)
--   [Encrypt HumanID QR Code](/verifik-ja/biometrics/humanID-encrypt-qr-code)
--   [Decrypt HumanID](/verifik-ja/biometrics/humanID-decrypt)
--   [Preview HumanID](/verifik-ja/biometrics/humanID-preview)
+-   [HumanID の暗号化](/verifik-ja/biometrics/humanID-encrypt)
+-   [HumanID QR コードの暗号化](/verifik-ja/biometrics/humanID-encrypt-qr-code)
+-   [HumanID の復号](/verifik-ja/biometrics/humanID-decrypt)
+-   [HumanID のプレビュー](/verifik-ja/biometrics/humanID-preview)

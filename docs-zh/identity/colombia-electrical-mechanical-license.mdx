@@ -164,7 +164,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentNumber: "80123456"` | 含执照、专业和处分标志的 200。 |
-| 缺少必填值 | Omit every search value | 409 MissingParameter。 |
+| 缺少必填值 | 省略所有搜索值 | 409 MissingParameter。 |
 | 未知的值 | `documentNumber: "000000000"` | 理事会没有记录时为 404 NotFound。 |
 
 缺少 Bearer 令牌或令牌被拒绝时返回 401。
@@ -178,6 +178,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/co/consejo-profesional
 ```
 
-- Query params: `documentNumber`, `licenseNumber`, `fullName`
+- 查询参数：`documentNumber`、`licenseNumber`、`fullName`
 
 </details>

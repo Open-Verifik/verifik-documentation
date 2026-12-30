@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-decrypt
-title: "Decrypt HumanID"
+title: "解密 HumanID"
 sidebar_label: "解密 HumanID"
-description: "Verify a HumanID by comparing it against a new facial image"
+description: "通过与新的人脸图像比对来验证 HumanID"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/decrypt
@@ -12,28 +12,28 @@ slug: /biometrics/humanID-decrypt
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Decrypt HumanID
+# 解密 HumanID
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/decrypt"
-	title="Decrypt HumanID (Verify Owner)"
-	summary="Verify a Zero-Knowledge HumanID proof against a fresh live facial capture and decrypt its private metadata — without ever storing or exposing raw biometric templates."
+	title="解密 HumanID（核验持有人）"
+	summary="使用新采集的实时人脸验证零知识 HumanID 证明，并解密其私有元数据，全程不存储或暴露原始生物特征模板。"
 	badges={[
-		{ label: "Zero-Knowledge Biometric Verification", tone: "success" },
-		{ label: "Monthly Active User Billing", tone: "info" },
+		{ label: "零知识生物识别验证", tone: "success" },
+		{ label: "按月活跃用户计费", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "具有 `humanAuthn:execute` 权限的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image of the HumanID owner." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "humanID", type: "string", required: true, example: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4Lk...", description: "Encrypted HumanID token returned by `POST /v2/human-id/encrypt`." },
-		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "Password if one was set at encrypt time." },
-		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key." },
+		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "HumanID 所有者的 Base64 编码人脸图像。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "采集所用操作系统（`DESKTOP`、`ANDROID`、`IOS`）。" },
+		{ name: "humanID", type: "string", required: true, example: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4Lk...", description: "由 `POST /v2/human-id/encrypt` 返回的加密 HumanID 令牌。" },
+		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "加密时设置的密码（如有）。" },
+		{ name: "verifierKey", type: "string", required: false, description: "可选的验证方密钥。" },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Verified owner and decrypted private metadata.",
+			description: "已验证的所有者和已解密的私有元数据。",
 			body: {
 				data: {
 					identifier: "613375a1eab2fe08527f81e2_zk_usr88421_93558",
@@ -75,9 +75,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- `metadata` contains the decrypted private fields only accessible to the verified face owner.
-- `difficulty` reports the verification difficulty level (`EASY`, `MEDIUM`, `HARD`).
-- Credits are charged monthly per active user rather than per individual decryption.
+- `metadata` 包含已解密的私有字段，仅经过验证的人脸所有者可访问。
+- `difficulty` 表示验证难度级别（`EASY`、`MEDIUM`、`HARD`）。
+- 额度按活跃用户每月计费，而不是按每次解密计费。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -88,7 +88,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/human-id/decrypt
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `faceBase64`, `os`, `humanID`. Optional: `password`, `verifierKey`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`faceBase64`、`os`、`humanID`。可选：`password`、`verifierKey`。
 
 </details>

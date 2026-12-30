@@ -1,8 +1,8 @@
 ---
 id: validate-an-app-login-biometric-validation
-title: "Validate an App Login Biometric Validation"
+title: "Valider une validation biométrique de connexion"
 sidebar_label: "Valider une validation biométrique de connexion"
-description: "Process biometric data submitted by users to verify their identity and complete the validation process"
+description: "Traitez les données biométriques envoyées par les utilisateurs pour vérifier leur identité et terminer la validation"
 hide_table_of_contents: true
 keywords:
   - v2/biometric-validations/validate
@@ -22,14 +22,14 @@ slug: /resources/validate-an-app-login-biometric-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Validate an App Login Biometric Validation
+# Valider une validation biométrique de connexion
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/validate"
-	title="Validate an App Login Biometric Validation"
-	summary="Process biometric data submitted by users to verify their identity and complete the validation process"
+	title="Valider une validation biométrique de connexion"
+	summary="Traitez les données biométriques envoyées par les utilisateurs pour vérifier leur identité et terminer la validation"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "image",
 			"type": "string",
 			"required": true,
-			"description": "Base64 encoded image of the user's face for biometric validation.",
+			"description": "Image du visage de l'utilisateur encodée en Base64 pour la validation biométrique.",
 			"example": "base64_encoded_image_data"
 		}
 	]}
@@ -114,20 +114,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Overview
+### Présentation
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This endpoint processes the biometric data submitted by users to verify their identity and complete the validation process. This is typically used after a user has completed their liveness detection session.
+Une validation biométrique est une instance du système Verifik qui permet de traiter et de valider l'identité des utilisateurs par reconnaissance faciale et détection de vivacité. Cet endpoint traite les données biométriques envoyées par les utilisateurs pour vérifier leur identité et terminer la validation. Il s'utilise généralement une fois que l'utilisateur a terminé sa session de détection de vivacité.
 
 ### Fonctionnalités
 
-- **Biometric Verification**: Process facial recognition and liveness detection
-- **Quality Assessment**: Analyze image quality and biometric template quality
-- **Anti-Spoofing Protection**: Advanced security against fake biometric attempts
-- **Risk Scoring**: Calculate risk scores for authentication decisions
-- **Authentication Token**: Generate secure tokens for application access
+- **Vérification biométrique** : traitement de la reconnaissance faciale et de la détection de vivacité
+- **Évaluation de la qualité** : analyse de la qualité de l'image et du modèle biométrique
+- **Protection contre l'usurpation** : sécurité avancée contre les fausses tentatives biométriques
+- **Score de risque** : calcul de scores de risque pour les décisions d'authentification
+- **Jeton d'authentification** : génération de jetons sécurisés pour accéder à l'application
 - **Plusieurs langages de programmation** : prise en charge de JavaScript, Python, PHP et Swift
-- **Comprehensive Results**: Detailed verification results and biometric data
-- **Security Features**: Liveness session validation and secure token generation
+- **Résultats complets** : résultats de vérification détaillés et données biométriques
+- **Fonctions de sécurité** : validation de la session de vivacité et génération sécurisée de jetons
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -138,6 +138,6 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 POST https://api.verifik.co/v2/biometric-validations/validate
 ```
 
-- Body params: `image`
+- Paramètres du corps : `image`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: search
-title: "Face Search (1:N)"
+title: "顔検索（1:N）"
 sidebar_label: "顔検索 (1:N)"
-description: "Search for a face in a collection (1:N identification)"
+description: "コレクション内で顔を検索する（1:N 識別）"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search
@@ -12,28 +12,28 @@ slug: /biometrics/search
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search (1:N)
+# 顔検索（1:N）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search"
-	title="Face Search (1:N Identification)"
-	summary="Search one or more probe face images against an enrolled collection (1:N) and return matching persons ranked by descending similarity score above min_score."
+	title="顔検索（1:N 識別）"
+	summary="1 枚以上のプローブ顔画像を登録済みコレクションに対して検索し（1:N）、min_score を上回る一致人物を類似度スコアの降順で返します。"
 	badges={[
-		{ label: "1:N Deduplication & Identification", tone: "info" },
-		{ label: "Up to 100 Ranked Matches", tone: "success" },
+		{ label: "1:N の重複排除と識別", tone: "info" },
+		{ label: "順位付きの一致結果を最大 100 件", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "images", type: "string[]", required: true, description: "Array of 1–3 base64 face images of the same person." },
-		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.2`–`1.0`). Required — omitted returns `409 MissingParameter`." },
+		{ name: "images", type: "string[]", required: true, description: "同一人物の base64 顔画像 1～3 枚の配列。" },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "一致のしきい値（`0.2`～`1.0`）。必須です。省略すると `409 MissingParameter` が返されます。" },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "検索エンジンのモード（`FAST` または `ACCURATE`）。" },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "検索範囲を絞り込むためのコレクション UUID `code`（任意）。" },
-		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Maximum number of ranked matches to return (up to `100`)." },
+		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "返す順位付き一致結果の最大数（上限 `100`）。" },
 	]}
 	sampleBody={{
 		images: ["<base64>"],
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked array of matching enrolled persons above min_score.",
+			description: "min_score を上回る、一致した登録済み人物の順位付き配列。",
 			body: {
 				id: "SRCH1",
 				data: [
@@ -68,9 +68,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- Provide 1–3 images of the same person in `images` for higher recall.
-- Use `collections[].code` (36-character UUID) as `collection_id`.
-- See [Face Image Requirements](/verifik-ja/biometrics/face-image-requirements).
+- 再現率を高めるには、`images` に同一人物の画像を 1～3 枚指定してください。
+- `collections[].code`（36 文字の UUID）を `collection_id` として使用します。
+- [顔画像の要件](/verifik-ja/biometrics/face-image-requirements)をご覧ください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -81,7 +81,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/search
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `images`, `min_score` (`0.2`–`1.0`), `search_mode` (`FAST` | `ACCURATE`). Optional: `collection_id`, `max_results`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `images`、`min_score`（`0.2`～`1.0`）、`search_mode`（`FAST` | `ACCURATE`）。任意: `collection_id`、`max_results`。
 
 </details>

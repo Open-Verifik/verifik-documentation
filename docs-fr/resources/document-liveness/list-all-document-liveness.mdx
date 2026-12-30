@@ -1,8 +1,8 @@
 ---
 id: list-all-document-liveness
-title: "List All Document Liveness Validations"
+title: "Lister toutes les validations de Vivacité des documents"
 sidebar_label: "Lister toutes les validations de vivacité documentaire"
-description: "Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population."
+description: "Récupérez une liste paginée des validations de Vivacité des documents de votre compte, avec filtrage et développement des relations facultatifs."
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness
@@ -12,29 +12,29 @@ slug: /resources/list-all-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Document Liveness Validations
+# Lister toutes les validations de Vivacité des documents
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness"
-	title="List All Document Liveness Validations"
-	summary="Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding AppRegistration). Saved imageUrl fields are automatically returned as time-limited presigned URLs."
+	title="Lister toutes les validations de Vivacité des documents"
+	summary="Renvoie une liste paginée des validations de Vivacité des documents appartenant à votre client authentifié (ou à l'AppRegistration d'onboarding active). Les champs imageUrl sauvegardés sont automatiquement renvoyés sous forme d'URL présignées à durée limitée."
 	badges={[
 		{ label: "Lecture gratuite (0 crédit)", tone: "success" },
-		{ label: "Paginated & filterable", tone: "info" },
+		{ label: "Pagination et filtres", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Format de la requête." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT or onboarding flow token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "JWT client ou jeton de flux d'onboarding." },
 	]}
 	queryParams={[
-		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number to retrieve." },
-		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "Number of records per page." },
-		{ name: "sort", type: "string", required: false, default: "-createdAt", description: "Sort order (e.g., `-createdAt`, `aggregatedScore`)." },
-		{ name: "where_isLive", type: "boolean", required: false, example: false, description: "Filter by overall verdict (`true` or `false`)." },
-		{ name: "where_appRegistration", type: "string", required: false, description: "Filter by associated `AppRegistration` ObjectId." },
-		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "appRegistration"], description: "Optional related objects to expand (`client`, `appRegistration`)." },
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Numéro de la page à récupérer." },
+		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "Nombre d'enregistrements par page." },
+		{ name: "sort", type: "string", required: false, default: "-createdAt", description: "Ordre de tri (par exemple, `-createdAt`, `aggregatedScore`)." },
+		{ name: "where_isLive", type: "boolean", required: false, example: false, description: "Filtrer par verdict global (`true` ou `false`)." },
+		{ name: "where_appRegistration", type: "string", required: false, description: "Filtrer par ObjectId de l'`AppRegistration` associée." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "appRegistration"], description: "Objets associés à développer, en option (`client`, `appRegistration`)." },
 	]}
 	sampleQuery={{ page: 1, perPage: 10, where_isLive: "false" }}
 	responses={[
@@ -42,7 +42,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Paginated list of Document Liveness validation records.",
+			description: "Liste paginée des validations de Vivacité des documents.",
 			body: {
 				data: [
 					{
@@ -75,7 +75,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403-forbidden",
 			label: "401 / 403",
-			description: "Missing authentication or insufficient read permission.",
+			description: "Authentification absente ou autorisation de lecture insuffisante.",
 			body: { code: "Forbidden", message: "forbidden" },
 		},
 	]}
@@ -91,6 +91,6 @@ GET https://api.verifik.co/v2/document-liveness
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Query params: `page`, `perPage`, `sort`, `where_isLive`, `where_appRegistration`, `populates[]`
+- Paramètres de requête : `page`, `perPage`, `sort`, `where_isLive`, `where_appRegistration`, `populates[]`
 
 </details>

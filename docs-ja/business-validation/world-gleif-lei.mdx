@@ -1,8 +1,8 @@
 ---
 id: business-validation-world-gleif-lei
-title: "Global — Legal Entity Identifier (GLEIF LEI)"
+title: "グローバル — 取引主体識別子（GLEIF LEI）"
 sidebar_label: "🌐 グローバル — 取引主体識別子 (GLEIF LEI)"
-description: "Verify global corporate legal entities, parent relationships, and cross-border regulatory identifiers via the 20-character ISO 17442 LEI registry."
+description: "20 文字の ISO 17442 LEI 登録簿で、世界の法人、親会社との関係、国際的な規制上の識別子を確認します。"
 hide_table_of_contents: true
 keywords:
   - v2/world/lei
@@ -18,14 +18,14 @@ slug: /business-validation/world-gleif-lei
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Global — Legal Entity Identifier (GLEIF LEI)
+# グローバル — 取引主体識別子（GLEIF LEI）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/world/lei"
-	title="Global — Legal Entity Identifier (GLEIF LEI)"
-	summary="Lookup an internationally verified entity by its 20-character ISO 17442 LEI code, local business registration number, corporate name, or jurisdiction."
+	title="グローバル — 取引主体識別子（GLEIF LEI）"
+	summary="20 文字の ISO 17442 LEI コード、現地の企業登録番号、法人名、または法域で、国際的に検証された事業体を検索します。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "クライアントの JWT 認証トークン"
 		}
 	]}
 	queryParams={[
@@ -51,26 +51,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "lei",
 			"type": "string",
 			"required": "conditional",
-			"description": "20-character alphanumeric ISO 17442 Legal Entity Identifier (e.g., 5493006MHB84DD0ZWV18). Required if no other criteria are supplied.",
+			"description": "英数字 20 文字の ISO 17442 Legal Entity Identifier（例: 5493006MHB84DD0ZWV18）。他の条件を指定しない場合は必須です。",
 			"example": "5493006MHB84DD0ZWV18"
 		},
 		{
 			"name": "companyName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Legal business name to search (e.g., ALPHABET INC.)."
+			"description": "検索する正式な企業名（例: ALPHABET INC.）。"
 		},
 		{
 			"name": "registrationNumber",
 			"type": "string",
 			"required": false,
-			"description": "Local business registry or chamber of commerce number (e.g., 5786925)."
+			"description": "現地の企業登録番号または商工会議所の番号（例: 5786925）。"
 		},
 		{
 			"name": "countryCode",
 			"type": "string",
 			"required": false,
-			"description": "Two-letter ISO 3166-1 alpha-2 country code of the jurisdiction (e.g., US, GB, DE)."
+			"description": "法域を示す 2 文字の ISO 3166-1 alpha-2 国コード（例: US、GB、DE）。"
 		}
 	]}
 	sampleQuery={{"lei":"5493006MHB84DD0ZWV18"}}
@@ -137,32 +137,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Global Legal Entity Identifier (LEI) API** queries the worldwide corporate registry governed by the Global Legal Entity Identifier Foundation (GLEIF) under the international standard **ISO 17442**.
+**Global Legal Entity Identifier（LEI）API** は、国際標準 **ISO 17442** に基づき Global Legal Entity Identifier Foundation（GLEIF）が統括する、世界規模の企業登録簿を照会します。
 
-Verify international financial counterparties, multinational corporations, subsidiaries, and institutional trading entities across more than 200 jurisdictions to satisfy mandatory global financial mandates including Dodd-Frank, EMIR, MiFID II, and Basel III.
+200 以上の法域で、国際的な金融取引の相手方、多国籍企業、子会社、機関取引事業体を確認し、Dodd-Frank、EMIR、MiFID II、バーゼル III などの世界的な金融規制の要件を満たせます。
 
 ---
 
-## API Reference
+## API リファレンス
 
 ### 注意事項
 
-- **ISO 17442 Structure:** An LEI code is a 20-character alphanumeric string: 4 characters identifying the Local Operating Unit (LOU), 2 reserved characters (`00`), 12 characters for the entity identifier, and 2 check digits (modulo 97).
-- **Jurisdiction ISO Codes:** The `jurisdiction` string adopts ISO 3166-2 sub-entity codes where applicable (e.g., `US-DE` for Delaware, USA).
-- **Annual Renewal Audits:** Legal Entity Identifiers must be renewed annually by the registrant. The `status` field reflects current active standing in the official global corporate registry.
+- **ISO 17442 の構造:** LEI コードは 20 文字の英数字で、Local Operating Unit（LOU）を識別する 4 文字、予約文字 2 文字（`00`）、事業体識別子 12 文字、チェックディジット 2 桁（モジュロ 97）で構成されます。
+- **法域の ISO コード:** `jurisdiction` 文字列では、該当する場合に ISO 3166-2 の行政区画コードを使用します（例: 米国デラウェア州は `US-DE`）。
+- **年次更新の監査:** Legal Entity Identifier は、登録者が毎年更新する必要があります。`status` フィールドは、公式のグローバル企業登録簿における現在の有効状況を示します。
 
 ---
 
-## Sandbox Probes
+## サンドボックスでのテスト
 
 サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
 
-| Scenario | 渡すパラメータ | 想定される HTTP ステータスと結果 |
+| シナリオ | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
-| **Active Entity (by 20-char LEI)** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
-| **Active Entity (by Company Name)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
+| **活動中の事業体（20 文字の LEI 検索）** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
+| **活動中の事業体（会社名検索）** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
 | **見つかりません** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **パラメータ不足** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **パラメータ不足** | `lei`、`registrationNumber`、`companyName` をすべて省略 | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -173,6 +173,6 @@ Verify international financial counterparties, multinational corporations, subsi
 GET https://api.verifik.co/v2/world/lei
 ```
 
-- Query params: `lei`, `companyName`, `registrationNumber`, `countryCode`
+- クエリパラメータ: `lei`、`companyName`、`registrationNumber`、`countryCode`
 
 </details>

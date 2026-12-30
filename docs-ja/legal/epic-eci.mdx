@@ -165,7 +165,7 @@ API は公式の選挙データに接続し、次を返します。
 
 ## API リファレンス
 
-### Notes
+### 備考
 
 - `documentNumber` は **ちょうど 10 文字** である必要があります。無効な長さや形式では `409` が返る場合があります。
 - データは **Verifik 経由** で取得され、対象 EPIC の ECI 可用性に従います。
@@ -214,6 +214,6 @@ Verifik は多くの国で本人確認・コンプライアンス・不正防止
 GET https://api.verifik.co/v2/in/epic
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`
 
 </details>

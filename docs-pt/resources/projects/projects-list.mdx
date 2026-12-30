@@ -1,8 +1,8 @@
 ---
 id: projects-list
-title: "List Projects"
+title: "Listar projetos"
 sidebar_label: "Listar projetos"
-description: "Retrieve all projects for the authenticated user"
+description: "Obtenha todos os projetos do usuário autenticado"
 hide_table_of_contents: true
 keywords:
   - v3/projects
@@ -22,14 +22,14 @@ slug: /resources/projects/list-all-projects
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List Projects
+# Listar projetos
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects"
-	title="List Projects"
-	summary="Retrieve a paginated list of all projects associated with the authenticated user."
+	title="Listar projetos"
+	summary="Obtenha uma lista paginada de todos os projetos associados ao usuário autenticado."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "integer",
 			"required": false,
-			"description": "Page number (default: 1)",
+			"description": "Número da página (padrão: 1)",
 			"default": 1,
 			"example": "1"
 		},
@@ -65,31 +65,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "likename",
 			"type": "string",
 			"required": false,
-			"description": "Search term for project name"
+			"description": "Termo de busca para o nome do projeto"
 		},
 		{
 			"name": "wherestatus",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project status (draft, active, paused)"
+			"description": "Filtrar por status do projeto (draft, active, paused)"
 		},
 		{
 			"name": "wheretarget",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project target (personal, business)"
+			"description": "Filtrar por target do projeto (personal, business)"
 		},
 		{
 			"name": "wherecreatedAt",
 			"type": "string",
 			"required": false,
-			"description": "Filter by creation date (ISO 8601 format)"
+			"description": "Filtrar por data de criação (formato ISO 8601)"
 		},
 		{
 			"name": "instatus",
 			"type": "array",
 			"required": false,
-			"description": "Filter by multiple statuses ([\"active\", \"paused\"])"
+			"description": "Filtrar por vários status ([\"active\", \"paused\"])"
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10}}
@@ -234,12 +234,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ### Notas
 
-- **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
-- **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`
-- **Search**: The `like_name` parameter performs a case-insensitive search on project names.
-- **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=active&in_status[]=paused`
-- **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
-- **Project Flows**: Each project includes its associated `projectFlows` array with complete configuration details.
+- **Paginação**: use os parâmetros `page` e `limit` para navegar pelos resultados. O limite padrão é de 10 itens por página, com máximo de 100.
+- **Filtragem**: combine vários parâmetros de consulta para filtrar os resultados. Exemplo: `?where_status=active&like_name=kyc`
+- **Busca**: o parâmetro `like_name` faz uma busca nos nomes dos projetos sem diferenciar maiúsculas de minúsculas.
+- **Vários status**: use `in_status` como array para filtrar por vários status: `?in_status[]=active&in_status[]=paused`
+- **Metadados da resposta**: a resposta inclui `total` (contagem total), `limit`, `page` e `pages` para controle da paginação.
+- **Fluxos de projeto**: cada projeto inclui o array `projectFlows` associado, com todos os detalhes de configuração.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -250,6 +250,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v3/projects
 ```
 
-- Query params: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
+- Parâmetros de consulta: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
 
 </details>

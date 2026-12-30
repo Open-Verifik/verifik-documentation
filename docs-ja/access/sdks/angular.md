@@ -87,7 +87,7 @@ export const appConfig: ApplicationConfig = {
 ### 読み取り専用 Signals
 
 - `user` (`VerifikUser | null`)
-- `isAuthenticated` (`boolean`, computed)
+- `isAuthenticated`（`boolean`、算出値）
 - `isLoading` (`boolean`)
 - `error` (`Error | null`)
 - `stepUpGrants` (`Record<string, StepUpGrantRecord>`)

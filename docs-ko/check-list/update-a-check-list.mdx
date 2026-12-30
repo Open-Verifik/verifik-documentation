@@ -175,7 +175,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 저장은 조회를 실행하지 않으며 크레딧을 쓰지 않습니다. Smart-Agent에서는 생성 후 국가가 잠깁니다. 이 API는 `countries` 배열을 보내면 새 국가를 그대로 받습니다.
 
-### Notes
+### 참고 사항
 
 - 보내지 않은 필드는 기존 값을 유지합니다. `featureCodes`를 보내면 배열 전체가 교체됩니다. 코드의 부분 병합이 아닙니다.
 - 병합 후에도 Joi는 `name`을 요구합니다. 이름을 비우면 `ValidationError`로 실패합니다.
@@ -193,7 +193,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- 경로 매개변수: `id`
+- 본문 매개변수: `name`, `countries`, `domains`, `featureCodes`, `status`
 
 </details>

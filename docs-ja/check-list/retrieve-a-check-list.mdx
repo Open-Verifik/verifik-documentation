@@ -108,7 +108,7 @@ id で Check List を 1 件読み込みます。リストは JWT 上のクライ
 
 この呼び出しは照会を実行せず、クレジットも消費しません。ドキュメントの `featureCodes` を使って、各カタログ API を自分で呼び出してください。
 
-### Notes
+### 備考
 
 - 無効な ObjectId と他のクライアントのリストは、どちらも `404`（`check_list_not_found`）です。
 - 応答にはホスト型の再開 URL やバッチ URL は含まれません。Check List は組み合わせだけを保存します。
@@ -124,6 +124,6 @@ id で Check List を 1 件読み込みます。リストは JWT 上のクライ
 GET https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

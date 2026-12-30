@@ -1,8 +1,8 @@
 ---
 id: create-a-biometric-validation
-title: "Create a Biometric Validation"
+title: "生体認証検証を作成する"
 sidebar_label: "生体認証の検証を作成"
-description: "Create a new biometric validation request via POST /v2/biometric-validations."
+description: "POST /v2/biometric-validations で新しい生体認証検証リクエストを作成します。"
 hide_table_of_contents: true
 keywords:
   - POST /v2/biometric-validations
@@ -13,35 +13,35 @@ slug: /resources/create-a-biometric-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Biometric Validation
+# 生体認証検証を作成する
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations"
-	title="Create a Biometric Validation"
-	summary="Create a Biometric Validation session to verify a user's identity via facial recognition and passive liveness detection across validation, login, onboarding, or one-time link flows."
+	title="生体認証検証を作成する"
+	summary="検証、ログイン、オンボーディング、ワンタイムリンクの各フローで、顔認識とパッシブライブネス検知により本人確認を行う生体認証検証セッションを作成します。"
 	badges={[
-		{ label: "SmartAccess & SmartEnroll Ready", tone: "info" },
-		{ label: "Optional Email Link & Webhook", tone: "success" },
+		{ label: "SmartAccess と SmartEnroll に対応", tone: "info" },
+		{ label: "メールリンクと Webhook（任意）", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "project", type: "string", required: true, example: "project_123456789", description: "The unique ObjectId of the project where this biometric validation will run." },
-		{ name: "projectFlow", type: "string", required: true, example: "flow_123456789", description: "The unique ObjectId of the project flow configuration." },
-		{ name: "identifier", type: "string", required: true, example: "user@example.com", description: "Unique identifier for the user or session (email, phone, or custom user ID)." },
-		{ name: "type", type: "string", required: true, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "validation", description: "Validation flow type (`validation`, `login`, `onboarding`, or `oneTimeLink`)." },
-		{ name: "expiresAt", type: "string", required: false, example: "2026-12-15T11:30:00Z", description: "Optional ISO-8601 expiration timestamp for the validation session." },
-		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/success", description: "Optional redirect URL after completion." },
-		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhook", description: "Optional webhook URL for completion notifications." },
-		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "Whether two-factor authentication is required." },
-		{ name: "ipAddress", type: "string", required: false, example: "192.168.1.1", description: "Optional client IP address of the end user." },
-		{ name: "sendViaEmail", type: "boolean", required: false, default: false, description: "Optional flag to send the validation link via email." },
-		{ name: "email", type: "string", required: "conditional", example: "user@example.com", description: "Recipient email address (required if `sendViaEmail` is `true`)." },
-		{ name: "language", type: "string", required: false, default: "en", enum: ["en", "es"], description: "Language for email templates (`en` or `es`)." },
+		{ name: "project", type: "string", required: true, example: "project_123456789", description: "この生体認証検証を実行するプロジェクトの一意の ObjectId。" },
+		{ name: "projectFlow", type: "string", required: true, example: "flow_123456789", description: "プロジェクトフロー設定の一意の ObjectId。" },
+		{ name: "identifier", type: "string", required: true, example: "user@example.com", description: "ユーザーまたはセッションの一意の識別子（メール、電話番号、または独自のユーザー ID）。" },
+		{ name: "type", type: "string", required: true, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "validation", description: "検証フローの種類（`validation`、`login`、`onboarding`、または `oneTimeLink`）。" },
+		{ name: "expiresAt", type: "string", required: false, example: "2026-12-15T11:30:00Z", description: "検証セッションの有効期限を示す ISO-8601 タイムスタンプ（任意）。" },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/success", description: "完了後のリダイレクト URL（任意）。" },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhook", description: "完了通知を受け取る Webhook URL（任意）。" },
+		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "二要素認証が必要かどうか。" },
+		{ name: "ipAddress", type: "string", required: false, example: "192.168.1.1", description: "エンドユーザーのクライアント IP アドレス（任意）。" },
+		{ name: "sendViaEmail", type: "boolean", required: false, default: false, description: "検証リンクをメールで送信するためのフラグ（任意）。" },
+		{ name: "email", type: "string", required: "conditional", example: "user@example.com", description: "受信者のメールアドレス（`sendViaEmail` が `true` の場合は必須）。" },
+		{ name: "language", type: "string", required: false, default: "en", enum: ["en", "es"], description: "メールテンプレートの言語（`en` または `es`）。" },
 	]}
 	sampleBody={{
 		project: "project_123456789",
@@ -62,7 +62,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Biometric validation session created.",
+			description: "生体認証セッションが作成されました。",
 			body: {
 				success: true,
 				data: {
@@ -90,18 +90,18 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-missing",
 			label: "409 MissingParameter",
-			description: "Missing or invalid required parameter.",
+			description: "必須パラメータがないか、無効です。",
 			body: { code: "MissingParameter", message: '"project" is required' },
 		},
 	]}
 />
 
-## `type` Values
+## `type` の値
 
-- `validation` — General biometric identity validation.
-- `login` — Biometric verification during user authentication.
-- `onboarding` — Biometric verification during user registration.
-- `oneTimeLink` — One-time hosted biometric verification link.
+- `validation` — 一般的な生体による本人確認。
+- `login` — ユーザー認証時の生体認証。
+- `onboarding` — ユーザー登録時の生体認証。
+- `oneTimeLink` — ホスト型のワンタイム生体認証リンク。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -112,7 +112,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/biometric-validations
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `project`, `projectFlow`, `identifier`, `type` (`validation` | `login` | `onboarding` | `oneTimeLink`).
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `project`、`projectFlow`、`identifier`、`type`（`validation` | `login` | `onboarding` | `oneTimeLink`）。
 
 </details>

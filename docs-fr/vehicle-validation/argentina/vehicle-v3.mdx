@@ -118,7 +118,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ### Champs de la réponse
 
-| Field | Type | Description |
+| Champ | Type | Description |
 | ----- | ---- | ----------- |
 | `plate` | string | Plaque normalisée. |
 | `engineNumber` | string \| null | Numéro de moteur lorsqu'il est disponible. |
@@ -132,7 +132,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | `isActivePolicyFound` | boolean | Indique si une police active a été trouvée. |
 | `technicalSheet` | object \| null | Données de fiche technique lorsqu'elles sont disponibles. |
 
-### Notes
+### Remarques
 
 - `technicalSheet` peut être `null` ou partiellement renseigné lorsque les données techniques correspondantes ne sont pas disponibles.
 - Le service normalise la casse de la plaque avant la consultation.
@@ -146,6 +146,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v3/ar/vehicle
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`
 
 </details>

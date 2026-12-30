@@ -1,8 +1,8 @@
 ---
 id: delete-a-document-liveness
-title: "Delete a Document Liveness Validation"
+title: "문서 라이브니스 검증 삭제"
 sidebar_label: "문서 라이브니스 검증 삭제"
-description: "Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage."
+description: "저장된 문서 라이브니스 검증 레코드를 영구 삭제하고 연결된 문서 이미지를 비공개 객체 스토리지에서 제거합니다."
 hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-liveness/{id}
@@ -12,21 +12,21 @@ slug: /resources/delete-a-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Document Liveness Validation
+# 문서 라이브니스 검증 삭제
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Delete a Document Liveness Validation"
-	summary="Permanently deletes a Document Liveness record owned by your authenticated client. If created with saveImage: true, Verifik also removes the stored document image object from private storage."
+	title="문서 라이브니스 검증 삭제"
+	summary="인증된 클라이언트가 소유한 문서 라이브니스 레코드를 영구 삭제합니다. saveImage: true로 생성된 경우 Verifik은 저장된 문서 이미지 객체도 비공개 스토리지에서 제거합니다."
 	badges={[
-		{ label: "Permanent irreversible purge", tone: "warning" },
-		{ label: "Removes stored image & metadata", tone: "info" },
+		{ label: "되돌릴 수 없는 영구 제거", tone: "warning" },
+		{ label: "저장된 이미지 및 메타데이터 제거", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT with delete permission." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "삭제 권한이 있는 클라이언트 JWT." },
 	]}
 	pathParams={[
 		{
@@ -34,7 +34,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: true,
 			example: "69001b0d3440483cbaae2d68",
-			description: "24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return `400:invalid_id`.",
+			description: "삭제할 문서 라이브니스 레코드의 24자리 16진수 MongoDB ObjectId입니다. 형식이 잘못된 ID는 `400:invalid_id`를 반환합니다.",
 		},
 	]}
 	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Deleted Document Liveness record confirmation.",
+			description: "문서 라이브니스 레코드 삭제 확인.",
 			body: {
 				data: {
 					_id: "69001b0d3440483cbaae2d68",
@@ -60,32 +60,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 400,
 			id: "400-invalid",
 			label: "400 Invalid ID",
-			description: "Malformed ObjectId parameter.",
+			description: "잘못된 형식의 ObjectId 매개변수.",
 			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
 			status: 403,
 			id: "403-forbidden",
 			label: "403 Forbidden",
-			description: "Staff/token lacks delete permission.",
+			description: "직원/토큰에 삭제 권한이 없습니다.",
 			body: { code: "Forbidden", message: "forbidden" },
 		},
 		{
 			status: 404,
 			id: "404-not-found",
 			label: "404 Not Found",
-			description: "Record not found or owned by another tenant.",
+			description: "레코드를 찾을 수 없거나 다른 테넌트가 소유하고 있습니다.",
 			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
 		},
 	]}
 	aiNotes={[
-		"Destructive operation: confirm explicit user intent before executing DELETE /v2/document-liveness/{id}.",
-		"Document Liveness records are immutable forensic evaluations (no PUT endpoint exists).",
+		"파괴적 작업입니다. DELETE /v2/document-liveness/{id}를 실행하기 전에 사용자의 명시적인 의사를 확인하세요.",
+		"문서 라이브니스 레코드는 변경할 수 없는 포렌식 평가입니다(PUT 엔드포인트가 없음).",
 	]}
 />
 
-:::warning Permanent action
-Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
+:::warning 영구 작업
+삭제는 되돌릴 수 없으며 검증 레코드와 이에 연결된 저장 이미지 파일이 즉시 제거됩니다.
 :::
 
 <details>
@@ -97,7 +97,7 @@ Deletion is irreversible and immediately removes both the validation record and 
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (24-hex ObjectId, required)
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(24자리 16진수 ObjectId, 필수)
 
 </details>

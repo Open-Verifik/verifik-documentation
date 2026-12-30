@@ -1,67 +1,67 @@
 ---
 id: identity-verification
-title: "Identity Verification API Guide | Verify Identity with Government Data"
-sidebar_label: "Identity Verification"
-description: "Learn how to verify identities using Verifik's Identity Verification API. Validate government IDs, personal information and identity data through a single developer-friendly integration."
+title: "身份核验 API 指南 | 使用政府数据核验身份"
+sidebar_label: "身份核验"
+description: "了解如何使用 Verifik 的身份核验 API 核验身份。只需一次便于开发者使用的集成，即可验证政府证件、个人信息和身份数据。"
 slug: /identity/ekyc-identity-verification-guide
 ---
 
-# Identity Verification API Guide
+# 身份核验 API 指南
 
-**Fast, secure and automated verification**
+**快速、安全、自动化的核验**
 
-Properly verifying official documents is key to complying with KYC (Know your customer) / AML (anti-money laundering) regulations, preventing fraud, and building trust in digital transactions.
+正确核验官方证件，是遵守 KYC（Know your customer）/ AML（反洗钱）法规、防范欺诈以及在数字交易中建立信任的关键。
 
-With Verifik, you can validate official documents in seconds by cross-checking the information captured from the document against local and international government sources.
+借助 Verifik，您可以将从证件采集的信息与本地及国际政府来源交叉核对，数秒内验证官方证件。
 
-In the digital age, this data is essential for:
+在数字时代，这些数据对以下方面至关重要：
 
-- User authentication.
-- Digital onboarding.
-- Fraud prevention.
-- Regulatory compliance.
-- Electronic signatures and contracts.
-- Access to financial services, insurance, education, telecommunications, and more.
+- 用户身份认证。
+- 数字化开户。
+- 欺诈防范。
+- 法规合规。
+- 电子签名与合同。
+- 使用金融服务、保险、教育、电信等。
 
-## Types of official documents
+## 官方证件类型
 
-Each country has a set of official documents. Among the most common are:
+每个国家都有一套官方证件。最常见的包括：
 
-- **Identity document (national ID card):** primary identification in most Latin American and European countries, but less common where the legal system follows common law. It includes a photo, signature, unique number, personal data, and sometimes fingerprints.
-- **Passport:** international travel document issued by the competent authority of the country.
-- **Identity cards for minors:** official identification for people under legal age.
-- **Driver license:** in some countries, especially the United States and Canada, it is widely used as a primary identification document.
+- **身份证件（国民身份证）：** 在大多数拉丁美洲和欧洲国家是主要身份证明，但在普通法系国家较少见。证件包含照片、签名、唯一号码、个人数据，有时还包括指纹。
+- **护照：** 由所属国主管机关签发的国际旅行证件。
+- **未成年人身份证：** 未达法定成年年龄者的官方身份证明。
+- **驾照：** 在一些国家，尤其是美国和加拿大，驾照被广泛用作主要身份证件。
 
-## What is an identity document?
+## 什么是身份证件？
 
-An identity document is an official record issued by a governmental authority (Latin American or European) that uniquely identifies a person or citizen of that country. In most Ibero-American and European countries the national ID is mandatory and is the main mechanism for validating identity or confirming citizenship—whereas in jurisdictions rooted in Anglo-American legal traditions it tends to play a smaller everyday role.
+身份证件是由（拉丁美洲或欧洲的）政府机关签发的官方记录，用于唯一标识该国的个人或公民。在大多数伊比利亚美洲和欧洲国家，国民身份证是强制性的，也是验证身份或确认公民身份的主要手段；而在源自英美法律传统的司法辖区，其日常作用往往较小。
 
-The document typically includes information such as name, date of birth, identification number, photograph, and signature. Each country uses its own terminology; the following guide summarizes the usual identifiers.
+证件通常包含姓名、出生日期、身份号码、照片和签名等信息。各国使用各自的术语；以下指南汇总了常见的标识符。
 
-## Identity Document Guide
+## 身份证件指南
 
-Different countries use different citizen identification systems with their respective terms. Verifik unifies these under a single search parameter.
+不同国家使用不同的公民身份识别系统和相应术语。Verifik 将它们统一为单一的查询参数。
 
-**Identifiers by country:**
+**各国标识：**
 
-- [**CI** (Cédula de Identidad) or Identity Card:](https://verifik.co/en/identity-verification-latam/) Bolivia, Brazil, Chile, Costa Rica, Ecuador, Nicaragua, Uruguay, Venezuela.
-- [**DNI** (Documento Nacional de Identidad) or National Identity Document:](https://verifik.co/en/dni-verification-latin-america/) Argentina, Spain, Honduras, Peru.
-- [**CC** (Cédula de Ciudadanía) or Citizen Card:](https://verifik.co/en/identity-verification-colombia/) Colombia.
-- [**CURP** (Clave Única de Registro de Población) or Unique Population Registry Code:](https://verifik.co/en/identity-verification-curp-mexico/) Mexico.
-- [**DPI** (Documento Personal de Identificación) or Personal Identification Document:](https://verifik.co/en/identity-verification-dpi-guatemala/) Guatemala.
-- [**DUI** (Documento Único de Identidad) or Unique Identity Document:](https://verifik.co/en/identity-verification-dui-el-salvador/) El Salvador.
-- [**CIE** (Cédula de Identidad y Electoral) or Identity and Electoral Card:](https://verifik.co/en/identity-verification-cie-dominican-republic/) Dominican Republic.
-- [**CIC** (Cédula de Identidad Civil) or Civil Identity Card:](https://verifik.co/en/identity-verification-cic-paraguay/) Paraguay.
-- [**CID** (Cédula de Identidad Personal) or Personal ID Card:](https://verifik.co/en/identity-verification-cip-panama/) Panama.
-- **Carné de Identidad or Identity Card:** Cuba.
+- [**CI**（Cédula de Identidad）即身份证：](https://verifik.co/en/identity-verification-latam/)玻利维亚、巴西、智利、哥斯达黎加、厄瓜多尔、尼加拉瓜、乌拉圭、委内瑞拉。
+- [**DNI**（Documento Nacional de Identidad）即国民身份证件：](https://verifik.co/en/dni-verification-latin-america/)阿根廷、西班牙、洪都拉斯、秘鲁。
+- [**CC**（Cédula de Ciudadanía）即公民身份证：](https://verifik.co/en/identity-verification-colombia/)哥伦比亚。
+- [**CURP**（Clave Única de Registro de Población）即唯一人口登记代码：](https://verifik.co/en/identity-verification-curp-mexico/)墨西哥。
+- [**DPI**（Documento Personal de Identificación）即个人身份识别证件：](https://verifik.co/en/identity-verification-dpi-guatemala/)危地马拉。
+- [**DUI**（Documento Único de Identidad）即唯一身份证件：](https://verifik.co/en/identity-verification-dui-el-salvador/)萨尔瓦多。
+- [**CIE**（Cédula de Identidad y Electoral）即身份与选举证：](https://verifik.co/en/identity-verification-cie-dominican-republic/)多米尼加共和国。
+- [**CIC**（Cédula de Identidad Civil）即公民身份证：](https://verifik.co/en/identity-verification-cic-paraguay/)巴拉圭。
+- [**CID**（Cédula de Identidad Personal）即个人身份证：](https://verifik.co/en/identity-verification-cip-panama/)巴拿马。
+- **Carné de Identidad 即身份证：** 古巴。
 
-<img src="/img/regional-identity-document-guide.png" alt="Regional guide to identity document identifiers" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
+<img src="/img/regional-identity-document-guide.png" alt="身份证件标识符地区指南" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
 
-## Which identity documents can be validated with Verifik?
+## Verifik 可以验证哪些身份证件？
 
-Verifik supports official identity document verification for **20 countries**, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Honduras, Mexico, Panama, Paraguay, Peru, Spain, United States, Uruguay, and Venezuela.
+Verifik 支持 **20 个国家**的官方身份证件核验，包括阿根廷、玻利维亚、巴西、加拿大、智利、哥伦比亚、哥斯达黎加、多米尼加共和国、厄瓜多尔、萨尔瓦多、危地马拉、洪都拉斯、墨西哥、巴拿马、巴拉圭、秘鲁、西班牙、美国、乌拉圭和委内瑞拉。
 
-## How We Do It
+## 我们如何实现
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -147,7 +147,7 @@ Verifik supports official identity document verification for **20 countries**, i
   </div>
 </div>
 
-## Industries We Serve
+## 我们服务的行业
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -316,15 +316,15 @@ Verifik supports official identity document verification for **20 countries**, i
 
 ## 为您的企业带来的好处
 
-Proper document validation allows our clients to:
+妥善的证件验证让我们的客户能够：
 
-- Reduce onboarding fraud
-- Meet KYC and AML regulatory requirements
-- Automate processes and lower operating costs
-- Improve user registration time
-- Simple and secure API integration
-- Verification in seconds
+- 减少开户欺诈
+- 满足 KYC 和 AML 监管要求
+- 实现流程自动化并降低运营成本
+- 缩短用户注册时间
+- 简单安全的 API 集成
+- 数秒内完成核验
 
-## Ready to validate identity documents securely?
+## 准备好安全地验证身份证件了吗？
 
-👉 [**Request a personalized demo**](https://verifik.co/agendar-sesion/)
+👉 [**申请个性化演示**](https://verifik.co/agendar-sesion/)

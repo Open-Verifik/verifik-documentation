@@ -1,52 +1,52 @@
 ---
 id: the-app-login-object
-title: "The App Login Object"
+title: "App Login オブジェクト"
 sidebar_label: "アプリログインオブジェクト"
-description: "The App Login object represents user authentication sessions"
+description: "App Login オブジェクトはユーザー認証セッションを表します"
 slug: /resources/the-app-login-object
 ---
 
-### Overview
+### 概要
 
-The App Login object represents user authentication sessions in Verifik. It tracks login attempts and links them to specific validation methods (email, phone, or biometric).
+App Login オブジェクトは、Verifik におけるユーザー認証セッションを表します。ログイン試行を追跡し、特定の検証方法（メール、電話、生体認証）に紐づけます。
 
-### Attributes
+### 属性
 
 #### `client`
 **型:** string（参照 ID）  
 **必須:** はい
 
-Client ID associated with this login request.
+このログインリクエストに紐づくクライアント ID。
 
 #### `name`
 **型:** String  
 **必須:** いいえ
 
-Optional name for the login session.
+ログインセッションの名前（任意）。
 
 #### `status`
 **型:** String  
 **必須:** いいえ
 
-Status of the login request (e.g., pending, completed, failed).
+ログインリクエストのステータス（例: pending、completed、failed）。
 
 #### `project`
 **型:** string（参照 ID）  
 **必須:** はい
 
-Project ID linked to this login request.
+このログインリクエストに紐づくプロジェクト ID。
 
 #### `projectFlow`
 **型:** string（参照 ID）  
 **必須:** はい
 
-ProjectFlow ID that defines the flow configuration for this login.
+このログインのフロー設定を定義する ProjectFlow ID。
 
 #### `type`
 **型:** String  
 **必須:** はい
 
-Type of login being attempted. Must be one of:
+試行するログインの種類。次のいずれかを指定します。
 * `email`
 * `phone`
 * `faceLiveness`
@@ -55,31 +55,31 @@ Type of login being attempted. Must be one of:
 **型:** string（参照 ID）  
 **必須:** いいえ
 
-Reference to the EmailValidation object if an email-based login is used.
+メールによるログインの場合の、EmailValidation オブジェクトへの参照。
 
 #### `phoneValidation`
 **型:** string（参照 ID）  
 **必須:** いいえ
 
-Reference to the PhoneValidation object if a phone-based login is used.
+電話によるログインの場合の、PhoneValidation オブジェクトへの参照。
 
 #### `biometricValidation`
 **型:** string（参照 ID）  
 **必須:** いいえ
 
-Reference to the BiometricValidation object if a biometric login is used.
+生体認証によるログインの場合の、BiometricValidation オブジェクトへの参照。
 
 #### `face`
 **型:** string（参照 ID）  
 **必須:** いいえ
 
-Reference to the IdentityImage object, used for facial recognition or liveness checks.
+顔認証またはライブネスチェックに使用される IdentityImage オブジェクトへの参照。
 
 #### `accessControlLog`
 **型:** string（参照 ID）  
 **必須:** いいえ
 
-Reference to the AccessControlLog object, used to log access control actions related to this login.
+このログインに関連するアクセス制御の操作を記録する AccessControlLog オブジェクトへの参照。
 
 ### オブジェクトの例
 

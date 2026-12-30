@@ -1,8 +1,8 @@
 ---
 id: update-a-collection
-title: "Update a Collection"
+title: "コレクションを更新する"
 sidebar_label: "コレクションの更新"
-description: "Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection."
+description: "一意の ID を指定して既存の顔認識コレクションを更新します。名前、説明、プロジェクトを変更でき、任意でコレクションに属する人物を同期できます。"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
@@ -12,39 +12,39 @@ slug: /resources/update-a-collection
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Collection
+# コレクションを更新する
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections/{id}"
-	title="Update a Collection"
-	summary="Update a face recognition collection you own by its unique _id. Supports renaming, updating descriptions or project links, and reconciling collection membership via the optional people array."
+	title="コレクションを更新する"
+	summary="所有する顔認識コレクションを、一意の _id を指定して更新します。名前の変更、説明やプロジェクトとの紐付けの更新、任意の people 配列によるコレクションのメンバー調整に対応しています。"
 	badges={[
-		{ label: "Syncs with Face Engine", tone: "info" },
-		{ label: "Optional people reconciliation", tone: "warning" },
+		{ label: "顔エンジンと同期", tone: "info" },
+		{ label: "人物データの整合処理（任意）", tone: "warning" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection to update (`_id` in responses)." },
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "更新するコレクションの一意の識別子（レスポンスの `_id`）。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "Updated name", description: "Display name for the collection (required on every update request)." },
-		{ name: "description", type: "string", required: false, example: "Updated description", description: "Optional description." },
-		{ name: "project", type: "string", required: false, description: "Optional project ObjectId to associate with the collection." },
-		{ name: "people", type: "object[]", required: false, description: "Optional list of person objects with `_id` or `id`; when sent, collection membership is reconciled." },
+		{ name: "name", type: "string", required: true, example: "Updated name", description: "コレクションの表示名（すべての更新リクエストで必須）。" },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "説明（任意）。" },
+		{ name: "project", type: "string", required: false, description: "コレクションに関連付けるプロジェクトの ObjectId（任意）。" },
+		{ name: "people", type: "object[]", required: false, description: "`_id` または `id` を持つ人物オブジェクトのリスト（任意）。送信すると、コレクションのメンバーがこれに合わせて調整されます。" },
 	]}
 	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
-	sampleBody={{ name: "Updated name", description: "Updated description" }}
+	sampleBody={{ name: "Updated name", description: "更新後の説明" }}
 	responses={[
 		{
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Updated collection object.",
+			description: "更新されたコレクションオブジェクト。",
 			body: {
 				data: {
 					__v: 0,
@@ -67,9 +67,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- **`name`**: Required on every update request body.
-- **`people`**: When provided, the API reconciles collection membership against the listed person IDs.
-- **Face recognition sync**: The server also syncs collection metadata with Verifik's face recognition service when name or description change.
+- **`name`**: すべての更新リクエストの本文で必須です。
+- **`people`**: 指定すると、API は列挙された人物 ID に合わせてコレクションのメンバーを調整します。
+- **顔認識との同期**: 名前または説明が変更されると、サーバーはコレクションのメタデータを Verifik の顔認識サービスとも同期します。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -80,7 +80,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body: `name` (required), `description`, `project`, `people`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。本文: `name`（必須）、`description`、`project`、`people`。
 
 </details>

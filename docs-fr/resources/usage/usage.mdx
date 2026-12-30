@@ -1,6 +1,6 @@
 ---
 id: usage
-title: "Usage API"
+title: "API de consommation"
 sidebar_label: "API d'utilisation"
 description: "Request counts and cost for your account by day, month, endpoint, country, or cost center, plus monthly SmartCheck availability. Reading usage does not spend credits."
 keywords:
@@ -16,17 +16,17 @@ slug: /resources/usage
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Usage API
+# API de consommation
 
 The Usage API returns how many requests your account made, how many succeeded, and what they cost. You can group the totals by day, month, endpoint, country, or [cost center](/verifik-fr/resources/cost-centers), and download the same report as CSV. A second endpoint returns monthly SmartCheck availability against your target.
 
 To attach a cost center to those requests before you read the report, follow [Link cost centers to your consumption](/verifik-fr/resources/cost-centers#link-cost-centers-to-your-consumption).
 
 - Calls to these endpoints **do not spend credits**.
-- Each account can make **60 requests per minute** across both endpoints.
+- Chaque compte peut effectuer **60 requêtes par minute** sur l'ensemble des deux endpoints.
 - Dates are in **UTC**. A report covers at most **12 months**.
 
-## Get usage
+## Obtenir la consommation
 
 ### Endpoint
 
@@ -34,14 +34,14 @@ To attach a cost center to those requests before you read the report, follow [Li
 GET https://api.verifik.co/v2/usage
 ```
 
-### Headers
+### En-têtes
 
-| Nom          | Value              |
+| Nom          | Valeur              |
 | ------------- | ------------------ |
 | Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Autorisation | `Bearer <token>`   |
 
-### Parameters
+### Paramètres
 
 | Nom         | Type    | Requis | Description                                                                                                                               |
 | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +50,7 @@ GET https://api.verifik.co/v2/usage
 | `groupBy`    | string  | No       | `day`, `month`, `endpoint`, `country`, or `costCenter`. Leave it out to get paginated request rows instead of groups.                      |
 | `costCenter` | string  | No       | Cost center id, or `none` for requests without a cost center.                                                                             |
 | `status`     | string  | No       | `ok`, `failed`, or `timed-out`.                                                                                                           |
-| `page`       | number  | No       | Page number, starting at 1.                                                                                                               |
+| `page`       | number  | No       | Numéro de page, à partir de 1.                                                                                                               |
 | `limit`      | number  | No       | Items per page. Groups: default 100, up to 500. Request rows (no `groupBy`): default 50, up to 100.                                        |
 | `format`     | string  | No       | `json` (default) or `csv`. CSV responses are sent as a file attachment.                                                                   |
 
@@ -193,7 +193,7 @@ echo $response->getBody();
 
 When `source` is `credits`, request-level detail such as `failed` and `timedOut` may be zero, because the billing ledger only records charged calls.
 
-### CSV export
+### Export CSV
 
 Add `format=csv` to download the same groups as a file:
 
@@ -213,11 +213,11 @@ costCenter,costCenterCode,costCenterName,totalRequests,ok,failed,timedOut,costUS
 
 The last row holds requests without a cost center. Without `groupBy`, the CSV has one row per request with `createdAt`, `endpoint`, `code`, `status`, `statusCode`, `country`, `costCenter`, `cost`, and `duration`. Cells that start with `=`, `+`, `-`, or `@` are prefixed with `'` so spreadsheets don't run them as formulas.
 
-### Rate limit headers
+### En-têtes de limite de débit
 
 Every response from the Usage endpoints on this page (`/v2/usage…`) includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` (Unix seconds). A `429` from these endpoints also includes `Retry-After` in seconds. Other Verifik endpoints do not send these headers on every response.
 
-## Get monthly availability
+## Obtenir la disponibilité mensuelle
 
 ### Endpoint
 
@@ -227,7 +227,7 @@ GET https://api.verifik.co/v2/usage/availability
 
 Returns SmartCheck availability for your account for each calendar month (UTC), plus a per-service breakdown. The current month is marked `partial: true` and updates as the month goes on.
 
-### Parameters
+### Paramètres
 
 | Nom     | Type   | Requis | Description                                             |
 | -------- | ------ | -------- | ------------------------------------------------------- |

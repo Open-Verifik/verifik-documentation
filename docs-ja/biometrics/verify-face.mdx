@@ -1,8 +1,8 @@
 ---
 id: verify-face
-title: "Verify Face (1:1 vs enrolled person)"
+title: "顔の確認（登録済み人物との 1:1 照合）"
 sidebar_label: "顔の確認 (登録済みの人物と 1:1)"
-description: "Match probe face images against a specific enrolled person by ID"
+description: "プローブの顔画像を、ID で指定した登録済みの人物と照合します"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/verify
@@ -12,28 +12,28 @@ slug: /biometrics/verify-face
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Verify Face (1:1 vs enrolled person)
+# 顔の確認（登録済み人物との 1:1 照合）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/verify"
-	title="Verify Face (1:1 vs Enrolled Person)"
-	summary="Verify that one or more probe face images match a specific enrolled person by MongoDB _id, returning the enrolled profile and similarity score when min_score is met."
+	title="顔の確認（登録済み人物との 1:1 照合）"
+	summary="1 枚以上のプローブ顔画像が、MongoDB の _id で指定した登録済みの人物と一致するかを検証し、min_score を満たした場合に登録済みプロファイルと類似度スコアを返します。"
 	badges={[
-		{ label: "1:1 Against Enrolled Person ID", tone: "info" },
-		{ label: "Optional Collection Scope", tone: "success" },
+		{ label: "登録済み人物 ID との 1:1 照合", tone: "info" },
+		{ label: "コレクション範囲の指定（任意）", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "id", type: "string", required: true, example: "68defec6a9a7b4933d5652f3", description: "MongoDB `_id` of the enrolled person to verify against." },
-		{ name: "images", type: "string[]", required: true, description: "Raw base64 face images of the subject." },
-		{ name: "min_score", type: "number", required: true, example: 0.75, description: "Match threshold (`0.5`–`1.0`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "collection_id", type: "string", required: false, description: "Optional collection scope when the person belongs to multiple collections." },
+		{ name: "id", type: "string", required: true, example: "68defec6a9a7b4933d5652f3", description: "検証対象となる登録済み人物の MongoDB `_id`。" },
+		{ name: "images", type: "string[]", required: true, description: "対象者の生の base64 顔画像。" },
+		{ name: "min_score", type: "number", required: true, example: 0.75, description: "照合のしきい値（`0.5`–`1.0`）。" },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "エンジンモード（`FAST` または `ACCURATE`）。" },
+		{ name: "collection_id", type: "string", required: false, description: "人物が複数のコレクションに属する場合に指定する、任意のコレクション範囲。" },
 	]}
 	sampleBody={{
 		id: "68defec6a9a7b4933d5652f3",
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Verified enrolled person profile and similarity score.",
+			description: "検証された登録済み人物のプロファイルと類似度スコア。",
 			body: {
 				id: "9DVKW",
 				data: {
@@ -70,8 +70,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- Unlike [Face Search (1:N)](/verifik-ja/biometrics/search), use this when you already know which enrolled person `id` to test against.
-- For comparing two arbitrary image sets without an enrolled `id`, use [Face Comparison](/verifik-ja/biometrics/compare).
+- [顔検索（1:N）](/verifik-ja/biometrics/search)とは異なり、照合する登録済み人物の `id` がすでにわかっている場合に使用します。
+- 登録済みの `id` なしで任意の 2 つの画像セットを比較するには、[顔比較](/verifik-ja/biometrics/compare)を使用してください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -82,7 +82,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/verify
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `id`, `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Optional: `collection_id`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `id`、`images`、`min_score`（`0.5`～`1.0`）、`search_mode`。任意: `collection_id`。
 
 </details>

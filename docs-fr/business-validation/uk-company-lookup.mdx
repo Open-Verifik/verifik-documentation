@@ -1,8 +1,8 @@
 ---
 id: business-validation-uk-company-lookup
-title: "United Kingdom — Company Lookup"
+title: "Royaume-Uni — Recherche d'entreprises"
 sidebar_label: "🇬🇧 Royaume-Uni — Recherche d'entreprise"
-description: "Lookup and verify British corporations, directors, status, LEI, and public notices through the official corporate registry."
+description: "Recherchez et vérifiez des sociétés britanniques, leurs dirigeants, leur statut, leur LEI et leurs avis publics via le registre officiel des entreprises."
 hide_table_of_contents: true
 keywords:
   - v2/gb/company
@@ -18,14 +18,14 @@ slug: /business-validation/uk-company-lookup
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# United Kingdom — Company Lookup
+# Royaume-Uni — Recherche d'entreprises
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/gb/company"
-	title="United Kingdom — Company Lookup"
-	summary="Query the official corporate registry of the United Kingdom by company registration number or registered corporate name."
+	title="Royaume-Uni — Recherche d'entreprises"
+	summary="Interrogez le registre officiel des entreprises du Royaume-Uni par numéro d'immatriculation ou dénomination sociale."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Jeton d'authentification JWT du client"
 		}
 	]}
 	queryParams={[
@@ -51,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "companyNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "8-character alphanumeric UK company registration number (e.g., 00048839, SC123456, NI123456). Required if companyName is omitted.",
+			"description": "Numéro d'immatriculation britannique alphanumérique à 8 caractères (par ex. 00048839, SC123456, NI123456). Requis si companyName est omis.",
 			"example": "00048839"
 		},
 		{
 			"name": "companyName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Registered corporate name (e.g., BARCLAYS PLC). Required if companyNumber is omitted."
+			"description": "Dénomination sociale enregistrée (par ex. BARCLAYS PLC). Requise si companyNumber est omis."
 		}
 	]}
 	sampleQuery={{"companyNumber":"00048839"}}
@@ -125,32 +125,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **United Kingdom Company Lookup API** verifies businesses incorporated in England, Wales, Scotland, and Northern Ireland through the official corporate registry of Great Britain.
+L'**API de recherche d'entreprises au Royaume-Uni** vérifie les entreprises constituées en Angleterre, au pays de Galles, en Écosse et en Irlande du Nord via le registre officiel des entreprises de Grande-Bretagne.
 
-Retrieve real-time legal status, 8-character company numbers, Legal Entity Identifiers (LEI), corporate creation dates, registered office addresses, and official regulatory filings to automate KYB verification and vendor screening.
+Obtenez en temps réel le statut juridique, le numéro d'entreprise à 8 caractères, le Legal Entity Identifier (LEI), la date de création, l'adresse du siège et les dépôts réglementaires officiels, pour automatiser la vérification KYB et le contrôle des fournisseurs.
 
 ---
 
-## API Reference
+## Référence de l'API
 
 ### Remarques
 
-- **Company Number Normalization:** Standard English company numbers are 8 digits long with leading zeroes preserved (e.g., `00048839`). Scottish corporations begin with `SC`, Northern Irish companies with `NI`, and Limited Liability Partnerships with `OC`.
-- **Global LEI Integration:** When available, the response cross-references the 20-character ISO 17442 Legal Entity Identifier (`lei`) associated with the entity for financial reporting compliance under MiFID II and EMIR.
-- **Corporate Filings:** The `publicNotices` list includes the latest confirmation statements, account filings, and status changes recorded by the official corporate registry.
+- **Normalisation du numéro d'entreprise :** les numéros anglais standard comportent 8 chiffres, zéros initiaux compris (par ex. `00048839`). Les numéros des sociétés écossaises commencent par `SC`, ceux des sociétés nord-irlandaises par `NI` et ceux des Limited Liability Partnerships par `OC`.
+- **Intégration du LEI mondial :** lorsqu'il est disponible, la réponse indique le Legal Entity Identifier ISO 17442 à 20 caractères (`lei`) associé à l'entité, pour la conformité des déclarations financières au titre de MiFID II et d'EMIR.
+- **Dépôts d'entreprise :** la liste `publicNotices` comprend les dernières déclarations de confirmation, les dépôts de comptes et les changements de statut inscrits au registre officiel des entreprises.
 
 ---
 
-## Sandbox Probes
+## Tests en sandbox
 
 Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque scénario de réponse sans consommer de crédits de production :
 
-| Scenario | Paramètres à envoyer | Statut HTTP et résultat attendus |
+| Scénario | Paramètres à envoyer | Statut HTTP et résultat attendus |
 | :--- | :--- | :--- |
-| **Active UK PLC (by Company Number)** | `companyNumber: "00048839"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `lei: "213800LBQA1Y9L22JB70"`, `status: "ACTIVE"`, London address & statutory notices |
-| **Active UK PLC (by Name)** | `companyName: "BARCLAYS PLC"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `companyNumber: "00048839"` |
+| **PLC britannique active (par numéro d'entreprise)** | `companyNumber: "00048839"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `lei: "213800LBQA1Y9L22JB70"`, `status: "ACTIVE"`, adresse à Londres et avis légaux |
+| **PLC britannique active (par nom)** | `companyName: "BARCLAYS PLC"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `companyNumber: "00048839"` |
 | **Introuvable** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Paramètres manquants** | Omit both `companyNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **Paramètres manquants** | Omettre à la fois `companyNumber` et `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -161,6 +161,6 @@ Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque sc
 GET https://api.verifik.co/v2/gb/company
 ```
 
-- Query params: `companyNumber`, `companyName`
+- Paramètres de requête : `companyNumber`, `companyName`
 
 </details>

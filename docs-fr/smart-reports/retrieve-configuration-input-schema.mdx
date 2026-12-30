@@ -150,7 +150,7 @@ Résolvez le contrat d'entrée exact d'une `BatchConfiguration` enregistrée ava
 
 Le résolveur ignore automatiquement les étapes désactivées, les options `dependencyGroup` inactives, les indicateurs internes ainsi que les champs déjà fournis via `parameterDefaults` ou le chaînage d'étapes `visitaFlow` (`{{results.N.field}}`), tout en remappant les noms de colonnes selon `inputFieldMapping`. Cette route est enregistrée avant `/{id}` afin que `/input-schema` soit résolu directement, et elle est également disponible en tant qu'outil MCP `smart_report_get_input_schema`.
 
-### Notes
+### Remarques
 
 - L'inspection du schéma d'entrée n'exécute aucune consultation et ne consomme pas de crédits.
 - Si `preferredReportTemplate` n'est pas défini sur la configuration, le serveur se replie sur le dernier `SmartReportTemplate` actif lié à `{id}` (ou `null` s'il n'en existe aucun).
@@ -177,6 +177,6 @@ Le résolveur ignore automatiquement les étapes désactivées, les options `dep
 GET https://api.verifik.co/v2/batch-configurations/{id}/input-schema
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

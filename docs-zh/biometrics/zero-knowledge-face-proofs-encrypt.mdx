@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-encrypt
-title: "Encrypt HumanID"
+title: "加密 HumanID"
 sidebar_label: "加密 HumanID"
-description: "Create a HumanID (verifiable credential) by encrypting metadata and storing it in IPFS"
+description: "通过加密元数据并存储到 IPFS 来创建 HumanID（可验证凭证）"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/encrypt
@@ -13,36 +13,36 @@ slug: /biometrics/humanID-encrypt
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Encrypt HumanID
+# 加密 HumanID
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/encrypt"
-	title="Encrypt HumanID (Zero-Knowledge Face Proof)"
-	summary="Create a Zero-Knowledge HumanID verifiable credential by encrypting private metadata directly to the owner's face without storing any biometric template on disk. Optionally pins the encrypted proof to IPFS."
+	title="加密 HumanID（零知识人脸证明）"
+	summary="将私有元数据直接加密绑定到所有者的人脸，创建零知识 HumanID 可验证凭证，磁盘上不存储任何生物特征模板。可选择将加密证明固定（pin）到 IPFS。"
 	badges={[
-		{ label: "Zero Biometric Template Storage", tone: "success" },
-		{ label: "Optional IPFS Pinning", tone: "info" },
-		{ label: "Powered by zelf.world ZK encryption", tone: "neutral" },
+		{ label: "不存储生物特征模板", tone: "success" },
+		{ label: "可选的 IPFS 固定", tone: "info" },
+		{ label: "由 zelf.world 的 ZK 加密技术提供支持", tone: "neutral" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "具有 `humanAuthn:execute` 权限的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "publicData", type: "object", required: true, description: "Public key-value map (string values only) stored alongside the HumanID." },
-		{ name: "metadata", type: "object", required: true, description: "Private key-value map (string values only) encrypted into the HumanID." },
-		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image of the owner." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "Unique alphanumeric identifier (no spaces or special characters)." },
-		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "Require a live face when decrypting this HumanID later." },
-		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Require a live face check during HumanID creation." },
-		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Liveness anti-spoof strictness. Defaults to `HARDENED` when `requireLiveness` is `true`." },
-		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "Optional password layer for additional security." },
-		{ name: "referenceFaceBase64", type: "string", required: false, description: "Optional reference face image." },
-		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key." },
-		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "none"], description: "Store in IPFS (`ipfs`) or return without Verifik persistence (`none`)." },
+		{ name: "publicData", type: "object", required: true, description: "与 HumanID 一起存储的公开键值映射（仅限字符串值）。" },
+		{ name: "metadata", type: "object", required: true, description: "加密到 HumanID 中的私有键值映射（仅限字符串值）。" },
+		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "所有者的 Base64 编码人脸图像。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "采集所用操作系统（`DESKTOP`、`ANDROID`、`IOS`）。" },
+		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "唯一的字母数字标识符（不含空格或特殊字符）。" },
+		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "要求日后解密此 HumanID 时必须为真人人脸。" },
+		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "要求创建 HumanID 时进行真人人脸检查。" },
+		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "活体检测防伪的严格程度。当 `requireLiveness` 为 `true` 时，默认为 `HARDENED`。" },
+		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "用于增强安全性的可选密码层。" },
+		{ name: "referenceFaceBase64", type: "string", required: false, description: "可选的参考人脸图像。" },
+		{ name: "verifierKey", type: "string", required: false, description: "可选的验证方密钥。" },
+		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "none"], description: "存储到 IPFS（`ipfs`），或直接返回而不在 Verifik 保存（`none`）。" },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",
@@ -66,7 +66,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Encrypted HumanID token, IPFS pinning metadata, and credit usage record.",
+			description: "加密的 HumanID 令牌、IPFS 固定元数据以及额度使用记录。",
 			body: {
 				data: {
 					humanID: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4LkYwr2BfVwko8OvAqFCavD2S5o62IsxIH8...",
@@ -89,10 +89,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- HumanAuthn uses encryption from [zelf.world](https://zelf.world). The Verifik product field is `humanID`.
-- The `humanID` token contains encrypted private `metadata` accessible only to the face owner.
-- `identifier` must be alphanumeric only; `publicData` and `metadata` accept string key-value pairs only.
-- Use `tolerance` (not `livenessLevel`, which is ignored by this proxy).
+- HumanAuthn 使用 [zelf.world](https://zelf.world) 的加密技术。Verifik 的产品字段为 `humanID`。
+- `humanID` 令牌包含加密的私有 `metadata`，仅人脸所有者可访问。
+- `identifier` 只能包含字母和数字；`publicData` 和 `metadata` 仅接受字符串键值对。
+- 请使用 `tolerance`（而非 `livenessLevel`，此代理会忽略该参数）。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -103,7 +103,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/human-id/encrypt
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `publicData`, `metadata`, `faceBase64`, `os`, `identifier`, `requireLiveness`. Optional: `livenessDetectionPriorCreation`, `tolerance`, `password`, `referenceFaceBase64`, `verifierKey`, `storageProvider`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`publicData`、`metadata`、`faceBase64`、`os`、`identifier`、`requireLiveness`。可选：`livenessDetectionPriorCreation`、`tolerance`、`password`、`referenceFaceBase64`、`verifierKey`、`storageProvider`。
 
 </details>

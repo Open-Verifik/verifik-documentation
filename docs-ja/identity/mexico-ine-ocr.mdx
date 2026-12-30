@@ -142,16 +142,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 識別子で選挙ステータスを検証するには **[メキシコ — INE 検証](/verifik-ja/identity/mexico-ine)**（`v2/mx/ine`）を使用してください。CURP は **[メキシコ市民（CURP）](/verifik-ja/identity/mexico)**（`v2/mx/curp`）を使用してください。
 
-## API reference
+## API リファレンス
 
-### Notes
+### 備考
 
 - `front` is required; `back` is optional but recommended for CIC, OCR, citizen identifier, and MRZ fields.
 - Images may be public URLs or base64 (with or without `data:` prefix). Supported formats: JPG, JPEG, PNG, GIF, PDF.
-- Identifiers sent to the INE nominal list validation use these formats: `cic` and `citizen_identifier` are 9 digits, `ocr` is 13 digits, `elector_key` is 18 alphanumeric uppercase characters, and `emission_number` is 1–2 digits. Invalid formats are rejected before any charge.
-- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
-- Billed as **`mexico_api_ine_ocr`** once for the combined Verifik OCR and INE nominal list validation, and only on a successful **200** (including a negative electoral verdict). **4xx** and **5xx** responses are not charged.
-- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
+- INE 選挙人名簿の検証に送信する識別子の形式は次のとおりです。`cic` と `citizen_identifier` は 9 桁、`ocr` は 13 桁、`elector_key` は大文字英数字 18 文字、`emission_number` は 1～2 桁です。無効な形式は課金前に拒否されます。
+- INE 選挙人名簿の検証には 50 秒ほどかかることがあります。クライアントのリクエストタイムアウトは 60 秒以上に設定してください。
+- Verifik の OCR と INE 選挙人名簿の検証を合わせて **`mexico_api_ine_ocr`** として 1 回だけ課金され、成功した **200** の場合のみ対象です（選挙人判定が否定的な場合も含みます）。**4xx** と **5xx** のレスポンスは課金されません。
+- 照会が時間内に完了しない場合やサービスが一時的に利用できない場合、API は再試行可能な **409** とメッセージ `Endpoint timed out, try again later.` を返します。後で再試行しても安全で、二重に課金されることはありません。
 - Sandbox: any valid `front` string returns a fixture; a `front` value containing `404` returns **404**.
 - Related: [Mexico — INE Validation](/verifik-ja/identity/mexico-ine), [Mexican Citizen (CURP)](/verifik-ja/identity/mexico).
 
@@ -164,6 +164,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/mx/ine/ocr
 ```
 
-- Body params: `front`, `back`
+- 本文パラメータ: `front`、`back`
 
 </details>

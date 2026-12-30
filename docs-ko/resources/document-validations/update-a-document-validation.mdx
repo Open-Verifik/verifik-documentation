@@ -1,8 +1,8 @@
 ---
 id: update-a-document-validation
-title: "Update a Document Validation"
+title: "문서 검증 업데이트"
 sidebar_label: "문서 검증 업데이트"
-description: "Update an existing document validation record via PUT /v2/document-validations/{id}."
+description: "PUT /v2/document-validations/{id}로 기존 문서 검증 레코드를 업데이트합니다."
 hide_table_of_contents: true
 keywords:
   - PUT /v2/document-validations/{id}
@@ -12,29 +12,29 @@ slug: /resources/update-a-document-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Document Validation
+# 문서 검증 업데이트
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}"
-	title="Update a Document Validation"
-	summary="Update an existing Document Validation record by its _id. Note: generic updates currently return method_not_set; use dedicated action endpoints such as PUT /v2/document-validations/{id}/validate (Name Validation) for supported state transitions."
+	title="문서 검증 업데이트"
+	summary="_id로 기존 문서 검증 레코드를 업데이트합니다. 참고: 현재 일반 업데이트는 method_not_set을 반환합니다. 지원되는 상태 전환에는 PUT /v2/document-validations/{id}/validate(이름 검증) 같은 전용 작업 엔드포인트를 사용하세요."
 	badges={[
-		{ label: "See PUT .../validate for Name Validation", tone: "warning" },
-		{ label: "Tenant-scoped", tone: "info" },
+		{ label: "이름 검증은 PUT .../validate 참조", tone: "warning" },
+		{ label: "테넌트 범위", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "문서 검증의 고유 ObjectId입니다." },
 	]}
 	bodyParams={[
-		{ name: "status", type: "string", required: false, description: "Target validation status." },
-		{ name: "documentData", type: "object", required: false, description: "Document data payload." },
-		{ name: "riskScore", type: "number", required: false, description: "Risk assessment score." },
+		{ name: "status", type: "string", required: false, description: "목표 검증 상태입니다." },
+		{ name: "documentData", type: "object", required: false, description: "문서 데이터 페이로드입니다." },
+		{ name: "riskScore", type: "number", required: false, description: "위험 평가 점수." },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	sampleBody={{ status: "ACTIVE" }}
@@ -43,16 +43,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 405,
 			id: "405-not-set",
 			label: "405 Not Implemented",
-			description: "Generic Document Validation update returns method_not_set.",
+			description: "일반 문서 검증 업데이트는 method_not_set을 반환합니다.",
 			body: { error: "Method not allowed", message: "method_not_set" },
 		},
 	]}
 />
 
-:::warning Current Update Behavior
-Generic updates on `PUT /v2/document-validations/{id}` currently return `method_not_set`. Use dedicated action endpoints instead:
-- [Create a Name Validation](/verifik-ko/resources/create-a-name-validation) (`PUT /v2/document-validations/{id}/validate`)
-- [Create a Document Validation](/verifik-ko/resources/create-a-document-validation) (`POST /v2/document-validations`)
+:::warning 현재 업데이트 동작
+`PUT /v2/document-validations/{id}`에 대한 일반 업데이트는 현재 `method_not_set`을 반환합니다. 대신 전용 작업 엔드포인트를 사용하세요:
+- [이름 검증 생성](/verifik-ko/resources/create-a-name-validation)(`PUT /v2/document-validations/{id}/validate`)
+- [문서 검증 생성](/verifik-ko/resources/create-a-document-validation)(`POST /v2/document-validations`)
 :::
 
 <details>
@@ -64,7 +64,7 @@ Generic updates on `PUT /v2/document-validations/{id}` currently return `method_
 PUT https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Note: returns `method_not_set`; use `PUT /v2/document-validations/{id}/validate` for name validation.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 참고: `method_not_set`을 반환합니다. 이름 검증에는 `PUT /v2/document-validations/{id}/validate`를 사용하세요.
 
 </details>

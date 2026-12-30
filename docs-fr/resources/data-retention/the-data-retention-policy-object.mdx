@@ -1,56 +1,56 @@
 ---
 id: the-data-retention-policy-object
-title: "The Data Retention Policy Object"
+title: "L'objet Data Retention Policy"
 sidebar_label: "L'objet Politique de conservation"
-description: "The Data Retention Policy object defines storage duration, modes, and purge behavior across media types."
+description: "L'objet Data Retention Policy définit la durée de stockage, les modes et le comportement de purge selon les types de médias."
 slug: /resources/data-retention/the-data-retention-policy-object
 ---
 
-### Overview
+### Présentation
 
-The Data Retention Policy object represents storage rules applied to your account, projects, or individual project flows. It governs whether KYC images and personal data are kept indefinitely, stored for a specific duration, or deleted immediately upon verification.
+L'objet Data Retention Policy représente les règles de stockage appliquées à votre compte, à vos projets ou à des flux de projet précis. Il détermine si les images KYC et les données personnelles sont conservées indéfiniment, stockées pendant une durée définie ou supprimées dès la vérification effectuée.
 
-### Attributes
+### Attributs
 
 #### `mode`
 **Type :** String  
-**Values:** `"store"` | `"ephemeral"` | `"none"`  
-**Default:** `"store"`
+**Valeurs :** `"store"` | `"ephemeral"` | `"none"`  
+**Par défaut :** `"store"`
 
-The primary storage mode for the entity. When specified at the top level, it acts as the default mode for all sub-types.
+Mode de stockage principal de l'entité. Défini au niveau supérieur, il sert de mode par défaut pour tous les sous-types.
 
 #### `types`
 **Type :** Object  
 **Requis :** Oui
 
-Per-media granular retention rules. Contains the following sub-objects:
+Règles de conservation détaillées par type de média. Contient les sous-objets suivants :
 
-- **`types.documentImages`**: Front and back document photos.
-- **`types.faceImages`**: Facial photos and selfies captured during biometric validation.
-- **`types.ocrExtraction`**: Text data extracted from the document.
-- **`types.documentLiveness`**: Document tilt and liveness check photos.
+- **`types.documentImages`** : photos du recto et du verso du document.
+- **`types.faceImages`** : photos du visage et selfies pris lors de la validation biométrique.
+- **`types.ocrExtraction`** : données textuelles extraites du document.
+- **`types.documentLiveness`** : photos d'inclinaison du document et de contrôle de vivacité.
 
-Each sub-object contains:
+Chaque sous-objet contient :
 * `mode` (String): `"store"` | `"ephemeral"` | `"none"`
-* `retentionHours` (Number | null): How many hours to keep stored media. `null` or omitted means keep indefinitely until manually erased.
+* `retentionHours` (Number ou null) : nombre d'heures de conservation des médias stockés. `null` ou absent signifie une conservation illimitée, jusqu'à un effacement manuel.
 
 #### `webhookHoldHours`
 **Type :** Number  
-**Default:** `24`  
-**Minimum:** `24`  
-**Maximum:** `72`
+**Par défaut :** `24`  
+**Minimum :** `24`  
+**Maximum :** `72`
 
-Safety window in hours during which data in `ephemeral` or `none` mode is held to guarantee that webhook notifications and retries succeed before data is deleted.
+Délai de sécurité, en heures, pendant lequel les données en mode `ephemeral` ou `none` sont conservées afin de garantir la réussite des notifications webhook et de leurs nouvelles tentatives avant la suppression.
 
 #### `allowManualDelete`
 **Type :** Boolean  
-**Default:** `true`
+**Par défaut :** `true`
 
-Whether administrators and authorized API clients may call manual erasure endpoints on individual records.
+Indique si les administrateurs et les clients API autorisés peuvent appeler les endpoints d'effacement manuel sur des enregistrements individuels.
 
 ---
 
-### Example Policy Object
+### Exemple d'objet de politique
 
 ```json
 {

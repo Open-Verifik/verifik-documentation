@@ -1,6 +1,6 @@
 ---
 id: liveness
-title: "Liveness Detection"
+title: "活体检测"
 sidebar_label: "活体检测"
 description: "检测人脸是真人还是来自静态图片/视频"
 hide_table_of_contents: true
@@ -22,18 +22,18 @@ slug: /biometrics/liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Liveness Detection
+# 活体检测
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/liveness"
-	title="Face Liveness Detection"
-	summary="Detects whether a submitted face image comes from a live person or a spoof (printed photo, screen replay, video replay, or 3D mask). Returns a single-image liveness score and a pass/fail outcome based on liveness_min_score."
+	title="人脸活体检测"
+	summary="检测提交的人脸图像是来自真人还是伪造（打印照片、屏幕翻拍、视频重放或 3D 面具）。返回单张图像的活体分数，以及基于 liveness_min_score 的通过/不通过结果。"
 	badges={[
-		{ label: "iBeta Level 2 Certified", tone: "success" },
-		{ label: "ISO 30107 Level 1 & 2 PAD", tone: "info" },
-		{ label: "Single-image passive check", tone: "neutral" },
+		{ label: "通过 iBeta 二级认证", tone: "success" },
+		{ label: "ISO 30107 一级和二级 PAD", tone: "info" },
+		{ label: "单张图像被动检测", tone: "neutral" },
 	]}
 	headers={[
 		{
@@ -56,7 +56,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: true,
 			enum: ["DESKTOP", "IOS", "ANDROID"],
 			example: "DESKTOP",
-			description: "Origin of capture. Suggested values: `DESKTOP`, `IOS`, `ANDROID`.",
+			description: "采集来源。建议值：`DESKTOP`、`IOS`、`ANDROID`。",
 		},
 		{
 			name: "image",
@@ -70,7 +70,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "collection_id",
 			type: "string",
 			required: false,
-			description: "Optional collection ID (validated for the authenticated client) to associate with the liveness attempt.",
+			description: "与本次活体检测关联的可选集合 ID（会针对已认证的客户进行校验）。",
 		},
 		{
 			name: "liveness_min_score",
@@ -78,7 +78,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: 0.6,
 			example: 0.6,
-			description: "Threshold for pass/fail. Pass is determined by `liveness_score > min_score`.",
+			description: "通过/不通过的阈值。是否通过由 `liveness_score > min_score` 决定。",
 		},
 	]}
 	sampleBody={{
@@ -91,7 +91,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Live face detected with score above liveness_min_score.",
+			description: "检测到真人人脸，且分数高于 liveness_min_score。",
 			body: {
 				id: "JQ4RM",
 				data: {
@@ -109,7 +109,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 401,
 			id: "401-unauthorized",
 			label: "401 Unauthorized",
-			description: "Missing or invalid Authorization Bearer token.",
+			description: "Authorization Bearer 令牌缺失或无效。",
 			body: {
 				message: "Authentication required",
 				code: "UNAUTHORIZED",
@@ -119,7 +119,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403-forbidden",
 			label: "403 Forbidden",
-			description: "Expired Bearer token.",
+			description: "Bearer 令牌已过期。",
 			body: {
 				message: "token_expired",
 				code: "FORBIDDEN",
@@ -129,7 +129,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-missing",
 			label: "409 MissingParameter",
-			description: "Required parameter omitted from request body.",
+			description: "请求体中缺少必填参数。",
 			body: {
 				message: '"os" is required',
 				code: "MissingParameter",
@@ -139,7 +139,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 500,
 			id: "500-error",
 			label: "500 Error",
-			description: "Unexpected server error.",
+			description: "意外的服务器错误。",
 			body: {
 				message: "internal_error",
 				code: "ERROR",
@@ -147,33 +147,33 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"Frame must contain a single fully visible face >= 224x224px, >= 25px border padding, >= 80px inter-pupillary distance, and <= ±30° pitch/yaw.",
-		"Pass/fail is determined by liveness_score > min_score (default 0.6).",
-		"For score-only liveness, see POST /v2/face-recognition/liveness-score; for ID card anti-spoofing, see POST /v2/document-liveness.",
+		"画面中必须只有一张完整可见的人脸，人脸 >= 224x224px，边缘留白 >= 25px，瞳距 >= 80px，俯仰/偏航角 <= ±30°。",
+		"通过/不通过由 liveness_score > min_score 决定（默认 0.6）。",
+		"如仅需活体分数，请参阅 POST /v2/face-recognition/liveness-score；如需身份证件防伪，请参阅 POST /v2/document-liveness。",
 	]}
 />
 
-For the score-focused endpoint, see [`POST /v2/face-recognition/liveness-score`](/verifik-zh/biometrics/liveness-score).
+如需以分数为主的接口，请参阅 [`POST /v2/face-recognition/liveness-score`](/verifik-zh/biometrics/liveness-score)。
 
-:::tip Looking for ID card anti-spoofing?
-This endpoint verifies **face liveness** (live person vs. selfie spoof). To verify that an **identity document image** is a genuine physical card—not a screen replay, printed copy, swapped portrait, or digital edit—see [Document Liveness](/verifik-zh/resources/document-liveness).
+:::tip 在寻找身份证件防伪功能？
+此接口用于验证**人脸活体**（真人还是伪造自拍）。如需验证**身份证件图像**是真实的实体证件，而非屏幕翻拍、打印副本、替换人像或数字编辑，请参阅[证件活体检测](/verifik-zh/resources/document-liveness)。
 :::
 
-## Presentation attack detection (PAD)
+## 呈现攻击检测（PAD）
 
-Verifik’s face liveness uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.
+Verifik 的人脸活体检测采用我们具备呈现攻击检测（PAD）能力的生物识别技术，已通过 **iBeta Level 2 认证**，并符合 **ISO 30107 Level 1 和 Level 2**。它旨在通过单张图像的活体检查，识别**打印照片、视频重放和 3D 面具**等常见伪造手段。
 
-## Image requirements
+## 图像要求
 
-Liveness rejects unusable frames before scoring them, so capture quality drives your pass rate. The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of padding from the image borders, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw. Sunglasses and fish-eye lenses are not supported.
+活体检测会在评分之前拒绝不可用的画面，因此采集质量决定通过率。画面中必须只有一张完整可见的人脸，人脸框至少为 `224x224` 像素，距图像边缘至少留白 25 像素，瞳距至少 80 像素，俯仰或偏航角不超过 ±30 度。不支持太阳镜和鱼眼镜头。
 
-See [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the guidance to show users for each one.
+完整规则、拒绝原因代码以及针对每个代码应向用户显示的指引，请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
 ## 说明
 
-- Ensure `Authorization: Bearer <token>` is present; otherwise you will receive `401`/`403`.
+- 请确保包含 `Authorization: Bearer <token>`；否则您将收到 `401`/`403`。
 - `image` 可以是 base64 或 `https` URL。如果是 URL，服务会在内部获取并转换。
-- Pass/fail is determined by `liveness_score > min_score` (default `min_score` is `0.6`, configurable via `liveness_min_score`).
+- 通过/不通过由 `liveness_score > min_score` 决定（`min_score` 默认为 `0.6`，可通过 `liveness_min_score` 配置）。
 - 可选的 `collection_id` 会针对已认证客户端进行验证。
 
 <details>
@@ -185,8 +185,8 @@ See [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements) fo
 POST https://api.verifik.co/v2/face-recognition/liveness
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required params: `os` (`DESKTOP` | `IOS` | `ANDROID`), `image` (base64 or https URL).
-- Optional params: `collection_id` (string), `liveness_min_score` (number, default `0.6`).
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填参数：`os`（`DESKTOP` | `IOS` | `ANDROID`）、`image`（base64 或 https URL）。
+- 可选参数：`collection_id`（string）、`liveness_min_score`（number，默认 `0.6`）。
 
 </details>

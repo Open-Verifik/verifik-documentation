@@ -18,32 +18,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/{id}"
-	title="Update a Biometric Validation"
-	summary="Update mutable fields on an existing Biometric Validation record — including status, type, redirectUrl, webhookUrl, assignedCollection, livenessScore, or failure metadata. At least one field must be provided in the JSON body."
+	title="更新生物识别验证"
+	summary="更新现有生物识别验证记录的可变字段，包括 status、type、redirectUrl、webhookUrl、assignedCollection、livenessScore 或失败元数据。JSON 请求体中必须至少提供一个字段。"
 	badges={[
-		{ label: "Tenant-scoped update", tone: "info" },
-		{ label: "Requires >= 1 body field", tone: "warning" },
+		{ label: "租户级别更新", tone: "info" },
+		{ label: "需要 >= 1 个请求体字段", tone: "warning" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT with `smartEnrollBiometrics:update` or `smartEnrollRecords:update` permission." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "具有 `smartEnrollBiometrics:update` 或 `smartEnrollRecords:update` 权限的客户端 JWT。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "24-character hexadecimal ObjectId of the Biometric Validation to update." },
+		{ name: "id", type: "string", required: true, example: "674de8df21c72be3cc42b8a7", description: "要更新的生物识别验证的 24 位十六进制 ObjectId。" },
 	]}
 	bodyParams={[
-		{ name: "status", type: "string", required: false, enum: ["failed", "validated", "sent", "new", "expired"], example: "validated", description: "Updated validation lifecycle status." },
-		{ name: "type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "Validation flow category." },
-		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/onboarding/done", description: "Updated redirect destination URL." },
-		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/biometric", description: "Updated webhook callback URL." },
-		{ name: "url", type: "string", required: false, description: "Stored face image URL reference." },
-		{ name: "requires2FA", type: "boolean", required: false, description: "Toggle two-factor authentication requirement." },
-		{ name: "assignedCollection", type: "string", required: false, description: "Collection ObjectId assigned to this biometric record." },
-		{ name: "collectionCode", type: "string", required: false, description: "Collection code string." },
-		{ name: "livenessScore", type: "number", required: false, description: "Numeric liveness score." },
-		{ name: "failedReason", type: "string", required: false, description: "Human-readable failure explanation when `status` is `failed`." },
-		{ name: "location", type: "string", required: false, description: "Optional geographic location string." },
-		{ name: "response", type: "object", required: false, description: "Optional raw provider response payload object." },
+		{ name: "status", type: "string", required: false, enum: ["failed", "validated", "sent", "new", "expired"], example: "validated", description: "更新后的验证生命周期状态。" },
+		{ name: "type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], description: "验证流程类别。" },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/onboarding/done", description: "更新后的重定向目标 URL。" },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/biometric", description: "更新后的 Webhook 回调 URL。" },
+		{ name: "url", type: "string", required: false, description: "已存储人脸图像的 URL 引用。" },
+		{ name: "requires2FA", type: "boolean", required: false, description: "切换是否要求双因素认证。" },
+		{ name: "assignedCollection", type: "string", required: false, description: "分配给此生物识别记录的集合 ObjectId。" },
+		{ name: "collectionCode", type: "string", required: false, description: "集合代码字符串。" },
+		{ name: "livenessScore", type: "number", required: false, description: "数值型活体检测分数。" },
+		{ name: "failedReason", type: "string", required: false, description: "当 `status` 为 `failed` 时，便于阅读的失败说明。" },
+		{ name: "location", type: "string", required: false, description: "可选的地理位置字符串。" },
+		{ name: "response", type: "object", required: false, description: "提供商原始响应载荷对象（可选）。" },
 	]}
 	sampleParams={{ id: "674de8df21c72be3cc42b8a7" }}
 	sampleBody={{
@@ -56,7 +56,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Updated Biometric Validation record.",
+			description: "更新后的生物识别验证记录。",
 			body: {
 				data: {
 					_id: "674de8df21c72be3cc42b8a7",
@@ -75,21 +75,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-empty",
 			label: "409 MissingParameter",
-			description: "Empty body or invalid enum value.",
+			description: "请求体为空或枚举值无效。",
 			body: { code: "MissingParameter", message: "No parameters provided to update" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Biometric Validation not found for this client.",
+			description: "未找到此客户端的生物识别验证。",
 			body: { code: "NotFound", message: "biometric_validation_not_found" },
 		},
 	]}
 />
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>纯文本 Markdown 参考</summary>
 
 ### Endpoint
 
@@ -97,8 +97,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
 - 路径参数：`id`（必填）。
-- Body params (at least one): `status` (`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.
+- 请求体参数（至少一个）：`status`（`failed` | `validated` | `sent` | `new` | `expired`）、`type`、`redirectUrl`、`webhookUrl`、`url`、`requires2FA`、`assignedCollection`、`collectionCode`、`livenessScore`、`failedReason`、`location`、`response`。
 
 </details>

@@ -14,13 +14,13 @@ import ThemeToggle from '@site/src/components/ThemeToggle';
 
 The **SmartEnroll API** provides programmatic access to all SmartEnroll functionality, allowing you to build custom KYC and onboarding flows that integrate seamlessly with your existing systems. This solution is perfect for businesses that need more control over the user experience or want to integrate onboarding into their existing applications.
 
-## Overview
+## 概述
 
 The SmartEnroll API enables you to create and manage KYC (Know Your Customer) projects programmatically, offering the same powerful verification capabilities as the SmartEnroll interface but with complete API control. Version 3 introduces a streamlined, step-by-step configuration process that makes it easier to build custom onboarding flows while maintaining flexibility and control.
 
 Whether you're onboarding individuals (personal KYC) or businesses (business KYB), the SmartEnroll API provides a structured approach to collecting user information, verifying documents, performing biometric checks, and integrating with your existing systems.
 
-## Key Features
+## 主要功能
 
 <div className="features-grid">
   <div className="feature-card">
@@ -87,9 +87,9 @@ Whether you're onboarding individuals (personal KYC) or businesses (business KYB
 
 ---
 
-## Getting Started
+## 快速入门
 
-### Authentication
+### 身份认证
 
 All API requests require a valid JWT token. Include the token in the Authorization header:
 
@@ -97,11 +97,11 @@ All API requests require a valid JWT token. Include the token in the Authorizati
 Authorization: Bearer <your_jwt_token>
 ```
 
-### Base URL
+### 基础 URL
 
--   **Production & Sandbox Mode**: `https://api.verifik.co`
+-   **生产环境与沙盒模式**：`https://api.verifik.co`
 
-:::tip Sandbox Mode
+:::tip 沙盒模式
 There is no separate staging or sandbox host. All SmartEnroll API calls target `https://api.verifik.co`—toggle **Sandbox Mode** on your account in Smart-Agent to test without spending credits. See [MAU Metering & Sandbox Mode](/verifik-zh/access/usage-mau-and-sandbox).
 :::
 
@@ -118,26 +118,26 @@ query={{
 }}
 />
 
-### API Resources
+### API 资源
 
 The SmartEnroll API provides two main resources:
 
-#### Projects
+#### 项目
 
 Manage your KYC projects with complete control over configuration, branding, and verification settings.
 
 -   **[List Projects](/verifik-zh/resources/projects/list-all-projects)** - Retrieve all projects
 -   **[Get Project](/verifik-zh/resources/projects/retrieve-a-project)** - Get project details
--   **[Create Project](/verifik-zh/resources/projects/projects-create)** - Create new projects
+-   **[创建项目](/verifik-zh/resources/projects/projects-create)** - 创建新项目
 -   **[Update Project](/verifik-zh/resources/projects/update-a-project)** - Update project configuration
--   **[Delete Project](/verifik-zh/resources/projects/projects-delete)** - Remove projects
+-   **[删除项目](/verifik-zh/resources/projects/projects-delete)** - 移除项目
 
-#### Project Flows
+#### 项目流程
 
 Configure verification flows and manage project-specific settings.
 
 -   **[Update Project Flow](../resources/project-flows/project-flows-update)** - Update verification flow settings
--   **[Delete Project Flow](../resources/project-flows/project-flows-delete)** - Remove project flows
+-   **[删除项目流程](../resources/project-flows/project-flows-delete)** - 移除项目流程
 
 ---
 
@@ -170,13 +170,13 @@ All API responses follow a consistent format:
 
 ---
 
-## Rate Limits
+## 速率限制
 
--   **Project Operations**: 100 requests per minute per user
--   **Project Flow Operations**: 50 requests per minute per user
+-   **项目操作**：每用户每分钟 100 次请求
+-   **项目流程操作**：每用户每分钟 50 次请求
 -   **Document Verification**: 20 requests per minute per user
 -   **Biometric Verification**: 10 requests per minute per user
--   **Background Checks**: 5 requests per minute per user
+-   **背景调查**：每用户每分钟 5 次请求
 
 ---
 
@@ -184,7 +184,7 @@ All API responses follow a consistent format:
 
 SmartEnroll Version 3 provides a structured, 6-step workflow for creating personal KYC (Know Your Customer) projects. Each step builds upon the previous one, allowing you to configure your onboarding flow progressively.
 
-### Understanding Project Targets
+### 了解项目目标对象
 
 Before you begin, it's important to understand the two types of projects:
 
@@ -195,11 +195,11 @@ This guide focuses on **Personal KYC projects**.
 
 ---
 
-## Step 1: Basic Setup
+## 步骤 1：基本设置
 
 The first step establishes the foundation of your KYC project. This includes basic project information, compliance details, and data protection settings required by privacy regulations.
 
-### What You'll Configure
+### 您将配置的内容
 
 -   **Project Name** - A descriptive name for your KYC project
 -   **Allowed Countries** - Countries where users can complete onboarding. Use specific country names or `"All"` to allow every country. This allow-list is separate from document acceptance (Step 3).
@@ -236,11 +236,11 @@ The `dataProtection` field is required for compliance with privacy regulations l
 
 ---
 
-## Step 2: Sign-Up Form
+## 步骤 2：注册表单
 
 Configure what information to collect from users when they begin the onboarding process. This step determines the initial data collection before document verification.
 
-### What You'll Configure
+### 您将配置的内容
 
 -   **Full Name Collection** - Whether to collect user's full name (required)
 -   **Name Format** - Collect name as one field or separate first/last name fields
@@ -292,7 +292,7 @@ Choose based on your regional requirements and user experience preferences.
 
 Configure how users will verify their identity documents. This step is crucial for KYC compliance and identity verification.
 
-### What You'll Configure
+### 您将配置的内容
 
 -   **Document Step Requirement** - Whether document verification is mandatory, optional, or skipped
 -   **Attempt Limit** - Maximum number of upload attempts (1-5)
@@ -304,9 +304,9 @@ Configure how users will verify their identity documents. This step is crucial f
 
 For personal KYC, you can configure these document types:
 
--   **government_id** - Government-issued identification cards
--   **passport** - International passports
--   **license** - Driver's licenses
+-   **government_id** - 政府签发的身份证件
+-   **passport** - 国际护照
+-   **license** - 驾驶证
 
 ### Example: Configure Document Verification
 
@@ -364,7 +364,7 @@ body={{
 Each country must have at least one active document configuration when the document step is not skipped. Configure document types based on what's commonly used in each country. `"All"` in `allowedCountries` does **not** auto-create `documentTypes` rows—add one country block at a time.
 :::
 
-:::info Empty catalog vs incomplete configuration
+:::info 目录为空与配置不完整的区别
 An empty catalog message means there are no approved prompt templates for that **country + category** (including global `World` templates). For example, **United States** often has no `government_id` templates but many state driver licenses under `license`. Incomplete configuration errors mean a country row has an empty `country` value or an active category with no valid templates—pick a country on every row and leave empty categories inactive.
 :::
 
@@ -372,7 +372,7 @@ An empty catalog message means there are no approved prompt templates for that *
 Set `defaultLanguage` on the project (for example `"es"`) so new enrollees and OTP emails use that locale when `language` is omitted. When creating an app registration or email validation via API, you can still pass `language: "es"` explicitly. The hosted SmartEnroll SDK uses project default language, then sends the enrollee’s active UI language on OTP requests. Customizing Spanish copy in the email template editor only stores overrides.
 :::
 
-### Step Requirements
+### 步骤要求
 
 -   **mandatory** - Users must complete document verification to proceed
 -   **optional** - Users can choose to skip document verification
@@ -380,11 +380,11 @@ Set `defaultLanguage` on the project (for example `"es"`) so new enrollees and O
 
 ---
 
-## Step 4: Liveness Detection
+## 步骤 4：活体检测
 
 Configure biometric verification to ensure users are physically present during onboarding. This step uses facial recognition and liveness detection to prevent fraud.
 
-### What You'll Configure
+### 您将配置的内容
 
 -   **Liveness Step Requirement** - Whether biometric verification is mandatory, optional, or skipped
 -   **Attempt Limit** - Maximum number of liveness verification attempts (1-5)
@@ -416,7 +416,7 @@ body={{
   }}
 />
 
-:::tip Liveness Scores
+:::tip 活体检测分数
 
 -   **minScore (0.65 recommended)** - Lower scores work with low-quality cameras but may increase false positives
 -   **searchMinScore (0.80 recommended)** - Higher scores provide better face-to-document matching but require better image quality
@@ -424,18 +424,18 @@ body={{
 Start with recommended values and adjust based on your security requirements and user experience feedback.
 :::
 
-### Search Modes
+### 搜索模式
 
 -   **FAST** - Optimized for speed, suitable for most use cases
 -   **ACCURATE** - Slower but more precise, recommended for high-security applications
 
 ---
 
-## Step 5: Integrations
+## 步骤 5：集成
 
 Connect your KYC project to external systems, configure webhooks for real-time notifications, and set up post-onboarding redirects.
 
-### What You'll Configure
+### 您将配置的内容
 
 -   **Redirect URL** - Where to send users after completing onboarding (required)
 -   **Webhook** - Endpoint to receive real-time onboarding events
@@ -466,32 +466,32 @@ body={{
   }}
 />
 
-:::info Blacklist Integration
+:::info 黑名单集成
 The blacklist feature allows you to connect an external database. Users found in this database will be prevented from completing onboarding. Set `source` to "API" or "CSV" and configure the appropriate connection details.
 :::
 
-### Integration Sources
+### 集成来源
 
--   **NONE** - No external integration
+-   **NONE** - 无外部集成
 -   **API** - Connect to a RESTful API endpoint
 -   **CSV** - Upload a CSV file (coming soon)
 
-### Integration Strategies
+### 集成策略
 
 -   **none** - Allow all users to enroll
 -   **blacklist** - Prevent users found in external database from enrolling
 
 ---
 
-## Step 6: User Interface Customization
+## 步骤 6：用户界面自定义
 
 Customize the visual appearance of your onboarding flow to match your brand identity. This step is optional but recommended for a seamless user experience.
 
-### What You'll Configure
+### 您将配置的内容
 
 -   **Logo** - Your company logo (displayed at the top)
--   **Background Color** - Main background color
--   **Button Color** - Primary button color
+-   **背景颜色** - 主背景颜色
+-   **按钮颜色** - 主要按钮颜色
 -   **Button Text Color** - Text color for buttons
 -   **Title Color** - Color for headings and titles
 -   **Text Color** - Color for body text
@@ -518,7 +518,7 @@ body={{
   }}
 />
 
-:::tip Color Guidelines
+:::tip 配色指南
 
 -   Use high contrast between text and backgrounds for accessibility
 -   Test your color scheme on both desktop and mobile devices
@@ -622,7 +622,7 @@ body={{
 
 ---
 
-## Project Lifecycle Management
+## 项目生命周期管理
 
 ### Activating Your Project
 
@@ -646,22 +646,22 @@ body={{
 -   **active** - Project is live and accepting user enrollments
 -   **paused** - Project is temporarily disabled, no new enrollments accepted
 
-:::warning Before Activating
+:::warning 激活之前
 Ensure all required steps are properly configured and tested before setting status to "active". Users will not be able to complete onboarding if required steps are missing or misconfigured.
 :::
 
 ---
 
-## Integration Patterns
+## 集成模式
 
-### Progressive Configuration
+### 渐进式配置
 
 Build your project step-by-step, matching the SmartEnroll interface workflow:
 
 1. **Create** the project with basic information
-2. **Configure** sign-up form fields
+2. **配置**注册表单字段
 3. **Set up** document verification
-4. **Enable** liveness detection
+4. **启用**活体检测
 5. **Connect** integrations and webhooks
 6. **Customize** branding and appearance
 7. **Activate** the project
@@ -672,28 +672,28 @@ This approach provides better error handling and validation at each step.
 
 Create a complete project in one API call if you have all configuration details prepared. This is ideal for:
 
--   Automated project creation
--   Template-based deployments
+-   自动创建项目
+-   基于模板的部署
 -   Migration from other systems
 
-:::tip Best Practice
+:::tip 最佳实践
 Use the progressive approach when building projects manually or through a user interface. Use the single-request approach for automation and templates.
 :::
 
 ---
 
-## Support
+## 支持
 
-For technical support and API documentation assistance:
+如需技术支持和 API 文档方面的帮助：
 
--   **Documentation**: Visit our [developer portal](https://docs.verifik.co)
--   **Support**: Contact our support team
+-   **文档**：访问我们的[开发者门户](https://docs.verifik.co)
+-   **支持**：联系我们的支持团队
 -   **Status**: Check our [API status page](https://ai.verifik.co/smart-monitor/status-check)
 
-:::tip Getting Help
+:::tip 获取帮助
 When contacting support, include your project ID, API endpoint, and request/response details for faster assistance.
 :::
 
-:::warning Important
+:::warning 重要
 Always test your integration thoroughly in the development environment before deploying to production.
 :::

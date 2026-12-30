@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-document-liveness
-title: "Retrieve a Document Liveness Validation"
+title: "获取证件活体检测验证"
 sidebar_label: "获取证件活体检测"
-description: "Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs."
+description: "通过 ID 获取单条已存储的证件活体检测验证，限定在租户范围内，并提供限时预签名图像 URL。"
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness/{id}
@@ -12,21 +12,21 @@ slug: /resources/retrieve-a-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Document Liveness Validation
+# 获取证件活体检测验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Retrieve a Document Liveness Validation"
-	summary="Retrieves a single stored Document Liveness validation owned by your authenticated client (or active onboarding AppRegistration). If created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL."
+	title="获取证件活体检测验证"
+	summary="获取您已认证客户端（或活动的 onboarding AppRegistration）所拥有的单条已存储证件活体检测验证。如果创建时使用了 saveImage: true 且图像根据您的数据保留策略仍被保留，imageUrl 会自动以限时预签名 URL 的形式返回。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Tenant-scoped isolation", tone: "info" },
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "租户级别隔离", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT or onboarding flow token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "客户端 JWT 或 onboarding 流程令牌。" },
 	]}
 	pathParams={[
 		{
@@ -34,7 +34,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: true,
 			example: "69001b0d3440483cbaae2d68",
-			description: "24-character hexadecimal MongoDB ObjectId of the Document Liveness record. Malformed IDs return `400:invalid_id`.",
+			description: "证件活体检测记录的 24 位十六进制 MongoDB ObjectId。格式错误的 ID 会返回 `400:invalid_id`。",
 		},
 	]}
 	queryParams={[
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string[]",
 			required: false,
 			enum: ["client", "appRegistration"],
-			description: "Optional related objects to expand (`client`, `appRegistration`).",
+			description: "要展开的关联对象（可选：`client`、`appRegistration`）。",
 		},
 	]}
 	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Stored Document Liveness validation with presigned imageUrl when retained.",
+			description: "已存储的证件活体检测验证；如图像仍被保留，则附预签名 imageUrl。",
 			body: {
 				data: {
 					_id: "69001b0d3440483cbaae2d68",
@@ -87,21 +87,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 400,
 			id: "400-invalid",
 			label: "400 Invalid ID",
-			description: "Malformed ObjectId parameter.",
+			description: "ObjectId 参数格式错误。",
 			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
 			status: 404,
 			id: "404-not-found",
 			label: "404 Not Found",
-			description: "Record not found or belongs to another tenant.",
+			description: "未找到记录，或记录属于其他租户。",
 			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
 		},
 	]}
 />
 
-:::info Tenant isolation
-Requests are strictly scoped to the authenticated client (or flow `appRegistration`). Querying a record ID belonging to another tenant returns `404 Not Found`.
+:::info 租户隔离
+请求严格限定于已认证客户端（或流程的 `appRegistration`）。查询属于其他租户的记录 ID 会返回 `404 Not Found`。
 :::
 
 <details>
@@ -113,8 +113,8 @@ Requests are strictly scoped to the authenticated client (or flow `appRegistrati
 GET https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (24-hex ObjectId, required)
-- Query params: `populates[]` (`client`, `appRegistration`)
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（24 位十六进制 ObjectId，必填）
+- 查询参数：`populates[]`（`client`、`appRegistration`）
 
 </details>

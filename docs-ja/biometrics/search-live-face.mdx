@@ -1,8 +1,8 @@
 ---
 id: search-live-face
-title: "Face Search 1:N (Live)"
+title: "顔検索 1:N（ライブ）"
 sidebar_label: "顔検索 1:N (ライブ)"
-description: "1:N search with liveness on probe image"
+description: "プローブ画像のライブネスを伴う 1:N 検索"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-live-face
@@ -12,27 +12,27 @@ slug: /biometrics/search-live-face
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Live)
+# 顔検索 1:N（ライブ）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-live-face"
-	title="Face Search 1:N (Live)"
-	summary="Runs passive face liveness verification on a single probe capture and, if liveness_min_score is met, executes a 1:N similarity search across your enrolled collection."
+	title="顔検索 1:N（ライブ）"
+	summary="1 件のプローブキャプチャに対してパッシブな顔ライブネス検証を行い、liveness_min_score を満たした場合に、登録済みコレクション全体で 1:N の類似度検索を実行します。"
 	badges={[
-		{ label: "Liveness + 1:N Search", tone: "info" },
-		{ label: "iBeta Level 2 PAD", tone: "success" },
+		{ label: "ライブネス + 1:N 検索", tone: "info" },
+		{ label: "iBeta レベル 2 PAD", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "image", type: "string", required: true, example: "<base64>", description: "Single base64 face image string." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Capture origin (`ANDROID`, `IOS`, or `DESKTOP`)." },
-		{ name: "liveness_min_score", type: "number", required: true, example: 0.6, description: "Passive liveness threshold (`0.5`–`1.0`)." },
-		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Face match threshold (`0.5`–`1.0`)." },
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "1 枚の顔画像の base64 文字列。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "キャプチャ元（`ANDROID`、`IOS`、`DESKTOP`）。" },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.6, description: "パッシブライブネスのしきい値（`0.5`–`1.0`）。" },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "顔照合のしきい値（`0.5`–`1.0`）。" },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "検索エンジンのモード（`FAST` または `ACCURATE`）。" },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "検索範囲を絞り込むためのコレクション UUID `code`（任意）。" },
 	]}
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Liveness score and ranked matching persons.",
+			description: "ライブネススコアと、一致した人物の順位付きリスト。",
 			body: {
 				id: "SLF01",
 				data: {
@@ -63,9 +63,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Image requirements
+## 画像の要件
 
-Stricter liveness capture rules apply (`>= 224x224` face box, `>= 25px` border padding, `>= 80px` inter-pupillary distance, `<= ±30°` pitch/yaw). See [Face Image Requirements](/verifik-ja/biometrics/face-image-requirements).
+ライブネスにはより厳しい撮影条件が適用されます（顔枠 `>= 224x224`、余白 `>= 25px`、瞳孔間距離 `>= 80px`、ピッチ/ヨー `<= ±30°`）。[顔画像の要件](/verifik-ja/biometrics/face-image-requirements)をご覧ください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -76,7 +76,7 @@ Stricter liveness capture rules apply (`>= 224x224` face box, `>= 25px` border p
 POST https://api.verifik.co/v2/face-recognition/search-live-face
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `image`, `os`, `liveness_min_score`, `min_score`, `search_mode`. Optional: `collection_id`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `image`、`os`、`liveness_min_score`、`min_score`、`search_mode`。任意: `collection_id`。
 
 </details>

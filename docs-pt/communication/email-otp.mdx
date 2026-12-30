@@ -169,8 +169,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
-| Registro na fonte | the example body | 200 quando o código é enviado. |
-| Valor obrigatório ausente | Omit `project` | 409 MissingParameter. |
+| Registro na fonte | o corpo de exemplo | 200 quando o código é enviado. |
+| Valor obrigatório ausente | Omita `project` | 409 MissingParameter. |
 | Valor desconhecido | `email: "not-an-email"` | 409 se o formato do e-mail for inválido. |
 
 401 quando o token Bearer está ausente ou é rejeitado.
@@ -184,6 +184,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/communication/email
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`
+- Parâmetros do corpo: `project`, `validationMethod`, `email`, `type`
 
 </details>

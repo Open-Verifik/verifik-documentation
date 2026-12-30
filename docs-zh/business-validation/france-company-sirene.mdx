@@ -1,8 +1,8 @@
 ---
 id: business-validation-france-company-sirene
-title: "France — SIRENE Company Registry"
+title: "法国 — SIRENE 企业登记册"
 sidebar_label: "🇫🇷 法国 — SIRENE 企业登记"
-description: "Verify French legal entities and establishments using official SIRENE registry data via SIREN, SIRET, or corporate legal name."
+description: "使用 SIREN、SIRET 或公司法定名称，通过官方 SIRENE 登记数据核验法国法律实体和营业机构。"
 hide_table_of_contents: true
 keywords:
   - v2/fr/company
@@ -18,14 +18,14 @@ slug: /business-validation/france-company-sirene
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# France — SIRENE Company Registry
+# 法国 — SIRENE 企业登记册
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/fr/company"
-	title="France — SIRENE Company Registry"
-	summary="Query the official French corporate registry using a SIREN identifier, SIRET branch number, or legal entity name."
+	title="法国 — SIRENE 企业登记册"
+	summary="使用 SIREN 标识、SIRET 分支机构编号或法律实体名称查询法国官方企业登记。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "客户端 JWT 身份认证令牌"
 		}
 	]}
 	queryParams={[
@@ -51,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "9-digit legal entity SIREN or 14-digit establishment SIRET (e.g., 775670417). Required if companyName is omitted.",
+			"description": "9 位法律实体 SIREN 或 14 位营业机构 SIRET（例如 775670417）。省略 companyName 时必填。",
 			"example": "775670417"
 		},
 		{
 			"name": "companyName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Official legal entity or registered trade name (e.g., LVMH). Required if documentNumber is omitted."
+			"description": "官方法律实体名称或已注册商号（例如 LVMH）。省略 documentNumber 时必填。"
 		}
 	]}
 	sampleQuery={{"documentNumber":"775670417"}}
@@ -131,32 +131,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **France Company Verification API** connects to the official corporate registry of France (the SIRENE directory) to authenticate companies, subsidiaries, and physical establishments operating under French jurisdiction.
+**法国公司核验 API** 连接法国官方企业登记（SIRENE 名录），核实在法国司法管辖下运营的公司、子公司和实体营业机构。
 
-Verify legal entity status, 9-digit SIREN codes, 14-digit SIRET identifiers, European VAT numbers, corporate governance officers, and annual financial filings to power automated KYB and supplier due diligence workflows.
+核验法律实体状态、9 位 SIREN 代码、14 位 SIRET 标识、欧洲增值税号、公司治理高管和年度财务申报，为自动化 KYB 和供应商尽职调查流程提供支持。
 
 ---
 
-## API Reference
+## API 参考
 
 ### 说明
 
-- **SIREN vs SIRET:** A **SIREN** is a unique 9-digit identifier assigned to the overarching legal entity. A **SIRET** is 14 digits consisting of the 9-digit SIREN plus a 5-digit NIC (*Numéro Interne de Classement*) representing an individual branch or facility.
-- **Intra-Community VAT Calculation:** In France, the European VAT identification number is derived directly from the SIREN code via modulo 97 arithmetic: `FR + [12 + 3 * (SIREN % 97)] % 97 + SIREN`.
-- **Corporate Governance:** The `officers` array includes legal representatives, managing directors (*Directeurs Généraux*), and board members reported in the official corporate registry.
+- **SIREN 与 SIRET：** **SIREN** 是分配给整个法律实体的唯一 9 位标识。**SIRET** 共 14 位，由 9 位 SIREN 加上代表单个分支机构或设施的 5 位 NIC（*Numéro Interne de Classement*）组成。
+- **欧盟内部增值税号计算：** 在法国，欧洲增值税识别号由 SIREN 代码经模 97 运算直接得出：`FR + [12 + 3 * (SIREN % 97)] % 97 + SIREN`。
+- **公司治理：** `officers` 数组包括官方企业登记中申报的法定代表人、总经理（*Directeurs Généraux*）和董事会成员。
 
 ---
 
-## Sandbox Probes
+## 沙盒测试
 
 在沙盒模式下使用以下测试参数，可模拟每种响应场景，且不消耗生产额度：
 
-| Scenario | 需传入的参数 | 预期的 HTTP 状态与结果 |
+| 场景 | 需传入的参数 | 预期的 HTTP 状态与结果 |
 | :--- | :--- | :--- |
-| **Active French Corporation (by SIREN)** | `documentNumber: "775670417"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `siret: "77567041700051"`, `vatNumber: "FR81775670417"`, officers & financials |
-| **Active French Corporation (by Name)** | `companyName: "LVMH"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `status: "ACTIVE"` |
+| **存续的法国公司（按 SIREN）** | `documentNumber: "775670417"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`、`siret: "77567041700051"`、`vatNumber: "FR81775670417"`，高管与财务数据 |
+| **存续的法国公司（按名称）** | `companyName: "LVMH"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `status: "ACTIVE"` |
 | **未找到** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **缺少参数** | Omit both `documentNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **缺少参数** | 同时省略 `documentNumber` 和 `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -167,6 +167,6 @@ Verify legal entity status, 9-digit SIREN codes, 14-digit SIRET identifiers, Eur
 GET https://api.verifik.co/v2/fr/company
 ```
 
-- Query params: `documentNumber`, `companyName`
+- 查询参数：`documentNumber`、`companyName`
 
 </details>

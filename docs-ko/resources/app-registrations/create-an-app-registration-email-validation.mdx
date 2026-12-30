@@ -1,8 +1,8 @@
 ---
 id: create-an-app-registration-email-validation
-title: "Create an App Registration Email Validation"
+title: "앱 등록 이메일 검증 생성"
 sidebar_label: "앱 등록 이메일 인증 생성"
-description: "Create an email validation for an app registration to verify user email addresses"
+description: "앱 등록용 이메일 검증을 생성하여 사용자의 이메일 주소를 확인합니다"
 hide_table_of_contents: true
 keywords:
   - v2/email-validations/app-registration
@@ -22,14 +22,14 @@ slug: /resources/app-registrations/create-an-app-registration-email-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Registration Email Validation
+# 앱 등록 이메일 검증 생성
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations/app-registration"
-	title="Create an App Registration Email Validation"
-	summary="This endpoint creates an email validation process specifically for users who are in the middle of an app registration flow. It automatically links the email validation to the user's app registration and handles credit charging for your SmartEnroll plan. A successful response (200) indicates that Verifik has sent an email with an OTP th…"
+	title="앱 등록 이메일 검증 생성"
+	summary="이 엔드포인트는 앱 등록 플로우를 진행 중인 사용자를 위한 이메일 검증 절차를 생성합니다. 이메일 검증을 사용자의 앱 등록에 자동으로 연결하고 SmartEnroll 요금제의 크레딧 차감을 처리합니다. 성공 응답(200)은 Verifik이 OTP가 포함된 이메일을 보냈음을 나타냅니다…"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,28 +49,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "project",
 			"type": "string",
 			"required": true,
-			"description": "The project ID where this email validation will be performed. This is the _id generated when creating a project",
+			"description": "이 이메일 검증을 수행할 프로젝트 ID. 프로젝트를 생성할 때 만들어진 _id입니다",
 			"example": "6266193db77ccc8111730c90"
 		},
 		{
 			"name": "validationMethod",
 			"type": "string",
 			"required": true,
-			"description": "Defines how the email will be validated. Must be either manual or verificationCode",
+			"description": "이메일 검증 방식을 정의합니다. manual 또는 verificationCode여야 합니다",
 			"example": "verificationCode"
 		},
 		{
 			"name": "email",
 			"type": "string",
 			"required": true,
-			"description": "The email address that will be validated. This field is required and will be automatically converted to lowercase and whitespace removed",
+			"description": "검증할 이메일 주소. 이 필드는 필수이며 자동으로 소문자로 변환되고 공백이 제거됩니다",
 			"example": "user@example.com"
 		},
 		{
 			"name": "type",
 			"type": "string",
 			"required": true,
-			"description": "The type of process this email validation is for. Must be one of: validation, login, onboarding, or oneTimeLink",
+			"description": "이 이메일 검증이 사용될 절차의 유형. validation, login, onboarding, oneTimeLink 중 하나여야 합니다",
 			"enum": [
 				"validation",
 				"login",
@@ -83,39 +83,39 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "expiresAt",
 			"type": "string",
 			"required": false,
-			"description": "Optional timestamp when the OTP code expires. If not provided, a default expiration time will be set. Format: ISO 8601 (e.g., 2024-12-31T23:59:59.000Z)",
+			"description": "OTP 코드가 만료되는 선택적 타임스탬프. 제공하지 않으면 기본 만료 시간이 설정됩니다. 형식: ISO 8601(예: 2024-12-31T23:59:59.000Z)",
 			"default": "expiration"
 		},
 		{
 			"name": "redirectUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional URL where users will be redirected after completing the email validation process"
+			"description": "이메일 검증을 완료한 후 사용자가 리디렉션될 선택적 URL"
 		},
 		{
 			"name": "webhookUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional external webhook URL for receiving real-time notifications about validation status changes"
+			"description": "검증 상태 변경에 대한 실시간 알림을 받을 선택적 외부 웹훅 URL"
 		},
 		{
 			"name": "requires2FA",
 			"type": "boolean",
 			"required": false,
-			"description": "Optional boolean indicating whether two-factor authentication is required. Defaults to false",
+			"description": "2단계 인증 필요 여부를 나타내는 선택적 불리언. 기본값은 false입니다",
 			"default": "s"
 		},
 		{
 			"name": "ipAddress",
 			"type": "string",
 			"required": false,
-			"description": "Optional IP address of the user requesting the email validation"
+			"description": "이메일 검증을 요청하는 사용자의 선택적 IP 주소"
 		},
 		{
 			"name": "language",
 			"type": "string",
 			"required": false,
-			"description": "OTP email locale for this send (for example en, es). Source of truth for which language the OTP email uses. Defaults to en if omitted. Not controlled by which language tab was last edited in the project-flow email template editor.",
+			"description": "이번에 전송할 OTP 이메일의 로캘(예: en, es). OTP 이메일의 언어는 이 값으로 결정됩니다. 생략하면 기본값은 en입니다. 프로젝트 플로우 이메일 템플릿 편집기에서 마지막으로 편집한 언어 탭의 영향을 받지 않습니다.",
 			"default": "s"
 		}
 	]}
@@ -211,34 +211,34 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when creating `App Registration Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/verifik-ko/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Email Validations`를 생성할 때 사용할 JWT 토큰은 `App Registration` 생성 시 제공됩니다. 이 요청을 인증하려면 [앱 등록](/verifik-ko/resources/app-registrations/create-an-app-registration)을 생성할 때 반환된 토큰을 사용해야 합니다.
 :::
 
-#### Validation Method Values
+#### 검증 방법 값
 
-| Value | 설명 |
+| 값 | 설명 |
 | --- | --- |
-| `verificationCode` | Send OTP code via email for user verification |
-| `manual` | Manual verification process without OTP |
+| `verificationCode` | 사용자 확인을 위해 이메일로 OTP 코드 전송 |
+| `manual` | OTP 없는 수동 확인 절차 |
 
 #### 유형 값
 
-| Value | 설명 |
+| 값 | 설명 |
 | --- | --- |
-| `onboarding` | User registration process (recommended for app registrations) |
-| `validation` | General email validation process |
-| `login` | User authentication process |
-| `oneTimeLink` | One-time link validation |
+| `onboarding` | 사용자 등록 절차(앱 등록에 권장) |
+| `validation` | 일반 이메일 검증 절차 |
+| `login` | 사용자 인증 절차 |
+| `oneTimeLink` | 일회용 링크 검증 |
 
 ### 참고
 
-- **App Registration Linking**: This endpoint automatically links the email validation to the user's app registration using the `appRegistrationId` from the authentication token.
-- **Credit Charging**: Each email validation request consumes credits from your SmartEnroll plan (handled automatically).
-- **Enhanced Email Data**: The system automatically populates additional email data including the user's first name from their information validation if available.
-- **Auth Link Generation**: For onboarding flows, the system generates a secure JWT token and auth link for seamless user experience.
-- **Duplicate Prevention**: If an active email validation already exists for the same email, project flow, and type, the system will resend the existing OTP instead of creating a new one.
-- **Security Features**: The system validates email security policies and identity verification requirements based on your project flow configuration.
-- **Email Format**: The email address is automatically converted to lowercase and whitespace is removed.
+- **앱 등록 연결**: 이 엔드포인트는 인증 토큰의 `appRegistrationId`를 사용하여 이메일 검증을 사용자의 앱 등록에 자동으로 연결합니다.
+- **크레딧 차감**: 이메일 검증 요청마다 SmartEnroll 요금제의 크레딧이 소모됩니다(자동 처리).
+- **향상된 이메일 데이터**: 시스템이 정보 검증에서 가져온 사용자의 이름(제공되는 경우)을 비롯한 추가 이메일 데이터를 자동으로 채웁니다.
+- **인증 링크 생성**: 온보딩 플로우에서는 원활한 사용자 경험을 위해 시스템이 안전한 JWT 토큰과 인증 링크를 생성합니다.
+- **중복 방지**: 동일한 이메일, 프로젝트 플로우, 유형의 활성 이메일 검증이 이미 있으면 시스템은 새 OTP를 만들지 않고 기존 OTP를 다시 보냅니다.
+- **보안 기능**: 시스템은 프로젝트 플로우 구성에 따라 이메일 보안 정책과 신원 확인 요건을 검증합니다.
+- **이메일 형식**: 이메일 주소는 자동으로 소문자로 변환되고 공백이 제거됩니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -249,6 +249,6 @@ The JWT Token you should use when creating `App Registration Email Validations` 
 POST https://api.verifik.co/v2/email-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `language`
+- 본문 매개변수: `project`, `validationMethod`, `email`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `language`
 
 </details>

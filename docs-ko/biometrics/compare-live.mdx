@@ -1,8 +1,8 @@
 ---
 id: compare-live
-title: "Face Comparison (Live)"
+title: "얼굴 비교(라이브)"
 sidebar_label: "얼굴 비교 (라이브)"
-description: "1:1 comparison with live probe and liveness threshold"
+description: "실시간 프로브 및 라이브니스 임계값을 사용한 1:1 비교"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare-live
@@ -12,29 +12,29 @@ slug: /biometrics/compare-live
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Comparison (Live)
+# 얼굴 비교(라이브)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare-live"
-	title="Face Comparison (Live)"
-	summary="Compare a single live probe image against a gallery of reference face images while enforcing a configurable passive liveness threshold on the probe."
+	title="얼굴 비교(라이브)"
+	summary="단일 실시간 프로브 이미지를 참조 얼굴 이미지 갤러리와 비교하면서, 프로브에 설정 가능한 패시브 라이브니스 임계값을 적용합니다."
 	badges={[
-		{ label: "Combined 1:1 Compare + Liveness", tone: "info" },
-		{ label: "iBeta Level 2 PAD", tone: "success" },
+		{ label: "1:1 비교 + 라이브니스 결합", tone: "info" },
+		{ label: "iBeta 레벨 2 PAD", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	bodyParams={[
-		{ name: "probe", type: "string", required: true, example: "<base64>", description: "Single base64 image string for the live capture." },
+		{ name: "probe", type: "string", required: true, example: "<base64>", description: "실시간 캡처의 단일 base64 이미지 문자열." },
 		{ name: "gallery", type: "string[]", required: true, description: "비교 대상 base64 이미지 문자열 배열." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origin of capture (`DESKTOP`, `IOS`, `ANDROID`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Comparison engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Required passive liveness threshold (`0.52`–`1.0`)." },
-		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "Optional comparison pass threshold (`0.67`–`0.95`)." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "캡처 출처(`DESKTOP`, `IOS`, `ANDROID`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "비교 엔진 모드(`FAST` 또는 `ACCURATE`)." },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "필수 패시브 라이브니스 임계값(`0.52`–`1.0`)." },
+		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "비교 통과 임계값(선택 사항, `0.67`–`0.95`)." },
 	]}
 	sampleBody={{
 		probe: "<base64>",
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "1:1 comparison score alongside passive liveness evaluation.",
+			description: "패시브 라이브니스 평가와 함께 제공되는 1:1 비교 점수.",
 			body: {
 				id: "XYZ12",
 				data: {
@@ -65,9 +65,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Image requirements
+## 이미지 요구 사항
 
-Stricter liveness capture rules apply to the live `probe` frame (`>= 224x224` face box, `>= 25px` border padding, `>= 80px` inter-pupillary distance, `<= ±30°` pitch/yaw). See [Face Image Requirements](/verifik-ko/biometrics/face-image-requirements).
+실시간 `probe` 프레임에는 더 엄격한 라이브니스 캡처 규칙이 적용됩니다(얼굴 영역 `>= 224x224`, 테두리 여백 `>= 25px`, 동공 간 거리 `>= 80px`, 상하/좌우 각도 `<= ±30°`). [얼굴 이미지 요구 사항](/verifik-ko/biometrics/face-image-requirements)을 참고하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -78,7 +78,7 @@ Stricter liveness capture rules apply to the live `probe` frame (`>= 224x224` fa
 POST https://api.verifik.co/v2/face-recognition/compare-live
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `probe` (string), `gallery` (`string[]`), `os`, `search_mode`, `liveness_min_score` (`0.52`–`1.0`). Optional: `compare_min_score` (`0.67`–`0.95`).
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `probe`(string), `gallery`(`string[]`), `os`, `search_mode`, `liveness_min_score`(`0.52`–`1.0`). 선택: `compare_min_score`(`0.67`–`0.95`).
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-preview
-title: "Preview HumanID"
+title: "预览 HumanID"
 sidebar_label: "预览 HumanID"
-description: "Examine a HumanID to view its metadata and configuration without performing biometric verification"
+description: "无需执行生物识别验证即可查看 HumanID 的元数据和配置"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/preview
@@ -12,26 +12,26 @@ slug: /biometrics/humanID-preview
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Preview HumanID
+# 预览 HumanID
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/preview"
-	title="Preview HumanID (Public Metadata)"
-	summary="Inspect a HumanID token's publicData, passwordLayer, and requireLiveness settings without performing biometric verification or consuming credits."
+	title="预览 HumanID（公开元数据）"
+	summary="无需执行生物识别验证或消耗额度，即可查看 HumanID 令牌的 publicData、passwordLayer 和 requireLiveness 设置。"
 	badges={[
-		{ label: "Free inspection (0 credits)", tone: "success" },
-		{ label: "No biometric verification performed", tone: "info" },
+		{ label: "免费查看（0 额度）", tone: "success" },
+		{ label: "不执行生物识别验证", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "humanID", type: "string", required: true, example: "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFF...", description: "The encrypted HumanID token to examine." },
-		{ name: "os", type: "string", required: false, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Optional OS hint (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key for additional validation." },
+		{ name: "humanID", type: "string", required: true, example: "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFF...", description: "要查看的加密 HumanID 令牌。" },
+		{ name: "os", type: "string", required: false, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "可选的操作系统提示（`DESKTOP`、`ANDROID`、`IOS`）。" },
+		{ name: "verifierKey", type: "string", required: false, description: "用于额外验证的可选验证方密钥。" },
 	]}
 	sampleBody={{
 		os: "DESKTOP",
@@ -42,7 +42,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Public metadata and security configuration of the HumanID.",
+			description: "HumanID 的公开元数据和安全配置。",
 			body: {
 				data: {
 					passwordLayer: "WithPassword",
@@ -62,9 +62,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- `passwordLayer` indicates whether a password is required (`WithPassword` or `WithoutPassword`).
-- Private `metadata` remains encrypted and is never returned by `preview`.
-- No credits are charged for preview calls.
+- `passwordLayer` 表示是否需要密码（`WithPassword` 或 `WithoutPassword`）。
+- 私有 `metadata` 始终保持加密状态，`preview` 绝不会返回该内容。
+- 预览调用不收取额度。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -75,7 +75,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/human-id/preview
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `humanID`. Optional: `os`, `verifierKey`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`humanID`。可选：`os`、`verifierKey`。
 
 </details>

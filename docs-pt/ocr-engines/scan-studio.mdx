@@ -1,7 +1,7 @@
 ---
 id: scan-studio
 title: "Scan Studio"
-description: "The Scan Studio offers a seamless and efficient solution for extracting critical information from scanned documents through state-of-the-art Optical Character Recognition (OCR) technology. Powered by advanced OCR technology, the Scan Studio accurately extracts and interprets data from a wide variety of scanned documents, delivering the extracted information as structured OCR text accompanied by corresponding labels for easy integration and use."
+description: "O Scan Studio oferece uma solução simples e eficiente para extrair informações essenciais de documentos digitalizados por meio de tecnologia de ponta de reconhecimento óptico de caracteres (OCR). Com OCR avançado, o Scan Studio extrai e interpreta com precisão dados de uma grande variedade de documentos digitalizados e entrega as informações extraídas como texto OCR estruturado, acompanhado dos rótulos correspondentes para facilitar a integração e o uso."
 hide_table_of_contents: true
 keywords:
   - v3/ocr/scan-studio
@@ -25,20 +25,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Scan Studio
 
-:::warning Deprecated — Migrate to Scan Agent
-**Scan Studio is deprecated and replaced by [Scan Agent](/verifik-pt/ocr-engines/scan-agent) (`POST /v2/ocr/scan-agent`).** New integrations should use **Scan Agent** for higher global document accuracy, native MRZ and Colombian PDF417 barcode cross-checks, and seamless SmartScan & Document Liveness integration.
+:::warning Descontinuado — Migre para o Scan Agent
+**O Scan Studio foi descontinuado e substituído pelo [Scan Agent](/verifik-pt/ocr-engines/scan-agent) (`POST /v2/ocr/scan-agent`).** Novas integrações devem usar o **Scan Agent** para obter maior precisão global em documentos, verificações cruzadas nativas de MRZ e do código de barras PDF417 colombiano e integração simples com SmartScan e Vivacidade de documentos.
 :::
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v3/ocr/scan-studio"
-	title="Scan Studio OCR v3 (Legacy)"
-	summary="Legacy Scan Studio OCR endpoint. For all new integrations, use Scan Agent (POST /v2/ocr/scan-agent)."
+	title="Scan Studio OCR v3 (legado)"
+	summary="Endpoint legado de OCR do Scan Studio. Para todas as novas integrações, use o Scan Agent (POST /v2/ocr/scan-agent)."
 	badges={[
-		{ label: "Deprecated — Use Scan Agent", tone: "warning" },
-		{ label: "Normalized fields & confidence scores", tone: "info" },
-		{ label: "v2 deprecated (removal Nov 25, 2026)", tone: "warning" },
+		{ label: "Descontinuado — Use o Scan Agent", tone: "warning" },
+		{ label: "Campos normalizados e pontuações de confiança", tone: "info" },
+		{ label: "v2 descontinuada (remoção em 25 de novembro de 2026)", tone: "warning" },
 	]}
 	headers={[
 		{
@@ -60,7 +60,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: true,
 			example: "/9j/4AAQSkZJRgABAQEASA....AAD/4gIoS=",
-			description: "Image in Base64 encoded format or an HTTPS URL where the document image is hosted.",
+			description: "Imagem codificada em Base64 ou URL HTTPS onde a imagem do documento está hospedada.",
 		},
 		{
 			name: "documentType",
@@ -81,7 +81,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-v3",
 			label: "200 OK (v3)",
-			description: "Structured v3 OCR extraction with normalized values, bounding polygons, and per-field confidence.",
+			description: "Extração de OCR v3 estruturada com valores normalizados, polígonos delimitadores e confiança por campo.",
 			body: {
 				data: {
 					age: "39",
@@ -199,7 +199,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 400,
 			id: "400-invalid",
 			label: "400 Invalid Request",
-			description: "Malformed request payload or unreadable image.",
+			description: "Payload da requisição malformado ou imagem ilegível.",
 			body: {
 				error: "Invalid request",
 			},
@@ -208,7 +208,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-missing",
 			label: "409 Invalid Document Type",
-			description: "documentType is missing or not in the supported enum list.",
+			description: "documentType está ausente ou não consta na lista de valores aceitos.",
 			body: {
 				code: "MissingParameter",
 				message: "documentType must be one of: [CC,RUT,PA,ENSAPA,DNI,CCVE,RIFVE,TLCC]",
@@ -216,62 +216,62 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"Use POST /v3/ocr/scan-studio (v2 is deprecated and scheduled for removal on November 25, 2026).",
-		"documentType must be one of: CC, RUT, PA, ENSAPA, DNI, CCVE, RIFVE, TLCC.",
+		"Use POST /v3/ocr/scan-studio (a v2 foi descontinuada e tem remoção prevista para 25 de novembro de 2026).",
+		"documentType deve ser um dos seguintes: CC, RUT, PA, ENSAPA, DNI, CCVE, RIFVE, TLCC.",
 	]}
 />
 
-:::warning Deprecation Notice
-**Version 2 of the Scan Studio API is deprecated and will be removed on November 25, 2026.** Please migrate to the new v3 endpoint (`POST https://api.verifik.co/v3/ocr/scan-studio`) for continued support and enhanced features.
+:::warning Aviso de descontinuação
+**A versão 2 da API do Scan Studio foi descontinuada e será removida em 25 de novembro de 2026.** Migre para o novo endpoint v3 (`POST https://api.verifik.co/v3/ocr/scan-studio`) para continuar com suporte e recursos aprimorados.
 :::
 
-## Key Differences Between v2 and v3
+## Principais diferenças entre v2 e v3
 
-| Feature | Version 2 | Version 3 |
+| Recurso | Versão 2 | Versão 3 |
 |---------|-----------|-----------|
-| **Field Structure** | Fields organized in `fields` object with `kind`, `value`, `content`, `confidence` | Fields organized as array with `type`, `mentionText`, `confidence`, `textAnchor`, `pageAnchor` |
-| **Bounding Regions** | Uses `polygon` coordinates with absolute pixel values | Uses `normalizedVertices` with relative coordinates (0–1) |
-| **Confidence Scores** | Single confidence per field | Enhanced confidence scoring with more precision |
-| **Additional Fields** | Basic document fields | Additional fields like `country`, `documentCategory`, `nationality` |
-| **Normalized Values** | Raw extracted text only | Includes `normalizedValue` for dates and other structured data |
-| **Response Structure** | Includes `age`, `gender` fields | Also includes `age`, `gender` fields plus `country`, `documentCategory` |
-| **Field Identification** | Uses field names as keys | Uses `id` and `type` for better field identification |
+| **Estrutura dos campos** | Campos organizados no objeto `fields` com `kind`, `value`, `content`, `confidence` | Campos organizados em array com `type`, `mentionText`, `confidence`, `textAnchor`, `pageAnchor` |
+| **Regiões delimitadoras** | Usa coordenadas `polygon` com valores absolutos em pixels | Usa `normalizedVertices` com coordenadas relativas (0–1) |
+| **Pontuações de confiança** | Uma única confiança por campo | Pontuação de confiança aprimorada e mais precisa |
+| **Campos adicionais** | Campos básicos do documento | Campos adicionais como `country`, `documentCategory`, `nationality` |
+| **Valores normalizados** | Somente texto bruto extraído | Inclui `normalizedValue` para datas e outros dados estruturados |
+| **Estrutura da resposta** | Inclui os campos `age`, `gender` | Também inclui os campos `age`, `gender`, além de `country`, `documentCategory` |
+| **Identificação dos campos** | Usa os nomes dos campos como chaves | Usa `id` e `type` para melhor identificação dos campos |
 
-### Migration Benefits
+### Benefícios da migração
 
-- **Enhanced Accuracy**: Improved OCR accuracy with better confidence scoring
-- **Better Structure**: More organized field data with normalized coordinates
-- **Additional Data**: More comprehensive document information extraction
-- **Future-Proof**: Active development and support for v3
+- **Maior precisão**: precisão de OCR aprimorada com melhor pontuação de confiança
+- **Melhor estrutura**: dados de campos mais organizados com coordenadas normalizadas
+- **Dados adicionais**: extração mais abrangente das informações do documento
+- **Preparado para o futuro**: desenvolvimento ativo e suporte para a v3
 
 ### Recursos
 
-- **Pre-trained Models**: Leverages pre-trained models developed by Verifik for exceptional performance
-- **High Accuracy**: Superior accuracy in data extraction with confidence scores for each field
-- **Structured Data**: Returns organized field data with bounding regions and confidence levels
-- **Multiple Document Types**: Supports various government-issued IDs and documents
-- **Validation Process**: All extracted information undergoes rigorous validation and verification
-- The `cropFace` parameter helps improve accuracy by focusing on document content.
+- **Modelos pré-treinados**: usa modelos pré-treinados desenvolvidos pela Verifik para um desempenho excepcional
+- **Alta precisão**: precisão superior na extração de dados, com pontuação de confiança para cada campo
+- **Dados estruturados**: retorna dados de campos organizados com regiões delimitadoras e níveis de confiança
+- **Vários tipos de documento**: aceita diversos documentos de identidade e outros emitidos pelo governo
+- **Processo de validação**: todas as informações extraídas passam por validação e verificação rigorosas
+- O parâmetro `cropFace` ajuda a melhorar a precisão ao focar no conteúdo do documento.
 
-### Examples of IDs
+### Exemplos de documentos de identidade
 
-- [Colombian ID Card](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690232072151-image.jpeg)
-- [Mexico INE](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690301869522-image.png)
+- [Documento de identidade colombiano](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690232072151-image.jpeg)
+- [INE do México](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690301869522-image.png)
 
 ---
 
-## Version 2 (Deprecated)
+## Versão 2 (descontinuada)
 
-:::danger Deprecated
-**This version is deprecated and will be removed on November 25, 2026.** Please migrate to v3 for continued support.
+:::danger Descontinuado
+**Esta versão foi descontinuada e será removida em 25 de novembro de 2026.** Migre para a v3 para continuar com suporte.
 :::
 
 <details>
-<summary>View Legacy Version 2 Endpoint Reference (POST /v2/ocr/scan-studio)</summary>
+<summary>Ver a referência do endpoint legado da versão 2 (POST /v2/ocr/scan-studio)</summary>
 
 **Endpoint:** `POST https://api.verifik.co/v2/ocr/scan-studio`
 
-The legacy v2 endpoint accepts the same `image` and `documentType` (`CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`) parameters and returns `OCRExtraction.details.fields` keyed by field name along with a `deprecation` notice object pointing to `https://api.verifik.co/v3/ocr/scan-studio`.
+O endpoint legado v2 aceita os mesmos parâmetros `image` e `documentType` (`CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`) e retorna `OCRExtraction.details.fields` indexado pelo nome do campo, junto com um objeto de aviso `deprecation` que aponta para `https://api.verifik.co/v3/ocr/scan-studio`.
 
 <Tabs>
   <TabItem value="node-v2" label="Node.js (v2)">
@@ -356,6 +356,6 @@ POST https://api.verifik.co/v3/ocr/scan-studio
 ```
 
 - Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body params: `image` (Base64 string or HTTPS URL), `documentType` (`CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`).
+- Parâmetros obrigatórios do corpo: `image` (string Base64 ou URL HTTPS), `documentType` (`CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`).
 
 </details>

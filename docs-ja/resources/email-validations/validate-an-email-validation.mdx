@@ -1,8 +1,8 @@
 ---
 id: validate-an-email-validation
-title: "Validate an Email Validation"
+title: "メール検証を確認する"
 sidebar_label: "メール認証の検証"
-description: "Validate an email validation by providing the verification code"
+description: "確認コードを入力してメール検証を確認します"
 hide_table_of_contents: true
 keywords:
   - 'v2/email-validations/{id}/validate'
@@ -25,14 +25,14 @@ slug: /resources/validate-an-email-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Validate an Email Validation
+# メール検証を確認する
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations/{id}/validate"
-	title="Validate an Email Validation"
-	summary="This service validates an email validation by providing the verification code. The system will check the code against the stored verification code and update the validation status accordingly."
+	title="メール検証を確認する"
+	summary="このサービスは、入力された確認コードによってメール検証を確認します。システムは保存済みの確認コードと照合し、結果に応じて検証ステータスを更新します。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -126,21 +126,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 **型:** String  
 **必須:** 必須  
-**Value:** `application/json`
+**値:** `application/json`
 
 #### `Authorization`
 
 **型:** String  
 **必須:** 必須  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特徴
 
-- **Code Validation**: Validates 6-digit OTP codes sent via email
-- **Attempt Control**: Tracks validation attempts and maximum limits
-- **Expiration**: Handles expired codes with appropriate responses
-- **Status Update**: Updates validation status after successful verification
-- **Timestamps**: Records when validation was completed
+- **コード検証**: メールで送信された 6 桁の OTP コードを検証
+- **試行回数の制御**: 検証の試行回数と上限を追跡します
+- **有効期限**: 期限切れのコードに対して適切なレスポンスを返します
+- **ステータスの更新**: 検証に成功すると、検証ステータスを更新します
+- **タイムスタンプ**: 検証が完了した日時を記録します
 - **複数の言語**: JavaScript、Python、PHP、Swift に対応
 - **エラー処理**: ケースごとの詳細なエラーレスポンス
 
@@ -153,6 +153,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/email-validations/{id}/validate
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

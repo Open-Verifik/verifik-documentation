@@ -1,8 +1,8 @@
 ---
 id: create-an-app-login-biometric-validation
-title: "Create an App Login Biometric Validation"
+title: "アプリログインの生体認証を作成"
 sidebar_label: "アプリログインの生体認証を作成"
-description: "Create a biometric validation specifically for app login flow"
+description: "アプリログインフロー専用の生体認証を作成します"
 hide_table_of_contents: true
 keywords:
   - v2/biometric-validations/app-login
@@ -22,14 +22,14 @@ slug: /resources/create-an-app-login-biometric-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Login Biometric Validation
+# アプリログインの生体認証を作成
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/app-login"
-	title="Create an App Login Biometric Validation"
-	summary="Create a biometric validation specifically for app login flow"
+	title="アプリログインの生体認証を作成"
+	summary="アプリログインフロー専用の生体認証を作成します"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,35 +49,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "project",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier for the project where this biometric validation will be used.",
+			"description": "この生体認証を使用するプロジェクトの一意の識別子。",
 			"example": "507f1f77bcf86cd799439011"
 		},
 		{
 			"name": "projectFlow",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier for the project flow configuration.",
+			"description": "プロジェクトフロー設定の一意の識別子。",
 			"example": "507f1f77bcf86cd799439015"
 		},
 		{
 			"name": "identifier",
 			"type": "string",
 			"required": true,
-			"description": "A unique identifier for the user or session (e.g., email, phone, or custom ID).",
+			"description": "ユーザーまたはセッションの一意の識別子（例: メールアドレス、電話番号、カスタム ID）。",
 			"example": "user@example.com"
 		},
 		{
 			"name": "type",
 			"type": "string",
 			"required": true,
-			"description": "Must be set to login for this endpoint.",
+			"description": "このエンドポイントでは login を指定する必要があります。",
 			"example": "login"
 		},
 		{
 			"name": "expiresAt",
 			"type": "string",
 			"required": false,
-			"description": "Optional expiration date for the validation session.",
+			"description": "検証セッションの有効期限（任意）。",
 			"example": "2024-12-31T23:59:59.000Z"
 		},
 		{
@@ -105,28 +105,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "ipAddress",
 			"type": "string",
 			"required": false,
-			"description": "Optional IP address of the user.",
+			"description": "ユーザーの IP アドレス（任意）。",
 			"example": "192.168.1.1"
 		},
 		{
 			"name": "sendViaEmail",
 			"type": "boolean",
 			"required": false,
-			"description": "Optional flag to send validation link via email.",
+			"description": "検証リンクをメールで送信するための任意のフラグ。",
 			"example": "true"
 		},
 		{
 			"name": "email",
 			"type": "string",
 			"required": false,
-			"description": "Email address to send validation link to (required if sendViaEmail is true).",
+			"description": "検証リンクの送信先メールアドレス（sendViaEmail が true の場合は必須）。",
 			"example": "user@example.com"
 		},
 		{
 			"name": "language",
 			"type": "string",
 			"required": false,
-			"description": "Language for email templates (en/es). Defaults to \"en\".",
+			"description": "メールテンプレートの言語（en/es）。デフォルトは \"en\" です。",
 			"default": "s",
 			"example": "en"
 		}
@@ -214,20 +214,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Overview
+### 概要
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the login process. This endpoint is specifically designed for users who are in the middle of an app login flow.
+生体認証（Biometric Validation）は、ログイン時に顔認証とライブネス検知でユーザーの本人確認を処理・検証する、Verifik システム内のインスタンスです。このエンドポイントは、アプリログインフローの途中にいるユーザー専用に設計されています。
 
-### Features
+### 機能
 
-- **Login-Specific Validation**: Designed specifically for app login biometric validation flows
-- **Liveness Detection**: Advanced facial recognition with anti-spoofing technology
-- **Secure Sessions**: Automatic creation of secure liveness sessions with expiration
+- **ログイン専用の検証**: アプリログインの生体認証フロー専用に設計
+- **ライブネス検知**: なりすまし防止技術を備えた高度な顔認証
+- **安全なセッション**: 有効期限付きの安全なライブネスセッションを自動作成
 - **複数のプログラミング言語**: JavaScript、Python、PHP、Swift に対応
-- **Email Integration**: Optional email notifications with validation links
-- **Webhook Support**: Real-time notifications for validation events
-- **Multi-language Templates**: Support for English and Spanish email templates
-- **Security Features**: IP address tracking and 2FA support
+- **メール連携**: 検証リンク付きの任意のメール通知
+- **Webhook 対応**: 検証イベントのリアルタイム通知
+- **多言語テンプレート**: 英語とスペイン語のメールテンプレートに対応
+- **セキュリティ機能**: IP アドレスの追跡と 2FA に対応
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -238,6 +238,6 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 POST https://api.verifik.co/v2/biometric-validations/app-login
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`
+- 本文パラメータ: `project`、`projectFlow`、`identifier`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`requires2FA`、`ipAddress`、`sendViaEmail`、`email`、`language`
 
 </details>

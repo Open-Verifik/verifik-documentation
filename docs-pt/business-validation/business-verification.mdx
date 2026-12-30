@@ -1,68 +1,68 @@
 ---
 id: business-verification
-title: Business Verification API Guide | KYB & Company Verification
-sidebar_label: Business Verification
-description: Learn how to verify companies using Verifik's Business Verification API. Validate business registrations, tax information, legal status and KYB data through one integration.
+title: "Guia da API de verificação de empresas | KYB e verificação de companhias"
+sidebar_label: "Verificação de empresas"
+description: "Saiba como verificar empresas com a API de verificação de empresas da Verifik. Valide registros empresariais, informações fiscais, situação jurídica e dados de KYB com uma única integração."
 slug: /business-validation/kyb-business-verification-guide
 ---
 
-# Business Verification API Guide
+# Guia da API de verificação de empresas
 
-**Streamline KYB processes with instant, authoritative business intelligence.**
+**Agilize os processos de KYB com informações empresariais instantâneas e confiáveis.**
 
-Business registrations, also known as taxpayer registrations, tax identification numbers, and other terms, are the primary legal identifiers for companies in Latin America and Europe. These records provide information such as the company name, address, type of entity, registration date, and other relevant details.
+Os registros empresariais, também conhecidos como cadastros de contribuintes, números de identificação fiscal e outros termos, são os principais identificadores jurídicos de empresas na América Latina e na Europa. Esses registros fornecem informações como nome da empresa, endereço, tipo de entidade, data de registro e outros detalhes relevantes.
 
-With Verifik, you can check and validate business records in seconds through automated analysis, access to official sources (depending on the country) and anti-fraud technology designed for KYB processes.
+Com a Verifik, você pode consultar e validar registros empresariais em segundos por meio de análise automatizada, acesso a fontes oficiais (dependendo do país) e tecnologia antifraude projetada para processos de KYB.
 
-In the digital age, this data is essential for:
+Na era digital, esses dados são essenciais para:
 
-- Business verification
-- Digital registration
-- Fraud prevention
-- Regulatory compliance
-- Electronic signatures and contracts
-- Access to financial services, insurance, education, telecommunications, and more
+- Verificação de empresas
+- Cadastro digital
+- Prevenção de fraudes
+- Conformidade regulatória
+- Assinaturas eletrônicas e contratos
+- Acesso a serviços financeiros, seguros, educação, telecomunicações e muito mais
 
-## Comprehensive Business Intelligence
+## Inteligência empresarial completa
 
-A business registration number is more than an identifier; it unlocks a company's complete legal profile. By querying a business identifier, Verifik provides access to critical data points, including:
+O número de registro de uma empresa é mais do que um identificador: ele dá acesso ao perfil jurídico completo da empresa. Ao consultar um identificador empresarial, a Verifik fornece dados essenciais, incluindo:
 
-- **Legal Entity Verification:** Confirm company name, registration date, legal status, and entity type.
-- **Tax & Compliance Status:** Validate tax identification numbers, active registrations, and regulatory standing.
-- **Corporate Structure:** Access information about business type, capital structure, and authorized activities.
-- **Administrative Data:** Verify registered addresses, contact information, and administrative status.
+- **Verificação da pessoa jurídica:** confirme nome da empresa, data de registro, situação jurídica e tipo de entidade.
+- **Situação fiscal e de conformidade:** valide números de identificação fiscal, registros ativos e situação regulatória.
+- **Estrutura societária:** acesse informações sobre tipo de empresa, estrutura de capital e atividades autorizadas.
+- **Dados administrativos:** verifique endereços registrados, informações de contato e situação administrativa.
 
-*Note: Data availability varies by country and specific registry regulations.*
+*Nota: a disponibilidade dos dados varia conforme o país e as normas específicas de cada registro.*
 
-## Global Coverage & Regional Terminology
+## Cobertura global e terminologia regional
 
-A business registration is an official identifier issued by government authorities to validate legal entities and, in some countries, individual taxpayers. In Latin America and Europe, these registrations represent the primary mechanism for officially identifying, consulting, and verifying companies.
+Um registro empresarial é um identificador oficial emitido por autoridades governamentais para validar pessoas jurídicas e, em alguns países, contribuintes individuais. Na América Latina e na Europa, esses registros são o principal mecanismo para identificar, consultar e verificar empresas oficialmente.
 
-Although each country uses different names and formats—such as RUC, NIT, CUIT, CNPJ, CIF, or EIN—they all serve the same function: to certify the legal and tax existence of an entity before public and private bodies.
+Embora cada país use nomes e formatos diferentes, como RUC, NIT, CUIT, CNPJ, CIF ou EIN, todos cumprem a mesma função: certificar a existência jurídica e fiscal de uma entidade perante órgãos públicos e privados.
 
-Verifik standardizes these regional differences, handling local formats, historical variations, and jurisdiction-specific structures to facilitate KYB processes, compliance, and international business validation.
+A Verifik padroniza essas diferenças regionais, tratando formatos locais, variações históricas e estruturas específicas de cada jurisdição para facilitar processos de KYB, conformidade e validação internacional de empresas.
 
-## Regional Business Identifier Guide
+## Guia de identificadores de empresas por região
 
-Different countries use different terms and formats for business identification. Verifik unifies these under one search parameter:
+Cada país usa termos e formatos diferentes para identificar empresas. A Verifik unifica todos em um único parâmetro de busca:
 
-**Identifiers by country:**
-- **RUC** (Registro Único de Contribuyente): Panama, Paraguay, Peru
+**Identificadores por país:**
+- **RUC** (Registro Único de Contribuyente): Panamá, Paraguai, Peru
 - **CUIT** (Clave Única de Identificación Tributaria): Argentina
-- **NIT** (Número de Identificación Tributaria): Bolivia, Colombia
-- **CNPJ** (Cadastro Nacional de Pessoas Jurídicas): Brazil
+- **NIT** (Número de Identificación Tributaria): Bolívia, Colômbia
+- **CNPJ** (Cadastro Nacional de Pessoas Jurídicas): Brasil
 - **RUT** (Rol Único Tributario): Chile
 - **NITE** (Número de Identificación Tributaria Especial): Costa Rica
-- **FME** (Folio Mercantil Electrónico): Mexico
-- **NIF** (Número de Identificación Fiscal): Spain
+- **FME** (Folio Mercantil Electrónico): México
+- **NIF** (Número de Identificación Fiscal): Espanha
 
-<img src="/img/regional-business-identifier-guide.png" alt="Complete guide to regional business identifiers: RUC (Panama, Paraguay, Peru), CUIT (Argentina), NIT (Bolivia, Colombia), CNPJ (Brazil), RUT (Chile), NITE (Costa Rica), FME (Mexico), NIF (Spain)" loading="lazy" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
+<img src="/img/regional-business-identifier-guide.png" alt="Guia completo de identificadores empresariais regionais: RUC (Panamá, Paraguai, Peru), CUIT (Argentina), NIT (Bolívia, Colômbia), CNPJ (Brasil), RUT (Chile), NITE (Costa Rica), FME (México), NIF (Espanha)" loading="lazy" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
 
-## Which Business Records can be validated with Verifik?
+## Quais registros empresariais podem ser validados com a Verifik?
 
-Verifik facilitates the verification of official identity documents from 13 countries, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Mexico, Panama, Paraguay, Peru, Spain, and the United States.
+A Verifik facilita a verificação de documentos oficiais de identidade de 13 países, incluindo Argentina, Bolívia, Brasil, Canadá, Chile, Colômbia, Costa Rica, México, Panamá, Paraguai, Peru, Espanha e Estados Unidos.
 
-## How We Do It
+## Como fazemos
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -166,7 +166,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Benefits
+## Benefícios
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -275,7 +275,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Use Cases
+## Casos de uso
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -444,20 +444,20 @@ Verifik facilitates the verification of official identity documents from 13 coun
 
 ## Benefícios para a sua empresa
 
-- Reduction of business fraud
-- Verified and reliable queries
-- Regulatory compliance
-- Automatic validation
-- Faster processes
-- Operational and legal security
-- Integration with internal systems
-- Ideal for high-volume queries
+- Redução de fraudes empresariais
+- Consultas verificadas e confiáveis
+- Conformidade regulatória
+- Validação automática
+- Processos mais rápidos
+- Segurança operacional e jurídica
+- Integração com sistemas internos
+- Ideal para consultas em grande volume
 
-## Check and validate business registrations with Verifik
+## Consulte e valide registros empresariais com a Verifik
 
-Accelerate your processes, reduce risks, and make safer decisions with reliable data.
+Acelere seus processos, reduza riscos e tome decisões mais seguras com dados confiáveis.
 
-👉 [**Schedule a Demo**](https://verifik.co/agendar-sesion/)
+👉 [**Agende uma demonstração**](https://verifik.co/agendar-sesion/)
 
 import ServiceStructuredData from "@site/src/components/ServiceStructuredData";
 

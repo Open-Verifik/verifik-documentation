@@ -1,8 +1,8 @@
 ---
 id: renew-your-token-jwt
-title: "Renew your token (JWT)"
+title: "Renove seu token (JWT)"
 sidebar_label: "Renovar seu token (JWT)"
-description: "Renew your access token to extend its validity period. This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days."
+description: "Renove seu token de acesso para estender o período de validade. Este método renova o token de acesso gerado pelos outros endpoints de login, que tem validade de 30 dias."
 hide_table_of_contents: true
 keywords:
   - v2/auth/session
@@ -22,20 +22,20 @@ slug: /authentication/renew-your-token-jwt
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Renew your token (JWT)
+# Renove seu token (JWT)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/auth/session"
-	title="Renew your token (JWT)"
-	summary="Extend the validity period of an active Verifik JWT access token before its 30-day expiration. Pass your current valid token in the Authorization header along with origin=refresh and an optional expiresIn duration in months."
+	title="Renove seu token (JWT)"
+	summary="Estenda a validade de um token de acesso JWT da Verifik ativo antes da expiração de 30 dias. Envie seu token válido atual no cabeçalho Authorization com origin=refresh e uma duração expiresIn opcional em meses."
 	headers={[
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your current valid Verifik JWT access token."
+			"description": "Seu token de acesso JWT da Verifik atualmente válido."
 		}
 	]}
 	queryParams={[
@@ -43,14 +43,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "origin",
 			"type": "string",
 			"required": false,
-			"description": "Define what we are going to do with the token. In this case, the action will be \"refresh\".",
+			"description": "Define o que será feito com o token. Neste caso, a ação será \"refresh\".",
 			"example": "refresh"
 		},
 		{
 			"name": "expiresIn",
 			"type": "number",
 			"required": false,
-			"description": "Number that can range from 1 to any number you wish. Each multiple represents a month, meaning 1: 1 month, 2: two months, 100: 100 months.",
+			"description": "Número que pode ir de 1 até o valor que você desejar. Cada unidade representa um mês, ou seja, 1: 1 mês, 2: dois meses, 100: 100 meses.",
 			"example": "120"
 		}
 	]}
@@ -92,9 +92,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ### Recursos
 
--   **Token Renewal**: Renew access tokens to extend their validity period
--   **30-Day Validity**: Extended tokens remain valid for 30 days
--   **Simple Process**: Only requires the existing valid token
+-   **Renovação de token**: renove tokens de acesso para estender o período de validade
+-   **Validade de 30 dias**: tokens estendidos permanecem válidos por 30 dias
+-   **Processo simples**: requer apenas o token válido existente
 -   **Resposta estruturada**: formato de dados organizado para fácil integração
 -   **Várias linguagens de programação**: suporte a JavaScript, Python, PHP e Swift
 -   **Tratamento de erros**: respostas de erro completas para diversos cenários
@@ -108,6 +108,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/auth/session
 ```
 
-- Query params: `origin`, `expiresIn`
+- Parâmetros de consulta: `origin`, `expiresIn`
 
 </details>

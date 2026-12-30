@@ -173,8 +173,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
-| 数据源有记录 | `image` only | 含 face_count、faces、imageDimensions 和 engine 的 200。 |
-| 缺少必填值 | Omit `image` | 409 MissingParameter。 |
+| 数据源有记录 | 仅 `image` | 含 face_count、faces、imageDimensions 和 engine 的 200。 |
+| 缺少必填值 | 省略 `image` | 409 MissingParameter。 |
 | 未知的值 | `min_score: 0.8`, `search_mode: "ACCURATE"` | 使用你发送的分数和模式返回 200。 |
 
 缺少 Bearer 令牌或令牌被拒绝时返回 401。

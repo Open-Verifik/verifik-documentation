@@ -284,7 +284,7 @@ export const structuredData = {
 
 ## APIリファレンス
 
-### Notes
+### 備考
 
 - AppFeatureコードは<strong>`colombia_api_vehicle_valuation_sibga`</strong>です。
 - <strong>`valuation: null`</strong>の本体も**HTTP 200**です。<strong>`reviewReason`</strong>を確認してください。`model_not_valued_in_period`、`low_confidence_match`、`no_matching_line`、`sibga_search_rejected`。
@@ -302,6 +302,6 @@ export const structuredData = {
 GET https://api.verifik.co/v2/co/sibga/valuation
 ```
 
-- Query params: `plate`, `documentType`, `documentNumber`, `period`
+- クエリパラメータ: `plate`、`documentType`、`documentNumber`、`period`
 
 </details>

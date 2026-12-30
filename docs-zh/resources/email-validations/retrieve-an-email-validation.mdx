@@ -1,8 +1,8 @@
 ---
 id: retrieve-an-email-validation
-title: "Retrieve an Email Validation"
+title: "获取邮箱验证"
 sidebar_label: "获取邮箱验证"
-description: "Retrieve a specific email validation record using its unique identifier"
+description: "使用唯一标识符获取特定的邮箱验证记录"
 hide_table_of_contents: true
 keywords:
   - 'v2/email-validations/{id}'
@@ -25,14 +25,14 @@ slug: /resources/retrieve-an-email-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve an Email Validation
+# 获取邮箱验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations/{id}"
-	title="Retrieve an Email Validation"
-	summary="This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data."
+	title="获取邮箱验证"
+	summary="此服务使用唯一标识符获取特定的邮箱验证记录。响应包含邮箱验证过程的全部详情，包括状态、OTP 信息和关联的项目数据。"
 	headers={[
 		{
 			"name": "Accept",
@@ -120,21 +120,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 **类型：** String  
 **必填：** 必填  
-**Value:** `application/json`
+**值：** `application/json`
 
 #### `Authorization`
 
 **类型：** String  
 **必填：** 必填  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**值：** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特点
 
-- **Retrieval by ID**: Get a specific email validation using its unique ID
-- **Complete Information**: Includes all details of the validation process
-- **Related Data**: Client, project and project flow information
-- **Detailed Status**: Current status, attempts, limits and timestamps
-- **Configuration**: Redirect URLs, webhooks and security configurations
+- **按 ID 获取**：使用唯一 ID 获取特定的邮箱验证
+- **完整信息**：包含验证过程的所有详情
+- **关联数据**：客户端、项目和项目流程信息
+- **详细状态**：当前状态、尝试次数、限制和时间戳
+- **配置**：重定向 URL、Webhook 和安全配置
 - **多种语言**：支持 JavaScript、Python、PHP 和 Swift
 - **错误处理**：针对不同场景提供详细的错误响应
 
@@ -147,6 +147,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`
 
 </details>

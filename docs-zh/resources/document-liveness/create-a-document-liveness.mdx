@@ -1,8 +1,8 @@
 ---
 id: create-a-document-liveness
-title: "Create a Document Liveness Validation"
+title: "创建证件活体检测验证"
 sidebar_label: "创建证件活体检测"
-description: "Run real-time document presentation attack detection (screen replay, printed copy, portrait substitution, digital manipulation) and optional AI forensic analysis via POST /v2/document-liveness."
+description: "通过 POST /v2/document-liveness 实时检测证件呈现攻击（屏幕翻拍、打印件、肖像替换、数字篡改），并可选择进行 AI 取证分析。"
 hide_table_of_contents: true
 keywords:
   - POST /v2/document-liveness
@@ -15,18 +15,18 @@ slug: /resources/create-a-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Document Liveness Validation
+# 创建证件活体检测验证
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness"
-	title="Create a Document Liveness Validation"
-	summary="Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report."
+	title="创建证件活体检测验证"
+	summary="使用屏幕翻拍、打印件、肖像替换和数字篡改流水线的任意组合评估单张身份证件图像，各流水线具有独立的 SOFT / REGULAR / HARD 阈值，并可选择生成结构化的 AI forensicAnalysis 报告。"
 	badges={[
-		{ label: "Credits returned if the source can't be reached", tone: "success" },
-		{ label: "Forensic report: no separate charge", tone: "info" },
-		{ label: "$0.24 per document with all 4 pipelines (list) → $0.04 enterprise", tone: "neutral" },
+		{ label: "若无法连接数据源，则退还额度", tone: "success" },
+		{ label: "取证报告：不另收费", tone: "info" },
+		{ label: "启用全部 4 条流水线时每份证件 $0.24（标价）→ 企业版 $0.04", tone: "neutral" },
 	]}
 	timeoutMs={30000}
 	headers={[
@@ -57,28 +57,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect photographs of screens, monitors, tablets, or smartphones.",
+			description: "检测翻拍屏幕、显示器、平板电脑或智能手机的照片。",
 		},
 		{
 			name: "validatePrintedCopy",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect photocopies and printed reproductions.",
+			description: "检测复印件和打印复制品。",
 		},
 		{
 			name: "validatePortraitSubstitution",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect physically pasted or digitally swapped portraits.",
+			description: "检测实体粘贴或数字替换的肖像。",
 		},
 		{
 			name: "validateDigitalManipulation",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect edited text fields, cloned backgrounds, and synthetic templates.",
+			description: "检测经过编辑的文本字段、克隆的背景和合成模板。",
 		},
 		{
 			name: "screenReplayCalibration",
@@ -95,7 +95,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Printed Copy (`0.35` / `0.50` / `0.70`).",
+			description: "打印件的阈值（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
 			name: "portraitSubstitutionCalibration",
@@ -103,7 +103,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Portrait Substitution (`0.35` / `0.50` / `0.70`).",
+			description: "肖像替换的阈值（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
 			name: "digitalManipulationCalibration",
@@ -111,21 +111,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Digital Manipulation (`0.35` / `0.50` / `0.70`).",
+			description: "数字篡改的阈值（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
 			name: "ignoreDocumentCroppedValidation",
 			type: "boolean",
 			required: false,
 			default: false,
-			description: "Suppress advisory `DOCUMENT_CROPPED` warnings.",
+			description: "抑制提示性 `DOCUMENT_CROPPED` 警告。",
 		},
 		{
 			name: "ignoreColourLessValidation",
 			type: "boolean",
 			required: false,
 			default: false,
-			description: "Suppress advisory `COLORLESS_DOCUMENT` warnings.",
+			description: "抑制提示性 `COLORLESS_DOCUMENT` 警告。",
 		},
 		{
 			name: "includeForensicReport",
@@ -147,10 +147,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "documentValidationId",
 			type: "string",
 			required: false,
-			description: "Optional 24-hex `DocumentValidation` ID (owned by your tenant) to link this liveness check to.",
+			description: "要与此活体检测关联的 24 位十六进制 `DocumentValidation` ID（可选，须归您的租户所有）。",
 		},
 	]}
-	paramFootnote="*At least one of the four `validate*` parameters must be `true`, otherwise the API returns `409 Conflict`."
+	paramFootnote="四个 `validate*` 参数中至少有一个必须为 `true`，否则 API 会返回 `409 Conflict`。"
 	sampleBody={{
 		image: "<base64-or-allowlisted-https-url>",
 		validateScreenReplay: true,
@@ -169,7 +169,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-live",
 			label: "200 OK (Live)",
-			description: "Genuine physical ID card passing all 4 pipelines with AI forensic analysis.",
+			description: "通过全部 4 条流水线的真实实体身份证件，附 AI 取证分析。",
 			body: {
 				id: "DL9X2",
 				data: {
@@ -221,7 +221,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-spoof",
 			label: "200 OK (Spoof)",
-			description: "Screen replay presentation attack detected with suspicious regions highlighted.",
+			description: "检测到屏幕翻拍呈现攻击，并高亮显示可疑区域。",
 			body: {
 				id: "DL9X3",
 				data: {
@@ -277,7 +277,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 413,
 			id: "413-too-large",
 			label: "413 / 409 / 400",
-			description: "Validation or payload size error (never billed).",
+			description: "校验错误或载荷大小错误（从不计费）。",
 			body: {
 				code: "PayloadTooLarge",
 				message: "IMAGE_TOO_LARGE",
@@ -287,7 +287,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 503,
 			id: "503-unavailable",
 			label: "503 Unavailable",
-			description: "Transient upstream unavailability or 25s deadline exceeded (never billed).",
+			description: "上游服务暂时不可用或超出 25 秒时限（从不计费）。",
 			body: {
 				code: "ServiceUnavailable",
 				message: "document_liveness_unavailable",
@@ -295,28 +295,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"One price per document with all four pipelines ($0.24 list, scaling down to $0.04 on SmartEnterprise); each enabled pipeline costs a quarter of it; includeForensicReport: true has no separate charge.",
-		"At least one of validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, or validateDigitalManipulation must be true.",
-		"If Verifik can't query the main source (validation errors, 503, or the 25s timeout), the credits are returned, so the call costs $0. Once the check has been requested from the source, the credits are charged.",
+		"每份证件统一价格，涵盖全部四条流水线（标价 $0.24，SmartEnterprise 低至 $0.04）；每条启用的流水线收取其四分之一；includeForensicReport: true 不单独收费。",
+		"validateScreenReplay、validatePrintedCopy、validatePortraitSubstitution 或 validateDigitalManipulation 中至少有一个必须为 true。",
+		"如果 Verifik 无法查询主数据源（校验错误、503 或 25 秒超时），额度将被退还，因此该次调用费用为 $0。一旦已向数据源请求检查，则会扣除额度。",
 	]}
 />
 
-## Pricing & Reliability
+## 定价与可靠性
 
-- **Billing**: One price per document with all four pipelines (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). Each enabled pipeline costs a quarter of it. `includeForensicReport: true` has no separate charge. See [Pricing & Reliability](/verifik-zh/resources/document-liveness/capture-pricing-and-reliability).
-- **Credits returned when the check can't run**: if Verifik can't query the main source (validation errors `4xx`, `503`, or the 25s timeout), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
+- **计费**：每份证件统一价格，涵盖全部四条流水线（标价 `$0.24`，SmartEnterprise 低至 `$0.04`）。每条启用的流水线收取其四分之一。`includeForensicReport: true` 不单独收费。请参阅[定价与可靠性](/verifik-zh/resources/document-liveness/capture-pricing-and-reliability)。
+- **检查无法运行时退还额度**：如果 Verifik 无法查询主数据源（校验错误 `4xx`、`503` 或 25 秒超时），额度将被退还，因此该次调用费用为 `$0`。一旦已向数据源请求检查，则会扣除额度。
 
-## Error Reference
+## 错误参考
 
-| HTTP 状态 | `code` | Typical `message` | Meaning & Action | Billed? |
+| HTTP 状态 | `code` | 典型 `message` | 含义与处理 | 是否计费 |
 | :--- | :--- | :--- | :--- | :--- |
-| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | Unsupported image bytes, non-allowlisted URL, or URL fetch exceeded 10s cap. | No |
+| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | 图像字节不受支持、URL 不在白名单内，或获取 URL 超过 10 秒上限。 | No |
 | `401` | `Unauthorized` | `Authentication required` | Bearer 令牌缺失或无效。 | No |
-| `403` | `Forbidden` | `forbidden` | Token/staff lacks permission for Document Liveness. | No |
-| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | Enable at least one `validate*` flag, or top up account/team credits. | No |
-| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | Decoded image exceeds the `8 MB` limit. Resize/compress before sending. | No |
-| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | Submitted image could not be processed due to safety/content restrictions. | No |
-| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | Transient upstream error or 25s deadline exceeded. Safe to retry with backoff. | No |
+| `403` | `Forbidden` | `forbidden` | 令牌或员工没有证件活体检测的权限。 | No |
+| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | 请启用至少一个 `validate*` 标志，或为账户/团队充值额度。 | No |
+| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | 解码后的图像超过 `8 MB` 限制。请在发送前调整大小或压缩。 | No |
+| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | 由于安全/内容限制，无法处理所提交的图像。 | No |
+| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | 上游服务暂时性错误或超出 25 秒时限。可以使用退避策略安全重试。 | No |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -327,9 +327,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/document-liveness
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `image` (Base64 / data URI / allowlisted Verifik HTTPS URL, max 8 MB) plus at least one of `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`.
-- Optional calibration (`SOFT` | `REGULAR` | `HARD`, default `REGULAR`): `screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`.
-- Optional flags: `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`, `includeForensicReport`, `saveImage`, `documentValidationId`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`image`（Base64 / 数据 URI / 白名单内的 Verifik HTTPS URL，最大 8 MB），以及 `validateScreenReplay`、`validatePrintedCopy`、`validatePortraitSubstitution`、`validateDigitalManipulation` 中的至少一个。
+- 可选校准（`SOFT` | `REGULAR` | `HARD`，默认 `REGULAR`）：`screenReplayCalibration`、`printedCopyCalibration`、`portraitSubstitutionCalibration`、`digitalManipulationCalibration`。
+- 可选标志：`ignoreDocumentCroppedValidation`、`ignoreColourLessValidation`、`includeForensicReport`、`saveImage`、`documentValidationId`。
 
 </details>

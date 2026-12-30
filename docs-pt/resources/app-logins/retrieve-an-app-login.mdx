@@ -1,8 +1,8 @@
 ---
 id: retrieve-an-app-login
-title: "Retrieve an App Login"
+title: "Consultar um login de aplicativo"
 sidebar_label: "Consultar um login de aplicativo"
-description: "Retrieve a single app login record by its ID with optional populated fields"
+description: "Obtenha um único registro de login de aplicativo pelo ID, com campos populados opcionais"
 hide_table_of_contents: true
 keywords:
   - 'v2/app-logins/{id}'
@@ -25,14 +25,14 @@ slug: /resources/retrieve-an-app-login
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve an App Login
+# Consultar um login de aplicativo
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-logins/{id}"
-	title="Retrieve an App Login"
-	summary="Retrieve a single app login record by its ID with optional populated fields"
+	title="Consultar um login de aplicativo"
+	summary="Obtenha um único registro de login de aplicativo pelo ID, com campos populados opcionais"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique ID of the app login record you want to retrieve"
+			"description": "O ID único do registro de login de aplicativo que você deseja obter"
 		}
 	]}
 	queryParams={[
@@ -60,7 +60,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "array",
 			"required": false,
-			"description": "An array specifying which validation fields to populate (e.g., biometricValidation)"
+			"description": "Array que especifica quais campos de validação popular (por exemplo, biometricValidation)"
 		}
 	]}
 	sampleParams={{"id":"66e464acbad79f3a380d408f"}}
@@ -108,7 +108,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/app-logins/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- Parâmetros de caminho: `id`
+- Parâmetros de consulta: `populates[]`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: liveness-score
-title: "Liveness Score"
+title: "活体检测分数"
 sidebar_label: "活体评分"
-description: "Liveness score for a single face image (stable public API)"
+description: "单张人脸图像的活体分数（稳定的公开 API）"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/liveness-score
@@ -12,28 +12,28 @@ slug: /biometrics/liveness-score
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Liveness Score
+# 活体检测分数
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/liveness-score"
-	title="Face Liveness Score"
-	summary="Returns a single-image passive presentation attack detection (PAD) liveness score and pass/fail outcome using Verifik's iBeta Level 2 certified biometric stack."
+	title="人脸活体检测分数"
+	summary="使用 Verifik 通过 iBeta Level 2 认证的生物识别技术，返回单张图像的被动呈现攻击检测（PAD）活体分数以及通过/不通过结果。"
 	badges={[
-		{ label: "iBeta Level 2 Certified", tone: "success" },
-		{ label: "ISO 30107 Level 1 & 2 PAD", tone: "info" },
-		{ label: "Same AppFeature billing as /liveness", tone: "neutral" },
+		{ label: "通过 iBeta 二级认证", tone: "success" },
+		{ label: "ISO 30107 一级和二级 PAD", tone: "info" },
+		{ label: "与 /liveness 相同的 AppFeature 计费", tone: "neutral" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origin of capture (`DESKTOP`, `IOS`, `ANDROID`)." },
-		{ name: "image", type: "string", required: true, example: "<base64 or https url>", description: "Base64 image data (data URI or raw base64) or `https` URL (downloaded and converted internally)." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "采集来源（`DESKTOP`、`IOS`、`ANDROID`）。" },
+		{ name: "image", type: "string", required: true, example: "<base64 or https url>", description: "Base64 图像数据（data URI 或原始 base64）或 `https` URL（在内部下载并转换）。" },
 		{ name: "collection_id", type: "string", required: false, description: "与活体检测尝试关联的可选集合。" },
-		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "Threshold for pass/fail (`liveness_score > min_score`)." },
+		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "通过/不通过的阈值（`liveness_score > min_score`）。" },
 	]}
 	sampleBody={{ os: "DESKTOP", image: "<base64 or https url>", liveness_min_score: 0.6 }}
 	responses={[
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Passive face liveness score and pass/fail decision.",
+			description: "被动人脸活体分数以及通过/不通过判定。",
 			body: {
 				id: "JQ4RM",
 				data: { passed: true, min_score: 0.6, liveness_score: 0.98 },
@@ -57,13 +57,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | | `POST .../liveness` | `POST .../liveness-score` |
 | --- | --- | --- |
-| Use | Standard liveness detection | Score-focused liveness response |
-| Billing | Liveness AppFeature | Same liveness AppFeature (path rewritten for credits) |
-| Body | `os`, `image`, optional `collection_id`, `liveness_min_score` | Same |
+| 用途 | 标准活体检测 | 以分数为主的活体检测响应 |
+| 计费 | 活体检测 AppFeature | 相同的活体检测 AppFeature（为计算额度而重写路径） |
+| 请求体 | `os`、`image`，可选：`collection_id`、`liveness_min_score` | 相同 |
 
-## Image requirements
+## 图像要求
 
-The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of border padding, at least 80 pixels between the pupils, and no more than ±30° pitch or yaw. See [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements).
+画面中必须只有一张完整可见的人脸，人脸框至少为 `224x224` 像素，边缘留白至少 25 像素，瞳距至少 80 像素，俯仰或偏航角不超过 ±30°。请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -74,7 +74,7 @@ The frame must contain a single fully visible face with a face box of at least `
 POST https://api.verifik.co/v2/face-recognition/liveness-score
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `os`, `image`. Optional: `collection_id`, `liveness_min_score` (default `0.6`).
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`os`、`image`。可选：`collection_id`、`liveness_min_score`（默认 `0.6`）。
 
 </details>

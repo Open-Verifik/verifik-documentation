@@ -1,8 +1,8 @@
 ---
 id: retrieve-an-email-validation
-title: "Retrieve an Email Validation"
+title: "Obter uma validação de e-mail"
 sidebar_label: "Consultar uma validação de e-mail"
-description: "Retrieve a specific email validation record using its unique identifier"
+description: "Obtenha um registro de validação de e-mail específico pelo seu identificador único"
 hide_table_of_contents: true
 keywords:
   - 'v2/email-validations/{id}'
@@ -25,14 +25,14 @@ slug: /resources/retrieve-an-email-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve an Email Validation
+# Obter uma validação de e-mail
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations/{id}"
-	title="Retrieve an Email Validation"
-	summary="This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data."
+	title="Obter uma validação de e-mail"
+	summary="Este serviço retorna um registro de validação de e-mail específico pelo seu identificador único. A resposta inclui todos os detalhes do processo de validação, como status, informações do OTP e dados do projeto associado."
 	headers={[
 		{
 			"name": "Accept",
@@ -120,21 +120,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 **Tipo:** String  
 **Obrigatório:** Obrigatório  
-**Value:** `application/json`
+**Valor:** `application/json`
 
 #### `Authorization`
 
 **Tipo:** String  
 **Obrigatório:** Obrigatório  
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Valor:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### Características
 
-- **Retrieval by ID**: Get a specific email validation using its unique ID
-- **Complete Information**: Includes all details of the validation process
-- **Related Data**: Client, project and project flow information
-- **Detailed Status**: Current status, attempts, limits and timestamps
-- **Configuration**: Redirect URLs, webhooks and security configurations
+- **Consulta por ID**: obtenha uma validação de e-mail específica pelo ID único
+- **Informações completas**: inclui todos os detalhes do processo de validação
+- **Dados relacionados**: informações de cliente, projeto e fluxo de projeto
+- **Status detalhado**: status atual, tentativas, limites e datas
+- **Configuração**: URLs de redirecionamento, webhooks e configurações de segurança
 - **Várias linguagens**: suporte a JavaScript, Python, PHP e Swift
 - **Tratamento de erros**: respostas de erro detalhadas para diferentes cenários
 
@@ -147,6 +147,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

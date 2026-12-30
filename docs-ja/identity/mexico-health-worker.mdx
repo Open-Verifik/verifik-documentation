@@ -157,9 +157,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 これは資格のスクリーニングであり、本人確認そのものではありません。すべての免許には [専門免許](/verifik-ja/identity/mexico-cedula-profesional) を使ってください。身分記録には [メキシコ市民（CURP）](/verifik-ja/identity/mexico) を使ってください。
 
-## API reference
+## API リファレンス
 
-### How matching works
+### 照合の仕組み
 
 照会は一般の免許エンドポイントと同じで、その後に保健フィルタが適用されます。
 
@@ -168,7 +168,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **氏名** は完全な氏名の一致です。一致した免許に保健の称号が一つもなければ、応答は **404** です。
 - `nonHealthCount` は見つかったあと除外された免許の件数です。このエンドポイントが 200 を返すとき、`isHealthWorker` は常に `true` です。
 
-### Notes
+### 備考
 
 - **404** は保健の免許が見つからなかったことを意味します。免許がまったくない有効な CURP と、非保健の免許（例: 法学）しか持たない人が含まれます。
 - Smart Batch では、その 404 は失敗した行ではなく、完了したスクリーニング結果です。
@@ -190,6 +190,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/mx/health-worker
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- クエリパラメータ: `documentType`、`documentNumber`、`firstName`、`lastName`
 
 </details>

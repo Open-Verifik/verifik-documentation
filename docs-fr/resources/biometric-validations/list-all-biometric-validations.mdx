@@ -1,8 +1,8 @@
 ---
 id: list-all-biometric-validations
-title: "List All Biometric Validations"
+title: "Lister toutes les validations biométriques"
 sidebar_label: "Lister toutes les validations biométriques"
-description: "Retrieve a list of biometric validation records based on specified filters and parameters"
+description: "Récupérer une liste de validations biométriques selon les filtres et paramètres indiqués"
 hide_table_of_contents: true
 keywords:
   - GET /v2/biometric-validations
@@ -12,33 +12,33 @@ slug: /resources/list-all-biometric-validations
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Biometric Validations
+# Lister toutes les validations biométriques
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations"
-	title="List All Biometric Validations"
-	summary="Retrieve a paginated, filterable list of biometric validation records owned by your authenticated client."
+	title="Lister toutes les validations biométriques"
+	summary="Récupérez une liste paginée et filtrable des validations biométriques appartenant à votre client authentifié."
 	badges={[
 		{ label: "Lecture gratuite (0 crédit)", tone: "success" },
-		{ label: "Paginated & filterable", tone: "info" },
+		{ label: "Pagination et filtres", tone: "info" },
 	]}
 	headers={[
 		{ name: "Accept", value: "application/json", required: true, description: "Format de la réponse." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	queryParams={[
-		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number (starts at `1`)." },
-		{ name: "perPage", type: "number", required: false, default: 20, example: 10, description: "Items per page." },
-		{ name: "offset", type: "number", required: false, description: "Alternative to `page` for skipping records." },
-		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow"], description: "Related entities to populate." },
-		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], example: "validated", description: "Filter by validation status." },
-		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "login", description: "Filter by validation type." },
-		{ name: "where_livenessSession", type: "string", required: false, description: "Filter by liveness session ObjectId." },
-		{ name: "in_status", type: "string[]", required: false, description: "Filter by multiple statuses (e.g. `in_status[]=validated&in_status[]=failed`)." },
-		{ name: "where>_createdAt", type: "string", required: false, description: "Filter records created after an ISO date (e.g. `2026-12-01`)." },
-		{ name: "sort", type: "string", required: false, default: "-createdAt", example: "-createdAt", description: "Sort order (prefix with `-` for descending)." },
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Numéro de page (à partir de `1`)." },
+		{ name: "perPage", type: "number", required: false, default: 20, example: 10, description: "Éléments par page." },
+		{ name: "offset", type: "number", required: false, description: "Alternative à `page` pour ignorer des enregistrements." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow"], description: "Entités associées à développer." },
+		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], example: "validated", description: "Filtrer par statut de validation." },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "login", description: "Filtrer par type de validation." },
+		{ name: "where_livenessSession", type: "string", required: false, description: "Filtrer par ObjectId de session de vivacité." },
+		{ name: "in_status", type: "string[]", required: false, description: "Filtrer par plusieurs statuts (par ex. `in_status[]=validated&in_status[]=failed`)." },
+		{ name: "where>_createdAt", type: "string", required: false, description: "Filtrer les enregistrements créés après une date ISO (par ex. `2026-12-01`)." },
+		{ name: "sort", type: "string", required: false, default: "-createdAt", example: "-createdAt", description: "Ordre de tri (préfixe `-` pour un tri décroissant)." },
 	]}
 	sampleQuery={{ page: 1, perPage: 10, where_status: "validated", where_type: "login", sort: "-createdAt" }}
 	responses={[
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Paginated biometric validation list.",
+			description: "Liste paginée des validations biométriques.",
 			body: {
 				success: true,
 				data: [
@@ -84,6 +84,6 @@ GET https://api.verifik.co/v2/biometric-validations
 ```
 
 - En-têtes : `Accept: application/json`, `Authorization: Bearer <token>`
-- Query params: `page`, `perPage`, `offset`, `populates[]`, `where_status`, `where_type`, `where_livenessSession`, `in_status`, `where>_createdAt`, `sort`.
+- Paramètres de requête : `page`, `perPage`, `offset`, `populates[]`, `where_status`, `where_type`, `where_livenessSession`, `in_status`, `where>_createdAt`, `sort`.
 
 </details>

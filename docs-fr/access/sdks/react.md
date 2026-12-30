@@ -1,12 +1,12 @@
 ---
 id: react
-title: React SDK (@verifik/access-react)
+title: "SDK React (@verifik/access-react)"
 sidebar_label: "SDK React (@verifik/access-react)"
 description: Fournisseur React Context, hooks (useVerifikAuth, useStepUp, usePasskeys, useSessions), composants SignInButton et StepUpGuard pour SmartAccess
 slug: /access/sdks/react
 ---
 
-# React SDK (`@verifik/access-react`)
+# SDK React (`@verifik/access-react`)
 
 `@verifik/access-react` fournit le Context React, les hooks et les composants d'interface propulsés par [`@verifik/access`](/verifik-fr/access/sdks/core). Requiert `react >= 18.0.0` (compatible React 18 et 19).
 

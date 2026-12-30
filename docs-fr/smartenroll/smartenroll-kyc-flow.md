@@ -1,6 +1,6 @@
 ---
 id: smartenroll-kyc-flow
-title: "SmartEnroll KYC Flow - End User Guide"
+title: "Parcours KYC SmartEnroll - Guide de l'utilisateur final"
 sidebar_label: "Parcours KYC SmartEnroll - Guide de l'utilisateur final"
 description: "Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective"
 slug: /smartenroll/smartenroll-kyc-flow
@@ -8,7 +8,7 @@ slug: /smartenroll/smartenroll-kyc-flow
 
 import { User, Mail, Phone, FileText, ScanFace, CheckCircle, AlertCircle } from 'lucide-react';
 
-# SmartEnroll KYC Flow - End User Guide
+# Parcours KYC SmartEnroll - Guide de l'utilisateur final
 
 The **SmartEnroll KYC Flow** is a comprehensive identity verification process that guides end-users through a secure onboarding experience. This flow combines multiple verification methods including email validation, phone verification, document scanning, and biometric authentication to ensure the highest level of security and compliance.
 
@@ -16,11 +16,11 @@ The **SmartEnroll KYC Flow** is a comprehensive identity verification process th
 The screens look different there. See [SmartEnroll's new look](/verifik-fr/smartenroll/new-screens), with pictures of every step.
 :::
 
-## Overview
+## Présentation
 
 The SmartEnroll KYC Flow is designed to be intuitive and user-friendly while maintaining strict security standards. The process typically takes a few minutes to complete and guides users through each verification step with clear instructions and visual feedback.
 
-## Flow Overview
+## Vue d'ensemble du parcours
 
 The complete KYC verification process consists of the following steps:
 
@@ -38,9 +38,9 @@ The complete KYC verification process consists of the following steps:
 
 ## Step-by-Step Guide
 
-### Step 1: Account Registration
+### Étape 1 : inscription du compte
 
-<img src="/img/smartEnroll-end-user/1-sign-up-form.png" alt="Sign-up Form" />
+<img src="/img/smartEnroll-end-user/1-sign-up-form.png" alt="Formulaire d'inscription" />
 
 The onboarding process begins with creating an account. Users are required to provide essential information:
 
@@ -62,7 +62,7 @@ The onboarding process begins with creating an account. Users are required to pr
   - **Company**: User's company name
   - **Role**: User's job role or position (selected from dropdown)
 
-#### Legal Agreements
+#### Accords juridiques
 
 Before proceeding, users must:
 
@@ -71,7 +71,7 @@ Before proceeding, users must:
 
 Both agreements are accessible via clickable links, allowing users to review the full legal documents before accepting.
 
-:::tip User Tip
+:::tip Conseil à l'utilisateur
 Make sure all information is accurate and matches your official documents. Any discrepancies may cause delays in the verification process.
 :::
 
@@ -91,7 +91,7 @@ After account registration, users must verify their email address to ensure it's
 
 2. **Enter Verification Code**: Users are prompted to enter the 6-digit verification code received in their email inbox.
 
-3. **Code Validation**: 
+3. **Validation du code** : 
    - The code is typically valid for a limited time (usually 5-10 minutes)
    - Users can request a new code if the current one expires
    - Multiple attempts may be allowed, but excessive failed attempts may temporarily lock the account
@@ -130,7 +130,7 @@ The verification method depends on the organization's configuration:
 
 4. **Resend Code**: Similar to email verification, users can request a new code if needed.
 
-:::tip User Tip
+:::tip Conseil à l'utilisateur
 Ensure your phone has good network connectivity and can receive SMS or WhatsApp messages before starting this step.
 :::
 
@@ -138,9 +138,9 @@ After successful phone verification, users proceed to the KYC instructions scree
 
 ---
 
-### Step 4: KYC Instructions
+### Étape 4 : instructions KYC
 
-<img src="/img/smartEnroll-end-user/4-instructions-kyc.png" alt="KYC Instructions" />
+<img src="/img/smartEnroll-end-user/4-instructions-kyc.png" alt="Instructions KYC" />
 
 Before beginning the document and biometric verification process, users are presented with clear instructions on what to expect and how to prepare.
 
@@ -153,7 +153,7 @@ The instructions screen typically includes:
   - Documents must be valid and not expired
   - Documents must be clear and legible
   - Both front and back sides may be required
-- **Biometric Requirements**:
+- **Exigences biométriques** :
   - Users will need to take a selfie for facial recognition
   - Good lighting is recommended
   - Face must be clearly visible
@@ -162,11 +162,11 @@ The instructions screen typically includes:
 
 #### Optional: Skip Instructions
 
-<img src="/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png" alt="Skip KYC Instructions" />
+<img src="/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png" alt="Ignorer les instructions KYC" />
 
 Some implementations may allow users to skip the instructions if they're already familiar with the process. However, it's recommended to review the instructions for first-time users.
 
-:::tip User Tip
+:::tip Conseil à l'utilisateur
 Take a moment to read the instructions carefully. Being prepared will help you complete the verification faster and avoid common mistakes.
 :::
 
@@ -186,7 +186,7 @@ Common document types include:
 
 - **Government Identity Document**: National ID card, citizenship card, or similar government-issued identification
 - **Passport**: Valid passport from the user's country
-- **Driving License**: Valid driver's license
+- **Permis de conduire** : permis de conduire valide
 
 #### Document Selection Process
 
@@ -212,7 +212,7 @@ After selecting the document type, users proceed to document capture.
 
 Users have two options for capturing their identity document:
 
-#### Upload Methods
+#### Méthodes de téléversement
 
 1. **Camera Capture**: Use the device's camera to take a photo of the physical document in real-time
    - Provides better quality and real-time validation
@@ -233,7 +233,7 @@ When using the camera:
 - **Edges**: Capture the entire document within the frame
 - **No Obstructions**: Ensure nothing is covering any part of the document
 
-<img src="/img/smartEnroll-end-user/8-uploading-frontside-document.png" alt="Uploading Front Side" />
+<img src="/img/smartEnroll-end-user/8-uploading-frontside-document.png" alt="Téléversement du recto" />
 
 The system provides real-time feedback during capture:
 
@@ -255,7 +255,7 @@ After capturing the front side, users see a preview and can:
 
 Many identity documents require both front and back sides to be verified. After successfully capturing the front side, users proceed to capture the back side.
 
-#### Back Side Capture Process
+#### Capture du verso
 
 The process is similar to front side capture:
 
@@ -274,11 +274,11 @@ After both sides are captured, the system processes the documents.
 
 ### Step 8: Document Processing - OCR Extraction
 
-<img src="/img/smartEnroll-end-user/11-ocr-extraction-for-document.png" alt="OCR Extraction" />
+<img src="/img/smartEnroll-end-user/11-ocr-extraction-for-document.png" alt="Extraction OCR" />
 
 Once both sides of the document are uploaded, the system automatically processes the images using Optical Character Recognition (OCR) technology.
 
-#### OCR Processing
+#### Traitement OCR
 
 The system extracts key information from the document:
 
@@ -286,26 +286,26 @@ The system extracts key information from the document:
   - Nom complet
   - Date of birth
   - Numéro du document
-  - Nationality
+  - Nationalité
 - **Document Details**:
   - Document type
   - Issue date
   - Expiration date
-  - Issuing authority
-- **Security Features**:
+  - Autorité de délivrance
+- **Éléments de sécurité** :
   - Verification of security elements
-  - Tampering detection
-  - Authenticity checks
+  - Détection des falsifications
+  - Contrôles d'authenticité
 
-#### Processing Indicators
+#### Indicateurs de traitement
 
-During processing, users typically see:
+Pendant le traitement, les utilisateurs voient généralement :
 
 - **Loading Indicator**: Progress animation showing the system is working
 - **Status Messages**: Updates on what the system is checking
-- **Estimated Time**: How long processing might take
+- **Durée estimée** : temps que peut prendre le traitement
 
-:::tip User Tip
+:::tip Conseil à l'utilisateur
 Processing usually takes 10-30 seconds. Please be patient and don't close the browser or app during this time.
 :::
 
@@ -319,32 +319,32 @@ After OCR extraction, the system validates the extracted data.
 
 The system performs comprehensive validation checks on the document and extracted data.
 
-#### Validation Checks
+#### Contrôles de validation
 
 The system verifies:
 
 1. **Document Authenticity**:
    - Security features verification
-   - Tampering detection
-   - Format validation
+   - Détection des falsifications
+   - Validation du format
    - Expiration status
 
-2. **Data Consistency**:
+2. **Cohérence des données** :
    - Comparison with registration information (name matching)
-   - Cross-field validation
-   - Format validation (dates, numbers, etc.)
+   - Validation entre champs
+   - Validation du format (dates, chiffres, etc.)
 
 3. **Database Screening** (if enabled):
    - Government database verification
-   - Blacklist checks
+   - Contrôles de liste noire
    - Criminal record checks (if configured)
 
-4. **Quality Checks**:
-   - Image clarity
+4. **Contrôles de qualité** :
+   - Netteté de l'image
    - Readability of extracted text
    - Completeness of information
 
-#### Validation Results
+#### Résultats de validation
 
 - **Success**: If all validations pass, users proceed to biometric verification
 - **Issues Found**: If problems are detected, users may see:
@@ -356,7 +356,7 @@ The system verifies:
 If validation fails, carefully review the error message. Common issues include:
 - Document expired or not yet valid
 - Name mismatch with registration information
-- Poor image quality
+- Mauvaise qualité d'image
 - Document not fully visible in the photo
 :::
 
@@ -364,33 +364,33 @@ After successful document validation, users proceed to biometric verification.
 
 ---
 
-### Step 10: Biometric Instructions
+### Étape 10 : instructions biométriques
 
-<img src="/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png" alt="Biometric Instructions" />
+<img src="/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png" alt="Instructions biométriques" />
 
 Before beginning biometric verification, users receive instructions on how to complete the facial recognition process successfully.
 
-#### Preparation Guidelines
+#### Consignes de préparation
 
 The instructions typically include:
 
-- **Environment Requirements**:
-  - Good lighting (natural light preferred)
-  - Plain background
+- **Exigences relatives à l'environnement** :
+  - Bon éclairage (lumière naturelle de préférence)
+  - Arrière-plan uni
   - No face coverings (unless required for medical/religious reasons)
   - Remove glasses if possible (or ensure no glare)
 
-- **Positioning**:
+- **Positionnement** :
   - Face the camera directly
   - Keep face centered in the frame
   - Maintain appropriate distance (not too close or far)
   - Keep head straight, not tilted
 
-- **Liveness Detection**:
+- **Détection de vivacité** :
   - Users may need to perform specific actions:
-    - Blink eyes
-    - Turn head left/right
-    - Smile
+    - Cligner des yeux
+    - Tourner la tête à gauche/à droite
+    - Sourire
     - Follow on-screen prompts
   - These actions prove the user is a live person, not a photo or video
 
@@ -399,7 +399,7 @@ The instructions typically include:
   - Number of attempts allowed
   - What happens if verification fails
 
-:::tip User Tip
+:::tip Conseil à l'utilisateur
 Find a quiet, well-lit space before starting biometric verification. Follow the on-screen instructions carefully for the best results.
 :::
 
@@ -409,7 +409,7 @@ After reviewing the instructions, users proceed to the actual biometric capture.
 
 ### Step 11: Biometric Verification
 
-<img src="/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png" alt="Biometric Verification" />
+<img src="/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png" alt="Vérification biométrique" />
 
 This is the final verification step where users complete facial recognition and liveness detection.
 
@@ -417,35 +417,35 @@ This is the final verification step where users complete facial recognition and 
 
 1. **Camera Access**: The system requests permission to access the device's camera (if not already granted).
 
-2. **Face Detection**: 
+2. **Détection du visage** : 
    - The system detects the user's face in real-time
    - Visual guides help position the face correctly
    - Users see feedback on positioning and lighting
 
-3. **Liveness Detection**:
-   - Users perform specific actions as prompted:
+3. **Détection de vivacité** :
+   - Les utilisateurs effectuent les actions demandées :
      - Blink eyes when instructed
      - Turn head in specified directions
      - Smile or make facial expressions
    - These actions prove the user is physically present
 
-4. **Face Matching**:
+4. **Correspondance faciale** :
    - The system compares the captured selfie with:
      - The photo from the identity document
      - The registration information
    - A similarity score is calculated (must meet the configured threshold)
 
-5. **Real-time Feedback**:
+5. **Retour en temps réel** :
    - Users see immediate feedback on:
-     - Face positioning
-     - Lighting quality
-     - Action completion
-     - Overall progress
+     - Position du visage
+     - Qualité de l'éclairage
+     - Réalisation des actions
+     - Progression globale
 
-#### Attempt Limits
+#### Nombre de tentatives
 
 Users typically have 3-10 attempts (depending on configuration) to complete biometric verification successfully. If all attempts fail, users may need to:
-- Contact support
+- Contacter l'assistance
 - Retry the entire process
 - Use alternative verification methods (if available)
 
@@ -460,9 +460,9 @@ After successful biometric verification, users see the completion screen.
 
 ---
 
-### Step 12: Successful KYC Completion
+### Étape 12 : KYC terminé avec succès
 
-<img src="/img/smartEnroll-end-user/15-successful-kyc-completion.png" alt="KYC Completion" />
+<img src="/img/smartEnroll-end-user/15-successful-kyc-completion.png" alt="Fin du KYC" />
 
 Congratulations! Upon successful completion of all verification steps, users see a confirmation screen.
 
@@ -472,20 +472,20 @@ The completion screen typically displays:
 
 - **Success Message**: Confirmation that KYC verification is complete
 - **Verification Status**: Summary of completed steps:
-  - ✓ Email verified
-  - ✓ Phone verified
+  - ✓ E-mail vérifié
+  - ✓ Téléphone vérifié
   - ✓ Document verified
-  - ✓ Biometric verified
+  - ✓ Biométrie vérifiée
 - **Next Steps**: Information about what happens next:
-  - Account activation
+  - Activation du compte
   - Access to services
   - Redirection to dashboard or application
 - **Reference Number**: A unique verification reference (if provided)
 - **Support Information**: Contact details for support if needed
 
-#### What Happens Next
+#### Et ensuite ?
 
-After completion:
+Une fois le parcours terminé :
 
 1. **Account Activation**: The user's account is typically activated immediately or within a short processing time
 2. **Redirection**: Users are automatically redirected to:
@@ -495,7 +495,7 @@ After completion:
 3. **Notification**: Users may receive confirmation via email or SMS
 4. **Access**: Users can now access the services they signed up for
 
-:::tip Success
+:::tip Succès
 You've successfully completed the KYC verification process! Your account should now be fully activated and ready to use.
 :::
 
@@ -508,7 +508,7 @@ You've successfully completed the KYC verification process! Your account should 
 **Problem**: Not receiving verification code
 - **Solution**: Check spam/junk folder, wait a few minutes, or request a new code
 
-**Problem**: Code expired
+**Problème** : code expiré
 - **Solution**: Click "Resend Code" to receive a new verification code
 
 ### Phone Verification Issues
@@ -524,7 +524,7 @@ You've successfully completed the KYC verification process! Your account should 
 **Problem**: Document not recognized
 - **Solution**: Ensure document is valid, not expired, and clearly visible in the photo
 
-**Problem**: Poor image quality
+**Problème** : mauvaise qualité d'image
 - **Solution**: Improve lighting, ensure document is flat and in focus, retake the photo
 
 **Problem**: Name mismatch
@@ -535,17 +535,17 @@ You've successfully completed the KYC verification process! Your account should 
 **Problem**: Face not detected
 - **Solution**: Improve lighting, remove obstructions, ensure face is centered and clearly visible
 
-**Problem**: Liveness detection fails
-- **Solution**: Follow instructions carefully, perform actions as prompted, ensure good lighting
+**Problème** : échec de la détection de vivacité
+- **Solution** : suivez attentivement les instructions, effectuez les actions demandées et veillez à un bon éclairage
 
-**Problem**: Face matching fails
+**Problème** : échec de la correspondance faciale
 - **Solution**: Ensure you're using the same person's document and selfie, check lighting and positioning
 
 ---
 
 ## Best Practices for Users
 
-### Before Starting
+### Avant de commencer
 
 1. **Prepare Documents**: Have your valid identity document ready
 2. **Check Environment**: Ensure good lighting and a quiet space
@@ -570,7 +570,7 @@ You've successfully completed the KYC verification process! Your account should 
 
 ## Privacy and Security
 
-### Data Protection
+### Protection des données
 
 - All personal information is encrypted and securely stored
 - Documents are processed securely and not shared with unauthorized parties
@@ -581,7 +581,7 @@ You've successfully completed the KYC verification process! Your account should 
 
 - Registration information (name, email, phone)
 - Identity document images and extracted data
-- Biometric data (facial recognition)
+- Données biométriques (reconnaissance faciale)
 - Verification status and results
 
 ### How Information is Used
@@ -593,21 +593,21 @@ You've successfully completed the KYC verification process! Your account should 
 
 ---
 
-## Support
+## Assistance
 
 If you need assistance during the KYC verification process:
 
 1. **Check This Guide**: Review the relevant section for your issue
 2. **Contact Support**: Reach out to the organization's support team
-3. **Technical Issues**: Report technical problems immediately
+3. **Problèmes techniques** : signalez immédiatement les problèmes techniques
 
-:::tip Need Help?
+:::tip Besoin d'aide ?
 Don't hesitate to contact support if you encounter any issues. The support team is there to help you complete the verification process successfully.
 :::
 
 ---
 
-## Frequently Asked Questions
+## Foire aux questions
 
 ### How long does the KYC process take?
 
@@ -635,11 +635,11 @@ Yes, the SmartEnroll KYC Flow is designed to work on both desktop and mobile dev
 
 ---
 
-:::tip Left mid-flow?
+:::tip Vous avez quitté en cours de route ?
 Partners should not send the user back through the sign-up form. Store the App Registration id and mint a continuation URL with [Resend an App Registration Link](/verifik-fr/resources/app-registrations/resend-an-app-registration-link). See [Resume an Incomplete Enrollment](/verifik-fr/smartenroll/resume).
 :::
 
-:::tip Pro Tip
+:::tip Astuce
 Complete the process in one session to avoid having to restart. Make sure you have all required documents and a good internet connection before beginning.
 :::
 

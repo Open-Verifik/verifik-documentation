@@ -168,7 +168,7 @@ Remettez en file d'attente les lignes au statut `"failed"` ou `"partial"` sur un
 
 La requête échoue avec `409 Conflict` (`batch_is_processing`) si le lot est actuellement au statut `"processing"`. Une réponse avec `retried: 0` indique qu'aucune ligne en échec ou partielle éligible ne correspondait.
 
-### Notes
+### Remarques
 
 - Envoyez `{}` (ou omettez `rowIndexes`) pour relancer en une seule fois toutes les lignes `"failed"` et `"partial"`.
 - Lorsque `rowIndexes` est fourni, les lignes au statut `"completed"` ou `"pending"` sont ignorées même si leur index figure dans le tableau.
@@ -192,7 +192,7 @@ La requête échoue avec `409 Conflict` (`batch_is_processing`) si le lot est ac
 POST https://api.verifik.co/v2/smart-batches/{id}/retry-failed
 ```
 
-- Path params: `id`
-- Body params: `rowIndexes`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `rowIndexes`
 
 </details>

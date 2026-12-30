@@ -1,8 +1,8 @@
 ---
 id: create-an-app-login-biometric-validation
-title: "Create an App Login Biometric Validation"
+title: "Créer une validation biométrique de connexion"
 sidebar_label: "Créer une validation biométrique de connexion"
-description: "Create a biometric validation specifically for app login flow"
+description: "Créez une validation biométrique destinée au flux de connexion à l'application"
 hide_table_of_contents: true
 keywords:
   - v2/biometric-validations/app-login
@@ -22,14 +22,14 @@ slug: /resources/create-an-app-login-biometric-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Login Biometric Validation
+# Créer une validation biométrique de connexion
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/app-login"
-	title="Create an App Login Biometric Validation"
-	summary="Create a biometric validation specifically for app login flow"
+	title="Créer une validation biométrique de connexion"
+	summary="Créez une validation biométrique destinée au flux de connexion à l'application"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,35 +49,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "project",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier for the project where this biometric validation will be used.",
+			"description": "L'identifiant unique du projet dans lequel cette validation biométrique sera utilisée.",
 			"example": "507f1f77bcf86cd799439011"
 		},
 		{
 			"name": "projectFlow",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier for the project flow configuration.",
+			"description": "L'identifiant unique de la configuration du flux de projet.",
 			"example": "507f1f77bcf86cd799439015"
 		},
 		{
 			"name": "identifier",
 			"type": "string",
 			"required": true,
-			"description": "A unique identifier for the user or session (e.g., email, phone, or custom ID).",
+			"description": "Un identifiant unique de l'utilisateur ou de la session (par exemple, e-mail, téléphone ou ID personnalisé).",
 			"example": "user@example.com"
 		},
 		{
 			"name": "type",
 			"type": "string",
 			"required": true,
-			"description": "Must be set to login for this endpoint.",
+			"description": "Doit valoir login pour cet endpoint.",
 			"example": "login"
 		},
 		{
 			"name": "expiresAt",
 			"type": "string",
 			"required": false,
-			"description": "Optional expiration date for the validation session.",
+			"description": "Date d'expiration facultative de la session de validation.",
 			"example": "2024-12-31T23:59:59.000Z"
 		},
 		{
@@ -105,28 +105,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "ipAddress",
 			"type": "string",
 			"required": false,
-			"description": "Optional IP address of the user.",
+			"description": "Adresse IP facultative de l'utilisateur.",
 			"example": "192.168.1.1"
 		},
 		{
 			"name": "sendViaEmail",
 			"type": "boolean",
 			"required": false,
-			"description": "Optional flag to send validation link via email.",
+			"description": "Indicateur facultatif pour envoyer le lien de validation par e-mail.",
 			"example": "true"
 		},
 		{
 			"name": "email",
 			"type": "string",
 			"required": false,
-			"description": "Email address to send validation link to (required if sendViaEmail is true).",
+			"description": "Adresse e-mail à laquelle envoyer le lien de validation (requise si sendViaEmail vaut true).",
 			"example": "user@example.com"
 		},
 		{
 			"name": "language",
 			"type": "string",
 			"required": false,
-			"description": "Language for email templates (en/es). Defaults to \"en\".",
+			"description": "Langue des modèles d'e-mail (en/es). Par défaut : \"en\".",
 			"default": "s",
 			"example": "en"
 		}
@@ -214,20 +214,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Overview
+### Présentation
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the login process. This endpoint is specifically designed for users who are in the middle of an app login flow.
+Une validation biométrique est une instance du système Verifik qui permet de traiter et de valider l'identité des utilisateurs par reconnaissance faciale et détection de vivacité pendant la connexion. Cet endpoint est spécialement conçu pour les utilisateurs en cours de flux de connexion à l'application.
 
 ### Fonctionnalités
 
-- **Login-Specific Validation**: Designed specifically for app login biometric validation flows
-- **Liveness Detection**: Advanced facial recognition with anti-spoofing technology
-- **Secure Sessions**: Automatic creation of secure liveness sessions with expiration
+- **Validation propre à la connexion** : conçue spécialement pour les flux de validation biométrique de connexion à l'application
+- **Détection de vivacité** : reconnaissance faciale avancée avec technologie anti-usurpation
+- **Sessions sécurisées** : création automatique de sessions de vivacité sécurisées avec expiration
 - **Plusieurs langages de programmation** : prise en charge de JavaScript, Python, PHP et Swift
-- **Email Integration**: Optional email notifications with validation links
-- **Webhook Support**: Real-time notifications for validation events
-- **Multi-language Templates**: Support for English and Spanish email templates
-- **Security Features**: IP address tracking and 2FA support
+- **Intégration e-mail** : notifications par e-mail facultatives avec liens de validation
+- **Prise en charge des webhooks** : notifications en temps réel des événements de validation
+- **Modèles multilingues** : modèles d'e-mail disponibles en anglais et en espagnol
+- **Fonctions de sécurité** : suivi de l'adresse IP et prise en charge de la 2FA
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -238,6 +238,6 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 POST https://api.verifik.co/v2/biometric-validations/app-login
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`
+- Paramètres du corps : `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`
 
 </details>

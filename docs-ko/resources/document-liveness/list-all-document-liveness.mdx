@@ -1,8 +1,8 @@
 ---
 id: list-all-document-liveness
-title: "List All Document Liveness Validations"
+title: "모든 문서 라이브니스 검증 목록 조회"
 sidebar_label: "전체 문서 라이브니스 검증 목록"
-description: "Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population."
+description: "테넌트 범위의 문서 라이브니스 검증을 페이지로 나누어 조회합니다. 필터링과 관계 populate를 선택적으로 사용할 수 있습니다."
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness
@@ -12,29 +12,29 @@ slug: /resources/list-all-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Document Liveness Validations
+# 모든 문서 라이브니스 검증 목록 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness"
-	title="List All Document Liveness Validations"
-	summary="Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding AppRegistration). Saved imageUrl fields are automatically returned as time-limited presigned URLs."
+	title="모든 문서 라이브니스 검증 목록 조회"
+	summary="인증된 클라이언트(또는 활성 온보딩 AppRegistration)가 소유한 문서 라이브니스 검증 레코드를 페이지로 나누어 반환합니다. 저장된 imageUrl 필드는 자동으로 유효 시간이 제한된 사전 서명 URL로 반환됩니다."
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Paginated & filterable", tone: "info" },
+		{ label: "무료 읽기 호출(0 크레딧)", tone: "success" },
+		{ label: "페이지 매김 및 필터링 지원", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT or onboarding flow token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "클라이언트 JWT 또는 온보딩 플로우 토큰." },
 	]}
 	queryParams={[
-		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number to retrieve." },
-		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "Number of records per page." },
-		{ name: "sort", type: "string", required: false, default: "-createdAt", description: "Sort order (e.g., `-createdAt`, `aggregatedScore`)." },
-		{ name: "where_isLive", type: "boolean", required: false, example: false, description: "Filter by overall verdict (`true` or `false`)." },
-		{ name: "where_appRegistration", type: "string", required: false, description: "Filter by associated `AppRegistration` ObjectId." },
-		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "appRegistration"], description: "Optional related objects to expand (`client`, `appRegistration`)." },
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "조회할 페이지 번호입니다." },
+		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "페이지당 레코드 수입니다." },
+		{ name: "sort", type: "string", required: false, default: "-createdAt", description: "정렬 순서(예: `-createdAt`, `aggregatedScore`)." },
+		{ name: "where_isLive", type: "boolean", required: false, example: false, description: "전체 판정으로 필터링합니다(`true` 또는 `false`)." },
+		{ name: "where_appRegistration", type: "string", required: false, description: "연결된 `AppRegistration` ObjectId로 필터링합니다." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "appRegistration"], description: "확장할 관련 객체입니다(선택 사항: `client`, `appRegistration`)." },
 	]}
 	sampleQuery={{ page: 1, perPage: 10, where_isLive: "false" }}
 	responses={[
@@ -42,7 +42,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Paginated list of Document Liveness validation records.",
+			description: "페이지로 나뉜 문서 라이브니스 검증 레코드 목록입니다.",
 			body: {
 				data: [
 					{
@@ -75,7 +75,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403-forbidden",
 			label: "401 / 403",
-			description: "Missing authentication or insufficient read permission.",
+			description: "인증이 없거나 읽기 권한이 부족합니다.",
 			body: { code: "Forbidden", message: "forbidden" },
 		},
 	]}
@@ -90,7 +90,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/document-liveness
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Query params: `page`, `perPage`, `sort`, `where_isLive`, `where_appRegistration`, `populates[]`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 쿼리 매개변수: `page`, `perPage`, `sort`, `where_isLive`, `where_appRegistration`, `populates[]`
 
 </details>

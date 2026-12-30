@@ -1,64 +1,64 @@
 ---
 id: projects
-title: "Projects"
+title: "Projetos"
 sidebar_label: "Projetos"
-description: "Projects are the foundation of your Verifik system - they contain all the essential information about your company"
+description: "Os projetos são a base do seu sistema Verifik: eles contêm todas as informações essenciais sobre a sua empresa"
 slug: /resources/projects/projects
 ---
 
-### Overview
+### Visão geral
 
-Projects are the foundation of your Verifik system - they contain all the essential information about your company or organization that will be used across all your verification services. Think of them as your company profile that ensures your brand is represented correctly and legally when using Verifik's services.
+Os projetos são a base do seu sistema Verifik: eles contêm todas as informações essenciais sobre a sua empresa ou organização, que serão usadas em todos os seus serviços de verificação. Pense neles como o perfil da sua empresa, que garante que a sua marca seja representada de forma correta e legal ao usar os serviços da Verifik.
 
-### How Projects Work
+### Como funcionam os projetos
 
-Every Project serves as a container for your company's identity, branding, and legal information. When users go through verification processes, Verifik uses your Project settings to display your brand, send communications, and ensure compliance with legal requirements.
+Cada projeto reúne a identidade, a marca e as informações legais da sua empresa. Quando os usuários passam por processos de verificação, a Verifik usa as configurações do projeto para exibir a sua marca, enviar comunicações e garantir a conformidade com os requisitos legais.
 
-### What Projects Store
+### O que os projetos armazenam
 
-Projects are comprehensive company profiles that define every aspect of how your brand appears to users:
+Os projetos são perfis completos de empresa que definem todos os aspectos de como a sua marca aparece para os usuários:
 
-#### Company Identity
-* Your company name and contact information
-* Legal addresses and business details
-* Contact email for support and communications
-* Privacy policy and terms of service links
+#### Identidade da empresa
+* Nome e informações de contato da sua empresa
+* Endereços legais e dados da empresa
+* E-mail de contato para suporte e comunicações
+* Links para a política de privacidade e os termos de serviço
 
-#### Branding & Design
-* Company logo and visual identity
-* Color schemes for buttons, text, and backgrounds
-* Custom images and positioning
-* Overall look and feel of your verification interface
+#### Marca e design
+* Logotipo e identidade visual da empresa
+* Esquemas de cores para botões, texto e fundos
+* Imagens personalizadas e posicionamento
+* Aparência geral da sua interface de verificação
 
-#### Legal & Compliance
-* Privacy policy requirements
-* Terms and conditions links
-* Data protection officer information
-* Regulatory compliance settings
+#### Jurídico e conformidade
+* Requisitos da política de privacidade
+* Links para os termos e condições
+* Informações do encarregado de proteção de dados
+* Configurações de conformidade regulatória
 
-### API Endpoints
+### Endpoints da API
 
-#### Create a Project
+#### Criar um projeto
 ```
 POST https://api.verifik.co/v2/projects
 ```
 
-#### List All Projects
+#### Listar todos os projetos
 ```
 GET https://api.verifik.co/v2/projects
 ```
 
-#### Retrieve a Project
+#### Obter um projeto
 ```
 GET https://api.verifik.co/v2/projects/{projectId}
 ```
 
-#### Update a Project
+#### Atualizar um projeto
 ```
 PUT https://api.verifik.co/v2/projects/{projectId}
 ```
 
-### Project Object Structure
+### Estrutura do objeto de projeto
 
 ```json
 {
@@ -81,9 +81,9 @@ PUT https://api.verifik.co/v2/projects/{projectId}
 }
 ```
 
-### Use Cases
+### Casos de uso
 
-- **Brand Consistency**: Ensure your brand appears correctly across all verification flows
-- **Legal Compliance**: Meet regulatory requirements for data protection
-- **User Experience**: Provide a seamless, branded experience for your users
-- **Multi-tenant Support**: Manage multiple projects for different business units
+- **Consistência da marca**: garanta que a sua marca apareça corretamente em todos os fluxos de verificação
+- **Conformidade legal**: atenda aos requisitos regulatórios de proteção de dados
+- **Experiência do usuário**: ofereça aos seus usuários uma experiência fluida e com a sua marca
+- **Suporte multi-tenant**: gerencie vários projetos para diferentes unidades de negócio

@@ -25,9 +25,9 @@ slug: /access/console-setup-and-playground
 MFA ポリシーを設定する前に、単一の Stage 1 グリッド上で任意のサインイン方式の組み合わせを有効化できます。
 
 - **Phone OTP**（`SMS` / `WhatsApp`）
-- **Email OTP**
-- **Magic Links**
-- **Passkeys (FIDO2 / WebAuthn)**
+- **メール OTP**
+- **マジックリンク**
+- **パスキー（FIDO2 / WebAuthn）**
 - **HumanID サインイン**（`loginSettings.humanId`）: 顔認証・生体検知の方法です。HumanID を発行するプロジェクトが必要です。[HumanID の発行元を選ぶ](#human-id-source)を参照してください。
 
 ### HumanID サインイン: HumanID の発行元を選ぶ {#human-id-source}

@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-delete-a-scan-prompt-template
-title: "Delete a Scan Prompt Template"
+title: "删除 Scan Prompt 模板"
 sidebar_label: "删除 Scan Prompt 模板"
-description: "Delete a scan prompt template"
+description: "删除 Scan Prompt 模板"
 hide_table_of_contents: true
 keywords:
   - 'v2/ocr/scan-prompt/template/:id'
@@ -26,24 +26,24 @@ slug: /ocr-engines/scan-prompt/delete-a-scan-prompt-template
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Scan Prompt Template
+# 删除 Scan Prompt 模板
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/template/{id}"
-	title="Delete a Scan Prompt Template"
-	summary="Permanently delete a client-owned scan prompt template. System templates cannot be deleted by client tokens."
+	title="删除 Scan Prompt 模板"
+	summary="永久删除客户拥有的 Scan Prompt 模板。客户端令牌无法删除系统模板。"
 	badges={[
-		{ label: "Permanent Deletion", tone: "warning" },
-		{ label: "System Templates Protected", tone: "info" },
+		{ label: "永久删除", tone: "warning" },
+		{ label: "系统模板受保护", tone: "info" },
 	]}
 	headers={[
 		{ name: "Accept", value: "application/json", required: true, description: "响应格式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to delete." },
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "要删除的模板的唯一 ObjectId。" },
 	]}
 	sampleParams={{ id: "template_id_123" }}
 	responses={[
@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Deleted template confirmation.",
+			description: "已删除模板的确认信息。",
 			body: {
 				data: {
 					_id: "template_id_123",
@@ -64,25 +64,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403",
 			label: "403 Forbidden",
-			description: "Attempted to delete a system template.",
+			description: "尝试删除系统模板。",
 			body: { code: "FORBIDDEN", message: "Clients cannot delete system templates" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Template not found.",
+			description: "未找到模板。",
 			body: { code: "NOT_FOUND", message: "Template not found" },
 		},
 	]}
 />
 
-## Features
+## 功能
 
-- **Template Deletion**: Permanently delete templates
-- **Access Control**: Clients can only delete their own templates
-- **System Template Protection**: Clients cannot delete system templates
-- **Safe Deletion**: Verify template ownership before deletion
+- **模板删除**：永久删除模板
+- **访问控制**：客户只能删除自己的模板
+- **系统模板保护**：客户端无法删除系统模板
+- **安全删除**：删除前核实模板所有权
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -93,7 +93,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
+- 标头：`Accept: application/json`、`Authorization: Bearer <token>`
 - 路径参数：`id`（必填）。
 
 </details>

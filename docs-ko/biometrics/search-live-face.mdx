@@ -1,8 +1,8 @@
 ---
 id: search-live-face
-title: "Face Search 1:N (Live)"
+title: "얼굴 검색 1:N(라이브)"
 sidebar_label: "얼굴 검색 1:N (라이브)"
-description: "1:N search with liveness on probe image"
+description: "프로브 이미지에 라이브니스를 적용한 1:N 검색"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-live-face
@@ -12,27 +12,27 @@ slug: /biometrics/search-live-face
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Live)
+# 얼굴 검색 1:N(라이브)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-live-face"
-	title="Face Search 1:N (Live)"
-	summary="Runs passive face liveness verification on a single probe capture and, if liveness_min_score is met, executes a 1:N similarity search across your enrolled collection."
+	title="얼굴 검색 1:N(라이브)"
+	summary="단일 프로브 캡처에 패시브 얼굴 라이브니스 확인을 실행하고, liveness_min_score를 충족하면 등록된 컬렉션 전체에서 1:N 유사도 검색을 수행합니다."
 	badges={[
-		{ label: "Liveness + 1:N Search", tone: "info" },
-		{ label: "iBeta Level 2 PAD", tone: "success" },
+		{ label: "라이브니스 + 1:N 검색", tone: "info" },
+		{ label: "iBeta 레벨 2 PAD", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	bodyParams={[
-		{ name: "image", type: "string", required: true, example: "<base64>", description: "Single base64 face image string." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Capture origin (`ANDROID`, `IOS`, or `DESKTOP`)." },
-		{ name: "liveness_min_score", type: "number", required: true, example: 0.6, description: "Passive liveness threshold (`0.5`–`1.0`)." },
-		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Face match threshold (`0.5`–`1.0`)." },
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "단일 base64 얼굴 이미지 문자열." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "캡처 출처(`ANDROID`, `IOS` 또는 `DESKTOP`)." },
+		{ name: "liveness_min_score", type: "number", required: true, example: 0.6, description: "패시브 라이브니스 임계값(`0.5`–`1.0`)." },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "얼굴 매칭 임계값(`0.5`–`1.0`)." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "검색 엔진 모드 (`FAST` 또는 `ACCURATE`)." },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "검색 범위를 제한하는 선택적 컬렉션 UUID `code`." },
 	]}
@@ -49,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Liveness score and ranked matching persons.",
+			description: "라이브니스 점수 및 일치하는 인물의 순위 목록.",
 			body: {
 				id: "SLF01",
 				data: {
@@ -63,9 +63,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Image requirements
+## 이미지 요구 사항
 
-Stricter liveness capture rules apply (`>= 224x224` face box, `>= 25px` border padding, `>= 80px` inter-pupillary distance, `<= ±30°` pitch/yaw). See [Face Image Requirements](/verifik-ko/biometrics/face-image-requirements).
+더 엄격한 라이브니스 촬영 규칙이 적용됩니다(얼굴 영역 `>= 224x224`, 테두리 여백 `>= 25px`, 동공 간 거리 `>= 80px`, 피치/요 `<= ±30°`). [얼굴 이미지 요구 사항](/verifik-ko/biometrics/face-image-requirements)을 참고하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -76,7 +76,7 @@ Stricter liveness capture rules apply (`>= 224x224` face box, `>= 25px` border p
 POST https://api.verifik.co/v2/face-recognition/search-live-face
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `image`, `os`, `liveness_min_score`, `min_score`, `search_mode`. Optional: `collection_id`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `image`, `os`, `liveness_min_score`, `min_score`, `search_mode`. 선택: `collection_id`.
 
 </details>

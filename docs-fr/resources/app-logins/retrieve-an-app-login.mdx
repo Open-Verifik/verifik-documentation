@@ -1,8 +1,8 @@
 ---
 id: retrieve-an-app-login
-title: Retrieve an App Login
+title: "Récupérer une connexion à l'application"
 sidebar_label: "Récupérer une connexion d'application"
-description: Retrieve a single app login record by its ID with optional populated fields
+description: "Récupérez un enregistrement de connexion à l'application par son ID, avec des champs complétés en option"
 slug: /resources/retrieve-an-app-login
 hide_table_of_contents: true
 keywords:
@@ -25,14 +25,14 @@ keywords:
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve an App Login
+# Récupérer une connexion à l'application
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-logins/{id}"
-	title="Retrieve an App Login"
-	summary="Retrieve a single app login record by its ID with optional populated fields"
+	title="Récupérer une connexion à l'application"
+	summary="Récupérez un enregistrement de connexion à l'application par son ID, avec des champs complétés en option"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique ID of the app login record you want to retrieve"
+			"description": "L'ID unique de l'enregistrement de connexion à l'application à récupérer"
 		}
 	]}
 	queryParams={[
@@ -60,7 +60,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "array",
 			"required": false,
-			"description": "An array specifying which validation fields to populate (e.g., biometricValidation)"
+			"description": "Tableau indiquant les champs de validation à compléter (par exemple, biometricValidation)"
 		}
 	]}
 	sampleParams={{"id":"66e464acbad79f3a380d408f"}}
@@ -108,7 +108,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/app-logins/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- Paramètres de chemin : `id`
+- Paramètres de requête : `populates[]`
 
 </details>

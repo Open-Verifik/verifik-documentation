@@ -1,8 +1,8 @@
 ---
 id: dss-most-wanted
-title: "Diplomatic Security Service (DSS) Most Wanted"
+title: "Diplomatic Security Service(DSS) 주요 지명수배자"
 sidebar_label: "🌐 DSS 지명수배 (Rewards for Justice)"
-description: "Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program."
+description: "Rewards for Justice 프로그램의 현상금이 걸린 여권 위조, 비자 사기, 방첩, 테러 관련 수배 도주자와 용의자를 조회합니다."
 hide_table_of_contents: true
 keywords:
   - v2/dss-most-wanted
@@ -15,14 +15,14 @@ slug: /background-check/international/dss-most-wanted
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Diplomatic Security Service (DSS) Most Wanted
+# Diplomatic Security Service(DSS) 주요 지명수배자
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/dss-most-wanted"
-	title="Diplomatic Security Service (DSS) Most Wanted"
-	summary="Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program."
+	title="Diplomatic Security Service(DSS) 주요 지명수배자"
+	summary="Rewards for Justice 프로그램의 현상금이 걸린 여권 위조, 비자 사기, 방첩, 테러 관련 수배 도주자와 용의자를 조회합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -40,7 +40,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "클라이언트 JWT 인증 토큰"
 		}
 	]}
 	queryParams={[
@@ -48,7 +48,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name or known alias of the individual to search. Required if document parameters are not provided.",
+			"description": "검색할 개인의 전체 이름 또는 알려진 별칭. 문서 매개변수를 제공하지 않으면 필수입니다.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
@@ -121,28 +121,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Diplomatic Security Service (DSS)** is the law enforcement and security arm of the **U.S. Department of State**. DSS investigates transnational crimes that threaten diplomatic security, including international passport and visa fraud, human smuggling, counterintelligence, and international terrorism.
+**Diplomatic Security Service(DSS)** 는 **U.S. Department of State**의 법 집행 및 보안 기관입니다. DSS는 국제 여권 및 비자 사기, 밀입국 알선, 방첩, 국제 테러 등 외교 안보를 위협하는 초국가적 범죄를 수사합니다.
 
-Through the **Rewards for Justice (RFJ)** program, the State Department offers substantial monetary rewards for information leading to the arrest or conviction of high-profile international fugitives.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Identity Verification & Travel Screening:** Flag individuals suspected of passport tampering, visa falsification, or stolen credentials.
-- **High-Risk Background Checks:** Identify subjects with active federal bounties under the Rewards for Justice program.
-- **Immigration & Onboarding Due Diligence:** Screen foreign nationals and contractor candidates against international diplomatic security registries.
+Department of State는 **Rewards for Justice(RFJ)** 프로그램을 통해 주요 국제 도주자의 체포나 유죄 판결로 이어지는 정보에 상당한 금전적 보상을 제공합니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-| Subject Query | 엔드포인트 | Expected Result |
+### 사용 사례
+
+- **신원 확인 및 여행 심사:** 여권 변조, 비자 위조, 도난 신분증 사용이 의심되는 개인을 표시하세요.
+- **고위험 신원 조회:** Rewards for Justice 프로그램에서 연방 현상금이 걸려 있는 대상을 식별하세요.
+- **이민 및 온보딩 실사:** 외국인과 계약직 후보자를 국제 외교 안보 등록부와 대조하세요.
+
+---
+
+## 샌드박스 테스트
+
+| 대상자 쿼리 | 엔드포인트 | 예상 결과 |
 | :--- | :--- | :--- |
-| 홀수 문서 `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| 짝수 문서 `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| 홀수 문서 `10000001` | `/v2/dss-most-wanted` | 기록 발견(`foundInDSS: true`). |
+| 짝수 문서 `10000002` | `/v2/dss-most-wanted` | 일치 기록 없음(`foundInDSS: false`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -153,6 +153,6 @@ Through the **Rewards for Justice (RFJ)** program, the State Department offers s
 GET https://api.verifik.co/v2/dss-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`
 
 </details>

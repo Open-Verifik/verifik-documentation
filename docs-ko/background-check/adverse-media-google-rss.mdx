@@ -1,8 +1,8 @@
 ---
 id: adverse-media-google-rss
-title: "Adverse Media & Google News RSS"
+title: "부정적 보도 및 Google News RSS"
 sidebar_label: "🌐 부정적 언론 보도 및 Google News RSS"
-description: "Real-time adverse media and negative news screening for AML/CFT compliance, cross-referencing subjects against financial crime and corruption news feeds."
+description: "AML/CFT 규정 준수를 위한 실시간 부정적 언론 보도 스크리닝으로, 대상을 금융 범죄 및 부패 관련 뉴스 피드와 대조합니다."
 hide_table_of_contents: true
 keywords:
   - v2/co/media/adverse
@@ -18,14 +18,14 @@ slug: /background-check/adverse-media-google-rss
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Adverse Media & Negative News Screening
+# 부정적 보도 및 뉴스 심사
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/media/adverse"
-	title="Adverse Media & Google News RSS"
-	summary="*Global multi-region news search route:* GET https://api.verifik.co/v2/media/google-rss"
+	title="부정적 보도 및 Google News RSS"
+	summary="*글로벌 다중 지역 뉴스 검색 경로:* GET https://api.verifik.co/v2/media/google-rss"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -51,40 +51,40 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the individual or registered commercial business name. Required if documentNumber is omitted.",
+			"description": "개인의 전체 이름 또는 등록된 상호. documentNumber를 생략하면 필수입니다.",
 			"example": "PEDRO PABLO RAMIREZ GOMEZ"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "National ID (CC, NIT, CE). When supplied, the API automatically resolves the official name from national registries before querying."
+			"description": "국가 신분 번호(CC, NIT, CE). 제공하면 API가 조회 전에 국가 등록부에서 공식 이름을 자동으로 확인합니다."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CC (default), NIT, CE, PAS."
+			"description": "문서 유형: CC(기본값), NIT, CE, PAS."
 		},
 		{
 			"name": "country",
 			"type": "string",
 			"required": false,
-			"description": "Regional jurisdiction filter: co (Colombia, default), mx (Mexico), us (United States), or global.",
+			"description": "지역 관할 필터: co(콜롬비아, 기본값), mx(멕시코), us(미국) 또는 global.",
 			"example": "co"
 		},
 		{
 			"name": "lang",
 			"type": "string",
 			"required": false,
-			"description": "Language of the media search: es (Spanish, default) or en (English).",
+			"description": "언론 검색 언어: es(스페인어, 기본값) 또는 en(영어).",
 			"example": "es"
 		},
 		{
 			"name": "limit",
 			"type": "number",
 			"required": false,
-			"description": "Maximum number of articles returned (default: 20, maximum: 50).",
+			"description": "반환되는 최대 기사 수(기본값: 20, 최대: 50).",
 			"default": 20
 		}
 	]}
@@ -172,41 +172,41 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Under **Financial Action Task Force (FATF / GAFI)** recommendations and statutory Anti-Money Laundering and Counter-Terrorist Financing (AML/CFT) regulations, adverse media screening is essential to detect illicit activities before formal convictions or judicial indictments appear on public registries.
+**국제자금세탁방지기구(FATF / GAFI)** 권고와 자금세탁방지 및 테러자금조달방지(AML/CFT) 법규에 따라, 공식 유죄 판결이나 기소가 공공 기록에 나타나기 전에 불법 활동을 탐지하려면 부정적 언론 보도 스크리닝이 필수적입니다.
 
-Verifik's Adverse Media API performs real-time searches across indexed news articles, regulatory press releases, and investigative journalism reports via Google News RSS feeds, combining subject names with targeted legal and criminal typologies. The API extracts sentiment, filters false positives, deduplicates headlines, and computes a standardized **AML Risk Score (0–100)**.
-
----
-
-## Targeted Adverse Crime Typologies
-
-The engine automatically expands queries with localized multi-language criminal taxonomy keywords:
-
-- **Financial & Corporate Crimes:** Fraud (*estafa*), embezzlement (*peculado*), bribery (*soborno*), tax evasion (*evasión fiscal*), Ponzi schemes (*captación ilegal*).
-- **AML / CFT:** Money laundering (*lavado de activos*), terrorism financing (*financiación del terrorismo*), shell companies (*empresas de fachada*).
-- **Public Corruption:** Bid-rigging (*cartelización*), influence peddling (*tráfico de influencias*), illicit enrichment (*enriquecimiento ilícito*).
-- **Organized Crime & Penal:** Drug trafficking (*narcotráfico*), extortion (*extorsión*), asset forfeiture (*extinción de dominio*), arrest warrants (*orden de captura*).
+Verifik의 부정적 언론 보도 API는 Google News RSS 피드를 통해 색인된 뉴스 기사, 규제 기관 보도자료, 탐사 보도를 실시간으로 검색하며, 대상자 이름을 특정 법률 및 범죄 유형과 조합합니다. API는 감성을 추출하고, 오탐을 걸러내고, 중복 헤드라인을 제거하고, 표준화된 **AML 위험 점수(0–100)** 를 계산합니다.
 
 ---
 
-## API Reference
+## 대상 범죄 유형
 
-### Use Cases
+엔진은 현지화된 다국어 범죄 분류 키워드로 검색어를 자동 확장합니다:
 
-- **Enhanced Due Diligence (EDD):** Supplement standard watchlist checks for high-risk clients, PEPs, and corporate counterparties.
-- **Merchant & Executive Onboarding:** Safeguard brand reputation by identifying controversies before formal partnerships or hires.
-- **Ongoing AML Monitoring:** Periodically scan supplier bases for early-warning indicators of regulatory probes or criminal investigations.
+- **금융 및 기업 범죄:** 사기(*estafa*), 횡령(*peculado*), 뇌물(*soborno*), 탈세(*evasión fiscal*), 폰지 사기(*captación ilegal*).
+- **AML / CFT:** 자금세탁(*lavado de activos*), 테러 자금 조달(*financiación del terrorismo*), 유령회사(*empresas de fachada*).
+- **공공 부패:** 입찰 담합(*cartelización*), 영향력 행사(*tráfico de influencias*), 부정 축재(*enriquecimiento ilícito*).
+- **조직범죄 및 형사:** 마약 밀매(*narcotráfico*), 갈취(*extorsión*), 재산 몰수(*extinción de dominio*), 체포영장(*orden de captura*).
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-Test deterministic risk profiles in sandbox mode:
+### 사용 사례
 
-| Input Query | Country | Expected Result |
+- **강화된 실사(EDD):** 고위험 고객, PEP, 기업 거래 상대방에 대한 표준 감시 목록 확인을 보완하세요.
+- **가맹점 및 임원 온보딩:** 공식 제휴나 채용 전에 논란을 파악하여 브랜드 평판을 보호하세요.
+- **지속적인 AML 모니터링:** 규제 조사나 범죄 수사의 조기 경고 신호를 찾기 위해 공급업체를 주기적으로 검사하세요.
+
+---
+
+## 샌드박스 테스트
+
+샌드박스 모드에서 결정론적 위험 프로필을 테스트하세요:
+
+| 입력 쿼리 | 국가 | 예상 결과 |
 | :--- | :--- | :--- |
-| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | High AML Risk profile (`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
-| `MARIA FERNANDA ROJAS` / `12345678` | `co` | Clean record (`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
+| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | AML 고위험 프로필(`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
+| `MARIA FERNANDA ROJAS` / `12345678` | `co` | 문제 없는 기록(`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -217,6 +217,6 @@ Test deterministic risk profiles in sandbox mode:
 GET https://api.verifik.co/v2/co/media/adverse
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`
 
 </details>

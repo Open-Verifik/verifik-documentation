@@ -1,8 +1,8 @@
 ---
 id: vehicle-validation-colombia-runt-vehicle-soat-rtm
-title: "SOAT and RTM Validation in RUNT"
+title: "Validação de SOAT e RTM no RUNT"
 sidebar_label: "RUNT - SOAT e RTM"
-description: "Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance."
+description: "Verifique a situação do seguro obrigatório (SOAT) e da inspeção técnica (RTM) de veículos na Colômbia. API em tempo real para conformidade de trânsito."
 hide_table_of_contents: true
 keywords:
   - v2/co/runt/vehiculo
@@ -38,14 +38,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# SOAT and RTM Validation in RUNT
+# Validação de SOAT e RTM no RUNT
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/runt/vehiculo"
-	title="SOAT and RTM Validation in RUNT"
-	summary="Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance."
+	title="Validação de SOAT e RTM no RUNT"
+	summary="Verifique a situação do seguro obrigatório (SOAT) e da inspeção técnica (RTM) de veículos na Colômbia. API em tempo real para conformidade de trânsito."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -65,21 +65,21 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "Document type. Allowed values are: CC, CE, PA, RC, NIT.",
+			"description": "Tipo de documento. Valores permitidos: CC, CE, PA, RC, NIT.",
 			"example": "CC"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number of the owner of the vehicle, without spaces or periods.",
+			"description": "Número do documento do proprietário do veículo, sem espaços nem pontos.",
 			"example": "123456789"
 		},
 		{
 			"name": "plate",
 			"type": "string",
 			"required": true,
-			"description": "Vehicle plate to consult.",
+			"description": "Placa do veículo a consultar.",
 			"example": "ABC123"
 		}
 	]}
@@ -154,29 +154,29 @@ export const structuredData = {
 	]}
 />
 
-Verifik’s SOAT and RTM Validation API provides real-time access to the status of mandatory documents for vehicles registered in Colombia: the Mandatory Traffic Accident Insurance (SOAT) and the Mechanical Technical Review (RTM).
+A API de validação de SOAT e RTM da Verifik oferece acesso em tempo real à situação dos documentos obrigatórios de veículos registrados na Colômbia: o seguro obrigatório de acidentes de trânsito (SOAT) e a revisão técnico-mecânica (RTM).
 
-This service is critical for ensuring that vehicles comply with Colombian traffic regulations, helping to prevent fines and legal issues.
+Este serviço é essencial para garantir que os veículos cumpram as normas de trânsito da Colômbia, ajudando a evitar multas e problemas legais.
 
 ## Quais informações a API retorna?
 
-When a query is made using the license plate and owner's document, the API returns:
+Quando uma consulta é feita com a placa e o documento do proprietário, a API retorna:
 
--   **SOAT Status**: Validity, policy number, insurer, issuance and expiration dates.
--   **RTM Status**: Validity, certificate number, diagnostic center, issuance and expiration dates.
--   **Vehicle Details**: Make, line, model, color, and registration status.
--   **Owner Verification**: Confirmation of the document number associated with the vehicle.
+-   **Status do SOAT**: validade, número da apólice, seguradora, datas de emissão e vencimento.
+-   **Status da RTM**: validade, número do certificado, centro de diagnóstico, datas de emissão e vencimento.
+-   **Detalhes do veículo**: marca, linha, modelo, cor e status do registro.
+-   **Verificação do proprietário**: confirmação do número do documento associado ao veículo.
 
-## Business Use Cases
+## Casos de uso empresariais
 
-The RUNT SOAT and RTM query API is widely used for:
+A API de consulta de SOAT e RTM no RUNT é amplamente usada para:
 
--   **Insurance Companies**: To verify current coverage before issuing new policies or processing claims.
--   **Fleet Management**: To automatically monitor expiration dates and schedule renewals.
--   **Ride-Hailing Apps**: To ensure that drivers' vehicles are legally compliant to operate.
--   **Traffic Authorities**: To automate compliance checks and enforcement.
+-   **Seguradoras**: para verificar a cobertura vigente antes de emitir novas apólices ou processar sinistros.
+-   **Gestão de frotas**: para monitorar automaticamente os vencimentos e programar renovações.
+-   **Aplicativos de transporte**: para garantir que os veículos dos motoristas estejam legalmente aptos a operar.
+-   **Autoridades de trânsito**: para automatizar verificações de conformidade e fiscalização.
 
-## Compliance & Data Quality
+## Conformidade e qualidade dos dados
 
 ### Conformidade, disponibilidade e precisão
 
@@ -184,17 +184,17 @@ A API se conecta diretamente a fontes oficiais como o RUNT, garantindo:
 
 -   Informações verificadas e atualizadas.
 -   Alta disponibilidade e tempos de resposta ideais.
--   Regulatory compliance with traffic laws.
+-   Conformidade regulatória com as leis de trânsito.
 
 ### Informações técnicas adicionais
 
--   **Method**: GET
+-   **Método**: GET
 -   **Formato da resposta**: JSON
--   **Update frequency**: Real-time
--   **Official source**: RUNT Colombia
--   **Coverage**: Nationwide
+-   **Frequência de atualização**: tempo real
+-   **Fonte oficial**: RUNT Colômbia
+-   **Cobertura**: nacional
 
-## About Verifik
+## Sobre a Verifik
 
 A Verifik é uma plataforma de verificação de identidade e conformidade que conecta empresas a fontes oficiais de dados em toda a América Latina.
 
@@ -207,6 +207,6 @@ A Verifik é uma plataforma de verificação de identidade e conformidade que co
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `plate`
 
 </details>

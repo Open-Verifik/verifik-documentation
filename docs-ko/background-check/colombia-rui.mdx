@@ -1,8 +1,8 @@
 ---
 id: colombia-rui
-title: "Colombia — RUI Classification"
+title: "콜롬비아 — RUI 분류"
 sidebar_label: "🇨🇴 콜롬비아 — RUI 분류"
-description: "Query DNP Ventanilla Social Registro Universal de Ingresos (RUI) classification via GET /v2/co/rui."
+description: "GET /v2/co/rui로 DNP Ventanilla Social의 Registro Universal de Ingresos(RUI) 분류를 조회합니다."
 hide_table_of_contents: true
 keywords:
   - v2/co/rui
@@ -45,14 +45,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Colombia — RUI Classification
+# 콜롬비아 — RUI 분류
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/rui"
-	title="Colombia — RUI Classification"
-	summary="This endpoint is GET-only (query parameters). POST is also accepted with the same body fields."
+	title="콜롬비아 — RUI 분류"
+	summary="이 엔드포인트는 GET(쿼리 매개변수)을 사용합니다. 동일한 필드를 본문에 담은 POST도 허용됩니다."
 	headers={[
 		{
 			"name": "Accept",
@@ -72,14 +72,14 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "One of CC, CE, TI, PPT, PEP, RC.",
+			"description": "CC, CE, TI, PPT, PEP, RC 중 하나.",
 			"example": "CC"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number without spaces or punctuation (5–15 characters).",
+			"description": "공백이나 구두점을 제외한 문서 번호(5~15자).",
 			"example": "10000001"
 		}
 	]}
@@ -130,25 +130,25 @@ export const structuredData = {
 	]}
 />
 
-Verifik queries the **Registro Universal de Ingresos (RUI)** via **DNP Ventanilla Social** using **`documentType`** and **`documentNumber`**.
+Verifik은 **`documentType`** 과 **`documentNumber`** 를 사용하여 **DNP Ventanilla Social**을 통해 **Registro Universal de Ingresos(RUI)** 를 조회합니다.
 
-:::info Replaces SISBEN
-This product replaces the retired SISBEN lookup (`GET /v2/co/sisben`). Use **`GET /v2/co/rui`** for current income-group classification from Ventanilla Social.
+:::info SISBEN 대체
+이 제품은 종료된 SISBEN 조회(`GET /v2/co/sisben`)를 대체합니다. Ventanilla Social의 현재 소득 그룹 분류를 얻으려면 **`GET /v2/co/rui`** 를 사용하세요.
 :::
 
 ## 이 API가 반환하는 내용
 
-- **`grupoIngresos`** — income-group description when returned by the source
-- **`grupRui`** / **`nivelRui`** — RUI group letter and classification level (for example `A` / `A01`)
-- **Location** — `municipio`, `departamento`, `codMpio`
-- **Person fields** — `nombre`, `sexo`, `edad` when present
-- Document identifiers (`documentType`, `documentNumber`) and a **signed** Verifik response
+- **`grupoIngresos`** — 출처에서 반환하는 경우의 소득 그룹 설명
+- **`grupRui`** / **`nivelRui`** — RUI 그룹 문자와 분류 수준(예: `A` / `A01`)
+- **위치** — `municipio`, `departamento`, `codMpio`
+- **개인 정보 필드** — 존재하는 경우 `nombre`, `sexo`, `edad`
+- 문서 식별자(`documentType`, `documentNumber`) 및 **서명된** Verifik 응답
 
 ## 참고
 
-- **Sandbox**: use document numbers **`10000001`–`10000010`** (and standard sandbox error fixtures) to exercise classification responses without calling the live source.
-- Treat responses as **sensitive personal data**; comply with Colombian privacy rules.
-- Field presence can vary by source availability; always handle nulls for optional person/location fields.
+- **샌드박스**: 문서 번호 **`10000001`–`10000010`** (및 표준 샌드박스 오류 픽스처)를 사용하면 실제 출처를 호출하지 않고 분류 응답을 테스트할 수 있습니다.
+- 응답을 **민감한 개인정보**로 취급하고 콜롬비아 개인정보 보호 규정을 준수하세요.
+- 필드 존재 여부는 출처의 가용성에 따라 달라질 수 있습니다. 선택적인 개인/위치 필드는 항상 null 값을 처리하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -159,6 +159,6 @@ This product replaces the retired SISBEN lookup (`GET /v2/co/sisben`). Use **`GE
 GET https://api.verifik.co/v2/co/rui
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`
 
 </details>

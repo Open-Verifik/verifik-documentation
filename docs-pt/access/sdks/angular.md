@@ -1,12 +1,12 @@
 ---
 id: angular
-title: Angular SDK (@verifik/access-angular)
+title: "SDK para Angular (@verifik/access-angular)"
 sidebar_label: "SDK Angular (@verifik/access-angular)"
 description: Provedor standalone Angular 17+, VERIFIK_ACCESS_CONFIG, VerifikAccessService baseado em Signals, guards funcionais de rota e verifikAuthInterceptor restrito por origem
 slug: /access/sdks/angular
 ---
 
-# Angular SDK (`@verifik/access-angular`)
+# SDK para Angular (`@verifik/access-angular`)
 
 `@verifik/access-angular` oferece injeção de dependência standalone para Angular 17+, **Angular Signals** somente leitura, guards funcionais de rota (`CanActivateFn`) e um interceptor HTTP restrito por origem baseado em [`@verifik/access`](/verifik-pt/access/sdks/core/). Exige `@angular/core`, `@angular/common` e `@angular/router` (`>= 17.0.0`).
 
@@ -87,7 +87,7 @@ O `verifikAuthInterceptor` nunca anexa cabeçalhos `Authorization: Bearer` a URL
 ### Signals somente leitura
 
 - `user` (`VerifikUser | null`)
-- `isAuthenticated` (`boolean`, computed)
+- `isAuthenticated` (`boolean`, calculado)
 - `isLoading` (`boolean`)
 - `error` (`Error | null`)
 - `stepUpGrants` (`Record<string, StepUpGrantRecord>`)

@@ -1,76 +1,76 @@
 ---
 id: the-collection-object
-title: "The Collection Object"
+title: "L'objet Collection"
 sidebar_label: "L'objet Collection"
-description: "A Collection is the place where all the faces generated using Verifik's Life Detection services will be stored. The majority of services require a Collection for their operation, making it crucial to understand how to generate a Collection and manipulate it at the API level."
+description: "Une collection est l'espace où sont stockés tous les visages générés par les services de détection de vivacité de Verifik. La plupart des services ont besoin d'une collection pour fonctionner ; il est donc essentiel de savoir en créer une et la manipuler via l'API."
 slug: /resources/the-collection-object
 ---
 
-### Overview
+### Présentation
 
-A Collection is the place where all the faces generated using Verifik's Life Detection services will be stored. The majority of services require a Collection for their operation, making it crucial to understand how to generate a Collection and manipulate it at the API level.
+Une collection est l'espace où sont stockés tous les visages générés par les services de détection de vivacité de Verifik. La plupart des services ont besoin d'une collection pour fonctionner ; il est donc essentiel de savoir en créer une et la manipuler via l'API.
 
-### Attributes
+### Attributs
 
 #### `name`
 **Type :** String  
 **Requis :** Oui
 
-Name that you want to give the collection.
+Nom à donner à la collection.
 
 #### `description`
 **Type :** String  
 **Requis :** Non
 
-Brief description of what the collection is used for or any notes you want to store.
+Brève description de l'usage de la collection ou toute note à conserver.
 
 #### `_id`
-**Type:** string (resource id)  
+**Type :** string (identifiant de ressource)  
 **Requis :** Oui
 
-Unique identifier for the collection.
+Identifiant unique de la collection.
 
 #### `deleted`
 **Type :** Boolean  
 **Requis :** Oui
 
-Whether the collection has been marked as deleted (soft delete flag when applicable).
+Indique si la collection a été marquée comme supprimée (indicateur de suppression logique, le cas échéant).
 
 #### `project`
 **Type :** string (identifiant de référence)  
 **Requis :** Non
 
-Reference to the Project model when the collection is linked to a specific project.
+Référence au modèle Project lorsque la collection est liée à un projet précis.
 
 #### `client`
 **Type :** string (identifiant de référence)  
 **Requis :** Oui
 
-Reference to the Client model, linking the collection to a specific client account.
+Référence au modèle Client, qui relie la collection à un compte client précis.
 
 #### `code`
 **Type :** String  
 **Requis :** Oui
 
-Unique code (UUID) for the collection used in API operations with the face engine (sometimes referred to as collection id in other services).
+Code unique (UUID) de la collection utilisé dans les opérations d'API avec le moteur facial (parfois appelé identifiant de collection dans d'autres services).
 
 #### `createdAt`
 **Type :** Date  
 **Requis :** Oui
 
-Timestamp when the collection was created.
+Horodatage de création de la collection.
 
 #### `updatedAt`
 **Type :** Date  
 **Requis :** Oui
 
-Timestamp when the collection was last updated.
+Horodatage de la dernière mise à jour de la collection.
 
 #### `__v`
 **Type :** Number  
 **Requis :** Oui
 
-Version key for the collection document.
+Clé de version du document de la collection.
 
 ### Exemple d'objet
 

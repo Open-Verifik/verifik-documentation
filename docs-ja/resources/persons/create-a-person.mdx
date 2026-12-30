@@ -1,8 +1,8 @@
 ---
 id: create-a-person
-title: "Create a Person"
+title: "人物を作成する"
 sidebar_label: "人物の作成"
-description: "Create a new person in the facial recognition system"
+description: "顔認識システムに新しい人物を作成します"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
@@ -12,16 +12,16 @@ slug: /resources/create-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Person
+# 人物を作成する
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons"
-	title="Create a Person"
-	summary="Enroll a new person into Verifik's facial recognition index with 1–3 raw base64 face poses, metadata, and optional collection memberships."
+	title="人物を作成する"
+	summary="生の base64 形式の顔ポーズ 1～3 枚、メタデータ、任意のコレクション所属を指定して、Verifik の顔認識インデックスに新しい人物を登録します。"
 	badges={[
-		{ label: "Supports 1–3 Face Poses", tone: "info" },
+		{ label: "1～3 種類の顔の向きに対応", tone: "info" },
 		{ label: "412 Returns Existing Match", tone: "success" },
 	]}
 	headers={[
@@ -29,13 +29,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "John Doe", description: "Full name of the person." },
-		{ name: "images", type: "string[]", required: true, description: "1–3 raw base64 face images (no `data:` URL prefix). Multiple poses improve matching accuracy." },
+		{ name: "name", type: "string", required: true, example: "John Doe", description: "人物の氏名。" },
+		{ name: "images", type: "string[]", required: true, description: "1～3 枚の生の base64 顔画像（`data:` URL 接頭辞なし）。複数の向きを用意すると照合精度が向上します。" },
 		{ name: "gender", type: "string", required: false, enum: ["M", "F"], example: "M", description: "性別コード（`M` または `F`）。" },
-		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 date (`YYYY-MM-DD`)." },
-		{ name: "nationality", type: "string", required: false, example: "US", description: "Nationality or ISO country code." },
-		{ name: "collections", type: "string[]", required: false, description: "Collection `_id` or `code` identifiers to enroll this person into." },
-		{ name: "notes", type: "string", required: false, example: "VIP customer", description: "Optional free-form notes." },
+		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "ISO 8601 形式の日付（`YYYY-MM-DD`）。" },
+		{ name: "nationality", type: "string", required: false, example: "US", description: "国籍または ISO 国コード。" },
+		{ name: "collections", type: "string[]", required: false, description: "この人物を登録するコレクションの `_id` または `code` 識別子。" },
+		{ name: "notes", type: "string", required: false, example: "VIP customer", description: "自由記述のメモ（任意）。" },
 	]}
 	sampleBody={{
 		name: "John Doe",
@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Enrolled person object wrapped in Verifik certified envelope.",
+			description: "Verifik の認証済みエンベロープに格納された、登録済みの人物オブジェクト。",
 			body: {
 				id: "PR9K1",
 				data: {
@@ -74,7 +74,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 412,
 			id: "412-exists",
 			label: "412 Already Enrolled",
-			description: "Name + date_of_birth already enrolled in collection; returns existing person + thumbnails.",
+			description: "名前と date_of_birth がすでにコレクションに登録されています。既存の人物とサムネイルを返します。",
 			body: {
 				message: "person_already_set",
 				code: "PreconditionFailed",
@@ -95,9 +95,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- `images` must be raw base64 strings; very short payloads may return `412:only_images_in_base64`.
-- On `412 person_already_set`, `data` returns the existing person and `thumbnails` so you can update or 1:1-verify directly (or use [Lookup a Person by Name](/verifik-ja/resources/lookup-a-person)).
-- See [The Person Object](/verifik-ja/resources/the-person-object) for the full object schema.
+- `images` は生の base64 文字列にする必要があります。ペイロードが極端に短い場合は `412:only_images_in_base64` が返されることがあります。
+- `412 person_already_set` の場合、`data` に既存の人物と `thumbnails` が返されるため、そのまま更新または 1:1 検証を行えます（[名前で人物を検索する](/verifik-ja/resources/lookup-a-person)も利用できます）。
+- オブジェクトの完全なスキーマは [Person オブジェクト](/verifik-ja/resources/the-person-object)をご覧ください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -108,7 +108,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/persons
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `images` (1–3 raw base64 strings). Optional: `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `name`、`images`（生の base64 文字列 1～3 件）。任意: `gender`、`date_of_birth`、`nationality`、`collections`、`notes`。
 
 </details>

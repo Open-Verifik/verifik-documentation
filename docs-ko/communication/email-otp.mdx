@@ -169,8 +169,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
-| 원천에 기록 있음 | the example body | 코드가 보내지면 200. |
-| 필수 값 누락 | Omit `project` | 409 MissingParameter. |
+| 원천에 기록 있음 | 예시 본문 | 코드가 보내지면 200. |
+| 필수 값 누락 | `project` 생략 | 409 MissingParameter. |
 | 알 수 없는 값 | `email: "not-an-email"` | 이메일 형식이 틀리면 409. |
 
 Bearer 토큰이 없거나 거부되면 401을 반환합니다.
@@ -184,6 +184,6 @@ Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 POST https://api.verifik.co/v2/communication/email
 ```
 
-- Body params: `project`, `validationMethod`, `email`, `type`
+- 본문 매개변수: `project`, `validationMethod`, `email`, `type`
 
 </details>

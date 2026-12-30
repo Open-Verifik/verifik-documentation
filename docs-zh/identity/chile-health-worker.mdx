@@ -1,7 +1,7 @@
 ---
 id: chile-health-worker
-title: "Chile — Health Worker & Medical Professional Verification (SIS / RNPI)"
-description: "Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI / Superintendencia de Salud)."
+title: "智利 — 卫生工作者与医疗专业人员核验（SIS / RNPI）"
+description: "通过 RUT 或全名，在官方国家个人医疗服务提供者登记系统（RNPI / Superintendencia de Salud）中核验智利的医生、外科医生、牙医、护士、助产士、医学技师和专科医生。"
 hide_table_of_contents: true
 keywords:
   - v2/cl/health-worker
@@ -18,14 +18,14 @@ slug: /identity/chile-health-worker
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Chile — Health Worker & Medical Professional Verification (SIS / RNPI)
+# 智利 — 卫生工作者与医疗专业人员核验（SIS / RNPI）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/cl/health-worker"
-	title="Chile — Health Worker & Medical Professional Verification (SIS / RNPI)"
-	summary="Verify Chilean physicians, surgeons, dentists, nurses, midwives, medical technologists, and specialists by RUT or full name against the official National Registry of Individual Health Providers (RNPI). Also available via alias GET /v2/cl/medical-professional."
+	title="智利 — 卫生工作者与医疗专业人员核验（SIS / RNPI）"
+	summary="通过 RUT 或全名，在官方国家个人医疗服务提供者登记系统（RNPI）中核验智利的医生、外科医生、牙医、护士、助产士、医学技师和专科医生。也可通过别名 GET /v2/cl/medical-professional 使用。"
 	headers={[
 		{
 			"name": "Accept",
@@ -45,27 +45,27 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "rut",
 			"type": "string",
 			"required": "conditional",
-			"description": "Chilean RUT number (e.g. 4738039-1 or 12443604-4). Required if fullName is omitted."
+			"description": "智利 RUT 号码（例如 4738039-1 或 12443604-4）。省略 fullName 时必填。"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Alias for rut.",
+			"description": "rut 的别名。",
 			"example": "4738039-1"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: RUT (default).",
+			"description": "证件类型：RUT（默认）。",
 			"example": "RUT"
 		},
 		{
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the medical professional (minimum 3 characters). Required if RUT is omitted."
+			"description": "医疗专业人员的全名（至少 3 个字符）。省略 RUT 时必填。"
 		}
 	]}
 	sampleQuery={{"documentNumber":"4738039-1","documentType":"RUT"}}
@@ -137,23 +137,23 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Validates and verifies medical professionals and individual health providers in the Republic of Chile by **RUT (`documentNumber` or `rut`)** or **Full Name (`fullName`)**.
+通过 <strong>RUT（`documentNumber` 或 `rut`）</strong>或<strong>全名（`fullName`）</strong>验证和核实智利共和国的医疗专业人员和个人医疗服务提供者。
 
-The service checks the official **Registro Nacional de Prestadores Individuales de Salud (RNPI)** maintained by the **Superintendencia de Salud (SIS)**, providing certified confirmation of medical degrees, recognized specialties, issuing institutions, and professional registration status.
+该服务查询由 **Superintendencia de Salud (SIS)** 维护的官方 **Registro Nacional de Prestadores Individuales de Salud (RNPI)**，对医学学位、认可专科、颁发机构和专业注册状态提供经认证的确认。
 
-- **Certified Health Professions:** Validates physicians, surgeons (*médico cirujano*), dentists (*cirujano dentista*), nurses, midwives, medical technologists, and physical therapists.
-- **Accredited Medical Specialties:** Confirms medical specialties and sub-specialties certified by CONACEM or recognized universities.
-- **Official Compliance:** Essential for clinics, telemedicine platforms, health insurers (FONASA / ISAPRE), and pharmacies to verify provider credentials.
+- **认证卫生职业：** 验证医生、外科医生（*médico cirujano*）、牙医（*cirujano dentista*）、护士、助产士、医学技师和物理治疗师。
+- **认证医学专科：** 确认由 CONACEM 或认可大学认证的医学专科及亚专科。
+- **官方合规：** 对于诊所、远程医疗平台、健康保险机构（FONASA / ISAPRE）和药房核验服务提供者资质必不可少。
 
 ---
 
-## API Reference
+## API 参考
 
 ### 说明
 
-- Use either `rut` / `documentNumber` or `fullName`.
-- RUT numbers can be provided with or without dots and dash (e.g., `4.738.039-1` or `4738039-1`).
-- In sandbox mode, test RUTs include `4738039-1` (Médico Cirujano - Cirugía General) and `12443604-4` (Médico Cirujano - Traumatología).
+- 使用 `rut` / `documentNumber` 或 `fullName`。
+- RUT 号码可带或不带点号和连字符（例如 `4.738.039-1` 或 `4738039-1`）。
+- 在沙盒模式下，测试 RUT 包括 `4738039-1`（Médico Cirujano - Cirugía General）和 `12443604-4`（Médico Cirujano - Traumatología）。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -164,6 +164,6 @@ The service checks the official **Registro Nacional de Prestadores Individuales 
 GET https://api.verifik.co/v2/cl/health-worker
 ```
 
-- Query params: `rut`, `documentNumber`, `documentType`, `fullName`
+- 查询参数：`rut`、`documentNumber`、`documentType`、`fullName`
 
 </details>

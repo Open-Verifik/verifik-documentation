@@ -150,7 +150,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 保存列表不会执行查询，也不会消耗积分。在 Smart-Agent 中，创建后会回到仪表盘；此 API 会立即返回新文档。
 
-### Notes
+### 备注
 
 - `name` 是唯一必填字段。你可以创建空列表，稍后再添加 `featureCodes`。
 - 国家按你发送的原文存储（例如 `Colombia`）。它们不是 ISO 代码。
@@ -168,6 +168,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/check-lists
 ```
 
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- 请求体参数：`name`、`countries`、`domains`、`featureCodes`、`status`
 
 </details>

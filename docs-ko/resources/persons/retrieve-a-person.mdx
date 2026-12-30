@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-person
-title: "Retrieve a Person"
+title: "인물 조회"
 sidebar_label: "사람 조회"
-description: "Retrieve a specific person record using its unique identifier"
+description: "고유 식별자로 특정 인물 레코드를 조회합니다"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
@@ -12,24 +12,24 @@ slug: /resources/retrieve-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Person
+# 인물 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/{id}"
-	title="Retrieve a Person"
-	summary="Fetch a single enrolled person record by MongoDB _id, including collections, notes, status, and enrollment metadata."
+	title="인물 조회"
+	summary="MongoDB _id로 등록된 단일 인물 레코드를 조회합니다. 컬렉션, 메모, 상태, 등록 메타데이터가 포함됩니다."
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Tenant-scoped", tone: "info" },
+		{ label: "무료 읽기 호출(0 크레딧)", tone: "success" },
+		{ label: "테넌트 범위", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "인물의 MongoDB `_id`." },
 	]}
 	sampleParams={{ id: "person_123456789" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Enrolled person object.",
+			description: "등록된 인물 객체.",
 			body: {
 				id: "PR2K9",
 				data: {
@@ -63,8 +63,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 참고
 
-- `{id}` is the person's `_id` returned from create, lookup, or list endpoints.
-- See [The Person Object](/verifik-ko/resources/the-person-object) for all fields.
+- `{id}`는 생성, 조회, 목록 엔드포인트에서 반환된 인물의 `_id`입니다.
+- 모든 필드는 [Person 객체](/verifik-ko/resources/the-person-object)를 참조하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -75,7 +75,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
 - 경로 매개변수: `id` (필수).
 
 </details>

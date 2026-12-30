@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-collection
-title: "Retrieve a Collection"
+title: "Obter uma coleção"
 sidebar_label: "Consultar uma coleção"
-description: "Fetch a collection generated using its specific _id, not to be confused with the code parameter."
+description: "Obtenha uma coleção gerada usando seu _id específico, que não deve ser confundido com o parâmetro code."
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
@@ -12,24 +12,24 @@ slug: /resources/retrieve-a-collection
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Collection
+# Obter uma coleção
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections/{id}"
-	title="Retrieve a Collection"
-	summary="Fetch a single face recognition collection using its unique MongoDB _id (not the UUID code parameter)."
+	title="Obter uma coleção"
+	summary="Obtenha uma única coleção de reconhecimento facial pelo seu _id único do MongoDB (e não pelo parâmetro code, que é um UUID)."
 	badges={[
 		{ label: "Consulta gratuita (0 créditos)", tone: "success" },
-		{ label: "Uses _id (not UUID code)", tone: "info" },
+		{ label: "Usa _id (não o código UUID)", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Formato da requisição." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection (`_id` in responses, not `code`)." },
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Identificador único da coleção (`_id` nas respostas, não `code`)." },
 	]}
 	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Single collection object wrapped in data.",
+			description: "Um único objeto de coleção dentro de data.",
 			body: {
 				data: {
 					_id: "65b9592267cc4f096dbe743d",
@@ -60,8 +60,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Notas
 
-- **`id` vs `code`**: This route uses the `_id` from the collection document, not the `code` field.
-- **Single object**: The response wraps one collection in `data`.
+- **`id` x `code`**: esta rota usa o `_id` do documento da coleção, não o campo `code`.
+- **Objeto único**: a resposta traz uma única coleção em `data`.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -73,6 +73,6 @@ GET https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
 - Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required `_id`).
+- Parâmetros de caminho: `id` (`_id` obrigatório).
 
 </details>

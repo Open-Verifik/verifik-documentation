@@ -1,68 +1,68 @@
 ---
 id: the-document-liveness-object
-title: "The Document Liveness Object"
+title: "Document Liveness オブジェクト"
 sidebar_label: "書類ライブネスオブジェクト"
-description: "Complete field-by-field schema of the Document Liveness object returned by Verifik's Document Liveness API."
+description: "Verifik の書類ライブネス API が返す Document Liveness オブジェクトの、フィールドごとの完全なスキーマ。"
 slug: /resources/the-document-liveness-object
 ---
 
-# The Document Liveness Object
+# Document Liveness オブジェクト
 
-The Document Liveness object represents the complete result of authenticity and tampering validations performed on an identity document image via [`POST /v2/document-liveness`](/verifik-ja/resources/create-a-document-liveness). It includes per-pipeline liveness scores and calibrated probabilities (`1` = authentic physical document, `0` = presentation attack or tampering), calibration thresholds, advisory image-quality warnings, overall `isLive` verdict, `decisionConfidence`, `chargesCount`, and an optional AI `forensicAnalysis` report.
+Document Liveness オブジェクトは、[`POST /v2/document-liveness`](/verifik-ja/resources/create-a-document-liveness) で身分証画像に対して実行された真正性・改ざん検証の完全な結果を表します。パイプラインごとのライブネススコアと較正済みの確率（`1` = 本物の書類、`0` = 提示型攻撃または改ざん）、キャリブレーションのしきい値、画質に関する参考警告、総合的な `isLive` 判定、`decisionConfidence`、`chargesCount`、任意の AI `forensicAnalysis` レポートが含まれます。
 
-## Attributes
+## 属性
 
-### Identifiers & storage
-
-| フィールド | 型 | 説明 |
-| :--- | :--- | :--- |
-| `_id` | `string` | Unique 24-character MongoDB ObjectId of the Document Liveness record. |
-| `client` | `string \| object` | Owning client ID (or populated client object when requested via `populates[]=client`). |
-| `appRegistration` | `string \| object` | Optional reference to an associated SmartEnroll `AppRegistration`. |
-| `documentValidation` | `string` | Optional reference to a linked `DocumentValidation` record (set when `documentValidationId` is supplied). |
-| `imageSaved` | `boolean` | `true` when `saveImage: true` was requested and allowed by the client's Data Retention policy. |
-| `imageUrl` | `string \| null` | Time-limited presigned URL for the saved document image (when `imageSaved` is `true`); `null` otherwise. |
-
-### Overall verdict & billing
+### 識別子と保存
 
 | フィールド | 型 | 説明 |
 | :--- | :--- | :--- |
-| `isLive` | `boolean` | Overall authenticity verdict. `true` **only** when every enabled pipeline meets or exceeds its configured calibration threshold. |
-| `aggregatedScore` | `number` | Minimum liveness probability across all enabled pipelines (`0`–`1`, rounded to 4 decimals). |
-| `chargesCount` | `number` | Count of enabled detection pipelines billed for this check (`1`–`4`). Present on `POST` responses. |
-| `aggregateWarnings` | `string[]` | Deduplicated advisory warnings across the check: `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT`, and/or `FORENSIC_REPORT_UNAVAILABLE`. |
+| `_id` | `string` | 書類ライブネスレコードの一意の 24 文字の MongoDB ObjectId。 |
+| `client` | `string \| object` | 所有するクライアントの ID（`populates[]=client` を指定した場合は展開されたクライアントオブジェクト）。 |
+| `appRegistration` | `string \| object` | 関連する SmartEnroll の `AppRegistration` への参照（任意）。 |
+| `documentValidation` | `string` | 紐付けられた `DocumentValidation` レコードへの参照（任意。`documentValidationId` を指定した場合に設定されます）。 |
+| `imageSaved` | `boolean` | `saveImage: true` が指定され、クライアントのデータ保持ポリシーで許可されている場合は `true`。 |
+| `imageUrl` | `string \| null` | 保存済みの書類画像の有効期限付き署名付き URL（`imageSaved` が `true` の場合）。それ以外は `null`。 |
 
-### Per-pipeline configuration & scores
-
-| フィールド | 型 | 説明 |
-| :--- | :--- | :--- |
-| `validateScreenReplay` | `boolean` | Whether screen replay detection was enabled. |
-| `validatePrintedCopy` | `boolean` | Whether printed copy detection was enabled. |
-| `validatePortraitSubstitution` | `boolean` | Whether portrait substitution detection was enabled. |
-| `validateDigitalManipulation` | `boolean` | Whether digital manipulation detection was enabled. |
-| `sreenReplayCalibration` | `string` | Calibration applied to Screen Replay (`SOFT`, `REGULAR`, `HARD`). Stored under the legacy schema key; `POST` accepts canonical `screenReplayCalibration` as well as `sreenReplayCalibration`. |
-| `printedCopyCalibration` | `string` | Calibration applied to Printed Copy (`SOFT`, `REGULAR`, `HARD`). |
-| `portraitSubstitutionCalibration` | `string` | Calibration applied to Portrait Substitution (`SOFT`, `REGULAR`, `HARD`). |
-| `digitalManipulationCalibration` | `string` | Calibration applied to Digital Manipulation (`SOFT`, `REGULAR`, `HARD`). |
-| `ignoreDocumentCroppedValidation` | `boolean` | Whether `DOCUMENT_CROPPED` warnings were suppressed. |
-| `ignoreColourLessValidation` | `boolean` | Whether `COLORLESS_DOCUMENT` warnings were suppressed. |
-| `screenReplayScore` / `screenReplayProbability` | `number` | Liveness score/probability (`0`–`1`) for Screen Replay when enabled. Canonical `screenReplayScore` is exposed alongside the legacy `sreenReplayScore` alias for backwards compatibility. |
-| `printedCopyScore` / `printedCopyProbability` | `number` | Liveness score/probability (`0`–`1`) for Printed Copy when enabled. |
-| `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | Liveness score/probability (`0`–`1`) for Portrait Substitution when enabled. |
-| `digitalManipulationScore` / `digitalManipulationProbability` | `number` | Liveness score/probability (`0`–`1`) for Digital Manipulation when enabled. |
-| `*Warnings` | `string[]` | Per-pipeline warning arrays (`screenReplayWarnings`, `printedCopyWarnings`, `portraitSubstitutionWarnings`, `digitalManipulationWarnings`). |
-| `*Errors` | `string[]` | Per-pipeline error arrays (`screenReplayErrors`, `printedCopyErrors`, `portraitSubstitutionErrors`, `digitalManipulationErrors`). |
-
-### Confidence, forensic analysis & raw breakdown
+### 総合判定と課金
 
 | フィールド | 型 | 説明 |
 | :--- | :--- | :--- |
-| `decisionConfidence` | `object` | Calibrated confidence (`0`–`1`) for each enabled pipeline (`screenReplay`, `printedCopy`, `portraitSubstitution`, `digitalManipulation`) plus `overall` (minimum confidence). |
-| `forensicAnalysis` | `object \| null` | Present when `includeForensicReport: true`: `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`. Set to `null` if not requested or if soft-failed (`FORENSIC_REPORT_UNAVAILABLE`). |
-| `rawResponse` | `object` | Normalized per-pipeline breakdown returned on `POST` responses: `pipeline_results[]` (with versioned `pipeline_name` values: `screen-replay_2024-09`, `printed-copy_2024-09`, `portrait-substitution_2024-09`, `digital-manipulation_2025-02`, plus `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings`, and `sandbox: true` in Sandbox Mode. |
-| `createdAt` / `updatedAt` | `string` | ISO 8601 timestamps. |
+| `isLive` | `boolean` | 真正性の総合判定。有効なすべてのパイプラインが、設定されたキャリブレーションしきい値以上の場合**にのみ** `true` になります。 |
+| `aggregatedScore` | `number` | 有効なすべてのパイプラインのライブネス確率の最小値（`0`～`1`、小数点以下 4 桁に丸め）。 |
+| `chargesCount` | `number` | このチェックで課金された、有効な検知パイプラインの数（`1`～`4`）。`POST` のレスポンスに含まれます。 |
+| `aggregateWarnings` | `string[]` | チェック全体の参考警告（重複を除いたもの）: `DOCUMENT_CROPPED`、`COLORLESS_DOCUMENT`、`FORENSIC_REPORT_UNAVAILABLE`。 |
 
-## Example object
+### パイプラインごとの設定とスコア
+
+| フィールド | 型 | 説明 |
+| :--- | :--- | :--- |
+| `validateScreenReplay` | `boolean` | 画面の再撮影の検出が有効だったかどうか。 |
+| `validatePrintedCopy` | `boolean` | 印刷コピーの検出が有効だったかどうか。 |
+| `validatePortraitSubstitution` | `boolean` | 顔写真の差し替えの検出が有効だったかどうか。 |
+| `validateDigitalManipulation` | `boolean` | デジタル改ざんの検出が有効だったかどうか。 |
+| `sreenReplayCalibration` | `string` | 画面の再撮影に適用されたキャリブレーション（`SOFT`、`REGULAR`、`HARD`）。旧スキーマのキーで保存されます。`POST` では標準の `screenReplayCalibration` と `sreenReplayCalibration` の両方を使用できます。 |
+| `printedCopyCalibration` | `string` | 印刷コピーに適用されたキャリブレーション（`SOFT`、`REGULAR`、`HARD`）。 |
+| `portraitSubstitutionCalibration` | `string` | 顔写真の差し替えに適用されたキャリブレーション（`SOFT`、`REGULAR`、`HARD`）。 |
+| `digitalManipulationCalibration` | `string` | デジタル改ざんに適用されたキャリブレーション（`SOFT`、`REGULAR`、`HARD`）。 |
+| `ignoreDocumentCroppedValidation` | `boolean` | `DOCUMENT_CROPPED` 警告が抑制されたかどうか。 |
+| `ignoreColourLessValidation` | `boolean` | `COLORLESS_DOCUMENT` 警告が抑制されたかどうか。 |
+| `screenReplayScore` / `screenReplayProbability` | `number` | 画面の再撮影が有効な場合のライブネススコア／確率（`0`～`1`）。後方互換性のため、標準の `screenReplayScore` に加えて旧エイリアスの `sreenReplayScore` も返されます。 |
+| `printedCopyScore` / `printedCopyProbability` | `number` | 印刷コピーが有効な場合のライブネススコア／確率（`0`～`1`）。 |
+| `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | 顔写真の差し替えが有効な場合のライブネススコア／確率（`0`～`1`）。 |
+| `digitalManipulationScore` / `digitalManipulationProbability` | `number` | デジタル改ざんが有効な場合のライブネススコア／確率（`0`～`1`）。 |
+| `*Warnings` | `string[]` | パイプラインごとの警告の配列（`screenReplayWarnings`、`printedCopyWarnings`、`portraitSubstitutionWarnings`、`digitalManipulationWarnings`）。 |
+| `*Errors` | `string[]` | パイプラインごとのエラー配列（`screenReplayErrors`、`printedCopyErrors`、`portraitSubstitutionErrors`、`digitalManipulationErrors`）。 |
+
+### 信頼度、フォレンジック分析、生データの内訳
+
+| フィールド | 型 | 説明 |
+| :--- | :--- | :--- |
+| `decisionConfidence` | `object` | 有効な各パイプライン（`screenReplay`、`printedCopy`、`portraitSubstitution`、`digitalManipulation`）の較正済み信頼度（`0`～`1`）と、`overall`（最小の信頼度）。 |
+| `forensicAnalysis` | `object \| null` | `includeForensicReport: true` の場合に含まれます: `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`。要求していない場合や部分的に失敗した場合（`FORENSIC_REPORT_UNAVAILABLE`）は `null` になります。 |
+| `rawResponse` | `object` | `POST` のレスポンスで返される、正規化されたパイプラインごとの内訳: `pipeline_results[]`（バージョン付きの `pipeline_name` の値: `screen-replay_2024-09`、`printed-copy_2024-09`、`portrait-substitution_2024-09`、`digital-manipulation_2025-02`、および `liveness_score`、`liveness_probability`、`fraud_probability`、`confidence`、`calibration`、`threshold`、`is_live`、`image_quality_warnings`、`status`）、`charges_count`、`aggregate_liveness_probability`、`aggregate_is_live`、`aggregate_image_quality_warnings`、サンドボックスモードでは `sandbox: true`。 |
+| `createdAt` / `updatedAt` | `string` | ISO 8601 形式のタイムスタンプ。 |
+
+## オブジェクトの例
 
 ```json
 {

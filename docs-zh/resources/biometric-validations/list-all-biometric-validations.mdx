@@ -1,8 +1,8 @@
 ---
 id: list-all-biometric-validations
-title: "List All Biometric Validations"
+title: "列出所有生物识别验证"
 sidebar_label: "列出所有生物识别验证"
-description: "Retrieve a list of biometric validation records based on specified filters and parameters"
+description: "根据指定的筛选条件和参数获取生物识别验证记录列表"
 hide_table_of_contents: true
 keywords:
   - GET /v2/biometric-validations
@@ -12,33 +12,33 @@ slug: /resources/list-all-biometric-validations
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Biometric Validations
+# 列出所有生物识别验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations"
-	title="List All Biometric Validations"
-	summary="Retrieve a paginated, filterable list of biometric validation records owned by your authenticated client."
+	title="列出所有生物识别验证"
+	summary="获取您已认证客户端所拥有的生物识别验证记录列表，支持分页和筛选。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Paginated & filterable", tone: "info" },
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "支持分页与筛选", tone: "info" },
 	]}
 	headers={[
 		{ name: "Accept", value: "application/json", required: true, description: "响应格式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	queryParams={[
-		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number (starts at `1`)." },
-		{ name: "perPage", type: "number", required: false, default: 20, example: 10, description: "Items per page." },
-		{ name: "offset", type: "number", required: false, description: "Alternative to `page` for skipping records." },
-		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow"], description: "Related entities to populate." },
-		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], example: "validated", description: "Filter by validation status." },
-		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "login", description: "Filter by validation type." },
-		{ name: "where_livenessSession", type: "string", required: false, description: "Filter by liveness session ObjectId." },
-		{ name: "in_status", type: "string[]", required: false, description: "Filter by multiple statuses (e.g. `in_status[]=validated&in_status[]=failed`)." },
-		{ name: "where>_createdAt", type: "string", required: false, description: "Filter records created after an ISO date (e.g. `2026-12-01`)." },
-		{ name: "sort", type: "string", required: false, default: "-createdAt", example: "-createdAt", description: "Sort order (prefix with `-` for descending)." },
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "页码（从 `1` 开始）。" },
+		{ name: "perPage", type: "number", required: false, default: 20, example: 10, description: "每页条目数。" },
+		{ name: "offset", type: "number", required: false, description: "`page` 的替代方式，用于跳过记录。" },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow"], description: "要展开的关联实体。" },
+		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], example: "validated", description: "按验证状态筛选。" },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "login", description: "按验证类型筛选。" },
+		{ name: "where_livenessSession", type: "string", required: false, description: "按活体检测会话 ObjectId 筛选。" },
+		{ name: "in_status", type: "string[]", required: false, description: "按多个状态筛选（例如 `in_status[]=validated&in_status[]=failed`）。" },
+		{ name: "where>_createdAt", type: "string", required: false, description: "筛选在某个 ISO 日期之后创建的记录（例如 `2026-12-01`）。" },
+		{ name: "sort", type: "string", required: false, default: "-createdAt", example: "-createdAt", description: "排序方式（加前缀 `-` 表示降序）。" },
 	]}
 	sampleQuery={{ page: 1, perPage: 10, where_status: "validated", where_type: "login", sort: "-createdAt" }}
 	responses={[
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Paginated biometric validation list.",
+			description: "分页的生物识别验证列表。",
 			body: {
 				success: true,
 				data: [
@@ -83,7 +83,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/biometric-validations
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Query params: `page`, `perPage`, `offset`, `populates[]`, `where_status`, `where_type`, `where_livenessSession`, `in_status`, `where>_createdAt`, `sort`.
+- 标头：`Accept: application/json`、`Authorization: Bearer <token>`
+- 查询参数：`page`、`perPage`、`offset`、`populates[]`、`where_status`、`where_type`、`where_livenessSession`、`in_status`、`where>_createdAt`、`sort`。
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-list-of-scan-prompt-templates
-title: "List of Scan Prompt Templates"
+title: "Scan Prompt 템플릿 목록"
 sidebar_label: "Scan Prompt 템플릿 목록"
-description: "Retrieve a list of available scan prompt templates"
+description: "사용 가능한 Scan Prompt 템플릿 목록을 조회합니다"
 hide_table_of_contents: true
 keywords:
   - v2/ocr/scan-prompt/templates
@@ -24,17 +24,17 @@ slug: /ocr-engines/scan-prompt/list-of-scan-prompt-templates
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List of Scan Prompt Templates
+# Scan Prompt 템플릿 목록
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/templates"
-	title="List of Scan Prompt Templates"
-	summary="Retrieve a list of available scan prompt templates. Clients see their own custom templates alongside Verifik system templates."
+	title="Scan Prompt 템플릿 목록"
+	summary="사용 가능한 Scan Prompt 템플릿 목록을 조회합니다. 클라이언트에게는 자신의 사용자 지정 템플릿과 Verifik 시스템 템플릿이 함께 표시됩니다."
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "System & Client Templates", tone: "info" },
+		{ label: "무료 읽기 호출(0 크레딧)", tone: "success" },
+		{ label: "시스템 및 클라이언트 템플릿", tone: "info" },
 	]}
 	headers={[
 		{ name: "Accept", value: "application/json", required: true, description: "응답 형식." },
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: false,
 			example: "CC",
-			description: "Optional filter by document type (e.g. `CC`, `DNI`).",
+			description: "문서 유형별 선택 필터(예: `CC`, `DNI`).",
 		},
 	]}
 	sampleQuery={{ documentType: "CC" }}
@@ -55,7 +55,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "List of matching system and client templates.",
+			description: "일치하는 시스템 및 클라이언트 템플릿 목록.",
 			body: {
 				data: [
 					{
@@ -98,13 +98,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Features
+## 기능
 
-- **Template Management**: Retrieve all available templates
-- **Filtering**: Filter templates by document type
-- **Access Control**: Super admins see all templates, clients see their own and system templates
-- **System Templates**: Access to pre-configured system templates
-- **Client Templates**: Access to custom client-created templates
+- **템플릿 관리**: 사용 가능한 모든 템플릿 조회
+- **필터링**: 문서 유형별로 템플릿을 필터링합니다
+- **접근 제어**: 최고 관리자는 모든 템플릿을, 클라이언트는 자신의 템플릿과 시스템 템플릿을 볼 수 있습니다
+- **시스템 템플릿**: 미리 구성된 시스템 템플릿을 이용할 수 있습니다
+- **클라이언트 템플릿**: 클라이언트가 만든 사용자 지정 템플릿을 이용할 수 있습니다
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -115,7 +115,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/ocr/scan-prompt/templates
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Optional query params: `documentType`.
+- 헤더: `Accept: application/json`, `Authorization: Bearer <token>`
+- 선택적 쿼리 매개변수: `documentType`.
 
 </details>

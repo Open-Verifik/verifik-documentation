@@ -1,68 +1,68 @@
 ---
 id: the-document-liveness-object
-title: "The Document Liveness Object"
+title: "Document Liveness 객체"
 sidebar_label: "문서 라이브니스 객체"
-description: "Complete field-by-field schema of the Document Liveness object returned by Verifik's Document Liveness API."
+description: "Verifik 문서 라이브니스 API가 반환하는 Document Liveness 객체의 필드별 전체 스키마입니다."
 slug: /resources/the-document-liveness-object
 ---
 
-# The Document Liveness Object
+# Document Liveness 객체
 
-The Document Liveness object represents the complete result of authenticity and tampering validations performed on an identity document image via [`POST /v2/document-liveness`](/verifik-ko/resources/create-a-document-liveness). It includes per-pipeline liveness scores and calibrated probabilities (`1` = authentic physical document, `0` = presentation attack or tampering), calibration thresholds, advisory image-quality warnings, overall `isLive` verdict, `decisionConfidence`, `chargesCount`, and an optional AI `forensicAnalysis` report.
+Document Liveness 객체는 [`POST /v2/document-liveness`](/verifik-ko/resources/create-a-document-liveness)로 신분증 이미지에 대해 수행한 진위 및 위변조 검증의 전체 결과를 나타냅니다. 파이프라인별 라이브니스 점수와 보정된 확률(`1` = 진본 실물 문서, `0` = 제시 공격 또는 위변조), 보정 임계값, 이미지 품질 권고 경고, 전체 `isLive` 판정, `decisionConfidence`, `chargesCount`, 선택적 AI `forensicAnalysis` 보고서가 포함됩니다.
 
-## Attributes
+## 속성
 
-### Identifiers & storage
-
-| 필드 | 유형 | 설명 |
-| :--- | :--- | :--- |
-| `_id` | `string` | Unique 24-character MongoDB ObjectId of the Document Liveness record. |
-| `client` | `string \| object` | Owning client ID (or populated client object when requested via `populates[]=client`). |
-| `appRegistration` | `string \| object` | Optional reference to an associated SmartEnroll `AppRegistration`. |
-| `documentValidation` | `string` | Optional reference to a linked `DocumentValidation` record (set when `documentValidationId` is supplied). |
-| `imageSaved` | `boolean` | `true` when `saveImage: true` was requested and allowed by the client's Data Retention policy. |
-| `imageUrl` | `string \| null` | Time-limited presigned URL for the saved document image (when `imageSaved` is `true`); `null` otherwise. |
-
-### Overall verdict & billing
+### 식별자 및 저장
 
 | 필드 | 유형 | 설명 |
 | :--- | :--- | :--- |
-| `isLive` | `boolean` | Overall authenticity verdict. `true` **only** when every enabled pipeline meets or exceeds its configured calibration threshold. |
-| `aggregatedScore` | `number` | Minimum liveness probability across all enabled pipelines (`0`–`1`, rounded to 4 decimals). |
-| `chargesCount` | `number` | Count of enabled detection pipelines billed for this check (`1`–`4`). Present on `POST` responses. |
-| `aggregateWarnings` | `string[]` | Deduplicated advisory warnings across the check: `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT`, and/or `FORENSIC_REPORT_UNAVAILABLE`. |
+| `_id` | `string` | 문서 라이브니스 레코드의 고유한 24자리 MongoDB ObjectId입니다. |
+| `client` | `string \| object` | 소유 클라이언트 ID입니다(`populates[]=client`로 요청하면 populate된 클라이언트 객체). |
+| `appRegistration` | `string \| object` | 연결된 SmartEnroll `AppRegistration`에 대한 선택적 참조입니다. |
+| `documentValidation` | `string` | 연결된 `DocumentValidation` 레코드에 대한 선택적 참조입니다(`documentValidationId`를 제공하면 설정됨). |
+| `imageSaved` | `boolean` | `saveImage: true`를 요청했고 클라이언트의 데이터 보관 정책에서 허용된 경우 `true`입니다. |
+| `imageUrl` | `string \| null` | 저장된 문서 이미지의 유효 시간이 제한된 사전 서명 URL입니다(`imageSaved`가 `true`인 경우). 그 외에는 `null`입니다. |
 
-### Per-pipeline configuration & scores
-
-| 필드 | 유형 | 설명 |
-| :--- | :--- | :--- |
-| `validateScreenReplay` | `boolean` | Whether screen replay detection was enabled. |
-| `validatePrintedCopy` | `boolean` | Whether printed copy detection was enabled. |
-| `validatePortraitSubstitution` | `boolean` | Whether portrait substitution detection was enabled. |
-| `validateDigitalManipulation` | `boolean` | Whether digital manipulation detection was enabled. |
-| `sreenReplayCalibration` | `string` | Calibration applied to Screen Replay (`SOFT`, `REGULAR`, `HARD`). Stored under the legacy schema key; `POST` accepts canonical `screenReplayCalibration` as well as `sreenReplayCalibration`. |
-| `printedCopyCalibration` | `string` | Calibration applied to Printed Copy (`SOFT`, `REGULAR`, `HARD`). |
-| `portraitSubstitutionCalibration` | `string` | Calibration applied to Portrait Substitution (`SOFT`, `REGULAR`, `HARD`). |
-| `digitalManipulationCalibration` | `string` | Calibration applied to Digital Manipulation (`SOFT`, `REGULAR`, `HARD`). |
-| `ignoreDocumentCroppedValidation` | `boolean` | Whether `DOCUMENT_CROPPED` warnings were suppressed. |
-| `ignoreColourLessValidation` | `boolean` | Whether `COLORLESS_DOCUMENT` warnings were suppressed. |
-| `screenReplayScore` / `screenReplayProbability` | `number` | Liveness score/probability (`0`–`1`) for Screen Replay when enabled. Canonical `screenReplayScore` is exposed alongside the legacy `sreenReplayScore` alias for backwards compatibility. |
-| `printedCopyScore` / `printedCopyProbability` | `number` | Liveness score/probability (`0`–`1`) for Printed Copy when enabled. |
-| `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | Liveness score/probability (`0`–`1`) for Portrait Substitution when enabled. |
-| `digitalManipulationScore` / `digitalManipulationProbability` | `number` | Liveness score/probability (`0`–`1`) for Digital Manipulation when enabled. |
-| `*Warnings` | `string[]` | Per-pipeline warning arrays (`screenReplayWarnings`, `printedCopyWarnings`, `portraitSubstitutionWarnings`, `digitalManipulationWarnings`). |
-| `*Errors` | `string[]` | Per-pipeline error arrays (`screenReplayErrors`, `printedCopyErrors`, `portraitSubstitutionErrors`, `digitalManipulationErrors`). |
-
-### Confidence, forensic analysis & raw breakdown
+### 종합 판정 및 과금
 
 | 필드 | 유형 | 설명 |
 | :--- | :--- | :--- |
-| `decisionConfidence` | `object` | Calibrated confidence (`0`–`1`) for each enabled pipeline (`screenReplay`, `printedCopy`, `portraitSubstitution`, `digitalManipulation`) plus `overall` (minimum confidence). |
-| `forensicAnalysis` | `object \| null` | Present when `includeForensicReport: true`: `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`. Set to `null` if not requested or if soft-failed (`FORENSIC_REPORT_UNAVAILABLE`). |
-| `rawResponse` | `object` | Normalized per-pipeline breakdown returned on `POST` responses: `pipeline_results[]` (with versioned `pipeline_name` values: `screen-replay_2024-09`, `printed-copy_2024-09`, `portrait-substitution_2024-09`, `digital-manipulation_2025-02`, plus `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings`, and `sandbox: true` in Sandbox Mode. |
-| `createdAt` / `updatedAt` | `string` | ISO 8601 timestamps. |
+| `isLive` | `boolean` | 전체 진위 판정입니다. 활성화된 모든 파이프라인이 설정된 보정 임계값 이상인 경우**에만** `true`입니다. |
+| `aggregatedScore` | `number` | 활성화된 모든 파이프라인의 라이브니스 확률 중 최솟값입니다(`0`~`1`, 소수점 넷째 자리까지 반올림). |
+| `chargesCount` | `number` | 이 검사에 대해 청구된 활성 감지 파이프라인 수입니다(`1`~`4`). `POST` 응답에 포함됩니다. |
+| `aggregateWarnings` | `string[]` | 검사 전체에서 중복을 제거한 권고 경고입니다: `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT` 및/또는 `FORENSIC_REPORT_UNAVAILABLE`. |
 
-## Example object
+### 파이프라인별 구성 및 점수
+
+| 필드 | 유형 | 설명 |
+| :--- | :--- | :--- |
+| `validateScreenReplay` | `boolean` | 화면 재촬영 탐지 활성화 여부. |
+| `validatePrintedCopy` | `boolean` | 인쇄 사본 탐지 활성화 여부. |
+| `validatePortraitSubstitution` | `boolean` | 사진 교체 탐지 활성화 여부. |
+| `validateDigitalManipulation` | `boolean` | 디지털 조작 탐지 활성화 여부. |
+| `sreenReplayCalibration` | `string` | 화면 재촬영에 적용된 보정입니다(`SOFT`, `REGULAR`, `HARD`). 이전 스키마 키로 저장되며, `POST`는 표준 `screenReplayCalibration`과 `sreenReplayCalibration`을 모두 허용합니다. |
+| `printedCopyCalibration` | `string` | 인쇄 사본에 적용된 보정입니다(`SOFT`, `REGULAR`, `HARD`). |
+| `portraitSubstitutionCalibration` | `string` | 사진 교체에 적용된 보정입니다(`SOFT`, `REGULAR`, `HARD`). |
+| `digitalManipulationCalibration` | `string` | 디지털 조작에 적용된 보정입니다(`SOFT`, `REGULAR`, `HARD`). |
+| `ignoreDocumentCroppedValidation` | `boolean` | `DOCUMENT_CROPPED` 경고 숨김 여부. |
+| `ignoreColourLessValidation` | `boolean` | `COLORLESS_DOCUMENT` 경고 숨김 여부. |
+| `screenReplayScore` / `screenReplayProbability` | `number` | 활성화된 경우 화면 재촬영의 라이브니스 점수/확률입니다(`0`~`1`). 하위 호환성을 위해 표준 `screenReplayScore`와 이전 별칭 `sreenReplayScore`가 함께 제공됩니다. |
+| `printedCopyScore` / `printedCopyProbability` | `number` | 활성화된 경우 인쇄 사본의 라이브니스 점수/확률입니다(`0`~`1`). |
+| `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | 활성화된 경우 사진 교체의 라이브니스 점수/확률입니다(`0`~`1`). |
+| `digitalManipulationScore` / `digitalManipulationProbability` | `number` | 활성화된 경우 디지털 조작의 라이브니스 점수/확률입니다(`0`~`1`). |
+| `*Warnings` | `string[]` | 파이프라인별 경고 배열(`screenReplayWarnings`, `printedCopyWarnings`, `portraitSubstitutionWarnings`, `digitalManipulationWarnings`). |
+| `*Errors` | `string[]` | 파이프라인별 오류 배열입니다(`screenReplayErrors`, `printedCopyErrors`, `portraitSubstitutionErrors`, `digitalManipulationErrors`). |
+
+### 신뢰도, 포렌식 분석 및 원시 세부 내역
+
+| 필드 | 유형 | 설명 |
+| :--- | :--- | :--- |
+| `decisionConfidence` | `object` | 활성화된 각 파이프라인(`screenReplay`, `printedCopy`, `portraitSubstitution`, `digitalManipulation`)의 보정된 신뢰도(`0`~`1`)와 `overall`(최소 신뢰도)입니다. |
+| `forensicAnalysis` | `object \| null` | `includeForensicReport: true`인 경우 포함됩니다: `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`. 요청하지 않았거나 부분 실패(`FORENSIC_REPORT_UNAVAILABLE`)한 경우 `null`로 설정됩니다. |
+| `rawResponse` | `object` | `POST` 응답에 반환되는 정규화된 파이프라인별 세부 내역입니다: `pipeline_results[]`(버전이 지정된 `pipeline_name` 값: `screen-replay_2024-09`, `printed-copy_2024-09`, `portrait-substitution_2024-09`, `digital-manipulation_2025-02` 및 `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings`, 샌드박스 모드의 경우 `sandbox: true`. |
+| `createdAt` / `updatedAt` | `string` | ISO 8601 타임스탬프. |
+
+## 객체 예시
 
 ```json
 {

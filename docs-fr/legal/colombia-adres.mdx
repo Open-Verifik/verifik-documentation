@@ -1,7 +1,7 @@
 ---
 id: colombia-adres
-title: "Colombia — ADRES (BDUA affiliation)"
-description: "Query Colombian ADRES / BDUA health affiliation status via GET /v2/co/adres."
+title: "Colombie — ADRES (affiliation BDUA)"
+description: "Consultez le statut d'affiliation santé ADRES / BDUA en Colombie via GET /v2/co/adres."
 hide_table_of_contents: true
 keywords:
   - v2/co/adres
@@ -42,14 +42,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Colombia — ADRES (BDUA affiliation)
+# Colombie — ADRES (affiliation BDUA)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/adres"
-	title="Colombia — ADRES (BDUA affiliation)"
-	summary="This endpoint is GET-only (query parameters)."
+	title="Colombie — ADRES (affiliation BDUA)"
+	summary="Cet endpoint accepte uniquement GET (paramètres de requête)."
 	headers={[
 		{
 			"name": "Accept",
@@ -69,7 +69,7 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "One of CC, CE, PA, PE, PEP, PPT.",
+			"description": "L'une des valeurs CC, CE, PA, PE, PEP, PPT.",
 			"example": "CC"
 		},
 		{
@@ -137,22 +137,22 @@ export const structuredData = {
 	]}
 />
 
-Verifik queries **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** affiliation status using **`documentType`** and **`documentNumber`**.
+Verifik consulte le statut d'affiliation **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** à partir de **`documentType`** et **`documentNumber`**.
 
-Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/verifik-fr/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
+Utilisez cet endpoint lorsque vous avez besoin de l'**affiliation EPS**, du **régime** et du **statut** issus d'ADRES/BDUA. Il est **différent** de [`GET /v2/co/afiliaciones`](/verifik-fr/legal/verify-colombian-affiliations), qui renvoie un ensemble RUAF/SISPRO plus large de données de sécurité sociale (EPS, ARL, pension, cajas, cesantías) et exige la **`date`** de délivrance du document.
 
 ## Ce que renvoie cette API
 
-- **Identity** fields when present (`firstName`, `lastName`, `fullName`, `arrayName`, document type/number)
-- **Location** (`department`, `municipality`) when returned by the source
-- **`affiliations`** — array of affiliation rows with `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
+- Champs d'**identité**, lorsqu'ils sont présents (`firstName`, `lastName`, `fullName`, `arrayName`, type et numéro du document)
+- **Localisation** (`department`, `municipality`) lorsqu'elle est renvoyée par la source
+- **`affiliations`** — tableau de lignes d'affiliation avec `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
 - Une réponse Verifik **signée**
 
 ## Remarques
 
-- **`affiliations`** may be empty or contain inactive historical rows depending on the source.
-- Treat responses as **sensitive personal / health data**; comply with Colombian privacy rules.
-- For the multi-block RUAF/SISPRO product (EPS + ARL + pension + …), use [`GET /v2/co/afiliaciones`](/verifik-fr/legal/verify-colombian-affiliations) instead.
+- **`affiliations`** peut être vide ou contenir des lignes historiques inactives, selon la source.
+- Traitez les réponses comme des **données personnelles / de santé sensibles** ; respectez les règles colombiennes en matière de vie privée.
+- Pour le produit RUAF/SISPRO à plusieurs blocs (EPS + ARL + pension + …), utilisez plutôt [`GET /v2/co/afiliaciones`](/verifik-fr/legal/verify-colombian-affiliations).
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -163,6 +163,6 @@ Use this endpoint when you need **EPS affiliation**, **regime**, and **status** 
 GET https://api.verifik.co/v2/co/adres
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`
 
 </details>

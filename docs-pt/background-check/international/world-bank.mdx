@@ -1,8 +1,8 @@
 ---
 id: world-bank
-title: "World Bank Debarred Firms & Individuals"
+title: "Empresas e pessoas impedidas pelo Banco Mundial"
 sidebar_label: "🌐 Lista de impedidos do Banco Mundial"
-description: "Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices."
+description: "Consulte fornecedores, contratados e pessoas impedidos de participar de contratos financiados pelo Banco Mundial por práticas corruptas, fraudulentas ou de conluio."
 hide_table_of_contents: true
 keywords:
   - v2/world-bank
@@ -15,14 +15,14 @@ slug: /background-check/international/world-bank
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# World Bank Debarred Firms & Individuals
+# Empresas e pessoas impedidas pelo Banco Mundial
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/world-bank"
-	title="World Bank Debarred Firms & Individuals"
-	summary="Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices."
+	title="Empresas e pessoas impedidas pelo Banco Mundial"
+	summary="Consulte fornecedores, contratados e pessoas impedidos de participar de contratos financiados pelo Banco Mundial por práticas corruptas, fraudulentas ou de conluio."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -40,7 +40,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Token de autenticação JWT do cliente"
 		}
 	]}
 	queryParams={[
@@ -48,20 +48,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Company or individual name to search. Required if document parameters are not provided.",
+			"description": "Nome da empresa ou da pessoa a pesquisar. Obrigatório se os parâmetros do documento não forem informados.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Tax registration ID or national identity number. Required if fullName is not provided."
+			"description": "Registro fiscal ou número do documento nacional de identidade. Obrigatório se fullName não for informado."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., NIT, EIN, CC, PAS). Default: CC.",
+			"description": "Tipo de documento (ex.: NIT, EIN, CC, PAS). Padrão: CC.",
 			"default": "CC"
 		}
 	]}
@@ -125,28 +125,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **World Bank Listing of Ineligible Firms & Individuals** contains businesses and individuals that have been sanctioned and declared ineligible to be awarded World Bank-financed contracts. Debarments are adjudicated under World Bank Group Sanctions Procedures for fraudulent, corrupt, collusive, coercive, or obstructive practices.
+A **World Bank Listing of Ineligible Firms & Individuals** reúne empresas e pessoas sancionadas e declaradas inelegíveis para receber contratos financiados pelo Banco Mundial. Os impedimentos são decididos segundo os procedimentos de sanções do Grupo Banco Mundial por práticas fraudulentas, corruptas, de conluio, coercitivas ou obstrutivas.
 
-Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multilateral Cross-Debarment Agreement)**, debarments exceeding one year are cross-enforced by participating multilateral development banks (IDB, ADB, EBRD, and AfDB).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Procurement & Tender Compliance:** Verify that bidding engineering firms and consultants are not subject to multilateral debarment before contract award.
-- **Multilateral Financing Compliance:** Comply with international development project guidelines prohibiting subcontracting with debarred entities.
-- **Corporate Vendor Onboarding:** Screen global suppliers and consortium partners in public works and infrastructure projects.
+Pelo **Agreement for Mutual Enforcement of Debarment Decisions (acordo multilateral de impedimento cruzado)** de 2010, impedimentos superiores a um ano são aplicados mutuamente pelos bancos multilaterais de desenvolvimento participantes (IDB, ADB, EBRD e AfDB).
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Conformidade em compras e licitações:** verifique se empresas de engenharia e consultores licitantes não estão sujeitos a impedimento multilateral antes da adjudicação do contrato.
+- **Conformidade em financiamentos multilaterais:** cumpra as diretrizes de projetos de desenvolvimento internacional que proíbem subcontratar entidades impedidas.
+- **Onboarding de fornecedores corporativos:** consulte fornecedores globais e parceiros de consórcio em projetos de obras públicas e infraestrutura.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Documento ímpar `10000001` | `/v2/world-bank` | Debarred record found (`foundInWorldBank: true`). |
-| Documento par `10000002` | `/v2/world-bank` | Clean record (`foundInWorldBank: false`). |
+| Documento ímpar `10000001` | `/v2/world-bank` | Registro de impedimento encontrado (`foundInWorldBank: true`). |
+| Documento par `10000002` | `/v2/world-bank` | Registro limpo (`foundInWorldBank: false`). |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -157,6 +157,6 @@ Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multil
 GET https://api.verifik.co/v2/world-bank
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`
 
 </details>

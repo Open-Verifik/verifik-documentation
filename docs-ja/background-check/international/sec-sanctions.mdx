@@ -1,8 +1,8 @@
 ---
 id: sec-sanctions
-title: "U.S. SEC Sanctions & Enforcement"
+title: "米国 SEC の制裁と執行措置"
 sidebar_label: "🌐 SEC 制裁と執行"
-description: "Screen individuals and entities against U.S. Securities and Exchange Commission enforcement actions, trading suspensions, and the PAUSE alert list."
+description: "U.S. Securities and Exchange Commission の執行措置、取引停止、PAUSE 警告リストで、個人と団体を照合します。"
 hide_table_of_contents: true
 keywords:
   - v2/sec
@@ -17,14 +17,14 @@ slug: /background-check/international/sec-sanctions
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# U.S. SEC Sanctions & Enforcement
+# 米国 SEC の制裁と執行措置
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/sec"
-	title="U.S. SEC Sanctions & Enforcement"
-	summary="*Alias route:* GET https://api.verifik.co/v2/sec-sanctions"
+	title="米国 SEC の制裁と執行措置"
+	summary="*エイリアスルート:* GET https://api.verifik.co/v2/sec-sanctions"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -42,7 +42,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "クライアントの JWT 認証トークン"
 		}
 	]}
 	queryParams={[
@@ -50,20 +50,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Individual name (executive, broker, advisor) or registered legal entity name. Required if document parameters are not provided.",
+			"description": "個人名（役員、ブローカー、アドバイザー）または登録法人名。書類のパラメータを指定しない場合は必須です。",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Tax identification number or corporate registration code. Required if fullName is not provided."
+			"description": "納税者識別番号または法人登録コード。fullName を指定しない場合は必須です。"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., EIN, PAS, CC). Default: CC.",
+			"description": "書類の種類（例: EIN、PAS、CC）。デフォルト: CC。",
 			"default": "CC"
 		}
 	]}
@@ -129,28 +129,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **U.S. Securities and Exchange Commission (SEC)** is the federal regulatory body responsible for protecting investors, maintaining fair, orderly, and efficient markets, and facilitating capital formation.
+**U.S. Securities and Exchange Commission（SEC）** は、投資家を保護し、公正で秩序ある効率的な市場を維持し、資本形成を促進する責任を負う連邦規制機関です。
 
-The SEC enforcement registry tracks civil injunctive actions, administrative proceedings, trading suspensions, and the **PAUSE list** (*Public Alert: Unregistered Soliciting Entities*), which identifies entities falsely claiming to be registered or licensed in the U.S.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Capital Markets Due Diligence:** Screen broker-dealers, investment advisors, and fund managers prior to institutional onboarding.
-- **Investor Protection:** Identify solicitations originating from unregistered entities on the SEC PAUSE list.
-- **M&A Executive Screening:** Ensure target company officers and directors have no active SEC disqualifications or penny stock bars.
+SEC の執行記録には、民事差止訴訟、行政手続き、取引停止、および米国で登録や認可を受けていると偽る団体を示す **PAUSE リスト**（*Public Alert: Unregistered Soliciting Entities*）が含まれます。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | エンドポイント | Expected Result |
+### ユースケース
+
+- **資本市場のデューデリジェンス:** 機関のオンボーディング前に、ブローカーディーラー、投資顧問、ファンドマネージャーを照合します。
+- **投資家保護:** SEC の PAUSE リストに掲載された未登録団体による勧誘を特定します。
+- **M&A における役員のスクリーニング:** 対象企業の役員や取締役に、有効な SEC の資格停止やペニーストック取引禁止がないことを確認します。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| 奇数の書類番号 `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
-| 偶数の書類番号 `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
+| 奇数の書類番号 `10000001` | `/v2/sec` | SEC の記録あり（`foundInSEC: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/sec` | 該当なし（`foundInSEC: false`）。 |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -161,6 +161,6 @@ The SEC enforcement registry tracks civil injunctive actions, administrative pro
 GET https://api.verifik.co/v2/sec
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`
 
 </details>

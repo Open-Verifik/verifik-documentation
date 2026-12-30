@@ -164,7 +164,7 @@ A consulta de **matrícula de engenharia elétrica e mecânica** lê o Consejo P
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentNumber: "80123456"` | 200 com licença, especialidade e bandeira de sanção. |
-| Valor obrigatório ausente | Omit every search value | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita todos os valores de busca | 409 MissingParameter. |
 | Valor desconhecido | `documentNumber: "000000000"` | 404 NotFound se o conselho não tiver linha. |
 
 401 quando o token Bearer está ausente ou é rejeitado.
@@ -178,6 +178,6 @@ A consulta de **matrícula de engenharia elétrica e mecânica** lê o Consejo P
 GET https://api.verifik.co/v2/co/consejo-profesional
 ```
 
-- Query params: `documentNumber`, `licenseNumber`, `fullName`
+- Parâmetros de consulta: `documentNumber`, `licenseNumber`, `fullName`
 
 </details>

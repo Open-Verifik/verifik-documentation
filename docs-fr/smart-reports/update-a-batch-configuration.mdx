@@ -249,7 +249,7 @@ Mettez à jour une `BatchConfiguration` existante détenue par votre compte clie
 
 Lorsque `steps` est fourni, le serveur normalise les valeurs `sequence` manquantes à `index + 1` et borne `retryDelayBaseSeconds` (`>= 1`) ainsi que `timeoutSeconds` (`>= 5`). La mise à jour de `notification` synchronise automatiquement le webhook Verifik associé, et la modification de `executor` propage le nouvel exécuteur aux lots enfants non terminaux. La mise à jour d'une configuration n'exécute aucune consultation et ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - L'envoi de `steps` remplace l'intégralité du tableau `steps` de la configuration ; il ne modifie pas les étapes individuellement sur place.
 - Les valeurs `sequence` manquantes dans `steps` sont normalisées à `index + 1`, `retryDelayBaseSeconds` est borné à `>= 1` et `timeoutSeconds` à `>= 5`.
@@ -276,7 +276,7 @@ Lorsque `steps` est fourni, le serveur normalise les valeurs `sequence` manquant
 PUT https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `description`, `country`, `steps`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`, `executor`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `name`, `description`, `country`, `steps`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`, `executor`
 
 </details>

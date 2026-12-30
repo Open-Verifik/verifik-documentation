@@ -1,8 +1,8 @@
 ---
 id: create-a-biometric-validation
-title: "Create a Biometric Validation"
+title: "Créer une validation biométrique"
 sidebar_label: "Créer une validation biométrique"
-description: "Create a new biometric validation request via POST /v2/biometric-validations."
+description: "Créez une demande de validation biométrique via POST /v2/biometric-validations."
 hide_table_of_contents: true
 keywords:
   - POST /v2/biometric-validations
@@ -13,35 +13,35 @@ slug: /resources/create-a-biometric-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Biometric Validation
+# Créer une validation biométrique
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations"
-	title="Create a Biometric Validation"
-	summary="Create a Biometric Validation session to verify a user's identity via facial recognition and passive liveness detection across validation, login, onboarding, or one-time link flows."
+	title="Créer une validation biométrique"
+	summary="Créez une session de validation biométrique pour vérifier l'identité d'un utilisateur par reconnaissance faciale et détection passive de vivacité, dans les flux de validation, de connexion, d'onboarding ou de lien à usage unique."
 	badges={[
-		{ label: "SmartAccess & SmartEnroll Ready", tone: "info" },
-		{ label: "Optional Email Link & Webhook", tone: "success" },
+		{ label: "Compatible avec SmartAccess et SmartEnroll", tone: "info" },
+		{ label: "Lien par e-mail et webhook facultatifs", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{ name: "project", type: "string", required: true, example: "project_123456789", description: "The unique ObjectId of the project where this biometric validation will run." },
-		{ name: "projectFlow", type: "string", required: true, example: "flow_123456789", description: "The unique ObjectId of the project flow configuration." },
-		{ name: "identifier", type: "string", required: true, example: "user@example.com", description: "Unique identifier for the user or session (email, phone, or custom user ID)." },
-		{ name: "type", type: "string", required: true, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "validation", description: "Validation flow type (`validation`, `login`, `onboarding`, or `oneTimeLink`)." },
-		{ name: "expiresAt", type: "string", required: false, example: "2026-12-15T11:30:00Z", description: "Optional ISO-8601 expiration timestamp for the validation session." },
-		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/success", description: "Optional redirect URL after completion." },
-		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhook", description: "Optional webhook URL for completion notifications." },
-		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "Whether two-factor authentication is required." },
-		{ name: "ipAddress", type: "string", required: false, example: "192.168.1.1", description: "Optional client IP address of the end user." },
-		{ name: "sendViaEmail", type: "boolean", required: false, default: false, description: "Optional flag to send the validation link via email." },
-		{ name: "email", type: "string", required: "conditional", example: "user@example.com", description: "Recipient email address (required if `sendViaEmail` is `true`)." },
-		{ name: "language", type: "string", required: false, default: "en", enum: ["en", "es"], description: "Language for email templates (`en` or `es`)." },
+		{ name: "project", type: "string", required: true, example: "project_123456789", description: "ObjectId unique du projet dans lequel cette validation biométrique sera exécutée." },
+		{ name: "projectFlow", type: "string", required: true, example: "flow_123456789", description: "ObjectId unique de la configuration du flux de projet." },
+		{ name: "identifier", type: "string", required: true, example: "user@example.com", description: "Identifiant unique de l'utilisateur ou de la session (e-mail, téléphone ou ID utilisateur personnalisé)." },
+		{ name: "type", type: "string", required: true, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "validation", description: "Type de flux de validation (`validation`, `login`, `onboarding` ou `oneTimeLink`)." },
+		{ name: "expiresAt", type: "string", required: false, example: "2026-12-15T11:30:00Z", description: "Date d'expiration ISO-8601 facultative de la session de validation." },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/success", description: "URL de redirection facultative une fois terminé." },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhook", description: "URL de webhook facultative pour les notifications de fin de traitement." },
+		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "Indique si l'authentification à deux facteurs est requise." },
+		{ name: "ipAddress", type: "string", required: false, example: "192.168.1.1", description: "Adresse IP facultative de l'utilisateur final." },
+		{ name: "sendViaEmail", type: "boolean", required: false, default: false, description: "Indicateur facultatif pour envoyer le lien de validation par e-mail." },
+		{ name: "email", type: "string", required: "conditional", example: "user@example.com", description: "Adresse e-mail du destinataire (requise si `sendViaEmail` vaut `true`)." },
+		{ name: "language", type: "string", required: false, default: "en", enum: ["en", "es"], description: "Langue des modèles d'e-mail (`en` ou `es`)." },
 	]}
 	sampleBody={{
 		project: "project_123456789",
@@ -62,7 +62,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Biometric validation session created.",
+			description: "Session de validation biométrique créée.",
 			body: {
 				success: true,
 				data: {
@@ -90,18 +90,18 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-missing",
 			label: "409 MissingParameter",
-			description: "Missing or invalid required parameter.",
+			description: "Paramètre requis manquant ou non valide.",
 			body: { code: "MissingParameter", message: '"project" is required' },
 		},
 	]}
 />
 
-## `type` Values
+## Valeurs de `type`
 
-- `validation` — General biometric identity validation.
-- `login` — Biometric verification during user authentication.
-- `onboarding` — Biometric verification during user registration.
-- `oneTimeLink` — One-time hosted biometric verification link.
+- `validation` — Validation d'identité biométrique générale.
+- `login` — Vérification biométrique lors de l'authentification de l'utilisateur.
+- `onboarding` — Vérification biométrique lors de l'inscription de l'utilisateur.
+- `oneTimeLink` — Lien hébergé de vérification biométrique à usage unique.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -113,6 +113,6 @@ POST https://api.verifik.co/v2/biometric-validations
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `project`, `projectFlow`, `identifier`, `type` (`validation` | `login` | `onboarding` | `oneTimeLink`).
+- Corps requis : `project`, `projectFlow`, `identifier`, `type` (`validation` | `login` | `onboarding` | `oneTimeLink`).
 
 </details>

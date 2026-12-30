@@ -1,7 +1,7 @@
 ---
 id: colombia-adres
-title: "Colombia — ADRES (BDUA affiliation)"
-description: "Query Colombian ADRES / BDUA health affiliation status via GET /v2/co/adres."
+title: "콜롬비아 — ADRES(BDUA 가입 정보)"
+description: "GET /v2/co/adres로 콜롬비아 ADRES / BDUA 건강보험 가입 상태를 조회합니다."
 hide_table_of_contents: true
 keywords:
   - v2/co/adres
@@ -42,14 +42,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Colombia — ADRES (BDUA affiliation)
+# 콜롬비아 — ADRES(BDUA 가입 정보)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/adres"
-	title="Colombia — ADRES (BDUA affiliation)"
-	summary="This endpoint is GET-only (query parameters)."
+	title="콜롬비아 — ADRES(BDUA 가입 정보)"
+	summary="이 엔드포인트는 GET 전용입니다(쿼리 매개변수)."
 	headers={[
 		{
 			"name": "Accept",
@@ -69,7 +69,7 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "One of CC, CE, PA, PE, PEP, PPT.",
+			"description": "CC, CE, PA, PE, PEP, PPT 중 하나.",
 			"example": "CC"
 		},
 		{
@@ -137,22 +137,22 @@ export const structuredData = {
 	]}
 />
 
-Verifik queries **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** affiliation status using **`documentType`** and **`documentNumber`**.
+Verifik은 **`documentType`** 과 **`documentNumber`** 로 **ADRES**(*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** 가입 상태를 조회합니다.
 
-Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/verifik-ko/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
+ADRES/BDUA의 **EPS 가입**, **제도 유형**, **상태**가 필요할 때 이 엔드포인트를 사용하세요. 더 넓은 RUAF/SISPRO 사회보장 데이터(EPS, ARL, 연금, cajas, cesantías)를 반환하고 문서 발급일 **`date`** 가 필요한 [`GET /v2/co/afiliaciones`](/verifik-ko/legal/verify-colombian-affiliations)와는 **다릅니다**.
 
 ## 이 API가 반환하는 내용
 
-- **Identity** fields when present (`firstName`, `lastName`, `fullName`, `arrayName`, document type/number)
-- **Location** (`department`, `municipality`) when returned by the source
-- **`affiliations`** — array of affiliation rows with `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
+- 제공되는 경우 **신원** 필드(`firstName`, `lastName`, `fullName`, `arrayName`, 문서 유형/번호)
+- 출처에서 반환하는 경우 **위치**(`department`, `municipality`)
+- **`affiliations`** — `status`, `entity`(EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`이 포함된 가입 행 배열
 - **서명된** Verifik 응답
 
 ## 참고
 
-- **`affiliations`** may be empty or contain inactive historical rows depending on the source.
-- Treat responses as **sensitive personal / health data**; comply with Colombian privacy rules.
-- For the multi-block RUAF/SISPRO product (EPS + ARL + pension + …), use [`GET /v2/co/afiliaciones`](/verifik-ko/legal/verify-colombian-affiliations) instead.
+- 출처에 따라 **`affiliations`** 가 비어 있거나 비활성 과거 행을 포함할 수 있습니다.
+- 응답을 **민감한 개인/건강 데이터**로 취급하고 콜롬비아 개인정보 보호 규정을 준수하세요.
+- 여러 블록으로 구성된 RUAF/SISPRO 제품(EPS + ARL + 연금 + …)이 필요하면 [`GET /v2/co/afiliaciones`](/verifik-ko/legal/verify-colombian-affiliations)를 사용하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -163,6 +163,6 @@ Use this endpoint when you need **EPS affiliation**, **regime**, and **status** 
 GET https://api.verifik.co/v2/co/adres
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`
 
 </details>

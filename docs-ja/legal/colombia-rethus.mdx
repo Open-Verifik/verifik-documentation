@@ -1,7 +1,7 @@
 ---
 id: colombia-rethus
-title: "Colombia — RETHUS (health professionals registry)"
-description: "Query the Colombian RETHUS registry for health-sector talent data via GET /v2/co/cedula/rethus."
+title: "コロンビア — RETHUS（医療従事者の登録簿）"
+description: "GET /v2/co/cedula/rethus で、コロンビアの RETHUS 登録簿から医療分野の人材データを照会します。"
 hide_table_of_contents: true
 keywords:
   - v2/co/cedula/rethus
@@ -42,14 +42,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Colombia — RETHUS (health professionals registry)
+# コロンビア — RETHUS（医療従事者の登録簿）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/cedula/rethus"
-	title="Colombia — RETHUS (health professionals registry)"
-	summary="Same fields may be sent in a POST JSON body. GET uses query parameters as below."
+	title="コロンビア — RETHUS（医療従事者の登録簿）"
+	summary="同じフィールドを POST の JSON 本文でも送信できます。GET では以下のクエリパラメータを使用します。"
 	headers={[
 		{
 			"name": "Accept",
@@ -69,14 +69,14 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "One of CC, CE, PPT.",
+			"description": "CC、CE、PPT のいずれか。",
 			"example": "CC"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number without spaces or punctuation (length 5–15).",
+			"description": "スペースや記号を含まない書類番号（長さ 5～15）。",
 			"example": "123456789"
 		}
 	]}
@@ -146,35 +146,35 @@ export const structuredData = {
 	]}
 />
 
-Verifik confirms identity against **RETHUS** (*Registro Único Nacional de Talento Humano en Salud*) using **`documentType`** and **`documentNumber`**. The flow first resolves the person via the Colombian citizen lookup, then queries RETHUS for **registry status**, **academic** qualifications, and **social security / benefit (SSO)** rows when the source returns them.
+Verifik は、**`documentType`** と **`documentNumber`** を使って **RETHUS**（*Registro Único Nacional de Talento Humano en Salud*）で本人確認を行います。まずコロンビア国民の照会で本人を特定し、次に RETHUS で**登録ステータス**、**学歴**資格、ソースが返す場合は<strong>社会保障・給付（SSO）</strong>の行を照会します。
 
-Use this endpoint for **credentialing**, **compliance**, and **workforce** checks where RETHUS data is permitted.
+RETHUS データの利用が許可されている**資格確認**、**コンプライアンス**、**人材**のチェックに使用します。
 
 ## この API が返す内容
 
-- **Identity** fields from the underlying citizen match (name parts, document type/number)
-- **`rethus.status`** — registry status text from the RETHUS result grid
-- **`rethus.academic`** — array of academic/professional rows (type, degree origin, profession, dates, entity, etc.) when present
-- **`rethus.dataSSO`** — benefit / modality / entity rows when present
+- 国民照会の一致結果から得られる**本人情報**フィールド（氏名の各要素、書類の種類・番号）
+- **`rethus.status`** — RETHUS の結果一覧に表示される登録ステータスのテキスト
+- **`rethus.academic`** — 学歴・職歴の行の配列（種類、学位の取得元、職業、日付、機関など。存在する場合）
+- **`rethus.dataSSO`** — 給付 / 形態 / 機関の行（存在する場合）
 - **署名付き**の Verifik レスポンス
 
-## Features
+## 機能
 
-- **Document types** accepted by validation: **CC**, **CE**, **PPT**
-- **No issue date** required (unlike some other Colombian endpoints)
+- 検証で受け付ける**書類の種類**: **CC**、**CE**、**PPT**
+- **発行日は不要**（他の一部のコロンビア向けエンドポイントとは異なります）
 - **GET** と **POST** は同じハンドラーを使用します
 
-## Use cases
+## ユースケース
 
-- **Hospital** and **clinic** credentialing
-- **Regulatory** and **insurance** checks on health professionals
+- **病院**や**クリニック**での資格確認
+- 医療専門職に関する**規制**および**保険**のチェック
 
 ### 注意事項
 
-- RETHUS is queried **after** a successful citizen match; if the person cannot be resolved upstream, you may see **404** or other errors.
-- **`rethus.academic`** and **`rethus.dataSSO`** may be **empty arrays** when the portal returns no rows.
-- Captcha or source outages can surface as **5xx** or **`Endpoint_out_of_service`**-style errors depending on handling.
-- Treat responses as **sensitive personal data**; comply with Colombian health-privacy rules.
+- RETHUS は、国民照会で一致した**後に**照会されます。前段で本人を特定できない場合、**404** やその他のエラーになることがあります。
+- ポータルが行を返さない場合、**`rethus.academic`** と **`rethus.dataSSO`** は**空の配列**になることがあります。
+- CAPTCHA やソースの障害は、処理方法によって **5xx** や **`Endpoint_out_of_service`** 形式のエラーとして返されることがあります。
+- レスポンスは**機微な個人データ**として扱い、コロンビアの健康情報に関するプライバシー規則を遵守してください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -185,6 +185,6 @@ Use this endpoint for **credentialing**, **compliance**, and **workforce** check
 GET https://api.verifik.co/v2/co/cedula/rethus
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`
 
 </details>

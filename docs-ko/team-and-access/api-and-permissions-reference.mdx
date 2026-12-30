@@ -1,6 +1,6 @@
 ---
 id: api-and-permissions-reference
-title: "API, Permissions Matrix & MCP Reference"
+title: "API, 권한 매트릭스 및 MCP 참조"
 sidebar_label: "API, 권한 매트릭스 및 MCP 레퍼런스"
 description: "Complete 27-module by 8-role RBAC permission matrix, REST API endpoint reference, structured error catalog, and 24 MCP tools for automated access control."
 keywords:
@@ -17,17 +17,17 @@ slug: /team-and-access/api-and-permissions-reference
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# API, Permissions Matrix & MCP Reference
+# API, 권한 매트릭스 및 MCP 참조
 
 Use this reference to inspect every resource key, compact action code, REST API endpoint, structured error response, and MCP tool powering Verifik Staff RBAC and Sub-Teams.
 
 ---
 
-## Action Codes Legend
+## 작업 코드 범례
 
 Verifik evaluates permissions per `(resource, action)` tuple across **27 resources** and **10 granular actions**:
 
-| Code | Action Key | Meaning |
+| Code | 작업 키 | 의미 |
 | --- | --- | --- |
 | `R` | `read` | View dashboards, records, configurations, or logs |
 | `C` | `create` | Create new records, invitations, teams, presets, or runs |
@@ -35,20 +35,20 @@ Verifik evaluates permissions per `(resource, action)` tuple across **27 resourc
 | `D` | `delete` | Delete records, templates, teams, or revoke API keys |
 | `E` | `execute` | Trigger live paid lookups, SmartScan, biometrics, or SmartBatch runs |
 | `A` | `approve` | Approve/reject KYC dossiers, KYB companies, alerts, or JIT access requests |
-| `X` | `export` | Export CSV/XLSX reports, generate/send/download PDFs, mint signed links |
+| `X` | `export` | CSV/XLSX 보고서 내보내기, PDF 생성/전송/다운로드, 서명된 링크 발급 |
 | `K` | `manageKeys` | Mint/manage API keys, webhooks secrets, or workspace keys |
 | `L` | `readAll` | Bypass Sub-Team read isolation (`teamScopedVisibility`) across the workspace |
 | `M` | `manageOwnTeam` | Manage members, child sub-teams, budgets, and JIT requests inside owned/child teams (`team_manager`) |
 
 ---
 
-## Complete 27-Resource × 8-Role Default Matrix
+## 전체 기본 매트릭스: 리소스 27개 × 역할 8개
 
 Every column matches `DEFAULT_MATRIX_CODES` in Verifik's authorization engine:
 
-| Group | Resource Key | Admin | Team Manager | Compliance | Developer | Finance | Operator | Doc Builder | Viewer |
+| 그룹 | 리소스 키 | 관리자 | 팀 관리자 | 규정 준수 | 개발자 | 재무 | 운영자 | 문서 작성자 | 뷰어 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Home** | `home` | `RU` | `RU` | `R` | `R` | `R` | `R` | `R` | `R` |
+| **홈** | `home` | `RU` | `RU` | `R` | `R` | `R` | `R` | `R` | `R` |
 | **SmartCheck** | `smartCheckPlayground` | `RCUDE` | `RCUDE` | `RE` | `RCUDE` | — | `RCE` | — | — |
 | **SmartCheck** | `smartCheckLists` | `RCUDE` | `RCUDE` | `RCE` | `RCUDE` | — | `RCUE` | — | `R` |
 | **SmartCheck** | `smartCheckHistory` | `RX` | `RX` | `RX` | `R` | `RX` | `R` | — | `R` |
@@ -69,12 +69,12 @@ Every column matches `DEFAULT_MATRIX_CODES` in Verifik's authorization engine:
 | **SmartMonitor** | `smartMonitorStatus` | `RCUD` | `RCUD` | `R` | `RCUD` | — | `R` | — | `R` |
 | **SmartMonitor** | `smartMonitorWebhooks` | `RCUDK` | `RCUD` | — | `RCUDK` | — | — | — | — |
 | **SmartTools** | `smartTools` | `RCE` | `RCE` | — | `RCE` | — | `RCE` | — | — |
-| **Billing & Plans** | `billingCredits` | `RCUDX` | — | — | — | `RCUDX` | — | — | — |
-| **Billing & Plans** | `billingSubscriptions` | `RCUD` | — | — | — | `RCUD` | — | — | — |
-| **Billing & Plans** | `billingUsage` | `RCUDX` | `RX` | `R` | `R` | `RCUDX` | — | — | `R` |
-| **Developers** | `apiKeys` | `RCDK` | — | — | `RCK` | — | — | — | — |
-| **Workspace & Team** | `team` | `RCUDALM` | `RCUDAM` | — | — | — | — | — | — |
-| **Workspace & Team** | `workspaceSettings` | `RUK` | `R` | `R` | `R` | `R` | `R` | `R` | `R` |
+| **결제 및 요금제** | `billingCredits` | `RCUDX` | — | — | — | `RCUDX` | — | — | — |
+| **결제 및 요금제** | `billingSubscriptions` | `RCUD` | — | — | — | `RCUD` | — | — | — |
+| **결제 및 요금제** | `billingUsage` | `RCUDX` | `RX` | `R` | `R` | `RCUDX` | — | — | `R` |
+| **개발자** | `apiKeys` | `RCDK` | — | — | `RCK` | — | — | — | — |
+| **워크스페이스 및 팀** | `team` | `RCUDALM` | `RCUDAM` | — | — | — | — | — | — |
+| **워크스페이스 및 팀** | `workspaceSettings` | `RUK` | `R` | `R` | `R` | `R` | `R` | `R` | `R` |
 
 :::info Owner-only enforcement
 `workspaceSettings.delete` is stripped on normalization and can **never** be held by any Staff role (`admin` included). Deleting a workspace setting requires a **Workspace Owner** token.
@@ -82,52 +82,52 @@ Every column matches `DEFAULT_MATRIX_CODES` in Verifik's authorization engine:
 
 ---
 
-## REST API Endpoints Quick Reference
+## REST API 엔드포인트 빠른 참조
 
 Base URL: `https://api.verifik.co` (identical `/v2/...` routes on `https://ai.verifik.co` with Bearer JWT).
 
-### Staff & Sessions
+### 직원 및 세션
 
-| Method | Path | 설명 |
+| 메서드 | 경로 | 설명 |
 | --- | --- | --- |
 | `GET` | `/v2/staff/me/permissions` | Inspect caller's effective matrix, teams, CECO policy, and request policy |
 | `GET` | `/v2/staff` | List workspace staff (scoped for `team_manager`) |
-| `POST` | `/v2/staff` | Invite staff member (`role`, `customRole`, `team`, `additionalTeams`) |
-| `POST` | `/v2/staff/reinvite` | Re-send staff invitation email |
-| `GET` | `/v2/staff/:id` | Show single staff member |
+| `POST` | `/v2/staff` | 직원 초대(`role`, `customRole`, `team`, `additionalTeams`) |
+| `POST` | `/v2/staff/reinvite` | 직원 초대 이메일 재전송 |
+| `GET` | `/v2/staff/:id` | 단일 직원 조회 |
 | `PUT` | `/v2/staff/:id` | Update role, `team`, `additionalTeams`, or `customPermissions` |
 | `POST` | `/v2/staff/:id/revoke-session` | Rotate staff `JWTPhrase` to invalidate all active tokens |
 | `DELETE` | `/v2/staff/:id/grants/:grantId` | Immediately revoke a staff temporary grant |
-| `DELETE` | `/v2/staff/:id` | Remove staff member |
+| `DELETE` | `/v2/staff/:id` | 직원 삭제 |
 
-### Custom Roles & System Catalog
+### 사용자 지정 역할 및 시스템 카탈로그
 
-| Method | Path | 설명 |
+| 메서드 | 경로 | 설명 |
 | --- | --- | --- |
 | `GET` | `/v2/client-roles/resources` | List all 27 resource definitions and 10 actions |
 | `GET` | `/v2/client-roles/catalog` | Retrieve resources, built-in role presets, and custom roles |
 | `GET` | `/v2/client-roles` | List tenant custom roles |
-| `POST` | `/v2/client-roles` | Create custom role (`permissions`, `endpointPolicy`, `allowAccessRequests`) |
+| `POST` | `/v2/client-roles` | 사용자 지정 역할 생성(`permissions`, `endpointPolicy`, `allowAccessRequests`) |
 | `POST` | `/v2/client-roles/:id/duplicate` | Clone any built-in preset or custom role |
-| `PUT` | `/v2/client-roles/:id` | Update custom role |
+| `PUT` | `/v2/client-roles/:id` | 사용자 지정 역할 업데이트 |
 | `DELETE` | `/v2/client-roles/:id` | Delete custom role (with optional reassignment) |
 
-### Sub-Teams, Budgets, API Keys & Assignments
+### 하위 팀, 예산, API 키 및 할당
 
-| Method | Path | 설명 |
+| 메서드 | 경로 | 설명 |
 | --- | --- | --- |
 | `GET` | `/v2/teams` | List Sub-Teams (`parentTeam`, spend, member counts) |
 | `GET` | `/v2/teams/:id` | Show Sub-Team details |
-| `POST` | `/v2/teams` | Create Sub-Team (`parentTeam`, `monthlyBudget`, CECO locks, `endpointPolicy`) |
+| `POST` | `/v2/teams` | 하위 팀 생성(`parentTeam`, `monthlyBudget`, CECO 잠금, `endpointPolicy`) |
 | `PUT` | `/v2/teams/:id` | Update Sub-Team settings, members, or hierarchy |
 | `POST` | `/v2/teams/:id/boost` | Add one-time or recurring monthly budget boost |
 | `POST` | `/v2/teams/:id/api-keys` | Mint a Sub-Team-scoped API key JWT (`{ clientId, teamId }`) |
 | `POST` | `/v2/teams/:id/assign` | Bulk-assign resources or set `visibility: "workspace"` (`team.readAll`) |
-| `DELETE` | `/v2/teams/:id` | Delete Sub-Team (reparents children, cleans `additionalTeams`) |
+| `DELETE` | `/v2/teams/:id` | 하위 팀 삭제(하위 조직 재연결, `additionalTeams` 정리) |
 
-### Access Requests, Audit Logs, CECOs & Signed Links
+### 접근 요청, 감사 로그, CECO 및 서명된 링크
 
-| Method | Path | 설명 |
+| 메서드 | 경로 | 설명 |
 | --- | --- | --- |
 | `POST` | `/v2/staff-access-requests` | Submit JIT request (`resource_access`, `role_upgrade`, `budget_increase`) |
 | `GET` | `/v2/staff-access-requests/mine` | List caller's own submitted access requests |
@@ -137,10 +137,10 @@ Base URL: `https://api.verifik.co` (identical `/v2/...` routes on `https://ai.ve
 | `POST` | `/v2/staff-access-requests/:id/cancel` | Cancel own pending request |
 | `POST` | `/v2/staff-access-requests/:id/revoke` | Immediately revoke an approved temporary grant |
 | `GET` | `/v2/staff-audit-logs` | Query/export immutable RBAC & team audit trail (`json` or `csv`) |
-| `PUT` | `/v2/client-settings/:id` | Configure `staffAccessPolicy` (`teamScopedVisibility`, `requireTeamApiKeys`) |
+| `PUT` | `/v2/client-settings/:id` | `staffAccessPolicy` 구성(`teamScopedVisibility`, `requireTeamApiKeys`) |
 | `GET` / `POST` | `/v2/cost-centers` | List or create Cost Centers (CECOs) |
-| `GET` | `/v2/usage/cost-center-statement` | Monthly per-CECO & Sub-Team usage statement (`json`, `csv`, `xlsx`) |
-| `POST` | `/v2/smart-reports/:id/signed-link` | Mint short-lived HMAC-signed PDF download URL (max `86400`s) |
+| `GET` | `/v2/usage/cost-center-statement` | CECO 및 하위 팀별 월간 사용 명세서(`json`, `csv`, `xlsx`) |
+| `POST` | `/v2/smart-reports/:id/signed-link` | 단기 HMAC 서명 PDF 다운로드 URL 발급(최대 `86400`초) |
 | `GET` | `/v2/smart-reports/:id/download` | Download PDF (HMAC `sig` + `exp` query params, or Bearer JWT) |
 
 ---
@@ -161,7 +161,7 @@ Base URL: `https://api.verifik.co` (identical `/v2/...` routes on `https://ai.ve
 
 ---
 
-## AI Agent & MCP Integration
+## AI 에이전트 및 MCP 연동
 
 All Team, Role, Staff, Access Request, Audit Log, Cost Center, CECO Statement, and Signed Link operations are published as Bearer-authenticated MCP tools on **`https://ai.verifik.co/mcp`** so agents such as Claude, Cursor, Gemini, and Grok can automate multi-country provisioning safely.
 
@@ -170,7 +170,7 @@ All Team, Role, Staff, Access Request, Audit Log, Cost Center, CECO Statement, a
 :::
 
 <Tabs groupId="mcp-config">
-<TabItem value="mcp-json" label="Claude / Cursor / Gemini MCP Config" default>
+<TabItem value="mcp-json" label="Claude / Cursor / Gemini MCP 구성" default>
 
 ```json
 {
@@ -186,7 +186,7 @@ All Team, Role, Staff, Access Request, Audit Log, Cost Center, CECO Statement, a
 ```
 
 </TabItem>
-<TabItem value="curl" label="Direct JSON-RPC call">
+<TabItem value="curl" label="직접 JSON-RPC 호출">
 
 ```bash
 curl -X POST https://ai.verifik.co/mcp \
@@ -208,29 +208,29 @@ curl -X POST https://ai.verifik.co/mcp \
 
 ### Complete Catalog of 24 Team & RBAC MCP Tools
 
-| Category | MCP Tool Name | HTTP Mapping | Purpose |
+| 범주 | MCP Tool Name | HTTP 매핑 | 용도 |
 | --- | --- | --- | --- |
-| **Sub-Teams** | `teams_list` | `GET /v2/teams` | List Sub-Teams, monthly spend, and members |
-| **Sub-Teams** | `teams_create` | `POST /v2/teams` | Create Sub-Team (`parentTeam`, CECO lock, budget, policy) |
-| **Sub-Teams** | `teams_update` | `PUT /v2/teams/{id}` | Update Sub-Team hierarchy, budget, CECO lock, or members |
-| **Sub-Teams** | `teams_delete` | `DELETE /v2/teams/{id}` | Delete Sub-Team with optional reassignment |
-| **Sub-Teams** | `teams_assign_resources` | `POST /v2/teams/{id}/assign` | Bulk-assign assets or set `visibility: "workspace"` |
-| **Sub-Teams** | `teams_create_api_key` | `POST /v2/teams/{id}/api-keys` | Mint a `{ clientId, teamId }` Sub-Team API key JWT |
-| **Roles** | `roles_catalog` | `GET /v2/client-roles/catalog` | Fetch resources, 8 system presets, and custom roles |
-| **Roles** | `roles_create` | `POST /v2/client-roles` | Create a custom tenant role |
-| **Roles** | `roles_update` | `PUT /v2/client-roles/{id}` | Update an existing custom role |
-| **Roles** | `roles_duplicate` | `POST /v2/client-roles/{id}/duplicate` | Clone a built-in preset or custom role |
-| **Roles** | `roles_delete` | `DELETE /v2/client-roles/{id}` | Delete a custom role |
-| **Staff** | `staff_list` | `GET /v2/staff` | List workspace/team staff members |
-| **Staff** | `staff_invite` | `POST /v2/staff` | Invite staff with role, `team`, and `additionalTeams` |
-| **Staff** | `staff_update` | `PUT /v2/staff/{id}` | Update role, `team`, `additionalTeams`, or overrides |
-| **Staff** | `staff_my_permissions` | `GET /v2/staff/me/permissions` | Inspect caller's effective RBAC matrix and policy |
-| **Access Requests** | `access_requests_list` | `GET /v2/staff-access-requests` | List pending & historical JIT access requests |
-| **Access Requests** | `access_requests_approve` | `POST /v2/staff-access-requests/{id}/approve` | Approve request and activate grant or boost |
-| **Access Requests** | `access_requests_reject` | `POST /v2/staff-access-requests/{id}/reject` | Reject a pending access request |
-| **Access Requests** | `access_requests_revoke` | `POST /v2/staff-access-requests/{id}/revoke` | Immediately revoke an active temporary grant |
-| **Cost Centers** | `cost_centers_list` | `GET /v2/cost-centers` | List active CECO codes |
-| **Cost Centers** | `cost_centers_create` | `POST /v2/cost-centers` | Create a Cost Center code |
-| **Usage** | `usage_cost_center_statement` | `GET /v2/usage/cost-center-statement` | Export monthly CECO + Sub-Team statement (`json`/`csv`) |
-| **Audit** | `staff_audit_logs_list` | `GET /v2/staff-audit-logs` | Query team-scoped immutable RBAC audit events |
-| **SmartReports** | `smart_report_create_signed_link` | `POST /v2/smart-reports/{id}/signed-link` | Mint short-lived HMAC-signed PDF link (max 24h) |
+| **하위 팀** | `teams_list` | `GET /v2/teams` | List Sub-Teams, monthly spend, and members |
+| **하위 팀** | `teams_create` | `POST /v2/teams` | 하위 팀 생성(`parentTeam`, CECO 잠금, 예산, 정책) |
+| **하위 팀** | `teams_update` | `PUT /v2/teams/{id}` | Update Sub-Team hierarchy, budget, CECO lock, or members |
+| **하위 팀** | `teams_delete` | `DELETE /v2/teams/{id}` | Delete Sub-Team with optional reassignment |
+| **하위 팀** | `teams_assign_resources` | `POST /v2/teams/{id}/assign` | Bulk-assign assets or set `visibility: "workspace"` |
+| **하위 팀** | `teams_create_api_key` | `POST /v2/teams/{id}/api-keys` | Mint a `{ clientId, teamId }` Sub-Team API key JWT |
+| **역할** | `roles_catalog` | `GET /v2/client-roles/catalog` | Fetch resources, 8 system presets, and custom roles |
+| **역할** | `roles_create` | `POST /v2/client-roles` | Create a custom tenant role |
+| **역할** | `roles_update` | `PUT /v2/client-roles/{id}` | Update an existing custom role |
+| **역할** | `roles_duplicate` | `POST /v2/client-roles/{id}/duplicate` | Clone a built-in preset or custom role |
+| **역할** | `roles_delete` | `DELETE /v2/client-roles/{id}` | Delete a custom role |
+| **직원** | `staff_list` | `GET /v2/staff` | List workspace/team staff members |
+| **직원** | `staff_invite` | `POST /v2/staff` | Invite staff with role, `team`, and `additionalTeams` |
+| **직원** | `staff_update` | `PUT /v2/staff/{id}` | Update role, `team`, `additionalTeams`, or overrides |
+| **직원** | `staff_my_permissions` | `GET /v2/staff/me/permissions` | Inspect caller's effective RBAC matrix and policy |
+| **접근 요청** | `access_requests_list` | `GET /v2/staff-access-requests` | List pending & historical JIT access requests |
+| **접근 요청** | `access_requests_approve` | `POST /v2/staff-access-requests/{id}/approve` | Approve request and activate grant or boost |
+| **접근 요청** | `access_requests_reject` | `POST /v2/staff-access-requests/{id}/reject` | Reject a pending access request |
+| **접근 요청** | `access_requests_revoke` | `POST /v2/staff-access-requests/{id}/revoke` | Immediately revoke an active temporary grant |
+| **비용 센터** | `cost_centers_list` | `GET /v2/cost-centers` | List active CECO codes |
+| **비용 센터** | `cost_centers_create` | `POST /v2/cost-centers` | Create a Cost Center code |
+| **사용량** | `usage_cost_center_statement` | `GET /v2/usage/cost-center-statement` | 월간 CECO + 하위 팀 명세서 내보내기(`json`/`csv`) |
+| **감사** | `staff_audit_logs_list` | `GET /v2/staff-audit-logs` | 팀 범위의 변경 불가능한 RBAC 감사 이벤트 조회 |
+| **SmartReports** | `smart_report_create_signed_link` | `POST /v2/smart-reports/{id}/signed-link` | 단기 HMAC 서명 PDF 링크 발급(최대 24시간) |

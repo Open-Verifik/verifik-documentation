@@ -1,8 +1,8 @@
 ---
 id: chile-d80
-title: "Chile - Vehicle in the transport register (D80)"
+title: "智利 - 运输登记车辆（D80）"
 sidebar_label: "🇨🇱 智利 — 运输登记 (D80)"
-description: "Confirm a Chilean taxi or D80 vehicle by plate in the Ministry of Transport (MTT) register. Returns serviceType, vehicleStatus, and service expiry from the transport vehicle endpoint."
+description: "通过车牌在交通部（MTT）登记中核实智利出租车或 D80 车辆。运输车辆接口会返回 serviceType、vehicleStatus 和服务到期日。"
 keywords:
   - D80 Chile
   - taxi Chile plate
@@ -12,11 +12,11 @@ keywords:
 slug: /background-check/chile-d80
 ---
 
-# Chile - Vehicle in the transport register (D80)
+# 智利 - 运输登记车辆（D80）
 
-Ride-hailing platforms in Chile ask drivers whether they use a private car, a taxi, or a **D80** vehicle. Taxis and D80 vehicles must be registered with the Ministry of Transport and Telecommunications (MTT).
+智利的网约车平台会询问司机使用的是私家车、出租车还是 **D80** 车辆。出租车和 D80 车辆必须在交通和电信部（MTT）登记。
 
-Verifik checks that registration by plate with the [Chile Transport Vehicle](/verifik-zh/vehicle-validation/chile/transport-vehicle) endpoint. You don't need a separate product.
+Verifik 使用[智利运输车辆](/verifik-zh/vehicle-validation/chile/transport-vehicle)接口按车牌核查该登记，您无需另购产品。
 
 ## 请求
 
@@ -26,23 +26,23 @@ curl -G "https://api.verifik.co/v2/cl/transport-vehicle" \
   --data-urlencode "plate=BBCC12"
 ```
 
-Send the plate without spaces, dots, or dashes.
+发送车牌时请勿包含空格、点或连字符。
 
-## What to check in the response
+## 响应中需检查的内容
 
-| 字段               | Use it to                                                                                  |
+| 字段               | 用途                                                                                  |
 | ------------------- | ------------------------------------------------------------------------------------------ |
-| `serviceType`       | Confirm the category the vehicle is registered for, such as `TRANSPORTE URBANO DE PASAJEROS`. Compare it with the categories your program accepts. |
-| `vehicleStatus`     | Accept only vehicles whose status is `VIGENTE`.                                            |
-| `serviceExpiryDate` | Reject or flag registrations that expire before your next review.                          |
-| `serviceResponsibleName` | Compare with the driver or the fleet owner on file.                                   |
-| `brand`, `model`, `plate` | Match the vehicle the driver declared.                                               |
+| `serviceType`       | 确认车辆登记的类别，例如 `TRANSPORTE URBANO DE PASAJEROS`，并与您的项目所接受的类别进行比较。 |
+| `vehicleStatus`     | 仅接受状态为 `VIGENTE` 的车辆。                                            |
+| `serviceExpiryDate` | 拒绝或标记在您下次审核之前到期的登记。                          |
+| `serviceResponsibleName` | 与档案中的司机或车队所有者进行比较。                                   |
+| `brand`, `model`, `plate` | 与司机申报的车辆进行核对。                                               |
 
-A plate that isn't in the MTT register returns `404`. That means the vehicle isn't registered for passenger transport, which is the expected result for a private car.
+如果车牌不在 MTT 登记中，则返回 `404`。这表示该车辆未登记用于客运，对于私家车来说这是预期结果。
 
-See the [full reference](/verifik-zh/vehicle-validation/chile/transport-vehicle) for every field and error.
+所有字段和错误请参阅[完整参考](/verifik-zh/vehicle-validation/chile/transport-vehicle)。
 
-## Related
+## 相关内容
 
-- [Chile - Certificado de Antecedentes](/verifik-zh/background-check/chile-antecedentes)
-- [Usage API](/verifik-zh/resources/usage) to report how many checks each country ran
+- [智利 - Certificado de Antecedentes](/verifik-zh/background-check/chile-antecedentes)
+- [用量 API](/verifik-zh/resources/usage)，用于统计各国执行的核验次数

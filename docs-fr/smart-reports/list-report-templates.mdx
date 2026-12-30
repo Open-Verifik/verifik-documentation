@@ -173,7 +173,7 @@ Listez les modèles Smart Report disponibles pour le client authentifié. Par d�
 
 Dans les pipelines de vérification headless et les workflows d'agents IA, appelez ce point de terminaison en premier pour localiser un modèle existant lié à une `batchConfiguration`, filtrer les modèles intégrés `"System"` par `country`, `category` ou `tier`, ou vérifier si un modèle personnalisé est actif avant de le cloner ou de le mettre à jour. Le listage des modèles ne génère pas de PDF et ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - `page` et `limit` doivent tous deux être fournis ensemble pour paginer les résultats. Envoyer un seul paramètre sans l'autre ne déclenche pas la pagination.
 - Les modèles intégrés `"System"` renvoyés dans la liste sont en lecture seule. Tenter de les modifier ou de les supprimer renvoie `403` (`system_template_readonly`). Pour personnaliser un modèle de démarrage, transmettez sa mise en page à [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template).
@@ -198,6 +198,6 @@ Dans les pipelines de vérification headless et les workflows d'agents IA, appel
 GET https://api.verifik.co/v2/smart-report-templates
 ```
 
-- Query params: `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`
+- Paramètres de requête : `batchConfiguration`, `type`, `country`, `category`, `tier`, `isActive`, `search`, `page`, `limit`, `sort`
 
 </details>

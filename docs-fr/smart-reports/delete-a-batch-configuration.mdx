@@ -128,7 +128,7 @@ Supprimez une `BatchConfiguration` détenue par votre compte client. Le point de
 
 Si `{id}` n'existe pas ou appartient à un autre compte client, le point de terminaison renvoie `404` (`not_found`). La suppression d'une configuration n'exécute aucune consultation et ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - La suppression d'une configuration renvoie le document supprimé dans `data`. Les requêtes `GET`, `PUT` ou `DELETE` ultérieures utilisant le même `{id}` ne trouveront plus l'enregistrement (`GET` renvoie `data: null` ; `GET /input-schema`, `PUT` et `DELETE` renvoient `404` `not_found`).
 - La suppression d'une configuration ne consomme pas de crédits.
@@ -153,6 +153,6 @@ Si `{id}` n'existe pas ou appartient à un autre compte client, le point de term
 DELETE https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

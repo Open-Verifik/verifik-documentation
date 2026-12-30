@@ -65,7 +65,7 @@ Você pode pré-visualizar exatamente como a jornada de autenticação aparecer�
 
 | Plano | Pessoas gratuitas / mês | Cada pessoa acima de 50.000 | HumanID por usuário ativo / mês | HumanID por verificação | Desconto no HumanID |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Pay-as-you-go** | 50.000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **Pagamento por uso** | 50.000 | `$0.02` | `$0.20` | `$0.10` | — |
 | **SmartBasic** | 50.000 | `$0.015` (25% menos) | `$0.19` | `$0.095` | 5% menos |
 | **SmartPlus** | 50.000 | `$0.012` (40% menos) | `$0.17` | `$0.085` | 15% menos |
 | **SmartBusiness** | 50.000 | `$0.009` (55% menos) | `$0.15` | `$0.075` | 25% menos |

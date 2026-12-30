@@ -1,8 +1,8 @@
 ---
 id: list-all-persons
-title: "List All Persons"
+title: "Lister toutes les personnes"
 sidebar_label: "Lister toutes les personnes"
-description: "Retrieve a list of all persons in the facial recognition system"
+description: "Récupérer la liste de toutes les personnes du système de reconnaissance faciale"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
@@ -12,28 +12,28 @@ slug: /resources/list-all-persons
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Persons
+# Lister toutes les personnes
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons"
-	title="List All Persons"
-	summary="Returns enrolled persons stored for your client with pagination, collection/status filters, and optional relationship population."
+	title="Lister toutes les personnes"
+	summary="Renvoie les personnes enrôlées pour votre client, avec pagination, filtres de collection ou de statut et développement facultatif des relations."
 	badges={[
 		{ label: "Lecture gratuite (0 crédit)", tone: "success" },
-		{ label: "Paginated (max 100/page)", tone: "info" },
+		{ label: "Paginé (100 max. par page)", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Format de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	queryParams={[
-		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number." },
-		{ name: "limit", type: "number", required: false, default: 10, example: 10, description: "Page size (max `100`)." },
-		{ name: "collection", type: "string", required: false, description: "Filter by collection ID." },
-		{ name: "status", type: "string", required: false, enum: ["active", "inactive", "pending"], example: "active", description: "Filter by enrollment status." },
-		{ name: "populates[]", type: "string[]", required: false, enum: ["collections", "client"], description: "Related data to include (`collections`, `client`)." },
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Numéro de page." },
+		{ name: "limit", type: "number", required: false, default: 10, example: 10, description: "Taille de la page (max. `100`)." },
+		{ name: "collection", type: "string", required: false, description: "Filtrer par ID de collection." },
+		{ name: "status", type: "string", required: false, enum: ["active", "inactive", "pending"], example: "active", description: "Filtrer par statut d'enrôlement." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["collections", "client"], description: "Données associées à inclure (`collections`, `client`)." },
 	]}
 	sampleQuery={{ page: 1, limit: 10, status: "active", "populates[]": ["collections"] }}
 	responses={[
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Paginated array of enrolled persons.",
+			description: "Tableau paginé des personnes enrôlées.",
 			body: {
 				id: "PL7Q1",
 				data: [
@@ -68,8 +68,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Remarques
 
-- `limit` is capped at **100**; use `page` to walk large result sets.
-- Use `populates[]` when you need embedded `collections` or `client` objects instead of raw IDs.
+- `limit` est plafonné à **100** ; utilisez `page` pour parcourir de grands ensembles de résultats.
+- Utilisez `populates[]` lorsque vous avez besoin des objets `collections` ou `client` intégrés plutôt que de leurs simples ID.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -81,6 +81,6 @@ GET https://api.verifik.co/v2/face-recognition/persons
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Query params: `page`, `limit`, `collection`, `status`, `populates[]`.
+- Paramètres de requête : `page`, `limit`, `collection`, `status`, `populates[]`.
 
 </details>

@@ -1,22 +1,22 @@
 ---
 id: retrieve-a-credit-record
-title: "Retrieve a Credit Record"
+title: "クレジットレコードを取得する"
 sidebar_label: "クレジット記録の取得"
-description: "Retrieve a specific credit record using its unique identifier"
+description: "一意の識別子を使って特定のクレジットレコードを取得します"
 hide_table_of_contents: true
 slug: /resources/credits/retrieve-a-credit-record
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Credit Record
+# クレジットレコードを取得する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/credits/{id}"
-	title="Retrieve a Credit Record"
-	summary="Retrieve a specific credit record by its unique identifier. This endpoint returns detailed information about a single credit transaction including its status, amount, and associated client information."
+	title="クレジットレコードを取得する"
+	summary="一意の識別子で特定のクレジットレコードを取得します。このエンドポイントは、ステータス、金額、関連するクライアント情報など、1 件のクレジット取引の詳細情報を返します。"
 	headers={[
 		{
 			"name": "Accept",
@@ -36,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "String",
 			"required": true,
-			"description": "The unique identifier of the credit record you want to retrieve."
+			"description": "取得するクレジットレコードの一意の識別子。"
 		}
 	]}
 	sampleParams={{"id":"credit_123456789"}}
@@ -103,6 +103,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/credits/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 
 </details>

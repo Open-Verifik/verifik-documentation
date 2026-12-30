@@ -1,8 +1,8 @@
 ---
 id: colombia-jcc-sanctions
-title: "Colombia — Junta Central de Contadores (JCC) Sanctions"
+title: "콜롬비아 — Junta Central de Contadores(JCC) 제재"
 sidebar_label: "🇨🇴 콜롬비아 — 징계 제재 (JCC)"
-description: "Verify disciplinary sanctions, suspensions, and license cancellations of Colombian public accountants and auditing firms via the official JCC registry."
+description: "공식 JCC 등록부를 통해 콜롬비아 공인회계사와 감사법인의 징계, 정지, 면허 취소 여부를 확인합니다."
 hide_table_of_contents: true
 keywords:
   - v2/co/jcc
@@ -17,14 +17,14 @@ slug: /background-check/colombia-jcc-sanctions
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Colombia — Junta Central de Contadores (JCC) Disciplinary Sanctions
+# 콜롬비아 — Junta Central de Contadores(JCC) 징계 제재
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/jcc"
-	title="Colombia — Junta Central de Contadores (JCC) Sanctions"
-	summary="*Alias route:* GET https://api.verifik.co/v2/co/jcc/sanctions"
+	title="콜롬비아 — Junta Central de Contadores(JCC) 제재"
+	summary="*별칭 경로:* GET https://api.verifik.co/v2/co/jcc/sanctions"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,14 +50,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number to consult (5 to 15 digits, without dots or hyphens). E.g. 14322443 or 900123456.",
+			"description": "조회할 문서 번호(5~15자리, 점이나 하이픈 제외). 예: 14322443 또는 900123456.",
 			"example": "14322443"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CC (default), CE, or NIT.",
+			"description": "문서 유형: CC(기본값), CE 또는 NIT.",
 			"example": "CC"
 		}
 	]}
@@ -127,31 +127,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Junta Central de Contadores (JCC)** is the official disciplinary tribunal and regulatory authority for the accounting profession in Colombia under Law 43 of 1990 and Decree 1955 of 2010.
+<strong>Junta Central de Contadores(JCC)</strong>는 Ley 43 de 1990 및 Decreto 1955 de 2010에 따른 콜롬비아 회계 전문직의 공식 징계 심판소이자 규제 기관입니다.
 
-Verifik provides direct integration with the official registry to verify whether an individual public accountant (*Contador Público*) or accounting firm (*Sociedad de Contadores Públicos*) has active or historical disciplinary sanctions, suspensions, or cancellations of their professional registration card (*Tarjeta Profesional*).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Vendor & Auditor Onboarding:** Ensure external audit teams, statutory auditors (*Revisores Fiscales*), and accounting advisors maintain unblemished professional standing.
-- **Corporate Compliance & SOX:** Mitigate financial reporting risk by validating that signing accountants are legally authorized to certify financial statements under Colombian law.
-- **Procurement & Tenders:** Comply with statutory requirements when contracting consulting or accounting firms for public and private tenders.
+Verifik은 공식 등록부와 직접 연동하여 개인 공인회계사(*Contador Público*) 또는 회계법인(*Sociedad de Contadores Públicos*)에 현재 또는 과거의 징계, 정지, 전문직 등록증(*Tarjeta Profesional*) 취소 이력이 있는지 확인합니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-Use these deterministic test identifiers in sandbox environments:
+### 사용 사례
 
-| 문서 번호 | 유형 | Expected Result |
+- **공급업체 및 감사인 온보딩:** 외부 감사팀, 법정 감사인(*Revisores Fiscales*), 회계 자문가가 결격 사유 없는 전문 자격을 유지하는지 확인하세요.
+- **기업 규정 준수 및 SOX:** 서명 회계사가 콜롬비아 법에 따라 재무제표를 인증할 법적 권한이 있는지 확인하여 재무 보고 위험을 줄이세요.
+- **조달 및 입찰:** 공공 및 민간 입찰을 위해 컨설팅 또는 회계법인과 계약할 때 법적 요건을 준수하세요.
+
+---
+
+## 샌드박스 테스트
+
+샌드박스 환경에서 다음 결정론적 테스트 식별자를 사용하세요:
+
+| 문서 번호 | 유형 | 예상 결과 |
 | :--- | :--- | :--- |
-| `14322443` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, active suspension resolution `T-018-2026`). |
-| `75086330` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, 3-month suspension). |
-| `12345678` | `CC` | Clean record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `14322443` | `CC` | 제재 대상 회계사 프로필(`hasSanctions: true`, 유효한 정지 결의 `T-018-2026`). |
+| `75086330` | `CC` | 제재 대상 회계사 프로필(`hasSanctions: true`, 3개월 정지). |
+| `12345678` | `CC` | 제재 없는 기록(`hasSanctions: false`, `totalSanctions: 0`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -162,6 +162,6 @@ Use these deterministic test identifiers in sandbox environments:
 GET https://api.verifik.co/v2/co/jcc
 ```
 
-- Query params: `documentNumber`, `documentType`
+- 쿼리 매개변수: `documentNumber`, `documentType`
 
 </details>

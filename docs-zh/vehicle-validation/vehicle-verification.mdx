@@ -1,74 +1,74 @@
 ---
 id: vehicle-verification
-title: "Vehicle Verification API Guide | Verify Vehicle Records & Registration"
-sidebar_label: "Vehicle Verification"
-description: "Learn how to verify vehicle information using Verifik's Vehicle Verification API. Access registration records, ownership, insurance and vehicle data through one integration."
+title: "车辆核验 API 指南 | 核验车辆记录与登记信息"
+sidebar_label: "车辆核验"
+description: "了解如何使用 Verifik 的车辆核验 API 核实车辆信息。通过一次集成即可获取登记记录、所有权、保险和车辆数据。"
 slug: /vehicle-validation/vehicle-data-verification-guide
 ---
 
-# Vehicle Verification API Guide
+# 车辆核验 API 指南
 
-Vehicle registration documents, also known as license plates or patents, are the primary means of legally identifying a vehicle. They provide information on ownership, history, technical specifications, legal reports, and the administrative status of the car or motorcycle.
+车辆登记文件，也称车牌或“patente”，是合法识别车辆的主要方式。它们提供有关汽车或摩托车的所有权、历史、技术规格、法律报告和行政状态的信息。
 
-With Verifik, your company can consult and validate vehicle registration documents in seconds using automated analysis, access to official sources (depending on the country), and anti-fraud technology designed for KYC processes, logistics, insurance, and mobility.
+借助 Verifik，贵公司可以通过自动分析、访问官方来源（视国家而定）以及专为 KYC 流程、物流、保险和出行设计的反欺诈技术，在数秒内查询并验证车辆登记文件。
 
-## What is a vehicle registration?
+## 什么是车辆登记？
 
-A vehicle registration number is a unique code assigned by the transit authority of each country. Its function is to: i) Officially identify the vehicle, ii) Associate it with an owner or entity, iii) Record its legal and technical status, iv) Facilitate administrative and traffic controls.
+车辆登记号是由各国交通主管部门分配的唯一代码。其作用是：i) 正式识别车辆，ii) 将其与所有人或实体关联，iii) 记录其法律和技术状态，iv) 便于行政和交通管理。
 
-Depending on the country, registration numbers may include:
+根据国家不同，登记号可能包括：
 
-- Alphanumeric combinations
-- Regional codes
-- Special formats for taxis, public transport, diplomatic vehicles, rental cars, etc.
-- Temporary or official license plates
-- Colors differentiated by use or category
+- 字母数字组合
+- 地区代码
+- 出租车、公共交通、外交车辆、租赁车辆等的特殊格式
+- 临时或公务车牌
+- 按用途或类别区分的颜色
 
-## What information can be accessed with a registration number?
+## 通过登记号可以查到哪些信息？
 
-A license plate allows access to key data such as:
+通过车牌可以获取以下关键数据：
 
-- Current Owner's Name
-- Previous Owners
-- Make, Model, Color, and Features
-- Registration Status
-- Mandatory Insurance Status
-- Technical Inspection or Vehicle Inspection
-- Theft Reports or Recoveries
-- Liens or Restrictions
-- Vehicle History
+- 当前所有人姓名
+- 历任所有人
+- 品牌、型号、颜色和特征
+- 登记状态
+- 强制保险状态
+- 技术检验或车辆年检
+- 被盗报告或找回记录
+- 抵押或限制
+- 车辆历史
 
-This information may vary depending on the country and official availability.
+这些信息可能因国家和官方数据可用性而异。
 
-## Vehicle registration systems in different countries
+## 各国的车辆登记制度
 
-Each country implements its own system with different codes, colors, and structures. Verifik is able to interpret:
+每个国家都有自己的制度，代码、颜色和结构各不相同。Verifik 能够解读：
 
-- Regional formats
-- Historical license plate updates
-- Differences between old and new plates
-- Special categories
-- Visual security features
+- 地区格式
+- 车牌历史变更
+- 新旧车牌之间的差异
+- 特殊类别
+- 可视防伪特征
 
-This allows for accurate validation regardless of the vehicle's origin.
+因此，无论车辆来自哪里，都能进行准确验证。
 
-![Vehicle Terminology Guide](/img/vehicle-terminology-guide.png)
+![车辆术语指南](/img/vehicle-terminology-guide.png)
 
-## Which vehicle registrations can be validated with Verifik?
+## Verifik 可以验证哪些车辆登记？
 
-Verifik facilitates the verification of official vehicle registrations from 11 countries, including Argentina, Bolivia, Brazil, Chile, Colombia, Costa Rica, Ecuador, Mexico, Paraguay, Peru, and the United States.
+Verifik 支持核验 11 个国家的官方车辆登记，包括阿根廷、玻利维亚、巴西、智利、哥伦比亚、哥斯达黎加、厄瓜多尔、墨西哥、巴拉圭、秘鲁和美国。
 
-**Plates by country:**
+**各国车牌：**
 
-- [Plate number of Colombia](https://verifik.co/en/verify-vehicle-license-plate-colombia/)
-- [Plate number of Peru](https://verifik.co/en/verify-vehicle-license-plate-peru/)
-- [Plate number of Mexico](https://verifik.co/en/verify-vehicle-license-plate-mexico/)
-- [Plate number of Argentina](https://verifik.co/en/verify-vehicle-license-plate-argentina/)
-- [Plate number of Chile](https://verifik.co/en/verify-vehicle-license-plate-chile/)
-- [Plate number of USA](https://verifik.co/consulta-placa-vehicular-eeuu/)
-- [Plate number of Brazil](https://verifik.co/consultar-placa-vehicular-brasil/)
+- [哥伦比亚车牌号](https://verifik.co/en/verify-vehicle-license-plate-colombia/)
+- [秘鲁车牌号](https://verifik.co/en/verify-vehicle-license-plate-peru/)
+- [墨西哥车牌号](https://verifik.co/en/verify-vehicle-license-plate-mexico/)
+- [阿根廷车牌号](https://verifik.co/en/verify-vehicle-license-plate-argentina/)
+- [智利车牌号](https://verifik.co/en/verify-vehicle-license-plate-chile/)
+- [美国车牌号](https://verifik.co/consulta-placa-vehicular-eeuu/)
+- [巴西车牌号](https://verifik.co/consultar-placa-vehicular-brasil/)
 
-## How We Do It
+## 我们如何实现
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -172,7 +172,7 @@ Verifik facilitates the verification of official vehicle registrations from 11 c
   </div>
 </div>
 
-## Industries
+## 行业
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -324,17 +324,17 @@ Verifik facilitates the verification of official vehicle registrations from 11 c
 
 ## 为您的企业带来的好处
 
-- Reduced vehicle fraud
-- Verified and reliable queries
-- Regulatory compliance
-- Less manual validation
-- Faster processes
-- Operational and legal security
-- Integration with internal systems
-- Ideal for high-volume queries
+- 减少车辆欺诈
+- 经过核实的可靠查询
+- 法规合规
+- 减少人工验证
+- 更快的流程
+- 运营与法律保障
+- 与内部系统集成
+- 非常适合高容量查询
 
-## Check and validate vehicle registrations with Verifik
+## 使用 Verifik 查询并验证车辆登记
 
-Accelerate your processes, reduce risks, and make safer decisions with reliable data.
+借助可靠数据加速流程、降低风险，并做出更稳妥的决策。
 
-👉 [**Book a Demo**](https://verifik.co/agendar-sesion/)
+👉 [**预约演示**](https://verifik.co/agendar-sesion/)

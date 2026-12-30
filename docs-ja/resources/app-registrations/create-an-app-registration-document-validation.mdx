@@ -29,7 +29,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/app-registration"
 	title="アプリ登録の書類検証を作成"
-	summary="A Document Validation is an instance within Verifik's system that allows you to process and validate identity documents during the app registration process. This process ensures the authenticity of user documents and provides secure verification through various analysis methods."
+	summary="書類検証（Document Validation）は、アプリ登録の過程で身分証明書を処理・検証する、Verifik システム内のインスタンスです。ユーザーの書類の真正性を確保し、さまざまな分析手法で安全な確認を行います。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -49,21 +49,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "image",
 			"type": "string",
 			"required": false,
-			"description": "The base64 encoded image of the document that will be scanned and analyzed. Either image or backImage is required",
+			"description": "スキャンして分析する書類の、base64 エンコードされた画像。image または backImage のいずれかが必須です",
 			"example": "base64_encoded_document_image"
 		},
 		{
 			"name": "backImage",
 			"type": "string",
 			"required": false,
-			"description": "The base64 encoded image of the back side of the document that will be scanned and analyzed. Either image or backImage is required",
+			"description": "スキャンして分析する書類裏面の、base64 エンコードされた画像。image または backImage のいずれかが必須です",
 			"example": "base64_encoded_back_image"
 		},
 		{
 			"name": "force",
 			"type": "boolean",
 			"required": false,
-			"description": "Use force to overwrite values from previous attempts. When set to true, this will allow creating a new document validation even if one already exists for the app registration. Defaults to false",
+			"description": "以前の試行の値を上書きするには force を使用します。true にすると、アプリ登録に書類検証がすでに存在していても、新しい書類検証を作成できます。デフォルトは false です",
 			"default": "s",
 			"example": "true"
 		}
@@ -169,20 +169,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when creating `App Registration Document Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/verifik-ja/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Document Validations` の作成時に使用する JWT トークンは、`App Registration` の作成時に発行されます。このリクエストの認証には、[アプリ登録](/verifik-ja/resources/app-registrations/create-an-app-registration)の作成時に返されたトークンを使用する必要があります。
 :::
 
 ### 注意事項
 
 - **アプリ登録が必要**: このエンドポイントには有効なアプリ登録セッションが必要です。アプリ登録の作成時に返されたトークンを使用してください。
-- **At Least One Image Required**: Either `image` or `backImage` (or both) must be provided in the request.
-- **Document Processing**: Documents are processed using OCR (Optical Character Recognition) to extract and validate information.
-- **Status Values**: The document validation status can be `ASSESSING`, `VALIDATED`, `FAILED`, or other status values depending on the validation process.
+- **少なくとも 1 枚の画像が必須**: リクエストには `image` または `backImage`（あるいは両方）を含める必要があります。
+- **書類の処理**: 書類は OCR（光学文字認識）で処理され、情報の抽出と検証が行われます。
+- **ステータス値**: 書類検証のステータスは、`ASSESSING`、`VALIDATED`、`FAILED`、または検証プロセスに応じたその他の値になります。
 - **クレジットの消費**: このエンドポイントは SmartEnroll プランから自動的にクレジットを消費します。
-- **SmartEnroll Step 2 Document Liveness**: When `projectFlow.documents.documentLiveness.enabled` is `true`, Verifik automatically runs Document Liveness on the submitted ID image before OCR and registry lookup.
-  - On spoof detection (`isLive: false`), Verifik dispatches the **`onboarding_document_liveness_failed`** webhook (with the forensic summary) **before** returning HTTP `409 document_liveness_failed`.
-  - On pass (`isLive: true`), the populated **`documentLiveness`** summary is attached to the `DocumentValidation` record and included in the `onboarding_document_validation_created` webhook.
-- **Force Flag**: Use the `force` parameter to overwrite existing document validations if needed.
+- **SmartEnroll ステップ 2 の書類ライブネス**: `projectFlow.documents.documentLiveness.enabled` が `true` の場合、Verifik は OCR と登録簿の照会の前に、提出された ID 画像に対して書類ライブネスを自動的に実行します。
+  - なりすましを検知した場合（`isLive: false`）、Verifik は HTTP `409 document_liveness_failed` を返す**前に**、**`onboarding_document_liveness_failed`** Webhook（フォレンジック分析の概要付き）を送信します。
+  - 合格の場合（`isLive: true`）、内容の入った **`documentLiveness`** の概要が `DocumentValidation` レコードに添付され、`onboarding_document_validation_created` Webhook に含まれます。
+- **force フラグ**: 必要に応じて `force` パラメータを使い、既存の書類検証を上書きします。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -193,6 +193,6 @@ The JWT Token you should use when creating `App Registration Document Validation
 POST https://api.verifik.co/v2/document-validations/app-registration
 ```
 
-- Body params: `image`, `backImage`, `force`
+- 本文パラメータ: `image`、`backImage`、`force`
 
 </details>

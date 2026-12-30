@@ -56,7 +56,7 @@ import { Card } from '@site/src/components/Card';
   <div className="col col--6">
     <Card
       eyebrow="Connecter un agent"
-      title="Verifik MCP"
+      title="MCP Verifik"
       description="Permettez à Claude, Cursor, VS Code et aux autres clients MCP de découvrir en toute sécurité les endpoints de votre compte."
       link="/verifik-fr/ai/mcp"
       cta="Connecter MCP"

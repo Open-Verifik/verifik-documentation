@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-delete-a-scan-prompt-template
-title: "Delete a Scan Prompt Template"
+title: "Scan Prompt テンプレートの削除"
 sidebar_label: "Scan Prompt テンプレートの削除"
-description: "Delete a scan prompt template"
+description: "Scan Prompt テンプレートを削除します"
 hide_table_of_contents: true
 keywords:
   - 'v2/ocr/scan-prompt/template/:id'
@@ -26,24 +26,24 @@ slug: /ocr-engines/scan-prompt/delete-a-scan-prompt-template
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Scan Prompt Template
+# Scan Prompt テンプレートの削除
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/template/{id}"
-	title="Delete a Scan Prompt Template"
-	summary="Permanently delete a client-owned scan prompt template. System templates cannot be deleted by client tokens."
+	title="Scan Prompt テンプレートの削除"
+	summary="クライアントが所有する Scan Prompt テンプレートを完全に削除します。システムテンプレートはクライアントトークンでは削除できません。"
 	badges={[
-		{ label: "Permanent Deletion", tone: "warning" },
-		{ label: "System Templates Protected", tone: "info" },
+		{ label: "完全削除", tone: "warning" },
+		{ label: "システムテンプレートを保護", tone: "info" },
 	]}
 	headers={[
 		{ name: "Accept", value: "application/json", required: true, description: "レスポンス形式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to delete." },
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "削除するテンプレートの一意の ObjectId。" },
 	]}
 	sampleParams={{ id: "template_id_123" }}
 	responses={[
@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Deleted template confirmation.",
+			description: "削除されたテンプレートの確認情報。",
 			body: {
 				data: {
 					_id: "template_id_123",
@@ -64,25 +64,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403",
 			label: "403 Forbidden",
-			description: "Attempted to delete a system template.",
+			description: "システムテンプレートを削除しようとしました。",
 			body: { code: "FORBIDDEN", message: "Clients cannot delete system templates" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Template not found.",
+			description: "テンプレートが見つかりません。",
 			body: { code: "NOT_FOUND", message: "Template not found" },
 		},
 	]}
 />
 
-## Features
+## 機能
 
-- **Template Deletion**: Permanently delete templates
-- **Access Control**: Clients can only delete their own templates
-- **System Template Protection**: Clients cannot delete system templates
-- **Safe Deletion**: Verify template ownership before deletion
+- **テンプレートの削除**: テンプレートを完全に削除
+- **アクセス制御**: クライアントは自分のテンプレートのみ削除できます
+- **システムテンプレートの保護**: クライアントはシステムテンプレートを削除できません
+- **安全な削除**: 削除前にテンプレートの所有権を確認
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -93,7 +93,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
+- ヘッダー: `Accept: application/json`、`Authorization: Bearer <token>`
 - パスパラメータ: `id`（必須）。
 
 </details>

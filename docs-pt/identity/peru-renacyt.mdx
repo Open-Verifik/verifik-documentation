@@ -167,7 +167,7 @@ A consulta **RENACYT** lê graus SUNEDU e o registro de pesquisadores do CONCYTE
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentType: "DNI"`, `documentNumber: "12345678"` | 200 com campos de grau ou pesquisador. |
-| Valor obrigatório ausente | Omit every search value | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita todos os valores de busca | 409 MissingParameter. |
 | Valor desconhecido | `documentNumber: "00000000"` | 404 NotFound se nem SUNEDU nem RENACYT tiverem linha. |
 
 401 quando o token Bearer está ausente ou é rejeitado.
@@ -181,6 +181,6 @@ A consulta **RENACYT** lê graus SUNEDU e o registro de pesquisadores do CONCYTE
 GET https://api.verifik.co/v2/pe/education/renacyt
 ```
 
-- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`
+- Parâmetros de consulta: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`
 
 </details>

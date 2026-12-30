@@ -1,8 +1,8 @@
 ---
 id: chile-d80
-title: "Chile - Vehicle in the transport register (D80)"
+title: "Chile - Veículo no registro de transporte (D80)"
 sidebar_label: "🇨🇱 Chile — Registro de transporte (D80)"
-description: "Confirm a Chilean taxi or D80 vehicle by plate in the Ministry of Transport (MTT) register. Returns serviceType, vehicleStatus, and service expiry from the transport vehicle endpoint."
+description: "Confirme um táxi ou veículo D80 chileno pela placa no registro do Ministério dos Transportes (MTT). Retorna serviceType, vehicleStatus e o vencimento do serviço pelo endpoint de veículos de transporte."
 keywords:
   - D80 Chile
   - taxi Chile plate
@@ -12,11 +12,11 @@ keywords:
 slug: /background-check/chile-d80
 ---
 
-# Chile - Vehicle in the transport register (D80)
+# Chile - Veículo no registro de transporte (D80)
 
-Ride-hailing platforms in Chile ask drivers whether they use a private car, a taxi, or a **D80** vehicle. Taxis and D80 vehicles must be registered with the Ministry of Transport and Telecommunications (MTT).
+No Chile, as plataformas de transporte por aplicativo perguntam aos motoristas se usam um carro particular, um táxi ou um veículo **D80**. Táxis e veículos D80 devem estar registrados no Ministério dos Transportes e Telecomunicações (MTT).
 
-Verifik checks that registration by plate with the [Chile Transport Vehicle](/verifik-pt/vehicle-validation/chile/transport-vehicle) endpoint. You don't need a separate product.
+A Verifik confere esse registro pela placa com o endpoint [Veículo de transporte do Chile](/verifik-pt/vehicle-validation/chile/transport-vehicle). Você não precisa de um produto separado.
 
 ## Requisição
 
@@ -26,23 +26,23 @@ curl -G "https://api.verifik.co/v2/cl/transport-vehicle" \
   --data-urlencode "plate=BBCC12"
 ```
 
-Send the plate without spaces, dots, or dashes.
+Envie a placa sem espaços, pontos ou hífens.
 
-## What to check in the response
+## O que verificar na resposta
 
-| Campo               | Use it to                                                                                  |
+| Campo               | Use para                                                                                  |
 | ------------------- | ------------------------------------------------------------------------------------------ |
-| `serviceType`       | Confirm the category the vehicle is registered for, such as `TRANSPORTE URBANO DE PASAJEROS`. Compare it with the categories your program accepts. |
-| `vehicleStatus`     | Accept only vehicles whose status is `VIGENTE`.                                            |
-| `serviceExpiryDate` | Reject or flag registrations that expire before your next review.                          |
-| `serviceResponsibleName` | Compare with the driver or the fleet owner on file.                                   |
-| `brand`, `model`, `plate` | Match the vehicle the driver declared.                                               |
+| `serviceType`       | Confirmar a categoria em que o veículo está registrado, como `TRANSPORTE URBANO DE PASAJEROS`. Compare com as categorias aceitas pelo seu programa. |
+| `vehicleStatus`     | Aceitar somente veículos com status `VIGENTE`.                                            |
+| `serviceExpiryDate` | Rejeitar ou sinalizar registros que vencem antes da sua próxima revisão.                          |
+| `serviceResponsibleName` | Comparar com o motorista ou o proprietário da frota cadastrado.                                   |
+| `brand`, `model`, `plate` | Conferir com o veículo declarado pelo motorista.                                               |
 
-A plate that isn't in the MTT register returns `404`. That means the vehicle isn't registered for passenger transport, which is the expected result for a private car.
+Uma placa que não consta no registro do MTT retorna `404`. Isso significa que o veículo não está registrado para transporte de passageiros, o que é o resultado esperado para um carro particular.
 
-See the [full reference](/verifik-pt/vehicle-validation/chile/transport-vehicle) for every field and error.
+Consulte a [referência completa](/verifik-pt/vehicle-validation/chile/transport-vehicle) para ver todos os campos e erros.
 
-## Related
+## Relacionados
 
 - [Chile - Certificado de Antecedentes](/verifik-pt/background-check/chile-antecedentes)
-- [Usage API](/verifik-pt/resources/usage) to report how many checks each country ran
+- [API de uso](/verifik-pt/resources/usage) para informar quantas verificações cada país executou

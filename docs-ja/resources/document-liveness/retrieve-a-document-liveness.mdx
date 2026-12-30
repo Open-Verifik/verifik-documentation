@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-document-liveness
-title: "Retrieve a Document Liveness Validation"
+title: "書類ライブネス検証を取得する"
 sidebar_label: "書類ライブネス検証の取得"
-description: "Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs."
+description: "保存されている書類ライブネス検証を ID で 1 件取得します。範囲はテナント内に限定され、画像は有効期限付きの署名付き URL で提供されます。"
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness/{id}
@@ -12,21 +12,21 @@ slug: /resources/retrieve-a-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Document Liveness Validation
+# 書類ライブネス検証を取得する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Retrieve a Document Liveness Validation"
-	summary="Retrieves a single stored Document Liveness validation owned by your authenticated client (or active onboarding AppRegistration). If created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL."
+	title="書類ライブネス検証を取得する"
+	summary="認証済みクライアント（または有効なオンボーディングの AppRegistration）が所有する、保存済みの書類ライブネス検証を 1 件取得します。saveImage: true で作成され、データ保持ポリシーに基づいて保持されている場合、imageUrl は自動的に有効期限付きの署名付き URL として返されます。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Tenant-scoped isolation", tone: "info" },
+		{ label: "無料の読み取り呼び出し（0 クレジット）", tone: "success" },
+		{ label: "テナント単位の分離", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT or onboarding flow token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "クライアント JWT、またはオンボーディングフローのトークン。" },
 	]}
 	pathParams={[
 		{
@@ -34,7 +34,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: true,
 			example: "69001b0d3440483cbaae2d68",
-			description: "24-character hexadecimal MongoDB ObjectId of the Document Liveness record. Malformed IDs return `400:invalid_id`.",
+			description: "書類ライブネスレコードの 24 文字の 16 進数 MongoDB ObjectId。形式が正しくない ID の場合は `400:invalid_id` が返されます。",
 		},
 	]}
 	queryParams={[
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string[]",
 			required: false,
 			enum: ["client", "appRegistration"],
-			description: "Optional related objects to expand (`client`, `appRegistration`).",
+			description: "展開する関連オブジェクト（任意。`client`、`appRegistration`）。",
 		},
 	]}
 	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Stored Document Liveness validation with presigned imageUrl when retained.",
+			description: "保存済みの書類ライブネス検証。画像が保持されている場合は署名付きの imageUrl が含まれます。",
 			body: {
 				data: {
 					_id: "69001b0d3440483cbaae2d68",
@@ -87,21 +87,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 400,
 			id: "400-invalid",
 			label: "400 Invalid ID",
-			description: "Malformed ObjectId parameter.",
+			description: "ObjectId パラメータの形式が不正です。",
 			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
 			status: 404,
 			id: "404-not-found",
 			label: "404 Not Found",
-			description: "Record not found or belongs to another tenant.",
+			description: "レコードが見つからないか、別のテナントに属しています。",
 			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
 		},
 	]}
 />
 
-:::info Tenant isolation
-Requests are strictly scoped to the authenticated client (or flow `appRegistration`). Querying a record ID belonging to another tenant returns `404 Not Found`.
+:::info テナントの分離
+リクエストの範囲は、認証済みクライアント（またはフローの `appRegistration`）に厳密に限定されます。別のテナントに属するレコード ID を照会すると `404 Not Found` が返されます。
 :::
 
 <details>
@@ -113,8 +113,8 @@ Requests are strictly scoped to the authenticated client (or flow `appRegistrati
 GET https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (24-hex ObjectId, required)
-- Query params: `populates[]` (`client`, `appRegistration`)
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（24 文字の 16 進数 ObjectId、必須）
+- クエリパラメータ: `populates[]`（`client`、`appRegistration`）
 
 </details>

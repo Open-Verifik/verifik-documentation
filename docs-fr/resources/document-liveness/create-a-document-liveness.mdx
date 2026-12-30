@@ -1,8 +1,8 @@
 ---
 id: create-a-document-liveness
-title: "Create a Document Liveness Validation"
+title: "Créer une validation de Vivacité des documents"
 sidebar_label: "Créer une validation de vivacité documentaire"
-description: "Run real-time document presentation attack detection (screen replay, printed copy, portrait substitution, digital manipulation) and optional AI forensic analysis via POST /v2/document-liveness."
+description: "Exécutez en temps réel la détection d'attaques par présentation sur les documents (relecture d'écran, copie imprimée, substitution de portrait, manipulation numérique), avec une analyse forensique par IA en option, via POST /v2/document-liveness."
 hide_table_of_contents: true
 keywords:
   - POST /v2/document-liveness
@@ -15,18 +15,18 @@ slug: /resources/create-a-document-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Document Liveness Validation
+# Créer une validation de Vivacité des documents
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness"
-	title="Create a Document Liveness Validation"
-	summary="Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report."
+	title="Créer une validation de Vivacité des documents"
+	summary="Évalue une seule image de document d'identité avec n'importe quelle combinaison des pipelines Relecture d'écran, Copie imprimée, Substitution de portrait et Manipulation numérique, avec des seuils SOFT / REGULAR / HARD indépendants et un rapport forensicAnalysis structuré par IA en option."
 	badges={[
-		{ label: "Credits returned if the source can't be reached", tone: "success" },
-		{ label: "Forensic report: no separate charge", tone: "info" },
-		{ label: "$0.24 per document with all 4 pipelines (list) → $0.04 enterprise", tone: "neutral" },
+		{ label: "Crédits restitués si la source est injoignable", tone: "success" },
+		{ label: "Rapport forensique : sans frais supplémentaires", tone: "info" },
+		{ label: "$0.24 par document avec les 4 pipelines (tarif public) → $0.04 en entreprise", tone: "neutral" },
 	]}
 	timeoutMs={30000}
 	headers={[
@@ -57,28 +57,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect photographs of screens, monitors, tablets, or smartphones.",
+			description: "Détecter les photos d'écrans, de moniteurs, de tablettes ou de smartphones.",
 		},
 		{
 			name: "validatePrintedCopy",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect photocopies and printed reproductions.",
+			description: "Détecter les photocopies et les reproductions imprimées.",
 		},
 		{
 			name: "validatePortraitSubstitution",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect physically pasted or digitally swapped portraits.",
+			description: "Détecter les portraits collés physiquement ou remplacés numériquement.",
 		},
 		{
 			name: "validateDigitalManipulation",
 			type: "boolean",
 			required: "conditional",
 			default: false,
-			description: "Detect edited text fields, cloned backgrounds, and synthetic templates.",
+			description: "Détecter les champs de texte modifiés, les arrière-plans clonés et les modèles synthétiques.",
 		},
 		{
 			name: "screenReplayCalibration",
@@ -95,7 +95,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Printed Copy (`0.35` / `0.50` / `0.70`).",
+			description: "Seuil pour la copie imprimée (`0.35` / `0.50` / `0.70`).",
 		},
 		{
 			name: "portraitSubstitutionCalibration",
@@ -103,7 +103,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Portrait Substitution (`0.35` / `0.50` / `0.70`).",
+			description: "Seuil pour la substitution de portrait (`0.35` / `0.50` / `0.70`).",
 		},
 		{
 			name: "digitalManipulationCalibration",
@@ -111,21 +111,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: "REGULAR",
 			enum: ["SOFT", "REGULAR", "HARD"],
-			description: "Threshold for Digital Manipulation (`0.35` / `0.50` / `0.70`).",
+			description: "Seuil pour la manipulation numérique (`0.35` / `0.50` / `0.70`).",
 		},
 		{
 			name: "ignoreDocumentCroppedValidation",
 			type: "boolean",
 			required: false,
 			default: false,
-			description: "Suppress advisory `DOCUMENT_CROPPED` warnings.",
+			description: "Supprime les avertissements indicatifs `DOCUMENT_CROPPED`.",
 		},
 		{
 			name: "ignoreColourLessValidation",
 			type: "boolean",
 			required: false,
 			default: false,
-			description: "Suppress advisory `COLORLESS_DOCUMENT` warnings.",
+			description: "Supprime les avertissements indicatifs `COLORLESS_DOCUMENT`.",
 		},
 		{
 			name: "includeForensicReport",
@@ -147,10 +147,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "documentValidationId",
 			type: "string",
 			required: false,
-			description: "Optional 24-hex `DocumentValidation` ID (owned by your tenant) to link this liveness check to.",
+			description: "ID `DocumentValidation` facultatif de 24 caractères hexadécimaux (appartenant à votre compte) auquel rattacher ce contrôle de vivacité.",
 		},
 	]}
-	paramFootnote="*At least one of the four `validate*` parameters must be `true`, otherwise the API returns `409 Conflict`."
+	paramFootnote="Au moins un des quatre paramètres `validate*` doit être `true`, sinon l'API renvoie `409 Conflict`."
 	sampleBody={{
 		image: "<base64-or-allowlisted-https-url>",
 		validateScreenReplay: true,
@@ -169,7 +169,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-live",
 			label: "200 OK (Live)",
-			description: "Genuine physical ID card passing all 4 pipelines with AI forensic analysis.",
+			description: "Pièce d'identité physique authentique ayant réussi les 4 pipelines, avec analyse forensique par IA.",
 			body: {
 				id: "DL9X2",
 				data: {
@@ -221,7 +221,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-spoof",
 			label: "200 OK (Spoof)",
-			description: "Screen replay presentation attack detected with suspicious regions highlighted.",
+			description: "Attaque par relecture d'écran détectée, avec mise en évidence des zones suspectes.",
 			body: {
 				id: "DL9X3",
 				data: {
@@ -277,7 +277,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 413,
 			id: "413-too-large",
 			label: "413 / 409 / 400",
-			description: "Validation or payload size error (never billed).",
+			description: "Erreur de validation ou de taille de charge utile (jamais facturée).",
 			body: {
 				code: "PayloadTooLarge",
 				message: "IMAGE_TOO_LARGE",
@@ -287,7 +287,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 503,
 			id: "503-unavailable",
 			label: "503 Unavailable",
-			description: "Transient upstream unavailability or 25s deadline exceeded (never billed).",
+			description: "Service en amont temporairement indisponible ou délai de 25 s dépassé (jamais facturé).",
 			body: {
 				code: "ServiceUnavailable",
 				message: "document_liveness_unavailable",
@@ -295,28 +295,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"One price per document with all four pipelines ($0.24 list, scaling down to $0.04 on SmartEnterprise); each enabled pipeline costs a quarter of it; includeForensicReport: true has no separate charge.",
-		"At least one of validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, or validateDigitalManipulation must be true.",
-		"If Verifik can't query the main source (validation errors, 503, or the 25s timeout), the credits are returned, so the call costs $0. Once the check has been requested from the source, the credits are charged.",
+		"Un prix unique par document avec les quatre pipelines ($0.24 au tarif public, jusqu'à $0.04 avec SmartEnterprise) ; chaque pipeline activé en coûte un quart ; includeForensicReport: true n'entraîne pas de frais distincts.",
+		"Au moins un des paramètres validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution ou validateDigitalManipulation doit être true.",
+		"Si Verifik ne parvient pas à interroger la source principale (erreurs de validation, 503 ou dépassement du délai de 25 s), les crédits sont restitués et l'appel coûte donc $0. Une fois le contrôle demandé à la source, les crédits sont débités.",
 	]}
 />
 
-## Pricing & Reliability
+## Tarifs et fiabilité
 
-- **Billing**: One price per document with all four pipelines (`$0.24` list, scaling down to `$0.04` on SmartEnterprise). Each enabled pipeline costs a quarter of it. `includeForensicReport: true` has no separate charge. See [Pricing & Reliability](/verifik-fr/resources/document-liveness/capture-pricing-and-reliability).
-- **Credits returned when the check can't run**: if Verifik can't query the main source (validation errors `4xx`, `503`, or the 25s timeout), the credits are returned, so the call costs `$0`. Once the check has been requested from the source, the credits are charged.
+- **Facturation** : un prix unique par document avec les quatre pipelines (`$0.24` au tarif public, jusqu'à `$0.04` avec SmartEnterprise). Chaque pipeline activé en coûte un quart. `includeForensicReport: true` n'entraîne pas de frais distincts. Voir [Tarification et fiabilité](/verifik-fr/resources/document-liveness/capture-pricing-and-reliability).
+- **Crédits restitués lorsque le contrôle ne peut pas être exécuté** : si Verifik ne parvient pas à interroger la source principale (erreurs de validation `4xx`, `503` ou dépassement du délai de 25 s), les crédits sont restitués et l'appel coûte donc `$0`. Une fois le contrôle demandé à la source, les crédits sont débités.
 
-## Error Reference
+## Référence des erreurs
 
-| Statut HTTP | `code` | Typical `message` | Meaning & Action | Billed? |
+| Statut HTTP | `code` | `message` habituel | Signification et action | Facturé ? |
 | :--- | :--- | :--- | :--- | :--- |
-| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | Unsupported image bytes, non-allowlisted URL, or URL fetch exceeded 10s cap. | No |
+| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | Format d'image non pris en charge, URL non autorisée ou récupération de l'URL dépassant la limite de 10 s. | No |
 | `401` | `Unauthorized` | `Authentication required` | Jeton Bearer absent ou invalide. | No |
-| `403` | `Forbidden` | `forbidden` | Token/staff lacks permission for Document Liveness. | No |
-| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | Enable at least one `validate*` flag, or top up account/team credits. | No |
-| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | Decoded image exceeds the `8 MB` limit. Resize/compress before sending. | No |
-| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | Submitted image could not be processed due to safety/content restrictions. | No |
-| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | Transient upstream error or 25s deadline exceeded. Safe to retry with backoff. | No |
+| `403` | `Forbidden` | `forbidden` | Le jeton ou le membre du personnel n'a pas l'autorisation pour la Vivacité des documents. | No |
+| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | Activez au moins un indicateur `validate*` ou rechargez les crédits du compte ou de l'équipe. | No |
+| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | L'image décodée dépasse la limite de `8 MB`. Redimensionnez-la ou compressez-la avant l'envoi. | No |
+| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | L'image envoyée n'a pas pu être traitée en raison de restrictions de sécurité ou de contenu. | No |
+| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | Erreur temporaire en amont ou délai de 25 s dépassé. Vous pouvez réessayer sans risque en espaçant les tentatives. | No |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -328,8 +328,8 @@ POST https://api.verifik.co/v2/document-liveness
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `image` (Base64 / data URI / allowlisted Verifik HTTPS URL, max 8 MB) plus at least one of `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`.
-- Optional calibration (`SOFT` | `REGULAR` | `HARD`, default `REGULAR`): `screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`.
-- Optional flags: `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`, `includeForensicReport`, `saveImage`, `documentValidationId`.
+- Corps requis : `image` (Base64 / URI de données / URL HTTPS Verifik autorisée, 8 MB maximum) et au moins un des paramètres `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`.
+- Calibration facultative (`SOFT` | `REGULAR` | `HARD`, `REGULAR` par défaut) : `screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`.
+- Options facultatives : `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`, `includeForensicReport`, `saveImage`, `documentValidationId`.
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: vehicle-validation-usa-vehicle-safety-recalls
-title: "United States — Vehicle Safety Recalls"
+title: "États-Unis — Rappels de sécurité des véhicules"
 sidebar_label: "🇺🇸 États-Unis — Rappels de sécurité des véhicules"
-description: "Query official automotive safety recalls, safety campaigns, and defect investigations across US vehicles by VIN or Make/Model/Year."
+description: "Consultez les rappels de sécurité automobile officiels, les campagnes de sécurité et les enquêtes sur les défauts des véhicules américains par VIN ou par marque/modèle/année."
 hide_table_of_contents: true
 keywords:
   - v2/usa/vehicle/recalls
@@ -18,14 +18,14 @@ slug: /vehicle-validation/united-states/vehicle-safety-recalls
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# United States — Vehicle Safety Recalls
+# États-Unis — Rappels de sécurité des véhicules
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/usa/vehicle/recalls"
-	title="United States — Vehicle Safety Recalls"
-	summary="Lookup open automotive safety recalls and defect campaigns by VIN or vehicle make/model/year combination."
+	title="États-Unis — Rappels de sécurité des véhicules"
+	summary="Recherchez les rappels de sécurité automobile ouverts et les campagnes pour défaut par VIN ou par combinaison marque/modèle/année."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Jeton d'authentification JWT du client"
 		}
 	]}
 	queryParams={[
@@ -51,26 +51,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "vin",
 			"type": "string",
 			"required": "conditional",
-			"description": "17-character standardized Vehicle Identification Number (e.g., 5YJSA1E26MF123456). Required if make, model, and modelYear are not provided.",
+			"description": "Numéro d'identification du véhicule normalisé à 17 caractères (par exemple, 5YJSA1E26MF123456). Requis si make, model et modelYear ne sont pas fournis.",
 			"example": "5YJSA1E26MF123456"
 		},
 		{
 			"name": "make",
 			"type": "string",
 			"required": "conditional",
-			"description": "Vehicle manufacturer make (e.g., TESLA, FORD, TOYOTA). Required if vin is not provided."
+			"description": "Marque du constructeur du véhicule (par exemple, TESLA, FORD, TOYOTA). Requis si vin n'est pas fourni."
 		},
 		{
 			"name": "model",
 			"type": "string",
 			"required": "conditional",
-			"description": "Vehicle model name (e.g., MODEL S, F-150, CAMRY). Required if vin is not provided."
+			"description": "Nom du modèle du véhicule (par exemple, MODEL S, F-150, CAMRY). Requis si vin n'est pas fourni."
 		},
 		{
 			"name": "modelYear",
 			"type": "string",
 			"required": "conditional",
-			"description": "4-digit manufacturing model year (e.g., 2021). Required if vin is not provided."
+			"description": "Année-modèle à 4 chiffres (par exemple, 2021). Requis si vin n'est pas fourni."
 		}
 	]}
 	sampleQuery={{"vin":"5YJSA1E26MF123456"}}
@@ -153,32 +153,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **United States Vehicle Safety Recalls API** queries official federal vehicle safety records to retrieve active safety campaigns, uncompleted defect remedies, and manufacturer recalls affecting motor vehicles operating on American roads.
+L'**API de rappels de sécurité des véhicules aux États-Unis** interroge les registres fédéraux officiels de sécurité automobile pour récupérer les campagnes de sécurité actives, les corrections de défauts non effectuées et les rappels des constructeurs concernant les véhicules à moteur circulant sur les routes américaines.
 
-Whether checking an individual car by its unique 17-character Vehicle Identification Number (VIN) or screening an entire commercial fleet by manufacturer Make, Model, and Model Year, this endpoint provides defect summaries, risk consequences, remedy actions, and campaign identification numbers directly from the official vehicle safety authority.
+Qu'il s'agisse de contrôler un véhicule précis par son numéro d'identification unique à 17 caractères (VIN) ou d'examiner toute une flotte commerciale par marque, modèle et année-modèle, cet endpoint fournit les résumés des défauts, les conséquences des risques, les mesures correctives et les numéros d'identification des campagnes, directement auprès de l'autorité officielle de sécurité des véhicules.
 
 ---
 
-## API Reference
+## Référence de l'API
 
 ### Remarques
 
-- **Federal Safety Standards:** Recall campaigns reflect official defect determinations and safety notifications coordinated by the official vehicle safety authority in accordance with Federal Motor Vehicle Safety Standards (FMVSS).
-- **Fleet Management & Underwriting:** Insurance carriers, auto lenders, and fleet managers leverage this endpoint to identify vehicles requiring urgent repairs before approving leases or issuing commercial policies.
-- **Remedy Cost Exemption:** Under US federal law, safety recall repairs are executed free of charge by franchised brand dealerships regardless of vehicle ownership history or warranty status.
+- **Normes fédérales de sécurité :** les campagnes de rappel reflètent les constats officiels de défauts et les notifications de sécurité coordonnés par l'autorité officielle de sécurité des véhicules, conformément aux Federal Motor Vehicle Safety Standards (FMVSS).
+- **Gestion de flotte et souscription :** les assureurs, les organismes de crédit automobile et les gestionnaires de flotte utilisent cet endpoint pour repérer les véhicules nécessitant des réparations urgentes avant d'approuver des locations ou d'émettre des polices commerciales.
+- **Gratuité des réparations :** en vertu de la loi fédérale américaine, les réparations liées aux rappels de sécurité sont effectuées gratuitement par les concessionnaires agréés de la marque, quels que soient l'historique de propriété du véhicule ou l'état de sa garantie.
 
 ---
 
-## Sandbox Probes
+## Tests en sandbox
 
 Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque scénario de réponse sans consommer de crédits de production :
 
-| Scenario | Paramètres à envoyer | Statut HTTP et résultat attendus |
+| Scénario | Paramètres à envoyer | Statut HTTP et résultat attendus |
 | :--- | :--- | :--- |
-| **Vehicle with Recalls (by 17-char VIN)** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
-| **Vehicle with Recalls (by Make/Model/Year)** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`, `hasRecalls: true`, full recall campaign details |
-| **VIN Not Found** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Paramètres manquants** | Omit `vin` and `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
+| **Véhicule avec rappels (par VIN à 17 caractères)** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
+| **Véhicule avec rappels (par marque/modèle/année)** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`, `hasRecalls: true`, détails complets des campagnes de rappel |
+| **VIN introuvable** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **Paramètres manquants** | Omettez `vin` et `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -189,6 +189,6 @@ Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque sc
 GET https://api.verifik.co/v2/usa/vehicle/recalls
 ```
 
-- Query params: `vin`, `make`, `model`, `modelYear`
+- Paramètres de requête : `vin`, `make`, `model`, `modelYear`
 
 </details>

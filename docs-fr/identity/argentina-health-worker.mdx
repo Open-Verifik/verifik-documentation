@@ -1,7 +1,7 @@
 ---
 id: argentina-health-worker
-title: "Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)"
-description: "Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA / Ministerio de Salud)."
+title: "Argentine — Vérification des professionnels de santé et médecins (SISA / REFEPS)"
+description: "Validez les médecins, dentistes, psychologues, infirmiers et professionnels de santé argentins dans les juridictions nationales et provinciales via le registre fédéral des professionnels de santé (REFEPS / SISA / Ministerio de Salud)."
 hide_table_of_contents: true
 keywords:
   - v2/ar/health-worker
@@ -18,14 +18,14 @@ slug: /identity/argentina-health-worker
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)
+# Argentine — Vérification des professionnels de santé et médecins (SISA / REFEPS)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ar/health-worker"
-	title="Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)"
-	summary="Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA). Also available via alias GET /v2/ar/cedula/medico-profesional."
+	title="Argentine — Vérification des professionnels de santé et médecins (SISA / REFEPS)"
+	summary="Validez les médecins, dentistes, psychologues, infirmiers et professionnels de santé argentins dans les juridictions nationales et provinciales via le registre fédéral des professionnels de santé (REFEPS / SISA). Également disponible via l'alias GET /v2/ar/cedula/medico-profesional."
 	headers={[
 		{
 			"name": "Accept",
@@ -45,27 +45,27 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Argentine DNI (e.g. 20123456 or 28456789). Required if fullName is omitted.",
+			"description": "DNI argentin (par exemple 20123456 ou 28456789). Requis si fullName est omis.",
 			"example": "20123456"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: DNI (default).",
+			"description": "Type de document : DNI (par défaut).",
 			"example": "DNI"
 		},
 		{
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the medical professional. Required if DNI is omitted."
+			"description": "Nom complet du professionnel de santé. Requis si le DNI est omis."
 		},
 		{
 			"name": "matricula",
 			"type": "string",
 			"required": false,
-			"description": "Provincial or national professional license number (optional filter)."
+			"description": "Numéro d'autorisation d'exercice provincial ou national (filtre facultatif)."
 		}
 	]}
 	sampleQuery={{"documentNumber":"20123456","documentType":"DNI"}}
@@ -132,23 +132,23 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Validates and verifies medical professionals and healthcare practitioners across the Argentine Republic by **DNI (`documentNumber`)** or **Full Name (`fullName`)**, with optional professional license number (**`matricula`**).
+Valide et vérifie les médecins et professionnels de santé de toute la République argentine par **DNI (`documentNumber`)** ou **nom complet (`fullName`)**, avec un numéro d'autorisation d'exercice facultatif (**`matricula`**).
 
-The service queries the official **Registro Federal de Profesionales de la Salud (REFEPS)** integrated in the **Sistema de Información Sanitaria Argentino (SISA)** of the **Ministerio de Salud de la Nación (MSAL)**, confirming professional license numbers, degree titles, specialties, provincial health authority, and authorization status.
+Le service interroge le **Registro Federal de Profesionales de la Salud (REFEPS)** officiel, intégré au **Sistema de Información Sanitaria Argentino (SISA)** du **Ministerio de Salud de la Nación (MSAL)**, et confirme les numéros d'autorisation d'exercice, les diplômes, les spécialités, l'autorité sanitaire provinciale et le statut d'autorisation.
 
-- **National and Provincial Scope:** Unifies records across the 23 provinces and the Autonomous City of Buenos Aires (CABA).
-- **Comprehensive Health Disciplines:** Validates physicians (*médicos*), dentists (*odontólogos*), psychologists, nurses, pharmacists, and biochemists.
-- **Accredited Specialties:** Confirms medical and clinical specialties registered with provincial colleges and the national ministry.
+- **Portée nationale et provinciale :** réunit les registres des 23 provinces et de la Ville autonome de Buenos Aires (CABA).
+- **Large éventail de disciplines de santé :** valide les médecins (*médicos*), dentistes (*odontólogos*), psychologues, infirmiers, pharmaciens et biochimistes.
+- **Spécialités accréditées :** confirme les spécialités médicales et cliniques enregistrées auprès des ordres provinciaux et du ministère national.
 
 ---
 
-## API Reference
+## Référence de l'API
 
 ### Remarques
 
-- Use either `documentNumber` (DNI) or `fullName`.
-- `matricula` can be supplied alongside `documentNumber` or `fullName` to narrow down provincial registrations.
-- In sandbox mode, test DNIs include `20123456` (Médico - Cardiología) and `28456789` (Médico - Pediatría).
+- Utilisez `documentNumber` (DNI) ou `fullName`.
+- `matricula` peut accompagner `documentNumber` ou `fullName` pour affiner les inscriptions provinciales.
+- En mode sandbox, les DNI de test incluent `20123456` (Médico - Cardiología) et `28456789` (Médico - Pediatría).
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -159,6 +159,6 @@ The service queries the official **Registro Federal de Profesionales de la Salud
 GET https://api.verifik.co/v2/ar/health-worker
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`
+- Paramètres de requête : `documentNumber`, `documentType`, `fullName`, `matricula`
 
 </details>

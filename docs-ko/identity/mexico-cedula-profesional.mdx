@@ -215,16 +215,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 한 사람이 여러 면허를 보유할 수 있으므로 `cedulas`는 배열입니다. CURP 소지자의 민사 기록은 [멕시코 시민(CURP)](/verifik-ko/identity/mexico)을 참고하세요. 유권자 자격증은 [INE 검증](/verifik-ko/identity/mexico-ine)을 참고하세요. 보건 면허만 필요하면 [보건 전문가 면허](/verifik-ko/identity/mexico-health-worker)를 참고하세요.
 
-## API reference
+## API 참조
 
-### How matching works
+### 매칭 작동 방식
 
 - **CURP.** 해당 CURP에 연결된 면허를 먼저 반환합니다(`matchMethod: "curp"`). 직접 연결된 면허가 없으면 Verifik이 CURP 소지자의 공식 이름을 확인한 뒤 전체 이름이 정확히 일치하는 항목을 검색합니다. 이 단계는 추가 비용이 없습니다(`matchMethod: "curp_to_name"`, `matchNote` 포함). 같은 CURP를 가진 행이 우선합니다. 그렇지 않으면 CURP가 없고 이름이 정확히 일치하는 행을 반환합니다.
 - <strong>`ambiguous: true`</strong>는 해당 행이 둘 이상의 기관·등록 연도 그룹에 속해 동명이인일 수 있음을 뜻합니다. 행을 검토하거나 면허 번호를 요청하세요.
 - **CEDULA.** 면허 번호의 완전 일치입니다(`matchMethod: "license"`).
 - **이름.** 악센트와 대소문자를 무시한 전체 이름 완전 일치입니다(`matchMethod: "name"`). `ambiguous`는 같은 기관/연도 규칙을 사용합니다. CURP를 우선하세요.
 
-### Notes
+### 참고 사항
 
 - 유효한 CURP라도 소지자에게 면허가 없으면 **404**를 반환하며, 샌드박스에서도 같습니다. 빈 `cedulas` 배열은 성공 응답이 아닙니다.
 - `ambiguous: true`는 행이 둘 이상의 기관과 등록 연도에 걸쳐 있음을 뜻합니다. 행을 검토하거나 면허 번호로 조회하세요.
@@ -247,6 +247,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/mx/cedula-profesional
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `firstName`, `lastName`
 
 </details>

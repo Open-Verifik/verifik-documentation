@@ -1,12 +1,12 @@
 ---
 id: core
-title: Core SDK (@verifik/access)
+title: "SDK Core (@verifik/access)"
 sidebar_label: "SDK Core (@verifik/access)"
 description: Cliente TypeScript sem dependências para SmartAccess OIDC + PKCE, JWKS ES256 offline, Passkeys WebAuthn, Step-Up Auth em 5 métodos, Sessões por autoatendimento e MFA TOTP
 slug: /access/sdks/core
 ---
 
-# Core SDK (`@verifik/access`)
+# SDK Core (`@verifik/access`)
 
 `@verifik/access` é a base TypeScript sem dependências (`~9,2 KB` minificado + gzipped) para Navegador, Node.js `>= 18` e runtimes Edge. Todos os pacotes de framework (`@verifik/access-react`, `@verifik/access-nextjs`, `@verifik/access-angular`) são construídos sobre ele.
 

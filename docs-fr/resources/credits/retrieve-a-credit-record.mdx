@@ -1,22 +1,22 @@
 ---
 id: retrieve-a-credit-record
-title: Retrieve a Credit Record
+title: "Récupérer un enregistrement de crédits"
 sidebar_label: "Récupérer un mouvement de crédit"
-description: Retrieve a specific credit record using its unique identifier
+description: "Récupérer un enregistrement de crédits précis à partir de son identifiant unique"
 slug: /resources/credits/retrieve-a-credit-record
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Credit Record
+# Récupérer un enregistrement de crédits
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/credits/{id}"
-	title="Retrieve a Credit Record"
-	summary="Retrieve a specific credit record by its unique identifier. This endpoint returns detailed information about a single credit transaction including its status, amount, and associated client information."
+	title="Récupérer un enregistrement de crédits"
+	summary="Récupérez un enregistrement de crédits précis à partir de son identifiant unique. Cet endpoint renvoie des informations détaillées sur une seule transaction, notamment son statut, son montant et le client associé."
 	headers={[
 		{
 			"name": "Accept",
@@ -36,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "String",
 			"required": true,
-			"description": "The unique identifier of the credit record you want to retrieve."
+			"description": "Identifiant unique de l'enregistrement de crédits à récupérer."
 		}
 	]}
 	sampleParams={{"id":"credit_123456789"}}
@@ -103,6 +103,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/credits/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

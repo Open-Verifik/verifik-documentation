@@ -282,7 +282,7 @@ Verifik 的 Fasecolda 按车牌查询车辆价值 API 仅需车牌即可获取�
 - **完整的技术与估值数据**：返回 Fasecolda 代码（`code` / `homoloCode`）、品牌（`marke`）、车型系列（`line1`、`line2`、`line3`）、车辆类别（`class`）、分类（`category`）、排量（`cylinderCapacity`）、燃料（`fuel`）、变速箱（`transmission`）、基准商业价格（`bcpp`）以及分年份历史价格（`valueModel`）。
 - **双源透明度与置信度评分明细**：在跨源匹配时提供加权置信度得分（`0.60` 至 `1.00`）以及每项扣分的详细说明（`matchDetails.penalties`）。
 
-### Notes
+### 备注
 
 - **双源覆盖（汽车与摩托车）**：当车牌在主要估值索引中直接建有索引时，返回精确的 Fasecolda 记录（省略 `matchSource`）。当车牌未直接建有索引时（在摩托车及部分轻型车辆中尤为常见），Verifik 会从官方二级车辆登记记录核实技术规格并与 Fasecolda 估值目录匹配（`matchSource: "runt_fallback"`）。
 - **置信度计算公式（`matchConfidence` 与 `matchDetails`）**：跨源匹配按 `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` 在 `0.00` 至 `1.00` 范围内计分，最低阈值为 `0.60`。
@@ -301,6 +301,6 @@ Verifik 的 Fasecolda 按车牌查询车辆价值 API 仅需车牌即可获取�
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`
 
 </details>

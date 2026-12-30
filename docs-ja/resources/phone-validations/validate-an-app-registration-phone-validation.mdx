@@ -157,7 +157,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 `App Registration Phone Validations` を検証するときに使用する JWT Token は、`App Registration` の作成時に提供されます。[App Registration](https://docs.verifik.co/resources/app-registrations/create-an-app-registration) の作成時に返されるトークンを使用して、このリクエストを認証する必要があります。
 :::
 
-### Notes
+### 備考
 
 - **オンボーディングフロー**: このエンドポイントは、電話番号認証がオンボーディングの一部である App Registration プロセス中のユーザー向けに設計されています。
 - **OTP の有効期限**: OTP には有限の寿命があり（通常は 10 分）、あらかじめ定義された時間を過ぎると期限切れになります。期限切れの OTP は検証できません。
@@ -177,6 +177,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`
+- 本文パラメータ: `phone`、`countryCode`、`otp`、`project`、`projectFlow`、`phoneGateway`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: united-states-passport-entries
-title: "United States - Passport & U.S. entries"
+title: "美国 - 护照与入境记录"
 sidebar_label: "🇺🇸 美国 — 护照与美国入境记录"
-description: "Query passport-related U.S. entry and exit information using traveler and passport fields"
+description: "使用旅客和护照字段查询与护照相关的美国出入境信息"
 hide_table_of_contents: true
 keywords:
   - v2/passport/us/entries
@@ -24,14 +24,14 @@ slug: /background-check/united-states-passport-entries
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# United States - Passport & U.S. entries
+# 美国 - 护照与入境记录
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/passport/us/entries"
-	title="United States - Passport & U.S. entries"
-	summary="Submit firstName, lastName, dateOfBirth, passportNumber, and passportCountry as query parameters. Date format should match your integration contract (commonly YYYY-MM-DD or dd/mm/yyyy)."
+	title="美国 - 护照与入境记录"
+	summary="请以查询参数的形式提交 firstName、lastName、dateOfBirth、passportNumber 和 passportCountry。日期格式应符合您的集成约定（通常为 YYYY-MM-DD 或 dd/mm/yyyy）。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -51,35 +51,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "firstName",
 			"type": "string",
 			"required": true,
-			"description": "Traveler’s first name as on the passport.",
+			"description": "护照上的旅客名字。",
 			"example": "JOHN"
 		},
 		{
 			"name": "lastName",
 			"type": "string",
 			"required": true,
-			"description": "Traveler’s last name as on the passport.",
+			"description": "护照上的旅客姓氏。",
 			"example": "DOE"
 		},
 		{
 			"name": "dateOfBirth",
 			"type": "string",
 			"required": true,
-			"description": "Date of birth (use the format agreed for your project).",
+			"description": "出生日期（使用您的项目所约定的格式）。",
 			"example": "1990-01-15"
 		},
 		{
 			"name": "passportNumber",
 			"type": "string",
 			"required": true,
-			"description": "Machine-readable passport number.",
+			"description": "机读护照号码。",
 			"example": "P12345678"
 		},
 		{
 			"name": "passportCountry",
 			"type": "string",
 			"required": true,
-			"description": "Issuing country of the passport (ISO code or country name, per integration).",
+			"description": "护照签发国（ISO 代码或国家名称，视集成而定）。",
 			"example": "CO"
 		}
 	]}
@@ -110,14 +110,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Use this endpoint to request **passport-linked U.S. travel history** (entries and exits) for screening and compliance workflows. Provide the traveler’s identity fields and passport identifiers as query parameters.
+使用此接口请求**与护照关联的美国旅行记录**（入境和出境），用于筛查和合规流程。请以查询参数的形式提供旅客的身份字段和护照标识信息。
 
-## API Reference
+## API 参考
 
 ### 说明
 
-- **Availability** of this product may be restricted; confirm with your account team before production use.
-- **Field formats** (especially `dateOfBirth`) must follow the contract used by your Verifik integration.
+- 此产品的**可用性**可能受到限制；在生产环境中使用前，请与您的客户团队确认。
+- **字段格式**（尤其是 `dateOfBirth`）必须遵循您的 Verifik 集成所用的约定。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -128,6 +128,6 @@ Use this endpoint to request **passport-linked U.S. travel history** (entries an
 GET https://api.verifik.co/v2/passport/us/entries
 ```
 
-- Query params: `firstName`, `lastName`, `dateOfBirth`, `passportNumber`, `passportCountry`
+- 查询参数：`firstName`、`lastName`、`dateOfBirth`、`passportNumber`、`passportCountry`
 
 </details>

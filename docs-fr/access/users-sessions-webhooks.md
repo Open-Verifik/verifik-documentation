@@ -43,7 +43,7 @@ Configurez les politiques de session par projet dans `ProjectFlow.sessionSetting
 
 ### Endpoints de gestion des sessions (opérateur et libre-service utilisateur)
 
-| Endpoint | Méthode | Auth | Description |
+| Endpoint | Méthode | Authentification | Description |
 | --- | --- | --- | --- |
 | `/v3/auth/sessions` | `GET` | JWT opérateur ou utilisateur final | Liste les sessions (`status=active\|revoked\|expired\|all`, `page`, `perPage`). Les jetons opérateur peuvent filtrer par `project` / `authUser` ; les jetons utilisateur sont strictement liés à leur propre `{ authUser, project }` et renvoient `isCurrent: true` sur la session active |
 | `/v3/auth/sessions/:id/revoke` | `POST` | JWT opérateur ou utilisateur final | Révoque immédiatement une session (`{ "reason": "user_revoked" }`). Les appels utilisateur échouent par sécurité (`404:not_found`) pour toute session d'un autre utilisateur ou projet |

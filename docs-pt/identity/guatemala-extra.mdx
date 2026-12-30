@@ -2,7 +2,7 @@
 id: guatemala-extra
 title: "Guatemala Extra"
 sidebar_label: "🇬🇹 Guatemala — Extra"
-description: "Validate the identity of individuals in Guatemala with additional details such as birth date and gender."
+description: "Valide a identidade de pessoas na Guatemala com dados adicionais, como data de nascimento e gênero."
 hide_table_of_contents: true
 keywords:
   - v2/gt/cedula/extra
@@ -43,14 +43,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Identity Verification in Guatemala (Extra)
+# Verificação de identidade na Guatemala (Extra)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/gt/cedula/extra"
 	title="Guatemala Extra"
-	summary="Validate the identity of individuals in Guatemala with additional details such as birth date and gender."
+	summary="Valide a identidade de pessoas na Guatemala com dados adicionais, como data de nascimento e gênero."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -70,7 +70,7 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "Document type. Allowed value: CUI.",
+			"description": "Tipo de documento. Valor permitido: CUI.",
 			"enum": [
 				"CUI"
 			],
@@ -87,7 +87,7 @@ export const structuredData = {
 			"name": "dateOfBirth",
 			"type": "string",
 			"required": true,
-			"description": "Date of birth (DD/MM/YYYY). Required by validation for this route.",
+			"description": "Data de nascimento (DD/MM/YYYY). Exigida pela validação desta rota.",
 			"example": "12/03/1984"
 		}
 	]}
@@ -150,56 +150,56 @@ export const structuredData = {
 	]}
 />
 
-Verifik's Identity Verification API helps you authenticate Guatemalan citizens using official government data. This endpoint provides additional details such as birth date and gender.
+A API de verificação de identidade da Verifik ajuda você a autenticar cidadãos guatemaltecos com dados oficiais do governo. Este endpoint fornece dados adicionais, como data de nascimento e gênero.
 
 ## O que esta API valida?
 
 Nossa API se conecta diretamente aos registros oficiais para validar:
 
--   **Full Name & CUI Number**: Supports *Cédula de Vecindad* or *Documento Personal de Identificación* (CUI).
--   **Identity Match**: Confirms that the name provided matches the CUI number.
--   **Extra Data**: Retrieves **Birth Date** and **Gender**.
+-   **Nome completo e número do CUI**: aceita a *Cédula de Vecindad* ou o *Documento Personal de Identificación* (CUI).
+-   **Correspondência de identidade**: confirma que o nome informado corresponde ao número do CUI.
+-   **Dados extras**: obtém a **data de nascimento** e o **gênero**.
 
 Ao verificar esses dados, você tem a certeza de que a pessoa é real e possui um documento válido, reduzindo significativamente o risco de falsidade ideológica e fraude.
 
-## API Reference
+## Referência da API
 
 ### Notas
 
-- `documentType` must be `CUI`.
-- `dateOfBirth` is required and must use **`DD/MM/YYYY`** format (for example, `12/03/1984`), even though birth date in the response is sourced from a separate SAT lookup.
+- `documentType` deve ser `CUI`.
+- `dateOfBirth` é obrigatório e deve usar o formato **`DD/MM/YYYY`** (por exemplo, `12/03/1984`), embora a data de nascimento da resposta venha de uma consulta separada à SAT.
 
 ---
 
-## Common Use Cases
+## Casos de uso comuns
 
 -   **Fintechs e bancos**: verifique identidades instantaneamente na abertura de contas ou em pedidos de empréstimo.
 -   **E-commerce e entregas**: autentique usuários e entregadores antes que fiquem ativos na sua plataforma.
 -   **RH e recrutamento**: valide os documentos dos candidatos no seu processo de contratação.
 -   **Seguros e saúde**: confirme identidades antes de emitir apólices ou conceder benefícios médicos.
 
-## Official Sources & Reliability
+## Fontes oficiais e confiabilidade
 
-We connect directly with official Guatemalan government sources to ensure you receive verified, up-to-the-minute information.
+Conectamos diretamente a fontes oficiais do governo guatemalteco para que você receba informações verificadas e atualizadas em tempo real.
 Cada consulta é tratada com estrita observância dos padrões de segurança e regulatórios.
 
-## Key Benefits
+## Principais benefícios
 
 -   **Conformidade automatizada**: agilize suas verificações KYC para prevenir fraudes sem criar atrito para seus usuários.
 -   **Resultados instantâneos**: processe verificações em segundos, ideal para onboarding digital em tempo real.
 -   **Dados confiáveis**: conte com dados obtidos diretamente dos registros oficiais.
--   **Extra Details**: Get in-depth data with birth date and gender verification.
+-   **Dados adicionais**: obtenha dados aprofundados com a verificação de data de nascimento e gênero.
 -   **Integração fácil**: conecte-se facilmente pela nossa API REST ou use nossos SDKs compatíveis.
 
-## Compliance & Security
+## Conformidade e segurança
 
 Priorizamos a segurança dos seus dados. A Verifik usa criptografia avançada (HTTPS/TLS 1.3) e padrões rigorosos de gestão de privacidade para garantir a confidencialidade.
 Nosso serviço é monitorado 24 horas por dia, 7 dias por semana, e oferece controle de acesso por função para manter seguro o acesso da sua equipe.
 
-## About Verifik
+## Sobre a Verifik
 
 A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção de fraudes na América Latina.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Guatemala, and beyond.
+Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais de dados na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Guatemala e outros países.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -210,6 +210,6 @@ Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting 
 GET https://api.verifik.co/v2/gt/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `dateOfBirth`
 
 </details>

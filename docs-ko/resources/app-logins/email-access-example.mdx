@@ -1,50 +1,50 @@
 ---
 id: email-access-example
-title: "Email Access Example"
+title: "이메일 접근 예시"
 sidebar_label: "이메일 접근 예제"
-description: "Complete tutorial for implementing email-based app login authentication"
+description: "이메일 기반 앱 로그인 인증을 구현하는 전체 튜토리얼"
 slug: /resources/email-access-example
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-### Overview
+### 개요
 
-This tutorial demonstrates how to implement email-based authentication for app login flows using Verifik's email validation system.
+이 튜토리얼에서는 Verifik의 이메일 검증 시스템을 사용하여 앱 로그인 플로우에 이메일 기반 인증을 구현하는 방법을 보여 줍니다.
 
-### Prerequisites
+### 사전 요구 사항
 
-Before starting, ensure you have:
+시작하기 전에 다음을 준비하세요:
 
-- A **Project** with login configuration
-- A **ProjectFlow** with `type = "login"`
-- Email validation enabled in your project flow
+- 로그인 설정이 있는 **Project**
+- `type = "login"`인 **ProjectFlow**
+- 프로젝트 플로우에서 활성화된 이메일 검증
 
-### Configuration Setup
+### 구성 설정
 
-If you haven't created a project and a projectFlow with the property `type = "login"`, follow these guides:
+프로젝트와 `type = "login"` 속성이 있는 projectFlow를 아직 만들지 않았다면 다음 가이드를 따르세요:
 
-- [Create a Project](/verifik-ko/resources/projects/projects-create)
-- [Create a Project Flow](/verifik-ko/resources/project-flows/project-flows-update)
+- [프로젝트 생성](/verifik-ko/resources/projects/projects-create)
+- [프로젝트 플로우 생성](/verifik-ko/resources/project-flows/project-flows-update)
 
-## Implementation Flow
+## 구현 절차
 
-The email access flow consists of two main steps:
+이메일 접근 플로우는 두 가지 주요 단계로 구성됩니다:
 
-1. **Create Email Validation** - Generate an OTP and send it to the user's email
-2. **Validate Email Validation** - Verify the OTP entered by the user
+1. **이메일 검증 생성** - OTP를 생성하여 사용자의 이메일로 전송합니다
+2. **이메일 검증 확인** - 사용자가 입력한 OTP를 확인합니다
 
-### Step 1: Create Email Validation
+### 1단계: 이메일 검증 생성
 
-First, create an email validation to send an OTP to the user's email address.
+먼저 이메일 검증을 생성하여 사용자의 이메일 주소로 OTP를 보냅니다.
 
-**Endpoint:**
+**엔드포인트:**
 ```
 POST https://api.verifik.co/v2/email-validations
 ```
 
-**Request Example:**
+**요청 예시:**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -189,16 +189,16 @@ dataTask.resume()
 }
 ```
 
-### Step 2: Validate Email Validation
+### 2단계: 이메일 검증 확인
 
-After the user receives the OTP via email, validate it to complete the login process.
+사용자가 이메일로 OTP를 받으면 이를 검증하여 로그인 과정을 완료합니다.
 
-**Endpoint:**
+**엔드포인트:**
 ```
 POST https://api.verifik.co/v2/email-validations/validate
 ```
 
-**Request Example:**
+**요청 예시:**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -334,16 +334,16 @@ dataTask.resume()
 }
 ```
 
-### Step 3: Retrieve App Login Object
+### 3단계: 앱 로그인 객체 조회
 
-After successful email validation, use the token to retrieve the complete AppLogin object with all its details.
+이메일 검증에 성공하면 토큰을 사용하여 모든 세부 정보가 담긴 전체 AppLogin 객체를 조회합니다.
 
-**Endpoint:**
+**엔드포인트:**
 ```
 GET https://api.verifik.co/v2/app-logins/{appLoginId}
 ```
 
-**Request Example:**
+**요청 예시:**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -475,32 +475,32 @@ dataTask.resume()
 }
 ```
 
-## Complete Flow Summary
+## 전체 플로우 요약
 
-1. **User initiates login** with their email address
-2. **System creates email validation** and sends OTP to user's email
-3. **User receives OTP** via email
-4. **User enters OTP** in your application
-5. **System validates OTP** and creates AppLogin record
-6. **System retrieves AppLogin object** with complete validation details
-7. **User gains access** with authentication token and complete login data
+1. **사용자가 이메일 주소로 로그인을 시작합니다**
+2. **시스템이 이메일 검증을 생성하고** 사용자의 이메일로 OTP를 보냅니다
+3. 이메일로 **사용자가 OTP를 수신**
+4. **사용자가 OTP를 입력합니다**(앱에서)
+5. **시스템이 OTP를 검증하고** AppLogin 레코드를 생성합니다
+6. **시스템이 AppLogin 객체를 조회합니다**(전체 검증 세부 정보 포함)
+7. **사용자가 접근 권한을 얻습니다**(인증 토큰 및 전체 로그인 데이터 포함)
 
-## Related Documentation
+## 관련 문서
 
-- [Create an Email Validation](/verifik-ko/resources/create-an-email-validation)
-- [Validate an Email Validation](/verifik-ko/resources/validate-an-email-validation)
-- [Retrieve an App Login](/verifik-ko/resources/retrieve-an-app-login)
-- [Create an App Login](/verifik-ko/resources/create-an-app-login)
+- [이메일 검증 생성](/verifik-ko/resources/create-an-email-validation)
+- [이메일 검증 확인](/verifik-ko/resources/validate-an-email-validation)
+- [앱 로그인 조회](/verifik-ko/resources/retrieve-an-app-login)
+- [앱 로그인 생성](/verifik-ko/resources/create-an-app-login)
 
-## Video Tutorial
+## 동영상 튜토리얼
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wYJcFnMhtKg" title="Email Access Example Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/wYJcFnMhtKg" title="이메일 접근 예시 튜토리얼" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-### Features
+### 기능
 
-- **Email-based Authentication**: Secure login using email OTP verification
-- **Automatic AppLogin Creation**: AppLogin records are created automatically upon successful validation
-- **Time-limited OTP**: OTP codes expire for security
+- **이메일 기반 인증**: 이메일 OTP 확인을 통한 안전한 로그인
+- **AppLogin 자동 생성**: 검증에 성공하면 AppLogin 레코드가 자동으로 생성됩니다
+- **시간 제한 OTP**: 보안을 위해 OTP 코드가 만료됩니다
 - **다양한 프로그래밍 언어**: JavaScript, Python, PHP, Swift 지원
-- **Complete Integration**: End-to-end tutorial for email authentication flows
-- **Token-based Access**: Secure authentication tokens for application access
+- **전체 연동**: 이메일 인증 플로우의 처음부터 끝까지 다루는 튜토리얼
+- **토큰 기반 접근**: 애플리케이션 접근을 위한 안전한 인증 토큰

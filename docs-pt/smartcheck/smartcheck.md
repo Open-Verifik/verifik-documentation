@@ -25,7 +25,7 @@ import { Card } from '@site/src/components/Card';
 <div className="row">
   <div className="col col--6">
     <Card
-      eyebrow="Explore"
+      eyebrow="Explorar"
       title="SmartCheck"
       description="Pesquise, filtre, teste e examine cada API de verificação no SmartCheck API Playground."
       link="https://ai.verifik.co/postman"
@@ -56,7 +56,7 @@ import { Card } from '@site/src/components/Card';
   <div className="col col--6">
     <Card
       eyebrow="Conecte um agente"
-      title="Verifik MCP"
+      title="MCP da Verifik"
       description="Permita que Claude, Cursor, VS Code e outros clientes MCP descubram com segurança os endpoints da sua conta."
       link="/verifik-pt/ai/mcp"
       cta="Conectar MCP"

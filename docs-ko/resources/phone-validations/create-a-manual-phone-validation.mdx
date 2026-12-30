@@ -100,7 +100,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		"phone": "3001234567",
 		"countryCode": "+57",
 		"phoneGateway": "whatsapp",
-		"title": "Company ABC",
+		"title": "ABC 회사",
 		"language": "en"
 	}}
 />
@@ -109,11 +109,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 메시지가 전송되기 **전에** 국가별 SMS/WhatsApp 요금으로 크레딧을 확인합니다. OTP가 실제로 전달되었을 때(`sent: true`)만 청구됩니다.
 :::
 
-### WhatsApp templates
+### WhatsApp 템플릿
 
-| `whatsappTemplate` | Meta template | Notes |
+| `whatsappTemplate` | Meta 템플릿 | 참고 사항 |
 | --- | --- | --- |
-| `authentication` (default) | `authentication` | 본문의 OTP + 버튼 URL 파라미터. |
+| `authentication`(기본값) | `authentication` | 본문의 OTP + 버튼 URL 파라미터. |
 | `flow2` | `flow2_es` / `flow2_en` | 브랜드 헤더/본문(`title`을 섹션으로) + 코드 + 액션. 언어로 변형을 선택합니다. |
 
 ```json
@@ -127,7 +127,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 }
 ```
 
-### Success response
+### 성공 응답
 
 ```json
 {
@@ -153,29 +153,29 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 }
 ```
 
-### OTP lifetime and resend
+### OTP 유효 시간 및 재전송
 
-| Rule | Default | Notes |
+| 규칙 | 기본값 | 참고 사항 |
 | --- | --- | --- |
-| OTP TTL | **10 minutes** | 성공적인 전송 시 `data.expiresAt`으로 반환됩니다. 이 시간이 지나면 검증이 `412` `phoneValidation_has_expired`를 반환합니다. |
-| Resend cooldown | **~2 minutes** | 동일 클라이언트 + 전화번호 + `phoneGateway`에 대해 약 2분 이내 두 번째 전송은 `409` `otp_recently_sent`를 반환합니다(새 메시지 없음). |
-| Force resend | `"force": true` | 2분 쿨다운을 우회하여 즉시 새 코드를 보낼 수 있습니다(예: UI "재전송"). 성공적인 전송/재전송마다 `expiresAt`이 +10분으로 재설정됩니다. |
+| OTP 유효 시간(TTL) | **10분** | 성공적인 전송 시 `data.expiresAt`으로 반환됩니다. 이 시간이 지나면 검증이 `412` `phoneValidation_has_expired`를 반환합니다. |
+| 재전송 대기 시간 | **약 2분** | 동일 클라이언트 + 전화번호 + `phoneGateway`에 대해 약 2분 이내 두 번째 전송은 `409` `otp_recently_sent`를 반환합니다(새 메시지 없음). |
+| 강제 재전송 | `"force": true` | 2분 쿨다운을 우회하여 즉시 새 코드를 보낼 수 있습니다(예: UI "재전송"). 성공적인 전송/재전송마다 `expiresAt`이 +10분으로 재설정됩니다. |
 
 :::tip UI 안내
 대상을 **`countryCode` + 국내 `phone`** 형식으로 표시하세요(예: `+57 3001234567`). `expiresAt`으로 만료 카운트다운을 구동하고, 2분 쿨다운 후(또는 `force: true`로 항상) "재전송"을 활성화하세요.
 :::
 
-### Common errors
+### 일반적인 오류
 
-| 상태 | Message / code | When |
+| 상태 | 메시지 / 코드 | 시점 |
 | --- | --- | --- |
 | 402 | `insufficient_credits` | 선불 잔액이 해당 국가 SMS/WhatsApp 요금보다 낮습니다. 아무것도 전송되지 않습니다. |
 | 409 | `otp_recently_sent` | 쿨다운: 이 전화번호 + 게이트웨이에 대해 약 2분 이내에 OTP가 이미 전송되었습니다(`force`가 `true`가 아님). |
 | 409 | `otp_not_sent` | 제공자 전송 실패(메시지가 수락되지 않음). 쿨다운과는 다릅니다. |
 | 409 | `MissingParameter` | 필수 본문 필드 누락 또는 `countryCode`가 `+digits` 형식이 아님. |
-| 403 | Forbidden | 계정에서 Communication SMS/WhatsApp 기능을 사용할 수 없습니다. |
+| 403 | 금지됨 | 계정에서 Communication SMS/WhatsApp 기능을 사용할 수 없습니다. |
 
-### Next step
+### 다음 단계
 
 [`PUT /v2/phone-validations`](/verifik-ko/resources/validate-a-phone-validation)로 코드를 검증하세요.
 
@@ -188,6 +188,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/phone-validations/manual
 ```
 
-- Body params: `phone`, `countryCode`, `phoneGateway`, `title`, `language`, `whatsappTemplate`, `force`, `ipAddress`
+- 본문 매개변수: `phone`, `countryCode`, `phoneGateway`, `title`, `language`, `whatsappTemplate`, `force`, `ipAddress`
 
 </details>

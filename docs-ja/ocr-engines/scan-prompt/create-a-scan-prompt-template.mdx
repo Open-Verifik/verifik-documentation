@@ -18,31 +18,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/template"
-	title="Create a Scan Prompt Template"
-	summary="Create a reusable client-scoped Scan Prompt extraction template defining target documentTypes, extracted fields, output format, and prompt instructions."
+	title="Scan Prompt テンプレートの作成"
+	summary="対象の documentTypes、抽出フィールド、出力形式、プロンプトの指示を定義する、再利用可能なクライアント単位の Scan Prompt 抽出テンプレートを作成します。"
 	badges={[
-		{ label: "Client-scoped Template", tone: "info" },
-		{ label: "Reusable across Scan Prompt & Scan Agent", tone: "success" },
+		{ label: "クライアント単位のテンプレート", tone: "info" },
+		{ label: "Scan Prompt と Scan Agent で再利用可能", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト本文のエンコード。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "Custom CC Template", description: "Display name for the OCR template." },
-		{ name: "code", type: "string", required: true, example: "custom_cc_v1", description: "Unique machine-readable code for the template." },
-		{ name: "prompt", type: "string", required: true, example: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.", description: "Prompt instruction text (minimum `50` characters)." },
-		{ name: "documentTypes", type: "string[]", required: true, description: "Non-empty array (`1`–`100`) of document types this template applies to (e.g. `[\"CC\"]`)." },
-		{ name: "fields", type: "string[]", required: true, description: "Non-empty array (`1`–`100`) of structured field keys to extract." },
-		{ name: "format", type: "string", required: true, example: "json", description: "Desired output format (for example `json`)." },
-		{ name: "description", type: "string", required: false, example: "Custom template for Colombian ID cards", description: "Optional human-readable template description." },
-		{ name: "project", type: "string", required: false, description: "Optional 24-hex Project ObjectId to scope the template to." },
-		{ name: "version", type: "number", required: false, default: 1, description: "Optional template version (`0.1`–`9999`)." },
+		{ name: "name", type: "string", required: true, example: "Custom CC Template", description: "OCR テンプレートの表示名。" },
+		{ name: "code", type: "string", required: true, example: "custom_cc_v1", description: "テンプレートを識別する、機械可読の一意のコード。" },
+		{ name: "prompt", type: "string", required: true, example: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.", description: "プロンプトの指示文（`50` 文字以上）。" },
+		{ name: "documentTypes", type: "string[]", required: true, description: "このテンプレートを適用する書類の種類の、空でない配列（`1`–`100`）（例: `[\"CC\"]`）。" },
+		{ name: "fields", type: "string[]", required: true, description: "抽出する構造化フィールドキーの、空でない配列（`1`–`100`）。" },
+		{ name: "format", type: "string", required: true, example: "json", description: "希望する出力形式（例: `json`）。" },
+		{ name: "description", type: "string", required: false, example: "Custom template for Colombian ID cards", description: "わかりやすいテンプレートの説明（任意）。" },
+		{ name: "project", type: "string", required: false, description: "テンプレートの適用範囲とする、任意の Project の ObjectId（16 進数 24 文字）。" },
+		{ name: "version", type: "number", required: false, default: 1, description: "テンプレートのバージョン（任意、`0.1`–`9999`）。" },
 	]}
 	sampleBody={{
 		name: "Custom CC Template",
 		code: "custom_cc_v1",
-		description: "Custom template for Colombian ID cards",
+		description: "コロンビアの ID カード用カスタムテンプレート",
 		prompt: "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
 		documentTypes: ["CC"],
 		fields: ["firstName", "lastName", "documentNumber", "dateOfBirth"],
@@ -54,7 +54,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Newly created Scan Prompt template.",
+			description: "新しく作成された Scan Prompt テンプレート。",
 			body: {
 				data: {
 					_id: "67a1b2c3d4e5f6a7b8c9d0e1",
@@ -77,7 +77,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-missing",
 			label: "409 MissingParameter",
-			description: "Prompt shorter than 50 characters or missing required field.",
+			description: "プロンプトが 50 文字未満、または必須フィールドが不足しています。",
 			body: {
 				code: "MissingParameter",
 				message: '"prompt" length must be at least 50 characters long',
@@ -87,7 +87,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>プレーンテキストの Markdown リファレンス</summary>
 
 ### Endpoint
 
@@ -95,8 +95,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/ocr/scan-prompt/template
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `code`, `prompt` (min 50 chars), `documentTypes` (1–100 items), `fields` (1–100 items), `format`.
-- Optional body: `description`, `project`, `version`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 本文の必須項目: `name`、`code`、`prompt`（50 文字以上）、`documentTypes`（1～100 件）、`fields`（1～100 件）、`format`。
+- 任意の本文項目: `description`、`project`、`version`。
 
 </details>

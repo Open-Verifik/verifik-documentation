@@ -1,21 +1,21 @@
 ---
 id: retrieve-data-retention-policy
-title: Retrieve Retention Policy
+title: "Récupérer la politique de conservation"
 sidebar_label: "Récupérer la politique de conservation"
-description: Resolve the active effective data retention policy for an account or project
+description: "Déterminer la politique de conservation des données en vigueur pour un compte ou un projet"
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve Retention Policy
+# Récupérer la politique de conservation
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/data-retention/policy"
-	title="Retrieve Retention Policy"
-	summary="Resolves the hierarchical data retention policy for the authenticated client, with optional project and project flow overrides."
+	title="Récupérer la politique de conservation"
+	summary="Détermine la politique hiérarchique de conservation des données du client authentifié, avec prise en compte facultative des paramètres propres au projet et au flux de projet."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,14 +35,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "projectId",
 			"type": "string",
 			"required": false,
-			"description": "Optional project ID to resolve project-specific retention overrides",
+			"description": "ID de projet facultatif pour prendre en compte les règles de conservation propres au projet",
 			"example": "6266193db77ccc8111730c90"
 		},
 		{
 			"name": "projectFlowId",
 			"type": "string",
 			"required": false,
-			"description": "Optional project flow ID to resolve flow-specific retention overrides"
+			"description": "ID de flux de projet facultatif pour prendre en compte les règles de conservation propres au flux"
 		}
 	]}
 	sampleQuery={{"projectId":"6266193db77ccc8111730c90"}}
@@ -98,6 +98,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/data-retention/policy
 ```
 
-- Query params: `projectId`, `projectFlowId`
+- Paramètres de requête : `projectId`, `projectFlowId`
 
 </details>

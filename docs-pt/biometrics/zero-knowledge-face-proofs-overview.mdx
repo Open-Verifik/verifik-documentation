@@ -1,58 +1,58 @@
 ---
 id: zero-knowledge-face-proofs-overview
-title: "HumanAuthn Overview"
+title: "Visão geral do HumanAuthn"
 sidebar_label: "Visão geral do HumanAuthn"
-description: "Introduction to HumanAuthn - a revolutionary authentication primitive combining Biometrics + Cryptography + Randomness"
+description: "Introdução ao HumanAuthn: uma primitiva de autenticação revolucionária que combina biometria + criptografia + aleatoriedade"
 slug: /biometrics/humanauthn
 ---
 
 import CodeBlock from '@theme/CodeBlock';
 
-# HumanAuthn Overview
+# Visão geral do HumanAuthn
 
-HumanAuthn represents a step forward from authentication standards like WebAuthn, created by the FIDO Alliance.
+HumanAuthn representa um avanço em relação a padrões de autenticação como o WebAuthn, criado pela FIDO Alliance.
 
-As its name implies, HumanAuthn is dependent on human presence, a revolutionary approach to the old standard of hardware-root-of trust, based on authenticating users by verifying the device they previously enrolled.
+Como o nome sugere, HumanAuthn depende da presença humana, uma abordagem revolucionária em relação ao antigo padrão de raiz de confiança em hardware, que autentica usuários verificando o dispositivo previamente cadastrado.
 
-HumanAuthn is both an authentication and cryptographic primitive that combines Biometrics + Cryptography + Randomness (stored entropy), that enables the creation of IDs, and privacy-preserving data structures, that works as verifiable credentials. Rather than storing biometric templates, feature vectors, or keys, HumanAuthn relies on stored random entropy and face-conditioned cryptographic operations to perform authentication.
+HumanAuthn é tanto uma primitiva de autenticação quanto uma primitiva criptográfica que combina biometria + criptografia + aleatoriedade (entropia armazenada). Ela permite criar IDs e estruturas de dados que preservam a privacidade e funcionam como credenciais verificáveis. Em vez de armazenar templates biométricos, vetores de características ou chaves, HumanAuthn usa entropia aleatória armazenada e operações criptográficas condicionadas ao rosto para realizar a autenticação.
 
-A core property of HumanAuthn is **zero-knowledge disclosure at the system level**: the system reveals no biometric information beyond a binary authentication outcome. This is a system property, not a cryptographic zero-knowledge proof primitive. As a result, users can be authenticated using face recognition without their biometric data ever being stored, reconstructed, or exposed to verifiers.
+Uma propriedade central do HumanAuthn é a **divulgação de conhecimento zero no nível do sistema**: o sistema não revela nenhuma informação biométrica além de um resultado de autenticação binário. Trata-se de uma propriedade do sistema, não de uma primitiva criptográfica de prova de conhecimento zero. Assim, os usuários podem ser autenticados por reconhecimento facial sem que seus dados biométricos sejam armazenados, reconstruídos ou expostos a verificadores.
 
 ---
 
 <div className="humanauthn-table">
 
-| Layer | FIDO Alliance | Verifik |
+| Camada | FIDO Alliance | Verifik |
 | --- | --- | --- |
-| Framework | FIDO Framework | Proprietary Framework |
-| Primitive | WebAuthn | HumanAuthn |
-| Type of Primitive | Authentication | Authentication + Encryption |
-| Implementations | PassKeys | <span className="badge">smartENROLL</span> <span className="badge">smartACCESS</span> <span className="badge">Access Control</span> |
-| Consumer Product | Products built on Passkeys (Apple, Google, Microsoft integrations) | Products built on Verifik's implementations |
+| Framework | Framework FIDO | Framework proprietário |
+| Primitiva | WebAuthn | HumanAuthn |
+| Tipo de primitiva | Autenticação | Autenticação + criptografia |
+| Implementações | PassKeys | <span className="badge">smartENROLL</span> <span className="badge">smartACCESS</span> <span className="badge">Access Control</span> |
+| Produto para o consumidor | Produtos baseados em Passkeys (integrações Apple, Google, Microsoft) | Produtos baseados nas implementações da Verifik |
 
 </div>
 
 ---
 
-## Differences between WebAuthn and HumanAuthn
+## Diferenças entre WebAuthn e HumanAuthn
 
 ### WebAuthn
 
--   User proves possession of a **device, where private key resides**
--   Biometric / PIN unlocks the device authenticator
--   Signature proves authenticity
--   Device-centric trust or Hardware RoT
+-   O usuário comprova a posse de um **dispositivo, onde fica a chave privada**
+-   A biometria / PIN desbloqueia o autenticador do dispositivo
+-   A assinatura prova a autenticidade
+-   Confiança centrada no dispositivo ou raiz de confiança em hardware
 
 ### HumanAuthn
 
--   User proves **live biometric presence = key reconstruction**
--   Biometric + stored randomness reconstructs an **ephemeral key**
--   Successful decryption proves authenticity
--   Human-centric trust or Biometric RoT
+-   O usuário prova que **presença biométrica ao vivo = reconstrução da chave**
+-   Biometria + aleatoriedade armazenada reconstroem uma **chave efêmera**
+-   A descriptografia bem-sucedida prova a autenticidade
+-   Confiança centrada no ser humano ou raiz de confiança biométrica
 
 ---
 
-## Contract Architecture Comparison
+## Comparação da arquitetura de contratos
 
 <div className="contract-comparison">
   <div className="contract-cards">
@@ -89,28 +89,28 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
 
 ---
 
-## Comparison Table
+## Tabela comparativa
 
 <div className="comparison-table">
 
-| Security | WebAuthn | HumanAuthn |
+| Segurança | WebAuthn | HumanAuthn |
 | --- | --- | --- |
-| Anchor Trust | Hardware | Biometric/Human |
-| Stored element | Private Keys | Randomness |
-| Private Key lifetime | Long-term | Ephemeral |
-| Private Key storage | Secure Enclave / TPM | Never stored |
-| Private Key Reuse | Yes | No |
-| Biometric data stored | No | No |
-| Biometric templates | No | No |
-| Encrypted metadata | No | ✅ |
-| Credentials correlation | Sometimes (per RP ID) | No (structurally unlinkable) |
-| Offline verification | Limited | Native |
+| Âncora de confiança | Hardware | Biometria/humano |
+| Elemento armazenado | Chaves privadas | Aleatoriedade |
+| Vida útil da chave privada | Longo prazo | Efêmeras |
+| Armazenamento da chave privada | Secure Enclave / TPM | Nunca armazenada |
+| Reutilização da chave privada | Sim | No |
+| Dados biométricos armazenados | No | No |
+| Templates biométricos | No | No |
+| Metadados criptografados | No | ✅ |
+| Correlação de credenciais | Às vezes (por RP ID) | Não (estruturalmente não vinculáveis) |
+| Verificação offline | Limitado | Nativo |
 
 </div>
 
 ---
 
-## Benefits
+## Benefícios
 
 <div className="feature-grid feature-grid--4">
   <div className="feature-item">
@@ -145,7 +145,7 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
 
 ---
 
-## Properties
+## Propriedades
 
 <div className="feature-grid feature-grid--3">
   <div className="feature-item">
@@ -171,111 +171,111 @@ A core property of HumanAuthn is **zero-knowledge disclosure at the system level
   </div>
 </div>
 
-Unlike static private keys, HumanAuthn generates ephemeral keys
+Ao contrário das chaves privadas estáticas, o HumanAuthn gera chaves efêmeras
 
 ---
 
-## How It Works
+## Como funciona
 
-### Encryption Phase
+### Fase de criptografia
 
-During encryption, also known as the enrollment phase, HumanAuthn receives a live biometric sample from the user and independently generates high-entropy random material that contains no biometric features, keys, or feature vectors. This random entropy is stored. Using the biometric sample and the stored entropy, HumanAuthn derives ephemeral cryptographic key material to encrypt identity metadata and generate a verifiable credential (VC) we named HumanID, often encoded as a QR code. All ephemeral keys are immediately discarded after HumanID creation.
+Durante a criptografia, também chamada de fase de cadastro, HumanAuthn recebe uma amostra biométrica ao vivo do usuário e gera, de forma independente, material aleatório de alta entropia que não contém características biométricas, chaves nem vetores de características. Essa entropia aleatória é armazenada. Com a amostra biométrica e a entropia armazenada, HumanAuthn deriva material de chave criptográfica efêmero para criptografar os metadados de identidade e gerar uma credencial verificável (VC) que chamamos de HumanID, geralmente codificada como código QR. Todas as chaves efêmeras são descartadas imediatamente após a criação do HumanID.
 
-**Summary:**
+**Resumo:**
 
--   Capture biometric sample (face image) with optional liveness detection
--   Ephemeral key generation
--   Generation of HumanID (verifiable credential)
--   Storage of HumanID on cloud/IPFS
--   Return of HumanID token for future verification
+-   Captura da amostra biométrica (imagem facial) com prova de vida opcional
+-   Geração de chave efêmera
+-   Geração do HumanID (credencial verificável)
+-   Armazenamento do HumanID na nuvem/IPFS
+-   Retorno do token HumanID para verificação futura
 
-### Decryption
+### Descriptografia
 
-During decryption, also known as authentication phase, HumanAuthn receives a live biometric sample from the individual seeking access. The system combines the biometric input with the stored random entropy to reconstruct ephemeral cryptographic key material. If the biometric sample corresponds to the enrolled individual, the correct key is reconstructed and the HumanID is successfully decrypted, revealing authorized metadata. The act of successful decryption itself constitutes authentication. If the biometric sample does not match, key reconstruction fails and decryption is impossible.
+Durante a descriptografia, também chamada de fase de autenticação, HumanAuthn recebe uma amostra biométrica ao vivo da pessoa que busca acesso. O sistema combina a entrada biométrica com a entropia aleatória armazenada para reconstruir o material de chave criptográfica efêmero. Se a amostra biométrica corresponder à pessoa cadastrada, a chave correta é reconstruída e o HumanID é descriptografado, revelando os metadados autorizados. A própria descriptografia bem-sucedida constitui a autenticação. Se a amostra biométrica não corresponder, a reconstrução da chave falha e a descriptografia é impossível.
 
-**Summary:**
+**Resumo:**
 
--   Present HumanID token with biometric input (facial image)
--   HumanAuthn reconstructs ephemeral key
--   Returns verification result with optional metadata
+-   Apresentação do token HumanID com entrada biométrica (imagem facial)
+-   O HumanAuthn reconstrói a chave efêmera
+-   Retorna o resultado da verificação com metadados opcionais
 
-### Preview
+### Prévia
 
-At the preview phase, anyone, including user or developer, can visualize the public information of the HumanID (verifiable credential), that is any information made available to the public which is not sensitive and was configured by the developer.
+Na fase de pré-visualização, qualquer pessoa, incluindo usuário ou desenvolvedor, pode ver as informações públicas do HumanID (credencial verificável), ou seja, qualquer informação não sensível disponibilizada ao público e configurada pelo desenvolvedor.
 
-**Summary:**
+**Resumo:**
 
--   Examine HumanID contents without full verification
--   View public data and configuration settings
--   No biometric verification required
+-   Exame do conteúdo do HumanID sem verificação completa
+-   Visualização de dados públicos e configurações
+-   Nenhuma verificação biométrica necessária
 
 ---
 
 ## HumanID
 
-Foundational ID functionality in HumanAuthn.
+Funcionalidade fundamental de identidade no HumanAuthn.
 
-In this section, we detail the main the components and characteristics of creating/verifying a HumanID:
+Nesta seção, detalhamos os principais componentes e características da criação/verificação de um HumanID:
 
--   **HumanAuthn** - authentication and encryption primitive with live biometric presence.
--   **HumanData** - raw bytes generated and encrypted through HumanAuthn which can be stored in a database, NFC card or HumanID-QR code. During decryption, the HumanID owner's face is used to unlock the private metadata contained in the HumanData.
--   **HumanID-QR** - Portability of a HumanID in the QR code format containing HumanData, public and private metadata.
--   **Encryption and Decryption**. HumanAuthn is the only software capable of encrypting raw bytes (private metadata) into HumanData and decrypting it revealing the contents with the live biometric presence of the HumanID owner.
-
----
-
-## Use Cases
-
-### **Digital Identity**
-
--   Secure login systems
--   Identity verification for services
--   KYC (Know Your Customer) compliance
-
-### **Access Control**
-
--   Physical and digital access management
--   Event attendance verification
--   Secure document access
-
-### **Financial Services**
-
--   Banking authentication
--   Payment verification
--   Fraud prevention
-
-### **Healthcare**
-
--   Patient identity verification
--   Medical record access
--   Prescription verification
+-   **HumanAuthn** - primitiva de autenticação e criptografia com presença biométrica ao vivo.
+-   **HumanData** - bytes brutos gerados e criptografados pelo HumanAuthn, que podem ser armazenados em um banco de dados, cartão NFC ou código HumanID-QR. Na descriptografia, o rosto do titular do HumanID é usado para desbloquear os metadados privados contidos no HumanData.
+-   **HumanID-QR** - portabilidade de um HumanID no formato de código QR, contendo HumanData e metadados públicos e privados.
+-   **Criptografia e descriptografia**. HumanAuthn é o único software capaz de criptografar bytes brutos (metadados privados) em HumanData e descriptografá-los, revelando o conteúdo com a presença biométrica ao vivo do titular do HumanID.
 
 ---
 
-## Getting Started
+## Casos de uso
 
-To begin using HumanAuthn:
+### **Identidade digital**
 
-1. **Create a HumanID**: Use the `/encrypt` endpoint to generate your first HumanID
-2. **Verify Identity**: Use the `/decrypt` endpoint to verify against stored HumanIDs
-3. **Preview Contents**: Use the `/preview` endpoint to examine HumanID metadata
-4. **QR Code Integration**: Use `/encrypt-qr-code` for HumanID QR generation
+-   Sistemas de login seguros
+-   Verificação de identidade para serviços
+-   Conformidade KYC (Know Your Customer)
+
+### **Controle de acesso**
+
+-   Gestão de acesso físico e digital
+-   Verificação de presença em eventos
+-   Acesso seguro a documentos
+
+### **Serviços financeiros**
+
+-   Autenticação bancária
+-   Verificação de pagamentos
+-   Prevenção de fraudes
+
+### **Saúde**
+
+-   Verificação da identidade de pacientes
+-   Acesso a prontuários médicos
+-   Verificação de receitas médicas
 
 ---
 
-## Technical Requirements
+## Primeiros passos
 
--   **Authentication**: Valid API token required
--   **Image Format**: Base64 encoded images
--   **Platform Support**: Desktop, iOS, Android
--   **Liveness Detection**: Optional but recommended for security
--   **Password Protection**: Optional additional security layer
+Para começar a usar o HumanAuthn:
+
+1. **Criar um HumanID**: use o endpoint `/encrypt` para gerar seu primeiro HumanID
+2. **Verificar a identidade**: use o endpoint `/decrypt` para verificar com base nos HumanIDs armazenados
+3. **Pré-visualizar o conteúdo**: use o endpoint `/preview` para examinar os metadados do HumanID
+4. **Integração com código QR**: use `/encrypt-qr-code` para gerar o QR do HumanID
+
+---
+
+## Requisitos técnicos
+
+-   **Autenticação**: token de API válido obrigatório
+-   **Formato da imagem**: imagens codificadas em base64
+-   **Plataformas compatíveis**: desktop, iOS, Android
+-   **Prova de vida**: opcional, mas recomendada para maior segurança
+-   **Proteção por senha**: camada adicional de segurança opcional
 
 ## Próximos passos
 
-Explore the individual endpoints to understand how to implement HumanAuthn in your application:
+Conheça cada endpoint para entender como implementar o HumanAuthn no seu aplicativo:
 
--   [Encrypt HumanID](/verifik-pt/biometrics/humanID-encrypt)
--   [Encrypt HumanID QR Code](/verifik-pt/biometrics/humanID-encrypt-qr-code)
--   [Decrypt HumanID](/verifik-pt/biometrics/humanID-decrypt)
--   [Preview HumanID](/verifik-pt/biometrics/humanID-preview)
+-   [Criptografar HumanID](/verifik-pt/biometrics/humanID-encrypt)
+-   [Criptografar QR code HumanID](/verifik-pt/biometrics/humanID-encrypt-qr-code)
+-   [Descriptografar HumanID](/verifik-pt/biometrics/humanID-decrypt)
+-   [Prévia do HumanID](/verifik-pt/biometrics/humanID-preview)

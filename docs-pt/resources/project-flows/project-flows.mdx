@@ -1,69 +1,69 @@
 ---
 id: project-flows
-title: "Project Flows"
+title: "Fluxos de projeto"
 sidebar_label: "Fluxos de projeto"
-description: "Project Flows are the blueprints that define how users will verify their identity in your system"
+description: "Os fluxos de projeto são os modelos que definem como os usuários verificarão a identidade no seu sistema"
 slug: /resources/project-flows/project-flows
 ---
 
-### Overview
+### Visão geral
 
-Project Flows are the blueprints that define how users will verify their identity in your system. Think of them as the instruction manual that tells Verifik exactly what steps to follow, what information to collect, and how strict to be during the verification process.
+Os fluxos de projeto são os modelos que definem como os usuários verificarão a identidade no seu sistema. Pense neles como o manual de instruções que diz à Verifik exatamente quais etapas seguir, quais informações coletar e quão rigorosa ser durante a verificação.
 
-### How Project Flows Work
+### Como funcionam os fluxos de projeto
 
-Every Project Flow is a configuration template that defines the complete user verification journey. When someone wants to use your system, Verifik follows your Project Flow step-by-step to ensure they meet your security and compliance requirements.
+Cada fluxo de projeto é um modelo de configuração que define toda a jornada de verificação do usuário. Quando alguém quer usar o seu sistema, a Verifik segue o fluxo de projeto passo a passo para garantir que a pessoa atenda aos seus requisitos de segurança e conformidade.
 
-Currently, Project Flows support these types:
+Atualmente, os fluxos de projeto aceitam estes tipos:
 
-* **onboarding** - For new users to enroll and create accounts
-* **login** - For existing users to access your system
+* **onboarding** - Para que novos usuários se cadastrem e criem contas
+* **login** - Para usuários existentes acessarem o seu sistema
 
-### What Project Flows Configure
+### O que os fluxos de projeto configuram
 
-Project Flows are comprehensive configuration systems that define every aspect of your verification process:
+Os fluxos de projeto são sistemas de configuração completos que definem todos os aspectos do seu processo de verificação:
 
-#### User Experience
-* Which forms to show and in what order
-* What information is required vs. optional
-* How users can submit documents
-* Whether signatures are needed
+#### Experiência do usuário
+* Quais formulários exibir e em que ordem
+* Quais informações são obrigatórias e quais são opcionais
+* Como os usuários podem enviar documentos
+* Se são necessárias assinaturas
 
-#### Security Settings
-* Who can access your system (whitelist/blacklist)
-* How strict to be with identity verification
-* What security checks to perform
-* How to handle suspicious activity
+#### Configurações de segurança
+* Quem pode acessar o seu sistema (lista de permissões/lista de bloqueio)
+* O nível de rigor da verificação de identidade
+* Quais verificações de segurança realizar
+* Como lidar com atividades suspeitas
 
-#### Integration Options
-* Which databases to check against
-* What external services to use
-* How to handle verification failures
-* Custom business logic and rules
+#### Opções de integração
+* Quais bases de dados consultar
+* Quais serviços externos usar
+* Como lidar com falhas de verificação
+* Lógica e regras de negócio personalizadas
 
-### API Endpoints
+### Endpoints da API
 
-#### Create a Project Flow
+#### Criar um fluxo de projeto
 ```
 POST https://api.verifik.co/v2/project-flows
 ```
 
-#### List All Project Flows
+#### Listar todos os fluxos de projeto
 ```
 GET https://api.verifik.co/v2/project-flows
 ```
 
-#### Retrieve a Project Flow
+#### Obter um fluxo de projeto
 ```
 GET https://api.verifik.co/v2/project-flows/{flowId}
 ```
 
-#### Update a Project Flow
+#### Atualizar um fluxo de projeto
 ```
 PUT https://api.verifik.co/v2/project-flows/{flowId}
 ```
 
-### Project Flow Object Structure
+### Estrutura do objeto de fluxo de projeto
 
 ```json
 {
@@ -101,9 +101,9 @@ PUT https://api.verifik.co/v2/project-flows/{flowId}
 }
 ```
 
-### Use Cases
+### Casos de uso
 
-- **Custom Onboarding**: Define specific verification steps for new users
-- **Compliance Requirements**: Meet regulatory requirements for identity verification
-- **Risk Management**: Configure different security levels based on user type
-- **Integration Flexibility**: Customize verification flows for different business needs
+- **Onboarding personalizado**: defina etapas de verificação específicas para novos usuários
+- **Requisitos de conformidade**: atenda aos requisitos regulatórios de verificação de identidade
+- **Gestão de riscos**: configure diferentes níveis de segurança conforme o tipo de usuário
+- **Flexibilidade de integração**: personalize fluxos de verificação para diferentes necessidades de negócio

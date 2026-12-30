@@ -1,68 +1,68 @@
 ---
 id: business-verification
-title: "Business Verification API Guide | KYB & Company Verification"
-sidebar_label: "Business Verification"
-description: "Learn how to verify companies using Verifik's Business Verification API. Validate business registrations, tax information, legal status and KYB data through one integration."
+title: "企業確認 API ガイド | KYB・会社確認"
+sidebar_label: "企業確認"
+description: "Verifik の企業確認 API で企業を確認する方法をご紹介します。1 つの連携で、企業登録、税務情報、法的ステータス、KYB データを検証できます。"
 slug: /business-validation/kyb-business-verification-guide
 ---
 
-# Business Verification API Guide
+# 企業確認 API ガイド
 
-**Streamline KYB processes with instant, authoritative business intelligence.**
+**即時かつ信頼性の高い企業情報で KYB プロセスを効率化できます。**
 
-Business registrations, also known as taxpayer registrations, tax identification numbers, and other terms, are the primary legal identifiers for companies in Latin America and Europe. These records provide information such as the company name, address, type of entity, registration date, and other relevant details.
+企業登録は、納税者登録や納税者識別番号などとも呼ばれ、ラテンアメリカとヨーロッパにおける企業の主要な法的識別子です。会社名、住所、事業体の種類、登録日などの関連情報を確認できます。
 
-With Verifik, you can check and validate business records in seconds through automated analysis, access to official sources (depending on the country) and anti-fraud technology designed for KYB processes.
+Verifik なら、自動分析、公式ソースへのアクセス（国により異なる）、KYB プロセス向けに設計された不正防止技術により、企業記録を数秒で確認・検証できます。
 
-In the digital age, this data is essential for:
+デジタル時代において、このデータは次の用途に不可欠です。
 
-- Business verification
-- Digital registration
-- Fraud prevention
-- Regulatory compliance
-- Electronic signatures and contracts
-- Access to financial services, insurance, education, telecommunications, and more
+- 企業確認
+- デジタル登録
+- 不正防止
+- 規制遵守
+- 電子署名と契約
+- 金融サービス、保険、教育、通信などの利用
 
-## Comprehensive Business Intelligence
+## 包括的な企業情報
 
-A business registration number is more than an identifier; it unlocks a company's complete legal profile. By querying a business identifier, Verifik provides access to critical data points, including:
+企業登録番号は単なる識別子ではなく、企業の法的プロフィール全体への入り口です。企業識別子を照会すると、Verifik は次のような重要なデータを提供します。
 
-- **Legal Entity Verification:** Confirm company name, registration date, legal status, and entity type.
-- **Tax & Compliance Status:** Validate tax identification numbers, active registrations, and regulatory standing.
-- **Corporate Structure:** Access information about business type, capital structure, and authorized activities.
-- **Administrative Data:** Verify registered addresses, contact information, and administrative status.
+- **法人の確認:** 会社名、登録日、法的ステータス、事業体の種類を確認できます。
+- **税務・コンプライアンス状況:** 納税者識別番号、有効な登録、規制上の状況を検証できます。
+- **企業構造:** 事業形態、資本構成、許可された事業活動に関する情報を参照できます。
+- **管理情報:** 登録住所、連絡先、行政上のステータスを確認できます。
 
-*Note: Data availability varies by country and specific registry regulations.*
+*注: データの提供状況は、国や各登録機関の規則によって異なります。*
 
-## Global Coverage & Regional Terminology
+## グローバル対応と地域別の用語
 
-A business registration is an official identifier issued by government authorities to validate legal entities and, in some countries, individual taxpayers. In Latin America and Europe, these registrations represent the primary mechanism for officially identifying, consulting, and verifying companies.
+企業登録は、法人（国によっては個人納税者も含む）を認証するために政府機関が発行する公式の識別子です。ラテンアメリカとヨーロッパでは、企業を公式に識別、照会、確認するための主要な手段となっています。
 
-Although each country uses different names and formats—such as RUC, NIT, CUIT, CNPJ, CIF, or EIN—they all serve the same function: to certify the legal and tax existence of an entity before public and private bodies.
+RUC、NIT、CUIT、CNPJ、CIF、EIN など、名称や形式は国によって異なりますが、公的・民間機関に対して事業体の法的および税務上の存在を証明するという役割は共通しています。
 
-Verifik standardizes these regional differences, handling local formats, historical variations, and jurisdiction-specific structures to facilitate KYB processes, compliance, and international business validation.
+Verifik は、現地の形式、過去の表記の違い、法域固有の構造に対応してこうした地域差を標準化し、KYB プロセス、コンプライアンス、国際的な企業検証を容易にします。
 
-## Regional Business Identifier Guide
+## 地域別の企業識別子ガイド
 
-Different countries use different terms and formats for business identification. Verifik unifies these under one search parameter:
+企業識別に使われる用語や形式は国によって異なります。Verifik は、これらを 1 つの検索パラメータに統一しています。
 
-**Identifiers by country:**
-- **RUC** (Registro Único de Contribuyente): Panama, Paraguay, Peru
-- **CUIT** (Clave Única de Identificación Tributaria): Argentina
-- **NIT** (Número de Identificación Tributaria): Bolivia, Colombia
-- **CNPJ** (Cadastro Nacional de Pessoas Jurídicas): Brazil
-- **RUT** (Rol Único Tributario): Chile
-- **NITE** (Número de Identificación Tributaria Especial): Costa Rica
-- **FME** (Folio Mercantil Electrónico): Mexico
-- **NIF** (Número de Identificación Fiscal): Spain
+**国別の識別子:**
+- **RUC**（Registro Único de Contribuyente）: パナマ、パラグアイ、ペルー
+- **CUIT**（Clave Única de Identificación Tributaria）: アルゼンチン
+- **NIT**（Número de Identificación Tributaria）: ボリビア、コロンビア
+- **CNPJ**（Cadastro Nacional de Pessoas Jurídicas）: ブラジル
+- **RUT**（Rol Único Tributario）: チリ
+- **NITE**（Número de Identificación Tributaria Especial）: コスタリカ
+- **FME**（Folio Mercantil Electrónico）: メキシコ
+- **NIF**（Número de Identificación Fiscal）: スペイン
 
-<img src="/img/regional-business-identifier-guide.png" alt="Complete guide to regional business identifiers: RUC (Panama, Paraguay, Peru), CUIT (Argentina), NIT (Bolivia, Colombia), CNPJ (Brazil), RUT (Chile), NITE (Costa Rica), FME (Mexico), NIF (Spain)" loading="lazy" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
+<img src="/img/regional-business-identifier-guide.png" alt="地域別の企業識別子の完全ガイド: RUC（パナマ、パラグアイ、ペルー）、CUIT（アルゼンチン）、NIT（ボリビア、コロンビア）、CNPJ（ブラジル）、RUT（チリ）、NITE（コスタリカ）、FME（メキシコ）、NIF（スペイン）" loading="lazy" style={{borderRadius: '16px', overflow: 'hidden', boxShadow: 'none', border: 'none'}} />
 
-## Which Business Records can be validated with Verifik?
+## Verifik で検証できる企業記録は？
 
-Verifik facilitates the verification of official identity documents from 13 countries, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Mexico, Panama, Paraguay, Peru, Spain, and the United States.
+Verifik は、アルゼンチン、ボリビア、ブラジル、カナダ、チリ、コロンビア、コスタリカ、メキシコ、パナマ、パラグアイ、ペルー、スペイン、米国の 13 か国の公式な身分証明書類の確認に対応しています。
 
-## How We Do It
+## Verifik の仕組み
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -166,7 +166,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Benefits
+## メリット
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -275,7 +275,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
   </div>
 </div>
 
-## Use Cases
+## ユースケース
 
 <div style={{
   border: '1px solid #e0e0e0',
@@ -444,20 +444,20 @@ Verifik facilitates the verification of official identity documents from 13 coun
 
 ## 企業にとってのメリット
 
-- Reduction of business fraud
-- Verified and reliable queries
-- Regulatory compliance
-- Automatic validation
-- Faster processes
-- Operational and legal security
-- Integration with internal systems
-- Ideal for high-volume queries
+- 企業不正の削減
+- 検証済みで信頼できる照会
+- 規制遵守
+- 自動検証
+- プロセスの迅速化
+- 業務上・法務上の安全性
+- 社内システムとの連携
+- 大量の照会に最適
 
-## Check and validate business registrations with Verifik
+## Verifik で企業登録を確認・検証
 
-Accelerate your processes, reduce risks, and make safer decisions with reliable data.
+信頼できるデータで業務を加速し、リスクを減らし、より安全な意思決定を行えます。
 
-👉 [**Schedule a Demo**](https://verifik.co/agendar-sesion/)
+👉 [**デモを予約する**](https://verifik.co/agendar-sesion/)
 
 import ServiceStructuredData from "@site/src/components/ServiceStructuredData";
 

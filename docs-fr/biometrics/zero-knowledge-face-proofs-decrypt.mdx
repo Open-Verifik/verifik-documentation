@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-decrypt
-title: "Decrypt HumanID"
+title: "Déchiffrer un HumanID"
 sidebar_label: "Déchiffrer un HumanID"
-description: "Verify a HumanID by comparing it against a new facial image"
+description: "Vérifiez un HumanID en le comparant à une nouvelle image du visage"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/decrypt
@@ -12,28 +12,28 @@ slug: /biometrics/humanID-decrypt
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Decrypt HumanID
+# Déchiffrer un HumanID
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/decrypt"
-	title="Decrypt HumanID (Verify Owner)"
-	summary="Verify a Zero-Knowledge HumanID proof against a fresh live facial capture and decrypt its private metadata — without ever storing or exposing raw biometric templates."
+	title="Déchiffrer un HumanID (vérifier le titulaire)"
+	summary="Vérifiez une preuve HumanID à divulgation nulle de connaissance avec une nouvelle capture en direct du visage et déchiffrez ses métadonnées privées, sans jamais stocker ni exposer de modèles biométriques bruts."
 	badges={[
-		{ label: "Zero-Knowledge Biometric Verification", tone: "success" },
-		{ label: "Monthly Active User Billing", tone: "info" },
+		{ label: "Vérification biométrique à divulgation nulle de connaissance", tone: "success" },
+		{ label: "Facturation par utilisateur actif mensuel", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik avec la permission `humanAuthn:execute`." },
 	]}
 	bodyParams={[
-		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image of the HumanID owner." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "humanID", type: "string", required: true, example: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4Lk...", description: "Encrypted HumanID token returned by `POST /v2/human-id/encrypt`." },
-		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "Password if one was set at encrypt time." },
-		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key." },
+		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Image du visage du propriétaire du HumanID, encodée en base64." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Système d'exploitation de capture (`DESKTOP`, `ANDROID`, `IOS`)." },
+		{ name: "humanID", type: "string", required: true, example: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4Lk...", description: "Jeton HumanID chiffré renvoyé par `POST /v2/human-id/encrypt`." },
+		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "Mot de passe, s'il a été défini lors du chiffrement." },
+		{ name: "verifierKey", type: "string", required: false, description: "Clé de vérificateur facultative." },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Verified owner and decrypted private metadata.",
+			description: "Propriétaire vérifié et métadonnées privées déchiffrées.",
 			body: {
 				data: {
 					identifier: "613375a1eab2fe08527f81e2_zk_usr88421_93558",
@@ -75,9 +75,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Remarques
 
-- `metadata` contains the decrypted private fields only accessible to the verified face owner.
-- `difficulty` reports the verification difficulty level (`EASY`, `MEDIUM`, `HARD`).
-- Credits are charged monthly per active user rather than per individual decryption.
+- `metadata` contient les champs privés déchiffrés, accessibles uniquement au propriétaire vérifié du visage.
+- `difficulty` indique le niveau de difficulté de la vérification (`EASY`, `MEDIUM`, `HARD`).
+- Les crédits sont facturés mensuellement par utilisateur actif, et non à chaque déchiffrement.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -89,6 +89,6 @@ POST https://api.verifik.co/v2/human-id/decrypt
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `faceBase64`, `os`, `humanID`. Optional: `password`, `verifierKey`.
+- Corps requis : `faceBase64`, `os`, `humanID`. Facultatif : `password`, `verifierKey`.
 
 </details>

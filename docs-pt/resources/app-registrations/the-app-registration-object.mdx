@@ -1,167 +1,167 @@
 ---
 id: the-app-registration-object
-title: "The App Registration Object"
+title: "O objeto App Registration"
 sidebar_label: "O objeto Cadastro de aplicativo"
-description: "The App Registration object represents user registration processes within your Verifik projects"
+description: "O objeto App Registration representa os processos de registro de usuários nos seus projetos Verifik"
 slug: /resources/the-app-registration-object
 ---
 
-### Overview
+### Visão geral
 
-The App Registration object represents user registration processes within your Verifik projects. This object contains all the information needed to track and manage user registration requests and their associated validation processes.
+O objeto App Registration representa os processos de registro de usuários nos seus projetos Verifik. Ele contém todas as informações necessárias para acompanhar e gerenciar as solicitações de registro e os processos de validação associados.
 
-### Attributes
+### Atributos
 
 #### `client`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Sim
 
-The client associated with this registration.
+O cliente associado a este registro.
 
 #### `project`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Sim
 
-The project this registration belongs to.
+O projeto ao qual este registro pertence.
 
 #### `projectFlow`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Sim
 
-The specific flow configuration for this registration.
+A configuração de fluxo específica deste registro.
 
 #### `smartLink`
 **Tipo:** String  
 **Obrigatório:** Não
 
-Reference to a **OneTimeLink** (`link.verifik.co`) when the registration was created through that product. This is **not** the hosted SmartEnroll continuation URL. To resume an incomplete `/verify/{projectId}` session, call [Resend an App Registration Link](/verifik-pt/resources/app-registrations/resend-an-app-registration-link).
+Referência a um **OneTimeLink** (`link.verifik.co`) quando o registro foi criado por meio desse produto. Esta **não** é a URL de continuação do SmartEnroll hospedado. Para retomar uma sessão `/verify/{projectId}` incompleta, chame [Reenviar um link de registro de aplicativo](/verifik-pt/resources/app-registrations/resend-an-app-registration-link).
 
 #### `status`
 **Tipo:** String  
 **Obrigatório:** Sim
 
-The current status of the registration process. Can be:
-* `STARTED` - Registration request created but not yet processed
-* `ONGOING` - Registration is in progress
-* `COMPLETED` - Registration completed successfully
-* `COMPLETED_WITHOUT_KYC` - Registration completed without KYC verification
-* `FAILED` - Registration failed
-* `NEEDS_MANUAL_VERIFICATION` - Registration requires manual review
-* `EXPIRED` - Registration session has expired
+O status atual do processo de registro. Pode ser:
+* `STARTED` - Solicitação de registro criada, mas ainda não processada
+* `ONGOING` - O registro está em andamento
+* `COMPLETED` - Registro concluído com sucesso
+* `COMPLETED_WITHOUT_KYC` - Registro concluído sem verificação KYC
+* `FAILED` - Falha no registro
+* `NEEDS_MANUAL_VERIFICATION` - O registro exige revisão manual
+* `EXPIRED` - A sessão de registro expirou
 
 #### `email`
 **Tipo:** String  
 **Obrigatório:** Não
 
-The email address for the user to be registered. Either `email` or `phone` is required.
+O endereço de e-mail do usuário a ser registrado. É obrigatório informar `email` ou `phone`.
 
 #### `phone`
 **Tipo:** String  
 **Obrigatório:** Não
 
-The phone number for the user to be registered. Either `email` or `phone` is required.
+O número de telefone do usuário a ser registrado. É obrigatório informar `email` ou `phone`.
 
 #### `countryCode`
 **Tipo:** String  
 **Obrigatório:** Não
 
-The country code associated with the phone number. Required if `phone` is provided. Format: `+123`
+O código do país associado ao número de telefone. Obrigatório se `phone` for informado. Formato: `+123`
 
 #### `fullName`
 **Tipo:** String  
 **Obrigatório:** Não
 
-The full name of the person being registered. Can also use `firstName` and `lastName` instead.
+O nome completo da pessoa que está sendo registrada. Como alternativa, use `firstName` e `lastName`.
 
 #### `firstName`
 **Tipo:** String  
 **Obrigatório:** Não
 
-The first name of the person being registered.
+O primeiro nome da pessoa a ser registrada.
 
 #### `lastName`
 **Tipo:** String  
 **Obrigatório:** Não
 
-The last name of the person being registered.
+O sobrenome da pessoa a ser registrada.
 
 #### `language`
 **Tipo:** String  
 **Obrigatório:** Não
 
-Locale used for OTP and related emails for this registration (common values: `en`, `es`; other supported backend locales include `fr`, `br`, `ja`, and more). The hosted SmartEnroll SDK sets this from the enrollee’s active UI language. Editing a language tab in the project-flow email template editor only stores per-locale copy overrides—it does not change which language is sent. Default: `"en"`.
+Idioma usado no OTP e nos e-mails relacionados a este registro (valores comuns: `en`, `es`; o backend também aceita `fr`, `br`, `ja` e outros). O SDK do SmartEnroll hospedado define este valor com base no idioma ativo da interface da pessoa que se registra. Editar uma aba de idioma no editor de modelos de e-mail do fluxo de projeto apenas salva os textos personalizados daquele idioma; não altera o idioma enviado. Padrão: `"en"`.
 
 #### `currentStep`
 **Tipo:** String  
 **Obrigatório:** Sim
 
-The current step in the registration process.
+A etapa atual do processo de registro.
 
 #### `informationValidation`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Não
 
-Reference to the Information Validation object if basic information was collected.
+Referência ao objeto Information Validation, caso informações básicas tenham sido coletadas.
 
 #### `emailValidation`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Não
 
-Reference to the Email Validation object if email validation was performed.
+Referência ao objeto Email Validation, caso a validação de e-mail tenha sido realizada.
 
 #### `phoneValidation`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Não
 
-Reference to the Phone Validation object if phone validation was performed.
+Referência ao objeto Phone Validation, caso a validação de telefone tenha sido realizada.
 
 #### `biometricValidation`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Não
 
-Reference to the Biometric Validation object if biometric validation was performed.
+Referência ao objeto Biometric Validation, caso a validação biométrica tenha sido realizada.
 
 #### `documentValidation`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Não
 
-Reference to the Document Validation object if document validation was performed.
+Referência ao objeto Document Validation, caso a validação de documento tenha sido realizada.
 
 #### `person`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Não
 
-Reference to the Person object created during biometric validation.
+Referência ao objeto Person criado durante a validação biométrica.
 
 #### `assignedCollection`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Não
 
-Reference to the Collection assigned for storing biometric data.
+Referência à Collection atribuída para armazenar os dados biométricos.
 
 #### `zelfKey`
-**Type:** Object | null  
+**Tipo:** Object ou null  
 **Obrigatório:** Não
 
-Populated when unified **HumanID (`humanAuthn`)** is enabled on the `ProjectFlow`. Contains the generated HumanID credential metadata (`enabled`, `mode`, `outputFormat`, `storageProvider` `"ipfs" | "cloud" | "none"`, and proof URI / QR reference). Also included in the `onboarding_app_registration_completed` webhook payload.
+Preenchido quando o **HumanID (`humanAuthn`)** unificado está habilitado no `ProjectFlow`. Contém os metadados da credencial HumanID gerada (`enabled`, `mode`, `outputFormat`, `storageProvider` `"ipfs" | "cloud" | "none"` e a URI da prova ou referência do QR). Também é incluído no payload do webhook `onboarding_app_registration_completed`.
 
 #### `manualReviewLog`
-**Type:** Array of Object  
+**Tipo:** Array de Object  
 **Obrigatório:** Não
 
-Immutable audit trail of staff manual verification decisions and `adminOverride` status transitions (reviewer ID, previous status, new status, reason/note, and timestamp).
+Trilha de auditoria imutável das decisões de verificação manual da equipe e das transições de status `adminOverride` (ID do revisor, status anterior, novo status, motivo/observação e data e hora).
 
 #### `createdAt`
 **Tipo:** Date  
 **Obrigatório:** Sim
 
-Timestamp when the app registration was created.
+Data e hora de criação do registro de aplicativo.
 
 #### `updatedAt`
 **Tipo:** Date  
 **Obrigatório:** Sim
 
-Timestamp when the app registration was last updated.
+Data e hora da última atualização do registro de aplicativo.
 
 ### Objeto de exemplo
 

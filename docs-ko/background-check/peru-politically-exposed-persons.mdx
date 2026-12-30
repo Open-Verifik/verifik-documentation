@@ -1,8 +1,8 @@
 ---
 id: peru-politically-exposed-persons
-title: "Peru — Politically Exposed Persons (PEP / SBS 2660-2015 & 4349-2016)"
+title: "페루 — 정치적 주요 인물(PEP / SBS 2660-2015 및 4349-2016)"
 sidebar_label: "🇵🇪 페루 — 정치적 주요 인물 (PEP / SBS)"
-description: "Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP directories under SBS Resolution 2660-2015, SBS Resolution 4349-2016 (modified by Res. SBS 00199-2025 & 02868-2025), and PLAFT regulations."
+description: "SBS 결의 2660-2015, SBS 결의 4349-2016(Res. SBS 00199-2025 및 02868-2025로 개정) 및 PLAFT 규정에 따른 페루 공식 PEP 명부에서 페루 DNI 또는 CE 번호와 전체 이름을 조회합니다."
 hide_table_of_contents: true
 keywords:
   - v2/pe/politically-exposed-persons
@@ -19,14 +19,14 @@ slug: /background-check/peru-politically-exposed-persons
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Peru — Politically Exposed Persons (PEP / SBS PLAFT)
+# 페루 — 정치적 주요 인물(PEP / SBS PLAFT)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/pe/politically-exposed-persons"
-	title="Peru — Politically Exposed Persons (PEP / SBS 2660-2015 & 4349-2016)"
-	summary="Screen Peruvian DNI or CE numbers and full names against official Peruvian PEP directories under SBS Resolution 2660-2015, SBS Resolution 4349-2016 (modified by Res. SBS 00199-2025 & 02868-2025), and PLAFT regulations."
+	title="페루 — 정치적 주요 인물(PEP / SBS 2660-2015 및 4349-2016)"
+	summary="SBS 결의 2660-2015, SBS 결의 4349-2016(Res. SBS 00199-2025 및 02868-2025로 개정) 및 PLAFT 규정에 따른 페루 공식 PEP 명부에서 페루 DNI 또는 CE 번호와 전체 이름을 조회합니다."
 	headers={[
 		{
 			"name": "Accept",
@@ -46,27 +46,27 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Peruvian DNI (8 digits) or CE (9–12 alphanumeric characters). Required if fullName is omitted.",
+			"description": "페루 DNI(8자리) 또는 CE(영숫자 9~12자). fullName을 생략하면 필수입니다.",
 			"example": "06256217"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "DNI (default) or CE.",
+			"description": "DNI(기본값) 또는 CE.",
 			"example": "DNI"
 		},
 		{
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the individual to screen (e.g., DINA ERCILIA BOLUARTE ZEGARRA). Required if documentNumber is omitted."
+			"description": "조회할 개인의 전체 이름(예: DINA ERCILIA BOLUARTE ZEGARRA). documentNumber를 생략하면 필수입니다."
 		},
 		{
 			"name": "includeFormer",
 			"type": "boolean",
 			"required": false,
-			"description": "Include former PEPs (*ex-PEP*) within the 2-year post-cessation look-back window established by Res. SBS 4349-2016 / 02868-2025. Defaults to true. Set to false to return only currently active roles.",
+			"description": "Res. SBS 4349-2016 / 02868-2025에서 정한 퇴임 후 2년 소급 기간 내의 전직 PEP(*ex-PEP*)를 포함합니다. 기본값은 true입니다. 현재 재직 중인 직책만 반환하려면 false로 설정하세요.",
 			"default": "s",
 			"example": "true"
 		}
@@ -169,52 +169,52 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Screen Peruvian **DNI** (*Documento Nacional de Identidad*), **CE** (*Carné de Extranjería*), or **full names** against the consolidated Peruvian Politically Exposed Persons (PEP) directory for **PLAFT** (*Prevención del Lavado de Activos y del Financiamiento del Terrorismo*) compliance under:
+**PLAFT**(*Prevención del Lavado de Activos y del Financiamiento del Terrorismo*) 규정 준수를 위해 페루 **DNI**(*Documento Nacional de Identidad*), **CE**(*Carné de Extranjería*) 또는 **전체 이름**을 페루 통합 정치적 주요 인물(PEP) 명부에서 조회합니다. 근거 규정은 다음과 같습니다:
 
 - **Resolución SBS N° 2660-2015** (*Reglamento de Gestión de Riesgos de Lavado de Activos y del Financiamiento del Terrorismo*)
-- **Resolución SBS N° 4349-2016** (modified by **Resolución SBS N° 00199-2025** and **Resolución SBS N° 02868-2025**), including the **Anexo Numeral 2** classification categories (`a` through `m`) and the mandatory **2-year post-cessation look-back window** (*ex-PEP*).
+- **Resolución SBS N° 4349-2016**(**Resolución SBS N° 00199-2025** 및 **Resolución SBS N° 02868-2025**로 개정). **Anexo Numeral 2** 분류 범주(`a`~`m`)와 의무적인 **퇴임 후 2년 소급 기간**(*ex-PEP*)을 포함합니다.
 
 ---
 
-## SBS Anexo Numeral 2 Categories (`a` – `m`)
+## SBS Anexo Numeral 2 범주(`a` – `m`)
 
-Each matched record is automatically classified into the corresponding **SBS Resolution 4349-2016 / 02868-2025 Anexo Numeral 2** category:
+일치하는 각 기록은 **SBS 결의 4349-2016 / 02868-2025 Anexo Numeral 2**의 해당 범주로 자동 분류됩니다:
 
-| Category | Description (SBS Anexo Numeral 2) |
+| 범주 | 설명(SBS Anexo Numeral 2) |
 | :--- | :--- |
-| `a` | President of the Republic, Vice Presidents, Members of Congress (*Congresistas*), and Andean Parliamentarians |
-| `b` | Ministers, Vice Ministers, Secretaries General, and Executive Heads of National Public Entities |
-| `c` | Regional Governors, Deputy Governors, Regional Councilors, Mayors (*Alcaldes*), and Municipal Councilors (*Regidores*) |
-| `d` | Supreme and Superior Court Judges, Constitutional Tribunal Magistrates, JNJ, and Supreme/Superior Prosecutors |
-| `e` | Heads and Board Members of Constitutional Autonomous Bodies (BCRP, SBS, JNE, ONPE, RENIEC, Contraloría, Defensoría) |
-| `f` | General and Flag Officers of the Armed Forces (*Fuerzas Armadas*) and National Police of Peru (*PNP*) |
-| `g` | Ambassadors, Consuls, and Senior Diplomatic Representatives |
-| `h` | Board Members, General Managers, and Senior Executives of State-Owned Enterprises (FONAFE, Petroperú, Banco de la Nación) |
-| `i` | Founders, National Executive Committee (CEN) Members, and Legal Representatives of Political Parties |
-| `j` | Senior Officials of International Organizations operating in Peru |
-| `k` | Public Officials responsible for Public Administration, Budget, Finance, Logistics, Treasury, and State Procurement |
-| `l` | Close Associates, Collaborators, and Relatives up to the second degree of consanguinity / affinity |
-| `m` | Other Senior Public Officials and Directors required to file Sworn Declarations (*DDJJ / DJI*) |
+| `a` | 공화국 대통령, 부통령, 국회의원(*Congresistas*) 및 안데스 의회 의원 |
+| `b` | 장관, 차관, 사무총장 및 국가 공공기관의 최고 책임자 |
+| `c` | 지역 주지사, 부지사, 지역 의원, 시장(*Alcaldes*) 및 시의원(*Regidores*) |
+| `d` | 대법원 및 고등법원 판사, 헌법재판소 재판관, JNJ, 대검찰청/고등검찰청 검사 |
+| `e` | 헌법상 자율 기관(BCRP, SBS, JNE, ONPE, RENIEC, Contraloría, Defensoría)의 기관장 및 이사 |
+| `f` | 군(*Fuerzas Armadas*) 및 페루 국가경찰(*PNP*)의 장성급 장교 |
+| `g` | 대사, 영사 및 고위 외교 대표 |
+| `h` | 국영기업(FONAFE, Petroperú, Banco de la Nación)의 이사, 총괄 관리자 및 고위 임원 |
+| `i` | 정당의 창립자, 전국집행위원회(CEN) 위원 및 법적 대표자 |
+| `j` | 페루에서 활동하는 국제기구의 고위 관계자 |
+| `k` | 공공행정, 예산, 재무, 물류, 재정 출납, 국가 조달을 담당하는 공직자 |
+| `l` | 밀접한 관계자, 협력자 및 2촌 이내의 혈족 / 인척 |
+| `m` | 선서 신고서(*DDJJ / DJI*) 제출 의무가 있는 기타 고위 공직자 및 책임자 |
 
 ---
 
-## Sandbox Probes
+## 샌드박스 테스트
 
-Use these deterministic test identifiers in sandbox environments (`isSandbox` enabled):
+샌드박스 환경(`isSandbox` 활성화)에서 다음 결정론적 테스트 식별자를 사용하세요:
 
-| 문서 번호 | 유형 | Full Name | Expected Result |
+| 문서 번호 | 유형 | 전체 이름 | 예상 결과 |
 | :--- | :--- | :--- | :--- |
-| `06256217` | `DNI` | `DINA ERCILIA BOLUARTE ZEGARRA` | Active PEP (`isPep: true`, Categories `a`, `b`) |
-| `10000001` | `DNI` | `GUSTAVO LINO ADRIANZEN OLAYA` | Active PEP — President of the Council of Ministers (`isPep: true`, Category `b`) |
-| `10000002` | `DNI` | `EDUARDO SALHUANA CAVIDES` | Active PEP — Member of Congress (`isPep: true`, Category `a`) |
-| `10000003` | `DNI` | `RAFAEL BERNARDO LOPEZ ALIAGA CAZORLA` | Active PEP — Mayor of Lima (`isPep: true`, Category `c`) |
-| `10000004` | `DNI` | `JAVIER AREVALO VELA` | Active PEP — Supreme Court Magistrate (`isPep: true`, Category `d`) |
-| `10000005` | `DNI` | `JULIO EMILIO VELARDE FLORES` | Active PEP — Chairman of the Central Reserve Bank BCRP (`isPep: true`, Category `e`) |
-| `10000006` | `DNI` | `VICTOR JOSE ZANABRIA ANGULO` | Active PEP — General Commander of the PNP (`isPep: true`, Category `f`) |
-| `10000007` | `DNI` | `ALBERTO OTAROLA PENARANDA` | Former PEP (*ex-PEP* within 2-year SBS window: `isPep: true`, `isFormerPep: true` when `includeFormer=true`; `isPep: false` when `includeFormer=false`) |
-| `10000009` | `DNI` | `JUAN CARLOS QUISPE MAMANI` | Clean non-PEP record (`isPep: false`, `totalMatches: 0`) |
-| `001234567` | `CE` | `MARIA FERNANDA GOMEZ PEREZ` | Clean non-PEP Foreign Resident (`isPep: false`, `totalMatches: 0`) |
-| `90040401` | `DNI` | — | Returns `404 NotFound` |
+| `06256217` | `DNI` | `DINA ERCILIA BOLUARTE ZEGARRA` | 현직 PEP(`isPep: true`, 범주 `a`, `b`) |
+| `10000001` | `DNI` | `GUSTAVO LINO ADRIANZEN OLAYA` | 현직 PEP — 국무총리(`isPep: true`, 범주 `b`) |
+| `10000002` | `DNI` | `EDUARDO SALHUANA CAVIDES` | 현직 PEP — 국회의원(`isPep: true`, 범주 `a`) |
+| `10000003` | `DNI` | `RAFAEL BERNARDO LOPEZ ALIAGA CAZORLA` | 현직 PEP — 리마 시장(`isPep: true`, 범주 `c`) |
+| `10000004` | `DNI` | `JAVIER AREVALO VELA` | 현직 PEP — 대법관(`isPep: true`, 범주 `d`) |
+| `10000005` | `DNI` | `JULIO EMILIO VELARDE FLORES` | 현직 PEP — 중앙준비은행 BCRP 총재(`isPep: true`, 범주 `e`) |
+| `10000006` | `DNI` | `VICTOR JOSE ZANABRIA ANGULO` | 현직 PEP — PNP 총사령관(`isPep: true`, 범주 `f`) |
+| `10000007` | `DNI` | `ALBERTO OTAROLA PENARANDA` | 전직 PEP(SBS 2년 기간 내의 *ex-PEP*: `includeFormer=true`이면 `isPep: true`, `isFormerPep: true`, `includeFormer=false`이면 `isPep: false`) |
+| `10000009` | `DNI` | `JUAN CARLOS QUISPE MAMANI` | PEP가 아닌 정상 기록(`isPep: false`, `totalMatches: 0`) |
+| `001234567` | `CE` | `MARIA FERNANDA GOMEZ PEREZ` | PEP가 아닌 외국인 거주자(`isPep: false`, `totalMatches: 0`) |
+| `90040401` | `DNI` | — | `404 NotFound` 반환 |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -225,6 +225,6 @@ Use these deterministic test identifiers in sandbox environments (`isSandbox` en
 GET https://api.verifik.co/v2/pe/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- 쿼리 매개변수: `documentNumber`, `documentType`, `fullName`, `includeFormer`
 
 </details>

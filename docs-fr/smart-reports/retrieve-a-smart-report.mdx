@@ -145,7 +145,7 @@ Ce point de terminaison sert également de cible de polling (`pollUrl`) renvoyé
 - **Polling vs Webhooks** : Pour les exécutions asynchrones, vous pouvez soit interroger `GET /v2/smart-reports/{id}` jusqu'à ce que `data.status` se stabilise (`"generated"`, `"sent"` ou `"failed"`), soit vous abonner aux événements webhook (`smart_batch_report_generated`, `smart_batch_report_generation_failed`, `smart_batch_report_sent`, `smart_batch_report_delivery_failed`). Consultez [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks).
 - **Équivalent MCP** : Les agents IA peuvent récupérer un enregistrement de rapport à l'aide de l'outil MCP `smart_report_get`. Consultez [MCP et Agents IA](/verifik-fr/smart-reports/mcp-and-ai-agents).
 
-### Notes
+### Remarques
 
 - Les rapports manquants ou appartenant à un autre client renvoient `200 OK` avec `{ "data": null }` plutôt que `404`.
 - `downloadUrl` et `htmlUrl` sont des chemins API relatifs pouvant être ajoutés à `https://api.verifik.co` (ou `https://ai.verifik.co`).
@@ -168,6 +168,6 @@ Ce point de terminaison sert également de cible de polling (`pollUrl`) renvoyé
 GET https://api.verifik.co/v2/smart-reports/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

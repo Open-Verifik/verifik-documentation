@@ -13,10 +13,10 @@ slug: /access/sdks
 
 | 패키지 | 런타임 및 피어 요구 사항 | 주요 기능 | 가이드 |
 | --- | --- | --- | --- |
-| [`@verifik/access`](/verifik-ko/access/sdks/core) | 브라우저, Node.js `>= 18`, Edge (런타임 의존성 `0`개) | `VerifikAccessClient`, OIDC + PKCE (`S256`), 오프라인 ES256 JWKS, 패스키 + `conditionalGet`, 5가지 수단 Step-Up + `launchStepUp`, 세션, TOTP MFA, `validateOrigin` | [Core SDK →](/verifik-ko/access/sdks/core) |
+| [`@verifik/access`](/verifik-ko/access/sdks/core) | 브라우저, Node.js `>= 18`, Edge (런타임 의존성 `0`개) | `VerifikAccessClient`, OIDC + PKCE (`S256`), 오프라인 ES256 JWKS, 패스키 + `conditionalGet`, 5가지 수단 Step-Up + `launchStepUp`, 세션, TOTP MFA, `validateOrigin` | [코어 SDK →](/verifik-ko/access/sdks/core) |
 | [`@verifik/access-react`](/verifik-ko/access/sdks/react) | React `>= 18.0.0` (18 / 19) | `VerifikAccessProvider`, `useVerifikAuth()`, `useStepUp()`, `usePasskeys()`, `useSessions()`, `SignInButton`, `StepUpGuard` | [React SDK →](/verifik-ko/access/sdks/react) |
-| [`@verifik/access-nextjs`](/verifik-ko/access/sdks/nextjs) | Next.js `>= 14.0.0` App Router & Edge | BFF `createVerifikAuthHandlers`, Edge `createVerifikMiddleware`, `getServerSession`, `requireStepUp`, `__Host-` AES-GCM 봉인 쿠키, CSRF 검증 | [Next.js SDK →](/verifik-ko/access/sdks/nextjs) |
-| [`@verifik/access-angular`](/verifik-ko/access/sdks/angular) | Angular `>= 17.0.0` Standalone & Signals | `provideVerifikAccess`, `VERIFIK_ACCESS_CONFIG`, 시그널 기반 `VerifikAccessService`, `verifikAuthGuard`, `verifikStepUpGuard`, `verifikAuthInterceptor` | [Angular SDK →](/verifik-ko/access/sdks/angular) |
+| [`@verifik/access-nextjs`](/verifik-ko/access/sdks/nextjs) | Next.js `>= 14.0.0` App Router 및 Edge | BFF `createVerifikAuthHandlers`, Edge `createVerifikMiddleware`, `getServerSession`, `requireStepUp`, `__Host-` AES-GCM 봉인 쿠키, CSRF 검증 | [Next.js SDK →](/verifik-ko/access/sdks/nextjs) |
+| [`@verifik/access-angular`](/verifik-ko/access/sdks/angular) | Angular `>= 17.0.0` Standalone 및 Signals | `provideVerifikAccess`, `VERIFIK_ACCESS_CONFIG`, 시그널 기반 `VerifikAccessService`, `verifikAuthGuard`, `verifikStepUpGuard`, `verifikAuthInterceptor` | [Angular SDK →](/verifik-ko/access/sdks/angular) |
 
 ---
 
@@ -31,7 +31,7 @@ slug: /access/sdks
 
 ## 설치 빠른 시작
 
-### Core TypeScript / JavaScript (`@verifik/access`)
+### 코어 TypeScript / JavaScript(`@verifik/access`)
 
 ```bash
 npm install @verifik/access
@@ -43,7 +43,7 @@ npm install @verifik/access
 npm install @verifik/access @verifik/access-react
 ```
 
-### Next.js App Router & Edge (`@verifik/access-nextjs`)
+### Next.js App Router 및 Edge(`@verifik/access-nextjs`)
 
 ```bash
 npm install @verifik/access @verifik/access-nextjs

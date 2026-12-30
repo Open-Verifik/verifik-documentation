@@ -119,7 +119,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 此服务根据车牌（**`plate`**）返回在厄瓜多尔登记的车辆信息：品牌、型号、年份、类型、VIN、发动机号、检验元数据，以及在可用时返回的技术规格字段。
 
-### Notes
+### 备注
 
 - 当无匹配技术数据时，`technicalSheet` 可能为 `null` 或部分填充。
 - 根据可用性，`revision` 可能为 `null` 或部分填充。
@@ -133,6 +133,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v3/ec/vehiculo/placa
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`
 
 </details>

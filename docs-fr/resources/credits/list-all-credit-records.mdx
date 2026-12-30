@@ -1,22 +1,22 @@
 ---
 id: list-all-credit-records
-title: "List All Credit Records"
+title: "Lister tous les enregistrements de crédits"
 sidebar_label: "Lister tous les mouvements de crédit"
-description: "Retrieve a list of all credit records with optional filtering and pagination"
+description: "Récupérer la liste de tous les enregistrements de crédits, avec filtrage et pagination facultatifs"
 hide_table_of_contents: true
 slug: /resources/list-all-credit-records
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Credit Records
+# Lister tous les enregistrements de crédits
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/credits"
-	title="List All Credit Records"
-	summary="Retrieve a list of Credit records in Verifik's system. This endpoint returns an array of credit objects, each containing detailed information about credit transactions, balances, and associated client accounts."
+	title="Lister tous les enregistrements de crédits"
+	summary="Récupérez la liste des enregistrements de crédits du système Verifik. Cet endpoint renvoie un tableau d'objets de crédit, chacun contenant des informations détaillées sur les transactions, les soldes et les comptes clients associés."
 	headers={[
 		{
 			"name": "Accept",
@@ -36,21 +36,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "Number",
 			"required": false,
-			"description": "Specifies the page number for pagination, starting from 1.",
+			"description": "Indique le numéro de page pour la pagination, à partir de 1.",
 			"example": "1"
 		},
 		{
 			"name": "perPage",
 			"type": "Number",
 			"required": false,
-			"description": "Defines the number of items per page for pagination.",
+			"description": "Définit le nombre d'éléments par page pour la pagination.",
 			"example": "20"
 		},
 		{
 			"name": "populates[]",
 			"type": "String",
 			"required": false,
-			"description": "Populates the specified field, transforming identifier references into full objects. Available options: client, superAdmin",
+			"description": "Développe le champ indiqué en remplaçant les références par les objets complets. Options disponibles : client, superAdmin",
 			"enum": [
 				"client",
 				"superAdmin"
@@ -60,7 +60,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherestatus",
 			"type": "String",
 			"required": false,
-			"description": "Where condition to filter by status. Options: approved, pending, failed, postPaid",
+			"description": "Condition where pour filtrer par statut. Options : approved, pending, failed, postPaid",
 			"enum": [
 				"approved",
 				"pending",
@@ -72,7 +72,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherecategory",
 			"type": "String",
 			"required": false,
-			"description": "Where condition to filter by category. Options: purchase, usage",
+			"description": "Condition where pour filtrer par catégorie. Options : purchase, usage",
 			"enum": [
 				"purchase",
 				"usage"
@@ -137,6 +137,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/credits
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`
+- Paramètres de requête : `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`
 
 </details>

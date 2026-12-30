@@ -140,7 +140,7 @@ La consultation de **licence CPIQ** lit le Consejo Profesional de Ingeniería Qu
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `fullName` n'est pas une clé de recherche sur cette route. Le nom seul répond 409.
 - Envoyez `documentNumber` ou `licenseNumber`.
@@ -156,7 +156,7 @@ La consultation de **licence CPIQ** lit le Consejo Profesional de Ingeniería Qu
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "79876543"` | 200 avec licence et champs de sanction. |
-| Valeur obligatoire absente | `fullName: "LUIS GOMEZ"` only | 409 parce qu'un nom seul n'est pas accepté. |
+| Valeur obligatoire absente | `fullName: "LUIS GOMEZ"` uniquement | 409 parce qu'un nom seul n'est pas accepté. |
 | Valeur inconnue | `documentNumber: "000000000"` | 404 NotFound si le CPIQ n'a pas de ligne. |
 
 401 lorsque le jeton Bearer est absent ou refusé.
@@ -170,6 +170,6 @@ La consultation de **licence CPIQ** lit le Consejo Profesional de Ingeniería Qu
 GET https://api.verifik.co/v2/co/cpiq
 ```
 
-- Query params: `documentNumber`, `licenseNumber`
+- Paramètres de requête : `documentNumber`, `licenseNumber`
 
 </details>

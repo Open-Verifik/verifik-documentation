@@ -1,64 +1,64 @@
 ---
 id: projects
-title: "Projects"
+title: "프로젝트"
 sidebar_label: "프로젝트"
-description: "Projects are the foundation of your Verifik system - they contain all the essential information about your company"
+description: "프로젝트는 Verifik 시스템의 기반이며, 회사에 대한 모든 필수 정보를 담고 있습니다"
 slug: /resources/projects/projects
 ---
 
-### Overview
+### 개요
 
-Projects are the foundation of your Verifik system - they contain all the essential information about your company or organization that will be used across all your verification services. Think of them as your company profile that ensures your brand is represented correctly and legally when using Verifik's services.
+프로젝트는 Verifik 시스템의 기반이며, 모든 검증 서비스에서 사용될 회사 또는 조직의 필수 정보를 모두 담고 있습니다. Verifik 서비스를 이용할 때 브랜드가 정확하고 적법하게 표시되도록 보장하는 회사 프로필이라고 생각하면 됩니다.
 
-### How Projects Work
+### 프로젝트 작동 방식
 
-Every Project serves as a container for your company's identity, branding, and legal information. When users go through verification processes, Verifik uses your Project settings to display your brand, send communications, and ensure compliance with legal requirements.
+모든 프로젝트는 회사의 정체성, 브랜딩, 법적 정보를 담는 컨테이너 역할을 합니다. 사용자가 검증 절차를 진행할 때 Verifik은 프로젝트 설정을 사용하여 브랜드를 표시하고, 안내를 발송하고, 법적 요건을 준수하도록 합니다.
 
-### What Projects Store
+### 프로젝트에 저장되는 항목
 
-Projects are comprehensive company profiles that define every aspect of how your brand appears to users:
+프로젝트는 사용자에게 브랜드가 표시되는 방식의 모든 측면을 정의하는 종합 회사 프로필입니다:
 
-#### Company Identity
-* Your company name and contact information
-* Legal addresses and business details
-* Contact email for support and communications
-* Privacy policy and terms of service links
+#### 회사 정보
+* 회사 이름 및 연락처 정보
+* 법적 주소 및 사업자 정보
+* 지원 및 안내용 연락처 이메일
+* 개인정보 처리방침 및 서비스 약관 링크
 
-#### Branding & Design
-* Company logo and visual identity
-* Color schemes for buttons, text, and backgrounds
-* Custom images and positioning
-* Overall look and feel of your verification interface
+#### 브랜딩 및 디자인
+* 회사 로고 및 시각적 아이덴티티
+* 버튼, 텍스트, 배경의 색상 구성
+* 맞춤 이미지 및 배치
+* 검증 인터페이스의 전반적인 디자인과 느낌
 
-#### Legal & Compliance
-* Privacy policy requirements
-* Terms and conditions links
-* Data protection officer information
-* Regulatory compliance settings
+#### 법률 및 규정 준수
+* 개인정보 처리방침 요구 사항
+* 이용 약관 링크
+* 개인정보 보호 책임자 정보
+* 규정 준수 설정
 
-### API Endpoints
+### API 엔드포인트
 
-#### Create a Project
+#### 프로젝트 생성
 ```
 POST https://api.verifik.co/v2/projects
 ```
 
-#### List All Projects
+#### 모든 프로젝트 목록 조회
 ```
 GET https://api.verifik.co/v2/projects
 ```
 
-#### Retrieve a Project
+#### 프로젝트 조회
 ```
 GET https://api.verifik.co/v2/projects/{projectId}
 ```
 
-#### Update a Project
+#### 프로젝트 업데이트
 ```
 PUT https://api.verifik.co/v2/projects/{projectId}
 ```
 
-### Project Object Structure
+### 프로젝트 객체 구조
 
 ```json
 {
@@ -81,9 +81,9 @@ PUT https://api.verifik.co/v2/projects/{projectId}
 }
 ```
 
-### Use Cases
+### 사용 사례
 
-- **Brand Consistency**: Ensure your brand appears correctly across all verification flows
-- **Legal Compliance**: Meet regulatory requirements for data protection
-- **User Experience**: Provide a seamless, branded experience for your users
-- **Multi-tenant Support**: Manage multiple projects for different business units
+- **브랜드 일관성**: 모든 검증 플로우에서 브랜드가 올바르게 표시되도록 합니다
+- **법규 준수**: 데이터 보호에 대한 규제 요건을 충족합니다
+- **사용자 경험**: 브랜드가 적용된 매끄러운 경험을 사용자에게 제공합니다
+- **멀티 테넌트 지원**: 여러 사업부의 다양한 프로젝트를 관리합니다

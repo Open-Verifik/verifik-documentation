@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-decrypt
-title: "Decrypt HumanID"
+title: "HumanID の復号"
 sidebar_label: "HumanID の復号"
-description: "Verify a HumanID by comparing it against a new facial image"
+description: "新しい顔画像と比較して HumanID を検証します"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/decrypt
@@ -12,28 +12,28 @@ slug: /biometrics/humanID-decrypt
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Decrypt HumanID
+# HumanID の復号
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/decrypt"
-	title="Decrypt HumanID (Verify Owner)"
-	summary="Verify a Zero-Knowledge HumanID proof against a fresh live facial capture and decrypt its private metadata — without ever storing or exposing raw biometric templates."
+	title="HumanID の復号（所有者の確認）"
+	summary="生の生体テンプレートを保存も公開もせずに、ゼロ知識の HumanID 証明を新しいライブの顔キャプチャと照合し、非公開メタデータを復号します。"
 	badges={[
-		{ label: "Zero-Knowledge Biometric Verification", tone: "success" },
-		{ label: "Monthly Active User Billing", tone: "info" },
+		{ label: "ゼロ知識の生体検証", tone: "success" },
+		{ label: "月間アクティブユーザー課金", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "`humanAuthn:execute` 権限を持つ Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image of the HumanID owner." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "humanID", type: "string", required: true, example: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4Lk...", description: "Encrypted HumanID token returned by `POST /v2/human-id/encrypt`." },
-		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "Password if one was set at encrypt time." },
-		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key." },
+		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "HumanID 所有者の Base64 エンコードされた顔画像。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "撮影時の OS（`DESKTOP`、`ANDROID`、`IOS`）。" },
+		{ name: "humanID", type: "string", required: true, example: "A39T6XGv2ld+/lwCeB11tcXKFUE2+4Lk...", description: "`POST /v2/human-id/encrypt` が返した暗号化済みの HumanID トークン。" },
+		{ name: "password", type: "string", required: false, example: "StrongPass#2026", description: "暗号化時にパスワードを設定した場合は、そのパスワード。" },
+		{ name: "verifierKey", type: "string", required: false, description: "検証者キー（任意）。" },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Verified owner and decrypted private metadata.",
+			description: "検証済みの所有者と、復号された非公開メタデータ。",
 			body: {
 				data: {
 					identifier: "613375a1eab2fe08527f81e2_zk_usr88421_93558",
@@ -75,9 +75,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- `metadata` contains the decrypted private fields only accessible to the verified face owner.
-- `difficulty` reports the verification difficulty level (`EASY`, `MEDIUM`, `HARD`).
-- Credits are charged monthly per active user rather than per individual decryption.
+- `metadata` には、検証済みの顔の所有者のみがアクセスできる、復号された非公開フィールドが含まれます。
+- `difficulty` は検証の難易度（`EASY`、`MEDIUM`、`HARD`）を示します。
+- クレジットは個々の復号ごとではなく、アクティブユーザー単位で毎月課金されます。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -88,7 +88,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/human-id/decrypt
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `faceBase64`, `os`, `humanID`. Optional: `password`, `verifierKey`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `faceBase64`、`os`、`humanID`。任意: `password`、`verifierKey`。
 
 </details>

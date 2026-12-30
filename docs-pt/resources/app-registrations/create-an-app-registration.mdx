@@ -1,8 +1,8 @@
 ---
 id: create-an-app-registration
-title: "Create an App Registration"
+title: "Criar um registro de aplicativo"
 sidebar_label: "Criar um cadastro de aplicativo"
-description: "Create a new app registration for user authentication and validation"
+description: "Crie um novo registro de aplicativo para autenticação e validação de usuários"
 hide_table_of_contents: true
 keywords:
   - v2/app-registrations
@@ -22,18 +22,18 @@ slug: /resources/app-registrations/create-an-app-registration
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Registration
+# Criar um registro de aplicativo
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations"
-	title="Create an App Registration (SmartEnroll)"
-	summary="Create an App Registration instance that initiates user onboarding, KYC validation, and authentication for a specific Project and Project Flow. Returns a 120-minute scoped JWT token to link document, email, phone, and biometric validations."
+	title="Criar um registro de aplicativo (SmartEnroll)"
+	summary="Crie uma instância de registro de aplicativo que inicia o onboarding do usuário, a validação KYC e a autenticação para um projeto e fluxo de projeto específicos. Retorna um token JWT de escopo limitado, válido por 120 minutos, para vincular as validações de documento, e-mail, telefone e biometria."
 	badges={[
-		{ label: "Hosted SmartEnroll Entry Point", tone: "info" },
-		{ label: "Session token TTL: 120 minutes", tone: "warning" },
-		{ label: "Zero duplicate session creation", tone: "success" },
+		{ label: "Ponto de entrada do SmartEnroll hospedado", tone: "info" },
+		{ label: "TTL do token de sessão: 120 minutos", tone: "warning" },
+		{ label: "Nenhuma criação de sessão duplicada", tone: "success" },
 	]}
 	headers={[
 		{
@@ -55,21 +55,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: true,
 			example: "507f1f77bcf86cd799439011",
-			description: "The unique ID of the project associated with this registration.",
+			description: "O ID único do projeto associado a este registro.",
 		},
 		{
 			name: "projectFlow",
 			type: "string",
 			required: true,
 			example: "507f1f77bcf86cd799439015",
-			description: "The unique ID of the project flow that defines the registration and validation process.",
+			description: "O ID único do fluxo de projeto que define o processo de registro e validação.",
 		},
 		{
 			name: "email",
 			type: "string",
 			required: "conditional",
 			example: "user@example.com",
-			description: "The email address for the user to be registered. Either `email` or `phone` is required.",
+			description: "O endereço de e-mail do usuário a ser registrado. É obrigatório informar `email` ou `phone`.",
 		},
 		{
 			name: "phone",
@@ -84,26 +84,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: "conditional",
 			example: "+1",
-			description: "The country code associated with the phone number. Required if `phone` is provided. Format: `+123` (1–3 digits).",
+			description: "O código do país associado ao número de telefone. Obrigatório se `phone` for informado. Formato: `+123` (1 a 3 dígitos).",
 		},
 		{
 			name: "fullName",
 			type: "string",
 			required: false,
 			example: "John Doe",
-			description: "The full name of the person being registered.",
+			description: "O nome completo da pessoa a ser registrada.",
 		},
 		{
 			name: "firstName",
 			type: "string",
 			required: false,
-			description: "The first name of the person being registered.",
+			description: "O primeiro nome da pessoa a ser registrada.",
 		},
 		{
 			name: "lastName",
 			type: "string",
 			required: false,
-			description: "The last name of the person being registered.",
+			description: "O sobrenome da pessoa a ser registrada.",
 		},
 		{
 			name: "language",
@@ -116,7 +116,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 				"Locale for OTP and related emails during registration (for example `en`, `es`). The hosted SmartEnroll SDK sends the enrollee's active UI language. This is **not** controlled by which language tab you last edited in the project-flow email template editor.",
 		},
 	]}
-	paramFootnote="Provide at least `email` or `phone` (with `countryCode`). To resume an incomplete enrollment after creation, call `POST /v2/app-registrations/{id}/resend-link` instead of calling this endpoint again."
+	paramFootnote="Informe pelo menos `email` ou `phone` (com `countryCode`). Para retomar um cadastro incompleto após a criação, chame `POST /v2/app-registrations/{id}/resend-link` em vez de chamar este endpoint novamente."
 	sampleBody={{
 		project: "507f1f77bcf86cd799439011",
 		projectFlow: "507f1f77bcf86cd799439015",
@@ -131,7 +131,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "App Registration created with initial STARTED status and 120-minute registration token.",
+			description: "Registro de aplicativo criado com status inicial STARTED e token de registro válido por 120 minutos.",
 			body: {
 				data: {
 					appRegistration: {
@@ -162,7 +162,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-contact",
 			label: "409 Missing Contact",
-			description: "Neither email nor phone was provided.",
+			description: "Nem e-mail nem telefone foi informado.",
 			body: {
 				message: "Needs an email or a phone at least",
 				code: "MissingParameter",
@@ -173,7 +173,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-email",
 			label: "409 Email Domain",
-			description: "Email domain blocked by project flow policy.",
+			description: "Domínio de e-mail bloqueado pela política do fluxo de projeto.",
 			body: {
 				message: "email domain not allowed",
 				code: "PreconditionFailed",
@@ -184,7 +184,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-countrycode",
 			label: "409 Country Code",
-			description: "Phone provided without required countryCode.",
+			description: "Telefone informado sem o countryCode obrigatório.",
 			body: {
 				message: "missing countryCode",
 				code: "MissingParameter",
@@ -193,27 +193,27 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"Use the returned data.token (120-minute TTL) for subsequent document, email, phone, and biometric validation requests.",
-		"Never call POST /v2/app-registrations again with the same email or phone to refresh a session — call POST /v2/app-registrations/{id}/resend-link instead.",
+		"Use o data.token retornado (TTL de 120 minutos) nas requisições seguintes de validação de documento, e-mail, telefone e biometria.",
+		"Nunca chame POST /v2/app-registrations novamente com o mesmo e-mail ou telefone para renovar uma sessão — chame POST /v2/app-registrations/{id}/resend-link.",
 	]}
 />
 
-:::warning Session Token & Resuming Enrollments
-When creating an App Registration, a `token` is returned in the request. You must use this token to create [document validations](/verifik-pt/resources/app-registrations/create-an-app-registration-document-validation), [email validations](/verifik-pt/resources/app-registrations/create-an-app-registration-email-validation), [phone validations](/verifik-pt/resources/app-registrations/create-an-app-registration-phone-validation) and [biometric validations](/verifik-pt/resources/app-registrations/create-an-app-registration-biometric-validation) **for App Registrations**. This ensures the validations are related to the app registrant.
+:::warning Token de sessão e retomada de cadastros
+Ao criar um registro de aplicativo, um `token` é retornado. Você deve usar esse token para criar [validações de documento](/verifik-pt/resources/app-registrations/create-an-app-registration-document-validation), [validações de e-mail](/verifik-pt/resources/app-registrations/create-an-app-registration-email-validation), [validações de telefone](/verifik-pt/resources/app-registrations/create-an-app-registration-phone-validation) e [validações biométricas](/verifik-pt/resources/app-registrations/create-an-app-registration-biometric-validation) **para registros de aplicativo**. Isso garante que as validações estejam vinculadas à pessoa registrada.
 
-The create token is valid for **120 minutes**. Do **not** call this endpoint again with the same `email` or `phone` to "refresh" the session — that returns `409:email_is_registered_already` or `409:phone_is_registered_already`. To resume an incomplete hosted enrollment, call [Resend an App Registration Link](/verifik-pt/resources/app-registrations/resend-an-app-registration-link) and redirect the user to `data.link`. Product guide: [Resume an Incomplete Enrollment](/verifik-pt/smartenroll/resume).
+O token de criação é válido por **120 minutos**. **Não** chame este endpoint novamente com o mesmo `email` ou `phone` para “renovar” a sessão — isso retorna `409:email_is_registered_already` ou `409:phone_is_registered_already`. Para retomar um cadastro hospedado incompleto, chame [Reenviar um link de registro de aplicativo](/verifik-pt/resources/app-registrations/resend-an-app-registration-link) e redirecione o usuário para `data.link`. Guia do produto: [Retomar um cadastro incompleto](/verifik-pt/smartenroll/resume).
 :::
 
 ## Notas
 
-- **Token Generation**: A JWT token is returned in the response that must be used for subsequent validation requests (email, phone, document, biometric).
-- **Contact Information**: Either `email` or `phone` (with `countryCode`) must be provided. Both can be provided.
-- **Name Fields**: You can use either `fullName` or `firstName`/`lastName` combination.
-- **Phone Format**: Phone numbers should contain only digits (no spaces, dashes, or other characters).
-- **Country Code**: Must be in format `+XXX` where X are digits (1–3 digits maximum).
-- **Status**: New app registrations start with status `STARTED`.
-- **Language**: Defaults to `"en"` if not provided.
-- **Resume an incomplete session**: Use [Resend an App Registration Link](/verifik-pt/resources/app-registrations/resend-an-app-registration-link). Do not recreate the registration with the same contact details.
+- **Geração de token**: a resposta retorna um token JWT que deve ser usado nas requisições de validação seguintes (e-mail, telefone, documento, biometria).
+- **Informações de contato**: é obrigatório informar `email` ou `phone` (com `countryCode`). Ambos podem ser informados.
+- **Campos de nome**: você pode usar `fullName` ou a combinação `firstName`/`lastName`.
+- **Formato do telefone**: os números de telefone devem conter apenas dígitos (sem espaços, hífens ou outros caracteres).
+- **Código do país**: deve estar no formato `+XXX`, em que X são dígitos (de 1 a 3 dígitos no máximo).
+- **Status**: novos registros de aplicativo começam com o status `STARTED`.
+- **Idioma**: o padrão é `"en"` se não informado.
+- **Retomar uma sessão incompleta**: use [Reenviar um link de registro de aplicativo](/verifik-pt/resources/app-registrations/resend-an-app-registration-link). Não recrie o registro com os mesmos dados de contato.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -225,7 +225,7 @@ POST https://api.verifik.co/v2/app-registrations
 ```
 
 - Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required params: `project`, `projectFlow`, plus at least `email` or `phone` (with `countryCode`).
-- Optional params: `fullName`, `firstName`, `lastName`, `language` (default `"en"`).
+- Parâmetros obrigatórios: `project`, `projectFlow` e pelo menos `email` ou `phone` (com `countryCode`).
+- Parâmetros opcionais: `fullName`, `firstName`, `lastName`, `language` (padrão `"en"`).
 
 </details>

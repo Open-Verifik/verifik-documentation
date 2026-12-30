@@ -169,7 +169,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `phone: "3001234567"`, `countryCode: "+57"` | 短信 OTP 发出时为 200。 |
-| 缺少必填值 | Omit `phone` | 409 MissingParameter。 |
+| 缺少必填值 | 省略 `phone` | 409 MissingParameter。 |
 | 未知的值 | `countryCode: "57"` | countryCode 不以 + 开头时为 409。 |
 
 缺少 Bearer 令牌或令牌被拒绝时返回 401。
@@ -183,6 +183,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/communication/sms
 ```
 
-- Body params: `phone`, `countryCode`, `title`, `language`
+- 请求体参数：`phone`、`countryCode`、`title`、`language`
 
 </details>

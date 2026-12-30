@@ -1,22 +1,22 @@
 ---
 id: list-all-credit-records
-title: "List All Credit Records"
+title: "列出所有额度记录"
 sidebar_label: "列出所有积分记录"
-description: "Retrieve a list of all credit records with optional filtering and pagination"
+description: "获取所有额度记录的列表，可选择筛选和分页"
 hide_table_of_contents: true
 slug: /resources/list-all-credit-records
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Credit Records
+# 列出所有额度记录
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/credits"
-	title="List All Credit Records"
-	summary="Retrieve a list of Credit records in Verifik's system. This endpoint returns an array of credit objects, each containing detailed information about credit transactions, balances, and associated client accounts."
+	title="列出所有额度记录"
+	summary="获取 Verifik 系统中的额度记录列表。此接口返回额度对象数组，每个对象都包含额度交易、余额及关联客户端账户的详细信息。"
 	headers={[
 		{
 			"name": "Accept",
@@ -36,21 +36,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "Number",
 			"required": false,
-			"description": "Specifies the page number for pagination, starting from 1.",
+			"description": "指定分页的页码，从 1 开始。",
 			"example": "1"
 		},
 		{
 			"name": "perPage",
 			"type": "Number",
 			"required": false,
-			"description": "Defines the number of items per page for pagination.",
+			"description": "定义分页时每页的条目数。",
 			"example": "20"
 		},
 		{
 			"name": "populates[]",
 			"type": "String",
 			"required": false,
-			"description": "Populates the specified field, transforming identifier references into full objects. Available options: client, superAdmin",
+			"description": "展开指定字段，将标识符引用转换为完整对象。可用选项：client、superAdmin",
 			"enum": [
 				"client",
 				"superAdmin"
@@ -60,7 +60,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherestatus",
 			"type": "String",
 			"required": false,
-			"description": "Where condition to filter by status. Options: approved, pending, failed, postPaid",
+			"description": "按状态筛选的 where 条件。选项：approved、pending、failed、postPaid",
 			"enum": [
 				"approved",
 				"pending",
@@ -72,7 +72,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherecategory",
 			"type": "String",
 			"required": false,
-			"description": "Where condition to filter by category. Options: purchase, usage",
+			"description": "按类别筛选的 where 条件。选项：purchase、usage",
 			"enum": [
 				"purchase",
 				"usage"
@@ -137,6 +137,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/credits
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`
+- 查询参数：`page`、`perPage`、`populates[]`、`wherestatus`、`wherecategory`
 
 </details>

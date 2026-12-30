@@ -1,8 +1,8 @@
 ---
 id: list-all-persons
-title: "List All Persons"
+title: "Listar todas as pessoas"
 sidebar_label: "Listar todas as pessoas"
-description: "Retrieve a list of all persons in the facial recognition system"
+description: "Obtenha uma lista de todas as pessoas no sistema de reconhecimento facial"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
@@ -12,28 +12,28 @@ slug: /resources/list-all-persons
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Persons
+# Listar todas as pessoas
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons"
-	title="List All Persons"
-	summary="Returns enrolled persons stored for your client with pagination, collection/status filters, and optional relationship population."
+	title="Listar todas as pessoas"
+	summary="Retorna as pessoas cadastradas armazenadas para o seu cliente, com paginação, filtros de coleção/status e relacionamentos populados opcionalmente."
 	badges={[
 		{ label: "Consulta gratuita (0 créditos)", tone: "success" },
-		{ label: "Paginated (max 100/page)", tone: "info" },
+		{ label: "Paginado (máx. 100/página)", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Formato da requisição." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	queryParams={[
-		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Page number." },
-		{ name: "limit", type: "number", required: false, default: 10, example: 10, description: "Page size (max `100`)." },
-		{ name: "collection", type: "string", required: false, description: "Filter by collection ID." },
-		{ name: "status", type: "string", required: false, enum: ["active", "inactive", "pending"], example: "active", description: "Filter by enrollment status." },
-		{ name: "populates[]", type: "string[]", required: false, enum: ["collections", "client"], description: "Related data to include (`collections`, `client`)." },
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Número da página." },
+		{ name: "limit", type: "number", required: false, default: 10, example: 10, description: "Tamanho da página (máx. `100`)." },
+		{ name: "collection", type: "string", required: false, description: "Filtrar por ID da coleção." },
+		{ name: "status", type: "string", required: false, enum: ["active", "inactive", "pending"], example: "active", description: "Filtrar por status do cadastro." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["collections", "client"], description: "Dados relacionados a incluir (`collections`, `client`)." },
 	]}
 	sampleQuery={{ page: 1, limit: 10, status: "active", "populates[]": ["collections"] }}
 	responses={[
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Paginated array of enrolled persons.",
+			description: "Array paginado de pessoas cadastradas.",
 			body: {
 				id: "PL7Q1",
 				data: [
@@ -68,8 +68,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Notas
 
-- `limit` is capped at **100**; use `page` to walk large result sets.
-- Use `populates[]` when you need embedded `collections` or `client` objects instead of raw IDs.
+- `limit` tem máximo de **100**; use `page` para percorrer grandes conjuntos de resultados.
+- Use `populates[]` quando precisar dos objetos `collections` ou `client` incorporados em vez dos IDs.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -81,6 +81,6 @@ GET https://api.verifik.co/v2/face-recognition/persons
 ```
 
 - Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Query params: `page`, `limit`, `collection`, `status`, `populates[]`.
+- Parâmetros de consulta: `page`, `limit`, `collection`, `status`, `populates[]`.
 
 </details>

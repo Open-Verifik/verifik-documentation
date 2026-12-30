@@ -1,7 +1,7 @@
 ---
 id: scan-studio
 title: "Scan Studio"
-description: "The Scan Studio offers a seamless and efficient solution for extracting critical information from scanned documents through state-of-the-art Optical Character Recognition (OCR) technology. Powered by advanced OCR technology, the Scan Studio accurately extracts and interprets data from a wide variety of scanned documents, delivering the extracted information as structured OCR text accompanied by corresponding labels for easy integration and use."
+description: "Scan Studio は、最先端の光学文字認識（OCR）技術により、スキャンした書類から重要な情報をスムーズかつ効率的に抽出するソリューションです。高度な OCR 技術で多種多様なスキャン書類のデータを正確に抽出・解釈し、対応するラベル付きの構造化 OCR テキストとして返すため、連携や活用が容易です。"
 hide_table_of_contents: true
 keywords:
   - v3/ocr/scan-studio
@@ -25,20 +25,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 # Scan Studio
 
-:::warning Deprecated — Migrate to Scan Agent
-**Scan Studio is deprecated and replaced by [Scan Agent](/verifik-ja/ocr-engines/scan-agent) (`POST /v2/ocr/scan-agent`).** New integrations should use **Scan Agent** for higher global document accuracy, native MRZ and Colombian PDF417 barcode cross-checks, and seamless SmartScan & Document Liveness integration.
+:::warning 非推奨 — Scan Agent へ移行してください
+**Scan Studio は非推奨となり、[Scan Agent](/verifik-ja/ocr-engines/scan-agent)（`POST /v2/ocr/scan-agent`）に置き換えられました。** 新規の連携では **Scan Agent** を使用してください。世界各国の書類に対するより高い精度、MRZ とコロンビアの PDF417 バーコードのネイティブなクロスチェック、SmartScan と書類ライブネスとのスムーズな連携を利用できます。
 :::
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v3/ocr/scan-studio"
-	title="Scan Studio OCR v3 (Legacy)"
-	summary="Legacy Scan Studio OCR endpoint. For all new integrations, use Scan Agent (POST /v2/ocr/scan-agent)."
+	title="Scan Studio OCR v3（旧版）"
+	summary="旧 Scan Studio の OCR エンドポイントです。新規の連携ではすべて Scan Agent（POST /v2/ocr/scan-agent）を使用してください。"
 	badges={[
-		{ label: "Deprecated — Use Scan Agent", tone: "warning" },
-		{ label: "Normalized fields & confidence scores", tone: "info" },
-		{ label: "v2 deprecated (removal Nov 25, 2026)", tone: "warning" },
+		{ label: "非推奨 — Scan Agent をご利用ください", tone: "warning" },
+		{ label: "正規化フィールドと信頼度スコア", tone: "info" },
+		{ label: "v2 は非推奨（2026 年 11 月 25 日に削除）", tone: "warning" },
 	]}
 	headers={[
 		{
@@ -60,7 +60,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: true,
 			example: "/9j/4AAQSkZJRgABAQEASA....AAD/4gIoS=",
-			description: "Image in Base64 encoded format or an HTTPS URL where the document image is hosted.",
+			description: "Base64 エンコードされた画像、または書類画像がホストされている HTTPS URL。",
 		},
 		{
 			name: "documentType",
@@ -81,7 +81,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-v3",
 			label: "200 OK (v3)",
-			description: "Structured v3 OCR extraction with normalized values, bounding polygons, and per-field confidence.",
+			description: "正規化された値、境界ポリゴン、フィールドごとの信頼度を含む、構造化された v3 OCR 抽出。",
 			body: {
 				data: {
 					age: "39",
@@ -199,7 +199,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 400,
 			id: "400-invalid",
 			label: "400 Invalid Request",
-			description: "Malformed request payload or unreadable image.",
+			description: "リクエストペイロードの形式が不正、または画像を読み取れません。",
 			body: {
 				error: "Invalid request",
 			},
@@ -208,7 +208,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-missing",
 			label: "409 Invalid Document Type",
-			description: "documentType is missing or not in the supported enum list.",
+			description: "documentType がないか、対応する enum の一覧に含まれていません。",
 			body: {
 				code: "MissingParameter",
 				message: "documentType must be one of: [CC,RUT,PA,ENSAPA,DNI,CCVE,RIFVE,TLCC]",
@@ -216,62 +216,62 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"Use POST /v3/ocr/scan-studio (v2 is deprecated and scheduled for removal on November 25, 2026).",
-		"documentType must be one of: CC, RUT, PA, ENSAPA, DNI, CCVE, RIFVE, TLCC.",
+		"POST /v3/ocr/scan-studio を使用してください（v2 は非推奨で、2026 年 11 月 25 日に削除予定です）。",
+		"documentType は CC、RUT、PA、ENSAPA、DNI、CCVE、RIFVE、TLCC のいずれかを指定してください。",
 	]}
 />
 
-:::warning Deprecation Notice
-**Version 2 of the Scan Studio API is deprecated and will be removed on November 25, 2026.** Please migrate to the new v3 endpoint (`POST https://api.verifik.co/v3/ocr/scan-studio`) for continued support and enhanced features.
+:::warning 非推奨のお知らせ
+**Scan Studio API のバージョン 2 は非推奨で、2026 年 11 月 25 日に削除されます。** 継続的なサポートと強化された機能を利用するには、新しい v3 エンドポイント（`POST https://api.verifik.co/v3/ocr/scan-studio`）へ移行してください。
 :::
 
-## Key Differences Between v2 and v3
+## v2 と v3 の主な違い
 
-| Feature | Version 2 | Version 3 |
+| 機能 | バージョン 2 | バージョン 3 |
 |---------|-----------|-----------|
-| **Field Structure** | Fields organized in `fields` object with `kind`, `value`, `content`, `confidence` | Fields organized as array with `type`, `mentionText`, `confidence`, `textAnchor`, `pageAnchor` |
-| **Bounding Regions** | Uses `polygon` coordinates with absolute pixel values | Uses `normalizedVertices` with relative coordinates (0–1) |
-| **Confidence Scores** | Single confidence per field | Enhanced confidence scoring with more precision |
-| **Additional Fields** | Basic document fields | Additional fields like `country`, `documentCategory`, `nationality` |
-| **Normalized Values** | Raw extracted text only | Includes `normalizedValue` for dates and other structured data |
-| **Response Structure** | Includes `age`, `gender` fields | Also includes `age`, `gender` fields plus `country`, `documentCategory` |
-| **Field Identification** | Uses field names as keys | Uses `id` and `type` for better field identification |
+| **フィールド構造** | フィールドは `kind`、`value`、`content`、`confidence` を持つ `fields` オブジェクトに整理 | フィールドは `type`、`mentionText`、`confidence`、`textAnchor`、`pageAnchor` を持つ配列に整理 |
+| **境界領域** | 絶対ピクセル値の `polygon` 座標を使用 | 相対座標（0～1）の `normalizedVertices` を使用 |
+| **信頼度スコア** | フィールドごとに 1 つの信頼度 | より精度の高い信頼度スコア |
+| **追加フィールド** | 書類の基本フィールド | `country`、`documentCategory`、`nationality` などの追加フィールド |
+| **正規化された値** | 抽出された生テキストのみ | 日付などの構造化データ用に `normalizedValue` を含む |
+| **レスポンスの構造** | `age`、`gender` フィールドを含む | `age`、`gender` フィールドに加え、`country`、`documentCategory` も含む |
+| **フィールドの識別** | フィールド名をキーとして使用 | フィールドを識別しやすくする `id` と `type` を使用 |
 
-### Migration Benefits
+### 移行のメリット
 
-- **Enhanced Accuracy**: Improved OCR accuracy with better confidence scoring
-- **Better Structure**: More organized field data with normalized coordinates
-- **Additional Data**: More comprehensive document information extraction
-- **Future-Proof**: Active development and support for v3
+- **精度の向上**: OCR 精度と信頼度スコアを改善
+- **構造の改善**: 正規化された座標による、より整理されたフィールドデータ
+- **追加データ**: より包括的な書類情報の抽出
+- **将来性**: v3 は積極的に開発・サポート中
 
-### Features
+### 機能
 
-- **Pre-trained Models**: Leverages pre-trained models developed by Verifik for exceptional performance
-- **High Accuracy**: Superior accuracy in data extraction with confidence scores for each field
-- **Structured Data**: Returns organized field data with bounding regions and confidence levels
-- **Multiple Document Types**: Supports various government-issued IDs and documents
-- **Validation Process**: All extracted information undergoes rigorous validation and verification
-- The `cropFace` parameter helps improve accuracy by focusing on document content.
+- **事前学習済みモデル**: Verifik が開発した事前学習済みモデルにより優れた性能を発揮
+- **高精度**: フィールドごとの信頼度スコア付きで、優れたデータ抽出精度を実現
+- **構造化データ**: 境界領域と信頼度を含む、整理されたフィールドデータを返します
+- **多様な書類の種類**: 政府発行のさまざまな ID や書類に対応
+- **検証プロセス**: 抽出されたすべての情報に対して厳格な検証と確認を行います
+- `cropFace` パラメータは、書類の内容に焦点を当てることで精度の向上に役立ちます。
 
-### Examples of IDs
+### ID の例
 
-- [Colombian ID Card](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690232072151-image.jpeg)
-- [Mexico INE](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690301869522-image.png)
+- [コロンビアの身分証](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690232072151-image.jpeg)
+- [メキシコの INE](https://cdn.verifik.co/ocr/64404b1f9856cc8cebd762e7/1690301869522-image.png)
 
 ---
 
-## Version 2 (Deprecated)
+## バージョン 2（非推奨）
 
-:::danger Deprecated
-**This version is deprecated and will be removed on November 25, 2026.** Please migrate to v3 for continued support.
+:::danger 非推奨
+**このバージョンは非推奨で、2026 年 11 月 25 日に削除されます。** 継続的なサポートを受けるには v3 へ移行してください。
 :::
 
 <details>
-<summary>View Legacy Version 2 Endpoint Reference (POST /v2/ocr/scan-studio)</summary>
+<summary>旧バージョン 2 のエンドポイントリファレンスを表示（POST /v2/ocr/scan-studio）</summary>
 
-**Endpoint:** `POST https://api.verifik.co/v2/ocr/scan-studio`
+**エンドポイント:** `POST https://api.verifik.co/v2/ocr/scan-studio`
 
-The legacy v2 endpoint accepts the same `image` and `documentType` (`CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`) parameters and returns `OCRExtraction.details.fields` keyed by field name along with a `deprecation` notice object pointing to `https://api.verifik.co/v3/ocr/scan-studio`.
+旧 v2 エンドポイントは、同じ `image` と `documentType`（`CC`、`RUT`、`PA`、`ENSAPA`、`DNI`、`CCVE`、`RIFVE`、`TLCC`）パラメータを受け付け、フィールド名をキーとする `OCRExtraction.details.fields` と、`https://api.verifik.co/v3/ocr/scan-studio` を示す `deprecation` 通知オブジェクトを返します。
 
 <Tabs>
   <TabItem value="node-v2" label="Node.js (v2)">
@@ -355,7 +355,7 @@ console.log(await response.json());
 POST https://api.verifik.co/v3/ocr/scan-studio
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body params: `image` (Base64 string or HTTPS URL), `documentType` (`CC`, `RUT`, `PA`, `ENSAPA`, `DNI`, `CCVE`, `RIFVE`, `TLCC`).
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 本文の必須パラメータ: `image`（Base64 文字列または HTTPS URL）、`documentType`（`CC`、`RUT`、`PA`、`ENSAPA`、`DNI`、`CCVE`、`RIFVE`、`TLCC`）。
 
 </details>

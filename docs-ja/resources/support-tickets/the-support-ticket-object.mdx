@@ -6,11 +6,11 @@ description: "The Support Ticket object represents customer support tickets and 
 slug: /resources/the-support-ticket-object
 ---
 
-### Overview
+### 概要
 
 The Support Ticket object represents customer support tickets and their threads for customer support and issue tracking. This object contains all the information needed to manage and track support requests.
 
-### Attributes
+### 属性
 
 #### `title`
 
@@ -36,7 +36,7 @@ Current status of the support ticket. Can be:
 * `open` - Ticket is open and awaiting response
 * `pending` - Ticket is pending action
 * `in_progress` - Ticket is being worked on
-* `resolved` - Ticket has been resolved
+* `resolved` - チケットは解決済み
 * `closed` - Ticket is closed
 
 #### `priority`
@@ -46,10 +46,10 @@ Current status of the support ticket. Can be:
 
 Priority level of the ticket. Can be:
 
-* `low` - Low priority
-* `medium` - Medium priority
-* `high` - High priority
-* `urgent` - Urgent priority
+* `low` - 優先度: 低
+* `medium` - 優先度: 中
+* `high` - 優先度: 高
+* `urgent` - 優先度: 緊急
 
 #### `category`
 
@@ -58,11 +58,11 @@ Priority level of the ticket. Can be:
 
 Category of the support ticket. Can be:
 
-* `technical` - Technical issues
+* `technical` - 技術的な問題
 * `billing` - Billing and payment issues
-* `account` - Account-related issues
-* `feature_request` - Feature requests
-* `general` - General inquiries
+* `account` - アカウント関連の問題
+* `feature_request` - 機能リクエスト
+* `general` - 一般的なお問い合わせ
 
 #### `client`
 
@@ -86,7 +86,7 @@ Reference to the support agent assigned to handle the ticket.
 Array of message threads in the ticket:
 
 * `author` - Author of the message
-* `message` - Message content
+* `message` - メッセージの内容
 * `timestamp` - When the message was sent
 * `type` - Type of message (user, agent, system)
 
@@ -169,7 +169,7 @@ The timestamp when the first qualifying staff response was sent to the client.
 
 **型:** Boolean  
 **Required:** No  
-**Default:** `false`
+**既定値:** `false`
 
 Indicates whether either the first response deadline or the resolution deadline was missed.
 
@@ -177,7 +177,7 @@ Indicates whether either the first response deadline or the resolution deadline 
 
 **型:** Boolean  
 **Required:** No  
-**Default:** `false`
+**既定値:** `false`
 
 Indicates whether the SLA clock runs 24/7 continuously (e.g. for Critical priority or Enterprise Premium Support contracts) rather than pausing outside business hours.
 

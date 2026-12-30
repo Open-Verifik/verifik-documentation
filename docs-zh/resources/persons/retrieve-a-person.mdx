@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-person
-title: "Retrieve a Person"
+title: "获取人员"
 sidebar_label: "获取人员"
-description: "Retrieve a specific person record using its unique identifier"
+description: "使用唯一标识符获取特定的人员记录"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
@@ -12,24 +12,24 @@ slug: /resources/retrieve-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Person
+# 获取人员
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/{id}"
-	title="Retrieve a Person"
-	summary="Fetch a single enrolled person record by MongoDB _id, including collections, notes, status, and enrollment metadata."
+	title="获取人员"
+	summary="通过 MongoDB _id 获取单条已注册的人员记录，包括集合、备注、状态和注册元数据。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Tenant-scoped", tone: "info" },
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "租户级别", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "person_123456789", description: "Person MongoDB `_id`." },
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "人员的 MongoDB `_id`。" },
 	]}
 	sampleParams={{ id: "person_123456789" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Enrolled person object.",
+			description: "已注册的人员对象。",
 			body: {
 				id: "PR2K9",
 				data: {
@@ -63,8 +63,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- `{id}` is the person's `_id` returned from create, lookup, or list endpoints.
-- See [The Person Object](/verifik-zh/resources/the-person-object) for all fields.
+- `{id}` 是由创建、查找或列表接口返回的人员 `_id`。
+- 所有字段请参阅 [Person 对象](/verifik-zh/resources/the-person-object)。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -75,7 +75,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
 - 路径参数：`id`（必填）。
 
 </details>

@@ -1,65 +1,65 @@
 ---
 id: biometric-validations
-title: "Biometric Validations"
-description: "Core verification system that processes and validates user biometric data"
+title: "Validações biométricas"
+description: "Sistema central de verificação que processa e valida os dados biométricos dos usuários"
 slug: /resources/biometric-validations
 ---
 
-### Overview
+### Visão geral
 
-Biometric Validations are the core verification system within Verifik that processes and validates user biometric data during the authentication and registration process. Think of them as the security checkpoint that ensures users are who they claim to be by verifying their biometric identity through facial recognition and liveness detection.
+As validações biométricas são o sistema central de verificação da Verifik, que processa e valida os dados biométricos dos usuários durante a autenticação e o cadastro. Pense nelas como o ponto de controle que garante que os usuários são quem dizem ser, verificando sua identidade biométrica por reconhecimento facial e prova de vida.
 
-### How Biometric Validations Work
+### Como funcionam as validações biométricas
 
-Every Biometric Validation represents a single biometric verification session that processes user-submitted biometric data. When someone takes a selfie or provides biometric data during signup, login, or account verification, Verifik creates a Biometric Validation to analyze the biometric data and confirm the user's identity.
+Cada validação biométrica representa uma única sessão de verificação que processa os dados biométricos enviados pelo usuário. Quando alguém tira uma selfie ou fornece dados biométricos no cadastro, no login ou na verificação da conta, a Verifik cria uma validação biométrica para analisar os dados e confirmar a identidade do usuário.
 
-Currently, Biometric Validations support these types:
+Atualmente, as validações biométricas aceitam estes tipos:
 
-* **validation** - Standard biometric verification process
-* **login** - Biometric verification for user authentication
-* **onboarding** - Biometric verification for new user registration
-* **liveness** - Liveness detection and anti-spoofing
+* **validation** - Processo padrão de verificação biométrica
+* **login** - Verificação biométrica para autenticação de usuários
+* **onboarding** - Verificação biométrica para cadastro de novos usuários
+* **liveness** - Prova de vida e antispoofing
 
-### What Biometric Validations Track
+### O que as validações biométricas acompanham
 
-Biometric Validations are comprehensive verification systems that process every aspect of biometric verification:
+As validações biométricas são sistemas completos que processam todos os aspectos da verificação biométrica:
 
-#### Biometric Information:
-* Facial recognition and identity matching
-* Liveness detection and anti-spoofing
-* Quality assessment and image analysis
-* User identity verification
+#### Informações biométricas:
+* Reconhecimento facial e correspondência de identidade
+* Prova de vida e antispoofing
+* Avaliação de qualidade e análise de imagem
+* Verificação da identidade do usuário
 
-#### Verification Process:
-* Image capture and processing
-* Biometric template generation
-* Identity matching and comparison
-* Liveness detection and validation
+#### Processo de verificação:
+* Captura e processamento de imagem
+* Geração de templates biométricos
+* Correspondência e comparação de identidade
+* Detecção e validação de prova de vida
 
-#### Security Features:
-* Anti-spoofing and fraud detection
-* Quality assessment and validation
-* Template matching and comparison
-* Risk assessment and scoring
+#### Recursos de segurança:
+* Antispoofing e detecção de fraudes
+* Avaliação e validação de qualidade
+* Correspondência e comparação de templates
+* Avaliação e pontuação de risco
 
-### API Endpoints
+### Endpoints da API
 
-#### Create a Biometric Validation
+#### Criar uma validação biométrica
 ```http
 POST https://api.verifik.co/v2/biometric-validations
 ```
 
-#### List All Biometric Validations
+#### Listar todas as validações biométricas
 ```http
 GET https://api.verifik.co/v2/biometric-validations
 ```
 
-#### Retrieve a Biometric Validation
+#### Obter uma validação biométrica
 ```http
 GET https://api.verifik.co/v2/biometric-validations/{validationId}
 ```
 
-### Biometric Validation Object Structure
+### Estrutura do objeto de validação biométrica
 
 ```json
 {
@@ -84,9 +84,9 @@ GET https://api.verifik.co/v2/biometric-validations/{validationId}
 }
 ```
 
-### Use Cases
+### Casos de uso
 
-- **User Authentication**: Verify identity through biometric verification
-- **Account Registration**: Confirm user identity during signup
-- **Fraud Prevention**: Detect and prevent biometric spoofing attacks
-- **Security**: Enhance account security through biometric verification
+- **Autenticação de usuários**: verifique a identidade por meio da verificação biométrica
+- **Registro de conta**: confirme a identidade do usuário no cadastro
+- **Prevenção de fraudes**: detecte e previna ataques de spoofing biométrico
+- **Segurança**: reforce a segurança das contas com a verificação biométrica

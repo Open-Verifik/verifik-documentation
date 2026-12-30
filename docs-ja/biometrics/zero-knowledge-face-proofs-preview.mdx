@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-preview
-title: "Preview HumanID"
+title: "HumanID のプレビュー"
 sidebar_label: "HumanID のプレビュー"
-description: "Examine a HumanID to view its metadata and configuration without performing biometric verification"
+description: "生体検証を行わずに HumanID のメタデータと設定を確認します"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/preview
@@ -12,26 +12,26 @@ slug: /biometrics/humanID-preview
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Preview HumanID
+# HumanID のプレビュー
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/preview"
-	title="Preview HumanID (Public Metadata)"
-	summary="Inspect a HumanID token's publicData, passwordLayer, and requireLiveness settings without performing biometric verification or consuming credits."
+	title="HumanID のプレビュー（公開メタデータ）"
+	summary="生体検証やクレジットの消費なしで、HumanID トークンの publicData、passwordLayer、requireLiveness の設定を確認します。"
 	badges={[
-		{ label: "Free inspection (0 credits)", tone: "success" },
-		{ label: "No biometric verification performed", tone: "info" },
+		{ label: "無料で確認（0 クレジット）", tone: "success" },
+		{ label: "生体検証は行われません", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
-		{ name: "humanID", type: "string", required: true, example: "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFF...", description: "The encrypted HumanID token to examine." },
-		{ name: "os", type: "string", required: false, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Optional OS hint (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key for additional validation." },
+		{ name: "humanID", type: "string", required: true, example: "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFF...", description: "確認する暗号化済みの HumanID トークン。" },
+		{ name: "os", type: "string", required: false, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "OS のヒント（任意、`DESKTOP`、`ANDROID`、`IOS`）。" },
+		{ name: "verifierKey", type: "string", required: false, description: "追加検証用の任意の検証者キー。" },
 	]}
 	sampleBody={{
 		os: "DESKTOP",
@@ -42,7 +42,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Public metadata and security configuration of the HumanID.",
+			description: "HumanID の公開メタデータとセキュリティ設定。",
 			body: {
 				data: {
 					passwordLayer: "WithPassword",
@@ -62,9 +62,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- `passwordLayer` indicates whether a password is required (`WithPassword` or `WithoutPassword`).
-- Private `metadata` remains encrypted and is never returned by `preview`.
-- No credits are charged for preview calls.
+- `passwordLayer` は、パスワードが必要かどうかを示します（`WithPassword` または `WithoutPassword`）。
+- 非公開の `metadata` は暗号化されたままで、`preview` で返されることはありません。
+- プレビューの呼び出しにはクレジットはかかりません。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -75,7 +75,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/human-id/preview
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `humanID`. Optional: `os`, `verifierKey`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `humanID`。任意: `os`、`verifierKey`。
 
 </details>

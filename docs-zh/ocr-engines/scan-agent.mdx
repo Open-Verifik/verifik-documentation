@@ -1,7 +1,7 @@
 ---
 id: scan-agent
 title: "Scan Agent"
-description: "SmartScan OCR agent endpoint (POST /v2/ocr/scan-agent) for structured multi-side document extraction with optional Colombian cédula PDF417 barcode validation."
+description: "SmartScan OCR 智能体接口（POST /v2/ocr/scan-agent），用于多面证件的结构化提取，可选哥伦比亚 cédula PDF417 条码验证。"
 hide_table_of_contents: true
 keywords:
   - v2/ocr/scan-agent
@@ -30,11 +30,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-agent"
 	title="Scan Agent OCR"
-	summary="SmartScan AI document extraction agent for single- or double-sided identity documents. Extracts structured fields using project flow rules or custom templates, sets validationMethod to SCAN_AGENT, and optionally runs Colombian cédula PDF417 barcode cross-checking."
+	summary="适用于单面或双面身份证件的 SmartScan AI 文档提取智能体。使用项目流程规则或自定义模板提取结构化字段，将 validationMethod 设为 SCAN_AGENT，并可选执行哥伦比亚 cédula PDF417 条码交叉核对。"
 	badges={[
-		{ label: "Front & Back Capture", tone: "info" },
-		{ label: "Optional Colombian PDF417 Barcode", tone: "success" },
-		{ label: "Data Retention Governed", tone: "neutral" },
+		{ label: "正反面采集", tone: "info" },
+		{ label: "可选的哥伦比亚 PDF417 条形码", tone: "success" },
+		{ label: "受数据保留策略管控", tone: "neutral" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
@@ -46,45 +46,45 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			type: "string",
 			required: "conditional",
 			example: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
-			description: "Front document image as raw Base64, `data:image/...;base64,...` data URI, or HTTPS URL.",
+			description: "证件正面图像，格式为原始 Base64、`data:image/...;base64,...` 数据 URI 或 HTTPS URL。",
 		},
 		{
 			name: "backImage",
 			type: "string",
 			required: false,
 			example: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
-			description: "Optional rear document image (required for Colombian cédula PDF417 barcode decoding).",
+			description: "可选的证件背面图像（解码哥伦比亚 cédula PDF417 条码时必填）。",
 		},
 		{
 			name: "documentType",
 			type: "string",
 			required: false,
 			example: "CC",
-			description: "Optional document type hint (for example `CC`, `DNI`, `INE`, `PA`).",
+			description: "可选的证件类型提示（例如 `CC`、`DNI`、`INE`、`PA`）。",
 		},
 		{
 			name: "template",
 			type: "string",
 			required: false,
-			description: "Optional 24-hex Scan Template ObjectId to pin extraction schema and fields.",
+			description: "可选的 Scan Template ObjectId（24 位十六进制），用于固定提取模式和字段。",
 		},
 		{
 			name: "project",
 			type: "string",
 			required: false,
-			description: "Optional 24-hex Project ObjectId associated with this extraction.",
+			description: "与此次提取关联的可选 Project ObjectId（24 位十六进制）。",
 		},
 		{
 			name: "projectFlow",
 			type: "string",
 			required: false,
-			description: "Optional 24-hex ProjectFlow ObjectId supplying flow-level extraction and barcode rules.",
+			description: "可选的 ProjectFlow ObjectId（24 位十六进制），提供流程级提取和条码规则。",
 		},
 		{
 			name: "documentValidationId",
 			type: "string",
 			required: false,
-			description: "Optional 24-hex `DocumentValidation` ObjectId to attach the extraction to.",
+			description: "用于附加提取结果的可选 `DocumentValidation` ObjectId（24 位十六进制）。",
 		},
 		{
 			name: "colombianBarcodeValidation",
@@ -98,10 +98,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "barcodeReadAttempts",
 			type: "integer",
 			required: false,
-			description: "Optional barcode decode retry budget (`1`–`20`) when `colombianBarcodeValidation` is enabled.",
+			description: "启用 `colombianBarcodeValidation` 时可选的条码解码重试次数上限（`1`–`20`）。",
 		},
 	]}
-	paramFootnote="Legacy alias `POST /v2/ocr/scan-gpt` shares the same `SCAN_AGENT` extraction family (`image` required; `documentType`, `backImage`, `template` optional). New integrations should use `POST /v2/ocr/scan-agent`."
+	paramFootnote="旧别名 `POST /v2/ocr/scan-gpt` 使用相同的 `SCAN_AGENT` 提取系列（`image` 必填；`documentType`、`backImage`、`template` 可选）。新的集成应使用 `POST /v2/ocr/scan-agent`。"
 	sampleBody={{
 		image: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
 		backImage: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...",
@@ -113,7 +113,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-barcode",
 			label: "200 OK (with Barcode)",
-			description: "Structured extraction with Colombian PDF417 barcode cross-check confirmed.",
+			description: "已确认哥伦比亚 PDF417 条码交叉核对的结构化提取。",
 			body: {
 				data: {
 					validationMethod: "SCAN_AGENT",
@@ -163,43 +163,43 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409",
 			label: "409 MissingParameter",
-			description: "Invalid or missing required field.",
+			description: "必填字段无效或缺失。",
 			body: { code: "MissingParameter", message: '"image" is required' },
 		},
 	]}
 />
 
-**Scan Agent** is the SmartScan OCR entry point used by trained project flows and direct API integrations to extract structured fields from identity documents. It complements [Scan Prompt](/verifik-zh/ocr-engines/scan-prompt) (flexible prompts) and [Scan Studio](/verifik-zh/ocr-engines/scan-studio) (trained v3 models).
+**Scan Agent** 是 SmartScan 的 OCR 入口，供经过训练的项目流程和直接 API 集成从身份证件中提取结构化字段。它是对 [Scan Prompt](/verifik-zh/ocr-engines/scan-prompt)（灵活提示词）和 [Scan Studio](/verifik-zh/ocr-engines/scan-studio)（经训练的 v3 模型）的补充。
 
-## Colombian barcode validation {#colombian-barcode-validation}
+## 哥伦比亚条形码验证 {#colombian-barcode-validation}
 
-For Colombian **CC** flows, barcode cross-checking acts as an **automated anti-fraud shield**. If a fraudster presents a card with doctored front text (altered name or document number), barcode validation automatically flags the discrepancy (**`verdict: "mismatch"`**) and flags the registration for manual review (`NEEDS_MANUAL_VERIFICATION`). If the barcode itself has been tampered with or corrupted, decoding fails (**`verdict: "unreadable"`**).
+在哥伦比亚 **CC** 流程中，条码交叉核对相当于**自动化反欺诈防护**。如果欺诈者出示正面文字被篡改的证件（修改了姓名或证件号码），条码验证会自动标记不一致（**`verdict: "mismatch"`**），并将该注册标记为需要人工审核（`NEEDS_MANUAL_VERIFICATION`）。如果条码本身被篡改或损坏，则解码失败（**`verdict: "unreadable"`**）。
 
-Enable barcode validation in either place:
+可在以下任一位置启用条码验证：
 
-1. **Project flow** — turn on **`colombianBarcodeValidation`** in the SmartScan / SmartEnroll project flow settings in the Verifik client panel.
-2. **Request body** — pass **`colombianBarcodeValidation: true`** on `POST /v2/ocr/scan-agent` to force the read for that call (useful for tests or one-off API integrations).
+1. **项目流程** — 在 Verifik 客户面板的 SmartScan / SmartEnroll 项目流程设置中开启 **`colombianBarcodeValidation`**。
+2. **请求体** — 在 `POST /v2/ocr/scan-agent` 中传入 **`colombianBarcodeValidation: true`**，可强制该次调用读取条码（适用于测试或一次性 API 集成）。
 
-When enabled and a usable **back** image is present, the OCR extraction includes **`barcodeValidation`** with the same verdicts and fields as the standalone barcode API (`decoded` / `unreadable`, or `confirmed` / `mismatch` / `unreadable` when cross-check inputs are available from the flow).
+启用后且存在可用的**背面**图像时，OCR 提取结果会包含 **`barcodeValidation`**，其判定和字段与独立条码 API 相同（`decoded` / `unreadable`；当流程提供交叉核对输入时为 `confirmed` / `mismatch` / `unreadable`）。
 
-Standalone reference, fraud prevention guide, and billing rules: [Colombia — Cédula barcode (PDF417)](/verifik-zh/identity-validation/colombia/colombian-cedula-barcode).
+独立 API 参考、防欺诈指南和计费规则：[哥伦比亚 — Cédula 条码（PDF417）](/verifik-zh/identity-validation/colombia/colombian-cedula-barcode)。
 
-## Data retention
+## 数据保留
 
-Scans that are not linked to a project use the account [data retention](/verifik-zh/getting-started/data-retention) policy. The default policy is `store`.
+未关联项目的扫描使用账户的[数据保留](/verifik-zh/getting-started/data-retention)政策。默认政策为 `store`。
 
-| | Immediate response | Saved scan row |
+| | 即时响应 | 已保存的扫描记录 |
 | --- | --- | --- |
-| `url`, `backUrl` | `https` links that expire after one hour. They are never `data:` URIs. | The referenced image files remain only for as long as the selected policy retains them. |
-| Extracted fields | Full values, as read from the document. | Masked for stored records; after a purge, retained personal fields keep only the last four characters. |
+| `url`, `backUrl` | 一小时后过期的 `https` 链接。绝不会是 `data:` URI。 | 所引用的图像文件仅在所选政策规定的保留期内存在。 |
+| 提取的字段 | 从证件读取的完整值。 | 已存储的记录会进行掩码处理；清除后，保留的个人字段仅保留最后四个字符。 |
 
-SmartEnroll scans linked to an app registration use the account, project, and flow policies. A stricter parent policy cannot be loosened by a child setting. Policy changes apply to newly created scans; older rows keep the retention stamp assigned when they were created.
+与应用注册关联的 SmartEnroll 扫描使用账户、项目和流程政策。下级设置不能放宽更严格的上级政策。政策变更仅适用于新创建的扫描；旧记录保留其创建时分配的保留标记。
 
 ## 说明
 
-- Barcode validation requires a clear **rear** image; front-only uploads skip or mark the barcode step **`unreadable`**.
-- Credit usage follows your **SmartScan / smartENROLL** feature configuration (client panel or Postman). See [Smart Scan overview](/verifik-zh/smart-scan).
-- Hosted document capture can also run barcode validation when the project enables it — see [App registration document validation](/verifik-zh/resources/document-validations/create-an-app-registration-document-validation#colombian-cedula-barcode).
+- 条码验证需要清晰的**背面**图像；仅上传正面时，条码步骤会被跳过或标记为 **`unreadable`**。
+- 额度使用取决于您的 **SmartScan / smartENROLL** 功能配置（客户面板或 Postman）。参见 [Smart Scan 概览](/verifik-zh/smart-scan)。
+- 项目启用后，托管证件采集也可以运行条码验证 — 参见[应用注册证件验证](/verifik-zh/resources/document-validations/create-an-app-registration-document-validation#colombian-cedula-barcode)。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -210,7 +210,7 @@ SmartEnroll scans linked to an app registration use the account, project, and fl
 POST https://api.verifik.co/v2/ocr/scan-agent
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Body params: `image`, `backImage`, `documentType`, `template`, `project`, `projectFlow`, `documentValidationId`, `colombianBarcodeValidation`, `barcodeReadAttempts`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 请求体参数：`image`、`backImage`、`documentType`、`template`、`project`、`projectFlow`、`documentValidationId`、`colombianBarcodeValidation`、`barcodeReadAttempts`。
 
 </details>

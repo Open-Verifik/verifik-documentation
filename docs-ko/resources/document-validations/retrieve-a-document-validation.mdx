@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-document-validation
-title: "Retrieve a Document Validation"
+title: "문서 검증 조회"
 sidebar_label: "문서 검증 조회"
-description: "Retrieve a specific document validation record using its unique identifier"
+description: "고유 식별자로 특정 문서 검증 레코드를 조회합니다"
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-validations/{id}
@@ -12,27 +12,27 @@ slug: /resources/retrieve-a-document-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Document Validation
+# 문서 검증 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}"
-	title="Retrieve a Document Validation"
-	summary="Fetch a single Document Validation record by its unique ObjectId, including OCR extraction results, presigned image URLs (governed by Data Retention), validation status, and optional populated relationships."
+	title="문서 검증 조회"
+	summary="고유 ObjectId로 단일 문서 검증 레코드를 조회합니다. OCR 추출 결과, 사전 서명 이미지 URL(데이터 보관 정책 적용), 검증 상태와 선택적으로 populate된 관계가 포함됩니다."
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Supports populates[]", tone: "info" },
+		{ label: "무료 읽기 호출(0 크레딧)", tone: "success" },
+		{ label: "populates[] 지원", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation to retrieve." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "조회할 문서 검증의 고유 ObjectId입니다." },
 	]}
 	queryParams={[
-		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "Optional related objects to expand (`appRegistration`, `projectFlow`)." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "확장할 관련 객체입니다(선택 사항: `appRegistration`, `projectFlow`)." },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	sampleQuery={{ "populates[]": ["appRegistration", "projectFlow"] }}
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Complete Document Validation record with OCR extraction and populated relations.",
+			description: "OCR 추출 결과와 populate된 관계가 포함된 전체 문서 검증 레코드입니다.",
 			body: {
 				data: {
 					_id: "document_validation_123456789",
@@ -76,7 +76,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Query params: `populates[]` (`appRegistration`, `projectFlow`).
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 쿼리 매개변수: `populates[]`(`appRegistration`, `projectFlow`).
 
 </details>

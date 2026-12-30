@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-document-validation
-title: "Retrieve a Document Validation"
+title: "获取证件验证"
 sidebar_label: "获取证件验证"
-description: "Retrieve a specific document validation record using its unique identifier"
+description: "使用唯一标识符获取特定的证件验证记录"
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-validations/{id}
@@ -12,27 +12,27 @@ slug: /resources/retrieve-a-document-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Document Validation
+# 获取证件验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}"
-	title="Retrieve a Document Validation"
-	summary="Fetch a single Document Validation record by its unique ObjectId, including OCR extraction results, presigned image URLs (governed by Data Retention), validation status, and optional populated relationships."
+	title="获取证件验证"
+	summary="通过唯一 ObjectId 获取单条证件验证记录，包括 OCR 提取结果、预签名图像 URL（受数据保留策略约束）、验证状态以及可选展开的关联数据。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Supports populates[]", tone: "info" },
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "支持 populates[]", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation to retrieve." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "要获取的证件验证的唯一 ObjectId。" },
 	]}
 	queryParams={[
-		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "Optional related objects to expand (`appRegistration`, `projectFlow`)." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["appRegistration", "projectFlow"], description: "要展开的关联对象（可选：`appRegistration`、`projectFlow`）。" },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	sampleQuery={{ "populates[]": ["appRegistration", "projectFlow"] }}
@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Complete Document Validation record with OCR extraction and populated relations.",
+			description: "包含 OCR 提取结果和已展开关联数据的完整证件验证记录。",
 			body: {
 				data: {
 					_id: "document_validation_123456789",
@@ -76,7 +76,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Query params: `populates[]` (`appRegistration`, `projectFlow`).
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。查询参数：`populates[]`（`appRegistration`、`projectFlow`）。
 
 </details>

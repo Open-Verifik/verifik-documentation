@@ -1,8 +1,8 @@
 ---
 id: compare-with-liveness
-title: "Compare with Liveness (Sequential)"
+title: "Comparação com prova de vida (sequencial)"
 sidebar_label: "Comparar com prova de vida (sequencial)"
-description: "1:1 comparison plus liveness detection with thresholds"
+description: "Comparação 1:1 com prova de vida e limites"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/compare-with-liveness
@@ -12,28 +12,28 @@ slug: /biometrics/compare-with-liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Compare with Liveness (Sequential)
+# Comparação com prova de vida (sequencial)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/compare-with-liveness"
-	title="Compare with Liveness (Sequential)"
-	summary="Executes 1:1 face comparison first and, if compare_min_score is met (or omitted), proceeds sequentially to run passive liveness detection on the probe image. Gallery supports HTTPS URLs."
+	title="Comparação com prova de vida (sequencial)"
+	summary="Executa primeiro a comparação facial 1:1 e, se compare_min_score for atingido (ou omitido), executa em seguida a prova de vida passiva na imagem probe. A galeria aceita URLs HTTPS."
 	badges={[
-		{ label: "Sequential Compare → Liveness", tone: "info" },
-		{ label: "Gallery accepts Base64 or HTTPS URLs", tone: "success" },
+		{ label: "Comparação → prova de vida em sequência", tone: "info" },
+		{ label: "A galeria aceita Base64 ou URLs HTTPS", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{ name: "probe", type: "string", required: true, example: "<base64>", description: "Base64 image string for the live capture." },
-		{ name: "gallery", type: "string[]", required: true, description: "Array of base64 image strings or `https` URLs (fetched and converted internally)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Comparison engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "Passive liveness threshold." },
-		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "Optional comparison threshold (`0.67`–`0.95`). Hosted SmartEnroll default is `0.85`." },
+		{ name: "probe", type: "string", required: true, example: "<base64>", description: "String de imagem em base64 da captura ao vivo." },
+		{ name: "gallery", type: "string[]", required: true, description: "Array de strings de imagem em base64 ou URLs `https` (baixadas e convertidas internamente)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Modo do mecanismo de comparação (`FAST` ou `ACCURATE`)." },
+		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "Limiar de prova de vida passiva." },
+		{ name: "compare_min_score", type: "number", required: false, example: 0.8, description: "Limite de comparação opcional (`0.67`–`0.95`). O padrão do SmartEnroll hospedado é `0.85`." },
 	]}
 	sampleBody={{
 		probe: "<base64>",
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Combined comparison and liveness results.",
+			description: "Resultados combinados de comparação e prova de vida.",
 			body: {
 				id: "CWL01",
 				data: {
@@ -65,9 +65,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Notas
 
-- Comparison runs first; liveness runs on `probe` when `compare_min_score` is met or omitted.
-- `gallery` supports `https` URLs and downloads/converts them internally.
-- See [Face Image Requirements](/verifik-pt/biometrics/face-image-requirements) for capture guidelines.
+- A comparação é executada primeiro; a prova de vida é executada em `probe` quando `compare_min_score` é atingido ou omitido.
+- `gallery` aceita URLs `https` e as baixa/converte internamente.
+- Consulte os [requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements) para ver as orientações de captura.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -79,6 +79,6 @@ POST https://api.verifik.co/v2/face-recognition/compare-with-liveness
 ```
 
 - Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `probe`, `gallery`, `search_mode`. Optional: `liveness_min_score` (default `0.6`), `compare_min_score` (`0.67`–`0.95`).
+- Corpo obrigatório: `probe`, `gallery`, `search_mode`. Opcional: `liveness_min_score` (padrão `0.6`), `compare_min_score` (`0.67`–`0.95`).
 
 </details>

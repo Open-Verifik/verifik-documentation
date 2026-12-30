@@ -1,8 +1,8 @@
 ---
 id: create-a-person
-title: "Create a Person"
+title: "Créer une personne"
 sidebar_label: "Créer une personne"
-description: "Create a new person in the facial recognition system"
+description: "Créer une nouvelle personne dans le système de reconnaissance faciale"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/persons
@@ -12,16 +12,16 @@ slug: /resources/create-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Person
+# Créer une personne
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons"
-	title="Create a Person"
-	summary="Enroll a new person into Verifik's facial recognition index with 1–3 raw base64 face poses, metadata, and optional collection memberships."
+	title="Créer une personne"
+	summary="Enrôlez une nouvelle personne dans l'index de reconnaissance faciale de Verifik avec 1 à 3 poses du visage en base64 brut, des métadonnées et, en option, son appartenance à des collections."
 	badges={[
-		{ label: "Supports 1–3 Face Poses", tone: "info" },
+		{ label: "De 1 à 3 poses du visage", tone: "info" },
 		{ label: "412 Returns Existing Match", tone: "success" },
 	]}
 	headers={[
@@ -29,13 +29,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "John Doe", description: "Full name of the person." },
-		{ name: "images", type: "string[]", required: true, description: "1–3 raw base64 face images (no `data:` URL prefix). Multiple poses improve matching accuracy." },
+		{ name: "name", type: "string", required: true, example: "John Doe", description: "Nom complet de la personne." },
+		{ name: "images", type: "string[]", required: true, description: "De 1 à 3 images de visage en base64 brut (sans préfixe d'URL `data:`). Plusieurs poses améliorent la précision de la correspondance." },
 		{ name: "gender", type: "string", required: false, enum: ["M", "F"], example: "M", description: "Code du genre (`M` ou `F`)." },
 		{ name: "date_of_birth", type: "string", required: false, example: "1990-01-15", description: "Date ISO 8601 (`YYYY-MM-DD`)." },
-		{ name: "nationality", type: "string", required: false, example: "US", description: "Nationality or ISO country code." },
-		{ name: "collections", type: "string[]", required: false, description: "Collection `_id` or `code` identifiers to enroll this person into." },
-		{ name: "notes", type: "string", required: false, example: "VIP customer", description: "Optional free-form notes." },
+		{ name: "nationality", type: "string", required: false, example: "US", description: "Nationalité ou code pays ISO." },
+		{ name: "collections", type: "string[]", required: false, description: "Identifiants `_id` ou `code` des collections dans lesquelles enrôler cette personne." },
+		{ name: "notes", type: "string", required: false, example: "VIP customer", description: "Notes libres facultatives." },
 	]}
 	sampleBody={{
 		name: "John Doe",
@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Enrolled person object wrapped in Verifik certified envelope.",
+			description: "Objet personne enrôlé, placé dans l'enveloppe certifiée Verifik.",
 			body: {
 				id: "PR9K1",
 				data: {
@@ -74,7 +74,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 412,
 			id: "412-exists",
 			label: "412 Already Enrolled",
-			description: "Name + date_of_birth already enrolled in collection; returns existing person + thumbnails.",
+			description: "Nom + date_of_birth déjà enrôlés dans la collection ; renvoie la personne existante et ses miniatures.",
 			body: {
 				message: "person_already_set",
 				code: "PreconditionFailed",
@@ -95,9 +95,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Remarques
 
-- `images` must be raw base64 strings; very short payloads may return `412:only_images_in_base64`.
-- On `412 person_already_set`, `data` returns the existing person and `thumbnails` so you can update or 1:1-verify directly (or use [Lookup a Person by Name](/verifik-fr/resources/lookup-a-person)).
-- See [The Person Object](/verifik-fr/resources/the-person-object) for the full object schema.
+- `images` doit contenir des chaînes base64 brutes ; des données très courtes peuvent renvoyer `412:only_images_in_base64`.
+- En cas de `412 person_already_set`, `data` renvoie la personne existante et ses `thumbnails`, ce qui vous permet de la mettre à jour ou de la vérifier en 1:1 directement (ou d'utiliser [Rechercher une personne par nom](/verifik-fr/resources/lookup-a-person)).
+- Voir [L'objet Person](/verifik-fr/resources/the-person-object) pour le schéma complet.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -109,6 +109,6 @@ POST https://api.verifik.co/v2/face-recognition/persons
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `images` (1–3 raw base64 strings). Optional: `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
+- Corps requis : `name`, `images` (1 à 3 chaînes base64 brutes). Facultatif : `gender`, `date_of_birth`, `nationality`, `collections`, `notes`.
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: search
-title: "Face Search (1:N)"
+title: "Busca facial (1:N)"
 sidebar_label: "Busca facial (1:N)"
-description: "Search for a face in a collection (1:N identification)"
+description: "Busque um rosto em uma coleção (identificação 1:N)"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search
@@ -12,28 +12,28 @@ slug: /biometrics/search
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search (1:N)
+# Busca facial (1:N)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search"
-	title="Face Search (1:N Identification)"
-	summary="Search one or more probe face images against an enrolled collection (1:N) and return matching persons ranked by descending similarity score above min_score."
+	title="Busca facial (identificação 1:N)"
+	summary="Busque uma ou mais imagens faciais em uma coleção cadastrada (1:N) e receba as pessoas correspondentes em ordem decrescente de pontuação de similaridade acima de min_score."
 	badges={[
-		{ label: "1:N Deduplication & Identification", tone: "info" },
-		{ label: "Up to 100 Ranked Matches", tone: "success" },
+		{ label: "Deduplicação e identificação 1:N", tone: "info" },
+		{ label: "Até 100 correspondências ordenadas", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Codificação do corpo da requisição." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	bodyParams={[
-		{ name: "images", type: "string[]", required: true, description: "Array of 1–3 base64 face images of the same person." },
-		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.2`–`1.0`). Required — omitted returns `409 MissingParameter`." },
+		{ name: "images", type: "string[]", required: true, description: "Array de 1 a 3 imagens faciais em base64 da mesma pessoa." },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Limite de correspondência (`0.2`–`1.0`). Obrigatório: se omitido, retorna `409 MissingParameter`." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Modo do motor de busca (`FAST` ou `ACCURATE`)." },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` opcional da coleção para limitar a busca." },
-		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Maximum number of ranked matches to return (up to `100`)." },
+		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Número máximo de correspondências ordenadas a retornar (até `100`)." },
 	]}
 	sampleBody={{
 		images: ["<base64>"],
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked array of matching enrolled persons above min_score.",
+			description: "Array ordenado das pessoas cadastradas correspondentes acima de min_score.",
 			body: {
 				id: "SRCH1",
 				data: [
@@ -68,9 +68,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Notas
 
-- Provide 1–3 images of the same person in `images` for higher recall.
-- Use `collections[].code` (36-character UUID) as `collection_id`.
-- See [Face Image Requirements](/verifik-pt/biometrics/face-image-requirements).
+- Informe de 1 a 3 imagens da mesma pessoa em `images` para aumentar a taxa de localização.
+- Use `collections[].code` (UUID de 36 caracteres) como `collection_id`.
+- Consulte [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements).
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -82,6 +82,6 @@ POST https://api.verifik.co/v2/face-recognition/search
 ```
 
 - Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `images`, `min_score` (`0.2`–`1.0`), `search_mode` (`FAST` | `ACCURATE`). Optional: `collection_id`, `max_results`.
+- Corpo obrigatório: `images`, `min_score` (`0.2`–`1.0`), `search_mode` (`FAST` | `ACCURATE`). Opcional: `collection_id`, `max_results`.
 
 </details>

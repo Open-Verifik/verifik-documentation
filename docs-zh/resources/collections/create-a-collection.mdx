@@ -1,8 +1,8 @@
 ---
 id: create-a-collection
-title: "Create a Collection"
+title: "创建集合"
 sidebar_label: "创建集合"
-description: "Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services."
+description: "创建新集合，用于存储通过 Verifik 活体检测服务生成的人脸。大多数生物识别服务都需要集合。"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/collections
@@ -14,33 +14,33 @@ slug: /resources/create-a-collection
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Collection
+# 创建集合
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections"
-	title="Create a Collection"
-	summary="Create a new face recognition collection to organize enrolled persons for 1:N biometric searches, deduplication, and liveness verification workflows."
+	title="创建集合"
+	summary="创建新的人脸识别集合，用于管理已注册人员，以进行 1:N 生物识别搜索、去重和活体检测流程。"
 	badges={[
-		{ label: "Face Recognition Namespace", tone: "info" },
-		{ label: "Client-scoped", tone: "success" },
+		{ label: "人脸识别命名空间", tone: "info" },
+		{ label: "客户端级别", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "Test Example", description: "Display name for the collection." },
-		{ name: "description", type: "string", required: false, example: "Example on how to create a collection", description: "Optional human-readable description." },
+		{ name: "name", type: "string", required: true, example: "Test Example", description: "集合的显示名称。" },
+		{ name: "description", type: "string", required: false, example: "Example on how to create a collection", description: "可选的可读说明。" },
 	]}
-	sampleBody={{ name: "Test Example", description: "Example on how to create a collection" }}
+	sampleBody={{ name: "Test Example", description: "创建集合的示例" }}
 	responses={[
 		{
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Newly created face recognition collection.",
+			description: "新创建的人脸识别集合。",
 			body: {
 				data: {
 					__v: 0,
@@ -63,9 +63,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- **Authentication**: Send a valid bearer token; the new collection is associated with your client.
-- **Name**: `name` is required; `description` is optional but recommended for organization.
-- **Errors**: `409` / `MissingParameter` typically indicates missing or invalid body fields per API validation.
+- **身份验证**：请发送有效的 Bearer 令牌；新集合将与您的客户端关联。
+- **名称**：`name` 为必填；`description` 为可选，但建议填写以便管理。
+- **错误**：`409` / `MissingParameter` 通常表示 API 校验发现请求体字段缺失或无效。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -76,7 +76,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/collections
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
 - Body: `name` (required), `description` (optional).
 
 </details>

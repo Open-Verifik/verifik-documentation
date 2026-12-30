@@ -1,6 +1,6 @@
 ---
 id: smartenroll-admin-kyc-review
-title: "SmartEnroll Admin - KYC Review & Management"
+title: "SmartEnroll 管理 - KYC の審査と管理"
 sidebar_label: "SmartEnroll 管理者 - KYC レビューと管理"
 description: "Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects"
 slug: /smartenroll/smartenroll-admin-kyc-review
@@ -8,15 +8,15 @@ slug: /smartenroll/smartenroll-admin-kyc-review
 
 import { Users, FileText, CheckCircle, XCircle, AlertCircle, Search, Filter, Eye, Send } from 'lucide-react';
 
-# SmartEnroll Admin - KYC Review & Management
+# SmartEnroll 管理 - KYC の審査と管理
 
 The **SmartEnroll Admin KYC Review** interface provides administrators with comprehensive tools to review, manage, and make decisions on user KYC verifications. This powerful dashboard allows you to monitor the entire enrollment process, review verification results, and take appropriate actions based on compliance requirements.
 
-## Overview
+## 概要
 
 The Admin KYC Review interface is designed to give administrators complete visibility and control over the SmartEnroll verification process. From viewing registered users to reviewing detailed verification results, this interface ensures that you can make informed decisions about user onboarding while maintaining compliance and security standards.
 
-## Key Features
+## 主な機能
 
 <div className="row">
   <div className="col col--4">
@@ -67,7 +67,7 @@ The user list provides the following information and capabilities:
   - User name and identification
   - Registration date and time
   - Current verification status
-  - Enrollment progress indicator
+  - 登録の進行状況の表示
 
 - **Status Indicators**:
   - **Pending**: User has started but not completed the enrollment process
@@ -82,13 +82,13 @@ The user list provides the following information and capabilities:
   - Filter by registration date range
   - Filter by project or enrollment type
 
-- **Quick Actions**:
-  - View detailed user profile
+- **クイックアクション**:
+  - ユーザープロファイルの詳細を表示
   - Access verification results
-  - Resend enrollment link
-  - Export user data
+  - 登録リンクを再送信
+  - ユーザーデータをエクスポート
 
-:::tip Pro Tip
+:::tip ヒント
 Use the search and filter features to quickly find specific users or review users by status. This is especially useful when managing large numbers of enrollments.
 :::
 
@@ -102,7 +102,7 @@ Use the search and filter features to quickly find specific users or review user
 
 When viewing a user's profile, you can see all the information they provided during the initial registration process.
 
-#### Registration Data Available
+#### 利用可能な登録データ
 
 - **Personal Information**:
   - First name and last name
@@ -110,17 +110,17 @@ When viewing a user's profile, you can see all the information they provided dur
   - Date of birth (if collected)
 
 - **Contact Information**:
-  - Email address
+  - メールアドレス
   - Phone number with country code
   - Verification status for email and phone
 
 - **Additional Information** (if configured):
-  - Company name
+  - 会社名
   - Role or position
   - Any custom fields configured for your project
 
-- **Registration Metadata**:
-  - Registration timestamp
+- **登録のメタデータ**:
+  - 登録日時
   - IP address (if logged)
   - Device information
   - Referral source (if applicable)
@@ -129,20 +129,20 @@ When viewing a user's profile, you can see all the information they provided dur
 
 Each piece of information shows its verification status:
 
-- ✓ **Verified**: Successfully verified (email OTP, phone OTP, etc.)
+- ✓ **確認済み**: 確認に成功（メール OTP、電話 OTP など）
 - ⏳ **Pending**: Verification in progress or not yet completed
 - ✗ **Failed**: Verification failed or expired
 - ⚠️ **Warning**: Verification completed but with issues
 
-:::important Important
+:::important 重要
 All registration information is displayed exactly as the user entered it. Compare this with the document information to identify any discrepancies that may require attention.
 :::
 
 ---
 
-## Resend Enrollment Link
+## 登録リンクの再送信
 
-<img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="Resend Enrollment Link" />
+<img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="登録リンクの再送信" />
 
 Administrators can resend enrollment links to users who may not have completed the process or need to restart their verification.
 
@@ -153,23 +153,23 @@ Common scenarios for resending enrollment links:
 - **Incomplete Enrollment**: User started but didn't finish the process
 - **Expired Link**: The original enrollment link has expired
 - **User Request**: User contacted support requesting a new link
-- **Technical Issues**: User experienced technical problems during enrollment
+- **技術的な問題**: 登録中にユーザーに技術的な問題が発生
 - **Re-enrollment**: User needs to complete the process again after rejection
 
-### Resend Process
+### 再送信の手順
 
 1. **Select User**: Navigate to the user's profile from the user list
 2. **Access Resend Option**: Click on "Resend Enrollment Link" or similar action button
 3. **Confirm Action**: Confirm that you want to send a new enrollment link
 4. **Link Sent**: The system sends a new enrollment link to the user's registered email address
 
-### Link Configuration
+### リンクの設定
 
 - **Expiration**: New links typically have the same expiration settings as configured for your project
 - **One-Time Use**: Links are typically single-use to maintain security
 - **Notification**: Users receive an email notification with the new link
 
-:::warning Security Note
+:::warning セキュリティに関する注意
 Only resend enrollment links when necessary and verify the user's identity before sending. Unauthorized link resends could pose security risks.
 :::
 
@@ -184,9 +184,9 @@ The document scanning section provides administrators with a detailed view of al
 ### Document Information Available
 
 - **Document Type**: 
-  - Government ID
-  - Passport
-  - Driving License
+  - 政府発行の身分証
+  - パスポート
+  - 運転免許証
   - Other accepted document types
 
 - **Document Images**:
@@ -194,10 +194,10 @@ The document scanning section provides administrators with a detailed view of al
   - Back side of the document (if required)
   - Quality indicators and validation status
 
-- **Upload Metadata**:
-  - Upload timestamp
+- **アップロードのメタデータ**:
+  - アップロード日時
   - Capture method (camera or file upload)
-  - Image quality score
+  - 画像品質スコア
   - File size and format
 
 ### Document Validation Status
@@ -216,15 +216,15 @@ Each document shows its validation status:
 - **Authenticity**: Results of tampering detection
 - **Expiration Status**: Whether the document is currently valid
 
-:::tip Review Tip
+:::tip 審査のヒント
 Always review both front and back sides of documents when available. Some security features or important information may be on the back.
 :::
 
 ---
 
-## OCR Extraction Results
+## OCR 抽出結果
 
-<img src="/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png" alt="OCR Extraction Results" />
+<img src="/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png" alt="OCR 抽出結果" />
 
 The OCR (Optical Character Recognition) extraction section displays all data automatically extracted from the user's identity document.
 
@@ -236,117 +236,117 @@ The system extracts and displays the following information from documents:
   - Full name (as it appears on the document)
   - Date of birth
   - Place of birth
-  - Nationality
-  - Gender
+  - 国籍
+  - 性別
 
 - **Document Details**:
   - 書類番号
   - Document type
   - Issue date
   - Expiration date
-  - Issuing authority
-  - Issuing location
+  - 発行機関
+  - 発行地
 
 - **Additional Information** (document-dependent):
-  - Address
+  - 住所
   - Blood type
-  - Height
+  - 身長
   - Other document-specific fields
 
-### OCR Quality Indicators
+### OCR 品質の指標
 
 - **Confidence Score**: How confident the system is in the extracted data (percentage)
 - **Field-Level Confidence**: Individual confidence scores for each extracted field
 - **Extraction Status**: Whether extraction was successful for all required fields
 
-### Data Comparison
+### データの比較
 
 The interface highlights:
 
 - **Matches**: Fields that match between registration data and document data
-- **Mismatches**: Fields that don't match (may require attention)
+- **不一致**: 一致しないフィールド（確認が必要な場合あり）
 - **Missing Data**: Required fields that couldn't be extracted
 
-:::important Important
+:::important 重要
 Review OCR extraction results carefully. While the system is highly accurate, manual verification may be needed for critical fields, especially when confidence scores are lower.
 :::
 
 ---
 
-## Enrollment Scores & Comparisons
+## 登録のスコアと比較
 
 <img src="/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png" alt="Enrollment Scores and Comparisons" />
 
 This section provides comprehensive scoring and comparison results from the biometric verification process.
 
-### Biometric Scores
+### 生体認証スコア
 
-- **Liveness Score**: 
+- **ライブネススコア**: 
   - Indicates how confident the system is that the user is a live person
   - Typically displayed as a percentage (e.g., 85%)
-  - Higher scores indicate stronger liveness detection
+  - スコアが高いほどライブネスの確度が高い
 
-- **Face Comparison Score**:
+- **顔比較スコア**:
   - Similarity score between the selfie and the document photo
   - Typically displayed as a percentage (e.g., 92%)
   - Indicates how well the faces match
   - Thresholds are configurable per project
 
-### Score Breakdown
+### スコアの内訳
 
 The interface may show:
 
 - **Overall Score**: Combined or weighted score from all verification steps
 - **Step-by-Step Scores**: Individual scores for each verification component
-- **Threshold Comparison**: Whether scores meet configured thresholds
+- **しきい値との比較**: スコアが設定されたしきい値を満たすかどうか
 - **Risk Level**: Overall risk assessment based on scores
 
-### Comparison Results
+### 比較結果
 
 - **Name Matching**: 
   - Comparison between registration name and document name
   - Highlights exact matches and variations
   - May account for common name variations
 
-- **Face Matching**:
-  - Visual comparison indicators
+- **顔照合**:
+  - 視覚的な比較の指標
   - Side-by-side view of document photo and selfie
-  - Matching confidence percentage
+  - 照合の信頼度（%）
 
-- **Data Consistency**:
-  - Cross-field validation results
+- **データの整合性**:
+  - フィールド間の検証結果
   - Consistency checks across all provided information
 
-### Score Interpretation
+### スコアの見方
 
 - **High Scores (85%+)**: Strong match against the hosted default threshold (`0.85`), typically auto-approved
 - **Medium Scores (70-84%)**: May require manual review; common for printed-document faces vs live selfies even when the person is the same
 - **Near API minimum (~67%)**: Allowed on direct face-recognition APIs (`0.67`–`0.95`); only appropriate if the project threshold was lowered after testing false-accept risk
 - **Low Scores (well below your project threshold)**: Likely rejection or requires investigation
 
-:::warning Review Guidelines
+:::warning 審査ガイドライン
 Scores below the configured threshold should be carefully reviewed. Consider the context, document quality, and other factors before making a final decision. FaceVerification history is available via app-registration populate (`compareFaceVerification`), not a public GET-by-verification-id; records expire after about 90 days in production. For the full integrator recipe, see the [SmartEnroll API Companion](/smartenroll/api-companion).
 :::
 
 ---
 
-## Criminal Record Checks
+## 犯罪歴の確認
 
-<img src="/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png" alt="Criminal Record Checks" />
+<img src="/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png" alt="犯罪歴の確認" />
 
 If your SmartEnroll project is configured with database screening, this section displays the results of criminal record and background checks.
 
-### Background Check Results
+### 身元調査の結果
 
 - **Criminal Record Status**:
-  - Clean record indicator
+  - 該当なしの表示
   - Record found indicator
   - Check status (pending, completed, failed)
 
-- **Database Screening Results**:
-  - Government database checks
+- **データベーススクリーニングの結果**:
+  - 政府データベースの確認
   - Blacklist verification
-  - Watchlist screening
+  - 監視リストのスクリーニング
   - Sanctions list checks
 
 ### Check Details
@@ -354,12 +354,12 @@ If your SmartEnroll project is configured with database screening, this section 
 For each background check performed:
 
 - **Check Type**: Type of background check (criminal records, sanctions, etc.)
-- **Database Source**: Which database was queried
+- **データベースの情報源**: 照会したデータベース
 - **Result**: Pass, Fail, or No Match Found
 - **Date Performed**: When the check was executed
 - **Details**: Additional information if records were found
 
-### Risk Indicators
+### リスク指標
 
 - **✓ Clean**: No records found in any checked database
 - **⚠️ Warning**: Minor issues or records found that may require review
@@ -367,17 +367,17 @@ For each background check performed:
 
 ### Compliance Information
 
-- **Regulatory Compliance**: Whether checks meet regulatory requirements
+- **規制遵守**: 確認内容が規制要件を満たしているかどうか
 - **Check Coverage**: Which databases were included in the screening
 - **Update Frequency**: How current the database information is
 
-:::important Compliance Note
+:::important コンプライアンスに関する注意
 Criminal record checks and background checks must comply with local regulations. Ensure your project configuration meets all applicable legal requirements for your jurisdiction.
 :::
 
 ---
 
-## Result Verdict & Actions
+## 判定結果とアクション
 
 <img src="/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png" alt="Result Verdict and Actions" />
 
@@ -392,7 +392,7 @@ The system displays the current verification status:
 - **⏳ Pending**: Verification is still in progress
 - **⚠️ Under Review**: Manual review is required
 
-### Automated Decision
+### 自動判定
 
 If automated decision-making is enabled:
 
@@ -400,33 +400,33 @@ If automated decision-making is enabled:
 - **Auto-Rejected**: System automatically rejected based on failed criteria
 - **Flagged for Review**: System flagged for manual review due to borderline scores or issues
 
-### Manual Override
+### 手動での上書き
 
 Administrators can manually change the verification result:
 
-#### Approve User
+#### ユーザーを承認
 
 - **When to Use**: 
   - Scores are borderline but acceptable
   - Document quality issues that don't affect validity
   - False positives in background checks
-  - Other extenuating circumstances
+  - その他の酌むべき事情
 
-- **Process**:
+- **手順**:
   1. Review all verification data
   2. Click "Approve" or "Override to Approve"
   3. Add optional notes explaining the decision
   4. Confirm the action
 
-#### Reject User
+#### ユーザーを却下
 
 - **When to Use**:
   - Failed verification requirements
   - Document authenticity concerns
-  - Background check issues
-  - Policy violations
+  - 身元調査での問題
+  - ポリシー違反
 
-- **Process**:
+- **手順**:
   1. Review all verification data
   2. Click "Reject" or "Override to Reject"
   3. Select rejection reason from predefined list
@@ -440,29 +440,29 @@ Administrators can manually change the verification result:
   - Need for additional documentation
   - Clarification required
 
-- **Process**:
+- **手順**:
   1. Click "Request Information"
   2. Specify what information is needed
   3. Send notification to user
   4. User can provide additional information and resubmit
 
-### Decision History
+### 判定履歴
 
 The interface maintains a complete audit trail:
 
 - **All Status Changes**: History of all status changes
-- **Decision Makers**: Who made each decision
+- **判定者**: 各判定を行った人
 - **Timestamps**: When each decision was made
 - **Notes**: Comments and notes added with each decision
 - **Reason Codes**: Categorized reasons for rejections or approvals
 
-### Notification Settings
+### 通知設定
 
 - **User Notifications**: Whether users are notified of status changes
 - **Email Templates**: Customizable email templates for approvals/rejections
 - **Webhook Integration**: Automatic notifications to your systems
 
-:::warning Important
+:::warning 重要
 Manual overrides should be used judiciously and documented thoroughly. All decisions should be based on clear policies and compliance requirements.
 :::
 
@@ -470,59 +470,59 @@ Manual overrides should be used judiciously and documented thoroughly. All decis
 
 ## Best Practices for Admin Review
 
-### Review Workflow
+### 審査の流れ
 
 1. **Start with Overview**: Review the user list and identify users requiring attention
 2. **Check Registration Data**: Verify all information provided during sign-up
 3. **Review Documents**: Examine document images for quality and authenticity
 4. **Verify OCR Extraction**: Ensure extracted data is accurate and complete
 5. **Analyze Scores**: Review biometric scores and comparison results
-6. **Check Background**: Review any background check results
+6. **身元調査の確認**: 身元調査の結果を確認
 7. **Make Decision**: Based on all information, make an informed decision
 8. **Document Actions**: Add notes explaining any manual decisions
 
 ### Red Flags to Watch For
 
 - **Document Issues**:
-  - Expired documents
-  - Poor image quality
+  - 有効期限切れの書類
+  - 画像品質の低さ
   - Signs of tampering
   - Mismatched information
 
-- **Biometric Concerns**:
-  - Low liveness scores
-  - Poor face matching
-  - Multiple failed attempts
+- **生体認証の懸念点**:
+  - 低いライブネススコア
+  - 顔照合の一致度の低さ
+  - 複数回の失敗
 
-- **Data Inconsistencies**:
+- **データの不整合**:
   - Name mismatches
   - Date discrepancies
-  - Address inconsistencies
+  - 住所の不整合
 
-- **Background Check Alerts**:
-  - Criminal records
+- **身元調査のアラート**:
+  - 犯罪歴
   - Sanctions list matches
-  - Blacklist hits
+  - ブラックリストとの一致
 
-### Compliance Considerations
+### コンプライアンス上の考慮事項
 
 - **Data Privacy**: Ensure all data handling complies with privacy regulations
 - **Audit Trails**: Maintain complete records of all decisions
-- **Consistency**: Apply policies consistently across all reviews
+- **一貫性**: すべての審査にポリシーを一貫して適用
 - **Documentation**: Document all manual overrides and exceptions
 
 ---
 
 ## Search and Filter Capabilities
 
-### Search Options
+### 検索オプション
 
 - **By Name**: Search for users by first name, last name, or full name
 - **By Email**: Find users by email address
 - **By Document Number**: Search using document identification numbers
 - **By Phone**: Find users by phone number
 
-### Filter Options
+### フィルターオプション
 
 - **Status Filter**: Filter by verification status (Pending, Approved, Rejected, etc.)
 - **Date Range**: Filter by registration date or verification date
@@ -531,7 +531,7 @@ Manual overrides should be used judiciously and documented thoroughly. All decis
 - **Country**: Filter by user's country
 - **Project**: Filter by specific SmartEnroll project
 
-### Export Capabilities
+### エクスポート機能
 
 - **CSV Export**: Export user lists with selected data fields
 - **PDF Reports**: Generate detailed reports for specific users
@@ -541,13 +541,13 @@ Manual overrides should be used judiciously and documented thoroughly. All decis
 
 ## Security and Access Control
 
-### Role-Based Access
+### ロールベースのアクセス
 
 - **Admin**: Full access to all review features and manual overrides
 - **Reviewer**: Can review and make recommendations but may have limited override capabilities
 - **Viewer**: Read-only access to review information
 
-### Audit Logging
+### 監査ログの記録
 
 All actions are logged:
 
@@ -556,7 +556,7 @@ All actions are logged:
 - **Data Exports**: When and by whom data was exported
 - **Link Resends**: When enrollment links were resent
 
-### Data Protection
+### データ保護
 
 - **Encryption**: All data is encrypted in transit and at rest
 - **Access Controls**: Role-based access ensures only authorized personnel can view sensitive information
@@ -566,18 +566,18 @@ All actions are logged:
 
 ## Support and Troubleshooting
 
-### Common Issues
+### よくある問題
 
 **Issue**: Cannot see user in the list
-- **Solution**: Check filters, ensure user has completed registration, verify project assignment
+- **解決策**: フィルターを確認し、ユーザーが登録を完了していることとプロジェクトの割り当てを確認してください
 
 **Issue**: Documents not displaying
-- **Solution**: Check image format, verify upload was successful, check browser compatibility
+- **解決策**: 画像形式、アップロードの成否、ブラウザの互換性を確認してください
 
 **Issue**: Scores not updating
 - **Solution**: Wait for processing to complete, refresh the page, check system status
 
-### Getting Help
+### ヘルプ
 
 - **Documentation**: Refer to this guide and other SmartEnroll documentation
 - **Support Team**: Contact Verifik support for technical assistance
@@ -585,7 +585,7 @@ All actions are logged:
 
 ---
 
-## Frequently Asked Questions
+## よくある質問
 
 ### How long does it take for verification results to appear?
 
@@ -609,10 +609,10 @@ Some customization options are available. Contact support for advanced customiza
 
 ---
 
-:::tip Pro Tip
+:::tip ヒント
 Set up regular review schedules to ensure timely processing of pending verifications. This improves user experience and maintains compliance.
 :::
 
-:::warning Important
+:::warning 重要
 Always review all available information before making manual decisions. Incomplete reviews can lead to compliance issues or security risks.
 :::

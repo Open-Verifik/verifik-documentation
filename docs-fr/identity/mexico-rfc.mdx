@@ -1,8 +1,8 @@
 ---
 id: mexico-rfc
-title: "Mexico — RFC & Tax Compliance (CURP ↔ RFC)"
+title: "Mexique — RFC et conformité fiscale (CURP ↔ RFC)"
 sidebar_label: "🇲🇽 Mexique — RFC par CURP"
-description: "Retrieve and validate official Mexican SAT RFC (Registro Federal de Contribuyentes), homoclave, reverse CURP resolution, and SAT Art. 69 / 69-B compliance screening with Verifik's KYC & KYB API."
+description: "Obtenez et validez le RFC officiel du SAT mexicain (Registro Federal de Contribuyentes), l'homoclave, la résolution inverse de la CURP et le contrôle de conformité aux articles 69 / 69-B du SAT avec l'API KYC et KYB de Verifik."
 hide_table_of_contents: true
 keywords:
   - v2/mx/rfc
@@ -50,26 +50,26 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Mexico — RFC & Tax Compliance (`CURP ↔ RFC`)
+# Mexique — RFC et conformité fiscale (`CURP ↔ RFC`)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/mx/rfc"
-	title="Mexico — RFC & Tax Compliance (CURP ↔ RFC)"
-	summary="Retrieve and validate official Mexican SAT RFC (Registro Federal de Contribuyentes), homoclave, reverse CURP resolution, and SAT Art. 69 / 69-B compliance screening. Also available via alias GET /v2/mx/sat/rfc."
+	title="Mexique — RFC et conformité fiscale (CURP ↔ RFC)"
+	summary="Obtenez et validez le RFC officiel du SAT mexicain (Registro Federal de Contribuyentes), l'homoclave, la résolution inverse de la CURP et le contrôle de conformité aux articles 69 / 69-B du SAT. Également disponible via l'alias GET /v2/mx/sat/rfc."
 	headers={[
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Required response content type."
+			"description": "Type de contenu de réponse requis."
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik API JWT or client token."
+			"description": "Votre JWT d'API ou jeton client Verifik."
 		}
 	]}
 	queryParams={[
@@ -77,14 +77,14 @@ export const structuredData = {
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Mexican CURP (18 chars) or RFC (12 chars *Persona Moral*, 13 chars *Persona Física*). Case-insensitive.",
+			"description": "CURP mexicaine (18 caractères) ou RFC (12 caractères pour une *Persona Moral*, 13 caractères pour une *Persona Física*). Insensible à la casse.",
 			"example": "LOPE900501HDFGRN01` or `LOPE9005011A8"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CURP or RFC. Automatically inferred from documentNumber length if omitted.",
+			"description": "Type de document : CURP ou RFC. Déduit automatiquement de la longueur de documentNumber s'il est omis.",
 			"default": "Auto-detected",
 			"example": "CURP` / `RFC"
 		}
@@ -215,21 +215,21 @@ export const structuredData = {
 	]}
 />
 
-Verifik's **Mexico RFC API** enables bidirectional resolution and tax compliance verification between a Mexican **CURP** (*Clave Única de Registro de Población*) and an official **RFC** (*Registro Federal de Contribuyentes*):
+L'**API RFC du Mexique** de Verifik permet la résolution bidirectionnelle et la vérification de conformité fiscale entre une **CURP** mexicaine (*Clave Única de Registro de Población*) et un **RFC** officiel (*Registro Federal de Contribuyentes*) :
 
-- **Forward Resolution (`CURP → RFC`)**: Pass an 18-character CURP to retrieve the citizen's validated full name, demographic profile, 13-character RFC, 3-character homoclave, and tax compliance status.
-- **Reverse Resolution (`RFC → CURP`) & Entity Lookup**: Pass a 13-character **Persona Física RFC** or a 12-character **Persona Moral RFC** to validate its official structure and check digit, resolve the citizen's 18-character CURP and full demographic record (for individuals), or retrieve the registered entity profile and tax compliance standing.
-- **Official Tax Compliance Screening (Art. 69 & 69-B)**: Every lookup automatically screens the RFC against official tax compliance registries (including Article 69-B simulated operations lists and Article 69 firm, exigible, unlocated, convicted, and canceled tax credit lists).
+- **Résolution directe (`CURP → RFC`)** : transmettez une CURP de 18 caractères pour obtenir le nom complet validé du citoyen, son profil démographique, son RFC de 13 caractères, son homoclave de 3 caractères et son statut de conformité fiscale.
+- **Résolution inverse (`RFC → CURP`) et recherche d'entité** : transmettez un **RFC de Persona Física** de 13 caractères ou un **RFC de Persona Moral** de 12 caractères pour valider sa structure officielle et son chiffre de contrôle, retrouver la CURP de 18 caractères et la fiche démographique complète du citoyen (pour les particuliers), ou obtenir le profil de l'entité enregistrée et sa situation fiscale.
+- **Contrôle officiel de conformité fiscale (articles 69 et 69-B)** : chaque recherche contrôle automatiquement le RFC dans les registres officiels de conformité fiscale (y compris les listes d'opérations simulées de l'article 69-B et les listes de créances fiscales fermes, exigibles, de contribuables non localisés, condamnés et de créances annulées de l'article 69).
 
 ---
 
 ## Que valide cette API ?
 
-- **Bidirectional `CURP ↔ RFC` & Homoclave**: Retrieves the active 13-character RFC and 3-character homoclave from a CURP, or reverse-resolves the 18-character `curp` and demographic identity from a 13-character RFC.
-- **Structural & Modulo-11 Check Digit Verification**: Validates both 12-character (*Persona Moral*) and 13-character (*Persona Física*) RFCs against the official Annex III modulo-11 verification algorithm (`checkDigitValid`, `personType`).
-- **Demographic & Name Confirmation**: Returns the registered legal name parsed into `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (or `incorporationDate` for legal entities), `gender`, and `state`.
-- **Tax Compliance & Blacklist Screening (`satCompliance`)**: Screens the RFC against official Article 69-B (*Presuntos*, *Definitivos*, *Desvirtuados*, *Sentencia Favorable*) and Article 69 (*Créditos Firmes*, *Exigibles*, *No Localizados*, *Sentencias*, *Cancelados*) registries.
-- **Cryptographic Signature**: Includes a Verifik cryptographic signature with timestamp certifying origin and integrity.
+- **`CURP ↔ RFC` bidirectionnel et homoclave** : obtient le RFC actif de 13 caractères et l'homoclave de 3 caractères à partir d'une CURP, ou retrouve la `curp` de 18 caractères et l'identité démographique à partir d'un RFC de 13 caractères.
+- **Vérification de la structure et du chiffre de contrôle modulo 11** : valide les RFC de 12 caractères (*Persona Moral*) et de 13 caractères (*Persona Física*) selon l'algorithme officiel modulo 11 de l'annexe III (`checkDigitValid`, `personType`).
+- **Confirmation des données démographiques et du nom** : renvoie le nom légal enregistré, décomposé en `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (ou `incorporationDate` pour les personnes morales), `gender` et `state`.
+- **Conformité fiscale et contrôle des listes noires (`satCompliance`)** : contrôle le RFC dans les registres officiels de l'article 69-B (*Presuntos*, *Definitivos*, *Desvirtuados*, *Sentencia Favorable*) et de l'article 69 (*Créditos Firmes*, *Exigibles*, *No Localizados*, *Sentencias*, *Cancelados*).
+- **Signature cryptographique** : inclut une signature cryptographique Verifik horodatée qui certifie l'origine et l'intégrité.
 
 ---
 
@@ -237,58 +237,58 @@ Verifik's **Mexico RFC API** enables bidirectional resolution and tax compliance
 
 | Champ | Type | Description |
 | --- | --- | --- |
-| `documentType` | string | Requested or auto-detected input document type (`"CURP"` or `"RFC"`). |
-| `documentNumber` | string | Normalized uppercase input identifier (`CURP` or `RFC`). |
-| `curp` | string \| null | Citizen's 18-character CURP (present for *Personas Físicas* both when querying by CURP and when reverse-resolved from a 13-char RFC). |
-| `rfc` | string | Full 12-character (*Persona Moral*) or 13-character (*Persona Física*) Mexican RFC. |
-| `homoclave` | string | Official 3-character SAT homoclave (2 homonymy characters + 1 check digit). |
-| `personType` | string | `"FISICA"` (13-character individual RFC) or `"MORAL"` (12-character corporate RFC). |
-| `checkDigitValid` | boolean | Indicates whether the final character matches the official SAT Annex III modulo-11 check digit. |
-| `firstName` | string \| null | Given name(s) for *Personas Físicas*. |
-| `paternalSurname` | string \| null | First surname (*apellido paterno*) for *Personas Físicas*. |
-| `maternalSurname` | string \| null | Second surname (*apellido materno*) for *Personas Físicas*. |
-| `fullName` | string | Full legal name (*Persona Física*) or corporate legal name (*Razón Social* for *Persona Moral*). |
-| `dateOfBirth` | string \| null | Date of birth in `YYYY-MM-DD` format (*Personas Físicas*). |
-| `incorporationDate` | string \| null | Date of incorporation in `YYYY-MM-DD` format (*Personas Morales* when querying a 12-character RFC). |
-| `state` / `stateCode` | string \| null | Mexican federal entity name and 2-letter RENAPO code. |
-| `satCompliance` | object | Official SAT Article 69 & 69-B tax compliance summary (`isFlagged`, `in69B`, `status69B`, `inArt69`, `categoriesArt69`, `records`). |
+| `documentType` | string | Type de document saisi, demandé ou détecté automatiquement (`"CURP"` ou `"RFC"`). |
+| `documentNumber` | string | Identifiant saisi normalisé en majuscules (`CURP` ou `RFC`). |
+| `curp` | string \| null | CURP de 18 caractères du citoyen (présente pour les *Personas Físicas*, aussi bien lors d'une recherche par CURP que lors d'une résolution inverse à partir d'un RFC de 13 caractères). |
+| `rfc` | string | RFC mexicain complet de 12 caractères (*Persona Moral*) ou de 13 caractères (*Persona Física*). |
+| `homoclave` | string | Homoclave officielle du SAT à 3 caractères (2 caractères d'homonymie + 1 chiffre de contrôle). |
+| `personType` | string | `"FISICA"` (RFC de particulier à 13 caractères) ou `"MORAL"` (RFC d'entreprise à 12 caractères). |
+| `checkDigitValid` | boolean | Indique si le dernier caractère correspond au chiffre de contrôle officiel modulo 11 de l'annexe III du SAT. |
+| `firstName` | string \| null | Prénom(s) des *Personas Físicas*. |
+| `paternalSurname` | string \| null | Premier nom de famille (*apellido paterno*) des *Personas Físicas*. |
+| `maternalSurname` | string \| null | Second nom de famille (*apellido materno*) des *Personas Físicas*. |
+| `fullName` | string | Nom légal complet (*Persona Física*) ou raison sociale (*Razón Social* pour une *Persona Moral*). |
+| `dateOfBirth` | string \| null | Date de naissance au format `YYYY-MM-DD` (*Personas Físicas*). |
+| `incorporationDate` | string \| null | Date de constitution au format `YYYY-MM-DD` (*Personas Morales*, lors d'une recherche par RFC de 12 caractères). |
+| `state` / `stateCode` | string \| null | Nom de l'entité fédérative mexicaine et code RENAPO à 2 lettres. |
+| `satCompliance` | object | Synthèse officielle de conformité fiscale du SAT, articles 69 et 69-B (`isFlagged`, `in69B`, `status69B`, `inArt69`, `categoriesArt69`, `records`). |
 
 ---
 
-## Pricing
+## Tarifs
 
-| Endpoint Code | Endpoint URL | Price per Successful Query |
+| Code de l'endpoint | URL de l'endpoint | Prix par requête réussie |
 | --- | --- | --- |
 | `mexico_api_rfc_lookup` | `GET /v2/mx/rfc` | **$0.30 USD** |
 
-*Note: As with other Mexican identity endpoints (`/v2/mx/curp`, `/v2/mx/cedula-profesional`), failed queries (such as 404 or 409) do not consume credits.*
+*Remarque : comme pour les autres endpoints d'identité mexicains (`/v2/mx/curp`, `/v2/mx/cedula-profesional`), les requêtes en échec (404 ou 409, par exemple) ne consomment pas de crédits.*
 
 ---
 
-## Sandbox & Testing
+## Sandbox et tests
 
-When testing in the **Sandbox environment** (`mode: sandbox`), no live credits are deducted and deterministic mock data is returned:
+Lors des tests dans l'**environnement sandbox** (`mode: sandbox`), aucun crédit réel n'est déduit et des données fictives déterministes sont renvoyées :
 
-- **CURP Success Profile**: Use `documentNumber=LOPE900501HDFGRN01&documentType=CURP`. Returns test persona `ANA LOPEZ RUIZ` with RFC `LOPE9005011A8`, `homoclave: "1A8"`, and clean `satCompliance`.
-- **RFC Success Profile**: Use `documentNumber=LOPE9005011A8&documentType=RFC` (or any valid 12/13-char RFC). Returns deterministic identity and `satCompliance` fields.
-- **404 Trigger**: Use `documentNumber=LOPE900404HDFNTF01` (CURP) or `documentNumber=LOPE900404NTF` (RFC). Returns HTTP 404 `Record not found.`.
-
----
-
-## Common Use Cases
-
-- **Bidirectional KYC & Tax Onboarding**: Collect both CURP and official SAT RFC regardless of whether the user provides their CURP or their RFC.
-- **KYB Supplier & Vendor Screening (Art. 69-B EFOS)**: Automatically screen suppliers and counterparties against official SAT Article 69-B (*Empresas que Facturan Operaciones Simuladas*) and Article 69 tax debtor lists before issuing payments or deducting CFDI invoices.
-- **Fintech & CFDI Billing Compliance**: Validate that a customer's 12 or 13-character RFC has a valid check digit and matches their legal name before issuing electronic invoices.
-- **Payroll & HR Validation**: Verify that newly hired employees have an active RFC and consistent demographic records.
+- **Profil CURP réussi** : utilisez `documentNumber=LOPE900501HDFGRN01&documentType=CURP`. Renvoie la personne de test `ANA LOPEZ RUIZ` avec le RFC `LOPE9005011A8`, `homoclave: "1A8"` et un `satCompliance` sans signalement.
+- **Profil RFC réussi** : utilisez `documentNumber=LOPE9005011A8&documentType=RFC` (ou tout RFC valide de 12/13 caractères). Renvoie des champs d'identité et `satCompliance` déterministes.
+- **Déclencheur 404** : utilisez `documentNumber=LOPE900404HDFNTF01` (CURP) ou `documentNumber=LOPE900404NTF` (RFC). Renvoie HTTP 404 `Record not found.`.
 
 ---
 
-## Related Endpoints
+## Cas d'usage courants
 
-- [🇲🇽 Mexico — CURP](/verifik-fr/identity/mexico): Comprehensive demographic validation via CURP.
-- [🇲🇽 Mexico — Professional License](/verifik-fr/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
-- [🇲🇽 Mexico — INE Validation](/verifik-fr/identity/mexico-ine): Validate official Mexican voting credentials.
+- **KYC et enregistrement fiscal bidirectionnels** : collectez à la fois la CURP et le RFC officiel du SAT, que l'utilisateur fournisse sa CURP ou son RFC.
+- **Contrôle KYB des fournisseurs (article 69-B, EFOS)** : contrôlez automatiquement les fournisseurs et contreparties dans les listes officielles de l'article 69-B du SAT (*Empresas que Facturan Operaciones Simuladas*) et de débiteurs fiscaux de l'article 69 avant d'émettre des paiements ou de déduire des factures CFDI.
+- **Conformité de la facturation CFDI et fintech** : validez que le RFC de 12 ou 13 caractères d'un client a un chiffre de contrôle valide et correspond à son nom légal avant d'émettre des factures électroniques.
+- **Validation de la paie et RH** : vérifiez que les nouveaux employés disposent d'un RFC actif et de données démographiques cohérentes.
+
+---
+
+## Endpoints associés
+
+- [🇲🇽 Mexique — CURP](/verifik-fr/identity/mexico) : validation démographique complète par CURP.
+- [🇲🇽 Mexique — Licence professionnelle](/verifik-fr/identity/mexico-cedula-profesional) : consultez les diplômes universitaires et licences professionnelles officiels.
+- [🇲🇽 Mexique — Validation INE](/verifik-fr/identity/mexico-ine) : validez les cartes d'électeur mexicaines officielles.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -299,6 +299,6 @@ When testing in the **Sandbox environment** (`mode: sandbox`), no live credits a
 GET https://api.verifik.co/v2/mx/rfc
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Paramètres de requête : `documentNumber`, `documentType`
 
 </details>

@@ -1,8 +1,8 @@
 ---
 id: delete-a-document-validation
-title: "Delete a Document Validation"
+title: "문서 검증 삭제"
 sidebar_label: "문서 검증 삭제"
-description: "Permanently remove a specific document validation record"
+description: "특정 문서 검증 레코드를 영구 제거합니다"
 hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-validations/{id}
@@ -12,24 +12,24 @@ slug: /resources/delete-a-document-validation
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Document Validation
+# 문서 검증 삭제
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}"
-	title="Delete a Document Validation"
-	summary="Permanently delete a specific Document Validation record from your Verifik account. To purge only the stored document images while keeping audit metadata, use DELETE /v2/document-validations/{id}/files."
+	title="문서 검증 삭제"
+	summary="Verifik 계정에서 특정 문서 검증 레코드를 영구 삭제합니다. 감사 메타데이터는 유지하고 저장된 문서 이미지만 제거하려면 DELETE /v2/document-validations/{id}/files를 사용하세요."
 	badges={[
-		{ label: "Permanent irreversible delete", tone: "warning" },
-		{ label: "Tenant-scoped", tone: "info" },
+		{ label: "되돌릴 수 없는 영구 삭제", tone: "warning" },
+		{ label: "테넌트 범위", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "Unique ObjectId of the Document Validation to permanently remove." },
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "영구 제거할 문서 검증의 고유 ObjectId입니다." },
 	]}
 	sampleParams={{ id: "document_validation_123456789" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Document validation deleted.",
+			description: "문서 검증이 삭제되었습니다.",
 			body: {
 				success: true,
 				message: "Document validation deleted successfully",
@@ -49,8 +49,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-:::warning Permanent Deletion
-This action cannot be undone and may affect related App Registrations or project flow records. Consider exporting audit data before deleting.
+:::warning 영구 삭제
+이 작업은 되돌릴 수 없으며 관련 앱 등록이나 프로젝트 플로우 레코드에 영향을 줄 수 있습니다. 삭제하기 전에 감사 데이터를 내보내는 것이 좋습니다.
 :::
 
 <details>
@@ -62,7 +62,7 @@ This action cannot be undone and may affect related App Registrations or project
 DELETE https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
 - 경로 매개변수: `id` (필수).
 
 </details>

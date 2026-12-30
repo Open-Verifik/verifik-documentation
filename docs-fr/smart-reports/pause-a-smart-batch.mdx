@@ -153,7 +153,7 @@ Mettez en pause un `SmartBatch` actif (ainsi que toute exécution `FeatureRunner
 
 Les lots en file d'attente ou navigateur doivent être au statut `"processing"` ou `"pending"` (`400 batch_not_pausable` sinon). Les lots adossés à une exécution `FeatureRunner` requièrent que l'exécution soit au statut `"queued"` ou `"processing"` (`400 run_not_pausable` sinon). La mise en pause ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - Pour mettre en pause un lot par programmation, utilisez toujours ce point de terminaison plutôt que `PUT /v2/smart-batches/{id}` (qui n'accepte pas `"paused"`).
 - Un lot adossé à `FeatureRunner` renvoie `400 BadRequest` avec `run_not_pausable` si son exécution n'est pas au statut `"queued"` ou `"processing"`.
@@ -177,6 +177,6 @@ Les lots en file d'attente ou navigateur doivent être au statut `"processing"` 
 POST https://api.verifik.co/v2/smart-batches/{id}/pause
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

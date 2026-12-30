@@ -1,52 +1,52 @@
 ---
 id: the-app-login-object
-title: "The App Login Object"
+title: "L'objet App Login"
 sidebar_label: "L'objet Connexion d'application"
-description: "The App Login object represents user authentication sessions"
+description: "L'objet App Login représente les sessions d'authentification des utilisateurs"
 slug: /resources/the-app-login-object
 ---
 
-### Overview
+### Présentation
 
-The App Login object represents user authentication sessions in Verifik. It tracks login attempts and links them to specific validation methods (email, phone, or biometric).
+L'objet App Login représente les sessions d'authentification des utilisateurs dans Verifik. Il suit les tentatives de connexion et les relie à des méthodes de validation précises (e-mail, téléphone ou biométrie).
 
-### Attributes
+### Attributs
 
 #### `client`
 **Type :** string (identifiant de référence)  
 **Requis :** Oui
 
-Client ID associated with this login request.
+ID du client associé à cette demande de connexion.
 
 #### `name`
 **Type :** String  
 **Requis :** Non
 
-Optional name for the login session.
+Nom facultatif de la session de connexion.
 
 #### `status`
 **Type :** String  
 **Requis :** Non
 
-Status of the login request (e.g., pending, completed, failed).
+Statut de la demande de connexion (par exemple, pending, completed, failed).
 
 #### `project`
 **Type :** string (identifiant de référence)  
 **Requis :** Oui
 
-Project ID linked to this login request.
+ID du projet lié à cette demande de connexion.
 
 #### `projectFlow`
 **Type :** string (identifiant de référence)  
 **Requis :** Oui
 
-ProjectFlow ID that defines the flow configuration for this login.
+ID du ProjectFlow qui définit la configuration du flux de cette connexion.
 
 #### `type`
 **Type :** String  
 **Requis :** Oui
 
-Type of login being attempted. Must be one of:
+Type de connexion tentée. Doit être l'une des valeurs suivantes :
 * `email`
 * `phone`
 * `faceLiveness`
@@ -55,31 +55,31 @@ Type of login being attempted. Must be one of:
 **Type :** string (identifiant de référence)  
 **Requis :** Non
 
-Reference to the EmailValidation object if an email-based login is used.
+Référence à l'objet EmailValidation en cas de connexion par e-mail.
 
 #### `phoneValidation`
 **Type :** string (identifiant de référence)  
 **Requis :** Non
 
-Reference to the PhoneValidation object if a phone-based login is used.
+Référence à l'objet PhoneValidation en cas de connexion par téléphone.
 
 #### `biometricValidation`
 **Type :** string (identifiant de référence)  
 **Requis :** Non
 
-Reference to the BiometricValidation object if a biometric login is used.
+Référence à l'objet BiometricValidation en cas de connexion biométrique.
 
 #### `face`
 **Type :** string (identifiant de référence)  
 **Requis :** Non
 
-Reference to the IdentityImage object, used for facial recognition or liveness checks.
+Référence à l'objet IdentityImage, utilisé pour la reconnaissance faciale ou les contrôles de vivacité.
 
 #### `accessControlLog`
 **Type :** string (identifiant de référence)  
 **Requis :** Non
 
-Reference to the AccessControlLog object, used to log access control actions related to this login.
+Référence à l'objet AccessControlLog, qui consigne les actions de contrôle d'accès liées à cette connexion.
 
 ### Exemple d'objet
 

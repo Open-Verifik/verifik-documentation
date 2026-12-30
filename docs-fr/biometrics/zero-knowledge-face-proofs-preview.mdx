@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-preview
-title: "Preview HumanID"
+title: "Aperçu d'un HumanID"
 sidebar_label: "Aperçu d'un HumanID"
-description: "Examine a HumanID to view its metadata and configuration without performing biometric verification"
+description: "Examinez un HumanID pour consulter ses métadonnées et sa configuration sans vérification biométrique"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/preview
@@ -12,26 +12,26 @@ slug: /biometrics/humanID-preview
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Preview HumanID
+# Aperçu d'un HumanID
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/preview"
-	title="Preview HumanID (Public Metadata)"
-	summary="Inspect a HumanID token's publicData, passwordLayer, and requireLiveness settings without performing biometric verification or consuming credits."
+	title="Aperçu d'un HumanID (métadonnées publiques)"
+	summary="Consultez les paramètres publicData, passwordLayer et requireLiveness d'un jeton HumanID sans vérification biométrique ni consommation de crédits."
 	badges={[
-		{ label: "Free inspection (0 credits)", tone: "success" },
-		{ label: "No biometric verification performed", tone: "info" },
+		{ label: "Consultation gratuite (0 crédit)", tone: "success" },
+		{ label: "Aucune vérification biométrique effectuée", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{ name: "humanID", type: "string", required: true, example: "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFF...", description: "The encrypted HumanID token to examine." },
-		{ name: "os", type: "string", required: false, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Optional OS hint (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "verifierKey", type: "string", required: false, description: "Optional verifier key for additional validation." },
+		{ name: "humanID", type: "string", required: true, example: "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFF...", description: "Le jeton HumanID chiffré à examiner." },
+		{ name: "os", type: "string", required: false, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Indication facultative du système d'exploitation (`DESKTOP`, `ANDROID`, `IOS`)." },
+		{ name: "verifierKey", type: "string", required: false, description: "Clé de vérificateur facultative pour une validation supplémentaire." },
 	]}
 	sampleBody={{
 		os: "DESKTOP",
@@ -42,7 +42,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Public metadata and security configuration of the HumanID.",
+			description: "Métadonnées publiques et configuration de sécurité du HumanID.",
 			body: {
 				data: {
 					passwordLayer: "WithPassword",
@@ -62,9 +62,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Remarques
 
-- `passwordLayer` indicates whether a password is required (`WithPassword` or `WithoutPassword`).
-- Private `metadata` remains encrypted and is never returned by `preview`.
-- No credits are charged for preview calls.
+- `passwordLayer` indique si un mot de passe est requis (`WithPassword` ou `WithoutPassword`).
+- Les `metadata` privées restent chiffrées et ne sont jamais renvoyées par `preview`.
+- Aucun crédit n'est facturé pour les appels de prévisualisation.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -76,6 +76,6 @@ POST https://api.verifik.co/v2/human-id/preview
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `humanID`. Optional: `os`, `verifierKey`.
+- Corps requis : `humanID`. Facultatif : `os`, `verifierKey`.
 
 </details>

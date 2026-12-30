@@ -1,8 +1,8 @@
 ---
 id: retrieve-an-app-registration
-title: "Get App Registration"
+title: "앱 등록 조회"
 sidebar_label: "앱 등록 조회"
-description: "Retrieve a specific app registration by ID"
+description: "ID로 특정 앱 등록을 조회합니다"
 hide_table_of_contents: true
 keywords:
   - 'v2/app-registrations/{id}'
@@ -25,14 +25,14 @@ slug: /resources/app-registrations/retrieve-an-app-registration
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Get App Registration
+# 앱 등록 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations/{id}"
-	title="Get App Registration"
-	summary="Retrieve detailed information about a specific app registration by its ID. You can populate related objects like validations, project, and project flow."
+	title="앱 등록 조회"
+	summary="ID로 특정 앱 등록의 상세 정보를 조회합니다. 검증, 프로젝트, 프로젝트 플로우 등 관련 객체를 채워서 가져올 수 있습니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the app registration"
+			"description": "앱 등록의 고유 식별자"
 		}
 	]}
 	queryParams={[
@@ -60,7 +60,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "array",
 			"required": false,
-			"description": "Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person, face, documentFace, compareFaceVerification, cryptoValidation, formSubmittion, signature, accessControlLog"
+			"description": "관련 객체를 포함합니다. 사용 가능: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person, face, documentFace, compareFaceVerification, cryptoValidation, formSubmittion, signature, accessControlLog"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -133,23 +133,23 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Reading face-comparison scores (SmartEnroll)
+### 얼굴 비교 점수 읽기(SmartEnroll)
 
-There is **no** public `GET /v2/face-verifications/:id` (or similar) to load a FaceVerification by id alone. After a hosted face compare, the score lives on the linked `FaceVerification` document referenced by `compareFaceVerification` on the app registration.
+id만으로 FaceVerification을 불러오는 공개 `GET /v2/face-verifications/:id`(또는 유사한 엔드포인트)는 **없습니다**. 호스팅된 얼굴 비교 후 점수는 앱 등록의 `compareFaceVerification`이 참조하는 연결된 `FaceVerification` 문서에 저장됩니다.
 
 ```
 GET https://api.verifik.co/v2/app-registrations/{id}?populates[]=compareFaceVerification
 ```
 
-The populated object includes fields such as `result.score`, `result.passed`, `result.compare_min_score`, and `comparedAt`. FaceVerification records use a TTL of about **90 days** in production (shorter in development); after expiry the populate may be empty even if the app registration remains.
+채워진 객체에는 `result.score`, `result.passed`, `result.compare_min_score`, `comparedAt` 등의 필드가 포함됩니다. FaceVerification 레코드의 TTL은 운영 환경에서 약 **90일**입니다(개발 환경에서는 더 짧음). 만료 후에는 앱 등록이 남아 있어도 채워진 값이 비어 있을 수 있습니다.
 
 ### 참고
 
-- **Populates**: Use `populates[]` query parameter to include related objects in the response. This reduces the need for additional API calls.
-- **No continuation URL**: This response does not include a hosted resume `link`. Use [Resend an App Registration Link](/verifik-ko/resources/app-registrations/resend-an-app-registration-link) when the user needs to continue SmartEnroll.
-- **Token Access**: When using an app registration token, you can access your own registration by using the `/me` endpoint or by omitting the ID.
-- **Status Values**: Status can be `STARTED`, `ONGOING`, `COMPLETED`, `COMPLETED_WITHOUT_KYC`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, or `EXPIRED`.
-- **Related Objects**: Populated objects include full details instead of just identifier references.
+- **Populates**: `populates[]` 쿼리 매개변수를 사용하여 관련 객체를 응답에 포함하세요. 추가 API 호출을 줄일 수 있습니다.
+- **계속 진행 URL 없음**: 이 응답에는 호스팅된 재개용 `link`가 포함되지 않습니다. 사용자가 SmartEnroll을 계속해야 하는 경우 [앱 등록 링크 재전송](/verifik-ko/resources/app-registrations/resend-an-app-registration-link)을 사용하세요.
+- **토큰 접근**: 앱 등록 토큰을 사용하는 경우 `/me` 엔드포인트를 사용하거나 ID를 생략하여 자신의 등록에 접근할 수 있습니다.
+- **상태 값**: 상태는 `STARTED`, `ONGOING`, `COMPLETED`, `COMPLETED_WITHOUT_KYC`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, `EXPIRED` 중 하나입니다.
+- **관련 객체**: populate된 객체는 식별자 참조만이 아니라 전체 세부 정보를 포함합니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -160,7 +160,7 @@ The populated object includes fields such as `result.score`, `result.passed`, `r
 GET https://api.verifik.co/v2/app-registrations/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- 경로 매개변수: `id`
+- 쿼리 매개변수: `populates[]`
 
 </details>

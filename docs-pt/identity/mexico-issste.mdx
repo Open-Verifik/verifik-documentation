@@ -1,8 +1,8 @@
 ---
 id: mexico-issste
-title: "Mexico — ISSSTE Social Security Affiliation"
+title: "México — Filiação à seguridade social ISSSTE"
 sidebar_label: "🇲🇽 México — Afiliação ISSSTE"
-description: "Verify Mexican public sector social security affiliation (ISSSTE) and official non-affiliation certificates by CURP, including labor status, official folio, certificate UUID, and digital seal."
+description: "Verifique por CURP a filiação à previdência social do setor público mexicano (ISSSTE) e os certificados oficiais de não filiação, incluindo situação trabalhista, fólio oficial, UUID do certificado e selo digital."
 hide_table_of_contents: true
 keywords:
   - v2/mx/issste/affiliation
@@ -47,26 +47,26 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Mexico — ISSSTE Social Security Affiliation
+# México — Filiação à seguridade social ISSSTE
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/mx/issste/affiliation"
-	title="Mexico — ISSSTE Social Security Affiliation"
-	summary="Verify Mexican public sector social security affiliation (ISSSTE) and official non-affiliation certificates by CURP, including labor status, official folio, certificate UUID, and digital seal."
+	title="México — Filiação à seguridade social ISSSTE"
+	summary="Verifique por CURP a filiação à previdência social do setor público mexicano (ISSSTE) e os certificados oficiais de não filiação, incluindo situação trabalhista, fólio oficial, UUID do certificado e selo digital."
 	headers={[
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Required response content type."
+			"description": "Tipo de conteúdo de resposta obrigatório."
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik API JWT or client token."
+			"description": "Seu JWT da API ou token de cliente da Verifik."
 		}
 	]}
 	queryParams={[
@@ -74,14 +74,14 @@ export const structuredData = {
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Mexican CURP (18 characters). Case-insensitive.",
+			"description": "CURP mexicana (18 caracteres). Não diferencia maiúsculas de minúsculas.",
 			"example": "LOPE900501HDFGRN01"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type. Allowed value: CURP.",
+			"description": "Tipo de documento. Valor permitido: CURP.",
 			"default": "CURP",
 			"enum": [
 				"CURP"
@@ -92,7 +92,7 @@ export const structuredData = {
 			"name": "includePdf",
 			"type": "boolean",
 			"required": false,
-			"description": "Whether to return the official digitally signed PDF certificate encoded as Base64 in certificate.pdfBase64.",
+			"description": "Indica se o certificado PDF oficial assinado digitalmente deve ser retornado, codificado em Base64, em certificate.pdfBase64.",
 			"default": false,
 			"example": "true"
 		}
@@ -154,67 +154,67 @@ export const structuredData = {
 	]}
 />
 
-Verifik's **Mexico ISSSTE Affiliation API** allows organizations, employers, and compliance teams to verify a citizen's public sector social security affiliation status and retrieve official non-affiliation certificates directly using an 18-character **CURP** (*Clave Única de Registro de Población*):
+A **API de filiação ao ISSSTE do México** da Verifik permite que organizações, empregadores e equipes de conformidade verifiquem a situação de filiação de um cidadão à previdência social do setor público e obtenham certificados oficiais de não filiação diretamente com uma **CURP** de 18 caracteres (*Clave Única de Registro de Población*):
 
-- **Labor Status Verification**: Determines whether the person is currently active (*ACTIVO*), inactive with historical records (*INACTIVO*), or unlocated (*NO LOCALIZADO*) in the federal public sector social security registry.
-- **Certified Digital Details**: Extracts the official certificate metadata, including barcode folio number, unique identifier (UUID), issuance timestamp, and cryptographic digital seal.
-- **Official Signed PDF Document**: Generates and downloads the official digitally signed PDF certificate (*Constancia de Acreditación de No Afiliación*) encoded as Base64 when requested (`includePdf=true`).
-- **Federal Demographic Validation**: Validates and returns the citizen's official legal name parsed into `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth`, `sex`, and `gender`.
+- **Verificação da situação trabalhista**: determina se a pessoa está ativa (*ACTIVO*), inativa com registros históricos (*INACTIVO*) ou não localizada (*NO LOCALIZADO*) no registro federal de previdência social do setor público.
+- **Dados digitais certificados**: extrai os metadados oficiais do certificado, incluindo número de fólio do código de barras, identificador único (UUID), data e hora de emissão e selo digital criptográfico.
+- **Documento PDF oficial assinado**: gera e baixa, quando solicitado (`includePdf=true`), o certificado PDF oficial assinado digitalmente (*Constancia de Acreditación de No Afiliación*), codificado em Base64.
+- **Validação demográfica federal**: valida e retorna o nome legal oficial do cidadão, separado em `firstName`, `paternalSurname`, `maternalSurname`, `dateOfBirth`, `sex` e `gender`.
 
 ---
 
 ## O que esta API valida?
 
-- **Affiliation Status (`affiliationStatus`)**: Reports whether the individual has an active public sector labor relationship with the Mexican government (`ACTIVO`), previously worked in the federal public sector but is now inactive (`INACTIVO`), or has never had registered contributions (`NO LOCALIZADO`).
-- **Demographic Confirmation**: Verifies the citizen's identity and returns normalized demographic attributes: `firstName`, `lastName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (`YYYY-MM-DD`), `sex`, and `gender`.
-- **Digital Certificate Verification (`certificate`)**: Returns the official certificate details:
-  - `folio`: The unique registration folio printed alongside the barcode (e.g. `082611565`).
-  - `uuid`: The official cryptographic UUID tracking the certification record.
-  - `issuedAt`: The precise date and time of certificate generation.
-  - `digitalSeal`: The base64-encoded official cryptographic hash ensuring tamper-proof legal validity.
-  - `pdfBase64`: (Optional) The complete official digitally signed PDF certificate.
-- **Verifik Cryptographic Signature**: Every response is signed by Verifik to certify origin and timestamp integrity.
+- **Situação de filiação (`affiliationStatus`)**: informa se a pessoa tem vínculo trabalhista ativo no setor público com o governo mexicano (`ACTIVO`), se já trabalhou no setor público federal mas está inativa (`INACTIVO`) ou se nunca teve contribuições registradas (`NO LOCALIZADO`).
+- **Confirmação demográfica**: verifica a identidade do cidadão e retorna atributos demográficos normalizados: `firstName`, `lastName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (`YYYY-MM-DD`), `sex` e `gender`.
+- **Verificação do certificado digital (`certificate`)**: retorna os dados do certificado oficial:
+  - `folio`: o fólio de registro único impresso ao lado do código de barras (por exemplo, `082611565`).
+  - `uuid`: o UUID criptográfico oficial que rastreia o registro da certificação.
+  - `issuedAt`: a data e hora exatas de geração do certificado.
+  - `digitalSeal`: o hash criptográfico oficial codificado em base64 que garante validade legal à prova de adulteração.
+  - `pdfBase64`: (opcional) o certificado PDF oficial completo assinado digitalmente.
+- **Assinatura criptográfica da Verifik**: cada resposta é assinada pela Verifik para certificar a origem e a integridade da data e hora.
 
 ---
 
-## API Reference
+## Referência da API
 
 ### Notas
 
-- This endpoint carries a starting price of **`0.50` credits**.
-- Queries that return 404 (Record not found) or 409 (Validation errors) do not deduct credits.
-- To obtain the full digitally signed PDF file, provide the query parameter `includePdf=true`.
+- Este endpoint tem preço inicial de **`0.50` créditos**.
+- Consultas que retornam 404 (registro não encontrado) ou 409 (erros de validação) não descontam créditos.
+- Para obter o arquivo PDF completo assinado digitalmente, informe o parâmetro de consulta `includePdf=true`.
 
 ---
 
-## Sandbox & Testing
+## Sandbox e testes
 
-When testing in the **Sandbox environment** (`mode: sandbox`), no credits are deducted and deterministic mock data is returned:
+Ao testar no **ambiente sandbox** (`mode: sandbox`), nenhum crédito é descontado e dados fictícios determinísticos são retornados:
 
-| Test Profile / Probe | Número do documento | Expected Result | Descrição |
+| Perfil / caso de teste | Número do documento | Resultado esperado | Descrição |
 | --- | --- | --- | --- |
-| **Standard Inactive Profile** | `LOPE900501HDFGRN01` | `200 OK` | Valid test persona `MARIA ELENA LOPEZ GARCIA`, status `INACTIVO`, certified folio `082603377`. |
-| **With Base64 PDF Certificate** | `LOPE900501HDFGRN01` (`includePdf=true`) | `200 OK` | Includes official signed certificate PDF in `certificate.pdfBase64`. |
-| **Fixture Profile 2** | `PERJ900502HDFRRD02` | `200 OK` | Valid test persona `JOSE ANTONIO PEREZ RODRIGUEZ`. |
-| **Fixture Profile 3** | `MARF900503HDFRNF03` | `200 OK` | Valid test persona `CARLA ISABEL MARTINEZ FERNANDEZ`. |
-| **Record Not Found (404)** | `LOPE900404HDFNTF01` | `404 Not Found` | Simulates an unlocated or non-existent CURP. |
-| **Invalid CURP Format (409)** | `INVALID123` | `409 Conflict` | Returns `MissingParameter` or `InvalidDocumentFormat`. |
+| **Perfil inativo padrão** | `LOPE900501HDFGRN01` | `200 OK` | Pessoa de teste válida `MARIA ELENA LOPEZ GARCIA`, situação `INACTIVO`, fólio certificado `082603377`. |
+| **Com certificado PDF em Base64** | `LOPE900501HDFGRN01` (`includePdf=true`) | `200 OK` | Inclui o certificado PDF oficial assinado em `certificate.pdfBase64`. |
+| **Perfil de teste 2** | `PERJ900502HDFRRD02` | `200 OK` | Pessoa de teste válida `JOSE ANTONIO PEREZ RODRIGUEZ`. |
+| **Perfil de teste 3** | `MARF900503HDFRNF03` | `200 OK` | Pessoa de teste válida `CARLA ISABEL MARTINEZ FERNANDEZ`. |
+| **Registro não encontrado (404)** | `LOPE900404HDFNTF01` | `404 Not Found` | Simula uma CURP não localizada ou inexistente. |
+| **Formato de CURP inválido (409)** | `INVALID123` | `409 Conflict` | Retorna `MissingParameter` ou `InvalidDocumentFormat`. |
 
 ---
 
-## Common Use Cases
+## Casos de uso comuns
 
-- **Employment Onboarding & Pre-Hiring Compliance**: Verify that candidates joining private companies do not have an active public sector appointment or conflict of interest.
-- **Academic & University Enrollments**: Streamline student and faculty registration by automatically obtaining official non-affiliation proof required for healthcare subsidies and scholarships.
-- **Legal & Social Security Audit**: Provide verifiable audit trails with digital seal and barcode folio numbers for labor background checks.
+- **Admissão de funcionários e conformidade pré-contratação**: verifique se os candidatos que ingressam em empresas privadas não têm cargo ativo no setor público nem conflito de interesses.
+- **Matrículas acadêmicas e universitárias**: agilize o cadastro de alunos e professores obtendo automaticamente o comprovante oficial de não filiação exigido para subsídios de saúde e bolsas de estudo.
+- **Auditoria jurídica e previdenciária**: forneça trilhas de auditoria verificáveis, com selo digital e números de fólio do código de barras, para verificações de antecedentes trabalhistas.
 
 ---
 
-## Related Endpoints
+## Endpoints relacionados
 
-- [🇲🇽 Mexico — CURP](/verifik-pt/identity/mexico): Comprehensive demographic validation via CURP.
-- [🇲🇽 Mexico — RFC & Tax Compliance](/verifik-pt/identity/mexico-rfc): Bidirectional RFC and SAT Article 69 / 69-B compliance validation.
-- [🇲🇽 Mexico — Professional License](/verifik-pt/identity/mexico-cedula-profesional): Query official university degrees and professional licenses.
+- [🇲🇽 México — CURP](/verifik-pt/identity/mexico): validação demográfica completa por CURP.
+- [🇲🇽 México — RFC e conformidade fiscal](/verifik-pt/identity/mexico-rfc): validação bidirecional de RFC e de conformidade com os artigos 69 / 69-B do SAT.
+- [🇲🇽 México — Licença profissional](/verifik-pt/identity/mexico-cedula-profesional): consulte diplomas universitários e licenças profissionais oficiais.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -225,6 +225,6 @@ When testing in the **Sandbox environment** (`mode: sandbox`), no credits are de
 GET https://api.verifik.co/v2/mx/issste/affiliation
 ```
 
-- Query params: `documentNumber`, `documentType`, `includePdf`
+- Parâmetros de consulta: `documentNumber`, `documentType`, `includePdf`
 
 </details>

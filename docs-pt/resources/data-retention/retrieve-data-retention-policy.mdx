@@ -1,21 +1,21 @@
 ---
 id: retrieve-data-retention-policy
-title: Retrieve Retention Policy
+title: "Obter política de retenção"
 sidebar_label: "Consultar a política de retenção"
-description: Resolve the active effective data retention policy for an account or project
+description: "Obtenha a política de retenção de dados efetivamente em vigor para uma conta ou projeto"
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve Retention Policy
+# Obter política de retenção
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/data-retention/policy"
-	title="Retrieve Retention Policy"
-	summary="Resolves the hierarchical data retention policy for the authenticated client, with optional project and project flow overrides."
+	title="Obter política de retenção"
+	summary="Resolve a política hierárquica de retenção de dados do cliente autenticado, com substituições opcionais por projeto e fluxo de projeto."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,14 +35,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "projectId",
 			"type": "string",
 			"required": false,
-			"description": "Optional project ID to resolve project-specific retention overrides",
+			"description": "ID de projeto opcional para resolver substituições de retenção específicas do projeto",
 			"example": "6266193db77ccc8111730c90"
 		},
 		{
 			"name": "projectFlowId",
 			"type": "string",
 			"required": false,
-			"description": "Optional project flow ID to resolve flow-specific retention overrides"
+			"description": "ID de fluxo de projeto opcional para resolver substituições de retenção específicas do fluxo"
 		}
 	]}
 	sampleQuery={{"projectId":"6266193db77ccc8111730c90"}}
@@ -98,6 +98,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/data-retention/policy
 ```
 
-- Query params: `projectId`, `projectFlowId`
+- Parâmetros de consulta: `projectId`, `projectFlowId`
 
 </details>

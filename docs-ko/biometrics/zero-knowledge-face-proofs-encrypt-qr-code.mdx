@@ -1,8 +1,8 @@
 ---
 id: zero-knowledge-face-proofs-encrypt-qr-code
-title: "Encrypt HumanID QR Code"
+title: "HumanID QR 코드 암호화"
 sidebar_label: "HumanID QR 코드 암호화"
-description: "Create a HumanID and encapsulate it in a QR code"
+description: "HumanID를 생성하고 QR 코드에 담습니다"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/encrypt-qr-code
@@ -12,33 +12,33 @@ slug: /biometrics/humanID-encrypt-qr-code
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Encrypt HumanID QR Code
+# HumanID QR 코드 암호화
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/encrypt-qr-code"
-	title="Encrypt HumanID QR Code"
-	summary="Create a Zero-Knowledge HumanID verifiable credential and return it encapsulated inside a scannable base64 PNG QR code (humanIDQR) for offline sharing, mobile wallets, and physical access cards."
+	title="HumanID QR 코드 암호화"
+	summary="영지식 HumanID 검증 가능 자격증명을 생성하고, 오프라인 공유, 모바일 지갑, 물리적 출입 카드에 사용할 수 있도록 스캔 가능한 base64 PNG QR 코드(humanIDQR)에 담아 반환합니다."
 	badges={[
-		{ label: "Returns Base64 PNG QR (humanIDQR)", tone: "info" },
-		{ label: "Zero Biometric Template Storage", tone: "success" },
+		{ label: "Base64 PNG QR 반환(humanIDQR)", tone: "info" },
+		{ label: "생체 템플릿 저장 없음", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "`humanAuthn:execute` 권한이 있는 Verifik JWT Bearer 토큰." },
 	]}
 	bodyParams={[
-		{ name: "publicData", type: "object", required: true, description: "Public string key-value map stored with the HumanID." },
-		{ name: "metadata", type: "object", required: true, description: "Private string key-value map encrypted into the HumanID." },
-		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "Capture operating system (`DESKTOP`, `ANDROID`, `IOS`)." },
-		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "Unique alphanumeric identifier (no spaces or special characters)." },
-		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "Require a live face when decrypting later." },
-		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "Require a live face during HumanID creation." },
-		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "Liveness anti-spoof strictness." },
-		{ name: "password", type: "string", required: false, description: "Optional password layer." },
-		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "cloud", "none"], description: "Store in IPFS (`ipfs`), Verifik managed cloud storage (`cloud`), or return without Verifik persistence (`none`)." },
+		{ name: "publicData", type: "object", required: true, description: "HumanID와 함께 저장되는 공개 문자열 키-값 맵." },
+		{ name: "metadata", type: "object", required: true, description: "HumanID에 암호화되어 저장되는 비공개 문자열 키-값 맵." },
+		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64로 인코딩된 얼굴 이미지." },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "촬영 운영 체제(`DESKTOP`, `ANDROID`, `IOS`)." },
+		{ name: "identifier", type: "string", required: true, example: "usr88421", description: "고유한 영숫자 식별자(공백이나 특수 문자 불가)." },
+		{ name: "requireLiveness", type: "boolean", required: true, default: false, description: "나중에 복호화할 때 실제 얼굴을 요구합니다." },
+		{ name: "livenessDetectionPriorCreation", type: "boolean", required: false, description: "HumanID를 생성할 때 실제 얼굴을 요구합니다." },
+		{ name: "tolerance", type: "string", required: false, default: "HARDENED", enum: ["SOFT", "REGULAR", "HARDENED", "REGULAR_HARD", "REGULAR_SOFT"], description: "라이브니스 위조 방지 엄격도." },
+		{ name: "password", type: "string", required: false, description: "비밀번호 보호 계층(선택 사항)." },
+		{ name: "storageProvider", type: "string", required: false, default: "ipfs", enum: ["ipfs", "cloud", "none"], description: "IPFS(`ipfs`) 또는 Verifik 관리형 클라우드 저장소(`cloud`)에 저장하거나, Verifik에 저장하지 않고 반환합니다(`none`)." },
 	]}
 	sampleBody={{
 		faceBase64: "<base64_image>",
@@ -59,7 +59,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Base64 PNG QR code data URI (humanIDQR) plus IPFS metadata.",
+			description: "Base64 PNG QR 코드 데이터 URI(humanIDQR)와 IPFS 메타데이터.",
 			body: {
 				data: {
 					humanIDQR: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAI...",
@@ -81,8 +81,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 참고
 
-- `humanIDQR` is a `data:image/png;base64,...` image ready to display directly in web/mobile UIs or save as a PNG file.
-- Contains the exact same encrypted zero-knowledge payload as `POST /v2/human-id/encrypt`.
+- `humanIDQR`은 웹/모바일 UI에 바로 표시하거나 PNG 파일로 저장할 수 있는 `data:image/png;base64,...` 이미지입니다.
+- `POST /v2/human-id/encrypt`와 완전히 동일한 암호화된 영지식 페이로드를 포함합니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -93,7 +93,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/human-id/encrypt-qr-code
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `publicData`, `metadata`, `faceBase64`, `os`, `identifier`, `requireLiveness`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `publicData`, `metadata`, `faceBase64`, `os`, `identifier`, `requireLiveness`.
 
 </details>

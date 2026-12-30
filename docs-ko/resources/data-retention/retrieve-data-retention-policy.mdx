@@ -1,22 +1,22 @@
 ---
 id: retrieve-data-retention-policy
-title: "Retrieve Retention Policy"
+title: "보관 정책 조회"
 sidebar_label: "보존 정책 조회"
-description: "Resolve the active effective data retention policy for an account or project"
+description: "계정 또는 프로젝트에 실제로 적용되는 데이터 보관 정책을 확인합니다"
 hide_table_of_contents: true
 slug: /resources/data-retention/retrieve-data-retention-policy
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve Retention Policy
+# 보관 정책 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/data-retention/policy"
-	title="Retrieve Retention Policy"
-	summary="Resolves the hierarchical data retention policy for the authenticated client, with optional project and project flow overrides."
+	title="보관 정책 조회"
+	summary="인증된 클라이언트의 계층형 데이터 보관 정책을 확인하며, 선택적으로 프로젝트 및 프로젝트 플로우 재정의를 반영합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -36,14 +36,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "projectId",
 			"type": "string",
 			"required": false,
-			"description": "Optional project ID to resolve project-specific retention overrides",
+			"description": "프로젝트별 보관 재정의를 확인하기 위한 프로젝트 ID(선택 사항)",
 			"example": "6266193db77ccc8111730c90"
 		},
 		{
 			"name": "projectFlowId",
 			"type": "string",
 			"required": false,
-			"description": "Optional project flow ID to resolve flow-specific retention overrides"
+			"description": "플로우별 보관 재정의를 확인하기 위한 프로젝트 플로우 ID(선택 사항)"
 		}
 	]}
 	sampleQuery={{"projectId":"6266193db77ccc8111730c90"}}
@@ -99,6 +99,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/data-retention/policy
 ```
 
-- Query params: `projectId`, `projectFlowId`
+- 쿼리 매개변수: `projectId`, `projectFlowId`
 
 </details>

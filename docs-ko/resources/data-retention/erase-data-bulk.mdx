@@ -1,22 +1,22 @@
 ---
 id: erase-data-bulk
-title: "Bulk Erase Data"
+title: "데이터 일괄 삭제"
 sidebar_label: "데이터 일괄 삭제"
-description: "Trigger asynchronous bulk erasure of stored KYC media and records across projects"
+description: "프로젝트 전반에 저장된 KYC 미디어와 레코드의 비동기 대량 삭제를 실행합니다"
 hide_table_of_contents: true
 slug: /resources/data-retention/erase-data-bulk
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Bulk Erase Data
+# 데이터 일괄 삭제
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/data-retention/erase"
-	title="Bulk Erase Data"
-	summary="Initiates an asynchronous bulk erasure operation. Permanently deletes stored DigitalOcean Spaces keys under the target prefix and unsets PII fields in MongoDB."
+	title="데이터 일괄 삭제"
+	summary="비동기 대량 삭제 작업을 시작합니다. 대상 접두사 아래 저장된 DigitalOcean Spaces 키를 영구 삭제하고 MongoDB의 개인 식별 정보 필드를 제거합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -36,26 +36,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "scope",
 			"type": "string",
 			"required": true,
-			"description": "Target scope: \"project\" or \"client\"",
+			"description": "대상 범위: \"project\" 또는 \"client\"",
 			"example": "<scope>"
 		},
 		{
 			"name": "projectId",
 			"type": "string",
 			"required": "conditional",
-			"description": "Required when scope is \"project\""
+			"description": "scope가 \"project\"이면 필수"
 		},
 		{
 			"name": "before",
 			"type": "string (ISO 8601)",
 			"required": false,
-			"description": "Optional cutoff timestamp. Erases data created prior to this date."
+			"description": "기준 시각입니다(선택 사항). 이 날짜 이전에 생성된 데이터를 삭제합니다."
 		},
 		{
 			"name": "types",
 			"type": "array",
 			"required": false,
-			"description": "Optional filter for specific media types (e.g. [\"documentImages\", \"faceImages\"])"
+			"description": "특정 미디어 유형에 대한 선택적 필터(예: [\"documentImages\", \"faceImages\"])"
 		}
 	]}
 	sampleBody={{
@@ -97,6 +97,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/data-retention/erase
 ```
 
-- Body params: `scope`, `projectId`, `before`, `types`
+- 본문 매개변수: `scope`, `projectId`, `before`, `types`
 
 </details>

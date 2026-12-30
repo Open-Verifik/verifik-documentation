@@ -197,7 +197,7 @@ Générez, ajoutez ou modifiez des définitions structurées `ReportSection` à 
 
 Dans les générateurs de rapports headless et les pipelines d'agents IA, utilisez ce point de terminaison pour échafauder des mises en page complètes (`"create"`), ajouter des sections supplémentaires à un modèle existant (`"append"`) ou affiner une seule section (`"edit"`) sans écrire le JSON des sections manuellement. Associez cet appel à [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html) pour inspecter le rendu avant d'enregistrer avec [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template) ou [Mettre à jour un modèle de rapport](/verifik-fr/smart-reports/update-a-report-template).
 
-### Notes
+### Remarques
 
 - Les modes `"create"` et `"append"` renvoient `{ "data": [ ...ReportSection ] }` (un tableau), tandis que le mode `"edit"` avec un `selectedSection` non nul renvoie `{ "data": { ...ReportSection } }` (un objet unique).
 - Appeler `"edit"` avec `selectedSection: null` ou en omettant `selectedSection` revient au mode `"create"` et renvoie un tableau.
@@ -223,6 +223,6 @@ Dans les générateurs de rapports headless et les pipelines d'agents IA, utilis
 POST https://api.verifik.co/v2/smart-report-templates/generate-layout
 ```
 
-- Body params: `prompt`, `mode`, `previewData`, `currentSections`, `selectedSection`
+- Paramètres du corps : `prompt`, `mode`, `previewData`, `currentSections`, `selectedSection`
 
 </details>

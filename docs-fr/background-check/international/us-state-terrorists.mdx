@@ -1,8 +1,8 @@
 ---
 id: us-state-terrorists
-title: "US State Department Terrorist Designations"
+title: "Désignations terroristes du Département d'État américain"
 sidebar_label: "🌐 Terroristes et liste d'exclusion du Département d'État"
-description: "Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations."
+description: "Effectuez des recherches dans les Foreign Terrorist Organizations (FTO) et la Terrorist Exclusion List (TEL) du Department of State américain, ainsi que dans les désignations de l'Executive Order 13224."
 hide_table_of_contents: true
 keywords:
   - v2/us-terrorists
@@ -17,14 +17,14 @@ slug: /background-check/international/us-state-terrorists
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# U.S. State Department Terrorist Designations
+# Désignations terroristes du Département d'État américain
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/us-terrorists"
-	title="US State Department Terrorist Designations"
-	summary="Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations."
+	title="Désignations terroristes du Département d'État américain"
+	summary="Effectuez des recherches dans les Foreign Terrorist Organizations (FTO) et la Terrorist Exclusion List (TEL) du Department of State américain, ainsi que dans les désignations de l'Executive Order 13224."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,20 +50,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Complete entity name, group title, or individual operative name (e.g. AL-QA'IDA).",
+			"description": "Nom complet de l'entité, du groupe ou du membre individuel (par ex. AL-QA'IDA).",
 			"example": "AL-QAIDA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Passport or national registration number."
+			"description": "Numéro de passeport ou d'enregistrement national."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC)."
+			"description": "Type de document (par ex. PAS, CC)."
 		}
 	]}
 	sampleQuery={{"fullName":"AL-QAIDA"}}
@@ -131,30 +131,30 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **U.S. Department of State**, in coordination with the Department of Justice and the Department of the Treasury, designates individuals, groups, and charities involved in global terrorism under statutory authorities:
+Le **U.S. Department of State**, en coordination avec le Department of Justice et le Department of the Treasury, désigne les personnes, groupes et organisations caritatives impliqués dans le terrorisme mondial en vertu des pouvoirs légaux suivants :
 
-1. **Foreign Terrorist Organizations (FTO)**: Designated pursuant to **Section 219 of the Immigration and Nationality Act (INA)**. It is unlawful under federal law (18 U.S.C. § 2339B) for anyone to knowingly provide material support or resources to an FTO.
-2. **Specially Designated Global Terrorists (SDGT)**: Designated pursuant to **Executive Order 13224**, blocking all property and interests in property subject to U.S. jurisdiction.
-3. **Terrorist Exclusion List (TEL)**: Created under Section 411 of the **USA PATRIOT Act**, barring affiliated individuals from entering the United States.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Statutory CFT Compliance:** Satisfy federal counter-terrorism financing mandates and avoid severe criminal liabilities under 18 U.S.C. § 2339B.
-- **Cross-Border Payments & Remittances:** Block illicit money flows to designated terrorist networks, front organizations, and illicit charities.
-- **Defense, Aerospace & Shipping:** Ensure logistics and shipping charters do not lease cargo capacity to designated organizations.
+1. **Foreign Terrorist Organizations (FTO)** : désignées en vertu de la **section 219 de l'Immigration and Nationality Act (INA)**. La loi fédérale (18 U.S.C. § 2339B) interdit à quiconque de fournir sciemment un soutien matériel ou des ressources à une FTO.
+2. **Specially Designated Global Terrorists (SDGT)** : désignés en vertu de l'**Executive Order 13224**, qui bloque tous les biens et intérêts patrimoniaux relevant de la juridiction américaine.
+3. **Terrorist Exclusion List (TEL)** : créée en vertu de la section 411 de l'**USA PATRIOT Act**, elle interdit aux personnes affiliées l'entrée aux États-Unis.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Expected Result |
+### Cas d'usage
+
+- **Conformité légale CFT :** respectez les obligations fédérales de lutte contre le financement du terrorisme et évitez de lourdes responsabilités pénales au titre du 18 U.S.C. § 2339B.
+- **Paiements et transferts transfrontaliers :** bloquez les flux d'argent illicites vers les réseaux terroristes désignés, les organisations de façade et les fausses organisations caritatives.
+- **Défense, aérospatiale et transport maritime :** assurez-vous que les affrètements logistiques et maritimes ne louent pas de capacité de fret à des organisations désignées.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Résultat attendu |
 | :--- | :--- |
-| `AL-QAIDA` | Terrorist organization match (`foundInUSTerrorists: true`, FTO / SDGT). |
-| `GLOBAL TRADING LLC` | Clean record (`foundInUSTerrorists: false`). |
+| `AL-QAIDA` | Correspondance avec une organisation terroriste (`foundInUSTerrorists: true`, FTO / SDGT). |
+| `GLOBAL TRADING LLC` | Aucune correspondance (`foundInUSTerrorists: false`). |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -165,6 +165,6 @@ The **U.S. Department of State**, in coordination with the Department of Justice
 GET https://api.verifik.co/v2/us-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`
 
 </details>

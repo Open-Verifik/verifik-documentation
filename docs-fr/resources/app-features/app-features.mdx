@@ -1,29 +1,29 @@
 ---
 id: app-features
-title: "Smart-Agent App Features"
+title: "App Features de Smart-Agent"
 sidebar_label: "Fonctionnalités de l'application"
-description: "Comprehensive guide to the Verifik App Features catalog, endpoint definitions, dynamic parameter dependencies, pricing, and execution modes."
+description: "Guide complet du catalogue App Features de Verifik : définitions des endpoints, dépendances dynamiques des paramètres, tarifs et modes d'exécution."
 slug: /resources/app-features
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Smart-Agent App Features Catalog
+# Catalogue des App Features de Smart-Agent
 
-:::info Catalog Engine
-App Features represent the atomic building blocks of the Verifik platform. Every verification endpoint across identity, background screening, vehicle registries, business verification, and biometrics is registered as an **App Feature**, governing input validation, pricing, and dynamic UI rendering in **Smart-Agent** at [ai.verifik.co/postman](https://ai.verifik.co/postman).
+:::info Moteur du catalogue
+Les App Features sont les briques élémentaires de la plateforme Verifik. Chaque endpoint de vérification (identité, contrôle d'antécédents, registres de véhicules, vérification d'entreprises et biométrie) est enregistré en tant qu'**App Feature**, qui régit la validation des entrées, la tarification et l'affichage dynamique de l'interface dans **Smart-Agent** à l'adresse [ai.verifik.co/postman](https://ai.verifik.co/postman).
 :::
 
-In the Verifik ecosystem, an **App Feature** defines the contract and runtime behavior of a specific verification service. Rather than hardcoding validation rules, UI forms, or parameter definitions on client applications, Verifik exposes the catalog programmatically.
+Dans l'écosystème Verifik, une **App Feature** définit le contrat et le comportement d'exécution d'un service de vérification donné. Plutôt que de coder en dur les règles de validation, les formulaires ou les définitions de paramètres dans les applications clientes, Verifik expose le catalogue par programmation.
 
-Clients, integrations, and the Smart-Agent web platform dynamically fetch App Features to render form fields, validate payloads before submission, calculate credit costs, and route requests to the correct service endpoints.
+Les clients, les intégrations et la plateforme web Smart-Agent récupèrent dynamiquement les App Features pour afficher les champs de formulaire, valider les payloads avant l'envoi, calculer le coût en crédits et acheminer les requêtes vers les bons endpoints.
 
 ---
 
-## AppFeature Schema Anatomy
+## Structure du schéma AppFeature
 
-Each App Feature record contains rich structural metadata that dictates its lifecycle, execution pipeline, and input schema:
+Chaque enregistrement App Feature contient des métadonnées structurelles riches qui déterminent son cycle de vie, son pipeline d'exécution et son schéma d'entrée :
 
 ```json
 {
@@ -63,55 +63,55 @@ Each App Feature record contains rich structural metadata that dictates its life
 }
 ```
 
-### Core Schema Fields
+### Champs principaux du schéma
 
 | Champ | Type | Description |
 |---|---|---|
-| `code` | `string` | Unique alphanumeric identifier for the feature (e.g., `co_citizen`, `world_api_dea`, `mx_curp`). |
-| `name` / `nameES` | `string` | Human-readable title in English and Spanish for display in catalogs and dashboards. |
-| `description` / `descriptionES` | `string` | Comprehensive description of the verification scope and expected outputs. |
-| `country` | `string` | ISO 3166-1 alpha-2 country code (e.g., `CO`, `US`, `MX`, `BR`, `CL`) or `ALL` for international watchlists. |
-| `baseCategory` | `string` | Domain taxonomy: `identity`, `background-check`, `vehicle`, `business`, `financial`, `biometrics`. |
-| `group` | `string` | Execution mode: `apiRequest` (direct REST endpoint), `smartCheck` (interactive UI service), `biometrics`. |
-| `url` | `string` | Relative path of the corresponding REST API execution endpoint. |
-| `price` / `smartCheckPrice` | `number` | Credit consumption per successful consultation. |
-| `feeType` | `string` | Billing pricing model (`fixed`, `hybrid`, `tiered`). |
-| `dependencies` | `Array<Dependency>` | Structured parameter definitions used for form generation and input validation. |
+| `code` | `string` | Identifiant alphanumérique unique de la fonctionnalité (par exemple, `co_citizen`, `world_api_dea`, `mx_curp`). |
+| `name` / `nameES` | `string` | Titre lisible en anglais et en espagnol, affiché dans les catalogues et tableaux de bord. |
+| `description` / `descriptionES` | `string` | Description complète du périmètre de vérification et des résultats attendus. |
+| `country` | `string` | Code pays ISO 3166-1 alpha-2 (par exemple, `CO`, `US`, `MX`, `BR`, `CL`) ou `ALL` pour les listes de surveillance internationales. |
+| `baseCategory` | `string` | Taxonomie des domaines : `identity`, `background-check`, `vehicle`, `business`, `financial`, `biometrics`. |
+| `group` | `string` | Mode d'exécution : `apiRequest` (endpoint REST direct), `smartCheck` (service avec interface interactive), `biometrics`. |
+| `url` | `string` | Chemin relatif de l'endpoint d'exécution de l'API REST correspondant. |
+| `price` / `smartCheckPrice` | `number` | Crédits consommés par consultation réussie. |
+| `feeType` | `string` | Modèle de tarification (`fixed`, `hybrid`, `tiered`). |
+| `dependencies` | `Array<Dependency>` | Définitions structurées des paramètres, utilisées pour générer les formulaires et valider les entrées. |
 
 ---
 
-## The Dependencies System
+## Le système de dépendances
 
-The `dependencies` array allows clients to build dynamic, self-validating interfaces without writing custom code for each endpoint.
+Le tableau `dependencies` permet aux clients de créer des interfaces dynamiques à validation automatique, sans écrire de code spécifique à chaque endpoint.
 
-### Dependency Object Properties
-- `name`: Exact parameter key passed in the request body or query string.
-- `label` & `labelES`: Localized labels for input field rendering.
-- `type`: Data type (`string`, `number`, `boolean`, `date`, `file`, `select`).
-- `required`: Boolean indicating whether the field is mandatory.
-- `enum`: List of accepted scalar options for dropdown/select inputs.
-- `regex`: Regular expression string for client-side and server-side validation.
-- `requiredWhen`: Conditional logic rules (e.g., field $Y$ is required only when field $X$ has value `"CE"`).
-- `placeholder`: Sample input value displayed to the user.
-
----
-
-## Dynamic UI Generation in Smart-Agent
-
-Smart-Agent ([ai.verifik.co/chat](https://ai.verifik.co/chat)) uses the App Features catalog to provide zero-code verification workflows:
-
-1. **Catalog Exploration**: Users browse services by country, category, and pricing.
-2. **Form Synthesis**: When a service is selected, the Smart-Agent UI dynamically constructs inputs based on the `dependencies` array, attaching appropriate regex validators and dropdown selectors.
-3. **SmartBatch CSV Generation**: The `dependencies` schema automatically defines the expected header columns and validation constraints when preparing bulk CSV templates.
+### Propriétés de l'objet de dépendance
+- `name` : clé exacte du paramètre transmis dans le corps de la requête ou la chaîne de requête.
+- `label` et `labelES` : libellés localisés pour l'affichage des champs de saisie.
+- `type` : type de données (`string`, `number`, `boolean`, `date`, `file`, `select`).
+- `required` : booléen indiquant si le champ est obligatoire.
+- `enum` : liste des valeurs scalaires acceptées pour les listes déroulantes et sélections.
+- `regex` : expression régulière pour la validation côté client et côté serveur.
+- `requiredWhen` : règles de logique conditionnelle (par exemple, le champ $Y$ n'est obligatoire que si le champ $X$ vaut `"CE"`).
+- `placeholder` : exemple de valeur affiché à l'utilisateur.
 
 ---
 
-## Querying the App Features Catalog via API
+## Génération dynamique de l'interface dans Smart-Agent
 
-You can programmatically explore available features, pricing, and required parameters using our public and authenticated endpoints.
+Smart-Agent ([ai.verifik.co/chat](https://ai.verifik.co/chat)) utilise le catalogue App Features pour proposer des parcours de vérification sans code :
 
-### 1. List All Public Features
-Retrieve the complete catalog of active verification capabilities:
+1. **Exploration du catalogue** : les utilisateurs parcourent les services par pays, catégorie et tarif.
+2. **Création du formulaire** : lorsqu'un service est sélectionné, l'interface Smart-Agent construit dynamiquement les champs à partir du tableau `dependencies`, avec les validations regex et listes déroulantes appropriées.
+3. **Génération de CSV SmartBatch** : le schéma `dependencies` définit automatiquement les colonnes d'en-tête attendues et les contraintes de validation lors de la préparation des modèles CSV en masse.
+
+---
+
+## Interroger le catalogue App Features via l'API
+
+Vous pouvez explorer par programmation les fonctionnalités disponibles, les tarifs et les paramètres requis grâce à nos endpoints publics et authentifiés.
+
+### 1. Lister toutes les fonctionnalités publiques
+Récupérez le catalogue complet des fonctionnalités de vérification actives :
 
 <Tabs>
 <TabItem value="curl" label="cURL">
@@ -163,24 +163,24 @@ for feature in data.get("data", []):
 </TabItem>
 </Tabs>
 
-### 2. Inspect a Specific App Feature
-Fetch the exact dependency requirements for a single service code:
+### 2. Inspecter une App Feature précise
+Récupérez les dépendances exactes d'un code de service donné :
 
 ```bash
 curl -X GET "https://api.verifik.co/v2/public/app-features/co_citizen" \
   -H "Accept: application/json"
 ```
 
-### 3. List Subscribed Features for Your Organization
-Retrieve the list of features enabled for your API token, including custom negotiated credit pricing:
+### 3. Lister les fonctionnalités souscrites par votre organisation
+Récupérez la liste des fonctionnalités activées pour votre jeton d'API, y compris les tarifs en crédits négociés :
 
 ```bash
 curl -X GET "https://api.verifik.co/v2/app-features/my-list" \
   -H "Authorization: Bearer <your_jwt_token>"
 ```
 
-### 4. List Supported Countries
-Retrieve the list of all countries currently supported in the catalog:
+### 4. Lister les pays pris en charge
+Récupérez la liste de tous les pays actuellement pris en charge dans le catalogue :
 
 ```bash
 curl -X GET "https://api.verifik.co/v2/public/app-features/countries" \
@@ -189,9 +189,9 @@ curl -X GET "https://api.verifik.co/v2/public/app-features/countries" \
 
 ---
 
-## Invoking an Endpoint from Feature Metadata
+## Appeler un endpoint à partir des métadonnées de la fonctionnalité
 
-Once an application inspects the App Feature definition, it can execute the service dynamically:
+Une fois qu'une application a examiné la définition de l'App Feature, elle peut exécuter le service dynamiquement :
 
 ```javascript
 const axios = require('axios');
@@ -226,8 +226,8 @@ async function executeDynamicFeature(featureCode, inputValues, userJwt) {
 
 ---
 
-## Best Practices
+## Bonnes pratiques
 
-1. **Cache Catalog Responses**: App Feature definitions change infrequently. Cache responses in memory or Redis for up to 1 hour to optimize performance.
-2. **Leverage Regex Constraints**: Use `dep.regex` on client forms to provide instant typing feedback before sending requests to the API.
-3. **Respect Credit Costs**: Check `price` or `smartCheckPrice` to notify end-users of credit consumption prior to confirmation.
+1. **Mettez en cache les réponses du catalogue** : les définitions des App Features changent rarement. Conservez les réponses en mémoire ou dans Redis pendant 1 heure maximum pour optimiser les performances.
+2. **Exploitez les contraintes regex** : utilisez `dep.regex` dans les formulaires côté client pour donner un retour immédiat à la saisie, avant d'envoyer les requêtes à l'API.
+3. **Tenez compte du coût en crédits** : consultez `price` ou `smartCheckPrice` pour informer les utilisateurs finaux de la consommation de crédits avant confirmation.

@@ -185,7 +185,7 @@ Effectuez le rendu d'un modèle Smart Report enregistré (`{id}`) avec `sampleDa
 
 Dans les pipelines CI/CD headless, les workflows d'approbation de modèles et les automatisations d'agents IA, utilisez ce point de terminaison pour distribuer des aperçus de rapports mis en forme aux responsables conformité ou parties prenantes produit sans déployer votre propre infrastructure d'envoi d'e-mails. Les corps de requête JSON jusqu'à `64MB` sont acceptés pour intégrer des polices personnalisées, des logos, du HTML pré-rendu ou des PDF en base64.
 
-### Notes
+### Remarques
 
 - Contrairement aux autres points de terminaison de modèles qui encapsulent les payloads dans `{ "data": ... }`, `send-sample` renvoie directement au niveau racine les champs `success`, `message`, `recipients`, `messageId` et `delivery`.
 - Si `language` est omis, l'e-mail utilise `"es"` par défaut. Passez `"en"` pour des notifications en anglais destinées aux parties prenantes.
@@ -210,7 +210,7 @@ Dans les pipelines CI/CD headless, les workflows d'approbation de modèles et le
 POST https://api.verifik.co/v2/smart-report-templates/{id}/send-sample
 ```
 
-- Path params: `id`
-- Body params: `recipients`, `sampleData`, `subject`, `language`, `printHtml`, `pdfBase64`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `recipients`, `sampleData`, `subject`, `language`, `printHtml`, `pdfBase64`
 
 </details>

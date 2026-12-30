@@ -131,7 +131,7 @@ Récupérez les modèles de démarrage thématiques intégrés de Verifik, éven
 
 Dans les flux d'intégration headless et les agents IA, appelez ce point de terminaison pour choisir un point de départ visuel soigné, prévisualisez-le immédiatement via [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html), personnalisez les couleurs ou logos de marque et enregistrez votre propre modèle modifiable via [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template).
 
-### Notes
+### Remarques
 
 - `"smart_enroll_v2"` est accepté comme alias pour `"light_cards"`, bien que le filtrage par l'ID de thème canonique `"light_cards"` soit recommandé.
 - Les éléments de démarrage renvoyés ici portent `type: "System"` à titre de référence. Lors de l'enregistrement d'une copie personnalisée via [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template), envoyez uniquement votre `name` et vos champs de conception (`sections`, `reportTheme`, `sampleData`, couleurs et paramètres PDF).
@@ -156,6 +156,6 @@ Dans les flux d'intégration headless et les agents IA, appelez ce point de term
 GET https://api.verifik.co/v2/smart-report-templates/theme-starters
 ```
 
-- Query params: `theme`
+- Paramètres de requête : `theme`
 
 </details>

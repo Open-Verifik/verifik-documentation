@@ -1,8 +1,8 @@
 ---
 id: search-active-user
-title: "Face Search 1:N (Active User)"
+title: "人脸搜索 1:N（活跃用户）"
 sidebar_label: "人脸检索 1:N（活跃用户）"
-description: "1:N search variant without liveness, for active sessions"
+description: "面向活跃会话的无活体检测 1:N 搜索"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search-active-user
@@ -12,26 +12,26 @@ slug: /biometrics/search-active-user
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Active User)
+# 人脸搜索 1:N（活跃用户）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search-active-user"
-	title="Face Search 1:N (Active User)"
-	summary="Fast 1:N face identification using a single probe image without liveness — designed for trusted active-user sessions and repeat authentication flows."
+	title="人脸搜索 1:N（活跃用户）"
+	summary="使用单张探测图像进行快速 1:N 人脸识别，不含活体检测，专为可信的活跃用户会话和重复身份验证流程设计。"
 	badges={[
-		{ label: "Fast 1:N Active-Session Search", tone: "info" },
-		{ label: "No liveness overhead", tone: "neutral" },
+		{ label: "活跃会话快速 1:N 搜索", tone: "info" },
+		{ label: "无活体检测开销", tone: "neutral" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "image", type: "string", required: true, example: "<base64>", description: "Base64 face image string." },
-		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Capture origin (`ANDROID`, `IOS`, or `DESKTOP`)." },
-		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.5`–`1.0`)." },
+		{ name: "image", type: "string", required: true, example: "<base64>", description: "Base64 人脸图像字符串。" },
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "采集来源（`ANDROID`、`IOS` 或 `DESKTOP`）。" },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "匹配阈值（`0.5`–`1.0`）。" },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "搜索引擎模式（`FAST` 或 `ACCURATE`）。" },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "用于限定搜索范围的可选集合 UUID `code`。" },
 	]}
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked active-user matches above min_score.",
+			description: "高于 min_score 的活跃用户匹配结果（按排名）。",
 			body: {
 				id: "SAU01",
 				data: [{ id: "person_id", score: 0.93 }],
@@ -60,8 +60,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- No liveness check is performed; use when you already trust the capture context.
-- See [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements).
+- 不执行活体检测；请在您已信任采集环境时使用。
+- 请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -72,7 +72,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `image`, `os`, `min_score`, `search_mode`. Optional: `collection_id`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`image`、`os`、`min_score`、`search_mode`。可选：`collection_id`。
 
 </details>

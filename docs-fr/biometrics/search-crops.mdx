@@ -1,8 +1,8 @@
 ---
 id: search-crops
-title: "Face Search 1:N (Crops)"
+title: "Recherche faciale 1:N (recadrages)"
 sidebar_label: "Recherche faciale 1:N (recadrages)"
-description: "1:N search optimized for small face crops (e.g. max ~120×120)"
+description: "Recherche 1:N optimisée pour les petits recadrages de visage (par ex. max. ~120×120)"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search/crops
@@ -12,28 +12,28 @@ slug: /biometrics/search-crops
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search 1:N (Crops)
+# Recherche faciale 1:N (recadrages)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search/crops"
-	title="Face Search 1:N (Crops)"
-	summary="1:N face identification tuned specifically for tight face crops (around 120×120) produced by detection pipelines or low-resolution cameras. Supports Base64 crops or HTTPS image URLs."
+	title="Recherche faciale 1:N (recadrages)"
+	summary="Identification faciale 1:N spécialement adaptée aux recadrages serrés de visage (environ 120×120) produits par des pipelines de détection ou des caméras basse résolution. Accepte les recadrages en base64 ou les URL d'images HTTPS."
 	badges={[
-		{ label: "Tuned for Tight Face Crops (~120×120)", tone: "info" },
-		{ label: "Accepts Base64 or HTTPS URLs", tone: "success" },
+		{ label: "Adapté aux recadrages serrés de visage (~120×120)", tone: "info" },
+		{ label: "Accepte le base64 ou les URL HTTPS", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	bodyParams={[
-		{ name: "images", type: "string[]", required: true, description: "Base64 face crops and/or HTTPS image URLs of the same subject." },
+		{ name: "images", type: "string[]", required: true, description: "Recadrages de visage en base64 et/ou URL d'images HTTPS du même sujet." },
 		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Seuil de correspondance (`0.5`–`1.0`)." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Mode du moteur de recherche (`FAST` ou `ACCURATE`)." },
-		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code`." },
-		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Maximum results to return (up to `100`)." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID de collection `code` facultatif." },
+		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Nombre maximal de résultats à renvoyer (jusqu'à `100`)." },
 	]}
 	sampleBody={{
 		images: ["<base64-small>"],
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked candidate persons matching the face crop.",
+			description: "Personnes candidates classées correspondant au recadrage du visage.",
 			body: {
 				id: "SC01",
 				data: [{ id: "person_id", name: "John Doe", score: 0.91, thumbnails: [{ id: "thumb_id", thumbnail: "<base64>" }] }],
@@ -59,14 +59,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Related documentation
+## Documentation associée
 
-1. **[Face Search (1:N)](/verifik-fr/biometrics/search)** — Standard gallery search with full face images (`min_score` `0.2`–`1`).
-2. **[Face Search 1:N (Live)](/verifik-fr/biometrics/search-live-face)** — Liveness on the probe image, then 1:N search.
-3. **[Face Search 1:N (Active User)](/verifik-fr/biometrics/search-active-user)** — 1:N search for active-session flows without liveness.
-4. **[Verify Face (1:1)](/verifik-fr/biometrics/verify-face)** — Match crops or images against a known enrolled person ID.
-5. **[Face Detection](/verifik-fr/biometrics/face-validation)** — Detect faces in an image before calling search.
-6. **[List all persons](/verifik-fr/resources/list-all-persons)** — Inspect enrolled persons and metadata for your client.
+1. **[Recherche faciale (1:N)](/verifik-fr/biometrics/search)** — recherche standard dans une galerie avec des images de visage complètes (`min_score` `0.2`–`1`).
+2. **[Recherche faciale 1:N (en direct)](/verifik-fr/biometrics/search-live-face)** — vivacité sur l'image probe, puis recherche 1:N.
+3. **[Recherche faciale 1:N (utilisateur actif)](/verifik-fr/biometrics/search-active-user)** — recherche 1:N sans vivacité pour les sessions actives.
+4. **[Vérifier un visage (1:1)](/verifik-fr/biometrics/verify-face)** — comparez des recadrages ou des images avec l'identifiant d'une personne déjà enregistrée.
+5. **[Détection de visage](/verifik-fr/biometrics/face-validation)** — détectez les visages dans une image avant de lancer la recherche.
+6. **[Lister toutes les personnes](/verifik-fr/resources/list-all-persons)** — consultez les personnes enregistrées et leurs métadonnées pour votre client.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -78,6 +78,6 @@ POST https://api.verifik.co/v2/face-recognition/search/crops
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Optional: `collection_id`, `max_results`.
+- Corps requis : `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Facultatif : `collection_id`, `max_results`.
 
 </details>

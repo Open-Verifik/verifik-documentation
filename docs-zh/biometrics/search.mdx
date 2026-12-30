@@ -1,8 +1,8 @@
 ---
 id: search
-title: "Face Search (1:N)"
+title: "人脸搜索（1:N）"
 sidebar_label: "人脸检索 (1:N)"
-description: "Search for a face in a collection (1:N identification)"
+description: "在集合中搜索人脸（1:N 识别）"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/search
@@ -12,28 +12,28 @@ slug: /biometrics/search
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Face Search (1:N)
+# 人脸搜索（1:N）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/search"
-	title="Face Search (1:N Identification)"
-	summary="Search one or more probe face images against an enrolled collection (1:N) and return matching persons ranked by descending similarity score above min_score."
+	title="人脸搜索（1:N 识别）"
+	summary="将一张或多张探测人脸图像与已注册的集合进行搜索比对（1:N），并按相似度分数降序返回高于 min_score 的匹配人员。"
 	badges={[
-		{ label: "1:N Deduplication & Identification", tone: "info" },
-		{ label: "Up to 100 Ranked Matches", tone: "success" },
+		{ label: "1:N 去重与识别", tone: "info" },
+		{ label: "最多 100 个排名匹配结果", tone: "success" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "images", type: "string[]", required: true, description: "Array of 1–3 base64 face images of the same person." },
-		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.2`–`1.0`). Required — omitted returns `409 MissingParameter`." },
+		{ name: "images", type: "string[]", required: true, description: "包含同一人 1–3 张 base64 人脸图像的数组。" },
+		{ name: "min_score", type: "number", required: true, example: 0.7, description: "匹配阈值（`0.2`–`1.0`）。必填，省略时返回 `409 MissingParameter`。" },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "搜索引擎模式（`FAST` 或 `ACCURATE`）。" },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "用于限定搜索范围的可选集合 UUID `code`。" },
-		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Maximum number of ranked matches to return (up to `100`)." },
+		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "返回的排名匹配结果最大数量（最多 `100`）。" },
 	]}
 	sampleBody={{
 		images: ["<base64>"],
@@ -47,7 +47,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Ranked array of matching enrolled persons above min_score.",
+			description: "高于 min_score 的匹配已注册人员的排名数组。",
 			body: {
 				id: "SRCH1",
 				data: [
@@ -68,9 +68,9 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- Provide 1–3 images of the same person in `images` for higher recall.
-- Use `collections[].code` (36-character UUID) as `collection_id`.
-- See [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements).
+- 在 `images` 中提供同一人的 1–3 张图像可提高召回率。
+- 将 `collections[].code`（36 位 UUID）用作 `collection_id`。
+- 请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -81,7 +81,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/face-recognition/search
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `images`, `min_score` (`0.2`–`1.0`), `search_mode` (`FAST` | `ACCURATE`). Optional: `collection_id`, `max_results`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`images`、`min_score`（`0.2`–`1.0`）、`search_mode`（`FAST` | `ACCURATE`）。可选：`collection_id`、`max_results`。
 
 </details>

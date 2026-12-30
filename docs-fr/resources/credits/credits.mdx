@@ -1,38 +1,38 @@
 ---
 id: credits
-title: "Credits"
+title: "Crédits"
 sidebar_label: "Crédits"
-description: "Credits serve as the universal currency for accessing and consuming Verifik's suite of services"
+description: "Les crédits sont la monnaie universelle pour accéder aux services Verifik et les consommer"
 slug: /resources/credits
 ---
 
-### Overview
+### Présentation
 
-Credits serve as the universal currency for accessing and consuming our suite of services, including SmartCheck, SmartAccess, SmartEnroll, and more. Credits simplify billing and usage tracking by consolidating all interactions—whether via API or no-code solutions—into a single, manageable account. This system is designed to provide flexibility and scalability for clients, allowing both their staff and integrated systems to seamlessly utilize Verifik's offerings.
+Les crédits sont la monnaie universelle pour accéder à nos services et les consommer : SmartCheck, SmartAccess, SmartEnroll et d'autres. Ils simplifient la facturation et le suivi de l'utilisation en regroupant toutes les interactions, via l'API ou les solutions no-code, dans un seul compte facile à gérer. Ce système est conçu pour offrir souplesse et évolutivité aux clients, afin que leur personnel comme leurs systèmes intégrés puissent utiliser les services de Verifik sans difficulté.
 
-### Why We Use Credits
+### Pourquoi nous utilisons des crédits
 
-Credits are the backbone of Verifik's service consumption model. Here's why:
+Les crédits sont au cœur du modèle de consommation des services Verifik. Voici pourquoi :
 
-* **Unified Access:** Credits allow clients to access all Verifik services—such as SmartCheck (verification), SmartAccess (secure entry), and SmartEnroll (enrollment automation)—under one account. This eliminates the need for separate billing or tracking mechanisms per service.
-* **Team Collaboration:** Clients can assign staff to their account, and all team members can utilize credits for their respective tasks, whether through API calls or pre-built no-code solutions.
-* **API-Driven Flexibility:** Most interactions with Verifik occur via our APIs, and credits are deducted based on usage (e.g., API requests). This ensures a pay-as-you-go model that scales with your needs.
-* **No-Code Simplicity:** For clients who prefer plug-and-play solutions, our no-code tools integrate seamlessly with the same credit system, allowing non-technical users to leverage Verifik's features without custom development.
-* **Transparency and Control:** Credits provide a clear way to monitor usage, manage budgets, and track service consumption over time.
+* **Accès unifié :** les crédits donnent accès à tous les services Verifik, comme SmartCheck (vérification), SmartAccess (accès sécurisé) et SmartEnroll (automatisation de l'enrôlement), depuis un seul compte. Plus besoin de facturation ni de suivi distincts pour chaque service.
+* **Travail en équipe :** les clients peuvent ajouter du personnel à leur compte, et tous les membres de l'équipe peuvent utiliser les crédits pour leurs tâches, via des appels d'API ou des solutions no-code prêtes à l'emploi.
+* **Souplesse grâce à l'API :** la plupart des interactions avec Verifik passent par nos API, et les crédits sont débités selon l'utilisation (par ex. les requêtes d'API). Ce modèle de paiement à l'usage évolue ainsi avec vos besoins.
+* **Simplicité du no-code :** pour les clients qui préfèrent des solutions prêtes à l'emploi, nos outils no-code s'appuient sur le même système de crédits, ce qui permet aux utilisateurs non techniques de profiter des fonctionnalités de Verifik sans développement sur mesure.
+* **Transparence et contrôle :** les crédits offrent un moyen clair de surveiller l'utilisation, de gérer les budgets et de suivre la consommation des services dans le temps.
 
-### API Endpoints
+### Endpoints de l'API
 
-#### List All Credit Records
+#### Lister tous les enregistrements de crédits
 ```http
 GET https://api.verifik.co/v2/credits
 ```
 
-#### Retrieve a Credit Record
+#### Récupérer un enregistrement de crédits
 ```http
 GET https://api.verifik.co/v2/credits/{creditId}
 ```
 
-### Credit Object Structure
+### Structure de l'objet crédit
 
 ```json
 {
@@ -48,32 +48,32 @@ GET https://api.verifik.co/v2/credits/{creditId}
 }
 ```
 
-### Credit Types
+### Types de crédits
 
-- **SmartCheck Credits**: For identity and document verification
-- **SmartAccess Credits**: For secure access and authentication
-- **SmartEnroll Credits**: For user enrollment and onboarding
-- **API Credits**: For direct API usage
-- **Biometric Credits**: For biometric verification services
+- **Crédits SmartCheck** : pour la vérification d'identité et de documents
+- **Crédits SmartAccess** : pour l'accès sécurisé et l'authentification
+- **Crédits SmartEnroll** : pour l'enrôlement et l'onboarding des utilisateurs
+- **Crédits API** : pour l'utilisation directe de l'API
+- **Crédits biométriques** : pour les services de vérification biométrique
 
-### Credit Management
+### Gestion des crédits
 
-#### Purchasing Credits
-Credits can be purchased through the Verifik dashboard or via API integration with your billing system.
+#### Achat de crédits
+Les crédits peuvent être achetés depuis le tableau de bord Verifik ou via une intégration API avec votre système de facturation.
 
-#### Usage Tracking
-All credit usage is tracked in real-time and can be monitored through:
-- Dashboard analytics
-- API endpoints
-- Webhook notifications
+#### Suivi de la consommation
+Toute utilisation de crédits est suivie en temps réel et peut être consultée via :
+- Analyses du tableau de bord
+- Endpoints de l'API
+- Notifications webhook
 
 #### Expiration
-Credits have expiration dates to ensure active usage and prevent accumulation of unused credits.
+Les crédits ont une date d'expiration afin d'encourager une utilisation active et d'éviter l'accumulation de crédits inutilisés.
 
-### Use Cases
+### Cas d'usage
 
-- **Pay-as-you-go**: Scale your usage based on actual needs
-- **Team Management**: Share credits across team members
-- **Budget Control**: Set limits and monitor spending
-- **Service Integration**: Use credits across all Verifik services
-- **Transparency**: Clear visibility into service consumption
+- **Paiement à l'usage** : adaptez votre utilisation à vos besoins réels
+- **Gestion d'équipe** : partagez les crédits entre les membres de l'équipe
+- **Maîtrise du budget** : fixez des limites et surveillez les dépenses
+- **Intégration des services** : utilisez les crédits dans tous les services Verifik
+- **Transparence** : visibilité claire sur la consommation des services

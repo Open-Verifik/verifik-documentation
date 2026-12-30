@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-document-liveness
-title: Retrieve a Document Liveness Validation
+title: "Récupérer une validation de Vivacité des documents"
 sidebar_label: "Récupérer une validation de vivacité documentaire"
-description: Retrieve a single stored Document Liveness validation by ID with tenant scoping and time-limited presigned image URLs.
+description: "Récupérez une validation de Vivacité des documents par son ID, limitée à votre compte, avec des URL d'image présignées à durée limitée."
 slug: /resources/retrieve-a-document-liveness
 hide_table_of_contents: true
 keywords:
@@ -12,13 +12,13 @@ keywords:
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Document Liveness Validation
+# Récupérer une validation de Vivacité des documents
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Retrieve a Document Liveness Validation"
+	title="Récupérer une validation de Vivacité des documents"
 	summary="Retrieves a single stored Document Liveness validation owned by your client (or active onboarding AppRegistration). If the check was created with saveImage: true and retained under your Data Retention policy, imageUrl is automatically returned as a time-limited presigned URL."
 	headers={[
 		{
@@ -116,7 +116,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- Paramètres de chemin : `id`
+- Paramètres de requête : `populates[]`
 
 </details>

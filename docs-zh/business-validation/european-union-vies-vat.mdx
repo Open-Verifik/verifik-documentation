@@ -1,8 +1,8 @@
 ---
 id: business-validation-european-union-vies-vat
-title: "European Union — VIES VAT Validation"
+title: "欧盟 — VIES 增值税号验证"
 sidebar_label: "🇪🇺 欧盟 — VIES 增值税号验证"
-description: "Validate European Union VAT identification numbers in real time against the official European VAT Information Exchange System (VIES)."
+description: "通过欧洲官方增值税信息交换系统（VIES）实时验证欧盟增值税识别号。"
 hide_table_of_contents: true
 keywords:
   - v2/eu/vat
@@ -18,14 +18,14 @@ slug: /business-validation/european-union-vies-vat
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# European Union — VIES VAT Validation
+# 欧盟 — VIES 增值税号验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/eu/vat"
-	title="European Union — VIES VAT Validation"
-	summary="Query the official European tax authority registry to confirm the validity and active registration status of an EU VAT identification number."
+	title="欧盟 — VIES 增值税号验证"
+	summary="查询欧洲税务机关官方登记，确认欧盟增值税识别号的有效性和当前登记状态。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "客户端 JWT 身份认证令牌"
 		}
 	]}
 	queryParams={[
@@ -51,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "countryCode",
 			"type": "string",
 			"required": true,
-			"description": "Two-letter ISO member state country code (e.g., IE, FR, ES, DE, IT, NL, XI).",
+			"description": "成员国的两位 ISO 国家代码（例如 IE、FR、ES、DE、IT、NL、XI）。",
 			"example": "IE"
 		},
 		{
 			"name": "vatNumber",
 			"type": "string",
 			"required": true,
-			"description": "VAT identification number excluding the country code prefix (e.g., 6388047V).",
+			"description": "不含国家代码前缀的增值税识别号（例如 6388047V）。",
 			"example": "6388047V"
 		}
 	]}
@@ -125,33 +125,33 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **European Union VIES VAT Validation API** provides real-time verification of value-added tax (VAT) identification numbers for businesses registered across all 27 European Union member states and Northern Ireland (`XI`).
+**欧盟 VIES 增值税验证 API** 可实时核验在欧盟全部 27 个成员国以及北爱尔兰（`XI`）注册企业的增值税（VAT）识别号。
 
-By querying the official European VAT Information Exchange System, this endpoint confirms whether a VAT number is legally active, verifies registered trade names, and retrieves standardized corporate addresses to support intra-Community B2B invoicing, Know Your Business (KYB) compliance, and tax fraud prevention.
+此接口通过查询欧洲官方增值税信息交换系统，确认增值税号是否合法有效、核实已注册的商号，并获取标准化的公司地址，以支持欧盟内部 B2B 开票、Know Your Business（KYB）合规以及税务欺诈防范。
 
 ---
 
-## API Reference
+## API 参考
 
 ### 说明
 
-- **Intra-Community Tax Exemption:** Validating VAT registration through the official European authority is mandatory to apply 0% VAT reverse charges on cross-border transactions between EU member states.
-- **Country Prefix Handling:** Provide `countryCode` as the ISO code (e.g., `IE`) and `vatNumber` without the country prefix (e.g., `6388047V`). The API automatically constructs `fullVatNumber`.
-- **Northern Ireland Protocol:** Businesses in Northern Ireland trading goods under the EU Single Market framework use the special territory code `XI`.
-- **National Data Protections:** In certain member states (such as Germany or Spain), business names and addresses may not be publicly disclosed by the authority unless specific bilateral consent is registered.
+- **欧盟内部免税：** 要对欧盟成员国之间的跨境交易适用 0% 增值税反向征收，必须通过欧洲官方机构验证增值税登记。
+- **国家前缀处理：** `countryCode` 请使用 ISO 代码（例如 `IE`），`vatNumber` 请勿包含国家前缀（例如 `6388047V`）。API 会自动构建 `fullVatNumber`。
+- **北爱尔兰议定书：** 在欧盟单一市场框架下进行货物贸易的北爱尔兰企业使用特殊地区代码 `XI`。
+- **国家数据保护：** 在某些成员国（如德国或西班牙），除非已登记特定的双边同意，否则主管机关可能不会公开企业名称和地址。
 
 ---
 
-## Sandbox Probes
+## 沙盒测试
 
 在沙盒模式下使用以下测试参数，可模拟每种响应场景，且不消耗生产额度：
 
-| Scenario | 需传入的参数 | 预期的 HTTP 状态与结果 |
+| 场景 | 需传入的参数 | 预期的 HTTP 状态与结果 |
 | :--- | :--- | :--- |
-| **Active EU VAT (Ireland)** | `countryCode: "IE"`, `vatNumber: "6388047V"` | `200 OK` — `valid: true`, `businessName: "GOOGLE IRELAND LIMITED"`, `fullVatNumber: "IE6388047V"` |
-| **Active EU VAT (France)** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |
-| **Not Found / Invalid VAT** | `countryCode: "IE"`, `vatNumber: "999999999"` | `404 Not Found` — `code: "NotFound"`, VAT record not found |
-| **Missing / Invalid Parameters** | Omit `countryCode` or `vatNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **有效的欧盟增值税号（爱尔兰）** | `countryCode: "IE"`, `vatNumber: "6388047V"` | `200 OK` — `valid: true`, `businessName: "GOOGLE IRELAND LIMITED"`, `fullVatNumber: "IE6388047V"` |
+| **有效的欧盟增值税号（法国）** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |
+| **未找到 / 增值税号无效** | `countryCode: "IE"`, `vatNumber: "999999999"` | `404 Not Found` — `code: "NotFound"`，未找到增值税记录 |
+| **参数缺失 / 无效** | 省略 `countryCode` 或 `vatNumber` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -162,6 +162,6 @@ By querying the official European VAT Information Exchange System, this endpoint
 GET https://api.verifik.co/v2/eu/vat
 ```
 
-- Query params: `countryCode`, `vatNumber`
+- 查询参数：`countryCode`、`vatNumber`
 
 </details>

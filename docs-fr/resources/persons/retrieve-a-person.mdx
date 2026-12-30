@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-person
-title: "Retrieve a Person"
+title: "Récupérer une personne"
 sidebar_label: "Récupérer une personne"
-description: "Retrieve a specific person record using its unique identifier"
+description: "Récupérer une fiche de personne précise à partir de son identifiant unique"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/persons/{id}'
@@ -12,17 +12,17 @@ slug: /resources/retrieve-a-person
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Person
+# Récupérer une personne
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/persons/{id}"
-	title="Retrieve a Person"
-	summary="Fetch a single enrolled person record by MongoDB _id, including collections, notes, status, and enrollment metadata."
+	title="Récupérer une personne"
+	summary="Récupérez une fiche de personne enrôlée à partir de son _id MongoDB, avec les collections, les notes, le statut et les métadonnées d'enrôlement."
 	badges={[
 		{ label: "Lecture gratuite (0 crédit)", tone: "success" },
-		{ label: "Tenant-scoped", tone: "info" },
+		{ label: "Limité au locataire", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Format de la requête." },
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Enrolled person object.",
+			description: "Objet de la personne enregistrée.",
 			body: {
 				id: "PR2K9",
 				data: {
@@ -63,8 +63,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Remarques
 
-- `{id}` is the person's `_id` returned from create, lookup, or list endpoints.
-- See [The Person Object](/verifik-fr/resources/the-person-object) for all fields.
+- `{id}` est le `_id` de la personne renvoyé par les endpoints de création, de recherche ou de liste.
+- Voir [L'objet Person](/verifik-fr/resources/the-person-object) pour tous les champs.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

@@ -1,6 +1,6 @@
 ---
 id: liveness
-title: "Liveness Detection"
+title: "Détection de vivacité"
 sidebar_label: "Détection de vivacité"
 description: "Détecte si un visage est réel ou provient d'une image ou vidéo fixe"
 hide_table_of_contents: true
@@ -22,18 +22,18 @@ slug: /biometrics/liveness
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Liveness Detection
+# Détection de vivacité
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/liveness"
-	title="Face Liveness Detection"
-	summary="Detects whether a submitted face image comes from a live person or a spoof (printed photo, screen replay, video replay, or 3D mask). Returns a single-image liveness score and a pass/fail outcome based on liveness_min_score."
+	title="Détection de vivacité du visage"
+	summary="Détecte si une image de visage provient d'une personne vivante ou d'une usurpation (photo imprimée, rejeu sur écran, rejeu vidéo ou masque 3D). Renvoie un score de vivacité pour une seule image et un résultat réussite/échec selon liveness_min_score."
 	badges={[
-		{ label: "iBeta Level 2 Certified", tone: "success" },
-		{ label: "ISO 30107 Level 1 & 2 PAD", tone: "info" },
-		{ label: "Single-image passive check", tone: "neutral" },
+		{ label: "Certifié iBeta niveau 2", tone: "success" },
+		{ label: "PAD ISO 30107 niveaux 1 et 2", tone: "info" },
+		{ label: "Contrôle passif sur une seule image", tone: "neutral" },
 	]}
 	headers={[
 		{
@@ -56,7 +56,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: true,
 			enum: ["DESKTOP", "IOS", "ANDROID"],
 			example: "DESKTOP",
-			description: "Origin of capture. Suggested values: `DESKTOP`, `IOS`, `ANDROID`.",
+			description: "Origine de la capture. Valeurs suggérées : `DESKTOP`, `IOS`, `ANDROID`.",
 		},
 		{
 			name: "image",
@@ -70,7 +70,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "collection_id",
 			type: "string",
 			required: false,
-			description: "Optional collection ID (validated for the authenticated client) to associate with the liveness attempt.",
+			description: "Identifiant de collection facultatif (validé pour le client authentifié) à associer à la tentative de vivacité.",
 		},
 		{
 			name: "liveness_min_score",
@@ -78,7 +78,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			required: false,
 			default: 0.6,
 			example: 0.6,
-			description: "Threshold for pass/fail. Pass is determined by `liveness_score > min_score`.",
+			description: "Seuil de réussite/échec. La réussite est déterminée par `liveness_score > min_score`.",
 		},
 	]}
 	sampleBody={{
@@ -91,7 +91,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Live face detected with score above liveness_min_score.",
+			description: "Visage vivant détecté avec un score supérieur à liveness_min_score.",
 			body: {
 				id: "JQ4RM",
 				data: {
@@ -109,7 +109,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 401,
 			id: "401-unauthorized",
 			label: "401 Unauthorized",
-			description: "Missing or invalid Authorization Bearer token.",
+			description: "Jeton Bearer Authorization absent ou non valide.",
 			body: {
 				message: "Authentication required",
 				code: "UNAUTHORIZED",
@@ -119,7 +119,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403-forbidden",
 			label: "403 Forbidden",
-			description: "Expired Bearer token.",
+			description: "Jeton Bearer expiré.",
 			body: {
 				message: "token_expired",
 				code: "FORBIDDEN",
@@ -129,7 +129,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 409,
 			id: "409-missing",
 			label: "409 MissingParameter",
-			description: "Required parameter omitted from request body.",
+			description: "Paramètre requis absent du corps de la requête.",
 			body: {
 				message: '"os" is required',
 				code: "MissingParameter",
@@ -139,7 +139,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 500,
 			id: "500-error",
 			label: "500 Error",
-			description: "Unexpected server error.",
+			description: "Erreur serveur inattendue.",
 			body: {
 				message: "internal_error",
 				code: "ERROR",
@@ -147,33 +147,33 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 	]}
 	aiNotes={[
-		"Frame must contain a single fully visible face >= 224x224px, >= 25px border padding, >= 80px inter-pupillary distance, and <= ±30° pitch/yaw.",
-		"Pass/fail is determined by liveness_score > min_score (default 0.6).",
-		"For score-only liveness, see POST /v2/face-recognition/liveness-score; for ID card anti-spoofing, see POST /v2/document-liveness.",
+		"L'image doit contenir un seul visage entièrement visible >= 224x224px, une marge >= 25px, une distance interpupillaire >= 80px et une inclinaison/rotation <= ±30°.",
+		"La réussite ou l'échec est déterminé par liveness_score > min_score (par défaut 0.6).",
+		"Pour obtenir uniquement le score de vivacité, consultez POST /v2/face-recognition/liveness-score ; pour la lutte contre la falsification des pièces d'identité, consultez POST /v2/document-liveness.",
 	]}
 />
 
-For the score-focused endpoint, see [`POST /v2/face-recognition/liveness-score`](/verifik-fr/biometrics/liveness-score).
+Pour l'endpoint centré sur le score, consultez [`POST /v2/face-recognition/liveness-score`](/verifik-fr/biometrics/liveness-score).
 
-:::tip Looking for ID card anti-spoofing?
-This endpoint verifies **face liveness** (live person vs. selfie spoof). To verify that an **identity document image** is a genuine physical card—not a screen replay, printed copy, swapped portrait, or digital edit—see [Document Liveness](/verifik-fr/resources/document-liveness).
+:::tip Vous cherchez à détecter la falsification de pièces d'identité ?
+Cet endpoint vérifie la **vivacité du visage** (personne vivante ou selfie usurpé). Pour vérifier que l'**image d'une pièce d'identité** montre une véritable carte physique, et non un rejeu sur écran, une copie imprimée, un portrait remplacé ou une retouche numérique, consultez [Vivacité des documents](/verifik-fr/resources/document-liveness).
 :::
 
-## Presentation attack detection (PAD)
+## Détection des attaques de présentation (PAD)
 
-Verifik’s face liveness uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.
+La vivacité du visage de Verifik repose sur notre technologie biométrique avec détection des attaques de présentation (PAD). Elle est **certifiée iBeta Level 2** et conforme aux niveaux **ISO 30107 Level 1 et Level 2**. Elle est conçue pour détecter les vecteurs d'usurpation courants, comme les **photos imprimées, les rejeux vidéo et les masques 3D**, à partir d'une seule image.
 
-## Image requirements
+## Exigences relatives à l'image
 
-Liveness rejects unusable frames before scoring them, so capture quality drives your pass rate. The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of padding from the image borders, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw. Sunglasses and fish-eye lenses are not supported.
+La détection de vivacité rejette les images inutilisables avant de les noter ; la qualité de la capture détermine donc votre taux de réussite. L'image doit contenir un seul visage entièrement visible, avec un cadre du visage d'au moins `224x224` pixels, une marge d'au moins 25 pixels par rapport aux bords, au moins 80 pixels entre les pupilles et une inclinaison ou rotation maximale de ±30 degrés. Les lunettes de soleil et les objectifs fish-eye ne sont pas pris en charge.
 
-See [Face Image Requirements](/verifik-fr/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the guidance to show users for each one.
+Consultez les [exigences relatives aux images de visage](/verifik-fr/biometrics/face-image-requirements) pour toutes les règles, les codes de motif de rejet et les consignes à afficher aux utilisateurs pour chacun.
 
 ## Remarques
 
-- Ensure `Authorization: Bearer <token>` is present; otherwise you will receive `401`/`403`.
+- Vérifiez que `Authorization: Bearer <token>` est présent ; sinon, vous recevrez `401`/`403`.
 - `image` peut être en base64 ou une URL `https`. S'il s'agit d'une URL, le service la récupère et la convertit en interne.
-- Pass/fail is determined by `liveness_score > min_score` (default `min_score` is `0.6`, configurable via `liveness_min_score`).
+- La réussite ou l'échec est déterminé par `liveness_score > min_score` (`min_score` vaut `0.6` par défaut et se configure avec `liveness_min_score`).
 - `collection_id` (facultatif) est validé pour le client authentifié.
 
 <details>
@@ -186,7 +186,7 @@ POST https://api.verifik.co/v2/face-recognition/liveness
 ```
 
 - En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required params: `os` (`DESKTOP` | `IOS` | `ANDROID`), `image` (base64 or https URL).
-- Optional params: `collection_id` (string), `liveness_min_score` (number, default `0.6`).
+- Paramètres requis : `os` (`DESKTOP` | `IOS` | `ANDROID`), `image` (base64 ou URL https).
+- Paramètres facultatifs : `collection_id` (string), `liveness_min_score` (number, par défaut `0.6`).
 
 </details>

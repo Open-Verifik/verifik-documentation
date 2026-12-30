@@ -150,7 +150,7 @@ Récupérez la réponse simulée en sandbox, le contour des champs (`outline`), 
 
 Dans la conception de modèles headless et les workflows d'assurance qualité automatisée, ce point de terminaison vous permet de valider la manière dont votre modèle restitue les cas limites — tels que des tableaux vides, des champs facultatifs absents ou des tableaux multi-pages (`listSize` de `2` à `30`) — avant d'enregistrer ou de déployer un modèle vers vos pipelines `SmartBatch` de production.
 
-### Notes
+### Remarques
 
 - Si `{code}` n'est pas présent dans l'inventaire sandbox, le point de terminaison renvoie HTTP `200` avec `found: false`, des objets `outline` et `sample` vides et un champ explicatif `note`.
 - `listSize` accepte des entiers de `2` à `30` et est utile pour tester la pagination PDF multi-pages via [Télécharger un exemple de modèle](/verifik-fr/smart-reports/download-template-sample).
@@ -176,7 +176,7 @@ Dans la conception de modèles headless et les workflows d'assurance qualité au
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses/{code}
 ```
 
-- Path params: `code`
-- Query params: `availability`, `listSize`
+- Paramètres de chemin : `code`
+- Paramètres de requête : `availability`, `listSize`
 
 </details>

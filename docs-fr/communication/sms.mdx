@@ -153,7 +153,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Cette route est POST, pas GET.
 - `phone` et `countryCode` sont obligatoires. `countryCode` doit commencer par `+`.
@@ -169,7 +169,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `phone: "3001234567"`, `countryCode: "+57"` | 200 lorsque l'OTP SMS est envoyé. |
-| Valeur obligatoire absente | Omit `phone` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `phone` | 409 MissingParameter. |
 | Valeur inconnue | `countryCode: "57"` | 409 si countryCode ne commence pas par +. |
 
 401 lorsque le jeton Bearer est absent ou refusé.
@@ -183,6 +183,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/communication/sms
 ```
 
-- Body params: `phone`, `countryCode`, `title`, `language`
+- Paramètres du corps : `phone`, `countryCode`, `title`, `language`
 
 </details>

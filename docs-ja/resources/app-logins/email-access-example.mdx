@@ -1,50 +1,50 @@
 ---
 id: email-access-example
-title: "Email Access Example"
+title: "メールアクセスの例"
 sidebar_label: "メールアクセスの例"
-description: "Complete tutorial for implementing email-based app login authentication"
+description: "メールによるアプリログイン認証を実装するための完全なチュートリアル"
 slug: /resources/email-access-example
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-### Overview
+### 概要
 
-This tutorial demonstrates how to implement email-based authentication for app login flows using Verifik's email validation system.
+このチュートリアルでは、Verifik のメール検証システムを使って、アプリログインフローにメール認証を実装する方法を紹介します。
 
-### Prerequisites
+### 前提条件
 
-Before starting, ensure you have:
+始める前に、次のものが揃っていることを確認してください。
 
-- A **Project** with login configuration
-- A **ProjectFlow** with `type = "login"`
-- Email validation enabled in your project flow
+- ログイン設定のある **Project**
+- `type = "login"` の **ProjectFlow**
+- プロジェクトフローで有効になっているメール検証
 
-### Configuration Setup
+### 設定
 
-If you haven't created a project and a projectFlow with the property `type = "login"`, follow these guides:
+プロジェクトと、`type = "login"` プロパティを持つ projectFlow をまだ作成していない場合は、次のガイドに従ってください。
 
-- [Create a Project](/verifik-ja/resources/projects/projects-create)
-- [Create a Project Flow](/verifik-ja/resources/project-flows/project-flows-update)
+- [プロジェクトの作成](/verifik-ja/resources/projects/projects-create)
+- [プロジェクトフローの作成](/verifik-ja/resources/project-flows/project-flows-update)
 
-## Implementation Flow
+## 実装の流れ
 
-The email access flow consists of two main steps:
+メールアクセスフローは、主に 2 つのステップで構成されます。
 
-1. **Create Email Validation** - Generate an OTP and send it to the user's email
-2. **Validate Email Validation** - Verify the OTP entered by the user
+1. **メール検証の作成** - OTP を生成し、ユーザーのメールに送信します
+2. **メール検証の確認** - ユーザーが入力した OTP を確認します
 
-### Step 1: Create Email Validation
+### ステップ 1: メール検証を作成する
 
-First, create an email validation to send an OTP to the user's email address.
+まず、メール検証を作成して、ユーザーのメールアドレスに OTP を送信します。
 
-**Endpoint:**
+**エンドポイント:**
 ```
 POST https://api.verifik.co/v2/email-validations
 ```
 
-**Request Example:**
+**リクエストの例:**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -189,16 +189,16 @@ dataTask.resume()
 }
 ```
 
-### Step 2: Validate Email Validation
+### ステップ 2: メール検証を確認する
 
-After the user receives the OTP via email, validate it to complete the login process.
+ユーザーがメールで OTP を受け取ったら、検証してログインを完了します。
 
-**Endpoint:**
+**エンドポイント:**
 ```
 POST https://api.verifik.co/v2/email-validations/validate
 ```
 
-**Request Example:**
+**リクエストの例:**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -334,16 +334,16 @@ dataTask.resume()
 }
 ```
 
-### Step 3: Retrieve App Login Object
+### ステップ 3: アプリログインオブジェクトを取得する
 
-After successful email validation, use the token to retrieve the complete AppLogin object with all its details.
+メール検証に成功したら、トークンを使って、すべての詳細を含む AppLogin オブジェクト全体を取得します。
 
-**Endpoint:**
+**エンドポイント:**
 ```
 GET https://api.verifik.co/v2/app-logins/{appLoginId}
 ```
 
-**Request Example:**
+**リクエストの例:**
 
 <Tabs>
   <TabItem value="javascript" label="JavaScript">
@@ -475,32 +475,32 @@ dataTask.resume()
 }
 ```
 
-## Complete Flow Summary
+## 全体フローのまとめ
 
-1. **User initiates login** with their email address
-2. **System creates email validation** and sends OTP to user's email
-3. **User receives OTP** via email
-4. **User enters OTP** in your application
-5. **System validates OTP** and creates AppLogin record
-6. **System retrieves AppLogin object** with complete validation details
-7. **User gains access** with authentication token and complete login data
+1. **ユーザーがログインを開始**: メールアドレスを使用します
+2. **システムがメール検証を作成**し、ユーザーのメールに OTP を送信します
+3. **ユーザーが OTP を受信**（メール）
+4. **ユーザーが OTP を入力**: お客様のアプリケーションで行います
+5. **システムが OTP を検証**し、AppLogin レコードを作成します
+6. **システムが AppLogin オブジェクトを取得**: 検証の詳細がすべて含まれます
+7. **ユーザーがアクセスを取得**: 認証トークンと完全なログインデータが発行されます
 
-## Related Documentation
+## 関連ドキュメント
 
-- [Create an Email Validation](/verifik-ja/resources/create-an-email-validation)
-- [Validate an Email Validation](/verifik-ja/resources/validate-an-email-validation)
-- [Retrieve an App Login](/verifik-ja/resources/retrieve-an-app-login)
-- [Create an App Login](/verifik-ja/resources/create-an-app-login)
+- [メール検証の作成](/verifik-ja/resources/create-an-email-validation)
+- [メール検証の確認](/verifik-ja/resources/validate-an-email-validation)
+- [アプリログインの取得](/verifik-ja/resources/retrieve-an-app-login)
+- [アプリログインの作成](/verifik-ja/resources/create-an-app-login)
 
-## Video Tutorial
+## 動画チュートリアル
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wYJcFnMhtKg" title="Email Access Example Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/wYJcFnMhtKg" title="メールアクセスの例のチュートリアル" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-### Features
+### 機能
 
-- **Email-based Authentication**: Secure login using email OTP verification
-- **Automatic AppLogin Creation**: AppLogin records are created automatically upon successful validation
-- **Time-limited OTP**: OTP codes expire for security
+- **メールによる認証**: メール OTP の確認による安全なログイン
+- **AppLogin の自動作成**: 検証に成功すると AppLogin レコードが自動的に作成されます
+- **時間制限付き OTP**: 安全のため OTP コードには有効期限があります
 - **複数のプログラミング言語**: JavaScript、Python、PHP、Swift に対応
-- **Complete Integration**: End-to-end tutorial for email authentication flows
-- **Token-based Access**: Secure authentication tokens for application access
+- **完全な連携**: メール認証フローを最初から最後まで解説するチュートリアル
+- **トークンベースのアクセス**: アプリケーションにアクセスするための安全な認証トークン

@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-collection
-title: "Retrieve a Collection"
+title: "获取集合"
 sidebar_label: "获取集合"
-description: "Fetch a collection generated using its specific _id, not to be confused with the code parameter."
+description: "使用特定的 _id 获取已生成的集合，请勿与 code 参数混淆。"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
@@ -12,24 +12,24 @@ slug: /resources/retrieve-a-collection
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Collection
+# 获取集合
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections/{id}"
-	title="Retrieve a Collection"
-	summary="Fetch a single face recognition collection using its unique MongoDB _id (not the UUID code parameter)."
+	title="获取集合"
+	summary="使用唯一的 MongoDB _id（而非 UUID 形式的 code 参数）获取单个人脸识别集合。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Uses _id (not UUID code)", tone: "info" },
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "使用 _id（而非 UUID code）", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection (`_id` in responses, not `code`)." },
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "集合的唯一标识符（响应中的 `_id`，而非 `code`）。" },
 	]}
 	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Single collection object wrapped in data.",
+			description: "包装在 data 中的单个集合对象。",
 			body: {
 				data: {
 					_id: "65b9592267cc4f096dbe743d",
@@ -60,8 +60,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 说明
 
-- **`id` vs `code`**: This route uses the `_id` from the collection document, not the `code` field.
-- **Single object**: The response wraps one collection in `data`.
+- **`id` 与 `code` 的区别**：此路由使用集合文档中的 `_id`，而非 `code` 字段。
+- **单个对象**：响应会将一个集合包装在 `data` 中。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
@@ -72,7 +72,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required `_id`).
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填的 `_id`）。
 
 </details>

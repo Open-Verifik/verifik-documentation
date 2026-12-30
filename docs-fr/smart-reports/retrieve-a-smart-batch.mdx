@@ -179,7 +179,7 @@ Récupérez un seul document `SmartBatch` par identifiant pour le client authent
 
 Si le lot n'existe pas ou appartient à un autre compte client, le point de terminaison renvoie `200` avec `{ "data": null }`. La lecture d'un lot n'exécute aucune vérification et ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - Les résultats d'étapes externes `smartbatchrows` sont automatiquement fusionnés dans `rows[].results` lors de la lecture du lot.
 - `healIncompleteRows()` inspecte chaque ligne `completed` par rapport aux étapes activées de `batchConfiguration` et remet en `pending` toute ligne à laquelle il manque la sortie d'une étape ou une erreur enregistrée.
@@ -203,7 +203,7 @@ Si le lot n'existe pas ou appartient à un autre compte client, le point de term
 GET https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Query params: `select`, `columns`, `populates[]`
+- Paramètres de chemin : `id`
+- Paramètres de requête : `select`, `columns`, `populates[]`
 
 </details>

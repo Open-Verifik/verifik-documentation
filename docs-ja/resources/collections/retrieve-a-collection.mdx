@@ -1,8 +1,8 @@
 ---
 id: retrieve-a-collection
-title: "Retrieve a Collection"
+title: "コレクションを取得する"
 sidebar_label: "コレクションの取得"
-description: "Fetch a collection generated using its specific _id, not to be confused with the code parameter."
+description: "作成済みのコレクションを、その _id を指定して取得します。code パラメータと混同しないでください。"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
@@ -12,24 +12,24 @@ slug: /resources/retrieve-a-collection
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Collection
+# コレクションを取得する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections/{id}"
-	title="Retrieve a Collection"
-	summary="Fetch a single face recognition collection using its unique MongoDB _id (not the UUID code parameter)."
+	title="コレクションを取得する"
+	summary="一意の MongoDB _id を使って顔認識コレクションを 1 件取得します（UUID の code パラメータではありません）。"
 	badges={[
-		{ label: "Free read call (0 credits)", tone: "success" },
-		{ label: "Uses _id (not UUID code)", tone: "info" },
+		{ label: "無料の読み取り呼び出し（0 クレジット）", tone: "success" },
+		{ label: "_id を使用（UUID コードではない）", tone: "info" },
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection (`_id` in responses, not `code`)." },
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "コレクションの一意の識別子（レスポンスの `_id`。`code` ではありません）。" },
 	]}
 	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
 	responses={[
@@ -37,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Single collection object wrapped in data.",
+			description: "data に格納された単一のコレクションオブジェクト。",
 			body: {
 				data: {
 					_id: "65b9592267cc4f096dbe743d",
@@ -60,8 +60,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## 注意事項
 
-- **`id` vs `code`**: This route uses the `_id` from the collection document, not the `code` field.
-- **Single object**: The response wraps one collection in `data`.
+- **`id` と `code` の違い**: このルートでは、`code` フィールドではなくコレクションドキュメントの `_id` を使用します。
+- **単一オブジェクト**: レスポンスでは、1 件のコレクションが `data` に格納されます。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -72,7 +72,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required `_id`).
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須の `_id`）。
 
 </details>

@@ -1,22 +1,22 @@
 ---
 id: update-project-retention-policy
-title: "Update Project Retention Policy"
+title: "プロジェクトの保持ポリシーの更新"
 sidebar_label: "プロジェクトの保持ポリシーを更新"
-description: "Configure project-specific data retention and storage override settings"
+description: "プロジェクト固有のデータ保持・保存の上書き設定を構成します"
 hide_table_of_contents: true
 slug: /resources/data-retention/update-project-retention-policy
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update Project Retention Policy
+# プロジェクトの保持ポリシーの更新
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/projects/{id}/data-retention"
-	title="Update Project Retention Policy"
-	summary="Configures a project-level data retention override. When saved, enrollments and validations conducted under this project will honor these settings instead of account defaults."
+	title="プロジェクトの保持ポリシーの更新"
+	summary="プロジェクト単位でデータ保持の上書き設定を行います。保存すると、このプロジェクトで行われる登録と検証には、アカウントのデフォルトではなくこの設定が適用されます。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -44,25 +44,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "mode",
 			"type": "string",
 			"required": false,
-			"description": "Override storage mode (store, ephemeral, none)"
+			"description": "上書きする保存モード（store、ephemeral、none）"
 		},
 		{
 			"name": "types",
 			"type": "object",
 			"required": false,
-			"description": "Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness"
+			"description": "documentImages、faceImages、ocrExtraction、documentLiveness の詳細設定"
 		},
 		{
 			"name": "webhookHoldHours",
 			"type": "number",
 			"required": false,
-			"description": "Webhook hold duration (24 to 72 hours)"
+			"description": "Webhook 用の保持時間（24～72 時間）"
 		},
 		{
 			"name": "allowManualDelete",
 			"type": "boolean",
 			"required": false,
-			"description": "Whether manual erasure routes are enabled for this project"
+			"description": "このプロジェクトで手動消去ルートが有効かどうか"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -118,7 +118,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/projects/{id}/data-retention
 ```
 
-- Path params: `id`
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- パスパラメータ: `id`
+- 本文パラメータ: `mode`、`types`、`webhookHoldHours`、`allowManualDelete`
 
 </details>

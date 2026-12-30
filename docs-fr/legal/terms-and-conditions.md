@@ -121,9 +121,9 @@ En accédant à l'application Verifik, l'utilisateur constatera que chacun des s
 
 | **Services** | **Plan de paiement** | **Durée des crédits** |
 | --- | --- | --- |
-| **Database Screening** | **Abonnement :** Starter, Basic, Plus, Business, Enterprise | Mensuel ou annuel |
-| **Face Recognition** | **Contrat / Abonnement** | Mensuel ou annuel |
-| **Scan Doc** | **Contrat/PAYG** | Mensuel ou annuel |
+| **Filtrage de bases de données** | **Abonnement :** Starter, Basic, Plus, Business, Enterprise | Mensuel ou annuel |
+| **Reconnaissance faciale** | **Contrat / Abonnement** | Mensuel ou annuel |
+| **Numérisation de documents** | **Contrat/PAYG** | Mensuel ou annuel |
 | **HumanAuthn** | **Contrat** | Mensuel ou annuel |
 | **smartCHECK** | **Abonnement :** Starter, Basic, Plus, Business, Enterprise | Mensuel ou annuel |
 | **smartACCESS** | **Abonnement :** Free, Plus, Business, Enterprise | Mensuel ou annuel |
@@ -133,7 +133,7 @@ En accédant à l'application Verifik, l'utilisateur constatera que chacun des s
 
 L'Utilisateur sera soumis au tarif du forfait acheté sur l'Application ou convenu dans le contrat.&#x20;
 
-#### PAYG
+#### Paiement à l'usage
 
 Le plan Pay-As-You-Go (PAYG) s'applique aux services smartScan et scanDoc, tous deux intégrés au service smartENROLL. La consommation de ces deux services fera l'objet d'une réduction lorsque l'Utilisateur maintient un plan d'abonnement actif ou un solde de crédits disponible.
 

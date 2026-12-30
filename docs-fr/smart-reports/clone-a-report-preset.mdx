@@ -203,7 +203,7 @@ Clonez un préréglage système Smart Report dans votre compte client. L'opérat
 
 Ce point de terminaison est **idempotent** pour les comptes clients. Si un modèle client actif cloné depuis `{systemKey}` existe déjà, le serveur réutilise cette configuration et ce modèle (en remappant les séquences d'étapes si nécessaire) et renvoie `reused: true`. Sinon, il crée un nouveau `BatchConfiguration` (avec `inputFormat: "csv"`, `outputFormat: "csv"`, `mergeStrategy: "sequential"`) et un nouveau `SmartReportTemplate` client (`clonedFromSystemKey` défini sur `{systemKey}`) lié via `preferredReportTemplate` avec `reused: false`. Ce point de terminaison est également exposé en tant qu'outil MCP `smart_report_clone_preset`.
 
-### Notes
+### Remarques
 
 - Cloner un préréglage n'exécute aucune consultation et ne consomme aucun crédit.
 - Appeler ce point de terminaison de manière répétée avec la même clé `{systemKey}` est sûr et idempotent pour un compte client : la configuration et le modèle clonés existants sont renvoyés avec `reused: true`.
@@ -230,6 +230,6 @@ Ce point de terminaison est **idempotent** pour les comptes clients. Si un modè
 POST https://api.verifik.co/v2/smart-batch-presets/{systemKey}/clone
 ```
 
-- Path params: `systemKey`
+- Paramètres de chemin : `systemKey`
 
 </details>

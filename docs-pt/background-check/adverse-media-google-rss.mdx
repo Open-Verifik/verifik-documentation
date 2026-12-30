@@ -1,8 +1,8 @@
 ---
 id: adverse-media-google-rss
-title: "Adverse Media & Google News RSS"
+title: "Mídia adversa e Google News RSS"
 sidebar_label: "🌐 Mídia adversa e Google News RSS"
-description: "Real-time adverse media and negative news screening for AML/CFT compliance, cross-referencing subjects against financial crime and corruption news feeds."
+description: "Triagem em tempo real de mídia adversa e notícias negativas para conformidade AML/CFT, cruzando pessoas e entidades com feeds de notícias sobre crimes financeiros e corrupção."
 hide_table_of_contents: true
 keywords:
   - v2/co/media/adverse
@@ -18,14 +18,14 @@ slug: /background-check/adverse-media-google-rss
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Adverse Media & Negative News Screening
+# Triagem de mídia adversa e notícias negativas
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/media/adverse"
-	title="Adverse Media & Google News RSS"
-	summary="*Global multi-region news search route:* GET https://api.verifik.co/v2/media/google-rss"
+	title="Mídia adversa e Google News RSS"
+	summary="*Rota global de busca de notícias em várias regiões:* GET https://api.verifik.co/v2/media/google-rss"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -51,40 +51,40 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name of the individual or registered commercial business name. Required if documentNumber is omitted.",
+			"description": "Nome completo da pessoa ou razão social registrada. Obrigatório se documentNumber for omitido.",
 			"example": "PEDRO PABLO RAMIREZ GOMEZ"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "National ID (CC, NIT, CE). When supplied, the API automatically resolves the official name from national registries before querying."
+			"description": "Documento nacional (CC, NIT, CE). Quando informado, a API obtém automaticamente o nome oficial nos registros nacionais antes da consulta."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CC (default), NIT, CE, PAS."
+			"description": "Tipo de documento: CC (padrão), NIT, CE, PAS."
 		},
 		{
 			"name": "country",
 			"type": "string",
 			"required": false,
-			"description": "Regional jurisdiction filter: co (Colombia, default), mx (Mexico), us (United States), or global.",
+			"description": "Filtro de jurisdição regional: co (Colômbia, padrão), mx (México), us (Estados Unidos) ou global.",
 			"example": "co"
 		},
 		{
 			"name": "lang",
 			"type": "string",
 			"required": false,
-			"description": "Language of the media search: es (Spanish, default) or en (English).",
+			"description": "Idioma da busca na mídia: es (espanhol, padrão) ou en (inglês).",
 			"example": "es"
 		},
 		{
 			"name": "limit",
 			"type": "number",
 			"required": false,
-			"description": "Maximum number of articles returned (default: 20, maximum: 50).",
+			"description": "Número máximo de artigos retornados (padrão: 20, máximo: 50).",
 			"default": 20
 		}
 	]}
@@ -172,41 +172,41 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Under **Financial Action Task Force (FATF / GAFI)** recommendations and statutory Anti-Money Laundering and Counter-Terrorist Financing (AML/CFT) regulations, adverse media screening is essential to detect illicit activities before formal convictions or judicial indictments appear on public registries.
+De acordo com as recomendações do **Grupo de Ação Financeira Internacional (FATF / GAFI)** e com as normas legais de prevenção à lavagem de dinheiro e ao financiamento do terrorismo (AML/CFT), a triagem de mídia adversa é essencial para detectar atividades ilícitas antes que condenações formais ou denúncias judiciais apareçam nos registros públicos.
 
-Verifik's Adverse Media API performs real-time searches across indexed news articles, regulatory press releases, and investigative journalism reports via Google News RSS feeds, combining subject names with targeted legal and criminal typologies. The API extracts sentiment, filters false positives, deduplicates headlines, and computes a standardized **AML Risk Score (0–100)**.
-
----
-
-## Targeted Adverse Crime Typologies
-
-The engine automatically expands queries with localized multi-language criminal taxonomy keywords:
-
-- **Financial & Corporate Crimes:** Fraud (*estafa*), embezzlement (*peculado*), bribery (*soborno*), tax evasion (*evasión fiscal*), Ponzi schemes (*captación ilegal*).
-- **AML / CFT:** Money laundering (*lavado de activos*), terrorism financing (*financiación del terrorismo*), shell companies (*empresas de fachada*).
-- **Public Corruption:** Bid-rigging (*cartelización*), influence peddling (*tráfico de influencias*), illicit enrichment (*enriquecimiento ilícito*).
-- **Organized Crime & Penal:** Drug trafficking (*narcotráfico*), extortion (*extorsión*), asset forfeiture (*extinción de dominio*), arrest warrants (*orden de captura*).
+A API de Mídia Adversa da Verifik faz buscas em tempo real em notícias indexadas, comunicados de órgãos reguladores e reportagens investigativas por meio de feeds RSS do Google News, combinando os nomes pesquisados com tipologias jurídicas e criminais específicas. A API extrai o sentimento, filtra falsos positivos, elimina manchetes duplicadas e calcula uma **pontuação de risco AML (0–100)** padronizada.
 
 ---
 
-## API Reference
+## Tipologias de crimes pesquisadas
 
-### Use Cases
+O mecanismo expande automaticamente as consultas com palavras-chave localizadas de taxonomia criminal em vários idiomas:
 
-- **Enhanced Due Diligence (EDD):** Supplement standard watchlist checks for high-risk clients, PEPs, and corporate counterparties.
-- **Merchant & Executive Onboarding:** Safeguard brand reputation by identifying controversies before formal partnerships or hires.
-- **Ongoing AML Monitoring:** Periodically scan supplier bases for early-warning indicators of regulatory probes or criminal investigations.
+- **Crimes financeiros e corporativos:** fraude (*estafa*), peculato (*peculado*), suborno (*soborno*), evasão fiscal (*evasión fiscal*), esquemas Ponzi (*captación ilegal*).
+- **AML / CFT:** lavagem de dinheiro (*lavado de activos*), financiamento do terrorismo (*financiación del terrorismo*), empresas de fachada (*empresas de fachada*).
+- **Corrupção pública:** fraude em licitações (*cartelización*), tráfico de influência (*tráfico de influencias*), enriquecimento ilícito (*enriquecimiento ilícito*).
+- **Crime organizado e esfera penal:** tráfico de drogas (*narcotráfico*), extorsão (*extorsión*), perda de bens (*extinción de dominio*), mandados de prisão (*orden de captura*).
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-Test deterministic risk profiles in sandbox mode:
+### Casos de uso
 
-| Input Query | Country | Expected Result |
+- **Due diligence reforçada (EDD):** complemente as verificações padrão em listas de monitoramento para clientes de alto risco, PEPs e contrapartes corporativas.
+- **Onboarding de lojistas e executivos:** proteja a reputação da marca identificando controvérsias antes de parcerias ou contratações formais.
+- **Monitoramento AML contínuo:** analise periodicamente a base de fornecedores em busca de sinais antecipados de apurações regulatórias ou investigações criminais.
+
+---
+
+## Testes no sandbox
+
+Teste perfis de risco determinísticos no modo sandbox:
+
+| Consulta de entrada | País | Resultado esperado |
 | :--- | :--- | :--- |
-| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | High AML Risk profile (`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
-| `MARIA FERNANDA ROJAS` / `12345678` | `co` | Clean record (`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
+| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | Perfil de alto risco AML (`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
+| `MARIA FERNANDA ROJAS` / `12345678` | `co` | Registro limpo (`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -217,6 +217,6 @@ Test deterministic risk profiles in sandbox mode:
 GET https://api.verifik.co/v2/co/media/adverse
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`
 
 </details>

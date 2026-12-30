@@ -155,19 +155,19 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 **CURP** の氏名照会は **[メキシコ市民（CURP）](/verifik-ja/identity/mexico)**（`v2/mx/curp`）を使用してください。画像から項目を抽出するには **[メキシコ — INE OCR](/verifik-ja/identity/mexico-ine-ocr)**（`v2/mx/ine/ocr`）を使用してください。
 
-## API reference
+## API リファレンス
 
-### Notes
+### 備考
 
-- `documentType` must be `INE`.
-- `documentNumber` auto-detects CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase characters).
-- `citizenIdentifier` (`citizen_identifier`) is 9 digits. `emissionNumber` (`emission_number`) is 1–2 digits. Invalid formats are rejected before any charge.
-- Models E–H typically need `citizenIdentifier` with CIC; model C needs `emissionNumber` with OCR and clave de elector.
-- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
-- **4xx** and **5xx** responses are not charged. Only a successful **200** is charged, including a negative electoral verdict.
+- `documentType` は `INE` を指定してください。
+- `documentNumber` は、CIC（`cic`、9 桁）、OCR（`ocr`、13 桁）、clave de elector（`elector_key`、大文字英数字 18 文字）を自動判別します。
+- `citizenIdentifier`（`citizen_identifier`）は 9 桁、`emissionNumber`（`emission_number`）は 1～2 桁です。無効な形式は課金前に拒否されます。
+- モデル E～H では通常、CIC とともに `citizenIdentifier` が必要です。モデル C では、OCR と clave de elector に加えて `emissionNumber` が必要です。
+- INE 選挙人名簿の検証には 50 秒ほどかかることがあります。クライアントのリクエストタイムアウトは 60 秒以上に設定してください。
+- **4xx** と **5xx** のレスポンスは課金されません。選挙人判定が否定的な場合も含め、成功した **200** のみ課金されます。
 - Negative electoral verdicts (for example not vigente) still return HTTP **200** with `status` and `message` reflecting the registry result.
-- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
-- Sandbox fixtures: `187639699`, `0276031206745`, `CSFTGV76061131H400`. Document `900404019` returns **404**.
+- 照会が時間内に完了しない場合やサービスが一時的に利用できない場合、API は再試行可能な **409** とメッセージ `Endpoint timed out, try again later.` を返します。後で再試行しても安全で、二重に課金されることはありません。
+- サンドボックスのテストデータ: `187639699`、`0276031206745`、`CSFTGV76061131H400`。書類番号 `900404019` は **404** を返します。
 - Related: [Mexican Citizen (CURP)](/verifik-ja/identity/mexico), [Mexico — INE OCR](/verifik-ja/identity/mexico-ine-ocr).
 
 <details>

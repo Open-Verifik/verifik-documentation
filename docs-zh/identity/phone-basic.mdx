@@ -1,8 +1,8 @@
 ---
 id: identity-phone-basic
-title: "Global - Phone Basic"
+title: "全球 - 电话基础查询"
 sidebar_label: "🌐 全球 — 电话基础查询"
-description: "Line details for a phone number worldwide via GET or POST /v2/look-ups/phone-basic: carrier, line type, activity and porting signals. Fixed price per successful lookup."
+description: "通过 GET 或 POST /v2/look-ups/phone-basic 查询全球电话号码的线路信息：运营商、线路类型、活跃情况和携号转网信号。每次成功查询固定价格。"
 hide_table_of_contents: true
 keywords:
   - v2/look-ups/phone-basic
@@ -16,14 +16,14 @@ slug: /identity/phone-basic
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Global - Phone Basic
+# 全球 - 电话基础查询
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/look-ups/phone-basic"
-	title="Global - Phone Basic"
-	summary="The Phone Basic service returns line details for a worldwide mobile or landline number: current and original carrier, line type, SIM type, whether the line is active, and porting signals. It does not return the owner name, gender, addresses or online presence. Send countryCode (numeric calling code) and phone (national number, no count…"
+	title="全球 - 电话基础查询"
+	summary="Phone Basic 服务返回全球手机或固定电话号码的线路信息：当前和原始运营商、线路类型、SIM 类型、线路是否活跃以及携号转网信号。不返回机主姓名、性别、地址或在线足迹。请发送 countryCode（数字国家区号）和 phone（国内号码，不含国…"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -122,19 +122,19 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## API Reference
+## API 参考
 
-#### Pricing
+#### 定价
 
-**Fixed price per successful lookup** — the same price as the **Line details** component of [Phone Lookup](/verifik-zh/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
+**每次成功查询固定价格** — 与 [Phone Lookup](/verifik-zh/identity/phone-lookup) 的**线路信息**组件价格相同。如果您只需要这些数据，并希望每次调用的成本可预测，请使用此接口。**404**（未找到结果）从不计费。
 
 [电话查询](/verifik-zh/identity/phone-lookup)（`/v2/look-ups/phone`）会一并返回身份、线路详情和在线信息，采用**动态定价**（按返回的每个组成部分付费）。单一组成部分的接口如下：
 
-| 端点 | Returns | Price |
+| 端点 | 返回内容 | 价格 |
 | --- | --- | --- |
-| [`/v2/look-ups/id-enrichment`](/verifik-zh/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
-| [`/v2/look-ups/phone-basic`](/verifik-zh/identity/phone-basic) | 线路详情：运营商、线路类型、活跃度、携号转网 | Fixed |
-| [`/v2/look-ups/phone-social`](/verifik-zh/identity/phone-social) | Online presence: registered online services | Fixed |
+| [`/v2/look-ups/id-enrichment`](/verifik-zh/identity/phone-identity-enrichment) | 机主身份：`name`、`gender`、`addresses` | 固定 |
+| [`/v2/look-ups/phone-basic`](/verifik-zh/identity/phone-basic) | 线路详情：运营商、线路类型、活跃度、携号转网 | 固定 |
+| [`/v2/look-ups/phone-social`](/verifik-zh/identity/phone-social) | 在线足迹：已注册的在线服务 | 固定 |
 | [`/v2/look-ups/phone`](/verifik-zh/identity/phone-lookup) | 以上全部（如可用） | 动态（返回组成部分之和） |
 
 各套餐价格列于控制台的定价页面。
@@ -144,7 +144,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - 同时支持 **GET** 和 **POST**。POST 在 JSON 请求体中接受相同字段。
 - `countryCode` 是**数字国际区号**（例如 `57`），而不是 `CO` 这样的 ISO2 国家代码。
 - `phone` 仅发送**国内号码**，不要再次添加国家区号。
-- `lineDetails` fields may be `null` when unknown for that number. `about` repeats the carrier name for compatibility with Phone Lookup.
+- 当该号码的信息未知时，`lineDetails` 字段可能为 `null`。`about` 会重复运营商名称，以兼容 Phone Lookup。
 - 每次成功查询按**固定价格**计费。**404** 表示未找到结果，**绝不收费**。
 - 请求会在 55 秒内响应。查询过慢时返回 **409** 及 `Endpoint timed out, try again later.`，且不收费。
 - 此接口**不能**证明调用方拥有该手机。如需 OTP 验证，请使用[电话验证](/verifik-zh/resources/phone-validations)。
@@ -158,6 +158,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/look-ups/phone-basic
 ```
 
-- Query params: `countryCode`, `phone`
+- 查询参数：`countryCode`、`phone`
 
 </details>
