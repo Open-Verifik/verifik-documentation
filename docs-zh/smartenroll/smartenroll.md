@@ -12,7 +12,7 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 **SmartEnroll** 是一款无代码解决方案，旨在提供安全顺畅的用户开户体验。企业可在一个品牌化流程中结合邮箱、电话和生物识别核验、证件验证、AML 筛查、证件篡改检查等功能，无需复杂的自定义界面开发。
 
 :::tip 托管与自托管对比
-本指南介绍如何在 [Smart-Agent](https://ai.verifik.co/smart-enroll/projects) 中配置**托管 SmartEnroll 流程**。需要完全控制后端或自定义前端界面？请参阅 [SmartEnroll API 指南](/verifik-zh/smartenroll/api-companion)和 [SmartEnroll 自托管](/verifik-zh/smart-enroll-self-hosted)。
+本指南介绍如何在 [Smart-Agent](https://ai.verifik.co/smart-enroll/projects) 中配置**托管 SmartEnroll 流程**。需要完全控制后端或自定义前端界面？请参阅 [SmartEnroll API 指南](/verifik-zh/smartenroll/smartenroll-api-companion)和 [SmartEnroll 自托管](/verifik-zh/smart-enroll-self-hosted)。
 :::
 
 ## 概述
@@ -202,7 +202,7 @@ SmartEnroll 提供全面的 KYC（Know Your Customer）解决方案，在保持�
 较高分数可提升安全性，但可能增加误拒率。请结合您的用户群测试，找到最佳平衡。人脸比对 API 不支持服务器端 `cropFace`，请发送以面部为主的图像或在客户端裁剪。
 :::
 
-如需在注册后以编程方式读取分数（populate、Webhook、阈值），请参阅 [SmartEnroll API 指南](/verifik-zh/smartenroll/api-companion)。
+如需在注册后以编程方式读取分数（populate、Webhook、阈值），请参阅 [SmartEnroll API 指南](/verifik-zh/smartenroll/smartenroll-api-companion)。
 
 ---
 

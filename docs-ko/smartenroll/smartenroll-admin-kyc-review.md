@@ -140,7 +140,7 @@ import { Users, FileText, CheckCircle, XCircle, AlertCircle, Search, Filter, Eye
 
 ---
 
-## 등록 링크 재전송
+## 등록 링크 재전송 {#resend-enrollment-link}
 
 <img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="등록 링크 재전송" />
 
@@ -325,7 +325,7 @@ OCR 추출 결과를 주의 깊게 검토하세요. 시스템의 정확도는 �
 - **낮은 점수(프로젝트 임계값보다 훨씬 낮음)**: 거부 가능성이 높거나 조사가 필요함
 
 :::warning 검토 가이드라인
-설정된 임계값보다 낮은 점수는 신중히 검토해야 합니다. 최종 결정 전에 상황, 문서 품질 및 기타 요인을 고려하세요. FaceVerification 기록은 공개된 검증 ID별 GET이 아니라 앱 등록 populate(`compareFaceVerification`)로 확인할 수 있으며, 프로덕션에서 약 90일 후 만료됩니다. 전체 연동 방법은 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/api-companion)을 참조하세요.
+설정된 임계값보다 낮은 점수는 신중히 검토해야 합니다. 최종 결정 전에 상황, 문서 품질 및 기타 요인을 고려하세요. FaceVerification 기록은 공개된 검증 ID별 GET이 아니라 앱 등록 populate(`compareFaceVerification`)로 확인할 수 있으며, 프로덕션에서 약 90일 후 만료됩니다. 전체 연동 방법은 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/smartenroll-api-companion)을 참조하세요.
 :::
 
 ---

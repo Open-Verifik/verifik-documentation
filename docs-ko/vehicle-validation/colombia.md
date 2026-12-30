@@ -21,8 +21,8 @@ slug: /vehicle-validation/colombia
 ### 🚗 **Fasecolda 서비스**
 
 -   **[번호판별 차량 가격](/verifik-ko/vehicle-validation/colombia-fasecolda-values-by-plate)** - 현재 시장 가격 및 감정 데이터 조회
--   **[코드별 차량 조회](/verifik-ko/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - 고유 코드로 상세 차량 정보 조회
--   **[보험 청구 확인](/verifik-ko/vehicle-validation/colombia-fasecolda-claims-verification)** - 사고 보고서 및 보험 청구 확인
+-   **[코드별 차량 조회](/verifik-ko/vehicle-validation/colombia/fasecolda-vehicle-by-code)** - 고유 코드로 상세 차량 정보 조회
+-   **[보험 청구 확인](/verifik-ko/vehicle-validation/colombia/fasecolda-claims-verification)** - 사고 보고서 및 보험 청구 확인
 
 ### 🚙 **RUNT(국가 교통 등록부)**
 

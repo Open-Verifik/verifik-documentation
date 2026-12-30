@@ -21,8 +21,8 @@ slug: /vehicle-validation/colombia
 ### 🚗 **Fasecolda のサービス**
 
 -   **[ナンバー別の車両価格](/verifik-ja/vehicle-validation/colombia-fasecolda-values-by-plate)** - 現在の市場価格と査定データを取得
--   **[コードによる車両照会](/verifik-ja/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - 固有コードで車両の詳細情報を取得
--   **[保険金請求の確認](/verifik-ja/vehicle-validation/colombia-fasecolda-claims-verification)** - 事故報告と保険金請求を確認
+-   **[コードによる車両照会](/verifik-ja/vehicle-validation/colombia/fasecolda-vehicle-by-code)** - 固有コードで車両の詳細情報を取得
+-   **[保険金請求の確認](/verifik-ja/vehicle-validation/colombia/fasecolda-claims-verification)** - 事故報告と保険金請求を確認
 
 ### 🚙 **RUNT（全国交通登録簿）**
 

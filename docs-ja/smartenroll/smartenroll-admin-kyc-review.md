@@ -140,7 +140,7 @@ import { Users, FileText, CheckCircle, XCircle, AlertCircle, Search, Filter, Eye
 
 ---
 
-## 登録リンクの再送信
+## 登録リンクの再送信 {#resend-enrollment-link}
 
 <img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="登録リンクの再送信" />
 
@@ -325,7 +325,7 @@ OCR の抽出結果は慎重に確認してください。精度は高いもの�
 - **低スコア（プロジェクトのしきい値を大きく下回る）**: 却下の可能性が高い、または調査が必要
 
 :::warning 審査ガイドライン
-設定したしきい値を下回るスコアは慎重に確認してください。最終判断の前に、状況、書類の品質、その他の要因を考慮します。FaceVerification の履歴は、検証 ID による公開 GET ではなく、アプリ登録の populate（`compareFaceVerification`）で取得できます。記録は本番環境で約 90 日後に失効します。統合の詳しい手順は [SmartEnroll API コンパニオン](/verifik-ja/smartenroll/api-companion)をご覧ください。
+設定したしきい値を下回るスコアは慎重に確認してください。最終判断の前に、状況、書類の品質、その他の要因を考慮します。FaceVerification の履歴は、検証 ID による公開 GET ではなく、アプリ登録の populate（`compareFaceVerification`）で取得できます。記録は本番環境で約 90 日後に失効します。統合の詳しい手順は [SmartEnroll API コンパニオン](/verifik-ja/smartenroll/smartenroll-api-companion)をご覧ください。
 :::
 
 ---

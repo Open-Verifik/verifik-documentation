@@ -21,8 +21,8 @@ slug: /vehicle-validation/colombia
 ### 🚗 **Fasecolda 服务**
 
 -   **[按车牌查询车辆价值](/verifik-zh/vehicle-validation/colombia-fasecolda-values-by-plate)** - 获取当前市场价值和估价数据
--   **[按代码查询车辆](/verifik-zh/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - 使用唯一代码获取车辆详细信息
--   **[理赔核验](/verifik-zh/vehicle-validation/colombia-fasecolda-claims-verification)** - 核实事故报告和保险理赔
+-   **[按代码查询车辆](/verifik-zh/vehicle-validation/colombia/fasecolda-vehicle-by-code)** - 使用唯一代码获取车辆详细信息
+-   **[理赔核验](/verifik-zh/vehicle-validation/colombia/fasecolda-claims-verification)** - 核实事故报告和保险理赔
 
 ### 🚙 **RUNT（国家交通登记系统）**
 

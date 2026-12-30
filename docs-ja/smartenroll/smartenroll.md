@@ -12,7 +12,7 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 **SmartEnroll** は、安全でスムーズなユーザーオンボーディングを実現するノーコードソリューションです。メール・電話・生体認証、書類検証、AML スクリーニング、書類の改ざんチェックなどを、複雑な UI を開発することなく、自社ブランドの 1 つのフローにまとめられます。
 
 :::tip ホスト型とセルフホスト型の比較
-このガイドでは、[Smart-Agent](https://ai.verifik.co/smart-enroll/projects) で**ホスト型 SmartEnroll フロー**を設定します。バックエンドの完全な制御や独自のフロントエンド UI が必要な場合は、[SmartEnroll API コンパニオン](/verifik-ja/smartenroll/api-companion)と [SmartEnroll セルフホスト](/verifik-ja/smart-enroll-self-hosted)をご覧ください。
+このガイドでは、[Smart-Agent](https://ai.verifik.co/smart-enroll/projects) で**ホスト型 SmartEnroll フロー**を設定します。バックエンドの完全な制御や独自のフロントエンド UI が必要な場合は、[SmartEnroll API コンパニオン](/verifik-ja/smartenroll/smartenroll-api-companion)と [SmartEnroll セルフホスト](/verifik-ja/smart-enroll-self-hosted)をご覧ください。
 :::
 
 ## 概要
@@ -202,7 +202,7 @@ SmartEnroll は、最高水準のセキュリティを保ちながらユーザ�
 スコアを高くすると安全性は上がりますが、誤拒否が増える場合があります。実際のユーザーでテストし、最適なバランスを見つけてください。顔比較 API ではサーバー側の `cropFace` に対応していないため、顔中心の画像を送るか、クライアント側で切り抜いてください。
 :::
 
-登録後にスコアをプログラムで取得する方法（populate、Webhook、しきい値）は、[SmartEnroll API コンパニオン](/verifik-ja/smartenroll/api-companion)をご覧ください。
+登録後にスコアをプログラムで取得する方法（populate、Webhook、しきい値）は、[SmartEnroll API コンパニオン](/verifik-ja/smartenroll/smartenroll-api-companion)をご覧ください。
 
 ---
 

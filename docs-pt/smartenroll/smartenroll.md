@@ -12,7 +12,7 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 O **SmartEnroll** é uma solução sem código para um onboarding de usuários seguro e simples. A plataforma permite reunir verificação de e-mail, telefone e biometria, validação de documentos, triagem de AML, detecção de adulteração e mais em um único fluxo com a sua marca, sem desenvolver interfaces complexas.
 
 :::tip Hospedado vs. auto-hospedado
-Use este guia para configurar um **fluxo hospedado do SmartEnroll** no [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Precisa de controle total do backend ou de interface própria? Veja o [guia complementar da API do SmartEnroll](/verifik-pt/smartenroll/api-companion) e o [SmartEnroll auto-hospedado](/verifik-pt/smart-enroll-self-hosted).
+Use este guia para configurar um **fluxo hospedado do SmartEnroll** no [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Precisa de controle total do backend ou de interface própria? Veja o [guia complementar da API do SmartEnroll](/verifik-pt/smartenroll/smartenroll-api-companion) e o [SmartEnroll auto-hospedado](/verifik-pt/smart-enroll-self-hosted).
 :::
 
 ## Visão geral
@@ -202,7 +202,7 @@ Os **países permitidos** (Basic setup) controlam quem pode se cadastrar. Os **p
 Pontuações mais altas dão mais segurança, mas podem aumentar as falsas rejeições. Teste com seus usuários para achar o equilíbrio. O `cropFace` no servidor não é aceito nas APIs de comparação facial: envie imagens focadas no rosto ou recorte no cliente.
 :::
 
-Para ler as pontuações por código após o cadastro (populates, webhooks, limites), veja o [guia complementar da API do SmartEnroll](/verifik-pt/smartenroll/api-companion).
+Para ler as pontuações por código após o cadastro (populates, webhooks, limites), veja o [guia complementar da API do SmartEnroll](/verifik-pt/smartenroll/smartenroll-api-companion).
 
 ---
 

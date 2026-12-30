@@ -140,7 +140,7 @@ As informações do registro aparecem exatamente como o usuário digitou. Compar
 
 ---
 
-## Reenviar link de cadastro
+## Reenviar link de cadastro {#resend-enrollment-link}
 
 <img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="Reenviar link de cadastro" />
 
@@ -325,7 +325,7 @@ A interface pode mostrar:
 - **Pontuações baixas (bem abaixo do limite do projeto)**: provável rejeição ou necessidade de investigação
 
 :::warning Diretrizes de revisão
-Pontuações abaixo do limite configurado devem ser revisadas com cuidado. Considere o contexto, a qualidade do documento e outros fatores antes da decisão final. O histórico de FaceVerification fica disponível pelo populate do registro (`compareFaceVerification`), e não por um GET público por ID de verificação; os registros expiram após cerca de 90 dias em produção. Para a receita completa de integração, veja o [guia complementar da API do SmartEnroll](/verifik-pt/smartenroll/api-companion).
+Pontuações abaixo do limite configurado devem ser revisadas com cuidado. Considere o contexto, a qualidade do documento e outros fatores antes da decisão final. O histórico de FaceVerification fica disponível pelo populate do registro (`compareFaceVerification`), e não por um GET público por ID de verificação; os registros expiram após cerca de 90 dias em produção. Para a receita completa de integração, veja o [guia complementar da API do SmartEnroll](/verifik-pt/smartenroll/smartenroll-api-companion).
 :::
 
 ---

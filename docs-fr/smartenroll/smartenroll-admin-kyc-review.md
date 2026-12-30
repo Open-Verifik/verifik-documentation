@@ -140,7 +140,7 @@ Les informations d'inscription sont affichées exactement telles que l'utilisate
 
 ---
 
-## Renvoyer le lien d'inscription
+## Renvoyer le lien d'inscription {#resend-enrollment-link}
 
 <img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="Renvoyer le lien d'inscription" />
 
@@ -325,7 +325,7 @@ L'interface peut afficher :
 - **Scores faibles (nettement sous le seuil du projet)** : rejet probable ou vérification nécessaire
 
 :::warning Consignes d'examen
-Les scores inférieurs au seuil configuré doivent être examinés avec soin. Tenez compte du contexte, de la qualité du document et d'autres facteurs avant de décider. L'historique FaceVerification est disponible via le populate de l'inscription (`compareFaceVerification`), et non via un GET public par identifiant de vérification ; les enregistrements expirent après environ 90 jours en production. Pour la procédure d'intégration complète, voir le [compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/api-companion).
+Les scores inférieurs au seuil configuré doivent être examinés avec soin. Tenez compte du contexte, de la qualité du document et d'autres facteurs avant de décider. L'historique FaceVerification est disponible via le populate de l'inscription (`compareFaceVerification`), et non via un GET public par identifiant de vérification ; les enregistrements expirent après environ 90 jours en production. Pour la procédure d'intégration complète, voir le [compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/smartenroll-api-companion).
 :::
 
 ---

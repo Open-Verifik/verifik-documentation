@@ -264,7 +264,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 コロンビアの *cédula de ciudadanía*（CC）の**裏面**に印刷された **PDF417 バーコード**を読み取ります。カード裏面の画像がすでにあり、バーコードから機械可読の本人情報フィールドを取得したい場合に使用します。別の方法（OCR、ユーザー入力、以前の `/v2/co/cedula` 照会）で収集した値とのあいまい一致も任意で行えます。
 
-これは Registraduría や Procuraduría の本人情報照会では**ありません**。書類番号から公式の氏名を取得するには、[コロンビア国民](/verifik-ja/identity-validation/colombia/colombian-citizen)（`GET/POST /v2/co/cedula`）を使用してください。SmartScan フロー内でのバーコード検証については、[Scan Agent — コロンビアのバーコード](/verifik-ja/ocr-engines/scan-agent#colombian-barcode-validation)をご覧ください。
+これは Registraduría や Procuraduría の本人情報照会では**ありません**。書類番号から公式の氏名を取得するには、[コロンビア国民](/verifik-ja/identity/colombia)（`GET/POST /v2/co/cedula`）を使用してください。SmartScan フロー内でのバーコード検証については、[Scan Agent — コロンビアのバーコード](/verifik-ja/ocr-engines/scan-agent#colombian-barcode-validation)をご覧ください。
 
 :::important 不正防止と書類改ざんの検出
 このエンドポイントは、**重要な不正防止の仕組み**として特別に設計されています。実際の不正では、犯人は cédula 表面の印刷文字や写真を改ざんすることが多いものの、裏面の独自の 2D PDF417 バーコードを偽造することはできません。バーコードを表面の OCR と照合すると、物理的な改ざんがすぐに明らかになります（**`verdict: "mismatch"`**）。さらに、バーコード自体を改ざんしたり汚したりすると、Reed-Solomon 誤り訂正コードワードが壊れ、読み取りが完全に失敗します（**`verdict: "unreadable"`**）。

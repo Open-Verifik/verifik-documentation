@@ -140,7 +140,7 @@ import { Users, FileText, CheckCircle, XCircle, AlertCircle, Search, Filter, Eye
 
 ---
 
-## 重新发送注册链接
+## 重新发送注册链接 {#resend-enrollment-link}
 
 <img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="重新发送注册链接" />
 
@@ -325,7 +325,7 @@ OCR（光学字符识别）提取部分显示从用户身份证件自动提取�
 - **低分（远低于项目阈值）**：可能被拒绝或需要调查
 
 :::warning 审核指南
-低于所配置阈值的分数应仔细审核。在作出最终决定前，请考虑具体情况、证件质量及其他因素。FaceVerification 历史可通过应用注册的 populate（`compareFaceVerification`）获取，而非按核验 ID 的公开 GET；记录在生产环境中约 90 天后过期。完整集成方法请参阅 [SmartEnroll API 指南](/verifik-zh/smartenroll/api-companion)。
+低于所配置阈值的分数应仔细审核。在作出最终决定前，请考虑具体情况、证件质量及其他因素。FaceVerification 历史可通过应用注册的 populate（`compareFaceVerification`）获取，而非按核验 ID 的公开 GET；记录在生产环境中约 90 天后过期。完整集成方法请参阅 [SmartEnroll API 指南](/verifik-zh/smartenroll/smartenroll-api-companion)。
 :::
 
 ---

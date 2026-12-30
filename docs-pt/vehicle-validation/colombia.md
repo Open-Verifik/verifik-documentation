@@ -21,8 +21,8 @@ Serviços completos de validação de veículos na Colômbia, com acesso a vári
 ### 🚗 **Serviços Fasecolda**
 
 -   **[Valores do veículo por placa](/verifik-pt/vehicle-validation/colombia-fasecolda-values-by-plate)** - Obtenha valores de mercado atuais e dados de avaliação
--   **[Veículo por código](/verifik-pt/vehicle-validation/colombia-fasecolda-vehicle-by-code)** - Obtenha informações detalhadas do veículo usando códigos únicos
--   **[Verificação de sinistros](/verifik-pt/vehicle-validation/colombia-fasecolda-claims-verification)** - Verifique relatórios de acidentes e sinistros de seguro
+-   **[Veículo por código](/verifik-pt/vehicle-validation/colombia/fasecolda-vehicle-by-code)** - Obtenha informações detalhadas do veículo usando códigos únicos
+-   **[Verificação de sinistros](/verifik-pt/vehicle-validation/colombia/fasecolda-claims-verification)** - Verifique relatórios de acidentes e sinistros de seguro
 
 ### 🚙 **RUNT (registro nacional de trânsito)**
 

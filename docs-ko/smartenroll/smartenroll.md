@@ -12,7 +12,7 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 **SmartEnroll**은 안전하고 매끄러운 사용자 온보딩을 위한 노코드 솔루션입니다. 복잡한 맞춤 UI 개발 없이 이메일, 전화번호, 생체 인증, 문서 검증, AML 스크리닝, 문서 변조 확인 등을 브랜드가 적용된 하나의 플로우로 결합할 수 있습니다.
 
 :::tip 호스팅과 자체 호스팅 비교
-이 가이드에서는 [Smart-Agent](https://ai.verifik.co/smart-enroll/projects)에서 **호스팅 SmartEnroll 플로우**를 설정합니다. 백엔드를 완전히 제어하거나 맞춤 프런트엔드 UI가 필요하면 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/api-companion)과 [SmartEnroll 셀프 호스팅](/verifik-ko/smart-enroll-self-hosted)을 참조하세요.
+이 가이드에서는 [Smart-Agent](https://ai.verifik.co/smart-enroll/projects)에서 **호스팅 SmartEnroll 플로우**를 설정합니다. 백엔드를 완전히 제어하거나 맞춤 프런트엔드 UI가 필요하면 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/smartenroll-api-companion)과 [SmartEnroll 셀프 호스팅](/verifik-ko/smart-enroll-self-hosted)을 참조하세요.
 :::
 
 ## 개요
@@ -202,7 +202,7 @@ SmartEnroll은 최고 수준의 보안 표준을 유지하면서 사용자 온�
 점수가 높을수록 보안이 강화되지만 잘못된 거부가 늘 수 있습니다. 사용자층으로 테스트하여 최적의 균형을 찾으세요. 얼굴 비교 API에서는 서버 측 `cropFace`가 지원되지 않으므로 얼굴 중심 이미지를 보내거나 클라이언트에서 자르세요.
 :::
 
-등록 후 프로그래밍 방식으로 점수를 읽는 방법(populate, 웹훅, 임계값)은 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/api-companion)을 참조하세요.
+등록 후 프로그래밍 방식으로 점수를 읽는 방법(populate, 웹훅, 임계값)은 [SmartEnroll API 컴패니언](/verifik-ko/smartenroll/smartenroll-api-companion)을 참조하세요.
 
 ---
 

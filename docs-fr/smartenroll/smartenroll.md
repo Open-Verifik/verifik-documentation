@@ -12,7 +12,7 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 **SmartEnroll** est une solution sans code pour une inscription des utilisateurs sûre et fluide. Les entreprises réunissent dans un parcours à leur marque la vérification de l'e-mail, du téléphone et de la biométrie, la validation de documents, le filtrage LCB-FT (AML), la détection de falsification et plus encore, sans développement d'interface complexe.
 
 :::tip Hébergé ou auto-hébergé
-Ce guide explique comment configurer un **flux SmartEnroll hébergé** dans [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Besoin d'un contrôle complet du backend ou de votre propre interface ? Voir le [compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/api-companion) et [SmartEnroll auto-hébergé](/verifik-fr/smart-enroll-self-hosted).
+Ce guide explique comment configurer un **flux SmartEnroll hébergé** dans [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Besoin d'un contrôle complet du backend ou de votre propre interface ? Voir le [compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/smartenroll-api-companion) et [SmartEnroll auto-hébergé](/verifik-fr/smart-enroll-self-hosted).
 :::
 
 ## Présentation
@@ -202,7 +202,7 @@ Les **pays autorisés** (Basic setup) déterminent qui peut s'inscrire. Les **pa
 Des scores élevés renforcent la sécurité mais peuvent augmenter les faux rejets. Testez avec vos utilisateurs pour trouver le bon équilibre. `cropFace` côté serveur n'est pas pris en charge par les API de comparaison faciale : envoyez des images centrées sur le visage ou recadrez côté client.
 :::
 
-Pour lire les scores par programmation après l'inscription (populates, webhooks, seuils), voir le [compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/api-companion).
+Pour lire les scores par programmation après l'inscription (populates, webhooks, seuils), voir le [compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/smartenroll-api-companion).
 
 ---
 
