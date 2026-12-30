@@ -90,9 +90,9 @@ Creamos esta integración para empresas que necesitan una forma rápida, segura 
 
 Nuestra API se conecta directamente con registros oficiales para validar:
 
--   **Nombre completo y número de ID**: *Cédula de Ciudadanía* (**CC**), *Cédula de Extranjería* (**CE**), *Permiso de Protección Temporal* (**PPT**), *Permiso Especial de Permanencia* (**PEP**) y *NIT*. [Colombia CE](/verifik-es/identidad/colombia-ce) sigue disponible cuando necesitas fecha de expedición / estado migratorio.
--   **Estado del Documento**: Verifica el estado actual en la base de datos de la *Registraduría Nacional del Estado Civil*.
--   **Expedición y Vigencia**: Confirma la fecha de expedición y si el documento está actualmente vigente.
+-   **Nombre completo y número de ID**: *Cédula de Ciudadanía* (**CC**), *Cédula de Extranjería* (**CE**), *Permiso de Protección Temporal* (**PPT**), *Permiso Especial de Permanencia* (**PEP**) y *NIT*. Devuelve `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName` y `arrayName`.
+-   **Verificación en Registro Oficial**: Confirma la identidad frente a las fuentes oficiales.
+-   **¿Necesitas fecha de expedición o datos extendidos?**: Este endpoint no devuelve `expeditionDate`. Para fecha de expedición y datos adicionales de CC usa `/v2/co/cedula/extra` o `/v2/co/cedula/premium`; para vigencia migratoria usa [Colombia CE](/verifik-es/identidad/colombia-ce) o [Colombia PPT](/verifik-es/identidad/colombia-ppt).
 -   **Coincidencia de Identidad**: Verifica que el nombre proporcionado coincida con el número de identificación.
 
 Al verificar estos detalles, puedes tener la certeza de que la persona con la que tratas es real y posee un documento válido, reduciendo significativamente el riesgo de suplantación y fraude.

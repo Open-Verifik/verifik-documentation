@@ -105,9 +105,9 @@ We built this integration for businesses that need a fast, secure, and automated
 
 Our API connects directly with official records to validate:
 
--   **Full Name & ID Number**: *Cédula de Ciudadanía* (**CC**) and *Permiso por Protección Temporal* (**PPT**) on this endpoint — not **CE** (use dedicated CE endpoints for foreign ID).
--   **Document Status**: Checks the current status in the *Registraduría Nacional del Estado Civil* database.
--   **Issuance & Validity**: Verifies the date of issuance and whether the document is currently valid.
+-   **Full Name & ID Number**: Returns `documentType`, `documentNumber`, `firstName`, `lastName`, `fullName`, and `arrayName` for **CC**, **CE**, **PPT**, **NIT**, and **PEP**.
+-   **Official Record Verification**: Confirms the identity against official national civil and public records.
+-   **Need Expedition Date or Extended Fields?**: This endpoint does not return `expeditionDate`. For issue date or extended CC data use `/v2/co/cedula/extra` or `/v2/co/cedula/premium`; for foreign ID immigration status use `/v2/co/foreigner-id/ce` or `/v2/co/foreigner-id/ppt`.
 -   **Identity Match**: Confirms that the name provided matches the ID number.
 
 By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
