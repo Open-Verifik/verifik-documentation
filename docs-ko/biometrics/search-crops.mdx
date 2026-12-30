@@ -26,12 +26,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	bodyParams={[
 		{ name: "images", type: "string[]", required: true, description: "Base64 face crops and/or HTTPS image URLs of the same subject." },
 		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.5`–`1.0`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Search engine mode (`FAST` or `ACCURATE`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "검색 엔진 모드 (`FAST` 또는 `ACCURATE`)." },
 		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code`." },
 		{ name: "max_results", type: "number", required: false, default: 10, example: 10, description: "Maximum results to return (up to `100`)." },
 	]}

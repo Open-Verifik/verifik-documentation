@@ -22,13 +22,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "Format du corps de la requête."
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Votre jeton JWT Bearer Verifik."
 		}
 	]}
 	pathParams={[
@@ -36,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "Paramètre de chemin avec l'identifiant unique."
 		}
 	]}
 	sampleParams={{"id":"document_validation_123456789"}}

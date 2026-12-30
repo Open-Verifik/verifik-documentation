@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "요청 본문 형식"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "응답 형식"
 		},
 		{
 			"name": "Authorization",
@@ -144,9 +144,9 @@ By querying the official European VAT Information Exchange System, this endpoint
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+샌드박스 모드에서 다음 테스트 매개변수를 사용하면 운영 크레딧을 소모하지 않고 각 응답 시나리오를 시뮬레이션할 수 있습니다:
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | 전달할 매개변수 | 예상 HTTP 상태 및 결과 |
 | :--- | :--- | :--- |
 | **Active EU VAT (Ireland)** | `countryCode: "IE"`, `vatNumber: "6388047V"` | `200 OK` — `valid: true`, `businessName: "GOOGLE IRELAND LIMITED"`, `fullVatNumber: "IE6388047V"` |
 | **Active EU VAT (France)** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |

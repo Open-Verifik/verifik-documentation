@@ -70,7 +70,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "countryCode",
 			"type": "string",
 			"required": true,
-			"description": "The country code of the phone number in format +XXX (e.g., +507 for Panama, +1 for United States). Must match the format + followed by 1 to 3 digits",
+			"description": "+XXX 格式的电话国家区号（如巴拿马 +507、美国 +1）。必须为 + 后接 1 至 3 位数字",
 			"example": "+507"
 		},
 		{
@@ -211,7 +211,7 @@ The JWT Token you should use when creating `App Registration Phone Validations` 
 | --- | --- |
 | `verificationCode` | Sends a one-time password (OTP) to the phone number for verification |
 
-#### Type Values
+#### 类型取值
 
 | Value | 说明 |
 | --- | --- |
@@ -227,8 +227,8 @@ The JWT Token you should use when creating `App Registration Phone Validations` 
 - **OTP Security**: The OTP is encrypted using bcrypt before storage for security.
 - **Default Gateway**: Phone validations default to WhatsApp delivery method based on your project flow configuration.
 - **Automatic Linking**: When created through the app-registration endpoint, the phone validation is automatically linked to the user's app registration record.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **App Registration Required**: This endpoint requires an active app registration session. You must use the token returned from creating an App Registration.
+- **额度扣费**：此接口会自动从您的 SmartEnroll 套餐中扣除额度。
+- **需要应用注册**：此接口需要有效的应用注册会话。必须使用创建应用注册时返回的令牌。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>

@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "Format du corps de la requête"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Format de réponse"
 		},
 		{
 			"name": "Authorization",
@@ -149,14 +149,14 @@ Verify legal entity status, 9-digit SIREN codes, 14-digit SIRET identifiers, Eur
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque scénario de réponse sans consommer de crédits de production :
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | Paramètres à envoyer | Statut HTTP et résultat attendus |
 | :--- | :--- | :--- |
 | **Active French Corporation (by SIREN)** | `documentNumber: "775670417"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `siret: "77567041700051"`, `vatNumber: "FR81775670417"`, officers & financials |
 | **Active French Corporation (by Name)** | `companyName: "LVMH"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `status: "ACTIVE"` |
-| **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit both `documentNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **Introuvable** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
+| **Paramètres manquants** | Omit both `documentNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

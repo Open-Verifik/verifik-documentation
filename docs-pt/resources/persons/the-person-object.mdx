@@ -14,64 +14,64 @@ The Person object represents individuals in the facial recognition system. This 
 
 #### `name`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 Name of the person that you are going to add to the DB.
 
 #### `gender`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 Gender of the person that you are going to add to the DB. Options: `M` (Male) or `F` (Female).
 
 #### `date_of_birth`
 
-**Type:** Object  
-**Required:** Required
+**Tipo:** Object  
+**Obrigatório:** Obrigatório
 
 Date of birth of the person that you are going to add to the DB.
 
 #### `nationality`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 Nationality of the person that you are going to add to the DB.
 
 #### `images`
 
 **Type:** Array of String  
-**Required:** Required
+**Obrigatório:** Obrigatório
 
 Base64-encoded images for facial recognition. Multiple images can be provided for better recognition accuracy.
 
 #### `collections`
 
 **Type:** Array of string (reference id)  
-**Required:** Optional
+**Obrigatório:** Opcional
 
 Array of collection IDs related to this person. Collections help organize people into groups.
 
 #### `notes`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 Additional notes about the person.
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Required
+**Tipo:** string (id de referência)  
+**Obrigatório:** Obrigatório
 
 Reference to the client who owns this person record.
 
 #### `status`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 Status of the person record. Can be:
 
@@ -81,26 +81,26 @@ Status of the person record. Can be:
 
 #### `faceEncodings`
 
-**Type:** Array  
-**Required:** Optional
+**Tipo:** Array  
+**Obrigatório:** Opcional
 
 Computed face encodings for facial recognition (automatically generated).
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**Tipo:** Date  
+**Obrigatório:** Obrigatório
 
 Timestamp when the person record was created.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**Tipo:** Date  
+**Obrigatório:** Obrigatório
 
 Timestamp when the person record was last updated.
 
-### Example Object
+### Objeto de exemplo
 
 ```json
 {
@@ -132,9 +132,9 @@ Timestamp when the person record was last updated.
 
 ### Related endpoints
 
-- [Create a Person](/verifik-pt/resources/create-a-person)
-- [Create a Person with Liveness](/verifik-pt/resources/create-a-person-with-liveness)
+- [Criar uma pessoa](/verifik-pt/resources/create-a-person)
+- [Criar uma pessoa com prova de vida](/verifik-pt/resources/create-a-person-with-liveness)
 - [List All Persons](/verifik-pt/resources/list-all-persons)
 - [Retrieve a Person](/verifik-pt/resources/retrieve-a-person)
 - [Update a Person](/verifik-pt/resources/persons/update-a-person)
-- [Delete a Person](/verifik-pt/resources/persons/delete-a-person)
+- [Excluir uma pessoa](/verifik-pt/resources/persons/delete-a-person)

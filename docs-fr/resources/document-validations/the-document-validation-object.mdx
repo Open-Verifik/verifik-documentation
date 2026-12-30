@@ -14,40 +14,40 @@ The Document Validation object represents the process of verifying documents wit
 
 #### `appRegistration`
 
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 Reference to the AppRegistration object associated with this document validation.
 
 #### `client`
 
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 Reference to the Client object associated with this document validation.
 
 #### `project`
 
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 Reference to the Project object associated with this document validation.
 
 #### `projectFlow`
 
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 Reference to the ProjectFlow object associated with this document validation.
 
 #### `status`
 
-Type: String  
-Required: Yes
+Type : String  
+Requis : oui
 
 The current status of the document validation process. Can be:
 
-* `"new"` - Validation request created but not yet processed (default)
+* `"new"` - Demande de validation créée mais pas encore traitée (par défaut)
 * `"pending"` - Document is being processed
 * `"completed"` - Document validation completed successfully
 * `"failed"` - Document validation failed
@@ -55,8 +55,8 @@ The current status of the document validation process. Can be:
 
 #### `documentType`
 
-Type: String  
-Required: Yes
+Type : String  
+Requis : oui
 
 The type of document being validated:
 
@@ -67,15 +67,15 @@ The type of document being validated:
 
 #### `country`
 
-Type: String  
-Required: Yes
+Type : String  
+Requis : oui
 
 The country code where the document was issued (e.g., "US", "CO", "MX").
 
 #### `documentData`
 
 Type: Object  
-Required: No
+Requis : non
 
 Contains the extracted document data:
 
@@ -92,7 +92,7 @@ Contains the extracted document data:
 #### `ocrResults`
 
 Type: Object  
-Required: No
+Requis : non
 
 Contains OCR processing results:
 
@@ -103,7 +103,7 @@ Contains OCR processing results:
 #### `validationResults`
 
 Type: Object  
-Required: No
+Requis : non
 
 Contains validation results:
 
@@ -115,7 +115,7 @@ Contains validation results:
 #### `images`
 
 Type: Object  
-Required: No
+Requis : non
 
 Contains document images:
 
@@ -125,68 +125,68 @@ Contains document images:
 
 #### `riskScore`
 
-Type: Number  
-Required: No
+Type : Number  
+Requis : non
 
 Risk assessment score for the validation.
 
 #### `age`
 
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 Calculated age from birth date.
 
 #### `backUrl`
 
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 URL to redirect back to after validation.
 
 #### `frontUrl`
 
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 URL to redirect to front after validation.
 
 #### `documentLiveness`
 
 Type: string (reference id) | Object  
-Required: No
+Requis : non
 
 Reference (or populated summary object) to the linked [`DocumentLiveness`](/verifik-fr/resources/the-document-liveness-object) record created automatically during SmartEnroll Step 2 (`projectFlow.documents.documentLiveness.enabled`) or attached via a SmartScan re-run (`POST /v2/document-liveness` with `documentValidationId`). Includes `isLive`, `aggregatedScore`, per-pipeline probabilities, `decisionConfidence`, and optional `forensicAnalysis`.
 
 #### `manualReviewLog`
 
 Type: Array of Object  
-Required: No
+Requis : non
 
 Audit history of manual document verification and manual name-review actions (`PUT /v2/document-validations/:id/manual-verification` and `PUT /v2/document-validations/:id/manual-name-review`), recording reviewer, `namesMatch`, `note`, and `reviewedAt`.
 
 #### `createdAt`
 
-Type: Date  
-Required: Yes
+Type : Date  
+Requis : oui
 
 Timestamp when the document validation was created.
 
 #### `updatedAt`
 
-Type: Date  
-Required: Yes
+Type : Date  
+Requis : oui
 
 Timestamp when the document validation was last updated.
 
 #### `completedAt`
 
-Type: Date  
-Required: No
+Type : Date  
+Requis : non
 
 Timestamp when the document validation was completed successfully.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {

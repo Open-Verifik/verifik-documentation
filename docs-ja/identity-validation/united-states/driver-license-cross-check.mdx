@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "リクエスト本文の形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
@@ -227,14 +227,14 @@ In identity fraud schemes, bad actors frequently alter visual front-side text or
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
 | **Confirmed Authentic Match** | `licenseNumber: "D1234567"`, `firstName: "JOHN"`, `lastName: "DOE"`, `dateOfBirth: "1990-01-15"`, `state: "CA"` | `200 OK` — `verdict: "confirmed"`, `isAuthentic: true`, `matchScore: 1`, `discrepancies: []` |
 | **Tampered / Counterfeit Mismatch** | `licenseNumber: "TAMPERED999"`, `firstName: "JOHN"`, `lastName: "DOE"`, `state: "CA"` | `200 OK` — `verdict: "mismatch"`, `isAuthentic: false`, `discrepancies: ["licenseNumber"]` |
 | **Unreadable Barcode** | `licenseNumber: "UNREADABLE"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
-| **Missing Parameters** | Omit required front/barcode fields | `409 Conflict` — `code: "MissingParameter"` |
+| **パラメータ不足** | Omit required front/barcode fields | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

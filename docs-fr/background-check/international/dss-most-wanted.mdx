@@ -28,13 +28,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Format de la requête"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Format de réponse"
 		},
 		{
 			"name": "Authorization",
@@ -55,13 +55,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "Numéro du document. Requis si fullName n'est pas fourni."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI). Default: CC.",
+			"description": "Type de document (p. ex. PAS, CC, DNI). Par défaut : CC.",
 			"default": "CC"
 		}
 	]}
@@ -141,8 +141,8 @@ Through the **Rewards for Justice (RFJ)** program, the State Department offers s
 
 | Subject Query | Endpoint | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| Document impair `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
+| Document pair `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

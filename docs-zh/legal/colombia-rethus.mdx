@@ -150,19 +150,19 @@ Verifik confirms identity against **RETHUS** (*Registro Único Nacional de Talen
 
 Use this endpoint for **credentialing**, **compliance**, and **workforce** checks where RETHUS data is permitted.
 
-## What this API returns
+## 此 API 返回的内容
 
 - **Identity** fields from the underlying citizen match (name parts, document type/number)
 - **`rethus.status`** — registry status text from the RETHUS result grid
 - **`rethus.academic`** — array of academic/professional rows (type, degree origin, profession, dates, entity, etc.) when present
 - **`rethus.dataSSO`** — benefit / modality / entity rows when present
-- A **signed** Verifik response
+- **已签名**的 Verifik 响应
 
 ## Features
 
 - **Document types** accepted by validation: **CC**, **CE**, **PPT**
 - **No issue date** required (unlike some other Colombian endpoints)
-- **GET** and **POST** share the same handler
+- **GET** 与 **POST** 共用同一处理程序
 
 ## Use cases
 

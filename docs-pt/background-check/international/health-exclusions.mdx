@@ -28,13 +28,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Formato da requisição"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Formato da resposta"
 		},
 		{
 			"name": "Authorization",
@@ -146,8 +146,8 @@ Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE 
 
 | Subject Query | Endpoint | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
-| Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
+| Documento ímpar `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
+| Documento par `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>

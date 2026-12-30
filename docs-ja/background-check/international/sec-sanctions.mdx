@@ -30,13 +30,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "リクエスト形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
@@ -149,8 +149,8 @@ The SEC enforcement registry tracks civil injunctive actions, administrative pro
 
 | Subject Query | エンドポイント | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
-| Even Document `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
+| 奇数の書類番号 `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
+| 偶数の書類番号 `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

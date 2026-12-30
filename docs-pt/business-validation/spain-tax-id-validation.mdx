@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "Formato do corpo da requisição"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Formato da resposta"
 		},
 		{
 			"name": "Authorization",
@@ -145,15 +145,15 @@ The service evaluates official check-digit algorithms (modulo 23 control letters
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+Use os seguintes parâmetros de teste no modo Sandbox para simular cada cenário de resposta sem consumir créditos de produção:
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | Parâmetros a enviar | Status HTTP e resultado esperados |
 | :--- | :--- | :--- |
 | **Valid Corporate CIF (Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
 | **Valid Individual DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
 | **Invalid Check Digit** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
-| **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **Não encontrado** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
+| **Parâmetros ausentes** | Omit `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>

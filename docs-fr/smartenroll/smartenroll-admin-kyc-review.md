@@ -240,7 +240,7 @@ The system extracts and displays the following information from documents:
   - Gender
 
 - **Document Details**:
-  - Document number
+  - Numéro du document
   - Document type
   - Issue date
   - Expiration date

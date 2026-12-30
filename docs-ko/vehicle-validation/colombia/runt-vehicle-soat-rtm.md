@@ -158,7 +158,7 @@ Verifik’s SOAT and RTM Validation API provides real-time access to the status 
 
 This service is critical for ensuring that vehicles comply with Colombian traffic regulations, helping to prevent fines and legal issues.
 
-## What information does the API return?
+## API는 어떤 정보를 반환하나요?
 
 When a query is made using the license plate and owner's document, the API returns:
 
@@ -178,25 +178,25 @@ The RUNT SOAT and RTM query API is widely used for:
 
 ## Compliance & Data Quality
 
-### Compliance, availability, and accuracy
+### 규정 준수, 가용성 및 정확성
 
-The API connects directly to official sources such as RUNT, ensuring:
+API는 RUNT 같은 공식 출처에 직접 연결하여 다음을 보장합니다:
 
--   Verified and up-to-date information.
--   High availability and optimal response times.
+-   검증된 최신 정보.
+-   높은 가용성과 최적의 응답 시간.
 -   Regulatory compliance with traffic laws.
 
-### Additional technical information
+### 추가 기술 정보
 
 -   **Method**: GET
--   **Response format**: JSON
+-   **응답 형식**: JSON
 -   **Update frequency**: Real-time
 -   **Official source**: RUNT Colombia
 -   **Coverage**: Nationwide
 
 ## About Verifik
 
-Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
+Verifik은 라틴아메리카 전역의 공식 데이터 출처와 기업을 연결하는 신원 확인 및 규정 준수 플랫폼입니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>

@@ -26,14 +26,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
 		{ name: "image", type: "string", required: true, example: "<base64>", description: "Base64 face image string." },
 		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Capture origin (`ANDROID`, `IOS`, or `DESKTOP`)." },
 		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Match threshold (`0.5`–`1.0`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Search engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code` to scope the search." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "検索エンジンのモード（`FAST` または `ACCURATE`）。" },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "検索範囲を絞り込むためのコレクション UUID `code`（任意）。" },
 	]}
 	sampleBody={{
 		image: "<base64>",

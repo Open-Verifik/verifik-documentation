@@ -76,7 +76,7 @@ export const structuredData = {
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number without spaces or punctuation.",
+			"description": "不含空格或标点的证件号码。",
 			"example": "123456789"
 		}
 	]}
@@ -141,12 +141,12 @@ Verifik queries **ADRES** (*Administradora de los Recursos del Sistema General d
 
 Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/verifik-zh/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
 
-## What this API returns
+## 此 API 返回的内容
 
 - **Identity** fields when present (`firstName`, `lastName`, `fullName`, `arrayName`, document type/number)
 - **Location** (`department`, `municipality`) when returned by the source
 - **`affiliations`** — array of affiliation rows with `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
-- A **signed** Verifik response
+- **已签名**的 Verifik 响应
 
 ## 说明
 

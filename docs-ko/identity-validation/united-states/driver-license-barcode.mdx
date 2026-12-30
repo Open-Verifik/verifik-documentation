@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "요청 본문 형식"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "응답 형식"
 		},
 		{
 			"name": "Authorization",
@@ -184,13 +184,13 @@ Engineered to comply with the American Association of Motor Vehicle Administrato
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+샌드박스 모드에서 다음 테스트 매개변수를 사용하면 운영 크레딧을 소모하지 않고 각 응답 시나리오를 시뮬레이션할 수 있습니다:
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | 전달할 매개변수 | 예상 HTTP 상태 및 결과 |
 | :--- | :--- | :--- |
 | **Valid California REAL ID Barcode** | `licenseNumber: "D1234567"`, `state: "CA"` (or sample `rawBarcode`) | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
 | **Unreadable / Invalid Barcode** | `licenseNumber: "UNREADABLE"` or `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
-| **Missing Parameters** | Omit `rawBarcode`, `backImage`, and `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **매개변수 누락** | Omit `rawBarcode`, `backImage`, and `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>

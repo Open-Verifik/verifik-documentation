@@ -2,7 +2,7 @@
 id: liveness
 title: "Liveness Detection"
 sidebar_label: "ライブネス検知"
-description: "Detect if a face is live or from a static image/video"
+description: "顔が実物か、静止画像・動画によるものかを検出します"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/liveness
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "Authorization",
 			value: "Bearer <token>",
 			required: true,
-			description: "Your Verifik JWT Bearer token.",
+			description: "Verifik の JWT Bearer トークン。",
 		},
 	]}
 	bodyParams={[
@@ -172,9 +172,9 @@ See [Face Image Requirements](/verifik-ja/biometrics/face-image-requirements) fo
 ## 注意事項
 
 - Ensure `Authorization: Bearer <token>` is present; otherwise you will receive `401`/`403`.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
+- `image` には base64 または `https` の URL を指定できます。URL の場合はサービス側で取得して変換します。
 - Pass/fail is determined by `liveness_score > min_score` (default `min_score` is `0.6`, configurable via `liveness_min_score`).
-- Optional `collection_id` is validated for the authenticated client.
+- 任意の `collection_id` は、認証されたクライアントに対して検証されます。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

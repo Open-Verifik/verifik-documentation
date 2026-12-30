@@ -13,66 +13,66 @@ A Collection is the place where all the faces generated using Verifik's Life Det
 ### Attributes
 
 #### `name`
-**Type:** String  
-**Required:** Yes
+**유형:** String  
+**필수:** 예
 
 Name that you want to give the collection.
 
 #### `description`
-**Type:** String  
-**Required:** No
+**유형:** String  
+**필수:** 아니요
 
 Brief description of what the collection is used for or any notes you want to store.
 
 #### `_id`
 **Type:** string (resource id)  
-**Required:** Yes
+**필수:** 예
 
 Unique identifier for the collection.
 
 #### `deleted`
-**Type:** Boolean  
-**Required:** Yes
+**유형:** Boolean  
+**필수:** 예
 
 Whether the collection has been marked as deleted (soft delete flag when applicable).
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** No
+**유형:** string (참조 ID)  
+**필수:** 아니요
 
 Reference to the Project model when the collection is linked to a specific project.
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**유형:** string (참조 ID)  
+**필수:** 예
 
 Reference to the Client model, linking the collection to a specific client account.
 
 #### `code`
-**Type:** String  
-**Required:** Yes
+**유형:** String  
+**필수:** 예
 
 Unique code (UUID) for the collection used in API operations with the face engine (sometimes referred to as collection id in other services).
 
 #### `createdAt`
-**Type:** Date  
-**Required:** Yes
+**유형:** Date  
+**필수:** 예
 
 Timestamp when the collection was created.
 
 #### `updatedAt`
-**Type:** Date  
-**Required:** Yes
+**유형:** Date  
+**필수:** 예
 
 Timestamp when the collection was last updated.
 
 #### `__v`
-**Type:** Number  
-**Required:** Yes
+**유형:** Number  
+**필수:** 예
 
 Version key for the collection document.
 
-### Example Object
+### 객체 예시
 
 ```json
 {

@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "リクエスト本文の形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
@@ -143,14 +143,14 @@ Retrieve real-time legal status, 8-character company numbers, Legal Entity Ident
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
 | **Active UK PLC (by Company Number)** | `companyNumber: "00048839"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `lei: "213800LBQA1Y9L22JB70"`, `status: "ACTIVE"`, London address & statutory notices |
 | **Active UK PLC (by Name)** | `companyName: "BARCLAYS PLC"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `companyNumber: "00048839"` |
-| **Not Found** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit both `companyNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **見つかりません** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
+| **パラメータ不足** | Omit both `companyNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

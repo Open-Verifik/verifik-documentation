@@ -283,9 +283,9 @@ Once both sides of the document are uploaded, the system automatically processes
 The system extracts key information from the document:
 
 - **Personal Information**:
-  - Full name
+  - 전체 이름
   - Date of birth
-  - Document number
+  - 문서 번호
   - Nationality
 - **Document Details**:
   - Document type

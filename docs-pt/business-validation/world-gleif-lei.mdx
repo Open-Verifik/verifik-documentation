@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "Formato do corpo da requisição"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Formato da resposta"
 		},
 		{
 			"name": "Authorization",
@@ -155,14 +155,14 @@ Verify international financial counterparties, multinational corporations, subsi
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+Use os seguintes parâmetros de teste no modo Sandbox para simular cada cenário de resposta sem consumir créditos de produção:
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | Parâmetros a enviar | Status HTTP e resultado esperados |
 | :--- | :--- | :--- |
 | **Active Entity (by 20-char LEI)** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
 | **Active Entity (by Company Name)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
-| **Not Found** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **Não encontrado** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **Parâmetros ausentes** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>

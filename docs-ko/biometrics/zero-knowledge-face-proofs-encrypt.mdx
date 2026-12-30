@@ -28,7 +28,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token with `humanAuthn:execute` permission." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "`humanAuthn:execute` 권한이 있는 Verifik JWT Bearer 토큰." },
 	]}
 	bodyParams={[
 		{ name: "publicData", type: "object", required: true, description: "Public key-value map (string values only) stored alongside the HumanID." },

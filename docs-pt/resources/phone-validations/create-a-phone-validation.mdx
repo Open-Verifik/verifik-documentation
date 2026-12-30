@@ -34,13 +34,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "Formato do corpo da requisição."
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Seu token JWT Bearer da Verifik."
 		}
 	]}
 	bodyParams={[
@@ -163,7 +163,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "Erro",
 			"body": {
 				"success": false,
 				"error": "Invalid phone number",
@@ -185,14 +185,14 @@ Comece pela [visão geral de Validações de Telefone](/verifik-pt/resources/pho
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
+**Tipo:** String  
+**Obrigatório:** Obrigatório  
 **Value:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
+**Tipo:** String  
+**Obrigatório:** Obrigatório  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### Valores de `validationMethod`

@@ -29,13 +29,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "요청 형식"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "응답 형식"
 		},
 		{
 			"name": "Authorization",
@@ -146,8 +146,8 @@ Sanctions imposed by the IDB Group include public debarment, conditional non-deb
 
 | Subject Query | 엔드포인트 | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/iadb-sanctions` | Sanction record found (`foundInIADB: true`). |
-| Even Document `10000002` | `/v2/iadb-sanctions` | Clean record (`foundInIADB: false`). |
+| 홀수 문서 `10000001` | `/v2/iadb-sanctions` | Sanction record found (`foundInIADB: true`). |
+| 짝수 문서 `10000002` | `/v2/iadb-sanctions` | Clean record (`foundInIADB: false`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>

@@ -2,7 +2,7 @@
 id: liveness
 title: "Liveness Detection"
 sidebar_label: "活体检测"
-description: "Detect if a face is live or from a static image/video"
+description: "检测人脸是真人还是来自静态图片/视频"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/liveness
@@ -46,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "Authorization",
 			value: "Bearer <token>",
 			required: true,
-			description: "Your Verifik JWT Bearer token.",
+			description: "您的 Verifik JWT Bearer 令牌。",
 		},
 	]}
 	bodyParams={[
@@ -172,9 +172,9 @@ See [Face Image Requirements](/verifik-zh/biometrics/face-image-requirements) fo
 ## 说明
 
 - Ensure `Authorization: Bearer <token>` is present; otherwise you will receive `401`/`403`.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
+- `image` 可以是 base64 或 `https` URL。如果是 URL，服务会在内部获取并转换。
 - Pass/fail is determined by `liveness_score > min_score` (default `min_score` is `0.6`, configurable via `liveness_min_score`).
-- Optional `collection_id` is validated for the authenticated client.
+- 可选的 `collection_id` 会针对已认证客户端进行验证。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>

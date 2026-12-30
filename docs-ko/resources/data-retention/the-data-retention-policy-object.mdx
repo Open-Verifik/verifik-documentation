@@ -13,15 +13,15 @@ The Data Retention Policy object represents storage rules applied to your accoun
 ### Attributes
 
 #### `mode`
-**Type:** String  
+**유형:** String  
 **Values:** `"store"` | `"ephemeral"` | `"none"`  
 **Default:** `"store"`
 
 The primary storage mode for the entity. When specified at the top level, it acts as the default mode for all sub-types.
 
 #### `types`
-**Type:** Object  
-**Required:** Yes
+**유형:** Object  
+**필수:** 예
 
 Per-media granular retention rules. Contains the following sub-objects:
 
@@ -35,7 +35,7 @@ Each sub-object contains:
 * `retentionHours` (Number | null): How many hours to keep stored media. `null` or omitted means keep indefinitely until manually erased.
 
 #### `webhookHoldHours`
-**Type:** Number  
+**유형:** Number  
 **Default:** `24`  
 **Minimum:** `24`  
 **Maximum:** `72`
@@ -43,7 +43,7 @@ Each sub-object contains:
 Safety window in hours during which data in `ephemeral` or `none` mode is held to guarantee that webhook notifications and retries succeed before data is deleted.
 
 #### `allowManualDelete`
-**Type:** Boolean  
+**유형:** Boolean  
 **Default:** `true`
 
 Whether administrators and authorized API clients may call manual erasure endpoints on individual records.

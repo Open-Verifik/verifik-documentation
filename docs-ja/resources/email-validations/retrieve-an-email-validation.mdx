@@ -38,13 +38,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format."
+			"description": "レスポンス形式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik の JWT Bearer トークン。"
 		}
 	]}
 	pathParams={[
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "一意の ID を指定するパスパラメータ。"
 		}
 	]}
 	sampleParams={{"id":"email_validation_123456789"}}
@@ -118,14 +118,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
+**型:** String  
+**必須:** 必須  
 **Value:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
+**型:** String  
+**必須:** 必須  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### Characteristics
@@ -135,8 +135,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **Related Data**: Client, project and project flow information
 - **Detailed Status**: Current status, attempts, limits and timestamps
 - **Configuration**: Redirect URLs, webhooks and security configurations
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **複数の言語**: JavaScript、Python、PHP、Swift に対応
+- **エラー処理**: ケースごとの詳細なエラーレスポンス
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

@@ -240,7 +240,7 @@ The system extracts and displays the following information from documents:
   - Gender
 
 - **Document Details**:
-  - Document number
+  - 证件号码
   - Document type
   - Issue date
   - Expiration date

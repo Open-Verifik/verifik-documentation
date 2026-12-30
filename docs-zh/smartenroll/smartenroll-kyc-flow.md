@@ -283,9 +283,9 @@ Once both sides of the document are uploaded, the system automatically processes
 The system extracts key information from the document:
 
 - **Personal Information**:
-  - Full name
+  - 全名
   - Date of birth
-  - Document number
+  - 证件号码
   - Nationality
 - **Document Details**:
   - Document type

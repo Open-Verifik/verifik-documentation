@@ -29,13 +29,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Format de la requête"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Format de réponse"
 		},
 		{
 			"name": "Authorization",
@@ -56,7 +56,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "Numéro du document. Requis si fullName n'est pas fourni."
 		},
 		{
 			"name": "documentType",
@@ -149,8 +149,8 @@ It contains all individuals, groups, and entities subject to EU financial sancti
 
 | Subject Query | Endpoint | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-financial-sanctions` | Sanction record found (`foundInEUFinancialSanctions: true`). |
-| Even Document `10000002` | `/v2/eu-financial-sanctions` | Clean record (`foundInEUFinancialSanctions: false`). |
+| Document impair `10000001` | `/v2/eu-financial-sanctions` | Sanction record found (`foundInEUFinancialSanctions: true`). |
+| Document pair `10000002` | `/v2/eu-financial-sanctions` | Clean record (`foundInEUFinancialSanctions: false`). |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

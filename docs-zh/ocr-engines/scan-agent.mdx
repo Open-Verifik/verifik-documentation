@@ -38,7 +38,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik client JWT Bearer token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik 客户端 JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
 		{
@@ -156,7 +156,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 401,
 			id: "401",
 			label: "401 Unauthorized",
-			description: "Missing or invalid Bearer token.",
+			description: "Bearer 令牌缺失或无效。",
 			body: { code: "UNAUTHORIZED", message: "Authentication required" },
 		},
 		{

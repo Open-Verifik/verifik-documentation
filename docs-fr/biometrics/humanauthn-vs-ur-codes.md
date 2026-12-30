@@ -88,7 +88,7 @@ HumanAuthn minimizes data exposure and reduces identity leakage risks.
 | Offline Verification | Yes | Yes |
 | Device Independence | Yes | Yes |
 | Credential Correlation | Possible | None |
-| Central Authority | Required | Optional |
+| Central Authority | Requis | Optional |
 | Encrypted Metadata | Optional | Native |
 | Zero Knowledge Property | No | System-level |
 | Trust Anchor | Issuer | Human |

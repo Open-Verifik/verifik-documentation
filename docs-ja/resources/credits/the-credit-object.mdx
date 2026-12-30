@@ -13,14 +13,14 @@ The Credit object represents credit transactions and balances within your Verifi
 ### Attributes
 
 #### `amount`
-Type: Number  
-Required: No
+型: Number  
+必須: いいえ
 
 The number of credits (default: 0).
 
 #### `status`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
 The status of the credit transaction with possible values:
 
@@ -32,8 +32,8 @@ The status of the credit transaction with possible values:
 Default: null.
 
 #### `category`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
 The category of the credit with possible values:
 
@@ -43,60 +43,60 @@ The category of the credit with possible values:
 Default: usage.
 
 #### `client`
-Type: string (reference id)  
-Required: No
+型: string（参照 ID）  
+必須: いいえ
 
 Reference to the Client model, linking credits to a specific client account. Default: null.
 
 #### `superAdmin`
-Type: string (reference id)  
-Required: No
+型: string（参照 ID）  
+必須: いいえ
 
 Reference to the SuperAdmin model for administrative oversight. Default: null.
 
 #### `description`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
 Description of the credit transaction.
 
 #### `transactionId`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
 Unique identifier for the credit transaction.
 
 #### `paymentMethod`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
 Payment method used for credit purchase (e.g., "credit_card", "bank_transfer").
 
 #### `currency`
-Type: String  
-Required: No
+型: String  
+必須: いいえ
 
 Currency code for the transaction (e.g., "USD", "EUR").
 
 #### `exchangeRate`
-Type: Number  
-Required: No
+型: Number  
+必須: いいえ
 
 Exchange rate applied to the transaction.
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+型: Date  
+必須: はい
 
 Timestamp when the credit record was created.
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+型: Date  
+必須: はい
 
 Timestamp when the credit record was last updated.
 
-### Example Object
+### オブジェクトの例
 ```json
 {
   "_id": "credit_123456789",

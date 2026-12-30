@@ -35,13 +35,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "リクエスト本文の形式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik の JWT Bearer トークン。"
 		}
 	]}
 	bodyParams={[
@@ -84,14 +84,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "redirectUrl",
 			"type": "String",
 			"required": false,
-			"description": "Optional URL for redirect after validation.",
+			"description": "検証後のリダイレクト先 URL（任意）。",
 			"example": "https://example.com/success"
 		},
 		{
 			"name": "webhookUrl",
 			"type": "String",
 			"required": false,
-			"description": "Optional webhook URL for validation notifications.",
+			"description": "検証通知用の Webhook URL（任意）。",
 			"example": "https://example.com/webhook"
 		},
 		{
@@ -104,7 +104,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "requires2FA",
 			"type": "Boolean",
 			"required": false,
-			"description": "Optional flag indicating if two-factor authentication is required.",
+			"description": "二要素認証が必要かどうかを示すフラグ（任意）。",
 			"example": "false"
 		}
 	]}
@@ -167,14 +167,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
+**型:** String  
+**必須:** 必須  
 **Value:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
+**型:** String  
+**必須:** 必須  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### `validationMethod` Values
@@ -191,8 +191,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **Validation Types**: Standard validation, login, onboarding and unique links
 - **Advanced Configuration**: Redirect URLs, webhooks and two-factor authentication
 - **Security**: Attempt control, expiration and abuse prevention
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **複数の言語**: JavaScript、Python、PHP、Swift に対応
+- **エラー処理**: ケースごとの詳細なエラーレスポンス
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

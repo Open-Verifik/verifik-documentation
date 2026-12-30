@@ -13,22 +13,22 @@ The Project Flow object represents flow configurations for projects in Verifik. 
 ### Attributes
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** Yes
+**型:** string（参照 ID）  
+**必須:** はい
 
 The project is the `_id` generated when creating a project correctly.
 
 #### `type`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 The type determines what type of service you want to generate in this project flow. Can be:
 * `"login"` - For existing users to access your system
 * `"onboarding"` - For new users to enroll and create accounts
 
 #### `status`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 The current status of the project flow. Can be:
 * `"draft"` - Project flow is in draft mode
@@ -38,26 +38,26 @@ The current status of the project flow. Can be:
 Only "active" projects can be used.
 
 #### `version`
-**Type:** Number  
-**Required:** No
+**型:** Number  
+**必須:** いいえ
 
 Version number of the project flow. Defaults to 1.
 
 #### `name`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 Name of the project flow for identification purposes.
 
 #### `description`
-**Type:** String  
-**Required:** No
+**型:** String  
+**必須:** いいえ
 
 Description of the project flow and its purpose.
 
 #### `configuration`
-**Type:** Object  
-**Required:** Yes
+**型:** Object  
+**必須:** はい
 
 Configuration object containing flow-specific settings:
 * `emailVerification` - Email verification settings
@@ -68,8 +68,8 @@ Configuration object containing flow-specific settings:
 * `searchModes` - Search mode configurations
 
 #### `steps`
-**Type:** Array  
-**Required:** Yes
+**型:** Array  
+**必須:** はい
 
 Array of steps that define the flow sequence:
 * `stepType` - Type of step (e.g., "email", "phone", "biometric", "document")
@@ -78,38 +78,38 @@ Array of steps that define the flow sequence:
 * `config` - Step-specific configuration
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**型:** string（参照 ID）  
+**必須:** はい
 
 Reference to the client who owns this project flow.
 
 #### `createdAt`
-**Type:** Date  
-**Required:** Yes
+**型:** Date  
+**必須:** はい
 
 Timestamp when the project flow was created.
 
 #### `updatedAt`
-**Type:** Date  
-**Required:** Yes
+**型:** Date  
+**必須:** はい
 
 Timestamp when the project flow was last updated.
 
 #### `documents`
-**Type:** Object  
-**Required:** No
+**型:** Object  
+**必須:** いいえ
 
 Document capture and verification settings, including `attemptLimit`, `verificationMethods`, `documentTypes`, `informationVerification`, `criminalHistoryVerification`, `screening`, `colombianBarcodeValidation`, and **`documentLiveness`** (`{ enabled, validateScreenReplay, validatePrintedCopy, validatePortraitSubstitution, validateDigitalManipulation, screenReplayCalibration, printedCopyCalibration, portraitSubstitutionCalibration, digitalManipulationCalibration, includeForensicReport, saveImage }`).
 
 #### `liveness`
-**Type:** Object  
-**Required:** No
+**型:** Object  
+**必須:** いいえ
 
 Biometric liveness settings: `attemptLimit` (`1`–`5`), `minScore` (`0.52`–`0.9`), `searchMinScore` (`0.7`–`0.95`), `searchMode` (`"FAST" | "ACCURATE"`), and **`kycType`** (controls standard biometric KYC vs. unified HumanID biometric capture).
 
 #### `humanAuthn`
-**Type:** Object  
-**Required:** No
+**型:** Object  
+**必須:** いいえ
 
 Unified **HumanID (HumanAuthn)** configuration merged into SmartEnroll flows:
 * `enabled` (`Boolean`) — Enables zero-knowledge HumanID credential minting upon onboarding completion.
@@ -120,31 +120,31 @@ Unified **HumanID (HumanAuthn)** configuration merged into SmartEnroll flows:
 * `livenessAtCreation` (`Boolean`) — Enforces biometric liveness before generating the HumanID credential.
 
 #### `storage`
-**Type:** Object  
-**Required:** No
+**型:** Object  
+**必須:** いいえ
 
 Storage backend for generated HumanID credentials:
 * `provider` (`"ipfs" | "cloud" | "none"`) — Persist encrypted proof on IPFS (`"ipfs"`), Verifik managed cloud storage (`"cloud"`), or return ephemerally without storage (`"none"`).
 
 #### `onboardingSettings`
-**Type:** Object  
-**Required:** No
+**型:** Object  
+**必須:** いいえ
 
 Hosted onboarding UX behavior, skip-KYC options, resume links, and completion redirect preferences.
 
 #### `emailTemplates`
 **Type:** Object (map keyed by language code)  
-**Required:** No
+**必須:** いいえ
 
 Per-locale OTP email copy overrides (for example `en`, `es`). Each entry may include fields such as `subject`, `message`, and `greeting`. Editing a language in the dashboard email template editor stores overrides under that key; it does **not** set a default send language. Live OTP emails use the `language` on the registration / email-validation request (the hosted SDK sends the enrollee UI language). Preview and **Send Test** use the language selected in the editor.
 
 #### `emailTemplateDesign`
-**Type:** String  
-**Required:** No
+**型:** String  
+**必須:** いいえ
 
 OTP email layout variant (for example `standard` or `custom`). Applies to how template fields are rendered; language selection still comes from the request `language`.
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {

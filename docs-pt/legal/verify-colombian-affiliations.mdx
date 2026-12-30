@@ -81,7 +81,7 @@ export const structuredData = {
 			"name": "date",
 			"type": "string",
 			"required": true,
-			"description": "Issue date of the document in DD/MM/YYYY.",
+			"description": "Data de emissão do documento no formato DD/MM/YYYY.",
 			"example": "05/05/2020"
 		}
 	]}
@@ -192,14 +192,14 @@ Verifik returns **affiliation and personal data** for a Colombian individual fro
 
 This endpoint is **GET-only** (query parameters). Use it for **employment**, **benefits**, and **compliance** checks where this data is allowed.
 
-## What this API returns
+## O que esta API retorna
 
 - **Personal** summary (names, ID line, sex, cut-off date) when available
 - **EPS**: regime, affiliation date, status, municipality, etc.
 - **ARL**: risk entries with administrator, activity, municipality
 - **Pension (AP)**: pension regimes and administrators
 - **Caja de compensación** and **cesantías** blocks (may be empty arrays)
-- A **signed** Verifik response
+- Uma resposta **assinada** da Verifik
 
 ## Recursos
 
@@ -213,7 +213,7 @@ This endpoint is **GET-only** (query parameters). Use it for **employment**, **b
 
 ### Notas
 
-- **`date`** is the **document issue date**, not the date of birth.
+- **`date`** é a **data de emissão do documento**, não a data de nascimento.
 - This route is exposed as **GET** with **query parameters** only (no **POST** in the current backend).
 - **`PE`** is **permiso especial de permanencia** (as used in the integration), not “PEP” in the sense of politically exposed persons.
 - A **404** (record not found or incorrect expedition date) is billed. Connection failures (captcha, timeout, or upstream outage) return **409** with `Unable to connect to the source. Please try again later.` and are not billed.

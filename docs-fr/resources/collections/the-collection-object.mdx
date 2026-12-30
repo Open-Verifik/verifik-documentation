@@ -13,66 +13,66 @@ A Collection is the place where all the faces generated using Verifik's Life Det
 ### Attributes
 
 #### `name`
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
 Name that you want to give the collection.
 
 #### `description`
-**Type:** String  
-**Required:** No
+**Type :** String  
+**Requis :** Non
 
 Brief description of what the collection is used for or any notes you want to store.
 
 #### `_id`
 **Type:** string (resource id)  
-**Required:** Yes
+**Requis :** Oui
 
 Unique identifier for the collection.
 
 #### `deleted`
-**Type:** Boolean  
-**Required:** Yes
+**Type :** Boolean  
+**Requis :** Oui
 
 Whether the collection has been marked as deleted (soft delete flag when applicable).
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** No
+**Type :** string (identifiant de référence)  
+**Requis :** Non
 
 Reference to the Project model when the collection is linked to a specific project.
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**Type :** string (identifiant de référence)  
+**Requis :** Oui
 
 Reference to the Client model, linking the collection to a specific client account.
 
 #### `code`
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
 Unique code (UUID) for the collection used in API operations with the face engine (sometimes referred to as collection id in other services).
 
 #### `createdAt`
-**Type:** Date  
-**Required:** Yes
+**Type :** Date  
+**Requis :** Oui
 
 Timestamp when the collection was created.
 
 #### `updatedAt`
-**Type:** Date  
-**Required:** Yes
+**Type :** Date  
+**Requis :** Oui
 
 Timestamp when the collection was last updated.
 
 #### `__v`
-**Type:** Number  
-**Required:** Yes
+**Type :** Number  
+**Requis :** Oui
 
 Version key for the collection document.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {

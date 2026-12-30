@@ -13,44 +13,44 @@ The Project object represents projects within your Verifik account. A Project is
 ### Attributes
 
 #### `name`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 Name of the project.
 
 #### `allowedCountries`
 **Type:** Array of String  
-**Required:** Yes
+**必須:** はい
 
 Countries where enrollment is allowed (geo allow-list). Use specific country names (for example `"Colombia"`, `"United States"`) or `"All"` to allow every country. This does **not** auto-configure accepted document types—those are set per country on the project flow Documents step.
 
 #### `contactEmail`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 Primary email address of the project owner.
 
 #### `privacyUrl`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 Link to your privacy policy.
 
 #### `termsAndConditionsUrl`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 Link to your terms and conditions.
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**型:** string（参照 ID）  
+**必須:** はい
 
 Reference to the client who owns this project.
 
 #### `status`
-**Type:** String  
-**Required:** No
+**型:** String  
+**必須:** いいえ
 
 Status of the project. Can be:
 * `active` - Project is active
@@ -58,8 +58,8 @@ Status of the project. Can be:
 * `pending` - Project is pending approval
 
 #### `branding`
-**Type:** Object  
-**Required:** No
+**型:** Object  
+**必須:** いいえ
 
 Branding information for the project:
 * `logo` - Project logo URL
@@ -68,28 +68,28 @@ Branding information for the project:
 * `customDomain` - Custom domain for the project
 
 #### `settings`
-**Type:** Object  
-**Required:** No
+**型:** Object  
+**必須:** いいえ
 
 Project-specific settings (legacy nested object in some docs examples):
 * `timezone` - Project timezone
 * `webhookUrl` - Default webhook URL for notifications
 
 #### `defaultLanguage`
-**Type:** String  
+**型:** String  
 **Required:** No  
 
 Default enrollee UI and OTP email locale for SmartEnroll / SmartAccess when the request omits `language` and the user has not saved another preference in the browser. Common values: `en`, `es`, `br`, `fr`, `ja`, `kr`, `cn`. Default: `"en"`. The enrollee can still override via the in-flow language picker; the SDK then sends that `language` on OTP requests.
 
 #### `createdAt`
-**Type:** Date  
-**Required:** Yes
+**型:** Date  
+**必須:** はい
 
 Timestamp when the project was created.
 
 #### `updatedAt`
-**Type:** Date  
-**Required:** Yes
+**型:** Date  
+**必須:** はい
 
 Timestamp when the project was last updated.
 
@@ -113,7 +113,7 @@ Use `"All"` to allow enrollment from every country. Named countries commonly use
 | "France" | "Peru" | "Vietnam" |
 | "Yemen" | "Uzbekistan" | |
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {

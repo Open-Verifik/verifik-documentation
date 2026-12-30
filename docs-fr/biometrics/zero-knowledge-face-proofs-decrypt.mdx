@@ -26,7 +26,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token with `humanAuthn:execute` permission." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik avec la permission `humanAuthn:execute`." },
 	]}
 	bodyParams={[
 		{ name: "faceBase64", type: "string", required: true, example: "<base64_image>", description: "Base64-encoded facial image of the HumanID owner." },

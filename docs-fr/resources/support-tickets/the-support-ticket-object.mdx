@@ -14,22 +14,22 @@ The Support Ticket object represents customer support tickets and their threads 
 
 #### `title`
 
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
 The title or subject of the support ticket.
 
 #### `description`
 
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
 Detailed description of the issue or request.
 
 #### `status`
 
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
 Current status of the support ticket. Can be:
 
@@ -41,8 +41,8 @@ Current status of the support ticket. Can be:
 
 #### `priority`
 
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
 Priority level of the ticket. Can be:
 
@@ -53,8 +53,8 @@ Priority level of the ticket. Can be:
 
 #### `category`
 
-**Type:** String  
-**Required:** Yes
+**Type :** String  
+**Requis :** Oui
 
 Category of the support ticket. Can be:
 
@@ -66,22 +66,22 @@ Category of the support ticket. Can be:
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Yes
+**Type :** string (identifiant de référence)  
+**Requis :** Oui
 
 Reference to the client who created the ticket.
 
 #### `assignedTo`
 
-**Type:** string (reference id)  
-**Required:** No
+**Type :** string (identifiant de référence)  
+**Requis :** Non
 
 Reference to the support agent assigned to handle the ticket.
 
 #### `threads`
 
-**Type:** Array  
-**Required:** No
+**Type :** Array  
+**Requis :** Non
 
 Array of message threads in the ticket:
 
@@ -92,8 +92,8 @@ Array of message threads in the ticket:
 
 #### `attachments`
 
-**Type:** Array  
-**Required:** No
+**Type :** Array  
+**Requis :** Non
 
 Array of file attachments:
 
@@ -104,70 +104,70 @@ Array of file attachments:
 
 #### `tags`
 
-**Type:** Array  
-**Required:** No
+**Type :** Array  
+**Requis :** Non
 
 Array of tags for categorizing and filtering tickets.
 
 #### `resolution`
 
-**Type:** String  
-**Required:** No
+**Type :** String  
+**Requis :** Non
 
 Resolution details when the ticket is resolved.
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Yes
+**Type :** Date  
+**Requis :** Oui
 
 Timestamp when the support ticket was created.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Yes
+**Type :** Date  
+**Requis :** Oui
 
 Timestamp when the support ticket was last updated.
 
 #### `resolvedAt`
 
-**Type:** Date  
-**Required:** No
+**Type :** Date  
+**Requis :** Non
 
 Timestamp when the ticket was resolved.
 
 #### `slaAnchorAt`
 
-**Type:** Date  
-**Required:** No
+**Type :** Date  
+**Requis :** Non
 
 The timestamp when the Service Level Agreement (ANS / SLA) clock starts. For client-initiated tickets, this defaults to `createdAt`. For staff-initiated tickets (outbound messages from Verifik or Pam AI), this remains `null` until the client sends their first reply.
 
 #### `firstResponseDueAt`
 
-**Type:** Date  
-**Required:** No
+**Type :** Date  
+**Requis :** Non
 
 The target deadline for the first staff response. Computed according to ticket priority and business hours schedule (or continuous on-call clock for Critical tickets).
 
 #### `resolutionDueAt`
 
-**Type:** Date  
-**Required:** No
+**Type :** Date  
+**Requis :** Non
 
 The target deadline for ticket resolution.
 
 #### `firstRespondedAt`
 
-**Type:** Date  
-**Required:** No
+**Type :** Date  
+**Requis :** Non
 
 The timestamp when the first qualifying staff response was sent to the client.
 
 #### `slaBreached`
 
-**Type:** Boolean  
+**Type :** Boolean  
 **Required:** No  
 **Default:** `false`
 
@@ -175,13 +175,13 @@ Indicates whether either the first response deadline or the resolution deadline 
 
 #### `slaContinuous`
 
-**Type:** Boolean  
+**Type :** Boolean  
 **Required:** No  
 **Default:** `false`
 
 Indicates whether the SLA clock runs 24/7 continuously (e.g. for Critical priority or Enterprise Premium Support contracts) rather than pausing outside business hours.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {

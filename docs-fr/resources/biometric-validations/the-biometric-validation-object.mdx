@@ -13,56 +13,56 @@ The Biometric Validation object represents the process of verifying user identit
 ### Attributes
 
 #### `client`
-Type: string (reference id)  
+Type : string (identifiant de référence)  
 Required: Read-Only
 
 The client account that owns this biometric validation. This is automatically set based on your authentication token.
 
 #### `project`
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 The project where this biometric validation is being performed. This is the `_id` generated when creating a project.
 
 #### `projectFlow`
-Type: string (reference id)  
-Required: Yes
+Type : string (identifiant de référence)  
+Requis : oui
 
 The project flow where this biometric validation is being performed. This is the `_id` generated when creating a project flow.
 
 #### `livenessSession`
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 The liveness detection session associated with this biometric validation. This tracks the user's liveness verification process.
 
 #### `appRegistration`
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 The app registration record linked to this biometric validation. This connects the validation to a specific user registration process.
 
 #### `status`
-Type: String  
-Required: Yes
+Type : String  
+Requis : oui
 
 The current status of the biometric validation process. Can be:
 
-* `"new"` - Validation request created but not yet processed (default)
+* `"new"` - Demande de validation créée mais pas encore traitée (par défaut)
 * `"pending"` - Validation is in progress
 * `"completed"` - Biometric validation completed successfully
 * `"failed"` - Biometric validation failed
 * `"expired"` - Validation session has expired
 
 #### `identifier`
-Type: String  
-Required: Yes
+Type : String  
+Requis : oui
 
 A unique identifier for the user or session (e.g., email, phone, or custom ID).
 
 #### `type`
-Type: String  
-Required: Yes
+Type : String  
+Requis : oui
 
 The type of biometric validation being performed:
 
@@ -71,56 +71,56 @@ The type of biometric validation being performed:
 * `"onboarding"` - Biometric verification during user registration
 
 #### `expiresAt`
-Type: Date  
-Required: No
+Type : Date  
+Requis : non
 
 The expiration date and time for the validation session.
 
 #### `redirectUrl`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-URL to redirect to after successful validation.
+URL de redirection après une validation réussie.
 
 #### `webhookUrl`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-Webhook URL for validation status notifications.
+URL de webhook pour les notifications d'état de la validation.
 
 #### `requires2FA`
 Type: Boolean  
-Required: No
+Requis : non
 
-Flag indicating if two-factor authentication is required.
+Indicateur précisant si l'authentification à deux facteurs est requise.
 
 #### `ipAddress`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-IP address of the user performing the validation.
+Adresse IP de l'utilisateur qui effectue la validation.
 
 #### `sendViaEmail`
 Type: Boolean  
-Required: No
+Requis : non
 
 Flag to send validation link via email.
 
 #### `email`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 Email address to send validation link to (required if sendViaEmail is true).
 
 #### `language`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 Language for email templates (en/es). Defaults to "en".
 
 #### `biometricData`
 Type: Object  
-Required: No
+Requis : non
 
 Contains the biometric data and verification results:
 
@@ -131,7 +131,7 @@ Contains the biometric data and verification results:
 
 #### `verificationResults`
 Type: Object  
-Required: No
+Requis : non
 
 Contains the verification results:
 
@@ -141,30 +141,30 @@ Contains the verification results:
 * `antiSpoofing` - Anti-spoofing detection result
 
 #### `riskScore`
-Type: Number  
-Required: No
+Type : Number  
+Requis : non
 
 Risk assessment score for the validation.
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+Type : Date  
+Requis : oui
 
 Timestamp when the biometric validation was created.
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+Type : Date  
+Requis : oui
 
 Timestamp when the biometric validation was last updated.
 
 #### `completedAt`
-Type: Date  
-Required: No
+Type : Date  
+Requis : non
 
 Timestamp when the biometric validation was completed successfully.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {

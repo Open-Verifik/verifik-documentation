@@ -26,11 +26,11 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	bodyParams={[
 		{ name: "probe", type: "string", required: true, example: "<base64>", description: "Single base64 image string for the live capture." },
-		{ name: "gallery", type: "string[]", required: true, description: "Array of base64 image strings to compare against." },
+		{ name: "gallery", type: "string[]", required: true, description: "비교 대상 base64 이미지 문자열 배열." },
 		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origin of capture (`DESKTOP`, `IOS`, `ANDROID`)." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "ACCURATE", description: "Comparison engine mode (`FAST` or `ACCURATE`)." },
 		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Required passive liveness threshold (`0.52`–`1.0`)." },

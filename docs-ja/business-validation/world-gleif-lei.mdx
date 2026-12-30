@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "リクエスト本文の形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
@@ -155,14 +155,14 @@ Verify international financial counterparties, multinational corporations, subsi
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
 | **Active Entity (by 20-char LEI)** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
 | **Active Entity (by Company Name)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
-| **Not Found** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **見つかりません** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **パラメータ不足** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

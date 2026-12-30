@@ -33,7 +33,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Capture origin (`ANDROID`, `IOS`, or `DESKTOP`)." },
 		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Seuil de correspondance (`0.5`–`1.0`)." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Mode du moteur de recherche (`FAST` ou `ACCURATE`)." },
-		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code` to scope the search." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` de collection facultatif pour limiter la recherche." },
 	]}
 	sampleBody={{
 		image: "<base64>",

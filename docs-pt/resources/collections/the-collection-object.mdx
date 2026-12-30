@@ -13,66 +13,66 @@ A Collection is the place where all the faces generated using Verifik's Life Det
 ### Attributes
 
 #### `name`
-**Type:** String  
-**Required:** Yes
+**Tipo:** String  
+**Obrigatório:** Sim
 
 Name that you want to give the collection.
 
 #### `description`
-**Type:** String  
-**Required:** No
+**Tipo:** String  
+**Obrigatório:** Não
 
 Brief description of what the collection is used for or any notes you want to store.
 
 #### `_id`
 **Type:** string (resource id)  
-**Required:** Yes
+**Obrigatório:** Sim
 
 Unique identifier for the collection.
 
 #### `deleted`
-**Type:** Boolean  
-**Required:** Yes
+**Tipo:** Boolean  
+**Obrigatório:** Sim
 
 Whether the collection has been marked as deleted (soft delete flag when applicable).
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** No
+**Tipo:** string (id de referência)  
+**Obrigatório:** Não
 
 Reference to the Project model when the collection is linked to a specific project.
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**Tipo:** string (id de referência)  
+**Obrigatório:** Sim
 
 Reference to the Client model, linking the collection to a specific client account.
 
 #### `code`
-**Type:** String  
-**Required:** Yes
+**Tipo:** String  
+**Obrigatório:** Sim
 
 Unique code (UUID) for the collection used in API operations with the face engine (sometimes referred to as collection id in other services).
 
 #### `createdAt`
-**Type:** Date  
-**Required:** Yes
+**Tipo:** Date  
+**Obrigatório:** Sim
 
 Timestamp when the collection was created.
 
 #### `updatedAt`
-**Type:** Date  
-**Required:** Yes
+**Tipo:** Date  
+**Obrigatório:** Sim
 
 Timestamp when the collection was last updated.
 
 #### `__v`
-**Type:** Number  
-**Required:** Yes
+**Tipo:** Number  
+**Obrigatório:** Sim
 
 Version key for the collection document.
 
-### Example Object
+### Objeto de exemplo
 
 ```json
 {

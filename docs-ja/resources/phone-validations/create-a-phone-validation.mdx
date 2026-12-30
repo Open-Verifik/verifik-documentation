@@ -34,13 +34,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "リクエスト本文の形式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik の JWT Bearer トークン。"
 		}
 	]}
 	bodyParams={[
@@ -163,7 +163,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "エラー",
 			"body": {
 				"success": false,
 				"error": "Invalid phone number",
@@ -185,14 +185,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
+**型:** String  
+**必須:** 必須  
 **Value:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
+**型:** String  
+**必須:** 必須  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### `validationMethod` Values

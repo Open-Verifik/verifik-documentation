@@ -14,33 +14,33 @@ The Email Validation object represents the process of verifying email addresses 
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**유형:** string (참조 ID)  
+**필수:** 선택 사항
 
 The client account that owns this email validation. This is automatically set based on your authentication token.
 
 #### `project`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**유형:** string (참조 ID)  
+**필수:** 선택 사항
 
 The project where this email validation is being performed. This is the `_id` generated when creating a project.
 
 #### `projectFlow`
 
-**Type:** string (reference id)  
-**Required:** Required
+**유형:** string (참조 ID)  
+**필수:** 필수
 
 The project flow where this email validation is being performed. This is the `_id` generated when creating a project flow.
 
 #### `status`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 The current status of the email validation process. Can be:
 
-* `"new"` - Validation request created but not yet processed (default)
+* `"new"` - 검증 요청이 생성되었으나 아직 처리되지 않음 (기본값)
 * `"sent"` - Verification email has been sent to the user
 * `"validated"` - Email validation completed successfully
 * `"expired"` - Validation code has expired
@@ -48,15 +48,15 @@ The current status of the email validation process. Can be:
 
 #### `email`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 The email address being validated. Spaces are automatically removed and converted to lowercase.
 
 #### `type`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 The type of email validation being performed:
 
@@ -67,8 +67,8 @@ The type of email validation being performed:
 
 #### `validationMethod`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 The method used for email validation:
 
@@ -77,89 +77,89 @@ The method used for email validation:
 
 #### `verificationCode`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
 The OTP code generated for email verification (only present when `validationMethod` is `"verificationCode"`).
 
 #### `expiresAt`
 
-**Type:** Date  
-**Required:** Optional
+**유형:** Date  
+**필수:** 선택 사항
 
 The expiration date and time for the validation code.
 
 #### `redirectUrl`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
-URL to redirect to after successful validation.
+검증 성공 후 리디렉션할 URL.
 
 #### `webhookUrl`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
-Webhook URL for validation status notifications.
+검증 상태 알림용 웹훅 URL.
 
 #### `identityUrl`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
 Identity verification URL for additional verification steps.
 
 #### `requires2FA`
 
-**Type:** Boolean  
-**Required:** Optional
+**유형:** Boolean  
+**필수:** 선택 사항
 
-Flag indicating if two-factor authentication is required.
+2단계 인증 필요 여부를 나타내는 플래그.
 
 #### `ipAddress`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
-IP address of the user performing the validation.
+검증을 수행하는 사용자의 IP 주소.
 
 #### `attempts`
 
-**Type:** Number  
-**Required:** Optional
+**유형:** Number  
+**필수:** 선택 사항
 
 Number of validation attempts made.
 
 #### `maxAttempts`
 
-**Type:** Number  
-**Required:** Optional
+**유형:** Number  
+**필수:** 선택 사항
 
 Maximum number of validation attempts allowed.
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**유형:** Date  
+**필수:** 필수
 
 Timestamp when the email validation was created.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**유형:** Date  
+**필수:** 필수
 
 Timestamp when the email validation was last updated.
 
 #### `validatedAt`
 
-**Type:** Date  
-**Required:** Optional
+**유형:** Date  
+**필수:** 선택 사항
 
 Timestamp when the email validation was completed successfully.
 
-### Example Object
+### 객체 예시
 
 ```json
 {

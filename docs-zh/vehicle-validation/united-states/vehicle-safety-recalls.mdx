@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "请求体格式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "响应格式"
 		},
 		{
 			"name": "Authorization",
@@ -171,14 +171,14 @@ Whether checking an individual car by its unique 17-character Vehicle Identifica
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+在沙盒模式下使用以下测试参数，可模拟每种响应场景，且不消耗生产额度：
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | 需传入的参数 | 预期的 HTTP 状态与结果 |
 | :--- | :--- | :--- |
 | **Vehicle with Recalls (by 17-char VIN)** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
 | **Vehicle with Recalls (by Make/Model/Year)** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`, `hasRecalls: true`, full recall campaign details |
 | **VIN Not Found** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `vin` and `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
+| **缺少参数** | Omit `vin` and `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>

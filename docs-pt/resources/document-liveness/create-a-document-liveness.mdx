@@ -40,7 +40,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "Authorization",
 			value: "Bearer <token>",
 			required: true,
-			description: "Your Verifik client JWT Bearer token.",
+			description: "Seu token JWT Bearer de cliente da Verifik.",
 		},
 	]}
 	bodyParams={[
@@ -308,7 +308,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Error Reference
 
-| HTTP Status | `code` | Typical `message` | Meaning & Action | Billed? |
+| Status HTTP | `code` | Typical `message` | Meaning & Action | Billed? |
 | :--- | :--- | :--- | :--- | :--- |
 | `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | Unsupported image bytes, non-allowlisted URL, or URL fetch exceeded 10s cap. | No |
 | `401` | `Unauthorized` | `Authentication required` | Token Bearer ausente ou inválido. | No |

@@ -40,7 +40,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			name: "Authorization",
 			value: "Bearer <token>",
 			required: true,
-			description: "Your Verifik client JWT Bearer token.",
+			description: "Verifik クライアントの JWT Bearer トークン。",
 		},
 	]}
 	bodyParams={[
@@ -308,10 +308,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ## Error Reference
 
-| HTTP Status | `code` | Typical `message` | Meaning & Action | Billed? |
+| HTTP ステータス | `code` | Typical `message` | Meaning & Action | Billed? |
 | :--- | :--- | :--- | :--- | :--- |
 | `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | Unsupported image bytes, non-allowlisted URL, or URL fetch exceeded 10s cap. | No |
-| `401` | `Unauthorized` | `Authentication required` | Missing or invalid Bearer token. | No |
+| `401` | `Unauthorized` | `Authentication required` | Bearer トークンがないか無効です。 | No |
 | `403` | `Forbidden` | `forbidden` | Token/staff lacks permission for Document Liveness. | No |
 | `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | Enable at least one `validate*` flag, or top up account/team credits. | No |
 | `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | Decoded image exceeds the `8 MB` limit. Resize/compress before sending. | No |

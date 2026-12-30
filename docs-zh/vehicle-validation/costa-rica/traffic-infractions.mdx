@@ -154,7 +154,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 缺少必填值 | Omit `plate` | 代码为 `409:invalid_params` 的 409。 |
 | 未知的值 | `plate: "ABC"` | COSEVI 没有罚单时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>

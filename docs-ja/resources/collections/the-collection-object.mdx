@@ -13,66 +13,66 @@ A Collection is the place where all the faces generated using Verifik's Life Det
 ### Attributes
 
 #### `name`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 Name that you want to give the collection.
 
 #### `description`
-**Type:** String  
-**Required:** No
+**型:** String  
+**必須:** いいえ
 
 Brief description of what the collection is used for or any notes you want to store.
 
 #### `_id`
 **Type:** string (resource id)  
-**Required:** Yes
+**必須:** はい
 
 Unique identifier for the collection.
 
 #### `deleted`
-**Type:** Boolean  
-**Required:** Yes
+**型:** Boolean  
+**必須:** はい
 
 Whether the collection has been marked as deleted (soft delete flag when applicable).
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** No
+**型:** string（参照 ID）  
+**必須:** いいえ
 
 Reference to the Project model when the collection is linked to a specific project.
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**型:** string（参照 ID）  
+**必須:** はい
 
 Reference to the Client model, linking the collection to a specific client account.
 
 #### `code`
-**Type:** String  
-**Required:** Yes
+**型:** String  
+**必須:** はい
 
 Unique code (UUID) for the collection used in API operations with the face engine (sometimes referred to as collection id in other services).
 
 #### `createdAt`
-**Type:** Date  
-**Required:** Yes
+**型:** Date  
+**必須:** はい
 
 Timestamp when the collection was created.
 
 #### `updatedAt`
-**Type:** Date  
-**Required:** Yes
+**型:** Date  
+**必須:** はい
 
 Timestamp when the collection was last updated.
 
 #### `__v`
-**Type:** Number  
-**Required:** Yes
+**型:** Number  
+**必須:** はい
 
 Version key for the collection document.
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {

@@ -39,8 +39,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "System Templates Protected", tone: "info" },
 	]}
 	headers={[
-		{ name: "Accept", value: "application/json", required: true, description: "Response format." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Accept", value: "application/json", required: true, description: "レスポンス形式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
 		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to delete." },
@@ -94,6 +94,6 @@ DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
 - Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- パスパラメータ: `id`（必須）。
 
 </details>

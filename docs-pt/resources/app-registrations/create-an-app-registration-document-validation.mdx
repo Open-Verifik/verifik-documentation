@@ -174,11 +174,11 @@ The JWT Token you should use when creating `App Registration Document Validation
 
 ### Notas
 
-- **App Registration Required**: This endpoint requires an active app registration session. You must use the token returned from creating an App Registration.
+- **Registro de aplicativo obrigatório**: este endpoint exige uma sessão ativa de registro de aplicativo. Use o token retornado ao criar o registro de aplicativo.
 - **At Least One Image Required**: Either `image` or `backImage` (or both) must be provided in the request.
 - **Document Processing**: Documents are processed using OCR (Optical Character Recognition) to extract and validate information.
 - **Status Values**: The document validation status can be `ASSESSING`, `VALIDATED`, `FAILED`, or other status values depending on the validation process.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
+- **Cobrança de créditos**: este endpoint debita automaticamente créditos do seu plano SmartEnroll.
 - **SmartEnroll Step 2 Document Liveness**: When `projectFlow.documents.documentLiveness.enabled` is `true`, Verifik automatically runs Document Liveness on the submitted ID image before OCR and registry lookup.
   - On spoof detection (`isLive: false`), Verifik dispatches the **`onboarding_document_liveness_failed`** webhook (with the forensic summary) **before** returning HTTP `409 document_liveness_failed`.
   - On pass (`isLive: true`), the populated **`documentLiveness`** summary is attached to the `DocumentValidation` record and included in the `onboarding_document_validation_created` webhook.

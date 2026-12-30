@@ -70,7 +70,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "countryCode",
 			"type": "string",
 			"required": true,
-			"description": "The country code of the phone number in format +XXX (e.g., +507 for Panama, +1 for United States). Must match the format + followed by 1 to 3 digits",
+			"description": "+XXX 形式の電話番号の国番号（例: パナマは +507、米国は +1）。+ に続けて 1～3 桁の数字が必要です",
 			"example": "+507"
 		},
 		{
@@ -211,7 +211,7 @@ The JWT Token you should use when creating `App Registration Phone Validations` 
 | --- | --- |
 | `verificationCode` | Sends a one-time password (OTP) to the phone number for verification |
 
-#### Type Values
+#### type の値
 
 | Value | 説明 |
 | --- | --- |
@@ -227,8 +227,8 @@ The JWT Token you should use when creating `App Registration Phone Validations` 
 - **OTP Security**: The OTP is encrypted using bcrypt before storage for security.
 - **Default Gateway**: Phone validations default to WhatsApp delivery method based on your project flow configuration.
 - **Automatic Linking**: When created through the app-registration endpoint, the phone validation is automatically linked to the user's app registration record.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **App Registration Required**: This endpoint requires an active app registration session. You must use the token returned from creating an App Registration.
+- **クレジットの消費**: このエンドポイントは SmartEnroll プランから自動的にクレジットを消費します。
+- **アプリ登録が必要**: このエンドポイントには有効なアプリ登録セッションが必要です。アプリ登録の作成時に返されたトークンを使用してください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

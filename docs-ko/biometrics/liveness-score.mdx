@@ -27,12 +27,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	bodyParams={[
 		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "Origin of capture (`DESKTOP`, `IOS`, `ANDROID`)." },
 		{ name: "image", type: "string", required: true, example: "<base64 or https url>", description: "Base64 image data (data URI or raw base64) or `https` URL (downloaded and converted internally)." },
-		{ name: "collection_id", type: "string", required: false, description: "Optional collection to associate with the liveness attempt." },
+		{ name: "collection_id", type: "string", required: false, description: "라이브니스 시도와 연결할 선택적 컬렉션." },
 		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "Threshold for pass/fail (`liveness_score > min_score`)." },
 	]}
 	sampleBody={{ os: "DESKTOP", image: "<base64 or https url>", liveness_min_score: 0.6 }}

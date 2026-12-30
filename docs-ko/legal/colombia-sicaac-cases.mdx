@@ -38,14 +38,14 @@ GET https://api.verifik.co/v2/co/sicaac/cases
 
 ### Headers
 
-| Name          | Value              |
+| 이름          | Value              |
 | ------------- | ------------------ |
 | Accept        | `application/json` |
 | Authorization | `Bearer <token>`   |
 
 ### Query Parameters
 
-| Parameter | 유형 | Required | 설명 |
+| Parameter | 유형 | 필수 | 설명 |
 | :--- | :--- | :--- | :--- |
 | `documentType` | string | No | Document type: `CC` (default), `CE`, `TI`, `RC`, `PAS`, `NIT`, `NIE`, `PPT`. |
 | `documentNumber` | string | **Yes** | Document number (e.g. `75086330` or `900123456`). |
@@ -133,7 +133,7 @@ GET https://api.verifik.co/v2/co/sicaac/insolvency
 
 Test in sandbox mode using these deterministic mock profiles:
 
-| Document Number | 유형 | Expected Behavior |
+| 문서 번호 | 유형 | Expected Behavior |
 | :--- | :--- | :--- |
 | `75086330` | `CC` | Active dispute record as `CONVOCADO` (High Risk) / Active Insolvency (Critical). |
 | `10254228` | `CC` | Conciliation record as `CONVOCANTE` (Low Risk). |

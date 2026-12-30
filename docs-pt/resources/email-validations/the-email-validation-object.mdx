@@ -14,33 +14,33 @@ The Email Validation object represents the process of verifying email addresses 
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**Tipo:** string (id de referência)  
+**Obrigatório:** Opcional
 
 The client account that owns this email validation. This is automatically set based on your authentication token.
 
 #### `project`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**Tipo:** string (id de referência)  
+**Obrigatório:** Opcional
 
 The project where this email validation is being performed. This is the `_id` generated when creating a project.
 
 #### `projectFlow`
 
-**Type:** string (reference id)  
-**Required:** Required
+**Tipo:** string (id de referência)  
+**Obrigatório:** Obrigatório
 
 The project flow where this email validation is being performed. This is the `_id` generated when creating a project flow.
 
 #### `status`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 The current status of the email validation process. Can be:
 
-* `"new"` - Validation request created but not yet processed (default)
+* `"new"` - Solicitação de validação criada, mas ainda não processada (padrão)
 * `"sent"` - Verification email has been sent to the user
 * `"validated"` - Email validation completed successfully
 * `"expired"` - Validation code has expired
@@ -48,15 +48,15 @@ The current status of the email validation process. Can be:
 
 #### `email`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 The email address being validated. Spaces are automatically removed and converted to lowercase.
 
 #### `type`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 The type of email validation being performed:
 
@@ -67,8 +67,8 @@ The type of email validation being performed:
 
 #### `validationMethod`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 The method used for email validation:
 
@@ -77,89 +77,89 @@ The method used for email validation:
 
 #### `verificationCode`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 The OTP code generated for email verification (only present when `validationMethod` is `"verificationCode"`).
 
 #### `expiresAt`
 
-**Type:** Date  
-**Required:** Optional
+**Tipo:** Date  
+**Obrigatório:** Opcional
 
 The expiration date and time for the validation code.
 
 #### `redirectUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
-URL to redirect to after successful validation.
+URL de redirecionamento após a validação bem-sucedida.
 
 #### `webhookUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
-Webhook URL for validation status notifications.
+URL de webhook para notificações de status da validação.
 
 #### `identityUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 Identity verification URL for additional verification steps.
 
 #### `requires2FA`
 
-**Type:** Boolean  
-**Required:** Optional
+**Tipo:** Boolean  
+**Obrigatório:** Opcional
 
-Flag indicating if two-factor authentication is required.
+Indicador que define se a autenticação de dois fatores é obrigatória.
 
 #### `ipAddress`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
-IP address of the user performing the validation.
+Endereço IP do usuário que faz a validação.
 
 #### `attempts`
 
-**Type:** Number  
-**Required:** Optional
+**Tipo:** Number  
+**Obrigatório:** Opcional
 
 Number of validation attempts made.
 
 #### `maxAttempts`
 
-**Type:** Number  
-**Required:** Optional
+**Tipo:** Number  
+**Obrigatório:** Opcional
 
 Maximum number of validation attempts allowed.
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**Tipo:** Date  
+**Obrigatório:** Obrigatório
 
 Timestamp when the email validation was created.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**Tipo:** Date  
+**Obrigatório:** Obrigatório
 
 Timestamp when the email validation was last updated.
 
 #### `validatedAt`
 
-**Type:** Date  
-**Required:** Optional
+**Tipo:** Date  
+**Obrigatório:** Opcional
 
 Timestamp when the email validation was completed successfully.
 
-### Example Object
+### Objeto de exemplo
 
 ```json
 {

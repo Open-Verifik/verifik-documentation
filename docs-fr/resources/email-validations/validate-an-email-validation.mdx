@@ -38,7 +38,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "Format du corps de la requête."
 		},
 		{
 			"name": "Authorization",
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "Paramètre de chemin avec l'identifiant unique."
 		}
 	]}
 	sampleParams={{"id":"email_validation_123456789"}}
@@ -124,14 +124,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
+**Type :** String  
+**Requis :** Requis  
 **Value:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
+**Type :** String  
+**Requis :** Requis  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### Characteristics
@@ -141,8 +141,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **Expiration**: Handles expired codes with appropriate responses
 - **Status Update**: Updates validation status after successful verification
 - **Timestamps**: Records when validation was completed
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **Plusieurs langages** : prise en charge de JavaScript, Python, PHP et Swift
+- **Gestion des erreurs** : réponses d'erreur détaillées selon les scénarios
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

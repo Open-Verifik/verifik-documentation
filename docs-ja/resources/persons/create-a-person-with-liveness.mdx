@@ -26,17 +26,17 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 	headers={[
 		{ name: "Content-Type", value: "application/json", required: true, description: "リクエストボディのエンコーディング。" },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	bodyParams={[
 		{ name: "name", type: "string", required: true, example: "Jane Doe", description: "Full name (digits are stripped server-side)." },
 		{ name: "images", type: "string[]", required: true, description: "Raw base64 face images (no `data:` URL prefix)." },
-		{ name: "gender", type: "string", required: true, enum: ["M", "F"], example: "F", description: "Gender code (`M` or `F`)." },
+		{ name: "gender", type: "string", required: true, enum: ["M", "F"], example: "F", description: "性別コード（`M` または `F`）。" },
 		{ name: "date_of_birth", type: "string", required: true, example: "1990-01-15", description: "Date of birth (`YYYY-MM-DD`)." },
 		{ name: "collection_id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique `_id` of the collection to enroll into and deduplicate against." },
 		{ name: "liveness_min_score", type: "number", required: true, example: 0.65, description: "Minimum liveness score (`0.5`–`1.0`)." },
 		{ name: "min_score", type: "number", required: true, example: 0.8, description: "Minimum face match score for internal deduplication search (`0.5`–`1.0`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Search engine mode (`FAST` or `ACCURATE`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "検索エンジンのモード（`FAST` または `ACCURATE`）。" },
 		{ name: "nationality", type: "string", required: false, example: "CO", description: "Optional nationality." },
 	]}
 	sampleBody={{

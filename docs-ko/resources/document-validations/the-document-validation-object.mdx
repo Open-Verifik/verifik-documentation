@@ -14,40 +14,40 @@ The Document Validation object represents the process of verifying documents wit
 
 #### `appRegistration`
 
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
 Reference to the AppRegistration object associated with this document validation.
 
 #### `client`
 
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
 Reference to the Client object associated with this document validation.
 
 #### `project`
 
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
 Reference to the Project object associated with this document validation.
 
 #### `projectFlow`
 
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
 Reference to the ProjectFlow object associated with this document validation.
 
 #### `status`
 
-Type: String  
-Required: Yes
+유형: String  
+필수: 예
 
 The current status of the document validation process. Can be:
 
-* `"new"` - Validation request created but not yet processed (default)
+* `"new"` - 검증 요청이 생성되었으나 아직 처리되지 않음 (기본값)
 * `"pending"` - Document is being processed
 * `"completed"` - Document validation completed successfully
 * `"failed"` - Document validation failed
@@ -55,8 +55,8 @@ The current status of the document validation process. Can be:
 
 #### `documentType`
 
-Type: String  
-Required: Yes
+유형: String  
+필수: 예
 
 The type of document being validated:
 
@@ -67,15 +67,15 @@ The type of document being validated:
 
 #### `country`
 
-Type: String  
-Required: Yes
+유형: String  
+필수: 예
 
 The country code where the document was issued (e.g., "US", "CO", "MX").
 
 #### `documentData`
 
 Type: Object  
-Required: No
+필수: 아니요
 
 Contains the extracted document data:
 
@@ -92,7 +92,7 @@ Contains the extracted document data:
 #### `ocrResults`
 
 Type: Object  
-Required: No
+필수: 아니요
 
 Contains OCR processing results:
 
@@ -103,7 +103,7 @@ Contains OCR processing results:
 #### `validationResults`
 
 Type: Object  
-Required: No
+필수: 아니요
 
 Contains validation results:
 
@@ -115,7 +115,7 @@ Contains validation results:
 #### `images`
 
 Type: Object  
-Required: No
+필수: 아니요
 
 Contains document images:
 
@@ -125,68 +125,68 @@ Contains document images:
 
 #### `riskScore`
 
-Type: Number  
-Required: No
+유형: Number  
+필수: 아니요
 
 Risk assessment score for the validation.
 
 #### `age`
 
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
 Calculated age from birth date.
 
 #### `backUrl`
 
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
 URL to redirect back to after validation.
 
 #### `frontUrl`
 
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
 URL to redirect to front after validation.
 
 #### `documentLiveness`
 
 Type: string (reference id) | Object  
-Required: No
+필수: 아니요
 
 Reference (or populated summary object) to the linked [`DocumentLiveness`](/verifik-ko/resources/the-document-liveness-object) record created automatically during SmartEnroll Step 2 (`projectFlow.documents.documentLiveness.enabled`) or attached via a SmartScan re-run (`POST /v2/document-liveness` with `documentValidationId`). Includes `isLive`, `aggregatedScore`, per-pipeline probabilities, `decisionConfidence`, and optional `forensicAnalysis`.
 
 #### `manualReviewLog`
 
 Type: Array of Object  
-Required: No
+필수: 아니요
 
 Audit history of manual document verification and manual name-review actions (`PUT /v2/document-validations/:id/manual-verification` and `PUT /v2/document-validations/:id/manual-name-review`), recording reviewer, `namesMatch`, `note`, and `reviewedAt`.
 
 #### `createdAt`
 
-Type: Date  
-Required: Yes
+유형: Date  
+필수: 예
 
 Timestamp when the document validation was created.
 
 #### `updatedAt`
 
-Type: Date  
-Required: Yes
+유형: Date  
+필수: 예
 
 Timestamp when the document validation was last updated.
 
 #### `completedAt`
 
-Type: Date  
-Required: No
+유형: Date  
+필수: 아니요
 
 Timestamp when the document validation was completed successfully.
 
-### Example Object
+### 객체 예시
 
 ```json
 {

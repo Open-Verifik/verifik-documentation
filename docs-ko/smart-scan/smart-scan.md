@@ -17,7 +17,7 @@ Before extracting fields or running official registry lookups, validate that the
 
 ## OCR Engines
 
-| Engine | 엔드포인트 | 추천 대상 | Status |
+| Engine | 엔드포인트 | 추천 대상 | 상태 |
 | --- | --- | --- | --- |
 | **[Scan Agent](/verifik-ko/ocr-engines/scan-agent)** *(Recommended)* | `POST /v2/ocr/scan-agent` | Primary engine for global IDs, passports, driver licenses, MRZ, PDF417 Colombian barcodes (`colombianBarcodeValidation`), and structured JSON extraction | **Primary (Recommended)** |
 | **[Scan Prompt](/verifik-ko/ocr-engines/scan-prompt)** | `POST /v2/ocr/scan-prompt` | Custom prompt/template-driven extraction for invoices, certificates, contracts, and arbitrary documents | **Active** |

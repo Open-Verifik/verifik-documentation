@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "リクエスト本文の形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
@@ -184,13 +184,13 @@ Engineered to comply with the American Association of Motor Vehicle Administrato
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
 | **Valid California REAL ID Barcode** | `licenseNumber: "D1234567"`, `state: "CA"` (or sample `rawBarcode`) | `200 OK` — `verdict: "decoded"`, `firstName: "JOHN"`, `lastName: "DOE"`, `iin: "636014"`, `issuerName: "California"`, `isRealIdCompliant: true` |
 | **Unreadable / Invalid Barcode** | `licenseNumber: "UNREADABLE"` or `rawBarcode: "INVALID"` | `404 Not Found` — `code: "NotFound"`, `message: "unreadable_barcode"` |
-| **Missing Parameters** | Omit `rawBarcode`, `backImage`, and `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **パラメータ不足** | Omit `rawBarcode`, `backImage`, and `licenseNumber` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

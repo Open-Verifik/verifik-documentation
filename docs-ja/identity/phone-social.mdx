@@ -43,14 +43,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "countryCode",
 			"type": "string",
 			"required": true,
-			"description": "Numeric calling code, not ISO2. Example: 57 for Colombia, 1 for the United States.",
+			"description": "ISO2 ではなく数字の国番号。例: コロンビアは 57、米国は 1。",
 			"example": "57"
 		},
 		{
 			"name": "phone",
 			"type": "string",
 			"required": true,
-			"description": "National number of the line to look up, without the country prefix, spaces, or punctuation.",
+			"description": "照会する回線の国内番号。国番号、スペース、記号は含めません。",
 			"example": "3006094511"
 		}
 	]}
@@ -130,26 +130,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 **Fixed price per successful lookup** — the same price as the **Online presence** component of [Phone Lookup](/verifik-ja/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
 
-[Phone Lookup](/verifik-ja/identity/phone-lookup) (`/v2/look-ups/phone`) returns identity, line details and online presence together with **dynamic pricing** (you pay for each component returned). The single-component endpoints are:
+[電話番号の照会](/verifik-ja/identity/phone-lookup)（`/v2/look-ups/phone`）は、身元、回線情報、オンライン上の存在をまとめて返し、**動的料金**（返された要素ごとの課金）が適用されます。単一要素のエンドポイントは次のとおりです。
 
 | エンドポイント | Returns | Price |
 | --- | --- | --- |
 | [`/v2/look-ups/id-enrichment`](/verifik-ja/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
-| [`/v2/look-ups/phone-basic`](/verifik-ja/identity/phone-basic) | Line details: carrier, line type, activity, porting | Fixed |
+| [`/v2/look-ups/phone-basic`](/verifik-ja/identity/phone-basic) | 回線情報: 通信事業者、回線種別、利用状況、番号ポータビリティ | Fixed |
 | [`/v2/look-ups/phone-social`](/verifik-ja/identity/phone-social) | Online presence: registered online services | Fixed |
-| [`/v2/look-ups/phone`](/verifik-ja/identity/phone-lookup) | All of the above when available | Dynamic (sum of components returned) |
+| [`/v2/look-ups/phone`](/verifik-ja/identity/phone-lookup) | 上記すべて（取得できる場合） | 動的（返された要素の合計） |
 
-Per-plan prices are listed on your dashboard pricing page.
+プランごとの料金はダッシュボードの料金ページに記載されています。
 
 ### 注意事項
 
-- **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
-- `countryCode` is the **numeric calling code** (for example `57`), not an ISO2 country code such as `CO`.
-- Send `phone` as the **national number only** — do not prefix the country code again.
+- **GET** と **POST** の両方に対応しています。POST では同じフィールドを JSON 本文で受け付けます。
+- `countryCode` は `CO` のような ISO2 国コードではなく、**数字の国番号**（例: `57`）です。
+- `phone` には**国内番号のみ**を送信し、国番号を重ねて付けないでください。
 - A number with no registered online services returns **404** and is not charged.
-- **Fixed price** per successful lookup. A **404** means nothing was found and is **never charged**.
-- The request answers within 55 seconds. A slow lookup returns **409** with `Endpoint timed out, try again later.` and is not charged.
-- This endpoint does **not** prove the caller owns the handset. For OTP verification, use [Phone Validations](/verifik-ja/resources/phone-validations).
+- 成功した照会ごとに**固定料金**です。**404** は該当なしを意味し、**課金されません**。
+- リクエストは 55 秒以内に応答します。時間がかかりすぎた場合は `Endpoint timed out, try again later.` とともに **409** を返し、課金されません。
+- このエンドポイントは、呼び出し元が端末の所有者であることを**証明しません**。OTP による確認には[電話番号の検証](/verifik-ja/resources/phone-validations)を使用してください。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

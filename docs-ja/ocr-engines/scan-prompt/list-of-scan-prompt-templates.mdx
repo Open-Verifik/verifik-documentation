@@ -37,8 +37,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "System & Client Templates", tone: "info" },
 	]}
 	headers={[
-		{ name: "Accept", value: "application/json", required: true, description: "Response format." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Accept", value: "application/json", required: true, description: "レスポンス形式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	queryParams={[
 		{
@@ -92,7 +92,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 401,
 			id: "401",
 			label: "401 Unauthorized",
-			description: "Missing or invalid Bearer token.",
+			description: "Bearer トークンがないか無効です。",
 			body: { error: "Unauthorized", message: "UNAUTHORIZED" },
 		},
 	]}

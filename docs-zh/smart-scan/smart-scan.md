@@ -17,7 +17,7 @@ Before extracting fields or running official registry lookups, validate that the
 
 ## OCR Engines
 
-| Engine | 端点 | 适合对象 | Status |
+| Engine | 端点 | 适合对象 | 状态 |
 | --- | --- | --- | --- |
 | **[Scan Agent](/verifik-zh/ocr-engines/scan-agent)** *(Recommended)* | `POST /v2/ocr/scan-agent` | Primary engine for global IDs, passports, driver licenses, MRZ, PDF417 Colombian barcodes (`colombianBarcodeValidation`), and structured JSON extraction | **Primary (Recommended)** |
 | **[Scan Prompt](/verifik-zh/ocr-engines/scan-prompt)** | `POST /v2/ocr/scan-prompt` | Custom prompt/template-driven extraction for invoices, certificates, contracts, and arbitrary documents | **Active** |

@@ -28,13 +28,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "요청 형식"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "응답 형식"
 		},
 		{
 			"name": "Authorization",
@@ -146,8 +146,8 @@ Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE 
 
 | Subject Query | 엔드포인트 | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
-| Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
+| 홀수 문서 `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
+| 짝수 문서 `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>

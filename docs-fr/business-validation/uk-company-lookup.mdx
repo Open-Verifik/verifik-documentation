@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "Format du corps de la requête"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Format de réponse"
 		},
 		{
 			"name": "Authorization",
@@ -143,14 +143,14 @@ Retrieve real-time legal status, 8-character company numbers, Legal Entity Ident
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque scénario de réponse sans consommer de crédits de production :
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | Paramètres à envoyer | Statut HTTP et résultat attendus |
 | :--- | :--- | :--- |
 | **Active UK PLC (by Company Number)** | `companyNumber: "00048839"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `lei: "213800LBQA1Y9L22JB70"`, `status: "ACTIVE"`, London address & statutory notices |
 | **Active UK PLC (by Name)** | `companyName: "BARCLAYS PLC"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `companyNumber: "00048839"` |
-| **Not Found** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit both `companyNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **Introuvable** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
+| **Paramètres manquants** | Omit both `companyNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

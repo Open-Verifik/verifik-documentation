@@ -13,28 +13,28 @@ description: 전화번호 검증 객체는 Verifik 프로젝트 내에서 전화
 
 #### `client`
 
-**Type:** string (reference id)  
+**유형:** string (참조 ID)  
 **Required:** Read-Only
 
 이 전화번호 검증을 소유한 클라이언트 계정입니다. 인증 토큰을 기준으로 자동 설정됩니다.
 
 #### `project`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**유형:** string (참조 ID)  
+**필수:** 선택 사항
 
 이 전화번호 검증이 수행되는 프로젝트입니다. **수동 / Smart Tools** 전송(`POST /phone-validations/manual`)에서는 선택 사항입니다.
 
 #### `projectFlow`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**유형:** string (참조 ID)  
+**필수:** 선택 사항
 
 이 전화번호 검증이 수행되는 프로젝트 플로우입니다. 대부분의 프로젝트 기반 플로우에서는 필요하며, 단독 수동 전송에서는 생략됩니다.
 
 #### `source`
 
-**Type:** String  
+**유형:** String  
 **Required:** Optional (defaults to `"flow"`)
 
 OTP가 생성된 방식:
@@ -44,22 +44,22 @@ OTP가 생성된 방식:
 
 #### `phoneGateway`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
 전달 채널: `"sms"`, `"whatsapp"`, 또는 `"none"`.
 
 #### `phoneData`
 
-**Type:** Object  
-**Required:** Optional
+**유형:** Object  
+**필수:** 선택 사항
 
 템플릿 메타데이터입니다. WhatsApp/SMS OTP의 경우 `phoneData.title`은 메시지에 표시되는 회사 / 섹션 이름입니다(최대 15자).
 
 #### `status`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 전화번호 검증 프로세스의 현재 상태입니다. 가능한 값:
 
@@ -70,22 +70,22 @@ OTP가 생성된 방식:
 
 #### `countryCode`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 전화번호의 국제 다이얼 코드입니다(예: 미국 `"+1"`, 영국 `"+44"`, 콜롬비아 `"+57"`).
 
 #### `phone`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 검증 대상 전화번호입니다(공백은 자동으로 제거됨).
 
 #### `type`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 수행 중인 전화 검증 유형:
 
@@ -95,8 +95,8 @@ OTP가 생성된 방식:
 
 #### `validationMethod`
 
-**Type:** String  
-**Required:** Required
+**유형:** String  
+**필수:** 필수
 
 전화 검증에 사용된 방법:
 
@@ -105,85 +105,85 @@ OTP가 생성된 방식:
 
 #### `verificationCode`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
 전화 확인을 위해 생성된 OTP 코드입니다(`validationMethod`가 `"verificationCode"`일 때만 존재).
 
 #### `expiresAt`
 
-**Type:** Date  
-**Required:** Optional
+**유형:** Date  
+**필수:** 선택 사항
 
 검증 코드의 만료 일시입니다. 기본적으로 OTP 전송 또는 재전송 후 **10분**입니다. UI에서 카운트다운을 표시하는 데 사용하며, 이 시간이 지나면 검증이 `phoneValidation_has_expired`로 실패합니다.
 
 #### `redirectUrl`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
 성공적인 검증 후 리디렉션할 URL입니다.
 
 #### `webhookUrl`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
 검증 상태 알림용 웹훅 URL입니다.
 
 #### `identityUrl`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
 추가 확인 단계를 위한 신원 확인 URL입니다.
 
 #### `requires2FA`
 
-**Type:** Boolean  
-**Required:** Optional
+**유형:** Boolean  
+**필수:** 선택 사항
 
 2단계 인증이 필요한지 여부를 나타내는 플래그입니다.
 
 #### `ipAddress`
 
-**Type:** String  
-**Required:** Optional
+**유형:** String  
+**필수:** 선택 사항
 
 검증을 수행하는 사용자의 IP 주소입니다.
 
 #### `attempts`
 
-**Type:** Number  
-**Required:** Optional
+**유형:** Number  
+**필수:** 선택 사항
 
 수행된 검증 시도 횟수입니다.
 
 #### `maxAttempts`
 
-**Type:** Number  
-**Required:** Optional
+**유형:** Number  
+**필수:** 선택 사항
 
 허용되는 최대 검증 시도 횟수입니다.
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**유형:** Date  
+**필수:** 필수
 
 전화번호 검증이 생성된 타임스탬프입니다.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**유형:** Date  
+**필수:** 필수
 
 전화번호 검증이 마지막으로 업데이트된 타임스탬프입니다.
 
 #### `validatedAt`
 
-**Type:** Date  
-**Required:** Optional
+**유형:** Date  
+**필수:** 선택 사항
 
 전화번호 검증이 성공적으로 완료된 타임스탬프입니다.
 

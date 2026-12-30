@@ -172,7 +172,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 缺少必填值 | Omit `country` | 缺少 country 或身份时为 409 `{ validationError }`。 |
 | 未知的值 | `country: "US"`, `documentNumber: "1"` | 国家代码不受支持时为 409。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>

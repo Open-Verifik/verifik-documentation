@@ -28,13 +28,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "リクエスト形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
@@ -55,13 +55,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "書類番号。fullName を指定しない場合は必須です。"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI). Default: CC.",
+			"description": "書類の種類（例: PAS、CC、DNI）。デフォルト: CC。",
 			"default": "CC"
 		}
 	]}
@@ -141,8 +141,8 @@ Through the **Rewards for Justice (RFJ)** program, the State Department offers s
 
 | Subject Query | エンドポイント | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| 奇数の書類番号 `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
+| 偶数の書類番号 `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

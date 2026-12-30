@@ -283,9 +283,9 @@ Once both sides of the document are uploaded, the system automatically processes
 The system extracts key information from the document:
 
 - **Personal Information**:
-  - Full name
+  - Nom complet
   - Date of birth
-  - Document number
+  - Numéro du document
   - Nationality
 - **Document Details**:
   - Document type

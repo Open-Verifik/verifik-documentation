@@ -14,64 +14,64 @@ The Person object represents individuals in the facial recognition system. This 
 
 #### `name`
 
-**Type:** String  
-**Required:** Required
+**类型：** String  
+**必填：** 必填
 
 Name of the person that you are going to add to the DB.
 
 #### `gender`
 
-**Type:** String  
-**Required:** Required
+**类型：** String  
+**必填：** 必填
 
 Gender of the person that you are going to add to the DB. Options: `M` (Male) or `F` (Female).
 
 #### `date_of_birth`
 
-**Type:** Object  
-**Required:** Required
+**类型：** Object  
+**必填：** 必填
 
 Date of birth of the person that you are going to add to the DB.
 
 #### `nationality`
 
-**Type:** String  
-**Required:** Required
+**类型：** String  
+**必填：** 必填
 
 Nationality of the person that you are going to add to the DB.
 
 #### `images`
 
 **Type:** Array of String  
-**Required:** Required
+**必填：** 必填
 
 Base64-encoded images for facial recognition. Multiple images can be provided for better recognition accuracy.
 
 #### `collections`
 
 **Type:** Array of string (reference id)  
-**Required:** Optional
+**必填：** 可选
 
 Array of collection IDs related to this person. Collections help organize people into groups.
 
 #### `notes`
 
-**Type:** String  
-**Required:** Optional
+**类型：** String  
+**必填：** 可选
 
 Additional notes about the person.
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Required
+**类型：** string（引用 ID）  
+**必填：** 必填
 
 Reference to the client who owns this person record.
 
 #### `status`
 
-**Type:** String  
-**Required:** Optional
+**类型：** String  
+**必填：** 可选
 
 Status of the person record. Can be:
 
@@ -81,26 +81,26 @@ Status of the person record. Can be:
 
 #### `faceEncodings`
 
-**Type:** Array  
-**Required:** Optional
+**类型：** Array  
+**必填：** 可选
 
 Computed face encodings for facial recognition (automatically generated).
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**类型：** Date  
+**必填：** 必填
 
 Timestamp when the person record was created.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**类型：** Date  
+**必填：** 必填
 
 Timestamp when the person record was last updated.
 
-### Example Object
+### 对象示例
 
 ```json
 {
@@ -132,9 +132,9 @@ Timestamp when the person record was last updated.
 
 ### Related endpoints
 
-- [Create a Person](/verifik-zh/resources/create-a-person)
-- [Create a Person with Liveness](/verifik-zh/resources/create-a-person-with-liveness)
+- [创建人员](/verifik-zh/resources/create-a-person)
+- [通过活体检测创建人员](/verifik-zh/resources/create-a-person-with-liveness)
 - [List All Persons](/verifik-zh/resources/list-all-persons)
 - [Retrieve a Person](/verifik-zh/resources/retrieve-a-person)
 - [Update a Person](/verifik-zh/resources/persons/update-a-person)
-- [Delete a Person](/verifik-zh/resources/persons/delete-a-person)
+- [删除人员](/verifik-zh/resources/persons/delete-a-person)

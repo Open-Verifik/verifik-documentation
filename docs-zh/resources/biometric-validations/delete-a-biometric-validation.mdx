@@ -25,7 +25,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "Unlinks AppRegistration & Person", tone: "info" },
 	]}
 	headers={[
-		{ name: "Accept", value: "application/json", required: true, description: "Response format." },
+		{ name: "Accept", value: "application/json", required: true, description: "响应格式。" },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "App Registration flow token (`appRegistrationId` claim) or authorized client JWT with delete permission." },
 	]}
 	pathParams={[
@@ -80,6 +80,6 @@ DELETE https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
 - Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 路径参数：`id`（必填）。
 
 </details>

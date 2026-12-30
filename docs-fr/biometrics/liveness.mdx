@@ -2,7 +2,7 @@
 id: liveness
 title: "Liveness Detection"
 sidebar_label: "Détection de vivacité"
-description: "Detect if a face is live or from a static image/video"
+description: "Détecte si un visage est réel ou provient d'une image ou vidéo fixe"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/liveness
@@ -172,9 +172,9 @@ See [Face Image Requirements](/verifik-fr/biometrics/face-image-requirements) fo
 ## Remarques
 
 - Ensure `Authorization: Bearer <token>` is present; otherwise you will receive `401`/`403`.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
+- `image` peut être en base64 ou une URL `https`. S'il s'agit d'une URL, le service la récupère et la convertit en interne.
 - Pass/fail is determined by `liveness_score > min_score` (default `min_score` is `0.6`, configurable via `liveness_min_score`).
-- Optional `collection_id` is validated for the authenticated client.
+- `collection_id` (facultatif) est validé pour le client authentifié.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

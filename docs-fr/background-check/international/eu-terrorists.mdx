@@ -28,13 +28,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Format de la requête"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Format de réponse"
 		},
 		{
 			"name": "Authorization",
@@ -55,13 +55,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "Numéro du document. Requis si fullName n'est pas fourni."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI). Default: CC.",
+			"description": "Type de document (p. ex. PAS, CC, DNI). Par défaut : CC.",
 			"default": "CC"
 		}
 	]}
@@ -147,8 +147,8 @@ The **EU Common Position 2001/931/CFSP** and Council Regulation (EC) No 2580/200
 
 | Subject Query | Endpoint | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-terrorists` | Designation found (`foundInEUTerrorists: true`). |
-| Even Document `10000002` | `/v2/eu-terrorists` | Clean record (`foundInEUTerrorists: false`). |
+| Document impair `10000001` | `/v2/eu-terrorists` | Designation found (`foundInEUTerrorists: true`). |
+| Document pair `10000002` | `/v2/eu-terrorists` | Clean record (`foundInEUTerrorists: false`). |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

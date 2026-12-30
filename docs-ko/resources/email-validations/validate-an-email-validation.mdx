@@ -38,13 +38,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "요청 본문 형식."
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik JWT Bearer 토큰입니다."
 		}
 	]}
 	pathParams={[
@@ -52,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "고유 ID 경로 매개변수."
 		}
 	]}
 	sampleParams={{"id":"email_validation_123456789"}}
@@ -124,14 +124,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
+**유형:** String  
+**필수:** 필수  
 **Value:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
+**유형:** String  
+**필수:** 필수  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### Characteristics
@@ -141,8 +141,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **Expiration**: Handles expired codes with appropriate responses
 - **Status Update**: Updates validation status after successful verification
 - **Timestamps**: Records when validation was completed
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **다양한 언어**: JavaScript, Python, PHP, Swift 지원
+- **오류 처리**: 시나리오별 상세 오류 응답
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>

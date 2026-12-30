@@ -169,10 +169,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentNumber: "900673447"` | 一致すると 200 で found は true。 |
-| 必須値が無い | Omit number and name | 検索値が無いと 409。 |
+| 必須値が無い | 番号と名前を省略します | 検索値が無いと 409。 |
 | 不明な値 | `documentNumber: "800000111"` | 単に無ければ 200 で found は false。404 ではありません。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>

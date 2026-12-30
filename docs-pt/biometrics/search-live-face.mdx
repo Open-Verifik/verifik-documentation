@@ -34,7 +34,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ name: "liveness_min_score", type: "number", required: true, example: 0.6, description: "Passive liveness threshold (`0.5`–`1.0`)." },
 		{ name: "min_score", type: "number", required: true, example: 0.7, description: "Face match threshold (`0.5`–`1.0`)." },
 		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Modo do motor de busca (`FAST` ou `ACCURATE`)." },
-		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "Optional collection UUID `code` to scope the search." },
+		{ name: "collection_id", type: "string", required: false, example: "<collection_uuid_code>", description: "UUID `code` opcional da coleção para limitar a busca." },
 	]}
 	sampleBody={{
 		image: "<base64>",

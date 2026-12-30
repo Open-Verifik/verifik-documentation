@@ -13,56 +13,56 @@ The Biometric Validation object represents the process of verifying user identit
 ### Attributes
 
 #### `client`
-Type: string (reference id)  
+유형: string (참조 ID)  
 Required: Read-Only
 
 The client account that owns this biometric validation. This is automatically set based on your authentication token.
 
 #### `project`
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
 The project where this biometric validation is being performed. This is the `_id` generated when creating a project.
 
 #### `projectFlow`
-Type: string (reference id)  
-Required: Yes
+유형: string (참조 ID)  
+필수: 예
 
 The project flow where this biometric validation is being performed. This is the `_id` generated when creating a project flow.
 
 #### `livenessSession`
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
 The liveness detection session associated with this biometric validation. This tracks the user's liveness verification process.
 
 #### `appRegistration`
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
 The app registration record linked to this biometric validation. This connects the validation to a specific user registration process.
 
 #### `status`
-Type: String  
-Required: Yes
+유형: String  
+필수: 예
 
 The current status of the biometric validation process. Can be:
 
-* `"new"` - Validation request created but not yet processed (default)
+* `"new"` - 검증 요청이 생성되었으나 아직 처리되지 않음 (기본값)
 * `"pending"` - Validation is in progress
 * `"completed"` - Biometric validation completed successfully
 * `"failed"` - Biometric validation failed
 * `"expired"` - Validation session has expired
 
 #### `identifier`
-Type: String  
-Required: Yes
+유형: String  
+필수: 예
 
 A unique identifier for the user or session (e.g., email, phone, or custom ID).
 
 #### `type`
-Type: String  
-Required: Yes
+유형: String  
+필수: 예
 
 The type of biometric validation being performed:
 
@@ -71,56 +71,56 @@ The type of biometric validation being performed:
 * `"onboarding"` - Biometric verification during user registration
 
 #### `expiresAt`
-Type: Date  
-Required: No
+유형: Date  
+필수: 아니요
 
 The expiration date and time for the validation session.
 
 #### `redirectUrl`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-URL to redirect to after successful validation.
+검증 성공 후 리디렉션할 URL.
 
 #### `webhookUrl`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-Webhook URL for validation status notifications.
+검증 상태 알림용 웹훅 URL.
 
 #### `requires2FA`
 Type: Boolean  
-Required: No
+필수: 아니요
 
-Flag indicating if two-factor authentication is required.
+2단계 인증 필요 여부를 나타내는 플래그.
 
 #### `ipAddress`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-IP address of the user performing the validation.
+검증을 수행하는 사용자의 IP 주소.
 
 #### `sendViaEmail`
 Type: Boolean  
-Required: No
+필수: 아니요
 
 Flag to send validation link via email.
 
 #### `email`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
 Email address to send validation link to (required if sendViaEmail is true).
 
 #### `language`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
 Language for email templates (en/es). Defaults to "en".
 
 #### `biometricData`
 Type: Object  
-Required: No
+필수: 아니요
 
 Contains the biometric data and verification results:
 
@@ -131,7 +131,7 @@ Contains the biometric data and verification results:
 
 #### `verificationResults`
 Type: Object  
-Required: No
+필수: 아니요
 
 Contains the verification results:
 
@@ -141,30 +141,30 @@ Contains the verification results:
 * `antiSpoofing` - Anti-spoofing detection result
 
 #### `riskScore`
-Type: Number  
-Required: No
+유형: Number  
+필수: 아니요
 
 Risk assessment score for the validation.
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+유형: Date  
+필수: 예
 
 Timestamp when the biometric validation was created.
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+유형: Date  
+필수: 예
 
 Timestamp when the biometric validation was last updated.
 
 #### `completedAt`
-Type: Date  
-Required: No
+유형: Date  
+필수: 아니요
 
 Timestamp when the biometric validation was completed successfully.
 
-### Example Object
+### 객체 예시
 
 ```json
 {

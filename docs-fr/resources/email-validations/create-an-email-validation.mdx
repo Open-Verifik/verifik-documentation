@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format."
+			"description": "Format du corps de la requête."
 		},
 		{
 			"name": "Authorization",
@@ -84,14 +84,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "redirectUrl",
 			"type": "String",
 			"required": false,
-			"description": "Optional URL for redirect after validation.",
+			"description": "URL de redirection facultative après la validation.",
 			"example": "https://example.com/success"
 		},
 		{
 			"name": "webhookUrl",
 			"type": "String",
 			"required": false,
-			"description": "Optional webhook URL for validation notifications.",
+			"description": "URL de webhook facultative pour les notifications de validation.",
 			"example": "https://example.com/webhook"
 		},
 		{
@@ -104,7 +104,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "requires2FA",
 			"type": "Boolean",
 			"required": false,
-			"description": "Optional flag indicating if two-factor authentication is required.",
+			"description": "Indicateur facultatif précisant si l'authentification à deux facteurs est requise.",
 			"example": "false"
 		}
 	]}
@@ -167,14 +167,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 #### `Content-Type`
 
-**Type:** String  
-**Required:** Required  
+**Type :** String  
+**Requis :** Requis  
 **Value:** `application/json`
 
 #### `Authorization`
 
-**Type:** String  
-**Required:** Required  
+**Type :** String  
+**Requis :** Requis  
 **Value:** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### `validationMethod` Values
@@ -191,8 +191,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **Validation Types**: Standard validation, login, onboarding and unique links
 - **Advanced Configuration**: Redirect URLs, webhooks and two-factor authentication
 - **Security**: Attempt control, expiration and abuse prevention
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **Plusieurs langages** : prise en charge de JavaScript, Python, PHP et Swift
+- **Gestion des erreurs** : réponses d'erreur détaillées selon les scénarios
 
 <details>
 <summary>Référence Markdown en texte brut</summary>

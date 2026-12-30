@@ -25,8 +25,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "Detaches projects & persons", tone: "info" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 형식." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
 		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection to delete (`_id` in responses)." },
@@ -74,6 +74,6 @@ DELETE https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
 - Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 경로 매개변수: `id` (필수).
 
 </details>

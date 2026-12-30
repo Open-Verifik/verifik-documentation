@@ -42,17 +42,17 @@ Request an OTP to be sent to a registered client email.
 
 ### Headers
 
-| Name | Value |
+| 名前 | Value |
 | --- | --- |
 | Accept | `application/json` |
 
 ### Params
 
-| Name | 型 | Required | 説明 |
+| 名前 | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
 | `email` | string | Yes | Client email to receive the OTP. |
 
-### Request
+### リクエスト
 
 <Tabs>
   <TabItem value="curl" label="cURL" default>
@@ -120,7 +120,7 @@ func main() {
   </TabItem>
 </Tabs>
 
-### Response
+### レスポンス
 
 <Tabs>
   <TabItem value="200" label="200">
@@ -164,18 +164,18 @@ Confirm the OTP and obtain a JWT access token.
 
 ### Headers
 
-| Name | Value |
+| 名前 | Value |
 | --- | --- |
 | Accept | `application/json` |
 
 ### Params
 
-| Name | 型 | Required | 説明 |
+| 名前 | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
 | `email` | string | Yes | Email used in the OTP request. |
 | `otp` | string | Yes | OTP received by email. |
 
-### Request
+### リクエスト
 
 <Tabs>
   <TabItem value="curl" label="cURL" default>
@@ -243,7 +243,7 @@ func main() {
   </TabItem>
 </Tabs>
 
-### Response
+### レスポンス
 
 <Tabs>
   <TabItem value="200" label="200">

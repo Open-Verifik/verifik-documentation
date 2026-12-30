@@ -13,14 +13,14 @@ The Credit object represents credit transactions and balances within your Verifi
 ### Attributes
 
 #### `amount`
-Type: Number  
-Required: No
+Type : Number  
+Requis : non
 
 The number of credits (default: 0).
 
 #### `status`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 The status of the credit transaction with possible values:
 
@@ -32,8 +32,8 @@ The status of the credit transaction with possible values:
 Default: null.
 
 #### `category`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 The category of the credit with possible values:
 
@@ -43,60 +43,60 @@ The category of the credit with possible values:
 Default: usage.
 
 #### `client`
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 Reference to the Client model, linking credits to a specific client account. Default: null.
 
 #### `superAdmin`
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
 Reference to the SuperAdmin model for administrative oversight. Default: null.
 
 #### `description`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 Description of the credit transaction.
 
 #### `transactionId`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 Unique identifier for the credit transaction.
 
 #### `paymentMethod`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 Payment method used for credit purchase (e.g., "credit_card", "bank_transfer").
 
 #### `currency`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
 Currency code for the transaction (e.g., "USD", "EUR").
 
 #### `exchangeRate`
-Type: Number  
-Required: No
+Type : Number  
+Requis : non
 
 Exchange rate applied to the transaction.
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+Type : Date  
+Requis : oui
 
 Timestamp when the credit record was created.
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+Type : Date  
+Requis : oui
 
 Timestamp when the credit record was last updated.
 
-### Example Object
+### Exemple d'objet
 ```json
 {
   "_id": "credit_123456789",

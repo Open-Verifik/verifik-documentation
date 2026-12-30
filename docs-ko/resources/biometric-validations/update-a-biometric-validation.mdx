@@ -25,7 +25,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{ label: "Requires >= 1 body field", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
 		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT with `smartEnrollBiometrics:update` or `smartEnrollRecords:update` permission." },
 	]}
 	pathParams={[
@@ -98,7 +98,7 @@ PUT https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
 - Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 경로 매개변수: `id` (필수).
 - Body params (at least one): `status` (`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.
 
 </details>

@@ -36,14 +36,14 @@ GET https://api.verifik.co/v2/usage
 
 ### Headers
 
-| Name          | Value              |
+| 名前          | Value              |
 | ------------- | ------------------ |
 | Accept        | `application/json` |
 | Authorization | `Bearer <token>`   |
 
 ### Parameters
 
-| Name         | 型    | Required | 説明                                                                                                                               |
+| 名前         | 型    | 必須 | 説明                                                                                                                               |
 | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `startDate`  | string  | No       | ISO 8601 start of the window. Defaults to 30 days before `endDate`.                                                                       |
 | `endDate`    | string  | No       | ISO 8601 end of the window. Defaults to now. The window can't be longer than 12 months.                                                   |
@@ -56,7 +56,7 @@ GET https://api.verifik.co/v2/usage
 
 `country` is the ISO-2 code of the endpoint you called (`/v2/co/...` is `CO`). Endpoints that aren't tied to a country, such as biometrics, are grouped under `null`.
 
-### Request
+### リクエスト
 
 <Tabs groupId="language">
 <TabItem value="curl" label="cURL">
@@ -130,7 +130,7 @@ echo $response->getBody();
 </TabItem>
 </Tabs>
 
-### Response
+### レスポンス
 
 <Tabs>
 <TabItem value="200" label="200">
@@ -178,7 +178,7 @@ echo $response->getBody();
 </TabItem>
 </Tabs>
 
-### Response fields
+### レスポンスのフィールド
 
 | フィールド                | 説明                                                                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -229,7 +229,7 @@ Returns SmartCheck availability for your account for each calendar month (UTC), 
 
 ### Parameters
 
-| Name     | 型   | Required | 説明                                             |
+| 名前     | 型   | 必須 | 説明                                             |
 | -------- | ------ | -------- | ------------------------------------------------------- |
 | `months` | number | No       | How many months to return, 1 to 12. Defaults to 6.      |
 | `code`   | string | No       | Limit the breakdown to one service code.                |
@@ -248,7 +248,7 @@ availability = successes / (successes + serviceFailures)
 
 `met` compares the month against `target`. It is `null` for a month with no measurable requests.
 
-### Request
+### リクエスト
 
 ```bash
 curl -G "https://api.verifik.co/v2/usage/availability" \
@@ -256,7 +256,7 @@ curl -G "https://api.verifik.co/v2/usage/availability" \
   --data-urlencode "months=3"
 ```
 
-### Response
+### レスポンス
 
 ```json
 {

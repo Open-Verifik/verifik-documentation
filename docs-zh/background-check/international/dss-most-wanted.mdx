@@ -28,13 +28,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "请求格式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "响应格式"
 		},
 		{
 			"name": "Authorization",
@@ -55,13 +55,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "证件号码。未提供 fullName 时必填。"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI). Default: CC.",
+			"description": "证件类型（如 PAS、CC、DNI）。默认：CC。",
 			"default": "CC"
 		}
 	]}
@@ -141,8 +141,8 @@ Through the **Rewards for Justice (RFJ)** program, the State Department offers s
 
 | Subject Query | 端点 | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| 奇数证件号 `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
+| 偶数证件号 `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>

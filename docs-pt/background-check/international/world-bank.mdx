@@ -28,13 +28,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Formato da requisição"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Formato da resposta"
 		},
 		{
 			"name": "Authorization",
@@ -145,8 +145,8 @@ Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multil
 
 | Subject Query | Endpoint | Expected Result |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/world-bank` | Debarred record found (`foundInWorldBank: true`). |
-| Even Document `10000002` | `/v2/world-bank` | Clean record (`foundInWorldBank: false`). |
+| Documento ímpar `10000001` | `/v2/world-bank` | Debarred record found (`foundInWorldBank: true`). |
+| Documento par `10000002` | `/v2/world-bank` | Clean record (`foundInWorldBank: false`). |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>

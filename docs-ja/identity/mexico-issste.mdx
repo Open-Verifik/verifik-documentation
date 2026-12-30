@@ -163,7 +163,7 @@ Verifik's **Mexico ISSSTE Affiliation API** allows organizations, employers, and
 
 ---
 
-## What does this API validate?
+## この API は何を検証しますか？
 
 - **Affiliation Status (`affiliationStatus`)**: Reports whether the individual has an active public sector labor relationship with the Mexican government (`ACTIVO`), previously worked in the federal public sector but is now inactive (`INACTIVO`), or has never had registered contributions (`NO LOCALIZADO`).
 - **Demographic Confirmation**: Verifies the citizen's identity and returns normalized demographic attributes: `firstName`, `lastName`, `paternalSurname`, `maternalSurname`, `dateOfBirth` (`YYYY-MM-DD`), `sex`, and `gender`.
@@ -191,7 +191,7 @@ Verifik's **Mexico ISSSTE Affiliation API** allows organizations, employers, and
 
 When testing in the **Sandbox environment** (`mode: sandbox`), no credits are deducted and deterministic mock data is returned:
 
-| Test Profile / Probe | Document Number | Expected Result | 説明 |
+| Test Profile / Probe | 書類番号 | Expected Result | 説明 |
 | --- | --- | --- | --- |
 | **Standard Inactive Profile** | `LOPE900501HDFGRN01` | `200 OK` | Valid test persona `MARIA ELENA LOPEZ GARCIA`, status `INACTIVO`, certified folio `082603377`. |
 | **With Base64 PDF Certificate** | `LOPE900501HDFGRN01` (`includePdf=true`) | `200 OK` | Includes official signed certificate PDF in `certificate.pdfBase64`. |

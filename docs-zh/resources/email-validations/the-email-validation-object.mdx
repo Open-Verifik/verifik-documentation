@@ -14,33 +14,33 @@ The Email Validation object represents the process of verifying email addresses 
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**类型：** string（引用 ID）  
+**必填：** 可选
 
 The client account that owns this email validation. This is automatically set based on your authentication token.
 
 #### `project`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**类型：** string（引用 ID）  
+**必填：** 可选
 
 The project where this email validation is being performed. This is the `_id` generated when creating a project.
 
 #### `projectFlow`
 
-**Type:** string (reference id)  
-**Required:** Required
+**类型：** string（引用 ID）  
+**必填：** 必填
 
 The project flow where this email validation is being performed. This is the `_id` generated when creating a project flow.
 
 #### `status`
 
-**Type:** String  
-**Required:** Required
+**类型：** String  
+**必填：** 必填
 
 The current status of the email validation process. Can be:
 
-* `"new"` - Validation request created but not yet processed (default)
+* `"new"` - 验证请求已创建但尚未处理（默认）
 * `"sent"` - Verification email has been sent to the user
 * `"validated"` - Email validation completed successfully
 * `"expired"` - Validation code has expired
@@ -48,15 +48,15 @@ The current status of the email validation process. Can be:
 
 #### `email`
 
-**Type:** String  
-**Required:** Required
+**类型：** String  
+**必填：** 必填
 
 The email address being validated. Spaces are automatically removed and converted to lowercase.
 
 #### `type`
 
-**Type:** String  
-**Required:** Required
+**类型：** String  
+**必填：** 必填
 
 The type of email validation being performed:
 
@@ -67,8 +67,8 @@ The type of email validation being performed:
 
 #### `validationMethod`
 
-**Type:** String  
-**Required:** Required
+**类型：** String  
+**必填：** 必填
 
 The method used for email validation:
 
@@ -77,89 +77,89 @@ The method used for email validation:
 
 #### `verificationCode`
 
-**Type:** String  
-**Required:** Optional
+**类型：** String  
+**必填：** 可选
 
 The OTP code generated for email verification (only present when `validationMethod` is `"verificationCode"`).
 
 #### `expiresAt`
 
-**Type:** Date  
-**Required:** Optional
+**类型：** Date  
+**必填：** 可选
 
 The expiration date and time for the validation code.
 
 #### `redirectUrl`
 
-**Type:** String  
-**Required:** Optional
+**类型：** String  
+**必填：** 可选
 
-URL to redirect to after successful validation.
+验证成功后重定向的 URL。
 
 #### `webhookUrl`
 
-**Type:** String  
-**Required:** Optional
+**类型：** String  
+**必填：** 可选
 
-Webhook URL for validation status notifications.
+用于验证状态通知的 Webhook URL。
 
 #### `identityUrl`
 
-**Type:** String  
-**Required:** Optional
+**类型：** String  
+**必填：** 可选
 
 Identity verification URL for additional verification steps.
 
 #### `requires2FA`
 
-**Type:** Boolean  
-**Required:** Optional
+**类型：** Boolean  
+**必填：** 可选
 
-Flag indicating if two-factor authentication is required.
+表示是否需要双重认证的标志。
 
 #### `ipAddress`
 
-**Type:** String  
-**Required:** Optional
+**类型：** String  
+**必填：** 可选
 
-IP address of the user performing the validation.
+执行验证的用户的 IP 地址。
 
 #### `attempts`
 
-**Type:** Number  
-**Required:** Optional
+**类型：** Number  
+**必填：** 可选
 
 Number of validation attempts made.
 
 #### `maxAttempts`
 
-**Type:** Number  
-**Required:** Optional
+**类型：** Number  
+**必填：** 可选
 
 Maximum number of validation attempts allowed.
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**类型：** Date  
+**必填：** 必填
 
 Timestamp when the email validation was created.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**类型：** Date  
+**必填：** 必填
 
 Timestamp when the email validation was last updated.
 
 #### `validatedAt`
 
-**Type:** Date  
-**Required:** Optional
+**类型：** Date  
+**必填：** 可选
 
 Timestamp when the email validation was completed successfully.
 
-### Example Object
+### 对象示例
 
 ```json
 {

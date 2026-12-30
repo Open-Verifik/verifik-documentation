@@ -172,7 +172,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 필수 값 누락 | Omit `country` | country 또는 신원이 없으면 409 `{ validationError }`. |
 | 알 수 없는 값 | `country: "US"`, `documentNumber: "1"` | 국가 코드가 지원되지 않으면 409. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>

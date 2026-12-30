@@ -31,13 +31,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "请求体格式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "响应格式"
 		},
 		{
 			"name": "Authorization",
@@ -149,14 +149,14 @@ Verify legal entity status, 9-digit SIREN codes, 14-digit SIRET identifiers, Eur
 
 ## Sandbox Probes
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+在沙盒模式下使用以下测试参数，可模拟每种响应场景，且不消耗生产额度：
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+| Scenario | 需传入的参数 | 预期的 HTTP 状态与结果 |
 | :--- | :--- | :--- |
 | **Active French Corporation (by SIREN)** | `documentNumber: "775670417"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `siret: "77567041700051"`, `vatNumber: "FR81775670417"`, officers & financials |
 | **Active French Corporation (by Name)** | `companyName: "LVMH"` | `200 OK` — `businessName: "LVMH MOET HENNESSY LOUIS VUITTON"`, `status: "ACTIVE"` |
-| **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit both `documentNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **未找到** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
+| **缺少参数** | Omit both `documentNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
