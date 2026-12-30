@@ -2,87 +2,87 @@
 id: support-tickets
 title: "Tickets d'assistance"
 sidebar_label: "Tickets de support"
-description: "Manage support tickets and customer service interactions"
+description: "Gérer les tickets de support et les échanges avec le service client"
 slug: /resources/support-tickets
 ---
 
 ### Présentation
 
-Support tickets are essential for managing customer service inquiries and technical support. Verifik's Support Ticket system helps you track and resolve customer issues efficiently.
+Les tickets de support sont essentiels pour gérer les demandes du service client et l'assistance technique. Le système de tickets de Verifik vous aide à suivre et résoudre efficacement les problèmes des clients.
 
 #### Principaux composants
 
--   **Ticket Management** - Create and track support tickets
+-   **Gestion des tickets** - Créer et suivre les tickets de support
 -   **Système de fils** - Conserve l'historique des conversations
--   **Priority Levels** - Categorize tickets by urgency
--   **Status Tracking** - Monitor ticket resolution progress
--   **File Attachments** - Support document uploads
--   **Assignment System** - Assign tickets to support agents
+-   **Niveaux de priorité** - Classer les tickets par urgence
+-   **Suivi du statut** - Suivre l'avancement de la résolution
+-   **Pièces jointes** - Envoi de documents pris en charge
+-   **Système d'attribution** - Attribuer les tickets aux agents de support
 
 ### Fonctionnement des tickets d'assistance
 
-Every Support Ticket represents a single customer service interaction that tracks user issues, questions, and requests. When someone submits a support request, Verifik creates a Support Ticket to manage the entire support process from initial submission to resolution.
+Chaque ticket de support représente un échange unique avec le service client et regroupe les problèmes, questions et demandes de l'utilisateur. Lorsqu'une personne envoie une demande, Verifik crée un ticket pour gérer tout le processus, de l'envoi initial à la résolution.
 
-1. **Ticket Creation** - Customers or staff create support tickets through the API
-2. **Categorization** - Tickets are categorized by type and priority
-3. **Assignment** - Tickets can be assigned to support agents
-4. **Communication** - Messages are added as threads to the ticket
+1. **Création** - Les clients ou l'équipe créent des tickets via l'API
+2. **Classement** - Les tickets sont classés par type et priorité
+3. **Attribution** - Les tickets peuvent être attribués à des agents de support
+4. **Communication** - Les messages sont ajoutés au ticket sous forme de fils
 5. **Résolution** - Les tickets passent par différents statuts jusqu'à leur résolution
-6. **Closure** - Resolved tickets are closed with resolution notes
+6. **Clôture** - Les tickets résolus sont clos avec des notes de résolution
 
 ### Ce que suivent les tickets d'assistance
 
-Support Tickets are comprehensive tracking systems for customer service interactions:
+Les tickets de support constituent un système de suivi complet des échanges avec le service client :
 
-#### Ticket Information
+#### Informations du ticket
 
--   Title and description
--   Category and priority level
--   Current status
--   Creation and update timestamps
+-   Titre et description
+-   Catégorie et niveau de priorité
+-   Statut actuel
+-   Dates de création et de mise à jour
 -   Agent d'assistance assigné
 
 #### Processus d'assistance
 
--   Status progression (open → in_progress → resolved → closed)
+-   Évolution du statut (open → in_progress → resolved → closed)
 -   Escalade de priorité
 -   Affectation d'un agent
 -   Suivi de la résolution
 
 #### Communication
 
--   Message threads between customer and support
--   Internal notes and comments
+-   Fils de messages entre le client et le support
+-   Notes et commentaires internes
 -   Pièces jointes
--   Response timestamps
+-   Horodatage des réponses
 
 ### Endpoints de l'API
 
-#### Create a Support Ticket
+#### Créer un ticket de support
 
 **POST** `/v2/support-tickets`
 
-Creates a new support ticket with the specified details.
+Crée un ticket de support avec les informations indiquées.
 
-#### Retrieve a Support Ticket
+#### Récupérer un ticket de support
 
 **GET** `/v2/support-tickets/:id`
 
-Retrieves details of a specific support ticket.
+Récupère les détails d'un ticket de support.
 
-#### List All Support Tickets
+#### Lister tous les tickets de support
 
 **GET** `/v2/support-tickets`
 
-Lists all support tickets with optional filtering.
+Liste tous les tickets de support, avec filtres facultatifs.
 
 ### Structure de l'objet ticket d'assistance
 
-For detailed information about the Support Ticket object and its properties, see [The Support Ticket Object](/verifik-fr/resources/the-support-ticket-object).
+Pour en savoir plus sur l'objet Ticket de support et ses propriétés, consultez [L'objet Ticket de support](/verifik-fr/resources/the-support-ticket-object).
 
 ### Cas d'usage
 
--   **Customer Support** - Manage and track customer service requests
+-   **Support client** - Gérer et suivre les demandes du service client
 -   **Résolution des problèmes** - Simplifiez les processus de résolution
--   **SLA Management** - Track response times and resolution metrics
--   **Communication** - Maintain clear communication with users
+-   **Gestion du SLA** - Suivre les délais de réponse et les indicateurs de résolution
+-   **Communication** - Maintenir une communication claire avec les utilisateurs

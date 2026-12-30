@@ -2,7 +2,7 @@
 id: smartenroll-kyc-flow
 title: "SmartEnroll KYC フロー - エンドユーザーガイド"
 sidebar_label: "SmartEnroll KYC フロー - エンドユーザーガイド"
-description: "Complete step-by-step guide to the SmartEnroll KYC verification process from the end-user perspective"
+description: "エンドユーザーの視点で見る SmartEnroll KYC 検証の完全ステップガイド"
 slug: /smartenroll/smartenroll-kyc-flow
 ---
 
@@ -10,131 +10,131 @@ import { User, Mail, Phone, FileText, ScanFace, CheckCircle, AlertCircle } from 
 
 # SmartEnroll KYC フロー - エンドユーザーガイド
 
-The **SmartEnroll KYC Flow** is a comprehensive identity verification process that guides end-users through a secure onboarding experience. This flow combines multiple verification methods including email validation, phone verification, document scanning, and biometric authentication to ensure the highest level of security and compliance.
+**SmartEnroll KYC フロー**は、エンドユーザーを安全なオンボーディングへ導く包括的な本人確認プロセスです。メール確認、電話番号確認、書類スキャン、生体認証を組み合わせ、最高水準のセキュリティとコンプライアンスを実現します。
 
-:::tip Projects with the Pass design
-The screens look different there. See [SmartEnroll's new look](/verifik-ja/smartenroll/new-screens), with pictures of every step.
+:::tip Pass デザインのプロジェクト
+画面の見た目が異なります。全ステップの画像を掲載した [SmartEnroll の新しいデザイン](/verifik-ja/smartenroll/new-screens)をご覧ください。
 :::
 
 ## 概要
 
-The SmartEnroll KYC Flow is designed to be intuitive and user-friendly while maintaining strict security standards. The process typically takes a few minutes to complete and guides users through each verification step with clear instructions and visual feedback.
+SmartEnroll KYC フローは、厳格なセキュリティ基準を保ちながら、直感的で使いやすく設計されています。通常は数分で完了し、わかりやすい説明と視覚的なフィードバックで各ステップを案内します。
 
 ## フローの概要
 
-The complete KYC verification process consists of the following steps:
+KYC 検証の全体は次のステップで構成されます。
 
-1. **Account Registration** - Create an account with personal information
-2. **Email Verification** - Verify email address with OTP code
-3. **Phone Verification** - Verify phone number via SMS or WhatsApp
-4. **KYC Instructions** - Review instructions for document and biometric verification
-5. **Document Selection** - Choose the type of identity document to verify
-6. **Document Upload** - Capture and upload front and back of identity document
-7. **Document Processing** - OCR extraction and validation of document data
-8. **Biometric Verification** - Complete liveness detection and facial recognition
-9. **Completion** - Successful KYC verification confirmation
+1. **アカウント登録** - 個人情報を入力してアカウントを作成
+2. **メール確認** - OTP コードでメールアドレスを確認
+3. **電話番号確認** - SMS または WhatsApp で電話番号を確認
+4. **KYC の説明** - 書類検証と生体認証の説明を確認
+5. **書類の選択** - 検証する本人確認書類の種類を選択
+6. **書類のアップロード** - 本人確認書類の表裏を撮影してアップロード
+7. **書類の処理** - OCR 抽出と書類データの検証
+8. **生体認証** - ライブネス判定と顔認識を完了
+9. **完了** - KYC 検証成功の確認
 
 ---
 
-## Step-by-Step Guide
+## ステップごとのガイド
 
 ### ステップ 1: アカウント登録
 
 <img src="/img/smartEnroll-end-user/1-sign-up-form.png" alt="登録フォーム" />
 
-The onboarding process begins with creating an account. Users are required to provide essential information:
+オンボーディングはアカウント作成から始まります。ユーザーは必要な情報を入力します。
 
-#### Required Information
+#### 必要な情報
 
-- **Name Fields**:
-  - **First Name**: User's first name (e.g., "Sofia")
-  - **Last Name**: User's last name (e.g., "Davis")
+- **氏名の欄**:
+  - **名**: ユーザーの名（例: "Sofia"）
+  - **姓**: ユーザーの姓（例: "Davis"）
   - :::important Important
-    Users must enter their name exactly as it appears on their ID card to ensure successful verification.
+    検証を成功させるには、本人確認書類の記載どおりに氏名を入力する必要があります。
     :::
 
-- **Contact Information**:
-  - **Email Address**: A valid email address that will be used for verification (e.g., "sofia_554@verifik.co")
-  - **Phone Number**: Phone number with country code selection (e.g., +1 for United States)
-  - The phone number will be verified in a subsequent step
+- **連絡先情報**:
+  - **メールアドレス**: 確認に使用する有効なメールアドレス（例: "sofia_554@verifik.co"）
+  - **電話番号**: 国番号を選択して入力（例: 米国は +1）
+  - 電話番号は後のステップで確認します
 
-- **Optional Fields** (if enabled by the organization):
-  - **Company**: User's company name
-  - **Role**: User's job role or position (selected from dropdown)
+- **任意の欄**（組織が有効にしている場合）:
+  - **会社**: ユーザーの会社名
+  - **役割**: ユーザーの職務または役職（ドロップダウンから選択）
 
 #### 法的な同意事項
 
-Before proceeding, users must:
+続行する前に、ユーザーは次の操作が必要です。
 
-- **Accept Terms and Conditions**: Checkbox to accept the Terms and Conditions
-- **Accept Privacy Policy**: Checkbox to accept the Privacy Policy
+- **利用規約に同意**: 利用規約に同意するチェックボックス
+- **プライバシーポリシーに同意**: プライバシーポリシーに同意するチェックボックス
 
-Both agreements are accessible via clickable links, allowing users to review the full legal documents before accepting.
+どちらもリンクから確認でき、同意する前に全文を読めます。
 
 :::tip ユーザー向けのヒント
-Make sure all information is accurate and matches your official documents. Any discrepancies may cause delays in the verification process.
+すべての情報が正確で、公的書類と一致していることを確認してください。相違があると検証が遅れる場合があります。
 :::
 
-Once all required fields are completed and agreements are accepted, users can click the **Continue** button to proceed to email verification.
+必須項目の入力と同意が完了したら、**Continue** ボタンをクリックしてメール確認に進みます。
 
 ---
 
-### Step 2: Email Verification
+### ステップ 2: メール確認
 
-<img src="/img/smartEnroll-end-user/2-verify-email.png" alt="Email Verification" />
+<img src="/img/smartEnroll-end-user/2-verify-email.png" alt="メール確認" />
 
-After account registration, users must verify their email address to ensure it's valid and accessible.
+アカウント登録後、メールアドレスが有効で受信可能であることを確認します。
 
-#### Email Verification Process
+#### メール確認の流れ
 
-1. **Verification Code Sent**: A one-time password (OTP) code is automatically sent to the email address provided during registration.
+1. **認証コードの送信**: 登録時のメールアドレスに、ワンタイムパスワード（OTP）が自動送信されます。
 
-2. **Enter Verification Code**: Users are prompted to enter the 6-digit verification code received in their email inbox.
+2. **認証コードの入力**: メールで届いた 6 桁の認証コードを入力します。
 
 3. **コードの検証**: 
-   - The code is typically valid for a limited time (usually 5-10 minutes)
-   - Users can request a new code if the current one expires
-   - Multiple attempts may be allowed, but excessive failed attempts may temporarily lock the account
+   - コードには有効期限があります（通常 5～10 分）
+   - 期限が切れた場合は新しいコードを請求できます
+   - 複数回試行できますが、失敗が続くとアカウントが一時的にロックされる場合があります
 
-4. **Resend Code**: If the code hasn't arrived or has expired, users can click "Resend Code" to receive a new verification code.
+4. **コードの再送**: コードが届かない、または期限切れの場合は、「Resend Code」をクリックして新しいコードを受け取れます。
 
 :::warning 重要
-Check your spam or junk folder if you don't receive the verification email within a few minutes.
+数分経っても確認メールが届かない場合は、迷惑メールフォルダーを確認してください。
 :::
 
-Once the email is verified, users proceed to phone verification.
+メールの確認が完了すると、電話番号確認に進みます。
 
 ---
 
-### Step 3: Phone Verification
+### ステップ 3: 電話番号確認
 
-<img src="/img/smartEnroll-end-user/3-verify-phone.png" alt="Phone Verification" />
+<img src="/img/smartEnroll-end-user/3-verify-phone.png" alt="電話番号確認" />
 
-Phone verification ensures that the user has access to the phone number they provided and adds an additional layer of security.
+ユーザーが入力した電話番号を利用できることを確認し、セキュリティをさらに高めます。
 
-#### Phone Verification Methods
+#### 電話番号の確認方法
 
-The verification method depends on the organization's configuration:
+確認方法は組織の設定によって異なります。
 
-- **SMS Verification**: A verification code is sent via SMS to the provided phone number
-- **WhatsApp Verification**: A verification code is sent via WhatsApp (if enabled)
-- **Both Methods**: Users may have the option to choose between SMS or WhatsApp
+- **SMS による確認**: 入力した電話番号に SMS で認証コードが届きます
+- **WhatsApp による確認**: WhatsApp で認証コードが届きます（有効な場合）
+- **両方**: SMS と WhatsApp から選択できる場合があります
 
-#### Phone Verification Process
+#### 電話番号確認の流れ
 
-1. **Select Verification Method**: If multiple methods are available, users select their preferred option (SMS or WhatsApp).
+1. **確認方法の選択**: 複数の方法がある場合は、希望するもの（SMS または WhatsApp）を選びます。
 
-2. **Code Sent**: A verification code is sent to the selected phone number.
+2. **コードの送信**: 選択した電話番号に認証コードが送信されます。
 
-3. **Enter Verification Code**: Users enter the code received on their phone.
+3. **認証コードの入力**: 電話で受け取ったコードを入力します。
 
-4. **Resend Code**: Similar to email verification, users can request a new code if needed.
+4. **コードの再送**: メール確認と同様に、必要に応じて新しいコードを請求できます。
 
 :::tip ユーザー向けのヒント
-Ensure your phone has good network connectivity and can receive SMS or WhatsApp messages before starting this step.
+始める前に、電話の通信状態が良好で、SMS または WhatsApp のメッセージを受信できることを確認してください。
 :::
 
-After successful phone verification, users proceed to the KYC instructions screen.
+電話番号の確認が完了すると、KYC の説明画面に進みます。
 
 ---
 
@@ -142,158 +142,158 @@ After successful phone verification, users proceed to the KYC instructions scree
 
 <img src="/img/smartEnroll-end-user/4-instructions-kyc.png" alt="KYC の説明" />
 
-Before beginning the document and biometric verification process, users are presented with clear instructions on what to expect and how to prepare.
+書類検証と生体認証を始める前に、流れと準備についてわかりやすい説明が表示されます。
 
-#### What Users Need to Know
+#### ユーザーが知っておくべきこと
 
-The instructions screen typically includes:
+説明画面には通常、次の内容が含まれます。
 
-- **Required Documents**: Information about which identity documents are acceptable (e.g., Government ID, Passport, Driving License)
-- **Document Requirements**: 
-  - Documents must be valid and not expired
-  - Documents must be clear and legible
-  - Both front and back sides may be required
+- **必要な書類**: 使用できる本人確認書類（例: 政府発行 ID、パスポート、運転免許証）
+- **書類の要件**: 
+  - 有効期限内の有効な書類であること
+  - 鮮明で読み取れること
+  - 表裏の両面が必要な場合があります
 - **生体認証の要件**:
-  - Users will need to take a selfie for facial recognition
-  - Good lighting is recommended
-  - Face must be clearly visible
-- **Process Duration**: Estimated time to complete the verification
-- **Privacy Assurance**: Information about how their data is protected
+  - 顔認識のためにセルフィーを撮影します
+  - 明るい場所での撮影を推奨
+  - 顔がはっきり見えること
+- **所要時間**: 検証完了までの目安時間
+- **プライバシーの保護**: データの保護方法に関する情報
 
 #### Optional: Skip Instructions
 
 <img src="/img/smartEnroll-end-user/4.2-skip-kyc-instructions.png" alt="KYC の説明をスキップ" />
 
-Some implementations may allow users to skip the instructions if they're already familiar with the process. However, it's recommended to review the instructions for first-time users.
+手順に慣れているユーザーが説明をスキップできる場合もありますが、初めての方は確認することを推奨します。
 
 :::tip ユーザー向けのヒント
-Take a moment to read the instructions carefully. Being prepared will help you complete the verification faster and avoid common mistakes.
+説明をよくお読みください。準備しておくと、検証を早く終えられ、よくあるミスを防げます。
 :::
 
-Once users are ready, they proceed to document selection.
+準備ができたら、書類の選択に進みます。
 
 ---
 
-### Step 5: Document Selection
+### ステップ 5: 書類の選択
 
-<img src="/img/smartEnroll-end-user/5-documents-initial-selection.png" alt="Document Selection" />
+<img src="/img/smartEnroll-end-user/5-documents-initial-selection.png" alt="書類の選択" />
 
-Users must select the type of identity document they will use for verification. The available options depend on the organization's configuration and the user's country.
+検証に使用する本人確認書類の種類を選びます。選択肢は組織の設定とユーザーの国によって異なります。
 
-#### Available Document Types
+#### 利用できる書類の種類
 
-Common document types include:
+一般的な書類の種類:
 
-- **Government Identity Document**: National ID card, citizenship card, or similar government-issued identification
-- **Passport**: Valid passport from the user's country
+- **政府発行の本人確認書類**: 国民 ID カード、市民カードなど
+- **パスポート**: ユーザーの国の有効なパスポート
 - **運転免許証**: 有効な運転免許証
 
-#### Document Selection Process
+#### 書類選択の流れ
 
-1. **View Options**: Users see a list or grid of available document types with icons or images representing each option.
+1. **選択肢の表示**: 利用できる書類の種類が、アイコンや画像付きの一覧で表示されます。
 
-2. **Select Document Type**: Users tap or click on their preferred document type.
+2. **種類の選択**: 希望する書類の種類をタップまたはクリックします。
 
-3. **Confirmation**: After selection, the system confirms the chosen document type and provides specific instructions for that document.
+3. **確認**: 選択した種類が確認され、その書類に応じた説明が表示されます。
 
-<img src="/img/smartEnroll-end-user/6-document-type-option-selected.png" alt="Document Type Selected" />
+<img src="/img/smartEnroll-end-user/6-document-type-option-selected.png" alt="選択した書類の種類" />
 
 :::important 重要
-Only select a document type that you have available and that matches the documents accepted by the organization. Using an unsupported document type will result in verification failure.
+手元にあり、組織が受け付けている書類だけを選んでください。対応していない種類を使うと検証に失敗します。
 :::
 
-After selecting the document type, users proceed to document capture.
+種類を選択すると、書類の撮影に進みます。
 
 ---
 
-### Step 6: Document Upload - Front Side
+### ステップ 6: 書類のアップロード（表面）
 
-<img src="/img/smartEnroll-end-user/7-upload-scanned-document-photo.png" alt="Document Upload Options" />
+<img src="/img/smartEnroll-end-user/7-upload-scanned-document-photo.png" alt="書類のアップロード方法" />
 
-Users have two options for capturing their identity document:
+本人確認書類の提出方法は 2 つあります。
 
 #### アップロード方法
 
-1. **Camera Capture**: Use the device's camera to take a photo of the physical document in real-time
-   - Provides better quality and real-time validation
-   - Recommended for most users
-   - May include guidance overlays to help position the document correctly
+1. **カメラ撮影**: デバイスのカメラで書類の現物をその場で撮影
+   - 画質が良く、リアルタイムで検証可能
+   - ほとんどのユーザーに推奨
+   - 書類の位置合わせガイドが表示される場合あり
 
-2. **File Upload**: Upload a digital copy of the document from the device's storage
-   - Useful if the document is already digitized
-   - Must meet quality requirements (clear, readable, not edited)
+2. **ファイルのアップロード**: デバイスに保存した書類のデジタルコピーを送信
+   - 書類がすでにデジタル化されている場合に便利
+   - 品質要件を満たすこと（鮮明、判読可能、未加工）
 
-#### Document Capture Guidelines
+#### 書類撮影のガイドライン
 
-When using the camera:
+カメラを使用する場合:
 
-- **Lighting**: Ensure good lighting without glare or shadows
-- **Position**: Place the document on a flat, contrasting surface
-- **Focus**: Make sure the document is in focus and all text is readable
-- **Edges**: Capture the entire document within the frame
-- **No Obstructions**: Ensure nothing is covering any part of the document
+- **照明**: 反射や影のない明るい場所で撮影
+- **位置**: 書類とコントラストのある平らな面に置く
+- **ピント**: 書類にピントが合い、文字がすべて読めることを確認
+- **縁**: 書類全体を枠内に収める
+- **遮蔽物なし**: 書類のどの部分も隠れないようにする
 
 <img src="/img/smartEnroll-end-user/8-uploading-frontside-document.png" alt="表面のアップロード" />
 
-The system provides real-time feedback during capture:
+撮影中はリアルタイムでフィードバックが表示されます。
 
-- **Positioning Guides**: Visual guides help users align the document correctly
-- **Quality Check**: Automatic quality validation ensures the image meets requirements
-- **Retry Option**: Users can retake the photo if quality is insufficient
+- **位置ガイド**: ガイド表示が書類の位置合わせを補助
+- **品質チェック**: 画像が要件を満たすか自動で確認
+- **再撮影**: 品質が不十分な場合は撮り直し可能
 
-<img src="/img/smartEnroll-end-user/9-document-front-uploaded-preview.png" alt="Document Front Preview" />
+<img src="/img/smartEnroll-end-user/9-document-front-uploaded-preview.png" alt="書類の表面プレビュー" />
 
-After capturing the front side, users see a preview and can:
-- **Confirm**: Proceed if the image is clear and correct
-- **Retake**: Capture a new image if the current one is unsatisfactory
+表面の撮影後、プレビューが表示され、次の操作ができます。
+- **確定**: 画像が鮮明で正しければ次へ進む
+- **撮り直し**: 満足できない場合は新しく撮影
 
 ---
 
-### Step 7: Document Upload - Back Side
+### ステップ 7: 書類のアップロード（裏面）
 
-<img src="/img/smartEnroll-end-user/10-document-back-added-preview.png" alt="Document Back Preview" />
+<img src="/img/smartEnroll-end-user/10-document-back-added-preview.png" alt="書類の裏面プレビュー" />
 
-Many identity documents require both front and back sides to be verified. After successfully capturing the front side, users proceed to capture the back side.
+多くの本人確認書類では表裏両面の検証が必要です。表面の撮影が完了したら、裏面の撮影に進みます。
 
 #### 裏面の撮影手順
 
-The process is similar to front side capture:
+手順は表面の撮影とほぼ同じです。
 
-1. **Follow Same Guidelines**: Use the same lighting, positioning, and quality requirements
-2. **Capture Back Side**: Take a photo or upload the back side of the document
-3. **Preview**: Review the captured image
-4. **Confirm or Retake**: Proceed if satisfied, or retake if needed
+1. **同じガイドラインに従う**: 照明、位置、品質の要件は同じ
+2. **裏面を撮影**: 書類の裏面を撮影またはアップロード
+3. **プレビュー**: 撮影した画像を確認
+4. **確定または撮り直し**: 問題なければ次へ、必要なら撮り直す
 
 :::important 重要
-Some documents may have important information on the back side (such as additional security features or expiration dates). Make sure both sides are clearly visible and readable.
+書類によっては、裏面に追加のセキュリティ要素や有効期限などの重要な情報があります。両面がはっきり見え、読み取れることを確認してください。
 :::
 
-After both sides are captured, the system processes the documents.
+両面の撮影が完了すると、システムが書類を処理します。
 
 ---
 
-### Step 8: Document Processing - OCR Extraction
+### ステップ 8: 書類の処理（OCR 抽出）
 
 <img src="/img/smartEnroll-end-user/11-ocr-extraction-for-document.png" alt="OCR 抽出" />
 
-Once both sides of the document are uploaded, the system automatically processes the images using Optical Character Recognition (OCR) technology.
+両面がアップロードされると、光学文字認識（OCR）技術で画像が自動処理されます。
 
 #### OCR 処理
 
-The system extracts key information from the document:
+システムは書類から主要な情報を抽出します。
 
-- **Personal Information**:
+- **個人情報**:
   - 氏名
-  - Date of birth
+  - 生年月日
   - 書類番号
   - 国籍
-- **Document Details**:
-  - Document type
-  - Issue date
-  - Expiration date
+- **書類の詳細**:
+  - 書類の種類
+  - 発行日
+  - 有効期限
   - 発行機関
 - **セキュリティ機能**:
-  - Verification of security elements
+  - セキュリティ要素の検証
   - 改ざんの検出
   - 真正性のチェック
 
@@ -301,66 +301,66 @@ The system extracts key information from the document:
 
 処理中、通常は次の内容がユーザーに表示されます。
 
-- **Loading Indicator**: Progress animation showing the system is working
-- **Status Messages**: Updates on what the system is checking
+- **読み込み表示**: 処理中であることを示すアニメーション
+- **ステータスメッセージ**: 確認中の内容を表示
 - **推定時間**: 処理にかかる時間の目安
 
 :::tip ユーザー向けのヒント
-Processing usually takes 10-30 seconds. Please be patient and don't close the browser or app during this time.
+処理には通常 10～30 秒かかります。その間、ブラウザーやアプリを閉じずにお待ちください。
 :::
 
-After OCR extraction, the system validates the extracted data.
+OCR 抽出の後、システムが抽出データを検証します。
 
 ---
 
-### Step 9: Document Validation
+### ステップ 9: 書類の検証
 
-<img src="/img/smartEnroll-end-user/12-validations-for-document.png" alt="Document Validation" />
+<img src="/img/smartEnroll-end-user/12-validations-for-document.png" alt="書類の検証" />
 
-The system performs comprehensive validation checks on the document and extracted data.
+システムは、書類と抽出データに対して包括的な検証を行います。
 
 #### 検証チェック
 
-The system verifies:
+システムの確認項目:
 
-1. **Document Authenticity**:
-   - Security features verification
+1. **書類の真正性**:
+   - セキュリティ機能の検証
    - 改ざんの検出
    - 形式の検証
-   - Expiration status
+   - 有効期限の状態
 
 2. **データの整合性**:
-   - Comparison with registration information (name matching)
+   - 登録情報との比較（氏名の照合）
    - フィールド間の検証
    - 形式の検証（日付、数字など）
 
-3. **Database Screening** (if enabled):
-   - Government database verification
+3. **データベーススクリーニング**（有効な場合）:
+   - 政府データベースでの確認
    - ブラックリストの確認
-   - Criminal record checks (if configured)
+   - 犯罪歴チェック（設定されている場合）
 
 4. **品質チェック**:
    - 画像の鮮明さ
-   - Readability of extracted text
-   - Completeness of information
+   - 抽出テキストの読みやすさ
+   - 情報の完全性
 
 #### 検証結果
 
-- **Success**: If all validations pass, users proceed to biometric verification
-- **Issues Found**: If problems are detected, users may see:
-  - Specific error messages
-  - Guidance on how to fix issues
-  - Option to retry document capture
+- **成功**: すべての検証に合格すると、生体認証に進む
+- **問題あり**: 問題が検出された場合、次の内容が表示されることがあります:
+  - 具体的なエラーメッセージ
+  - 問題の解決方法の案内
+  - 書類の撮り直しオプション
 
 :::warning 重要
-If validation fails, carefully review the error message. Common issues include:
-- Document expired or not yet valid
-- Name mismatch with registration information
+検証に失敗した場合は、エラーメッセージをよく確認してください。よくある問題:
+- 書類が期限切れ、またはまだ有効でない
+- 登録情報と氏名が一致しない
 - 画像品質の低さ
-- Document not fully visible in the photo
+- 写真に書類全体が写っていない
 :::
 
-After successful document validation, users proceed to biometric verification.
+書類の検証が完了すると、生体認証に進みます。
 
 ---
 
@@ -368,75 +368,75 @@ After successful document validation, users proceed to biometric verification.
 
 <img src="/img/smartEnroll-end-user/13-biometric-instructions-for-liveness-biometric-validation.png" alt="生体認証の説明" />
 
-Before beginning biometric verification, users receive instructions on how to complete the facial recognition process successfully.
+生体認証を始める前に、顔認識を正しく完了するための説明が表示されます。
 
 #### 準備のガイドライン
 
-The instructions typically include:
+説明には通常、次の内容が含まれます。
 
 - **環境の要件**:
   - 十分な明るさ（自然光を推奨）
   - 無地の背景
-  - No face coverings (unless required for medical/religious reasons)
-  - Remove glasses if possible (or ensure no glare)
+  - 顔を覆うものを外す（医療上・宗教上の理由を除く）
+  - 可能であれば眼鏡を外す（または反射を避ける）
 
 - **位置**:
-  - Face the camera directly
-  - Keep face centered in the frame
-  - Maintain appropriate distance (not too close or far)
-  - Keep head straight, not tilted
+  - カメラを正面から見る
+  - 顔を枠の中央に保つ
+  - 適切な距離を保つ（近すぎず遠すぎず）
+  - 頭を傾けず、まっすぐ保つ
 
 - **ライブネス検出**:
-  - Users may need to perform specific actions:
+  - 特定の動作を求められる場合があります。
     - まばたきをする
     - 顔を左右に向ける
     - 笑顔を見せる
-    - Follow on-screen prompts
-  - These actions prove the user is a live person, not a photo or video
+    - 画面の指示に従う
+  - これらの動作により、写真や動画ではなく本人であることを確認します
 
-- **What to Expect**:
-  - Duration of the process
-  - Number of attempts allowed
-  - What happens if verification fails
+- **事前に知っておくこと**:
+  - 所要時間
+  - 試行できる回数
+  - 検証に失敗した場合の流れ
 
 :::tip ユーザー向けのヒント
-Find a quiet, well-lit space before starting biometric verification. Follow the on-screen instructions carefully for the best results.
+生体認証を始める前に、静かで明るい場所に移動してください。画面の指示に従うと最良の結果が得られます。
 :::
 
-After reviewing the instructions, users proceed to the actual biometric capture.
+説明を確認したら、実際の生体情報の撮影に進みます。
 
 ---
 
-### Step 11: Biometric Verification
+### ステップ 11: 生体認証
 
 <img src="/img/smartEnroll-end-user/14-biometric-validation-selfie-registration.png" alt="生体認証" />
 
-This is the final verification step where users complete facial recognition and liveness detection.
+顔認識とライブネス判定を行う最後の検証ステップです。
 
-#### Biometric Verification Process
+#### 生体認証の流れ
 
-1. **Camera Access**: The system requests permission to access the device's camera (if not already granted).
+1. **カメラへのアクセス**: カメラの使用許可を求めます（まだ許可していない場合）。
 
 2. **顔検出**: 
-   - The system detects the user's face in real-time
-   - Visual guides help position the face correctly
-   - Users see feedback on positioning and lighting
+   - システムがユーザーの顔をリアルタイムで検出
+   - ガイド表示が顔の位置合わせを補助
+   - 位置と照明についてのフィードバックを表示
 
 3. **ライブネス検出**:
    - ユーザーは指示に従って特定の動作を行います。
-     - Blink eyes when instructed
-     - Turn head in specified directions
-     - Smile or make facial expressions
-   - These actions prove the user is physically present
+     - 指示に従ってまばたきをする
+     - 指定された方向に顔を向ける
+     - 笑顔や表情を作る
+   - これらの動作により、本人がその場にいることを確認します
 
 4. **顔照合**:
-   - The system compares the captured selfie with:
-     - The photo from the identity document
-     - The registration information
-   - A similarity score is calculated (must meet the configured threshold)
+   - 撮影したセルフィーを次の情報と比較します。
+     - 本人確認書類の写真
+     - 登録情報
+   - 類似度スコアを計算（設定したしきい値を満たす必要あり）
 
 5. **リアルタイムのフィードバック**:
-   - Users see immediate feedback on:
+   - 次の点についてすぐにフィードバックが表示されます。
      - 顔の位置
      - 照明の質
      - 動作の完了状況
@@ -444,19 +444,19 @@ This is the final verification step where users complete facial recognition and 
 
 #### 試行回数の上限
 
-Users typically have 3-10 attempts (depending on configuration) to complete biometric verification successfully. If all attempts fail, users may need to:
+通常は 3～10 回（設定による）試行できます。すべて失敗した場合は、次の対応が必要になることがあります。
 - サポートに問い合わせる
-- Retry the entire process
-- Use alternative verification methods (if available)
+- 最初からやり直す
+- 別の検証方法を使う（利用可能な場合）
 
 :::warning 重要
-- Ensure good lighting and a clear view of your face
-- Follow all on-screen instructions carefully
-- Don't use photos, videos, or masks
-- Keep your face still during capture unless instructed to move
+- 明るい場所で、顔がはっきり見えるようにする
+- 画面の指示をよく確認して従う
+- 写真、動画、マスクを使用しない
+- 指示がない限り、撮影中は顔を動かさない
 :::
 
-After successful biometric verification, users see the completion screen.
+生体認証に成功すると、完了画面が表示されます。
 
 ---
 
@@ -464,185 +464,185 @@ After successful biometric verification, users see the completion screen.
 
 <img src="/img/smartEnroll-end-user/15-successful-kyc-completion.png" alt="KYC の完了" />
 
-Congratulations! Upon successful completion of all verification steps, users see a confirmation screen.
+おめでとうございます。すべての検証ステップが完了すると、確認画面が表示されます。
 
-#### Completion Screen Information
+#### 完了画面の内容
 
-The completion screen typically displays:
+完了画面には通常、次の内容が表示されます。
 
-- **Success Message**: Confirmation that KYC verification is complete
-- **Verification Status**: Summary of completed steps:
+- **成功メッセージ**: KYC 検証の完了を確認
+- **検証ステータス**: 完了したステップの概要:
   - ✓ メールアドレス確認済み
   - ✓ 電話番号確認済み
-  - ✓ Document verified
+  - ✓ ✓ 書類の検証済み
   - ✓ 生体認証確認済み
-- **Next Steps**: Information about what happens next:
+- **次のステップ**: この後の流れ:
   - アカウントの有効化
-  - Access to services
-  - Redirection to dashboard or application
-- **Reference Number**: A unique verification reference (if provided)
-- **Support Information**: Contact details for support if needed
+  - サービスの利用
+  - ダッシュボードまたはアプリへの移動
+- **参照番号**: 検証固有の参照番号（提供される場合）
+- **サポート情報**: 必要な場合の連絡先
 
 #### 完了後の流れ
 
 完了後:
 
-1. **Account Activation**: The user's account is typically activated immediately or within a short processing time
-2. **Redirection**: Users are automatically redirected to:
-   - The organization's application
-   - A welcome dashboard
-   - A custom URL configured by the organization
-3. **Notification**: Users may receive confirmation via email or SMS
-4. **Access**: Users can now access the services they signed up for
+1. **アカウントの有効化**: 通常は直ちに、または短い処理時間の後に有効化
+2. **リダイレクト**: 次のいずれかに自動で移動します:
+   - 組織のアプリケーション
+   - ウェルカムダッシュボード
+   - 組織が設定したカスタム URL
+3. **通知**: メールまたは SMS で確認が届く場合あり
+4. **アクセス**: 登録したサービスを利用できるようになる
 
 :::tip 成功
-You've successfully completed the KYC verification process! Your account should now be fully activated and ready to use.
+KYC 検証が完了しました。アカウントは有効化され、すぐに利用できる状態です。
 :::
 
 ---
 
-## Common Issues and Solutions
+## よくある問題と解決策
 
-### Email Verification Issues
+### メール確認の問題
 
-**Problem**: Not receiving verification code
-- **Solution**: Check spam/junk folder, wait a few minutes, or request a new code
+**問題**: 認証コードが届かない
+- **解決策**: 迷惑メールを確認する、数分待つ、または新しいコードを請求する
 
 **問題**: コードの有効期限切れ
-- **Solution**: Click "Resend Code" to receive a new verification code
+- **解決策**: 「Resend Code」をクリックして新しいコードを受け取る
 
-### Phone Verification Issues
+### 電話番号確認の問題
 
-**Problem**: Not receiving SMS code
-- **Solution**: Check network connectivity, ensure correct phone number, try WhatsApp option if available
+**問題**: SMS のコードが届かない
+- **解決策**: 通信状態と電話番号を確認し、可能であれば WhatsApp を試す
 
-**Problem**: Code not working
-- **Solution**: Ensure you're entering the code correctly, request a new code if needed
+**問題**: コードが使えない
+- **解決策**: 入力内容を確認し、必要に応じて新しいコードを請求する
 
-### Document Upload Issues
+### 書類アップロードの問題
 
-**Problem**: Document not recognized
-- **Solution**: Ensure document is valid, not expired, and clearly visible in the photo
+**問題**: 書類が認識されない
+- **解決策**: 書類が有効期限内で、写真にはっきり写っていることを確認する
 
 **問題**: 画像の品質が低い
-- **Solution**: Improve lighting, ensure document is flat and in focus, retake the photo
+- **解決策**: 照明を改善し、書類を平らに置いてピントを合わせ、撮り直す
 
-**Problem**: Name mismatch
-- **Solution**: Ensure the name on the document exactly matches the name entered during registration
+**問題**: 氏名の不一致
+- **解決策**: 書類の氏名が登録時の氏名と完全に一致していることを確認する
 
-### Biometric Verification Issues
+### 生体認証の問題
 
-**Problem**: Face not detected
-- **Solution**: Improve lighting, remove obstructions, ensure face is centered and clearly visible
+**問題**: 顔が検出されない
+- **解決策**: 照明を改善し、遮るものを取り除き、顔を中央にはっきり映す
 
 **問題**: ライブネス検出に失敗する
 - **解決策**: 説明をよく読み、指示どおりに動作を行い、十分な明るさを確保してください
 
 **問題**: 顔照合に失敗する
-- **Solution**: Ensure you're using the same person's document and selfie, check lighting and positioning
+- **解決策**: 書類とセルフィーが同一人物のものか確認し、照明と位置を見直す
 
 ---
 
-## Best Practices for Users
+## ユーザー向けのベストプラクティス
 
 ### 始める前に
 
-1. **Prepare Documents**: Have your valid identity document ready
-2. **Check Environment**: Ensure good lighting and a quiet space
-3. **Stable Connection**: Use a stable internet connection
-4. **Time**: Set aside 10-15 minutes to complete the process
+1. **書類を準備**: 有効な本人確認書類を用意する
+2. **環境を確認**: 明るく静かな場所を選ぶ
+3. **安定した接続**: 安定したインターネット接続を使う
+4. **時間**: 10～15 分ほど確保する
 
-### During Verification
+### 検証中
 
-1. **Follow Instructions**: Read and follow all on-screen instructions carefully
-2. **Take Your Time**: Don't rush through steps
-3. **Quality Matters**: Ensure photos are clear and documents are fully visible
-4. **Be Patient**: Processing may take a few moments
+1. **指示に従う**: 画面の説明をよく読んで従う
+2. **焦らない**: 各ステップを急がずに進める
+3. **品質が重要**: 写真が鮮明で、書類全体が写っていることを確認する
+4. **待つ**: 処理に少し時間がかかる場合あり
 
-### If You Encounter Issues
+### 問題が発生した場合
 
-1. **Read Error Messages**: Error messages provide specific guidance
-2. **Retry**: Many issues can be resolved by retrying the step
-3. **Contact Support**: If problems persist, contact the organization's support team
-4. **Check Requirements**: Ensure you meet all requirements (valid documents, correct information)
+1. **エラーメッセージを読む**: 具体的な案内が書かれている
+2. **再試行**: 多くの問題はステップのやり直しで解決する
+3. **サポートに連絡**: 解決しない場合は、組織のサポートチームに連絡する
+4. **要件を確認**: 有効な書類と正確な情報が揃っているか確認する
 
 ---
 
-## Privacy and Security
+## プライバシーとセキュリティ
 
 ### データ保護
 
-- All personal information is encrypted and securely stored
-- Documents are processed securely and not shared with unauthorized parties
-- Biometric data is processed according to strict security standards
-- Your data is protected in compliance with privacy regulations
+- すべての個人情報は暗号化され、安全に保管されます
+- 書類は安全に処理され、権限のない第三者と共有されることはありません
+- 生体データは厳格なセキュリティ基準に従って処理されます
+- お客様のデータはプライバシー規制に従って保護されます
 
-### What Information is Collected
+### 収集される情報
 
-- Registration information (name, email, phone)
-- Identity document images and extracted data
+- 登録情報（氏名、メール、電話番号）
+- 本人確認書類の画像と抽出データ
 - 生体データ（顔認識）
-- Verification status and results
+- 検証のステータスと結果
 
-### How Information is Used
+### 情報の利用目的
 
-- Identity verification and KYC compliance
-- Account security and fraud prevention
-- Service access and account management
-- Compliance with legal and regulatory requirements
+- 本人確認と KYC への準拠
+- アカウントの保護と不正防止
+- サービスの利用とアカウント管理
+- 法令・規制要件の遵守
 
 ---
 
 ## サポート
 
-If you need assistance during the KYC verification process:
+KYC 検証中にサポートが必要な場合:
 
-1. **Check This Guide**: Review the relevant section for your issue
-2. **Contact Support**: Reach out to the organization's support team
+1. **本ガイドを確認**: 該当するセクションを参照する
+2. **サポートに連絡**: 組織のサポートチームに問い合わせる
 3. **技術的な問題**: 技術的な問題はすぐにご報告ください
 
 :::tip お困りですか？
-Don't hesitate to contact support if you encounter any issues. The support team is there to help you complete the verification process successfully.
+問題があれば、遠慮なくサポートにご連絡ください。検証の完了をお手伝いします。
 :::
 
 ---
 
 ## よくある質問
 
-### How long does the KYC process take?
+### KYC にはどのくらい時間がかかりますか？
 
-The complete process typically takes 10-15 minutes, depending on how quickly you can complete each step and the processing time for document and biometric verification.
+各ステップの進み具合と、書類・生体認証の処理時間によりますが、通常は全体で 10～15 分です。
 
-### What if my document is expired?
+### 書類の有効期限が切れている場合は？
 
-Expired documents are generally not accepted. You'll need to use a valid, non-expired identity document.
+期限切れの書類は通常受け付けられません。有効期限内の本人確認書類をご用意ください。
 
-### Can I use a passport instead of a national ID?
+### 国民 ID の代わりにパスポートを使えますか？
 
-Yes, if passports are enabled as an acceptable document type by the organization. Check the document selection screen for available options.
+はい、組織がパスポートを受け付けている場合は使えます。書類選択画面で選択肢を確認してください。
 
-### What happens if I fail biometric verification?
+### 生体認証に失敗するとどうなりますか？
 
-You typically have multiple attempts (3-10 depending on configuration). If all attempts fail, contact support for assistance.
+通常は複数回（設定により 3～10 回）試行できます。すべて失敗した場合はサポートにご連絡ください。
 
-### Is my data secure?
+### データは安全ですか？
 
-Yes, all data is encrypted and processed according to strict security and privacy standards. Your information is protected and only used for verification purposes.
+はい。すべてのデータは暗号化され、厳格なセキュリティとプライバシーの基準に従って処理されます。情報は保護され、検証の目的にのみ使用されます。
 
-### Can I complete the process on mobile?
+### モバイルでも手続きできますか？
 
-Yes, the SmartEnroll KYC Flow is designed to work on both desktop and mobile devices. Mobile devices with good cameras are actually preferred for document and biometric capture.
+はい。SmartEnroll KYC フローはデスクトップとモバイルの両方に対応しています。書類や顔の撮影には、カメラ性能の良いモバイル端末がむしろ適しています。
 
 ---
 
 :::tip 途中で離脱した場合
-Partners should not send the user back through the sign-up form. Store the App Registration id and mint a continuation URL with [Resend an App Registration Link](/verifik-ja/resources/app-registrations/resend-an-app-registration-link). See [Resume an Incomplete Enrollment](/verifik-ja/smartenroll/resume).
+パートナーは、ユーザーをサインアップフォームに戻さないでください。App Registration の ID を保存し、[App Registration リンクの再送](/verifik-ja/resources/app-registrations/resend-an-app-registration-link)で継続用 URL を発行します。[未完了の登録を再開する](/verifik-ja/smartenroll/resume)をご覧ください。
 :::
 
 :::tip ヒント
-Complete the process in one session to avoid having to restart. Make sure you have all required documents and a good internet connection before beginning.
+やり直しを避けるため、1 回のセッションで完了させてください。始める前に、必要な書類と良好なインターネット接続を用意しましょう。
 :::
 
 :::warning 重要
-Never share your verification codes or allow others to complete the verification process on your behalf. This is a security risk and may result in account suspension.
+認証コードを他人に教えたり、代わりに検証を行わせたりしないでください。セキュリティ上のリスクがあり、アカウントが停止される場合があります。
 :::

@@ -2,7 +2,7 @@
 id: multi-country-setup-guide
 title: "Guide de configuration multi-pays et multi-unités"
 sidebar_label: "Guide de configuration multi-pays et multi-unités"
-description: "Step-by-step enterprise playbook for Cost Centers (CECOs), hierarchical Sub-Teams, Country Managers, isolated Document Builders, signed PDF links, Monthly CECO Statements, and MCP automation."
+description: "Guide d'entreprise étape par étape : centres de coûts (CECO), Sub-Teams hiérarchiques, responsables pays, créateurs de documents isolés, liens PDF signés, relevés CECO mensuels et automatisation MCP."
 keywords:
   - multi-country setup
   - cabify
@@ -20,13 +20,13 @@ import TabItem from '@theme/TabItem';
 
 # Configuration d'entreprise multi-pays et multi-unités
 
-This guide walks through configuring an organization with multiple countries or business units (for example Colombia, Mexico, Peru, and Chile) sharing one Verifik billing account with strict PII isolation, budget guardrails, signed report sharing, and monthly financial reconciliation by Cost Center (CECO).
+Ce guide explique comment configurer une organisation présente dans plusieurs pays ou unités (par exemple Colombie, Mexique, Pérou et Chili) partageant un même compte de facturation Verifik, avec isolation stricte des données personnelles, limites budgétaires, partage de rapports signés et rapprochement financier mensuel par centre de coûts (CECO).
 
 ---
 
-## Step 1: Create Cost Centers (CECOs) per Country or Unit
+## Étape 1 : créer des centres de coûts (CECO) par pays ou unité
 
-Create a Cost Center (`POST /v2/cost-centers`) for every accounting bucket:
+Créez un centre de coûts (`POST /v2/cost-centers`) pour chaque poste comptable :
 
 <Tabs groupId="http-js">
 <TabItem value="curl" label="cURL" default>
@@ -67,10 +67,10 @@ for (const ceco of [
 
 ---
 
-## Step 2: Build the Regional & Country Sub-Team Hierarchy
+## Étape 2 : créer la hiérarchie des Sub-Teams régionales et nationales
 
-1. Create an optional regional parent team (`LATAM Regional`) so a Regional Lead using role `team_manager` can supervise all child countries at once.
-2. Create child country teams setting `parentTeam`, `defaultCostCenter`, `allowedCostCenters`, `enforceCostCenter: true`, and `monthlyBudget`.
+1. Créez si besoin une équipe parente régionale (`LATAM Regional`) pour qu'un responsable régional avec le rôle `team_manager` supervise tous les pays à la fois.
+2. Créez les équipes nationales en définissant `parentTeam`, `defaultCostCenter`, `allowedCostCenters`, `enforceCostCenter: true` et `monthlyBudget`.
 
 ```bash
 # 1. Parent regional team

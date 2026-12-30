@@ -1,14 +1,14 @@
 ---
 id: the-support-ticket-object
-title: "The Support Ticket Object"
+title: "O objeto Chamado de suporte"
 sidebar_label: "O objeto Ticket de suporte"
-description: "The Support Ticket object represents customer support tickets and their threads"
+description: "O objeto Chamado de suporte representa os chamados de atendimento e suas conversas"
 slug: /resources/the-support-ticket-object
 ---
 
 ### Visão geral
 
-The Support Ticket object represents customer support tickets and their threads for customer support and issue tracking. This object contains all the information needed to manage and track support requests.
+O objeto Chamado de suporte representa os chamados e suas conversas para atendimento ao cliente e acompanhamento de problemas. Ele contém todas as informações necessárias para gerir e acompanhar as solicitações.
 
 ### Atributos
 
@@ -17,34 +17,34 @@ The Support Ticket object represents customer support tickets and their threads 
 **Tipo:** String  
 **Obrigatório:** Sim
 
-The title or subject of the support ticket.
+Título ou assunto do chamado de suporte.
 
 #### `description`
 
 **Tipo:** String  
 **Obrigatório:** Sim
 
-Detailed description of the issue or request.
+Descrição detalhada do problema ou da solicitação.
 
 #### `status`
 
 **Tipo:** String  
 **Obrigatório:** Sim
 
-Current status of the support ticket. Can be:
+Status atual do chamado. Pode ser:
 
-* `open` - Ticket is open and awaiting response
-* `pending` - Ticket is pending action
-* `in_progress` - Ticket is being worked on
+* `open` - O chamado está aberto e aguarda resposta
+* `pending` - O chamado aguarda uma ação
+* `in_progress` - O chamado está em atendimento
 * `resolved` - O ticket foi resolvido
-* `closed` - Ticket is closed
+* `closed` - O chamado está encerrado
 
 #### `priority`
 
 **Tipo:** String  
 **Obrigatório:** Sim
 
-Priority level of the ticket. Can be:
+Nível de prioridade do chamado. Pode ser:
 
 * `low` - Prioridade baixa
 * `medium` - Prioridade média
@@ -56,10 +56,10 @@ Priority level of the ticket. Can be:
 **Tipo:** String  
 **Obrigatório:** Sim
 
-Category of the support ticket. Can be:
+Categoria do chamado. Pode ser:
 
 * `technical` - Problemas técnicos
-* `billing` - Billing and payment issues
+* `billing` - Problemas de cobrança e pagamento
 * `account` - Problemas relacionados à conta
 * `feature_request` - Solicitações de recursos
 * `general` - Dúvidas gerais
@@ -69,117 +69,117 @@ Category of the support ticket. Can be:
 **Tipo:** string (id de referência)  
 **Obrigatório:** Sim
 
-Reference to the client who created the ticket.
+Referência ao cliente que criou o chamado.
 
 #### `assignedTo`
 
 **Tipo:** string (id de referência)  
 **Obrigatório:** Não
 
-Reference to the support agent assigned to handle the ticket.
+Referência ao agente de suporte responsável pelo chamado.
 
 #### `threads`
 
 **Tipo:** Array  
 **Obrigatório:** Não
 
-Array of message threads in the ticket:
+Array de conversas do chamado:
 
-* `author` - Author of the message
+* `author` - Autor da mensagem
 * `message` - Conteúdo da mensagem
-* `timestamp` - When the message was sent
-* `type` - Type of message (user, agent, system)
+* `timestamp` - Quando a mensagem foi enviada
+* `type` - Tipo de mensagem (user, agent, system)
 
 #### `attachments`
 
 **Tipo:** Array  
 **Obrigatório:** Não
 
-Array of file attachments:
+Array de anexos:
 
-* `filename` - Name of the file
-* `url` - URL to access the file
-* `size` - File size in bytes
-* `type` - File type/MIME type
+* `filename` - Nome do arquivo
+* `url` - URL para acessar o arquivo
+* `size` - Tamanho do arquivo em bytes
+* `type` - Tipo de arquivo / tipo MIME
 
 #### `tags`
 
 **Tipo:** Array  
 **Obrigatório:** Não
 
-Array of tags for categorizing and filtering tickets.
+Array de tags para categorizar e filtrar chamados.
 
 #### `resolution`
 
 **Tipo:** String  
 **Obrigatório:** Não
 
-Resolution details when the ticket is resolved.
+Detalhes da resolução quando o chamado é resolvido.
 
 #### `createdAt`
 
 **Tipo:** Date  
 **Obrigatório:** Sim
 
-Timestamp when the support ticket was created.
+Data e hora de criação do chamado.
 
 #### `updatedAt`
 
 **Tipo:** Date  
 **Obrigatório:** Sim
 
-Timestamp when the support ticket was last updated.
+Data e hora da última atualização do chamado.
 
 #### `resolvedAt`
 
 **Tipo:** Date  
 **Obrigatório:** Não
 
-Timestamp when the ticket was resolved.
+Data e hora em que o chamado foi resolvido.
 
 #### `slaAnchorAt`
 
 **Tipo:** Date  
 **Obrigatório:** Não
 
-The timestamp when the Service Level Agreement (ANS / SLA) clock starts. For client-initiated tickets, this defaults to `createdAt`. For staff-initiated tickets (outbound messages from Verifik or Pam AI), this remains `null` until the client sends their first reply.
+Data e hora em que o acordo de nível de serviço (ANS / SLA) começa a contar. Em chamados abertos pelo cliente, o padrão é `createdAt`. Em chamados abertos pela equipe (mensagens da Verifik ou da Pam AI), permanece `null` até a primeira resposta do cliente.
 
 #### `firstResponseDueAt`
 
 **Tipo:** Date  
 **Obrigatório:** Não
 
-The target deadline for the first staff response. Computed according to ticket priority and business hours schedule (or continuous on-call clock for Critical tickets).
+Prazo-alvo para a primeira resposta da equipe. Calculado conforme a prioridade do chamado e o horário comercial (ou contagem contínua para chamados críticos).
 
 #### `resolutionDueAt`
 
 **Tipo:** Date  
 **Obrigatório:** Não
 
-The target deadline for ticket resolution.
+Prazo-alvo para a resolução do chamado.
 
 #### `firstRespondedAt`
 
 **Tipo:** Date  
 **Obrigatório:** Não
 
-The timestamp when the first qualifying staff response was sent to the client.
+Data e hora em que a primeira resposta válida da equipe foi enviada ao cliente.
 
 #### `slaBreached`
 
 **Tipo:** Boolean  
-**Required:** No  
+**Obrigatório:** Não  
 **Padrão:** `false`
 
-Indicates whether either the first response deadline or the resolution deadline was missed.
+Indica se o prazo da primeira resposta ou o da resolução foi perdido.
 
 #### `slaContinuous`
 
 **Tipo:** Boolean  
-**Required:** No  
+**Obrigatório:** Não  
 **Padrão:** `false`
 
-Indicates whether the SLA clock runs 24/7 continuously (e.g. for Critical priority or Enterprise Premium Support contracts) rather than pausing outside business hours.
+Indica se o SLA conta continuamente 24/7 (ex.: prioridade crítica ou contratos Enterprise Premium Support) em vez de pausar fora do horário comercial.
 
 ### Objeto de exemplo
 

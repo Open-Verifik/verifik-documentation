@@ -1,21 +1,21 @@
 ---
 id: update-a-webhook
-title: "Update a Webhook"
-description: "Update an existing webhook configuration"
+title: "웹훅 업데이트"
+description: "기존 웹훅 설정을 업데이트합니다"
 hide_table_of_contents: true
 slug: /resources/update-a-webhook
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Webhook
+# 웹훅 업데이트
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Update a Webhook"
-	summary="Method for updating an existing webhook. To make the service work, the _id parameter is required, which is generated when a webhook is created correctly."
+	title="웹훅 업데이트"
+	summary="기존 웹훅을 업데이트하는 메서드입니다. 웹훅이 정상적으로 생성될 때 만들어지는 _id 매개변수가 필요합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,28 +43,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "name",
 			"type": "string",
 			"required": false,
-			"description": "The new name you want this webhook to have.",
+			"description": "웹훅의 새 이름.",
 			"example": "Updated webhook name"
 		},
 		{
 			"name": "url",
 			"type": "string",
 			"required": false,
-			"description": "You can update the url to where you want to receive the POST calls.",
+			"description": "POST 호출을 받을 URL을 변경할 수 있습니다.",
 			"example": "https://your-app.example.com/webhooks/verifik"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
-			"description": "The new description you want this webhook to have.",
+			"description": "웹훅의 새 설명.",
 			"example": "Updated description"
 		},
 		{
 			"name": "link",
 			"type": "array",
 			"required": false,
-			"description": "Array of projectFlows that you want to link this webhook to."
+			"description": "이 웹훅을 연결할 projectFlows 배열."
 		}
 	]}
 	sampleParams={{"id":"66de320d6a5c6ef0e02d4223"}}

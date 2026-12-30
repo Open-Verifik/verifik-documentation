@@ -2,7 +2,7 @@
 id: data-retention
 title: "データ保持とプライバシー"
 sidebar_label: "データ保持とプライバシー"
-description: "Configure automated storage lifecycle, PII redaction, encryption, and GDPR/Habeas Data compliance in Verifik."
+description: "Verifik で、保存期間の自動管理、個人情報のマスキング、暗号化、GDPR/Habeas Data への準拠を設定します。"
 slug: /smartenroll/data-retention
 ---
 
@@ -10,9 +10,9 @@ import { Shield, Clock, Lock, Trash2, Key, Database, RefreshCw, AlertTriangle } 
 
 # データ保持とプライバシー
 
-Verifik provides configurable data retention policies and automated purge mechanisms to help organizations comply with global privacy regulations, including **GDPR (General Data Protection Regulation)**, **Colombia Ley 1581 (Habeas Data)**, and **ISO 27001** data minimization standards.
+Verifik は、**GDPR（一般データ保護規則）**、**コロンビアの Ley 1581（Habeas Data）**、**ISO 27001** のデータ最小化基準など、世界のプライバシー規制への準拠を支援するため、設定可能なデータ保持ポリシーと自動消去の仕組みを提供します。
 
-With granular per-media retention controls, organizations can store images for the minimum necessary duration, redact Personally Identifiable Information (PII), encrypt sensitive extracted data, and execute permanent deletions via API or automated background jobs.
+メディアの種類ごとの細かな保持設定により、画像の保存を必要最小限の期間に抑え、個人情報（PII）をマスキングし、抽出した機密データを暗号化し、API または自動ジョブで完全削除を実行できます。
 
 ---
 
@@ -88,66 +88,66 @@ With granular per-media retention controls, organizations can store images for t
 
 ## 保持モード
 
-Verifik supports three operational storage modes configured at the account, project, or project flow level:
+Verifik は、アカウント、プロジェクト、プロジェクトフローの単位で設定できる 3 つの保存モードに対応しています。
 
-| モード | 動作 | Best Used For |
+| モード | 動作 | 適した用途 |
 | :--- | :--- | :--- |
-| **`store`** | Persists files in DigitalOcean Spaces for a specified duration (`retentionHours`). If `retentionHours` is not set, files are kept indefinitely until policy change or manual deletion. | Long-term auditing, KYC re-verification, regulated banking compliance. |
-| **`ephemeral`** | Retains images temporarily during the active session. Once the webhook is delivered or the session reaches a terminal state (plus the webhook hold window), objects are purged. | Short-term verification where downstream systems archive the assets. |
-| **`none`** | **Zero-storage mode**. Document scans are processed in-memory. Image files are not permanently stored in DigitalOcean Spaces. Results are returned synchronously to the caller. | 高いセキュリティ、厳格な GDPR 遵守、データを一切残さない要件。 |
+| **`store`** | 指定した期間（`retentionHours`）、DigitalOcean Spaces にファイルを保存します。`retentionHours` を設定しない場合、ポリシー変更または手動削除まで無期限に保存されます。 | 長期監査、KYC の再検証、規制対象の銀行コンプライアンス。 |
+| **`ephemeral`** | 有効なセッション中だけ画像を一時的に保持します。Webhook の配信後、またはセッションが終了状態になった後（Webhook 保留期間を加算）、オブジェクトは消去されます。 | 後段のシステムがファイルを保管する短期の検証。 |
+| **`none`** | **ゼロストレージモード**。書類スキャンはメモリ内で処理されます。画像ファイルは DigitalOcean Spaces に恒久保存されず、結果は呼び出し元に同期的に返されます。 | 高いセキュリティ、厳格な GDPR 遵守、データを一切残さない要件。 |
 
 ---
 
 ## 詳細なメディアタイプ
 
-Retention settings can be customized per media type:
+保持設定はメディアの種類ごとに変更できます。
 
-1. **`documentImages`**: Front and back document photos captured during scanning.
-2. **`faceImages`**: Facial photos and selfies captured during biometric enrollment and liveness checks. *(Note: During active enrollment sessions, temporary face images are kept until the comparison completes).*
-3. **`ocrExtraction`**: Text data extracted from the document.
-4. **`documentLiveness`**: Physical document presence photos and tilt analysis frames.
+1. **`documentImages`**: スキャン時に撮影した書類の表面と裏面の写真。
+2. **`faceImages`**: 生体登録とライブネス判定で撮影した顔写真とセルフィー。（注: 登録セッション中は、比較が完了するまで一時的な顔画像が保持されます。）
+3. **`ocrExtraction`**: 書類から抽出したテキストデータ。
+4. **`documentLiveness`**: 書類の実在を確認する写真と傾き分析のフレーム。
 
 ---
 
 ## OCR のマスキングと AES-256-GCM 暗号化
 
-To balance compliance and operational review capabilities, Verifik employs a two-tier OCR security model:
+コンプライアンスと運用上の審査を両立するため、Verifik は 2 層の OCR セキュリティモデルを採用しています。
 
-1. **Unmasked Root `documentNumber`**: The top-level document number is stored in clear text to maintain database indexing, exact user lookup, and audit reconciliation.
-2. **Masked Presentation (`OCRExtraction`)**: PII fields within the extraction (e.g. document number, names, address) are masked credit-card style (e.g., `10****2104|RS**DLXD` or `JU*N MI***L`). This enables human reviewers in Smart-Agent to identify the document without exposing full personal data.
-3. **AES-256-GCM Encryption (`encryptedOcr`)**: The complete raw OCR payload is encrypted using the client/system `RETENTION_PRIVATE_KEY` with a random 12-byte initialization vector (IV) and authentication tag.
-4. **On-Demand Decryption**: Verification steps such as `nameValidation` and government lookups (`colombia_api_identity_lookup`, `getCitizenByCountry`) decrypt the payload in-memory on demand to execute name matching.
-5. **30-Day Purge**: Raw encrypted OCR is automatically purged after 30 days (`retention.encryptedOcrPurgeAfter`), permanently destroying the raw PII while preserving the masked record for audit history.
+1. **マスキングなしのルート `documentNumber`**: 最上位の書類番号は、データベースの索引、ユーザーの完全一致検索、監査照合のため平文で保存されます。
+2. **マスキング表示（`OCRExtraction`）**: 抽出結果の個人情報（書類番号、氏名、住所など）はクレジットカードのようにマスキングされます（例: `10****2104|RS**DLXD`、`JU*N MI***L`）。Smart-Agent の審査担当者は、個人データ全体を見ることなく書類を識別できます。
+3. **AES-256-GCM 暗号化（`encryptedOcr`）**: OCR の生データ全体は、クライアントまたはシステムの `RETENTION_PRIVATE_KEY`、ランダムな 12 バイトの初期化ベクトル（IV）、認証タグを使って暗号化されます。
+4. **オンデマンド復号**: `nameValidation` などの検証ステップや政府照会（`colombia_api_identity_lookup`、`getCitizenByCountry`）は、氏名照合のために必要なときだけメモリ内でデータを復号します。
+5. **30 日後の消去**: 暗号化された OCR 生データは 30 日後に自動消去され（`retention.encryptedOcrPurgeAfter`）、生の個人情報は完全に破棄されます。マスキング済みの記録は監査履歴として残ります。
 
 ---
 
 ## Webhook 用保留の最低時間
 
-When records are configured in `ephemeral` or `none` mode, Verifik enforces a minimum **24-hour webhook hold window** (configurable up to 72 hours). 
+`ephemeral` または `none` モードの記録には、最低 **24 時間の Webhook 保留期間**が適用されます（最大 72 時間まで設定可能）。 
 
-This guarantees:
-- If a client's webhook endpoint is temporarily unreachable, retry chains (which can run up to ~23 hours) will still have access to the data until delivery succeeds.
-- Once the terminal webhook is acknowledged, the purge countdown is triggered.
+これにより、次のことが保証されます。
+- クライアントの Webhook エンドポイントに一時的に到達できない場合でも、配信が成功するまで再試行（最長約 23 時間）がデータにアクセスできます。
+- 最終の Webhook が確認されると、消去のカウントダウンが始まります。
 
 ---
 
 ## ポリシー継承の階層
 
-Policies resolve hierarchically with strict safety clamping:
+ポリシーは階層的に適用され、厳格な安全制限があります。
 
 ```
 System Defaults ➔ Client Account ➔ Project Override ➔ Project Flow Override
 ```
 
 > [!IMPORTANT]
-> **Compliance Floor:** A less restrictive policy cannot override a more restrictive parent policy. For example, if an account enforces `none` mode, a child project flow cannot loosen the mode back to `store`.
+> > **コンプライアンスの下限:** 緩いポリシーは、より厳しい上位ポリシーを上書きできません。たとえばアカウントが `none` モードを強制している場合、配下のプロジェクトフローで `store` に緩めることはできません。
 
 ---
 
-## Right to Erasure & Manual Deletion
+## 消去権と手動削除
 
 組織は API を使って即時消去を実行できます。
 
-- **Erase Images Only**: `DELETE /v2/document-validations/:id/files` removes Spaces objects while keeping the verification score and status for billing.
-- **Erase Enrollee Data (GDPR)**: `DELETE /v2/app-registrations/:id/data` permanently wipes all images, selfies, and PII fields for an enrollee.
-- **Bulk Erase**: `POST /v2/data-retention/erase` triggers an asynchronous project-wide purge before a given date.
+- **画像のみ消去**: `DELETE /v2/document-validations/:id/files` は、請求用に検証スコアとステータスを残したまま Spaces のオブジェクトを削除します。
+- **登録者データの消去（GDPR）**: `DELETE /v2/app-registrations/:id/data` は、登録者のすべての画像、セルフィー、個人情報を完全に消去します。
+- **一括消去**: `POST /v2/data-retention/erase` は、指定日より前のデータをプロジェクト全体で非同期に消去します。

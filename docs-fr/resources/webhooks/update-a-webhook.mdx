@@ -1,21 +1,21 @@
 ---
 id: update-a-webhook
-title: "Update a Webhook"
-description: "Update an existing webhook configuration"
+title: "Mettre à jour un webhook"
+description: "Mettre à jour la configuration d'un webhook existant"
 hide_table_of_contents: true
 slug: /resources/update-a-webhook
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Webhook
+# Mettre à jour un webhook
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Update a Webhook"
-	summary="Method for updating an existing webhook. To make the service work, the _id parameter is required, which is generated when a webhook is created correctly."
+	title="Mettre à jour un webhook"
+	summary="Méthode de mise à jour d'un webhook existant. Le paramètre _id, généré à la création du webhook, est requis."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,28 +43,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "name",
 			"type": "string",
 			"required": false,
-			"description": "The new name you want this webhook to have.",
+			"description": "Nouveau nom du webhook.",
 			"example": "Updated webhook name"
 		},
 		{
 			"name": "url",
 			"type": "string",
 			"required": false,
-			"description": "You can update the url to where you want to receive the POST calls.",
+			"description": "Vous pouvez modifier l'URL à laquelle vous souhaitez recevoir les appels POST.",
 			"example": "https://your-app.example.com/webhooks/verifik"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
-			"description": "The new description you want this webhook to have.",
+			"description": "Nouvelle description du webhook.",
 			"example": "Updated description"
 		},
 		{
 			"name": "link",
 			"type": "array",
 			"required": false,
-			"description": "Array of projectFlows that you want to link this webhook to."
+			"description": "Tableau des projectFlows auxquels associer ce webhook."
 		}
 	]}
 	sampleParams={{"id":"66de320d6a5c6ef0e02d4223"}}

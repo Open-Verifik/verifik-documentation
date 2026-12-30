@@ -1,21 +1,21 @@
 ---
 id: retrieve-a-webhook
-title: "Retrieve a Webhook"
-description: "Retrieve a specific webhook using its unique identifier"
+title: "웹훅 조회"
+description: "고유 식별자로 특정 웹훅을 조회합니다"
 hide_table_of_contents: true
 slug: /resources/retrieve-a-webhook
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Webhook
+# 웹훅 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Retrieve a Webhook"
-	summary="We will query by ID any webhook that is stored in our Database."
+	title="웹훅 조회"
+	summary="데이터베이스에 저장된 웹훅을 ID로 조회합니다."
 	headers={[
 		{
 			"name": "Content-Type",

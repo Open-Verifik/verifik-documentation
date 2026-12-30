@@ -1,14 +1,14 @@
 ---
 id: the-support-ticket-object
-title: "The Support Ticket Object"
+title: "サポートチケットオブジェクト"
 sidebar_label: "サポートチケットオブジェクト"
-description: "The Support Ticket object represents customer support tickets and their threads"
+description: "サポートチケットオブジェクトは、サポートチケットとそのスレッドを表します"
 slug: /resources/the-support-ticket-object
 ---
 
 ### 概要
 
-The Support Ticket object represents customer support tickets and their threads for customer support and issue tracking. This object contains all the information needed to manage and track support requests.
+サポートチケットオブジェクトは、カスタマーサポートと問題追跡のためのチケットとスレッドを表します。サポート依頼の管理と追跡に必要なすべての情報が含まれます。
 
 ### 属性
 
@@ -17,34 +17,34 @@ The Support Ticket object represents customer support tickets and their threads 
 **型:** String  
 **必須:** はい
 
-The title or subject of the support ticket.
+サポートチケットのタイトルまたは件名。
 
 #### `description`
 
 **型:** String  
 **必須:** はい
 
-Detailed description of the issue or request.
+問題または依頼の詳しい説明。
 
 #### `status`
 
 **型:** String  
 **必須:** はい
 
-Current status of the support ticket. Can be:
+サポートチケットの現在のステータス。指定可能な値:
 
-* `open` - Ticket is open and awaiting response
-* `pending` - Ticket is pending action
-* `in_progress` - Ticket is being worked on
+* `open` - 受付済みで応答待ち
+* `pending` - 対応待ち
+* `in_progress` - 対応中
 * `resolved` - チケットは解決済み
-* `closed` - Ticket is closed
+* `closed` - クローズ済み
 
 #### `priority`
 
 **型:** String  
 **必須:** はい
 
-Priority level of the ticket. Can be:
+チケットの優先度。指定可能な値:
 
 * `low` - 優先度: 低
 * `medium` - 優先度: 中
@@ -56,10 +56,10 @@ Priority level of the ticket. Can be:
 **型:** String  
 **必須:** はい
 
-Category of the support ticket. Can be:
+サポートチケットのカテゴリ。指定可能な値:
 
 * `technical` - 技術的な問題
-* `billing` - Billing and payment issues
+* `billing` - 請求と支払いの問題
 * `account` - アカウント関連の問題
 * `feature_request` - 機能リクエスト
 * `general` - 一般的なお問い合わせ
@@ -69,117 +69,117 @@ Category of the support ticket. Can be:
 **型:** string（参照 ID）  
 **必須:** はい
 
-Reference to the client who created the ticket.
+チケットを作成したクライアントへの参照。
 
 #### `assignedTo`
 
 **型:** string（参照 ID）  
 **必須:** いいえ
 
-Reference to the support agent assigned to handle the ticket.
+チケットを担当するサポート担当者への参照。
 
 #### `threads`
 
 **型:** Array  
 **必須:** いいえ
 
-Array of message threads in the ticket:
+チケット内のメッセージスレッドの配列:
 
-* `author` - Author of the message
+* `author` - メッセージの作成者
 * `message` - メッセージの内容
-* `timestamp` - When the message was sent
-* `type` - Type of message (user, agent, system)
+* `timestamp` - メッセージの送信日時
+* `type` - メッセージの種類（user、agent、system）
 
 #### `attachments`
 
 **型:** Array  
 **必須:** いいえ
 
-Array of file attachments:
+添付ファイルの配列:
 
-* `filename` - Name of the file
-* `url` - URL to access the file
-* `size` - File size in bytes
-* `type` - File type/MIME type
+* `filename` - ファイル名
+* `url` - ファイルにアクセスする URL
+* `size` - ファイルサイズ（バイト）
+* `type` - ファイル形式 / MIME タイプ
 
 #### `tags`
 
 **型:** Array  
 **必須:** いいえ
 
-Array of tags for categorizing and filtering tickets.
+チケットの分類と絞り込みに使うタグの配列。
 
 #### `resolution`
 
 **型:** String  
 **必須:** いいえ
 
-Resolution details when the ticket is resolved.
+チケット解決時の詳細。
 
 #### `createdAt`
 
 **型:** Date  
 **必須:** はい
 
-Timestamp when the support ticket was created.
+サポートチケットの作成日時。
 
 #### `updatedAt`
 
 **型:** Date  
 **必須:** はい
 
-Timestamp when the support ticket was last updated.
+サポートチケットの最終更新日時。
 
 #### `resolvedAt`
 
 **型:** Date  
 **必須:** いいえ
 
-Timestamp when the ticket was resolved.
+チケットの解決日時。
 
 #### `slaAnchorAt`
 
 **型:** Date  
 **必須:** いいえ
 
-The timestamp when the Service Level Agreement (ANS / SLA) clock starts. For client-initiated tickets, this defaults to `createdAt`. For staff-initiated tickets (outbound messages from Verifik or Pam AI), this remains `null` until the client sends their first reply.
+サービスレベル契約（ANS / SLA）の計測が始まる日時。お客様が起票したチケットではデフォルトで `createdAt` です。スタッフが起票したチケット（Verifik または Pam AI からの連絡）では、お客様が最初に返信するまで `null` のままです。
 
 #### `firstResponseDueAt`
 
 **型:** Date  
 **必須:** いいえ
 
-The target deadline for the first staff response. Computed according to ticket priority and business hours schedule (or continuous on-call clock for Critical tickets).
+スタッフの初回応答の目標期限。チケットの優先度と営業時間（重大なチケットは連続計測）に基づいて計算されます。
 
 #### `resolutionDueAt`
 
 **型:** Date  
 **必須:** いいえ
 
-The target deadline for ticket resolution.
+チケット解決の目標期限。
 
 #### `firstRespondedAt`
 
 **型:** Date  
 **必須:** いいえ
 
-The timestamp when the first qualifying staff response was sent to the client.
+対象となるスタッフの最初の応答がお客様に送信された日時。
 
 #### `slaBreached`
 
 **型:** Boolean  
-**Required:** No  
+**必須:** いいえ  
 **既定値:** `false`
 
-Indicates whether either the first response deadline or the resolution deadline was missed.
+初回応答または解決の期限を過ぎたかどうかを示します。
 
 #### `slaContinuous`
 
 **型:** Boolean  
-**Required:** No  
+**必須:** いいえ  
 **既定値:** `false`
 
-Indicates whether the SLA clock runs 24/7 continuously (e.g. for Critical priority or Enterprise Premium Support contracts) rather than pausing outside business hours.
+SLA が営業時間外に停止せず、24 時間 365 日連続で計測されるかどうかを示します（重大な優先度や Enterprise Premium Support 契約など）。
 
 ### オブジェクトの例
 

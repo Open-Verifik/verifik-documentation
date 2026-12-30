@@ -2,7 +2,7 @@
 id: smart-enroll-self-hosted
 title: "SmartEnroll: Self Hosted"
 sidebar_label: "SmartEnroll : auto-hébergé"
-description: "Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows"
+description: "Accès programmatique à SmartEnroll pour des parcours KYC et d'inscription sur mesure"
 slug: /smart-enroll-self-hosted
 ---
 
@@ -12,13 +12,13 @@ import ThemeToggle from '@site/src/components/ThemeToggle';
 
 # SmartEnroll: Self-Hosted
 
-The **SmartEnroll API** provides programmatic access to all SmartEnroll functionality, allowing you to build custom KYC and onboarding flows that integrate seamlessly with your existing systems. This solution is perfect for businesses that need more control over the user experience or want to integrate onboarding into their existing applications.
+L'**API SmartEnroll** donne un accès programmatique à toutes les fonctions de SmartEnroll et vous permet de créer des parcours KYC et d'inscription sur mesure, intégrés à vos systèmes existants. Elle convient aux entreprises qui veulent mieux maîtriser l'expérience utilisateur ou intégrer l'inscription à leurs applications.
 
 ## Présentation
 
-The SmartEnroll API enables you to create and manage KYC (Know Your Customer) projects programmatically, offering the same powerful verification capabilities as the SmartEnroll interface but with complete API control. Version 3 introduces a streamlined, step-by-step configuration process that makes it easier to build custom onboarding flows while maintaining flexibility and control.
+L'API SmartEnroll permet de créer et gérer des projets KYC (Know Your Customer) par programmation, avec les mêmes capacités de vérification que l'interface SmartEnroll et un contrôle complet par API. La version 3 introduit une configuration simplifiée, étape par étape, qui facilite la création de parcours sur mesure tout en conservant souplesse et contrôle.
 
-Whether you're onboarding individuals (personal KYC) or businesses (business KYB), the SmartEnroll API provides a structured approach to collecting user information, verifying documents, performing biometric checks, and integrating with your existing systems.
+Que vous inscriviez des particuliers (KYC) ou des entreprises (KYB), l'API SmartEnroll offre une approche structurée pour recueillir les informations, vérifier les documents, effectuer les contrôles biométriques et s'intégrer à vos systèmes.
 
 ## Fonctionnalités principales
 
@@ -91,7 +91,7 @@ Whether you're onboarding individuals (personal KYC) or businesses (business KYB
 
 ### Authentification
 
-All API requests require a valid JWT token. Include the token in the Authorization header:
+Toutes les requêtes API exigent un jeton JWT valide. Ajoutez-le dans l'en-tête Authorization :
 
 ```http
 Authorization: Bearer <your_jwt_token>
@@ -102,12 +102,12 @@ Authorization: Bearer <your_jwt_token>
 -   **Production et mode sandbox** : `https://api.verifik.co`
 
 :::tip Mode sandbox
-There is no separate staging or sandbox host. All SmartEnroll API calls target `https://api.verifik.co`—toggle **Sandbox Mode** on your account in Smart-Agent to test without spending credits. See [MAU Metering & Sandbox Mode](/verifik-fr/access/usage-mau-and-sandbox).
+Il n'existe pas d'hôte distinct de staging ou de sandbox. Tous les appels à l'API SmartEnroll visent `https://api.verifik.co` : activez le **mode Sandbox** de votre compte dans Smart-Agent pour tester sans dépenser de crédits. Voir [Mesure des MAU et mode sandbox](/verifik-fr/access/usage-mau-and-sandbox).
 :::
 
-### Quick Start Example
+### Exemple de démarrage rapide
 
-Here's a simple example of how to list all projects using the API:
+Voici un exemple simple pour lister tous les projets via l'API :
 
 <CodeExamples
 url="/v3/projects"
@@ -120,32 +120,32 @@ query={{
 
 ### Ressources de l'API
 
-The SmartEnroll API provides two main resources:
+L'API SmartEnroll propose deux ressources principales :
 
 #### Projets
 
-Manage your KYC projects with complete control over configuration, branding, and verification settings.
+Gérez vos projets KYC en contrôlant entièrement la configuration, la marque et les paramètres de vérification.
 
--   **[List Projects](/verifik-fr/resources/projects/list-all-projects)** - Retrieve all projects
--   **[Get Project](/verifik-fr/resources/projects/retrieve-a-project)** - Get project details
+-   **[Lister les projets](/verifik-fr/resources/projects/list-all-projects)** - Récupérer tous les projets
+-   **[Récupérer un projet](/verifik-fr/resources/projects/retrieve-a-project)** - Obtenir les détails d'un projet
 -   **[Créer un projet](/verifik-fr/resources/projects/projects-create)** - Créez de nouveaux projets
--   **[Update Project](/verifik-fr/resources/projects/update-a-project)** - Update project configuration
+-   **[Mettre à jour un projet](/verifik-fr/resources/projects/update-a-project)** - Modifier la configuration du projet
 -   **[Supprimer un projet](/verifik-fr/resources/projects/projects-delete)** - Supprimez des projets
 
 #### Flux de projet
 
-Configure verification flows and manage project-specific settings.
+Configurez les flux de vérification et gérez les paramètres propres au projet.
 
--   **[Update Project Flow](../resources/project-flows/project-flows-update)** - Update verification flow settings
+-   **[Mettre à jour le flux de projet](../resources/project-flows/project-flows-update)** - Modifier les paramètres du flux de vérification
 -   **[Supprimer un flux de projet](../resources/project-flows/project-flows-delete)** - Supprimez des flux de projet
 
 ---
 
-## Response Format
+## Format de réponse
 
-All API responses follow a consistent format:
+Toutes les réponses de l'API suivent le même format :
 
-### Success Response
+### Réponse de succès
 
 ```json
 {
@@ -159,7 +159,7 @@ All API responses follow a consistent format:
 }
 ```
 
-### Error Response
+### Réponse d'erreur
 
 ```json
 {
@@ -174,38 +174,38 @@ All API responses follow a consistent format:
 
 -   **Opérations sur les projets** : 100 requêtes par minute et par utilisateur
 -   **Opérations sur les flux de projet** : 50 requêtes par minute et par utilisateur
--   **Document Verification**: 20 requests per minute per user
--   **Biometric Verification**: 10 requests per minute per user
+-   **Vérification de documents** : 20 requêtes par minute et par utilisateur
+-   **Vérification biométrique** : 10 requêtes par minute et par utilisateur
 -   **Vérifications d'antécédents** : 5 requêtes par minute et par utilisateur
 
 ---
 
-## Building a KYC Project
+## Créer un projet KYC
 
-SmartEnroll Version 3 provides a structured, 6-step workflow for creating personal KYC (Know Your Customer) projects. Each step builds upon the previous one, allowing you to configure your onboarding flow progressively.
+SmartEnroll version 3 propose un processus structuré en 6 étapes pour créer des projets KYC (Know Your Customer) pour particuliers. Chaque étape s'appuie sur la précédente, ce qui permet de configurer votre parcours progressivement.
 
 ### Comprendre les publics cibles des projets
 
-Before you begin, it's important to understand the two types of projects:
+Avant de commencer, il est important de comprendre les deux types de projets :
 
--   **Personal (KYC)** - For onboarding individual users
--   **Business (KYB)** - For onboarding companies and their legal representatives _(covered in separate documentation)_
+-   **Particulier (KYC)** - Pour inscrire des personnes
+-   **Entreprise (KYB)** - Pour inscrire des sociétés et leurs représentants légaux _(traité dans une documentation distincte)_
 
-This guide focuses on **Personal KYC projects**.
+Ce guide porte sur les **projets KYC pour particuliers**.
 
 ---
 
 ## Étape 1 : configuration de base
 
-The first step establishes the foundation of your KYC project. This includes basic project information, compliance details, and data protection settings required by privacy regulations.
+La première étape pose les bases de votre projet KYC : informations générales, conformité et paramètres de protection des données exigés par la réglementation.
 
 ### Ce que vous allez configurer
 
--   **Project Name** - A descriptive name for your KYC project
--   **Allowed Countries** - Countries where users can complete onboarding. Use specific country names or `"All"` to allow every country. This allow-list is separate from document acceptance (Step 3).
--   **Contact Email** - Email address for project-related communications
--   **Privacy & Terms URLs** - Links to your privacy policy and terms of service
--   **Data Protection Information** - Details about your Data Protection Officer (required for GDPR compliance)
+-   **Nom du projet** - Un nom descriptif pour votre projet KYC
+-   **Pays autorisés** - Pays où les utilisateurs peuvent s'inscrire. Utilisez des noms de pays précis ou `"All"` pour tous les autoriser. Cette liste est distincte de l'acceptation des documents (étape 3).
+-   **E-mail de contact** - Adresse pour les communications liées au projet
+-   **URL de confidentialité et de conditions** - Liens vers votre politique de confidentialité et vos conditions d'utilisation
+-   **Informations de protection des données** - Coordonnées de votre délégué à la protection des données (exigées par le RGPD)
 
 ### Example: Create a Basic Project
 
@@ -230,26 +230,26 @@ body={{
   }}
 />
 
-:::tip Data Protection Information
-The `dataProtection` field is required for compliance with privacy regulations like GDPR. Ensure you provide accurate information about your Data Protection Officer or privacy contact.
+:::tip Informations de protection des données
+Le champ `dataProtection` est requis pour respecter les réglementations sur la vie privée comme le RGPD. Fournissez des informations exactes sur votre délégué à la protection des données ou votre contact confidentialité.
 :::
 
 ---
 
 ## Étape 2 : formulaire d'inscription
 
-Configure what information to collect from users when they begin the onboarding process. This step determines the initial data collection before document verification.
+Configurez les informations à recueillir au début de l'inscription. Cette étape définit la collecte initiale, avant la vérification des documents.
 
 ### Ce que vous allez configurer
 
--   **Full Name Collection** - Whether to collect user's full name (required)
--   **Name Format** - Collect name as one field or separate first/last name fields
--   **Email Collection** - Whether to collect and verify email addresses
--   **Email Gateway** - How to send verification emails (Mailgun or none)
--   **Phone Collection** - Whether to collect and verify phone numbers
--   **Phone Gateway** - How to send verification codes (SMS, WhatsApp, both, or none)
--   **Additional Fields** - Custom fields specific to your business needs
--   **Privacy & Terms Display** - Whether to show consent checkboxes
+-   **Nom complet** - Recueillir ou non le nom complet (requis)
+-   **Format du nom** - Un seul champ, ou prénom et nom séparés
+-   **E-mail** - Recueillir et vérifier ou non les adresses e-mail
+-   **Passerelle e-mail** - Mode d'envoi des e-mails de vérification (Mailgun ou aucun)
+-   **Téléphone** - Recueillir et vérifier ou non les numéros de téléphone
+-   **Passerelle téléphonique** - Mode d'envoi des codes (SMS, WhatsApp, les deux ou aucun)
+-   **Champs supplémentaires** - Champs personnalisés selon vos besoins
+-   **Affichage confidentialité et conditions** - Afficher ou non les cases de consentement
 
 ### Example: Configure Sign-Up Form
 
@@ -278,31 +278,31 @@ body={{
   }}
 />
 
-:::info Name Format Options
+:::info Options de format du nom
 
--   **together** - Single field for full name (e.g., "John Doe")
--   **separate** - Separate fields for first and last name
+-   **together** - Un seul champ pour le nom complet (p. ex. « John Doe »)
+-   **separate** - Champs distincts pour le prénom et le nom
 
-Choose based on your regional requirements and user experience preferences.
+Choisissez selon vos exigences régionales et l'expérience utilisateur souhaitée.
 :::
 
 ---
 
-## Step 3: Document Verification
+## Étape 3 : vérification des documents
 
-Configure how users will verify their identity documents. This step is crucial for KYC compliance and identity verification.
+Configurez la vérification des pièces d'identité. Cette étape est essentielle pour la conformité KYC et la vérification d'identité.
 
 ### Ce que vous allez configurer
 
--   **Document Step Requirement** - Whether document verification is mandatory, optional, or skipped
--   **Attempt Limit** - Maximum number of upload attempts (1-5)
--   **Document Types** - Which documents to accept per country (government ID, passport, driver's license)
--   **Verification Methods** - How documents will be validated (scanning, upload, or both)
--   **Advanced Verification** - Additional checks like information verification, screening, or criminal history
+-   **Exigence de l'étape Documents** - Vérification obligatoire, facultative ou ignorée
+-   **Limite de tentatives** - Nombre maximal d'envois (1 à 5)
+-   **Types de documents** - Documents acceptés par pays (pièce d'identité, passeport, permis de conduire)
+-   **Méthodes de vérification** - Mode de validation des documents (numérisation, envoi ou les deux)
+-   **Vérification avancée** - Contrôles supplémentaires : vérification des informations, filtrage ou antécédents judiciaires
 
-### Document Categories
+### Catégories de documents
 
-For personal KYC, you can configure these document types:
+Pour le KYC des particuliers, vous pouvez configurer ces types de documents :
 
 -   **government_id** - Cartes d'identité officielles
 -   **passport** - Passeports internationaux
@@ -360,37 +360,37 @@ body={{
   }}
 />
 
-:::warning Document Types Per Country
-Each country must have at least one active document configuration when the document step is not skipped. Configure document types based on what's commonly used in each country. `"All"` in `allowedCountries` does **not** auto-create `documentTypes` rows—add one country block at a time.
+:::warning Types de documents par pays
+Chaque pays doit avoir au moins une configuration de document active lorsque l'étape n'est pas ignorée. Configurez les types selon les usages de chaque pays. `"All"` dans `allowedCountries` ne crée **pas** automatiquement de lignes `documentTypes` : ajoutez les pays un par un.
 :::
 
 :::info Catalogue vide ou configuration incomplète
-An empty catalog message means there are no approved prompt templates for that **country + category** (including global `World` templates). For example, **United States** often has no `government_id` templates but many state driver licenses under `license`. Incomplete configuration errors mean a country row has an empty `country` value or an active category with no valid templates—pick a country on every row and leave empty categories inactive.
+Un message de catalogue vide signifie qu'il n'existe aucun modèle de prompt approuvé pour ce **pays + catégorie** (y compris les modèles globaux `World`). Par exemple, les **États-Unis** n'ont souvent pas de modèle `government_id`, mais de nombreux permis de conduire d'État sous `license`. Les erreurs de configuration incomplète signifient qu'une ligne a une valeur `country` vide ou une catégorie active sans modèle valide : choisissez un pays sur chaque ligne et laissez inactives les catégories vides.
 :::
 
-:::tip Languages and OTP emails
-Set `defaultLanguage` on the project (for example `"es"`) so new enrollees and OTP emails use that locale when `language` is omitted. When creating an app registration or email validation via API, you can still pass `language: "es"` explicitly. The hosted SmartEnroll SDK uses project default language, then sends the enrollee’s active UI language on OTP requests. Customizing Spanish copy in the email template editor only stores overrides.
+:::tip Langues et e-mails OTP
+Définissez `defaultLanguage` sur le projet (par exemple `"es"`) pour que les nouveaux inscrits et les e-mails OTP utilisent cette langue lorsque `language` est omis. Lors de la création d'une inscription d'application ou d'une validation d'e-mail via l'API, vous pouvez toujours transmettre `language: "es"`. Le SDK SmartEnroll hébergé utilise la langue par défaut du projet, puis envoie la langue active de l'interface dans les requêtes OTP. Personnaliser les textes espagnols dans l'éditeur de modèles d'e-mail n'enregistre que des remplacements.
 :::
 
 ### Exigences des étapes
 
--   **mandatory** - Users must complete document verification to proceed
--   **optional** - Users can choose to skip document verification
--   **skip** - Document verification is not included in the flow
+-   **mandatory** - Les utilisateurs doivent terminer la vérification des documents pour continuer
+-   **optional** - Les utilisateurs peuvent ignorer la vérification des documents
+-   **skip** - La vérification des documents n'est pas incluse dans le parcours
 
 ---
 
 ## Étape 4 : détection de vivacité
 
-Configure biometric verification to ensure users are physically present during onboarding. This step uses facial recognition and liveness detection to prevent fraud.
+Configurez la vérification biométrique pour garantir la présence physique de l'utilisateur pendant l'inscription. Cette étape utilise la reconnaissance faciale et la détection de vivacité pour prévenir la fraude.
 
 ### Ce que vous allez configurer
 
--   **Liveness Step Requirement** - Whether biometric verification is mandatory, optional, or skipped
--   **Attempt Limit** - Maximum number of liveness verification attempts (1-5)
--   **Liveness Score** - Minimum score to confirm the user is live (0.52 - 0.90)
--   **Comparison Score** - Minimum score to match face with document photo (`0.65`–`0.95`; default `0.85`). Printed ID portraits (worn Colombian cédulas and similar documents in other countries) often score lower against a live selfie; `0.65` is the lowest hosted floor after you accept more false-accept risk.
--   **Search Mode** - Speed vs accuracy trade-off (FAST or ACCURATE)
+-   **Exigence de l'étape Vivacité** - Vérification biométrique obligatoire, facultative ou ignorée
+-   **Limite de tentatives** - Nombre maximal de tentatives de vérification de vivacité (1 à 5)
+-   **Score de vivacité** - Score minimal pour confirmer que l'utilisateur est réel (0.52 - 0.90)
+-   **Score de comparaison** - Score minimal pour associer le visage à la photo du document (`0.65`–`0.95` ; `0.85` par défaut). Les portraits imprimés (cédulas colombiennes usées et documents similaires d'autres pays) obtiennent souvent un score plus bas face à un selfie en direct ; `0.65` est le minimum de la version hébergée, si vous acceptez un risque plus élevé de fausse acceptation.
+-   **Mode de recherche** - Compromis entre vitesse et précision (FAST ou ACCURATE)
 
 ### Example: Configure Liveness Detection
 
@@ -418,29 +418,29 @@ body={{
 
 :::tip Scores de vivacité
 
--   **minScore (0.65 recommended)** - Lower scores work with low-quality cameras but may increase false positives
--   **searchMinScore (0.80 recommended)** - Higher scores provide better face-to-document matching but require better image quality
+-   **minScore (0.65 recommandé)** - Un score plus bas convient aux caméras de faible qualité, mais peut augmenter les faux positifs
+-   **searchMinScore (0.80 recommandé)** - Un score plus élevé améliore la correspondance visage-document, mais exige une meilleure qualité d'image
 
-Start with recommended values and adjust based on your security requirements and user experience feedback.
+Commencez par les valeurs recommandées, puis ajustez selon vos exigences de sécurité et les retours des utilisateurs.
 :::
 
 ### Modes de recherche
 
--   **FAST** - Optimized for speed, suitable for most use cases
--   **ACCURATE** - Slower but more precise, recommended for high-security applications
+-   **FAST** - Optimisé pour la vitesse, adapté à la plupart des cas
+-   **ACCURATE** - Plus lent mais plus précis, recommandé pour les applications à haute sécurité
 
 ---
 
 ## Étape 5 : intégrations
 
-Connect your KYC project to external systems, configure webhooks for real-time notifications, and set up post-onboarding redirects.
+Connectez votre projet KYC à des systèmes externes, configurez des webhooks pour des notifications en temps réel et définissez les redirections après l'inscription.
 
 ### Ce que vous allez configurer
 
--   **Redirect URL** - Where to send users after completing onboarding (required)
--   **Webhook** - Endpoint to receive real-time onboarding events
--   **Blacklist Integration** - Connect to external databases to prevent enrollment
--   **API Integration** - Link to your customer database for data validation
+-   **URL de redirection** - Où envoyer les utilisateurs après l'inscription (requis)
+-   **Webhook** - Endpoint qui reçoit les événements d'inscription en temps réel
+-   **Intégration de liste noire** - Se connecter à des bases externes pour empêcher l'inscription
+-   **Intégration API** - Relier votre base clients pour valider les données
 
 ### Example: Configure Integrations
 
@@ -467,36 +467,36 @@ body={{
 />
 
 :::info Intégration des listes noires
-The blacklist feature allows you to connect an external database. Users found in this database will be prevented from completing onboarding. Set `source` to "API" or "CSV" and configure the appropriate connection details.
+La liste noire permet de connecter une base de données externe. Les utilisateurs trouvés dans cette base ne pourront pas terminer l'inscription. Définissez `source` sur "API" ou "CSV" et configurez la connexion correspondante.
 :::
 
 ### Sources d'intégration
 
 -   **NONE** - Aucune intégration externe
--   **API** - Connect to a RESTful API endpoint
--   **CSV** - Upload a CSV file (coming soon)
+-   **API** - Se connecter à un endpoint d'API RESTful
+-   **CSV** - Importer un fichier CSV (bientôt disponible)
 
 ### Stratégies d'intégration
 
--   **none** - Allow all users to enroll
--   **blacklist** - Prevent users found in external database from enrolling
+-   **none** - Autoriser tous les utilisateurs à s'inscrire
+-   **blacklist** - Empêcher l'inscription des utilisateurs trouvés dans la base externe
 
 ---
 
 ## Étape 6 : personnalisation de l'interface utilisateur
 
-Customize the visual appearance of your onboarding flow to match your brand identity. This step is optional but recommended for a seamless user experience.
+Personnalisez l'apparence de votre parcours d'inscription selon votre identité de marque. Cette étape est facultative mais recommandée pour une expérience fluide.
 
 ### Ce que vous allez configurer
 
--   **Logo** - Your company logo (displayed at the top)
+-   **Logo** - Logo de votre entreprise (affiché en haut)
 -   **Couleur d'arrière-plan** - Couleur principale de l'arrière-plan
 -   **Couleur des boutons** - Couleur du bouton principal
--   **Button Text Color** - Text color for buttons
--   **Title Color** - Color for headings and titles
--   **Text Color** - Color for body text
--   **Image** - Background or decorative image
--   **Image Background Color** - Background color for the image area
+-   **Couleur du texte des boutons** - Couleur du texte affiché sur les boutons
+-   **Couleur des titres** - Couleur des titres et intertitres
+-   **Couleur du texte** - Couleur du corps de texte
+-   **Image** - Image de fond ou décorative
+-   **Couleur de fond de l'image** - Couleur de fond de la zone d'image
 
 ### Example: Configure Branding
 
@@ -520,17 +520,17 @@ body={{
 
 :::tip Recommandations sur les couleurs
 
--   Use high contrast between text and backgrounds for accessibility
--   Test your color scheme on both desktop and mobile devices
--   Ensure button colors stand out from the background
--   Consider your brand guidelines when choosing colors
+-   Utilisez un contraste élevé entre le texte et le fond pour l'accessibilité
+-   Testez vos couleurs sur ordinateur et sur mobile
+-   Veillez à ce que les boutons ressortent sur le fond
+-   Tenez compte de votre charte graphique dans le choix des couleurs
     :::
 
 ---
 
-## Complete Project Example
+## Exemple de projet complet
 
-Here's a complete example showing how to create a fully configured KYC project in a single request:
+Voici un exemple complet de création d'un projet KYC entièrement configuré en une seule requête :
 
 <CodeExamples
 url="/projects"
@@ -624,9 +624,9 @@ body={{
 
 ## Gestion du cycle de vie des projets
 
-### Activating Your Project
+### Activer votre projet
 
-Once you've configured all steps, change the project status to make it live:
+Une fois toutes les étapes configurées, changez le statut du projet pour le mettre en ligne :
 
 <CodeExamples
 url="/projects/{id}"
@@ -640,14 +640,14 @@ body={{
   }}
 />
 
-### Project Status Values
+### Valeurs du statut du projet
 
--   **draft** - Project is being configured, not accessible to end users
--   **active** - Project is live and accepting user enrollments
--   **paused** - Project is temporarily disabled, no new enrollments accepted
+-   **draft** - Projet en cours de configuration, inaccessible aux utilisateurs finaux
+-   **active** - Projet en ligne, inscriptions acceptées
+-   **paused** - Projet temporairement désactivé, aucune nouvelle inscription acceptée
 
 :::warning Avant l'activation
-Ensure all required steps are properly configured and tested before setting status to "active". Users will not be able to complete onboarding if required steps are missing or misconfigured.
+Vérifiez que toutes les étapes requises sont configurées et testées avant de passer le statut à "active". Les utilisateurs ne pourront pas terminer l'inscription si des étapes requises manquent ou sont mal configurées.
 :::
 
 ---
@@ -656,28 +656,28 @@ Ensure all required steps are properly configured and tested before setting stat
 
 ### Configuration progressive
 
-Build your project step-by-step, matching the SmartEnroll interface workflow:
+Créez votre projet étape par étape, comme dans l'interface SmartEnroll :
 
-1. **Create** the project with basic information
+1. **Créer** le projet avec les informations de base
 2. **Configurez** les champs du formulaire d'inscription
-3. **Set up** document verification
+3. **Configurer** la vérification des documents
 4. **Activez** la détection de vivacité
-5. **Connect** integrations and webhooks
-6. **Customize** branding and appearance
-7. **Activate** the project
+5. **Connecter** les intégrations et les webhooks
+6. **Personnaliser** la marque et l'apparence
+7. **Activer** le projet
 
-This approach provides better error handling and validation at each step.
+Cette approche facilite la gestion des erreurs et la validation à chaque étape.
 
-### Single-Request Configuration
+### Configuration en une seule requête
 
-Create a complete project in one API call if you have all configuration details prepared. This is ideal for:
+Créez un projet complet en un seul appel si toute la configuration est prête. Idéal pour :
 
 -   Création automatisée de projets
 -   Déploiements à partir de modèles
--   Migration from other systems
+-   La migration depuis d'autres systèmes
 
 :::tip Bonne pratique
-Use the progressive approach when building projects manually or through a user interface. Use the single-request approach for automation and templates.
+Utilisez l'approche progressive pour créer des projets manuellement ou via une interface. Utilisez la requête unique pour l'automatisation et les modèles.
 :::
 
 ---
@@ -688,12 +688,12 @@ Pour obtenir une assistance technique et de l'aide sur la documentation de l'API
 
 -   **Documentation** : consultez notre [portail développeurs](https://docs.verifik.co)
 -   **Assistance** : contactez notre équipe d'assistance
--   **Status**: Check our [API status page](https://ai.verifik.co/smart-monitor/status-check)
+-   **Statut** : consultez notre [page d'état de l'API](https://ai.verifik.co/smart-monitor/status-check)
 
 :::tip Obtenir de l'aide
-When contacting support, include your project ID, API endpoint, and request/response details for faster assistance.
+Lorsque vous contactez le support, indiquez l'identifiant du projet, l'endpoint et les détails de la requête et de la réponse pour une aide plus rapide.
 :::
 
 :::warning Important
-Always test your integration thoroughly in the development environment before deploying to production.
+Testez toujours soigneusement votre intégration dans l'environnement de développement avant de la déployer en production.
 :::

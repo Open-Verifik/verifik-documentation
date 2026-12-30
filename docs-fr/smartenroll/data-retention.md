@@ -2,7 +2,7 @@
 id: data-retention
 title: "Conservation des données et confidentialité"
 sidebar_label: "Conservation des données et confidentialité"
-description: "Configure automated storage lifecycle, PII redaction, encryption, and GDPR/Habeas Data compliance in Verifik."
+description: "Configurez dans Verifik le cycle de vie automatisé du stockage, le masquage des données personnelles, le chiffrement et la conformité RGPD / Habeas Data."
 slug: /smartenroll/data-retention
 ---
 
@@ -10,9 +10,9 @@ import { Shield, Clock, Lock, Trash2, Key, Database, RefreshCw, AlertTriangle } 
 
 # Conservation des données et confidentialité
 
-Verifik provides configurable data retention policies and automated purge mechanisms to help organizations comply with global privacy regulations, including **GDPR (General Data Protection Regulation)**, **Colombia Ley 1581 (Habeas Data)**, and **ISO 27001** data minimization standards.
+Verifik propose des politiques de conservation configurables et des mécanismes de purge automatisés pour aider les organisations à respecter les réglementations mondiales, dont le **RGPD (Règlement général sur la protection des données)**, la **Ley 1581 de Colombie (Habeas Data)** et les normes de minimisation des données **ISO 27001**.
 
-With granular per-media retention controls, organizations can store images for the minimum necessary duration, redact Personally Identifiable Information (PII), encrypt sensitive extracted data, and execute permanent deletions via API or automated background jobs.
+Grâce à des contrôles de conservation par type de média, les organisations peuvent stocker les images le moins longtemps possible, masquer les données personnelles (PII), chiffrer les données sensibles extraites et effectuer des suppressions définitives par API ou par tâches automatisées.
 
 ---
 
@@ -88,66 +88,66 @@ With granular per-media retention controls, organizations can store images for t
 
 ## Modes de conservation
 
-Verifik supports three operational storage modes configured at the account, project, or project flow level:
+Verifik prend en charge trois modes de stockage, configurables par compte, projet ou flux de projet :
 
-| Mode | Comportement | Best Used For |
+| Mode | Comportement | Usage recommandé |
 | :--- | :--- | :--- |
-| **`store`** | Persists files in DigitalOcean Spaces for a specified duration (`retentionHours`). If `retentionHours` is not set, files are kept indefinitely until policy change or manual deletion. | Long-term auditing, KYC re-verification, regulated banking compliance. |
-| **`ephemeral`** | Retains images temporarily during the active session. Once the webhook is delivered or the session reaches a terminal state (plus the webhook hold window), objects are purged. | Short-term verification where downstream systems archive the assets. |
-| **`none`** | **Zero-storage mode**. Document scans are processed in-memory. Image files are not permanently stored in DigitalOcean Spaces. Results are returned synchronously to the caller. | Haute sécurité, conformité RGPD stricte, exigences d'absence totale de persistance. |
+| **`store`** | Conserve les fichiers dans DigitalOcean Spaces pendant une durée définie (`retentionHours`). Sans `retentionHours`, les fichiers sont conservés sans limite, jusqu'à un changement de politique ou une suppression manuelle. | Audit à long terme, nouvelle vérification KYC, conformité bancaire réglementée. |
+| **`ephemeral`** | Conserve temporairement les images pendant la session active. Une fois le webhook livré ou la session terminée (plus la fenêtre de rétention des webhooks), les objets sont purgés. | Vérification à court terme lorsque des systèmes en aval archivent les fichiers. |
+| **`none`** | **Mode sans stockage**. Les numérisations sont traitées en mémoire. Les images ne sont pas stockées de façon permanente dans DigitalOcean Spaces. Les résultats sont renvoyés de façon synchrone à l'appelant. | Haute sécurité, conformité RGPD stricte, exigences d'absence totale de persistance. |
 
 ---
 
 ## Types de médias détaillés
 
-Retention settings can be customized per media type:
+La conservation peut être réglée par type de média :
 
-1. **`documentImages`**: Front and back document photos captured during scanning.
-2. **`faceImages`**: Facial photos and selfies captured during biometric enrollment and liveness checks. *(Note: During active enrollment sessions, temporary face images are kept until the comparison completes).*
-3. **`ocrExtraction`**: Text data extracted from the document.
-4. **`documentLiveness`**: Physical document presence photos and tilt analysis frames.
+1. **`documentImages`** : photos recto et verso du document prises lors de la numérisation.
+2. **`faceImages`** : photos du visage et selfies pris lors de l'enrôlement biométrique et des contrôles de vivacité. *(Remarque : pendant une inscription active, les images temporaires du visage sont conservées jusqu'à la fin de la comparaison.)*
+3. **`ocrExtraction`** : données textuelles extraites du document.
+4. **`documentLiveness`** : photos de présence physique du document et images d'analyse d'inclinaison.
 
 ---
 
 ## Masquage OCR et chiffrement AES-256-GCM
 
-To balance compliance and operational review capabilities, Verifik employs a two-tier OCR security model:
+Pour concilier conformité et examen opérationnel, Verifik utilise un modèle de sécurité OCR à deux niveaux :
 
-1. **Unmasked Root `documentNumber`**: The top-level document number is stored in clear text to maintain database indexing, exact user lookup, and audit reconciliation.
-2. **Masked Presentation (`OCRExtraction`)**: PII fields within the extraction (e.g. document number, names, address) are masked credit-card style (e.g., `10****2104|RS**DLXD` or `JU*N MI***L`). This enables human reviewers in Smart-Agent to identify the document without exposing full personal data.
-3. **AES-256-GCM Encryption (`encryptedOcr`)**: The complete raw OCR payload is encrypted using the client/system `RETENTION_PRIVATE_KEY` with a random 12-byte initialization vector (IV) and authentication tag.
-4. **On-Demand Decryption**: Verification steps such as `nameValidation` and government lookups (`colombia_api_identity_lookup`, `getCitizenByCountry`) decrypt the payload in-memory on demand to execute name matching.
-5. **30-Day Purge**: Raw encrypted OCR is automatically purged after 30 days (`retention.encryptedOcrPurgeAfter`), permanently destroying the raw PII while preserving the masked record for audit history.
+1. **`documentNumber` racine non masqué** : le numéro de document de premier niveau est stocké en clair pour permettre l'indexation, la recherche exacte d'utilisateurs et le rapprochement d'audit.
+2. **Affichage masqué (`OCRExtraction`)** : les données personnelles de l'extraction (numéro de document, noms, adresse) sont masquées comme une carte bancaire (p. ex. `10****2104|RS**DLXD` ou `JU*N MI***L`). Les réviseurs peuvent ainsi identifier le document dans Smart-Agent sans voir toutes les données personnelles.
+3. **Chiffrement AES-256-GCM (`encryptedOcr`)** : l'OCR brut complet est chiffré avec la `RETENTION_PRIVATE_KEY` du client ou du système, un vecteur d'initialisation (IV) aléatoire de 12 octets et une balise d'authentification.
+4. **Déchiffrement à la demande** : les étapes de vérification comme `nameValidation` et les consultations officielles (`colombia_api_identity_lookup`, `getCitizenByCountry`) déchiffrent les données en mémoire, à la demande, pour comparer les noms.
+5. **Purge à 30 jours** : l'OCR brut chiffré est purgé automatiquement après 30 jours (`retention.encryptedOcrPurgeAfter`), ce qui détruit définitivement les données personnelles brutes tout en conservant l'enregistrement masqué pour l'historique d'audit.
 
 ---
 
 ## Durée minimale de rétention pour les webhooks
 
-When records are configured in `ephemeral` or `none` mode, Verifik enforces a minimum **24-hour webhook hold window** (configurable up to 72 hours). 
+En mode `ephemeral` ou `none`, Verifik applique une **fenêtre de rétention des webhooks de 24 heures** minimum (configurable jusqu'à 72 heures). 
 
-This guarantees:
-- If a client's webhook endpoint is temporarily unreachable, retry chains (which can run up to ~23 hours) will still have access to the data until delivery succeeds.
-- Once the terminal webhook is acknowledged, the purge countdown is triggered.
+Cela garantit que :
+- Si l'endpoint webhook d'un client est momentanément injoignable, les nouvelles tentatives (jusqu'à environ 23 heures) auront toujours accès aux données jusqu'à la livraison.
+- Une fois le dernier webhook confirmé, le compte à rebours de la purge démarre.
 
 ---
 
 ## Hiérarchie d'héritage des politiques
 
-Policies resolve hierarchically with strict safety clamping:
+Les politiques s'appliquent par hiérarchie, avec des limites de sécurité strictes :
 
 ```
 System Defaults ➔ Client Account ➔ Project Override ➔ Project Flow Override
 ```
 
 > [!IMPORTANT]
-> **Compliance Floor:** A less restrictive policy cannot override a more restrictive parent policy. For example, if an account enforces `none` mode, a child project flow cannot loosen the mode back to `store`.
+> > **Plancher de conformité :** une politique moins restrictive ne peut pas remplacer une politique parente plus restrictive. Par exemple, si un compte impose le mode `none`, un flux de projet enfant ne peut pas revenir au mode `store`.
 
 ---
 
-## Right to Erasure & Manual Deletion
+## Droit à l'effacement et suppression manuelle
 
 Les organisations peuvent déclencher un effacement immédiat via l'API :
 
-- **Erase Images Only**: `DELETE /v2/document-validations/:id/files` removes Spaces objects while keeping the verification score and status for billing.
-- **Erase Enrollee Data (GDPR)**: `DELETE /v2/app-registrations/:id/data` permanently wipes all images, selfies, and PII fields for an enrollee.
-- **Bulk Erase**: `POST /v2/data-retention/erase` triggers an asynchronous project-wide purge before a given date.
+- **Effacer uniquement les images** : `DELETE /v2/document-validations/:id/files` supprime les objets Spaces tout en conservant le score et le statut de vérification pour la facturation.
+- **Effacer les données d'un inscrit (RGPD)** : `DELETE /v2/app-registrations/:id/data` efface définitivement toutes les images, selfies et données personnelles d'un inscrit.
+- **Effacement groupé** : `POST /v2/data-retention/erase` lance une purge asynchrone de tout le projet avant une date donnée.

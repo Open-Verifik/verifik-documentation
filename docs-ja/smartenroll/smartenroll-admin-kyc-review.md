@@ -2,7 +2,7 @@
 id: smartenroll-admin-kyc-review
 title: "SmartEnroll 管理 - KYC の審査と管理"
 sidebar_label: "SmartEnroll 管理者 - KYC レビューと管理"
-description: "Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects"
+description: "SmartEnroll プロジェクトの登録ユーザーの KYC 検証を審査・管理するための完全ガイド"
 slug: /smartenroll/smartenroll-admin-kyc-review
 ---
 
@@ -10,11 +10,11 @@ import { Users, FileText, CheckCircle, XCircle, AlertCircle, Search, Filter, Eye
 
 # SmartEnroll 管理 - KYC の審査と管理
 
-The **SmartEnroll Admin KYC Review** interface provides administrators with comprehensive tools to review, manage, and make decisions on user KYC verifications. This powerful dashboard allows you to monitor the entire enrollment process, review verification results, and take appropriate actions based on compliance requirements.
+**SmartEnroll 管理者 KYC 審査**画面は、管理者がユーザーの KYC 検証を審査・管理・判断するための包括的なツールです。このダッシュボードで登録プロセス全体を監視し、検証結果を確認し、コンプライアンス要件に基づいて適切な対応を取れます。
 
 ## 概要
 
-The Admin KYC Review interface is designed to give administrators complete visibility and control over the SmartEnroll verification process. From viewing registered users to reviewing detailed verification results, this interface ensures that you can make informed decisions about user onboarding while maintaining compliance and security standards.
+管理者 KYC 審査画面は、SmartEnroll の検証プロセス全体の可視化と制御を提供します。登録ユーザーの確認から詳細な検証結果の審査まで、コンプライアンスとセキュリティの基準を保ちながら、根拠ある判断ができます。
 
 ## 主な機能
 
@@ -53,89 +53,89 @@ The Admin KYC Review interface is designed to give administrators complete visib
 
 ---
 
-## User List Overview
+## ユーザー一覧の概要
 
-<img src="/img/smartEnroll-admin-kyc-review/0-list-of-users-for-smart-enroll.png" alt="List of Users for Smart Enroll" />
+<img src="/img/smartEnroll-admin-kyc-review/0-list-of-users-for-smart-enroll.png" alt="Smart Enroll のユーザー一覧" />
 
-The main dashboard displays a comprehensive list of all users who have registered or attempted to register in your SmartEnroll project.
+メインダッシュボードには、SmartEnroll プロジェクトに登録した、または登録を試みたすべてのユーザーの一覧が表示されます。
 
-### List Features
+### 一覧の機能
 
-The user list provides the following information and capabilities:
+ユーザー一覧では、次の情報と機能を利用できます。
 
-- **User Information**:
-  - User name and identification
-  - Registration date and time
-  - Current verification status
+- **ユーザー情報**:
+  - ユーザー名と識別情報
+  - 登録日時
+  - 現在の検証ステータス
   - 登録の進行状況の表示
 
-- **Status Indicators**:
-  - **Pending**: User has started but not completed the enrollment process
-  - **In Progress**: User is currently going through verification steps
-  - **Approved**: User has successfully completed all verification requirements
-  - **Rejected**: User has been rejected based on verification results
-  - **Under Review**: Manual review is required or in progress
+- **ステータス表示**:
+  - **保留中**: 登録を開始したが完了していない
+  - **進行中**: 検証ステップを実施中
+  - **承認済み**: すべての検証要件を満たした
+  - **却下**: 検証結果に基づき却下された
+  - **審査中**: 手動審査が必要、または実施中
 
-- **Search and Filter**:
-  - Search by user name, email, or document number
-  - Filter by verification status
-  - Filter by registration date range
-  - Filter by project or enrollment type
+- **検索とフィルター**:
+  - ユーザー名、メール、書類番号で検索
+  - 検証ステータスで絞り込み
+  - 登録期間で絞り込み
+  - プロジェクトまたは登録タイプで絞り込み
 
 - **クイックアクション**:
   - ユーザープロファイルの詳細を表示
-  - Access verification results
+  - 検証結果の閲覧
   - 登録リンクを再送信
   - ユーザーデータをエクスポート
 
 :::tip ヒント
-Use the search and filter features to quickly find specific users or review users by status. This is especially useful when managing large numbers of enrollments.
+検索とフィルターを使うと、特定のユーザーをすばやく見つけたり、ステータス別に確認したりできます。登録数が多い場合に特に便利です。
 :::
 
 ---
 
-## User Registration Details
+## ユーザー登録の詳細
 
-### Sign-Up Form Information
+### サインアップフォームの情報
 
-<img src="/img/smartEnroll-admin-kyc-review/1.-sign-up-form.png" alt="Sign-Up Form Details" />
+<img src="/img/smartEnroll-admin-kyc-review/1.-sign-up-form.png" alt="サインアップフォームの詳細" />
 
-When viewing a user's profile, you can see all the information they provided during the initial registration process.
+ユーザーのプロフィールでは、最初の登録時に入力されたすべての情報を確認できます。
 
 #### 利用可能な登録データ
 
-- **Personal Information**:
-  - First name and last name
-  - Full name as entered
-  - Date of birth (if collected)
+- **個人情報**:
+  - 名と姓
+  - 入力された氏名
+  - 生年月日（収集している場合）
 
-- **Contact Information**:
+- **連絡先情報**:
   - メールアドレス
-  - Phone number with country code
-  - Verification status for email and phone
+  - 国番号付きの電話番号
+  - メールと電話番号の確認ステータス
 
-- **Additional Information** (if configured):
+- **追加情報**（設定されている場合）:
   - 会社名
-  - Role or position
-  - Any custom fields configured for your project
+  - 役割または役職
+  - プロジェクトに設定したカスタムフィールド
 
 - **登録のメタデータ**:
   - 登録日時
-  - IP address (if logged)
-  - Device information
-  - Referral source (if applicable)
+  - IP アドレス（記録されている場合）
+  - デバイス情報
+  - 参照元（該当する場合）
 
-#### Verification Status Indicators
+#### 検証ステータスの表示
 
-Each piece of information shows its verification status:
+各情報には検証ステータスが表示されます。
 
 - ✓ **確認済み**: 確認に成功（メール OTP、電話 OTP など）
-- ⏳ **Pending**: Verification in progress or not yet completed
-- ✗ **Failed**: Verification failed or expired
-- ⚠️ **Warning**: Verification completed but with issues
+- ⏳ ⏳ **保留中**: 検証が進行中、または未完了
+- ✗ ✗ **失敗**: 検証に失敗、または期限切れ
+- ⚠️ ⚠️ **警告**: 検証は完了したが問題あり
 
 :::important 重要
-All registration information is displayed exactly as the user entered it. Compare this with the document information to identify any discrepancies that may require attention.
+登録情報は、ユーザーが入力したとおりに表示されます。書類の情報と比較し、対応が必要な相違がないか確認してください。
 :::
 
 ---
@@ -144,80 +144,80 @@ All registration information is displayed exactly as the user entered it. Compar
 
 <img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="登録リンクの再送信" />
 
-Administrators can resend enrollment links to users who may not have completed the process or need to restart their verification.
+管理者は、手続きを完了していないユーザーや検証をやり直す必要があるユーザーに、登録リンクを再送できます。
 
-### When to Resend Enrollment Links
+### 登録リンクを再送する場面
 
-Common scenarios for resending enrollment links:
+登録リンクを再送する一般的な場面:
 
-- **Incomplete Enrollment**: User started but didn't finish the process
-- **Expired Link**: The original enrollment link has expired
-- **User Request**: User contacted support requesting a new link
+- **登録未完了**: 開始したが完了していない
+- **リンクの期限切れ**: 元の登録リンクの期限が切れた
+- **ユーザーからの依頼**: サポートに新しいリンクの依頼があった
 - **技術的な問題**: 登録中にユーザーに技術的な問題が発生
-- **Re-enrollment**: User needs to complete the process again after rejection
+- **再登録**: 却下後にもう一度手続きが必要
 
 ### 再送信の手順
 
-1. **Select User**: Navigate to the user's profile from the user list
-2. **Access Resend Option**: Click on "Resend Enrollment Link" or similar action button
-3. **Confirm Action**: Confirm that you want to send a new enrollment link
-4. **Link Sent**: The system sends a new enrollment link to the user's registered email address
+1. **ユーザーを選択**: 一覧からプロフィールを開く
+2. **再送オプションを開く**: 「Resend Enrollment Link」などのボタンをクリック
+3. **操作を確認**: 新しい登録リンクの送信を確認
+4. **リンク送信**: 登録済みのメールアドレスに新しい登録リンクが送信される
 
 ### リンクの設定
 
-- **Expiration**: New links typically have the same expiration settings as configured for your project
-- **One-Time Use**: Links are typically single-use to maintain security
-- **Notification**: Users receive an email notification with the new link
+- **有効期限**: 新しいリンクには通常、プロジェクトの有効期限設定が適用される
+- **1 回限り**: セキュリティのため、リンクは通常 1 回のみ使用可能
+- **通知**: 新しいリンクがユーザーにメールで届く
 
 :::warning セキュリティに関する注意
-Only resend enrollment links when necessary and verify the user's identity before sending. Unauthorized link resends could pose security risks.
+登録リンクの再送は必要な場合に限り、送信前にユーザーの本人確認を行ってください。無断の再送はセキュリティリスクになります。
 :::
 
 ---
 
-## Document Scanning Review
+## 書類スキャンの審査
 
-<img src="/img/smartEnroll-admin-kyc-review/3-document-scanning.png" alt="Document Scanning Review" />
+<img src="/img/smartEnroll-admin-kyc-review/3-document-scanning.png" alt="書類スキャンの審査" />
 
-The document scanning section provides administrators with a detailed view of all documents uploaded by the user during the KYC process.
+書類スキャンのセクションでは、KYC プロセス中にユーザーがアップロードしたすべての書類を詳しく確認できます。
 
-### Document Information Available
+### 確認できる書類情報
 
-- **Document Type**: 
+- **書類の種類**: 
   - 政府発行の身分証
   - パスポート
   - 運転免許証
-  - Other accepted document types
+  - その他の受付可能な書類
 
-- **Document Images**:
-  - Front side of the document (high-resolution view)
-  - Back side of the document (if required)
-  - Quality indicators and validation status
+- **書類の画像**:
+  - 書類の表面（高解像度表示）
+  - 書類の裏面（必要な場合）
+  - 品質指標と検証ステータス
 
 - **アップロードのメタデータ**:
   - アップロード日時
-  - Capture method (camera or file upload)
+  - 取得方法（カメラまたはファイルのアップロード）
   - 画像品質スコア
-  - File size and format
+  - ファイルのサイズと形式
 
-### Document Validation Status
+### 書類の検証ステータス
 
-Each document shows its validation status:
+各書類には検証ステータスが表示されます。
 
-- **✓ Valid**: Document passed all validation checks
-- **⚠️ Warning**: Document has minor issues but may still be acceptable
-- **✗ Invalid**: Document failed validation (expired, tampered, etc.)
-- **⏳ Processing**: Document is still being processed
+- **✓ 有効**: すべての検証に合格
+- **⚠️ 警告**: 軽微な問題はあるが、受け付け可能な場合あり
+- **✗ 無効**: 検証に不合格（期限切れ、改ざんなど）
+- **⏳ 処理中**: 書類を処理しています
 
-### Document Quality Indicators
+### 書類の品質指標
 
-- **Clarity Score**: How clear and readable the document is
-- **Completeness**: Whether all required parts are visible
-- **Authenticity**: Results of tampering detection
-- **Expiration Status**: Whether the document is currently valid
+- **鮮明度スコア**: 書類の鮮明さと読みやすさ
+- **完全性**: 必要な部分がすべて写っているか
+- **真正性**: 改ざん検知の結果
+- **有効期限の状態**: 書類が現在有効かどうか
 
 :::tip 審査のヒント
-Always review both front and back sides of documents when available. Some security features or important information may be on the back.
+可能な場合は必ず表裏の両面を確認してください。裏面にセキュリティ要素や重要な情報があることがあります。
 :::
 
 ---
@@ -226,106 +226,106 @@ Always review both front and back sides of documents when available. Some securi
 
 <img src="/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png" alt="OCR 抽出結果" />
 
-The OCR (Optical Character Recognition) extraction section displays all data automatically extracted from the user's identity document.
+OCR（光学文字認識）抽出のセクションには、本人確認書類から自動抽出されたすべてのデータが表示されます。
 
-### Extracted Information
+### 抽出された情報
 
-The system extracts and displays the following information from documents:
+システムは書類から次の情報を抽出して表示します。
 
-- **Personal Information**:
-  - Full name (as it appears on the document)
-  - Date of birth
-  - Place of birth
+- **個人情報**:
+  - 氏名（書類の記載どおり）
+  - 生年月日
+  - 出生地
   - 国籍
   - 性別
 
-- **Document Details**:
+- **書類の詳細**:
   - 書類番号
-  - Document type
-  - Issue date
-  - Expiration date
+  - 書類の種類
+  - 発行日
+  - 有効期限
   - 発行機関
   - 発行地
 
-- **Additional Information** (document-dependent):
+- **追加情報**（書類による）:
   - 住所
-  - Blood type
+  - 血液型
   - 身長
-  - Other document-specific fields
+  - その他の書類固有の項目
 
 ### OCR 品質の指標
 
-- **Confidence Score**: How confident the system is in the extracted data (percentage)
-- **Field-Level Confidence**: Individual confidence scores for each extracted field
-- **Extraction Status**: Whether extraction was successful for all required fields
+- **信頼度スコア**: 抽出データに対するシステムの確信度（パーセント）
+- **項目別の信頼度**: 抽出した項目ごとの信頼度スコア
+- **抽出ステータス**: すべての必須項目を抽出できたか
 
 ### データの比較
 
-The interface highlights:
+画面では次の項目が強調表示されます。
 
-- **Matches**: Fields that match between registration data and document data
+- **一致**: 登録データと書類データが一致する項目
 - **不一致**: 一致しないフィールド（確認が必要な場合あり）
-- **Missing Data**: Required fields that couldn't be extracted
+- **欠落データ**: 抽出できなかった必須項目
 
 :::important 重要
-Review OCR extraction results carefully. While the system is highly accurate, manual verification may be needed for critical fields, especially when confidence scores are lower.
+OCR の抽出結果は慎重に確認してください。精度は高いものの、重要な項目、特に信頼度スコアが低い場合は手動での確認が必要なことがあります。
 :::
 
 ---
 
 ## 登録のスコアと比較
 
-<img src="/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png" alt="Enrollment Scores and Comparisons" />
+<img src="/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png" alt="登録のスコアと比較" />
 
-This section provides comprehensive scoring and comparison results from the biometric verification process.
+このセクションでは、生体認証プロセスのスコアと比較結果をまとめて確認できます。
 
 ### 生体認証スコア
 
 - **ライブネススコア**: 
-  - Indicates how confident the system is that the user is a live person
-  - Typically displayed as a percentage (e.g., 85%)
+  - ユーザーが実在の人物であるとシステムが判断した確信度
+  - 通常はパーセントで表示（例: 85%）
   - スコアが高いほどライブネスの確度が高い
 
 - **顔比較スコア**:
-  - Similarity score between the selfie and the document photo
-  - Typically displayed as a percentage (e.g., 92%)
-  - Indicates how well the faces match
-  - Thresholds are configurable per project
+  - セルフィーと書類の写真の類似度スコア
+  - 通常はパーセントで表示（例: 92%）
+  - 顔がどの程度一致しているかを示す
+  - しきい値はプロジェクトごとに設定可能
 
 ### スコアの内訳
 
-The interface may show:
+画面には次の項目が表示される場合があります。
 
-- **Overall Score**: Combined or weighted score from all verification steps
-- **Step-by-Step Scores**: Individual scores for each verification component
+- **総合スコア**: 全検証ステップの合計または加重スコア
+- **ステップ別スコア**: 検証要素ごとの個別スコア
 - **しきい値との比較**: スコアが設定されたしきい値を満たすかどうか
-- **Risk Level**: Overall risk assessment based on scores
+- **リスクレベル**: スコアに基づく総合リスク評価
 
 ### 比較結果
 
-- **Name Matching**: 
-  - Comparison between registration name and document name
-  - Highlights exact matches and variations
-  - May account for common name variations
+- **氏名の照合**: 
+  - 登録氏名と書類の氏名の比較
+  - 完全一致と表記の違いを強調表示
+  - 一般的な表記の違いを考慮する場合あり
 
 - **顔照合**:
   - 視覚的な比較の指標
-  - Side-by-side view of document photo and selfie
+  - 書類の写真とセルフィーを並べて表示
   - 照合の信頼度（%）
 
 - **データの整合性**:
   - フィールド間の検証結果
-  - Consistency checks across all provided information
+  - 提供されたすべての情報の整合性チェック
 
 ### スコアの見方
 
-- **High Scores (85%+)**: Strong match against the hosted default threshold (`0.85`), typically auto-approved
-- **Medium Scores (70-84%)**: May require manual review; common for printed-document faces vs live selfies even when the person is the same
-- **Near API minimum (~67%)**: Allowed on direct face-recognition APIs (`0.67`–`0.95`); only appropriate if the project threshold was lowered after testing false-accept risk
-- **Low Scores (well below your project threshold)**: Likely rejection or requires investigation
+- **高スコア（85% 以上）**: ホスト版のデフォルトしきい値（`0.85`）に対して強い一致で、通常は自動承認
+- **中程度のスコア（70～84%）**: 手動審査が必要な場合あり。同一人物でも、印刷された書類の顔とライブのセルフィーではよく見られる
+- **API の最低値付近（約 67%）**: 直接呼び出す顔認識 API で許容（`0.67`～`0.95`）。誤受入リスクをテストしたうえでプロジェクトのしきい値を下げた場合にのみ適切
+- **低スコア（プロジェクトのしきい値を大きく下回る）**: 却下の可能性が高い、または調査が必要
 
 :::warning 審査ガイドライン
-Scores below the configured threshold should be carefully reviewed. Consider the context, document quality, and other factors before making a final decision. FaceVerification history is available via app-registration populate (`compareFaceVerification`), not a public GET-by-verification-id; records expire after about 90 days in production. For the full integrator recipe, see the [SmartEnroll API Companion](/smartenroll/api-companion).
+設定したしきい値を下回るスコアは慎重に確認してください。最終判断の前に、状況、書類の品質、その他の要因を考慮します。FaceVerification の履歴は、検証 ID による公開 GET ではなく、アプリ登録の populate（`compareFaceVerification`）で取得できます。記録は本番環境で約 90 日後に失効します。統合の詳しい手順は [SmartEnroll API コンパニオン](/verifik-ja/smartenroll/api-companion)をご覧ください。
 :::
 
 ---
@@ -334,160 +334,160 @@ Scores below the configured threshold should be carefully reviewed. Consider the
 
 <img src="/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png" alt="犯罪歴の確認" />
 
-If your SmartEnroll project is configured with database screening, this section displays the results of criminal record and background checks.
+SmartEnroll プロジェクトでデータベーススクリーニングを設定している場合、犯罪歴とバックグラウンドチェックの結果が表示されます。
 
 ### 身元調査の結果
 
-- **Criminal Record Status**:
+- **犯罪歴のステータス**:
   - 該当なしの表示
-  - Record found indicator
-  - Check status (pending, completed, failed)
+  - 記録ありの表示
+  - チェックの状態（保留中、完了、失敗）
 
 - **データベーススクリーニングの結果**:
   - 政府データベースの確認
-  - Blacklist verification
+  - ブラックリストの確認
   - 監視リストのスクリーニング
-  - Sanctions list checks
+  - 制裁リストの確認
 
-### Check Details
+### チェックの詳細
 
-For each background check performed:
+実施した各バックグラウンドチェックについて:
 
-- **Check Type**: Type of background check (criminal records, sanctions, etc.)
+- **チェックの種類**: 犯罪歴、制裁など
 - **データベースの情報源**: 照会したデータベース
-- **Result**: Pass, Fail, or No Match Found
-- **Date Performed**: When the check was executed
-- **Details**: Additional information if records were found
+- **結果**: 合格、不合格、または該当なし
+- **実施日**: チェックを実行した日時
+- **詳細**: 記録が見つかった場合の追加情報
 
 ### リスク指標
 
-- **✓ Clean**: No records found in any checked database
-- **⚠️ Warning**: Minor issues or records found that may require review
-- **✗ Alert**: Significant records found that may require rejection
+- **✓ 該当なし**: 確認したデータベースに記録なし
+- **⚠️ 警告**: 審査が必要になりうる軽微な問題または記録あり
+- **✗ アラート**: 却下が必要になりうる重大な記録あり
 
-### Compliance Information
+### コンプライアンス情報
 
 - **規制遵守**: 確認内容が規制要件を満たしているかどうか
-- **Check Coverage**: Which databases were included in the screening
-- **Update Frequency**: How current the database information is
+- **チェックの対象範囲**: スクリーニングに含まれるデータベース
+- **更新頻度**: データベース情報の新しさ
 
 :::important コンプライアンスに関する注意
-Criminal record checks and background checks must comply with local regulations. Ensure your project configuration meets all applicable legal requirements for your jurisdiction.
+犯罪歴とバックグラウンドのチェックは、現地の規制に従う必要があります。プロジェクトの設定が、該当する法域の法的要件をすべて満たしていることを確認してください。
 :::
 
 ---
 
 ## 判定結果とアクション
 
-<img src="/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png" alt="Result Verdict and Actions" />
+<img src="/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png" alt="結果の判定と対応" />
 
-The final section allows administrators to review the overall verification result and take appropriate actions.
+最後のセクションでは、検証の総合結果を確認し、適切な対応を取れます。
 
-### Verification Status
+### 検証ステータス
 
-The system displays the current verification status:
+現在の検証ステータスが表示されます。
 
-- **✓ Approved**: User has passed all verification requirements
-- **✗ Rejected**: User has been rejected based on verification results
-- **⏳ Pending**: Verification is still in progress
-- **⚠️ Under Review**: Manual review is required
+- **✓ 承認済み**: すべての検証要件に合格
+- **✗ 却下**: 検証結果に基づき却下
+- **⏳ 保留中**: 検証が進行中
+- **⚠️ 審査中**: 手動審査が必要
 
 ### 自動判定
 
-If automated decision-making is enabled:
+自動判定が有効な場合:
 
-- **Auto-Approved**: System automatically approved based on scores and checks
-- **Auto-Rejected**: System automatically rejected based on failed criteria
-- **Flagged for Review**: System flagged for manual review due to borderline scores or issues
+- **自動承認**: スコアとチェックに基づきシステムが自動承認
+- **自動却下**: 基準を満たさないためシステムが自動却下
+- **要審査**: 境界線上のスコアや問題により、手動審査の対象としてフラグ付け
 
 ### 手動での上書き
 
-Administrators can manually change the verification result:
+管理者は検証結果を手動で変更できます。
 
 #### ユーザーを承認
 
-- **When to Use**: 
-  - Scores are borderline but acceptable
-  - Document quality issues that don't affect validity
-  - False positives in background checks
+- **使用する場面**: 
+  - スコアが境界線上だが許容範囲
+  - 有効性に影響しない書類の品質問題
+  - バックグラウンドチェックの誤検知
   - その他の酌むべき事情
 
 - **手順**:
-  1. Review all verification data
-  2. Click "Approve" or "Override to Approve"
-  3. Add optional notes explaining the decision
-  4. Confirm the action
+  1. すべての検証データを確認
+  2. 「Approve」または「Override to Approve」をクリック
+  3. 判断理由のメモを追加（任意）
+  4. 操作を確定
 
 #### ユーザーを却下
 
-- **When to Use**:
-  - Failed verification requirements
-  - Document authenticity concerns
+- **使用する場面**:
+  - 検証要件を満たしていない
+  - 書類の真正性に懸念がある
   - 身元調査での問題
   - ポリシー違反
 
 - **手順**:
-  1. Review all verification data
-  2. Click "Reject" or "Override to Reject"
-  3. Select rejection reason from predefined list
-  4. Add detailed notes explaining the rejection
-  5. Confirm the action
+  1. すべての検証データを確認
+  2. 「Reject」または「Override to Reject」をクリック
+  3. 一覧から却下理由を選択
+  4. 却下理由の詳細なメモを追加
+  5. 操作を確定
 
-#### Request Additional Information
+#### 追加情報を依頼する
 
-- **When to Use**:
-  - Missing or unclear information
-  - Need for additional documentation
-  - Clarification required
+- **使用する場面**:
+  - 情報の不足または不明瞭
+  - 追加書類が必要
+  - 確認が必要
 
 - **手順**:
-  1. Click "Request Information"
-  2. Specify what information is needed
-  3. Send notification to user
-  4. User can provide additional information and resubmit
+  1. 「Request Information」をクリック
+  2. 必要な情報を指定
+  3. ユーザーに通知を送信
+  4. ユーザーは追加情報を提供して再提出できる
 
 ### 判定履歴
 
-The interface maintains a complete audit trail:
+画面には完全な監査証跡が残ります。
 
-- **All Status Changes**: History of all status changes
+- **すべてのステータス変更**: 変更の全履歴
 - **判定者**: 各判定を行った人
-- **Timestamps**: When each decision was made
-- **Notes**: Comments and notes added with each decision
-- **Reason Codes**: Categorized reasons for rejections or approvals
+- **タイムスタンプ**: 各判断の日時
+- **メモ**: 各判断に付けたコメントとメモ
+- **理由コード**: 分類された却下・承認の理由
 
 ### 通知設定
 
-- **User Notifications**: Whether users are notified of status changes
-- **Email Templates**: Customizable email templates for approvals/rejections
-- **Webhook Integration**: Automatic notifications to your systems
+- **ユーザー通知**: ステータス変更をユーザーに通知するか
+- **メールテンプレート**: 承認・却下用のカスタマイズ可能なテンプレート
+- **Webhook 連携**: 自社システムへの自動通知
 
 :::warning 重要
-Manual overrides should be used judiciously and documented thoroughly. All decisions should be based on clear policies and compliance requirements.
+手動での変更は慎重に行い、十分に記録してください。すべての判断は、明確なポリシーとコンプライアンス要件に基づく必要があります。
 :::
 
 ---
 
-## Best Practices for Admin Review
+## 管理者審査のベストプラクティス
 
 ### 審査の流れ
 
-1. **Start with Overview**: Review the user list and identify users requiring attention
-2. **Check Registration Data**: Verify all information provided during sign-up
-3. **Review Documents**: Examine document images for quality and authenticity
-4. **Verify OCR Extraction**: Ensure extracted data is accurate and complete
-5. **Analyze Scores**: Review biometric scores and comparison results
+1. **全体像から始める**: 一覧を確認し、対応が必要なユーザーを特定
+2. **登録データを確認**: サインアップ時の情報をすべて確認
+3. **書類を審査**: 画像の品質と真正性を確認
+4. **OCR の抽出を確認**: 抽出データが正確で漏れがないか確認
+5. **スコアを分析**: 生体認証スコアと比較結果を確認
 6. **身元調査の確認**: 身元調査の結果を確認
-7. **Make Decision**: Based on all information, make an informed decision
-8. **Document Actions**: Add notes explaining any manual decisions
+7. **判断する**: すべての情報に基づいて判断
+8. **対応を記録**: 手動判断の理由をメモに残す
 
-### Red Flags to Watch For
+### 注意すべき危険信号
 
-- **Document Issues**:
+- **書類の問題**:
   - 有効期限切れの書類
   - 画像品質の低さ
-  - Signs of tampering
-  - Mismatched information
+  - 改ざんの兆候
+  - 情報の不一致
 
 - **生体認証の懸念点**:
   - 低いライブネススコア
@@ -495,124 +495,124 @@ Manual overrides should be used judiciously and documented thoroughly. All decis
   - 複数回の失敗
 
 - **データの不整合**:
-  - Name mismatches
-  - Date discrepancies
+  - 氏名の不一致
+  - 日付の相違
   - 住所の不整合
 
 - **身元調査のアラート**:
   - 犯罪歴
-  - Sanctions list matches
+  - 制裁リストとの一致
   - ブラックリストとの一致
 
 ### コンプライアンス上の考慮事項
 
-- **Data Privacy**: Ensure all data handling complies with privacy regulations
-- **Audit Trails**: Maintain complete records of all decisions
+- **データプライバシー**: すべてのデータの取り扱いがプライバシー規制に準拠していることを確認
+- **監査証跡**: すべての判断の完全な記録を保持
 - **一貫性**: すべての審査にポリシーを一貫して適用
-- **Documentation**: Document all manual overrides and exceptions
+- **文書化**: 手動変更と例外をすべて記録
 
 ---
 
-## Search and Filter Capabilities
+## 検索とフィルターの機能
 
 ### 検索オプション
 
-- **By Name**: Search for users by first name, last name, or full name
-- **By Email**: Find users by email address
-- **By Document Number**: Search using document identification numbers
-- **By Phone**: Find users by phone number
+- **氏名**: 名、姓、またはフルネームで検索
+- **メール**: メールアドレスで検索
+- **書類番号**: 書類の識別番号で検索
+- **電話番号**: 電話番号で検索
 
 ### フィルターオプション
 
-- **Status Filter**: Filter by verification status (Pending, Approved, Rejected, etc.)
-- **Date Range**: Filter by registration date or verification date
-- **Score Range**: Filter users by biometric scores
-- **Document Type**: Filter by type of document submitted
-- **Country**: Filter by user's country
-- **Project**: Filter by specific SmartEnroll project
+- **ステータス**: 検証ステータスで絞り込み（保留中、承認済み、却下など）
+- **期間**: 登録日または検証日で絞り込み
+- **スコア範囲**: 生体認証スコアで絞り込み
+- **書類の種類**: 提出された書類の種類で絞り込み
+- **国**: ユーザーの国で絞り込み
+- **プロジェクト**: 特定の SmartEnroll プロジェクトで絞り込み
 
 ### エクスポート機能
 
-- **CSV Export**: Export user lists with selected data fields
-- **PDF Reports**: Generate detailed reports for specific users
-- **Bulk Actions**: Perform actions on multiple users at once
+- **CSV エクスポート**: 選択した項目でユーザー一覧を出力
+- **PDF レポート**: 特定ユーザーの詳細レポートを作成
+- **一括操作**: 複数のユーザーにまとめて操作
 
 ---
 
-## Security and Access Control
+## セキュリティとアクセス制御
 
 ### ロールベースのアクセス
 
-- **Admin**: Full access to all review features and manual overrides
-- **Reviewer**: Can review and make recommendations but may have limited override capabilities
-- **Viewer**: Read-only access to review information
+- **管理者**: すべての審査機能と手動変更へのフルアクセス
+- **審査担当者**: 審査と提案は可能だが、変更権限は制限される場合あり
+- **閲覧者**: 審査情報の閲覧のみ
 
 ### 監査ログの記録
 
-All actions are logged:
+すべての操作が記録されます。
 
-- **User Access**: Who accessed which user's information
-- **Decision Changes**: All status changes and who made them
-- **Data Exports**: When and by whom data was exported
-- **Link Resends**: When enrollment links were resent
+- **ユーザー情報へのアクセス**: 誰がどのユーザーの情報を閲覧したか
+- **判断の変更**: すべてのステータス変更とその実行者
+- **データのエクスポート**: いつ誰が出力したか
+- **リンクの再送**: 登録リンクを再送した日時
 
 ### データ保護
 
-- **Encryption**: All data is encrypted in transit and at rest
-- **Access Controls**: Role-based access ensures only authorized personnel can view sensitive information
-- **Retention Policies**: Data retention follows configured policies and regulatory requirements
+- **暗号化**: すべてのデータは転送時と保存時に暗号化
+- **アクセス制御**: 役割ベースの権限により、許可された担当者だけが機密情報を閲覧可能
+- **保持ポリシー**: データの保持は、設定したポリシーと規制要件に従う
 
 ---
 
-## Support and Troubleshooting
+## サポートとトラブルシューティング
 
 ### よくある問題
 
-**Issue**: Cannot see user in the list
+**問題**: 一覧にユーザーが表示されない
 - **解決策**: フィルターを確認し、ユーザーが登録を完了していることとプロジェクトの割り当てを確認してください
 
-**Issue**: Documents not displaying
+**問題**: 書類が表示されない
 - **解決策**: 画像形式、アップロードの成否、ブラウザの互換性を確認してください
 
-**Issue**: Scores not updating
-- **Solution**: Wait for processing to complete, refresh the page, check system status
+**問題**: スコアが更新されない
+- **解決策**: 処理の完了を待ち、ページを再読み込みし、システム状況を確認
 
 ### ヘルプ
 
-- **Documentation**: Refer to this guide and other SmartEnroll documentation
-- **Support Team**: Contact Verifik support for technical assistance
-- **Training**: Request admin training sessions for your team
+- **ドキュメント**: 本ガイドとその他の SmartEnroll ドキュメントを参照
+- **サポートチーム**: 技術的な支援は Verifik サポートへ
+- **トレーニング**: チーム向けの管理者研修を依頼
 
 ---
 
 ## よくある質問
 
-### How long does it take for verification results to appear?
+### 検証結果が表示されるまでどのくらいかかりますか？
 
-Results typically appear within minutes of user completion, though complex background checks may take longer.
+通常はユーザーの完了後、数分以内に表示されますが、複雑なバックグラウンドチェックには時間がかかる場合があります。
 
-### Can I bulk approve or reject users?
+### ユーザーを一括で承認・却下できますか？
 
-Yes, bulk actions are available for users meeting specific criteria. Use filters to select groups of users.
+はい、特定の条件を満たすユーザーには一括操作が使えます。フィルターで対象のグループを選択してください。
 
-### What happens when I override an automated decision?
+### 自動判定を変更するとどうなりますか？
 
-The override is logged in the audit trail, and the user's status is updated immediately. Notifications are sent based on your configuration.
+変更は監査証跡に記録され、ユーザーのステータスは直ちに更新されます。通知は設定に応じて送信されます。
 
-### How do I export user data for compliance reporting?
+### コンプライアンス報告用にユーザーデータを出力するには？
 
-Use the export feature to generate CSV or PDF reports with selected data fields.
+エクスポート機能で、選択した項目を含む CSV または PDF のレポートを作成できます。
 
-### Can I customize the review interface?
+### 審査画面をカスタマイズできますか？
 
-Some customization options are available. Contact support for advanced customization needs.
+一部のカスタマイズが可能です。高度なカスタマイズはサポートにお問い合わせください。
 
 ---
 
 :::tip ヒント
-Set up regular review schedules to ensure timely processing of pending verifications. This improves user experience and maintains compliance.
+定期的な審査スケジュールを設け、保留中の検証を滞りなく処理しましょう。ユーザー体験の向上とコンプライアンスの維持につながります。
 :::
 
 :::warning 重要
-Always review all available information before making manual decisions. Incomplete reviews can lead to compliance issues or security risks.
+手動で判断する前に、必ずすべての情報を確認してください。不十分な審査は、コンプライアンス上の問題やセキュリティリスクにつながります。
 :::

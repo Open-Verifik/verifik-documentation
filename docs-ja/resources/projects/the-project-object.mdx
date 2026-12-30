@@ -16,86 +16,86 @@ Project オブジェクトは、Verifik アカウント内のプロジェクト�
 **型:** String  
 **必須:** はい
 
-Name of the project.
+プロジェクト名。
 
 #### `allowedCountries`
 **型:** String の配列  
 **必須:** はい
 
-Countries where enrollment is allowed (geo allow-list). Use specific country names (for example `"Colombia"`, `"United States"`) or `"All"` to allow every country. This does **not** auto-configure accepted document types—those are set per country on the project flow Documents step.
+登録を許可する国（地域の許可リスト）。具体的な国名（例: `"Colombia"`、`"United States"`）を指定するか、すべての国を許可する場合は `"All"` を使用します。受け付ける書類の種類は自動設定**されません**。プロジェクトフローの書類ステップで国ごとに設定します。
 
 #### `contactEmail`
 **型:** String  
 **必須:** はい
 
-Primary email address of the project owner.
+プロジェクト所有者の主なメールアドレス。
 
 #### `privacyUrl`
 **型:** String  
 **必須:** はい
 
-Link to your privacy policy.
+プライバシーポリシーへのリンク。
 
 #### `termsAndConditionsUrl`
 **型:** String  
 **必須:** はい
 
-Link to your terms and conditions.
+利用規約へのリンク。
 
 #### `client`
 **型:** string（参照 ID）  
 **必須:** はい
 
-Reference to the client who owns this project.
+このプロジェクトを所有するクライアントへの参照。
 
 #### `status`
 **型:** String  
 **必須:** いいえ
 
-Status of the project. Can be:
-* `active` - Project is active
-* `inactive` - Project is inactive
-* `pending` - Project is pending approval
+プロジェクトのステータス。指定可能な値:
+* `active` - プロジェクトは有効
+* `inactive` - プロジェクトは無効
+* `pending` - プロジェクトは承認待ち
 
 #### `branding`
 **型:** Object  
 **必須:** いいえ
 
-Branding information for the project:
+プロジェクトのブランディング情報:
 * `logo` - プロジェクトロゴの URL
 * `primaryColor` - ブランドのメインカラー
 * `secondaryColor` - ブランドのサブカラー
-* `customDomain` - Custom domain for the project
+* `customDomain` - プロジェクトのカスタムドメイン
 
 #### `settings`
 **型:** Object  
 **必須:** いいえ
 
-Project-specific settings (legacy nested object in some docs examples):
+プロジェクト固有の設定（一部のドキュメント例に残る旧形式のネストされたオブジェクト）:
 * `timezone` - プロジェクトのタイムゾーン
-* `webhookUrl` - Default webhook URL for notifications
+* `webhookUrl` - 通知用のデフォルト Webhook URL
 
 #### `defaultLanguage`
 **型:** String  
-**Required:** No  
+**必須:** いいえ  
 
-Default enrollee UI and OTP email locale for SmartEnroll / SmartAccess when the request omits `language` and the user has not saved another preference in the browser. Common values: `en`, `es`, `br`, `fr`, `ja`, `kr`, `cn`. Default: `"en"`. The enrollee can still override via the in-flow language picker; the SDK then sends that `language` on OTP requests.
+リクエストに `language` がなく、ユーザーがブラウザに別の設定を保存していない場合に、SmartEnroll / SmartAccess の画面と OTP メールで使われるデフォルト言語です。主な値: `en`、`es`、`br`、`fr`、`ja`、`kr`、`cn`。デフォルト: `"en"`。登録者はフロー内の言語選択で変更でき、その場合 SDK は OTP リクエストにその `language` を送信します。
 
 #### `createdAt`
 **型:** Date  
 **必須:** はい
 
-Timestamp when the project was created.
+プロジェクトの作成日時。
 
 #### `updatedAt`
 **型:** Date  
 **必須:** はい
 
-Timestamp when the project was last updated.
+プロジェクトの最終更新日時。
 
 ### 許可された国
 
-Use `"All"` to allow enrollment from every country. Named countries commonly used include:
+すべての国からの登録を許可するには `"All"` を使用します。よく使われる国は次のとおりです。
 
 | 国 | 国 | 国 |
 |---------|---------|---------|

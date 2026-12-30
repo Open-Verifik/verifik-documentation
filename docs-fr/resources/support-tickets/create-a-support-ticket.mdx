@@ -1,22 +1,22 @@
 ---
 id: create-a-support-ticket
-title: "Create a Support Ticket"
+title: "Créer un ticket de support"
 sidebar_label: "Créer un ticket de support"
-description: "Create a new support ticket for customer support"
+description: "Créer un nouveau ticket pour le support client"
 hide_table_of_contents: true
 slug: /resources/create-a-support-ticket
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Support Ticket
+# Créer un ticket de support
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets"
-	title="Create a Support Ticket"
-	summary="This endpoint allows you to create a new support ticket for customer support and issue tracking."
+	title="Créer un ticket de support"
+	summary="Cet endpoint permet de créer un ticket de support pour l'assistance client et le suivi des problèmes."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -36,14 +36,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "title",
 			"type": "string",
 			"required": true,
-			"description": "The title or subject of the support ticket.",
+			"description": "Titre ou objet du ticket de support.",
 			"example": "API Integration Issue"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": true,
-			"description": "Detailed description of the issue or request."
+			"description": "Description détaillée du problème ou de la demande."
 		},
 		{
 			"name": "priority",
@@ -63,12 +63,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "tags",
 			"type": "array of string",
 			"required": false,
-			"description": "Array of tags for categorizing the ticket."
+			"description": "Tableau d'étiquettes pour classer le ticket."
 		}
 	]}
 	sampleBody={{
 		"title": "Problème d'intégration de l'API",
-		"description": "Having trouble integrating the biometric validation API. Getting 401 errors when trying to authenticate.",
+		"description": "Difficultés à intégrer l'API de validation biométrique. Erreurs 401 lors de l'authentification.",
 		"priority": "high",
 		"category": "technical",
 		"tags": [
@@ -141,7 +141,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-2",
-			"label": "Error (2)",
+			"label": "Erreur (2)",
 			"body": {
 				"error": "Invalid priority level",
 				"message": "INVALID_PRIORITY"

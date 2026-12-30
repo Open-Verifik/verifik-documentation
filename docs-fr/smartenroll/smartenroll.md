@@ -1,7 +1,7 @@
 ---
 id: smartenroll
 title: "SmartEnroll"
-description: "A no-code solution designed to provide secure and seamless user onboarding"
+description: "Une solution sans code pour une inscription des utilisateurs sûre et fluide"
 slug: /smartenroll
 ---
 
@@ -9,22 +9,22 @@ import { Mail, Phone, ScanFace, FileText, Database, Palette } from 'lucide-react
 
 # SmartEnroll
 
-**SmartEnroll** is a no-code solution designed to provide secure and seamless user onboarding. The platform enables businesses to combine email, phone, and biometric verification, document validation, AML screening, document tampering checks, and more in one branded flow—without complex custom UI development.
+**SmartEnroll** est une solution sans code pour une inscription des utilisateurs sûre et fluide. Les entreprises réunissent dans un parcours à leur marque la vérification de l'e-mail, du téléphone et de la biométrie, la validation de documents, le filtrage LCB-FT (AML), la détection de falsification et plus encore, sans développement d'interface complexe.
 
 :::tip Hébergé ou auto-hébergé
-Use this guide to configure a **hosted SmartEnroll flow** in [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Need full backend control or custom frontend UI? See [SmartEnroll API Companion](/smartenroll/api-companion) and [SmartEnroll Self-Hosted](/verifik-fr/smart-enroll-self-hosted).
+Ce guide explique comment configurer un **flux SmartEnroll hébergé** dans [Smart-Agent](https://ai.verifik.co/smart-enroll/projects). Besoin d'un contrôle complet du backend ou de votre propre interface ? Voir le [compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/api-companion) et [SmartEnroll auto-hébergé](/verifik-fr/smart-enroll-self-hosted).
 :::
 
 ## Présentation
 
-SmartEnroll provides a comprehensive KYC (Know Your Customer) solution that streamlines the user onboarding process while maintaining the highest security standards. The platform offers a complete suite of verification tools — including **Document Liveness** in Step 2 and integrated **HumanID (HumanAuthn)** zero-knowledge biometric credentials — that can be customized via the dashboard, REST API, or [Verifik MCP](/verifik-fr/ai/mcp).
+SmartEnroll est une solution KYC (Know Your Customer) complète qui simplifie l'inscription tout en respectant les normes de sécurité les plus strictes. Elle offre une suite complète d'outils, dont la **vivacité des documents** à l'étape 2 et les identifiants biométriques à divulgation nulle **HumanID (HumanAuthn)**, personnalisables via le tableau de bord, l'API REST ou [Verifik MCP](/verifik-fr/ai/mcp).
 
-:::info HumanID (HumanAuthn) Is Now Unified Inside SmartEnroll
-**HumanAuthn** is now built directly into SmartEnroll ProjectFlows (`projectFlow.humanAuthn`, `projectFlow.liveness.kycType`, and `projectFlow.storage.provider: "ipfs" | "cloud" | "none"`). When enabled, completing a SmartEnroll flow automatically mints a privacy-preserving **HumanID** credential (attached to `AppRegistration.zelfKey` and emitted on `onboarding_app_registration_completed`) without running a separate product flow.
+:::info HumanID (HumanAuthn) est désormais intégré à SmartEnroll
+**HumanAuthn** est désormais intégré aux ProjectFlows de SmartEnroll (`projectFlow.humanAuthn`, `projectFlow.liveness.kycType` et `projectFlow.storage.provider: "ipfs" | "cloud" | "none"`). Lorsqu'il est activé, terminer un flux SmartEnroll crée automatiquement un identifiant **HumanID** respectueux de la vie privée (associé à `AppRegistration.zelfKey` et émis dans `onboarding_app_registration_completed`), sans parcours produit distinct.
 :::
 
-:::tip Step 2 Automatic Document Liveness
-Enable `projectFlow.documents.documentLiveness` to run 4-pipeline presentation attack detection (Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation) automatically during document capture. Failed checks emit `onboarding_document_liveness_failed` before returning HTTP `409 document_liveness_failed`; passing checks attach the `documentLiveness` forensic summary directly to the `DocumentValidation` record.
+:::tip Étape 2 : vivacité automatique des documents
+Activez `projectFlow.documents.documentLiveness` pour lancer automatiquement, pendant la capture, la détection d'attaques par présentation en 4 analyses (écran, copie imprimée, remplacement du portrait, manipulation numérique). Un échec émet `onboarding_document_liveness_failed` avant de renvoyer HTTP `409 document_liveness_failed` ; une réussite ajoute le résumé `documentLiveness` à l'enregistrement `DocumentValidation`.
 :::
 
 ## Fonctionnalités principales
@@ -99,31 +99,31 @@ Enable `projectFlow.documents.documentLiveness` to run 4-pipeline presentation a
 
 ## Guide de configuration
 
-Follow these 7 steps to configure your SmartEnroll project:
+Suivez ces 7 étapes pour configurer votre projet SmartEnroll :
 
 ### 1. Configuration de base
 
 <img src="/img/smartenroll/smart-enroll-basic-setup.png" alt="Configuration de base" />
 
-#### Project Information
+#### Informations du projet
 
-This section is where the core project settings are configured. Each field serves a specific purpose:
+Cette section contient les paramètres principaux du projet. Chaque champ a un rôle précis :
 
--   **Project Name**: This is a required field where the user enters the name of their project. It will be used across all references to the project within the Verifik ecosystem.
--   **Allowed Countries**: This is where users specify which countries their KYC process will be applicable to. You can select specific countries or choose **All** (World) to allow enrollment from every country. This allow-list is separate from document acceptance (configured in the Documents step).
--   **Email**: The email address associated with the project. This is the contact point for all correspondence related to this project.
--   **Privacy Policy (URL)**: A mandatory field where users provide a link to their Privacy Policy document. This ensures compliance with local and international data protection laws.
--   **Terms and Conditions (URL)**: A field where the user provides a URL to their Terms and Conditions, which will be shown to the end users during the KYC process.
+-   **Nom du projet** : champ requis. Ce nom sera utilisé pour toutes les références au projet dans l'écosystème Verifik.
+-   **Pays autorisés** : pays auxquels s'applique le processus KYC. Choisissez des pays précis ou **All** (monde entier) pour tous les autoriser. Cette liste est distincte de l'acceptation des documents (étape Documents).
+-   **E-mail** : adresse associée au projet, pour toute correspondance à son sujet.
+-   **Politique de confidentialité (URL)** : champ obligatoire contenant le lien vers votre politique de confidentialité, afin de respecter les lois locales et internationales sur la protection des données.
+-   **Conditions générales (URL)** : lien vers vos conditions générales, présentées à l'utilisateur final pendant le KYC.
 
-#### Data Protection Officer (DPO) Contact Information:
+#### Coordonnées du délégué à la protection des données (DPO) :
 
--   **Owner's Name**: The legal representative of the project or the designated Data Protection Officer's name.
--   **Email**: The email address of the person responsible for data protection and compliance.
--   **Address**: The primary address (optional).
--   **Country, City, Postal Code**: Location details for the Data Protection Officer, which might be required for regulatory purposes.
+-   **Nom du responsable** : représentant légal du projet ou délégué à la protection des données désigné.
+-   **E-mail** : adresse de la personne chargée de la protection des données et de la conformité.
+-   **Adresse** : adresse principale (facultatif).
+-   **Pays, ville, code postal** : localisation du délégué à la protection des données, parfois exigée par la réglementation.
 
 :::tip Remarque importante
-This setup phase ensures all legal and basic configurations are aligned before the project can proceed to the next step.
+Cette phase garantit que les aspects juridiques et les réglages de base sont prêts avant l'étape suivante.
 :::
 
 ---
@@ -132,58 +132,58 @@ This setup phase ensures all legal and basic configurations are aligned before t
 
 <img src="/img/smartenroll/smart-enroll-signup.png" alt="Configuration du formulaire d'inscription" />
 
-In this step, users configure the fields they want to collect from end-users during the signup process.
+À cette étape, configurez les champs à recueillir auprès de l'utilisateur final lors de l'inscription.
 
--   **Full Name**: The system allows for flexibility in how names are captured. Users can choose between:
-    -   First and last names together (a single input field).
-    -   First and last names separated (two distinct input fields for each part of the name).
--   **Email**: You can opt to validate the email address by toggling between "Validate" or "Don't validate."
--   **Phone**: Users can decide if phone verification will be done via:
+-   **Nom complet** : la saisie du nom est flexible. Vous pouvez choisir entre :
+    -   Prénom et nom ensemble (un seul champ).
+    -   Prénom et nom séparés (deux champs distincts).
+-   **E-mail** : activez ou non la validation de l'adresse avec « Validate » ou « Don't validate ».
+-   **Téléphone** : choisissez le mode de vérification :
     -   WhatsApp
     -   SMS
-    -   Both (WhatsApp and SMS)
-    -   Don't validate (skip phone number validation).
--   **Show Terms and Conditions**: A toggle to display Terms and Conditions to the end-users during the signup process.
--   **Show Privacy Policies**: Similar to the Terms and Conditions, this toggle will show privacy policies at the signup stage.
--   **Role and Company**: The platform allows users to ask for additional optional fields like Role and Company information. These fields are toggled on or off based on the business's needs.
+    -   Les deux (WhatsApp et SMS)
+    -   Ne pas valider (ignorer la vérification du téléphone).
+-   **Afficher les conditions générales** : affiche ou non ce texte lors de l'inscription.
+-   **Afficher la politique de confidentialité** : de la même façon, affiche ce texte lors de l'inscription.
+-   **Rôle et entreprise** : champs facultatifs, activés ou désactivés selon vos besoins.
 
 :::tip Remarque importante
-This step provides flexibility in data collection while ensuring necessary legal agreements (Terms & Privacy Policies) are presented to the user.
+Cette étape offre de la souplesse dans la collecte tout en présentant les accords nécessaires (conditions et politique de confidentialité) à l'utilisateur.
 :::
 
 ---
 
-### 3. Document Scanning
+### 3. Numérisation des documents
 
-<img src="/img/smartenroll/smart-enroll-documents.png" alt="Document Scanning Configuration" />
+<img src="/img/smartenroll/smart-enroll-documents.png" alt="Configuration de la numérisation" />
 
-In this step, the user can configure document verification for identity validation.
+À cette étape, configurez la vérification des documents d'identité.
 
--   **Valid Documents**: The platform supports scanning and verifying various government-issued documents. Users can select which types of documents are acceptable for their KYC process. Options typically include:
-    -   Government Identity Document
+-   **Documents valides** : la plateforme numérise et vérifie différents documents officiels. Choisissez ceux acceptés pour votre KYC. Options courantes :
+    -   Pièce d'identité officielle
     -   Passeport
     -   Permis de conduire
--   **Set an Attempt Limit**: This allows users to define how many failed document scans are permitted before the process is locked. The range is customizable, from 3 up to 10 attempts. This is critical for controlling potential fraudulent attempts and ensuring efficient resource use.
+-   **Limite de tentatives** : nombre d'échecs de numérisation autorisés avant blocage, de 3 à 10. Ce réglage est essentiel pour limiter la fraude et bien utiliser les ressources.
 
-<img src="/img/smartenroll/smart-enroll-documents-verification-methods.png" alt="Document Verification Methods" />
+<img src="/img/smartenroll/smart-enroll-documents-verification-methods.png" alt="Méthodes de vérification des documents" />
 
--   **ID Verification Methods**:
-    -   **Option 1**: Upload a digital copy of an ID document.
-    -   **Option 2**: Use the device's camera to scan the physical ID for real-time verification.
+-   **Méthodes de vérification d'identité** :
+    -   **Option 1** : envoyer une copie numérique de la pièce d'identité.
+    -   **Option 2** : numériser la pièce physique avec la caméra pour une vérification en temps réel.
 -   **Filtrage de bases de données** : des contrôles supplémentaires peuvent être effectués dans les bases de données publiques. Vous pouvez ajouter :
-    -   **ID Verification with Government Sources**: Compares the extracted information with official records to verify the authenticity of the document.
-    -   **Criminal Record Check**: Queries databases to see if the individual has a criminal record.
+    -   **Vérification auprès des sources officielles** : compare les informations extraites aux registres officiels pour vérifier l'authenticité du document.
+    -   **Vérification du casier judiciaire** : interroge des bases de données pour savoir si la personne a un casier.
 
 :::tip Remarque importante
-This step is where the user sets up verification methods to authenticate documents with an additional layer of security via external checks.
+Cette étape définit les méthodes d'authentification des documents, avec une sécurité renforcée par des contrôles externes.
 :::
 
-:::info Allowed countries vs document countries
-**Allowed countries** (Basic setup) control who can enroll. **Document countries** (this step) control which countries and document categories you accept. There is no single toggle that auto-creates document configurations for every country—add one country block at a time and enable only categories that have catalog templates.
+:::info Pays autorisés et pays des documents
+Les **pays autorisés** (Basic setup) déterminent qui peut s'inscrire. Les **pays des documents** (cette étape) déterminent les pays et catégories de documents acceptés. Aucune option ne crée les configurations pour tous les pays : ajoutez-les un par un et n'activez que les catégories ayant des modèles au catalogue.
 :::
 
-:::warning Empty catalog is per category
-“No documents found for this country in the catalog” applies to a **specific category** (Government ID, License, or Passport), not necessarily the whole country. For example, the **United States** may show no Government ID templates while many **state driver licenses** are available under **License**. Leave empty categories inactive; enable License (or Passport) when those templates appear. If a country row is incomplete or the country dropdown is blank, the setup form will block save until you pick a country and keep at least one valid active category.
+:::warning Le catalogue vide concerne une catégorie
+“« No documents found for this country in the catalog » concerne une **catégorie précise** (Government ID, License ou Passport), pas forcément tout le pays. Par exemple, les **États-Unis** peuvent n'avoir aucun modèle Government ID alors que de nombreux **permis de conduire d'État** existent sous **License**. Laissez les catégories vides inactives et activez License (ou Passport) lorsque des modèles apparaissent. Si une ligne est incomplète ou le pays non sélectionné, l'enregistrement est bloqué jusqu'à ce que vous choisissiez un pays et gardiez au moins une catégorie active valide.
 :::
 
 ---
@@ -192,66 +192,66 @@ This step is where the user sets up verification methods to authenticate documen
 
 <img src="/img/smartenroll/smart-enroll-liveness.png" alt="Configuration de l'enregistrement biométrique" />
 
-**Biometric Registration:** This is the biometric verification part of the flow, where a user's face is checked to confirm their presence during the onboarding process.
+**Enregistrement biométrique :** partie biométrique du parcours, où le visage de l'utilisateur est contrôlé pour confirmer sa présence.
 
--   **Set an Attempt Limit**: Specifies how many times a user can fail liveness detection before being blocked from continuing. The allowed attempts can be customized from 3 to 10.
--   **Liveness Score:** Customize the threshold for liveness detection. This score determines how stringent the system is in verifying that the biometric input is from a live person, not a static image or video. The default recommendation is 50%, which ensures the liveness check works optimally on most devices.
--   **Compare Score:** This score sets the accuracy of comparing (1:1) the face of the end user to the document provided. A higher score means more security, stricter matching criteria, and demands a higher resemblance to the user in order to gain access. The hosted default / recommended value is **85% (`0.85`)**. Hosted SmartEnroll allows **`0.65`–`0.95`**. The direct face-recognition API accepts **`0.67`–`0.95`**. Printed ID portraits are often faded, scratched, or low-resolution — some Colombian cédulas are especially poor, and the same document-quality problem can appear in other countries. Live selfie vs printed photo scores lower than live-vs-live. Lowering toward **65% (`0.65`)** reduces false rejects of genuine users with bad document photos; it also raises false-accept risk. Keep `0.85` unless you see real users failing.
+-   **Limite de tentatives** : nombre d'échecs de vivacité autorisés avant blocage, de 3 à 10.
+-   **Score de vivacité :** seuil de détection de vivacité. Il détermine la rigueur avec laquelle le système vérifie qu'il s'agit d'une personne réelle, et non d'une image ou d'une vidéo. La valeur recommandée par défaut est 50 %, adaptée à la plupart des appareils.
+-   **Score de comparaison :** précision de la comparaison (1:1) entre le visage et le document. Plus il est élevé, plus la correspondance exigée est stricte. La valeur hébergée par défaut et recommandée est **85 % (`0.85`)**. SmartEnroll hébergé accepte **`0.65`–`0.95`** ; l'API directe de reconnaissance faciale accepte **`0.67`–`0.95`**. Les portraits imprimés sont souvent délavés, rayés ou de faible résolution : certaines cédulas colombiennes sont particulièrement abîmées, et le même problème existe dans d'autres pays. Un selfie comparé à une photo imprimée obtient un score plus bas que deux images en direct. Descendre vers **65 % (`0.65`)** réduit les rejets injustifiés, mais augmente le risque de fausse acceptation. Gardez `0.85`, sauf si de vrais utilisateurs échouent.
 
 :::warning Avis de sécurité
-Higher scores provide better security but may increase false rejection rates. Test with your user base to find the optimal balance. Server-side `cropFace` is not supported on face-recognition compare APIs—send face-focused images or crop client-side.
+Des scores élevés renforcent la sécurité mais peuvent augmenter les faux rejets. Testez avec vos utilisateurs pour trouver le bon équilibre. `cropFace` côté serveur n'est pas pris en charge par les API de comparaison faciale : envoyez des images centrées sur le visage ou recadrez côté client.
 :::
 
-For reading scores programmatically after enrollment (populates, webhooks, thresholds), see the [SmartEnroll API Companion](/smartenroll/api-companion).
+Pour lire les scores par programmation après l'inscription (populates, webhooks, seuils), voir le [compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/api-companion).
 
 ---
 
 ### 5. Connecter une base de données
 
-This step is critical for integrating your KYC process with external databases or using CSV files for lists, such as blacklists. This step offers flexibility based on the size, type, and frequency of updates to your data.
+Cette étape relie votre KYC à des bases externes ou à des listes CSV, comme les listes noires. Elle s'adapte à la taille, au type et à la fréquence de mise à jour de vos données.
 
-#### Blacklist Management: Uploading a CSV or Connecting via API
+#### Gestion de la liste noire : importer un CSV ou se connecter par API
 
-##### 1. Upload a Blacklist (CSV)
+##### 1. Importer une liste noire (CSV)
 
 <img src="/img/smartenroll/csv-blacklist.png" alt="Import d'une liste noire CSV" />
 
--   **When to Use a CSV**:
+-   **Quand utiliser un CSV** :
 
-    -   **Static or Small Lists**: CSV files are ideal when you have a fixed, smaller blacklist that doesn't change frequently. This can include cases where your blacklist is composed of a few hundred entries, such as known fraudulent individuals, or blocked entities, whose data will not change over time.
-    -   **No Database or Simple System**: If your organization does not maintain a dynamic database or prefers not to deal with the complexity of database integration, a CSV upload provides an easy-to-use alternative. This is especially useful for small businesses or those with limited technical resources.
-    -   **Offline Maintenance**: In environments where internet access may be limited, or for businesses that manually track their lists (e.g., using Excel or other offline tools), uploading a CSV allows for periodic updates without the need for a connected, always-online solution.
+    -   **Listes stables ou petites** : idéal pour une liste réduite qui change rarement, par exemple quelques centaines de fraudeurs connus ou d'entités bloquées.
+    -   **Pas de base de données ou système simple** : si vous n'avez pas de base dynamique ou souhaitez éviter l'intégration, un CSV est une solution simple, utile aux petites entreprises ou aux ressources techniques limitées.
+    -   **Gestion hors ligne** : si l'accès à internet est limité ou si vous tenez vos listes à la main (Excel, par exemple), l'import d'un CSV permet des mises à jour périodiques sans connexion permanente.
 
 -   **Fonctionnement** :
 
-    -   Users can upload a CSV file containing up to **500 entries per load**. These entries represent the individuals or entities you want to block from accessing your system.
-    -   Once uploaded, the platform uses this blacklist to **restrict access** to anyone on the list, preventing them from completing the KYC process.
+    -   Vous pouvez importer un fichier CSV contenant jusqu'à **500 entrées par chargement**. Elles représentent les personnes ou entités à bloquer.
+    -   Une fois la liste importée, la plateforme **restreint l'accès** de toute personne y figurant, qui ne pourra pas terminer le KYC.
 
 -   **Principaux avantages** :
-    -   **Simplicity**: No need for API setup or a constantly updated database. Users can manage and upload CSVs as needed.
-    -   **Low Maintenance**: Suitable for organizations that do not expect frequent changes or updates to their blacklists.
-    -   **Cost-Effective**: No need for investing in additional infrastructure or services to manage databases dynamically.
+    -   **Simplicité** : ni API à configurer, ni base à tenir à jour. Importez vos CSV selon vos besoins.
+    -   **Peu d'entretien** : adapté si vos listes changent rarement.
+    -   **Économique** : aucune infrastructure ni aucun service supplémentaire pour gérer des bases dynamiques.
 
-##### 2. Connect with API: Dynamic Blacklist Management
+##### 2. Connexion par API : gestion dynamique de la liste noire
 
 <img src="/img/smartenroll/api-blacklist.png" alt="Connexion d'une liste noire par API" />
 
--   **When to Use an API**:
+-   **Quand utiliser une API** :
 
-    -   **Dynamic and Frequently Updated Lists**: APIs are ideal for larger, dynamic blacklists that are constantly changing or need real-time updates. This could be the case for organizations that deal with a large volume of customer data or want to automatically sync with third-party systems to ensure their blacklist is always up to date.
-    -   **Centralized Database**: For businesses that already maintain a centralized database or wish to connect their systems for real-time validation, API integration ensures that blacklist data is pulled and applied in real-time during the KYC process.
-    -   **Multiple Sources**: If the blacklist needs to be compiled from multiple external sources or databases, an API allows you to integrate those systems seamlessly.
+    -   **Listes dynamiques et souvent mises à jour** : idéal pour de grandes listes qui changent sans cesse, avec un gros volume de clients ou une synchronisation automatique avec des systèmes tiers.
+    -   **Base centralisée** : si vous disposez déjà d'une base centralisée, l'API applique ses données en temps réel pendant le KYC.
+    -   **Sources multiples** : si la liste provient de plusieurs sources, une API permet de toutes les intégrer.
 
 -   **Fonctionnement** :
 
-    -   Users provide an **API endpoint** that the system will use to dynamically pull blacklist data.
-    -   This ensures that every time a user attempts to sign up or complete the KYC process, the system queries the API to check whether that individual is on the blacklist.
-    -   The API connection ensures that any changes made to your blacklist (additions or removals) are immediately reflected in the KYC process without requiring manual intervention.
+    -   Vous fournissez un **endpoint d'API** que le système interroge pour obtenir la liste noire.
+    -   À chaque tentative d'inscription ou de KYC, le système interroge l'API pour savoir si la personne figure sur la liste.
+    -   Tout ajout ou retrait est immédiatement pris en compte dans le KYC, sans intervention manuelle.
 
 -   **Principaux avantages** :
-    -   **Real-Time Updates**: API connections ensure that your blacklist is always up to date, reflecting any changes or new entries as soon as they happen.
-    -   **Efficiency**: For businesses that need to manage large-scale or frequently changing blacklists, APIs streamline the process, reducing manual work and potential errors.
-    -   **Scalability**: As your business grows, the API connection can scale to accommodate larger datasets and integrate with other systems, making it ideal for more complex environments.
+    -   **Mises à jour en temps réel** : votre liste reste toujours à jour, chaque changement étant pris en compte aussitôt.
+    -   **Efficacité** : pour les listes volumineuses ou changeantes, l'API réduit le travail manuel et les erreurs.
+    -   **Évolutivité** : l'API accompagne votre croissance, accepte de plus grands volumes et s'intègre à d'autres systèmes.
 
 #### Intégrations
 
@@ -259,80 +259,80 @@ This step is critical for integrating your KYC process with external databases o
 
 **Intégration webhook :**
 
--   Users can also configure a **Webhook** to receive notifications every time a new entry is added, or someone attempts to access the system who is on the blacklist. This enhances the system's capability for real-time alerts and monitoring.
+-   Vous pouvez aussi configurer un **webhook** pour être averti à chaque nouvel ajout ou lorsqu'une personne de la liste tente d'accéder au système, ce qui renforce la surveillance en temps réel.
 
 **URL de redirection :**
 
--   After completing the KYC process, users will be redirected to a specific URL that you configure. This URL can be customized based on your flow (e.g., redirection to a dashboard, further actions, or simply a thank-you page).
+-   Après le KYC, l'utilisateur est redirigé vers l'URL que vous configurez selon votre parcours (tableau de bord, autre action ou simple page de remerciement).
 
 ---
 
-### 6. Customize the Style
+### 6. Personnaliser le style
 
 <img src="/img/smartenroll/smart-enroll-user-interface.png" alt="Personnalisation du style" />
 
-This section enables full customization of the KYC flow's visual elements:
+Cette section permet de personnaliser entièrement l'aspect visuel du parcours KYC :
 
--   **Logo**: Users can upload their company logo, which will be displayed throughout the KYC process.
--   **Image**: Users can upload additional images to accompany the KYC flow for a more personalized experience.
--   **Colors**: The interface allows users to select a color scheme to match their brand identity. Customizations include:
+-   **Logo** : importez le logo de votre entreprise, affiché tout au long du KYC.
+-   **Image** : ajoutez des images pour une expérience plus personnalisée.
+-   **Couleurs** : choisissez une palette conforme à votre marque. Options :
     -   Couleur du titre
     -   Couleur du texte
     -   Couleur des boutons
     -   Couleur d'arrière-plan
-    -   Right Background Color (for specific UI components).
--   **Verification look**: Choose a design for the pages. The newest one is **Pass**, which works out the other colors from your button color. See [its screens](/verifik-fr/smartenroll/new-screens).
+    -   Couleur de fond droite (pour certains composants).
+-   **Apparence de la vérification** : choisissez le design des pages. Le plus récent est **Pass**, qui déduit les autres couleurs de celle de vos boutons. Voir [ses écrans](/verifik-fr/smartenroll/new-screens).
 
 :::tip Remarque importante
-Customization ensures that the Verifik Client App seamlessly aligns with the user's branding guidelines.
+La personnalisation aligne l'application client Verifik sur la charte de votre marque.
 :::
 
 ---
 
-### 7. Invite Your Staff
+### 7. Inviter votre équipe
 
 <img src="/img/smartenroll/smart-enroll-invite-members.png" alt="Invitation du personnel" />
 
--   **Project Members**: Users can manage their team by inviting team members to collaborate on the project. Each member can be assigned a specific role, such as "editor," allowing them certain permissions within the project.
--   **Invite Members**: This field enables users to search and invite new members from their workspace to join the project.
+-   **Membres du projet** : invitez des membres de l'équipe à collaborer. Chacun reçoit un rôle, comme "editor", qui définit ses droits dans le projet.
+-   **Inviter des membres** : recherchez et invitez des membres de votre espace de travail.
 
 :::tip Remarque importante
-This feature provides team collaboration and role management to enhance project efficiency.
+Cette fonction facilite la collaboration et la gestion des rôles.
 :::
 
 ---
 
-## Language and emails
+## Langue et e-mails
 
 ### Langue de l'interface du participant
 
-In **Basic setup**, set **Default language** on the project (for example Spanish). New enrollees who have not chosen a language yet open SmartEnroll / SmartAccess in that locale. Users can still switch anytime with the **language selector**; the choice is stored in the browser.
+Dans **Basic setup**, définissez **Default language** pour le projet (par exemple l'espagnol). Les nouveaux inscrits qui n'ont pas encore choisi de langue ouvrent SmartEnroll / SmartAccess dans celle-ci. Ils peuvent en changer à tout moment avec le **sélecteur de langue** ; le choix est enregistré dans le navigateur.
 
 Priority: saved browser preference → project default language → browser locale → English.
 
 ### Langue des OTP / e-mails Verifik
 
-Selecting **Español** (or another language) in the email template editor lets you **customize copy for that locale**. It does **not** by itself force all emails to Spanish.
+Choisir **Español** (ou une autre langue) dans l'éditeur de modèles d'e-mail permet de **personnaliser les textes de cette langue**. Cela n'impose **pas** l'envoi de tous les e-mails en espagnol.
 
 En production, les e-mails d'OTP utilisent :
 
-1. The `language` from the enrollee session / API request (SDK sends the active UI language), or
-2. The project **Default language** when `language` is omitted, or
-3. `en` as a last resort.
+1. La valeur `language` de la session ou de la requête API (le SDK envoie la langue active de l'interface), ou
+2. La **Default language** du projet lorsque `language` est omis, ou
+3. `en` en dernier recours.
 
-System Spanish defaults exist when the resolved language is `es`; custom Spanish copy under the Español tab is optional. Use **Send Test** on the Español tab to preview—that does not change production send language by itself.
+Des textes espagnols par défaut existent lorsque la langue retenue est `es` ; la personnalisation sous l'onglet Español est facultative. Utilisez **Send Test** dans cet onglet pour un aperçu : cela ne change pas à lui seul la langue d'envoi en production.
 
 :::note Langue du compte client
-Changing the client account language in the Verifik admin does **not** drive SmartEnroll OTP email language.
+Changer la langue du compte client dans l'administration Verifik ne modifie **pas** la langue des e-mails OTP de SmartEnroll.
 :::
 
 ---
 
-## Resume an incomplete enrollment
+## Reprendre une inscription incomplète
 
-If a user starts hosted SmartEnroll and leaves before finishing, store the App Registration `_id` and later call `POST /v2/app-registrations/{id}/resend-link`. Redirect them to `data.link`. Do not reuse an expired create token or submit the sign-up form again with the same email — that shows **already registered**.
+Si un utilisateur quitte SmartEnroll hébergé avant la fin, conservez le `_id` de l'App Registration, puis appelez `POST /v2/app-registrations/{id}/resend-link`. Redirigez-le vers `data.link`. Ne réutilisez pas un jeton de création expiré et ne renvoyez pas le formulaire avec le même e-mail : cela affiche **already registered**.
 
-Full guide: [Resume an Incomplete Enrollment](/verifik-fr/smartenroll/resume). API: [Resend an App Registration Link](/verifik-fr/resources/app-registrations/resend-an-app-registration-link).
+Guide complet : [Reprendre une inscription incomplète](/verifik-fr/smartenroll/resume). API : [Renvoyer un lien d'App Registration](/verifik-fr/resources/app-registrations/resend-an-app-registration-link).
 
 ---
 
@@ -340,34 +340,34 @@ Full guide: [Resume an Incomplete Enrollment](/verifik-fr/smartenroll/resume). A
 
 ### Recommandations de sécurité
 
-1. **Set Appropriate Attempt Limits**: Configure attempt limits based on your security requirements and user experience needs.
-2. **Use Recommended Scores**: Start with the recommended biometric scores and adjust based on your testing results.
-3. **Regular Blacklist Updates**: Keep your blacklists current to maintain security effectiveness.
-4. **Monitor Webhook Alerts**: Set up proper monitoring for webhook notifications to respond quickly to security events.
+1. **Fixer des limites adaptées** : réglez le nombre d'essais selon vos besoins de sécurité et d'expérience utilisateur.
+2. **Utiliser les scores recommandés** : commencez par ces valeurs, puis ajustez selon vos tests.
+3. **Mettre à jour les listes noires** : tenez-les à jour pour garder leur efficacité.
+4. **Surveiller les webhooks** : mettez en place un suivi des notifications pour réagir vite aux événements de sécurité.
 
 ### Conseils pour l'expérience utilisateur
 
-1. **Clear Instructions**: Provide clear instructions to users about what documents are acceptable.
-2. **Mobile Optimization**: Ensure your KYC flow works well on mobile devices since many users complete onboarding on their phones.
-3. **Brand Consistency**: Use customization options to maintain your brand identity throughout the process.
-4. **Test Thoroughly**: Test the complete flow with different user scenarios before going live.
+1. **Donner des consignes claires** : indiquez aux utilisateurs les documents acceptés.
+2. **Optimiser pour mobile** : vérifiez le parcours sur mobile, car beaucoup d'utilisateurs s'inscrivent depuis leur téléphone.
+3. **Garder une marque cohérente** : utilisez la personnalisation tout au long du parcours.
+4. **Tester à fond** : essayez le parcours complet avec différents scénarios avant la mise en ligne.
 
 ### Points de conformité à prendre en compte
 
-1. **Data Protection**: Ensure your privacy policy and terms are comprehensive and compliant with local regulations.
-2. **Documentation**: Keep records of your KYC process configuration for audit purposes.
-3. **Regular Reviews**: Periodically review and update your KYC process to maintain compliance.
+1. **Protéger les données** : votre politique de confidentialité et vos conditions doivent être complètes et conformes à la réglementation locale.
+2. **Documenter** : conservez la trace de la configuration KYC pour les audits.
+3. **Réviser régulièrement** : revoyez et mettez à jour votre KYC pour rester conforme.
 
 ---
 
 ## Assistance
 
-For technical support and implementation assistance, contact our support team or visit our developer portal.
+Pour une assistance technique ou une aide à la mise en œuvre, contactez notre support ou consultez notre portail développeur.
 
 :::tip Astuce
-Start with the basic configuration and gradually add more verification steps as you become familiar with the platform.
+Commencez par la configuration de base, puis ajoutez des étapes de vérification au fil de votre prise en main.
 :::
 
 :::warning Important
-Always test your KYC flow thoroughly in a sandbox environment before deploying to production.
+Testez toujours votre parcours KYC dans un environnement sandbox avant la mise en production.
 :::

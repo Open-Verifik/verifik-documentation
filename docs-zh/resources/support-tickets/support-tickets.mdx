@@ -2,87 +2,87 @@
 id: support-tickets
 title: "支持工单"
 sidebar_label: "支持工单"
-description: "Manage support tickets and customer service interactions"
+description: "管理支持工单和客户服务互动"
 slug: /resources/support-tickets
 ---
 
 ### 概述
 
-Support tickets are essential for managing customer service inquiries and technical support. Verifik's Support Ticket system helps you track and resolve customer issues efficiently.
+支持工单对于管理客户咨询和技术支持至关重要。Verifik 的工单系统可帮助您高效跟踪并解决客户问题。
 
 #### 关键组成部分
 
--   **Ticket Management** - Create and track support tickets
+-   **工单管理** - 创建并跟踪支持工单
 -   **会话线程** - 保留对话历史
--   **Priority Levels** - Categorize tickets by urgency
--   **Status Tracking** - Monitor ticket resolution progress
--   **File Attachments** - Support document uploads
--   **Assignment System** - Assign tickets to support agents
+-   **优先级** - 按紧急程度对工单分类
+-   **状态跟踪** - 监控工单解决进度
+-   **文件附件** - 支持上传文档
+-   **分配系统** - 将工单分配给支持人员
 
 ### 支持工单的工作原理
 
-Every Support Ticket represents a single customer service interaction that tracks user issues, questions, and requests. When someone submits a support request, Verifik creates a Support Ticket to manage the entire support process from initial submission to resolution.
+每个支持工单代表一次客户服务互动，用于跟踪用户的问题、疑问和请求。当有人提交支持请求时，Verifik 会创建工单，管理从提交到解决的整个过程。
 
-1. **Ticket Creation** - Customers or staff create support tickets through the API
-2. **Categorization** - Tickets are categorized by type and priority
-3. **Assignment** - Tickets can be assigned to support agents
-4. **Communication** - Messages are added as threads to the ticket
+1. **创建** - 客户或员工通过 API 创建支持工单
+2. **分类** - 按类型和优先级对工单分类
+3. **分配** - 可将工单分配给支持人员
+4. **沟通** - 消息以会话形式添加到工单
 5. **解决** - 工单在各状态之间流转，直至解决
-6. **Closure** - Resolved tickets are closed with resolution notes
+6. **关闭** - 已解决的工单附解决说明后关闭
 
 ### 支持工单跟踪的内容
 
-Support Tickets are comprehensive tracking systems for customer service interactions:
+支持工单是客户服务互动的完整跟踪系统：
 
-#### Ticket Information
+#### 工单信息
 
--   Title and description
--   Category and priority level
--   Current status
--   Creation and update timestamps
+-   标题和描述
+-   类别和优先级
+-   当前状态
+-   创建和更新时间
 -   指派的支持人员
 
 #### 支持流程
 
--   Status progression (open → in_progress → resolved → closed)
+-   状态流转（open → in_progress → resolved → closed）
 -   优先级升级
 -   人员指派
 -   解决进度跟踪
 
 #### 沟通
 
--   Message threads between customer and support
--   Internal notes and comments
+-   客户与支持人员之间的消息会话
+-   内部备注和评论
 -   文件附件
--   Response timestamps
+-   响应时间
 
 ### API 接口
 
-#### Create a Support Ticket
+#### 创建支持工单
 
 **POST** `/v2/support-tickets`
 
-Creates a new support ticket with the specified details.
+使用指定信息创建新的支持工单。
 
-#### Retrieve a Support Ticket
+#### 获取支持工单
 
 **GET** `/v2/support-tickets/:id`
 
-Retrieves details of a specific support ticket.
+获取特定支持工单的详情。
 
-#### List All Support Tickets
+#### 列出所有支持工单
 
 **GET** `/v2/support-tickets`
 
-Lists all support tickets with optional filtering.
+列出所有支持工单，支持可选筛选。
 
 ### 支持工单对象结构
 
-For detailed information about the Support Ticket object and its properties, see [The Support Ticket Object](/verifik-zh/resources/the-support-ticket-object).
+有关支持工单对象及其属性的详细信息，请参阅[支持工单对象](/verifik-zh/resources/the-support-ticket-object)。
 
 ### 使用场景
 
--   **Customer Support** - Manage and track customer service requests
+-   **客户支持** - 管理和跟踪客户服务请求
 -   **问题解决** - 简化问题处理流程
--   **SLA Management** - Track response times and resolution metrics
--   **Communication** - Maintain clear communication with users
+-   **SLA 管理** - 跟踪响应时间和解决指标
+-   **沟通** - 与用户保持清晰沟通

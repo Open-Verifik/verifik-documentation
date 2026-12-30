@@ -1,22 +1,22 @@
 ---
 id: list-all-support-tickets
-title: List All Support Tickets
+title: "Lister tous les tickets de support"
 sidebar_label: "Lister tous les tickets de support"
-description: Retrieve a list of all support tickets with optional filtering and pagination
+description: "Récupérer la liste de tous les tickets de support, avec filtres et pagination facultatifs"
 slug: /resources/list-all-support-tickets
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Support Tickets
+# Lister tous les tickets de support
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets"
-	title="List All Support Tickets"
-	summary="Retrieve a list of support tickets with optional filtering and pagination."
+	title="Lister tous les tickets de support"
+	summary="Récupère la liste des tickets de support, avec filtres et pagination facultatifs."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -36,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "number",
 			"required": false,
-			"description": "Page number for pagination.",
+			"description": "Numéro de page pour la pagination.",
 			"example": "1"
 		},
 		{
@@ -50,21 +50,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "status",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket status.",
+			"description": "Filtrer par statut du ticket.",
 			"example": "open"
 		},
 		{
 			"name": "category",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket category.",
+			"description": "Filtrer par catégorie du ticket.",
 			"example": "technical"
 		},
 		{
 			"name": "priority",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket priority.",
+			"description": "Filtrer par priorité du ticket.",
 			"example": "high"
 		}
 	]}

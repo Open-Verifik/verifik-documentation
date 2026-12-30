@@ -2,7 +2,7 @@
 id: multi-country-setup-guide
 title: "複数国・複数部門の設定ガイド"
 sidebar_label: "複数国・複数部門の設定ガイド"
-description: "Step-by-step enterprise playbook for Cost Centers (CECOs), hierarchical Sub-Teams, Country Managers, isolated Document Builders, signed PDF links, Monthly CECO Statements, and MCP automation."
+description: "コストセンター（CECO）、階層型 Sub-Teams、国別マネージャー、分離された書類作成者、署名付き PDF リンク、月次 CECO 明細、MCP 自動化のための企業向けステップガイド。"
 keywords:
   - multi-country setup
   - cabify
@@ -20,13 +20,13 @@ import TabItem from '@theme/TabItem';
 
 # 複数国・複数部門エンタープライズの設定
 
-This guide walks through configuring an organization with multiple countries or business units (for example Colombia, Mexico, Peru, and Chile) sharing one Verifik billing account with strict PII isolation, budget guardrails, signed report sharing, and monthly financial reconciliation by Cost Center (CECO).
+このガイドでは、複数の国や事業部門（コロンビア、メキシコ、ペルー、チリなど）が 1 つの Verifik 請求アカウントを共有する組織の設定方法を説明します。個人情報の厳格な分離、予算の制限、署名付きレポートの共有、コストセンター（CECO）別の月次照合に対応します。
 
 ---
 
-## Step 1: Create Cost Centers (CECOs) per Country or Unit
+## ステップ 1: 国または部門ごとのコストセンター（CECO）を作成
 
-Create a Cost Center (`POST /v2/cost-centers`) for every accounting bucket:
+会計区分ごとにコストセンターを作成します（`POST /v2/cost-centers`）。
 
 <Tabs groupId="http-js">
 <TabItem value="curl" label="cURL" default>
@@ -67,10 +67,10 @@ for (const ceco of [
 
 ---
 
-## Step 2: Build the Regional & Country Sub-Team Hierarchy
+## ステップ 2: 地域と国の Sub-Team 階層を構築
 
-1. Create an optional regional parent team (`LATAM Regional`) so a Regional Lead using role `team_manager` can supervise all child countries at once.
-2. Create child country teams setting `parentTeam`, `defaultCostCenter`, `allowedCostCenters`, `enforceCostCenter: true`, and `monthlyBudget`.
+1. 任意で地域の親チーム（`LATAM Regional`）を作成すると、`team_manager` ロールの地域責任者がすべての国をまとめて管理できます。
+2. `parentTeam`、`defaultCostCenter`、`allowedCostCenters`、`enforceCostCenter: true`、`monthlyBudget` を設定して、国別の子チームを作成します。
 
 ```bash
 # 1. Parent regional team

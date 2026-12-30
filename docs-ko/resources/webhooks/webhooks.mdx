@@ -23,7 +23,7 @@ Verifik은 제품 영역별로 최적화된 세 가지 웹훅 파이프라인을
 
 | 파이프라인 | 관리 API | 대상 제품 | 페이로드 봉투 | 서명 헤더 | 재시도 정책 |
 | --- | --- | --- | --- | --- | --- |
-| **1. 코어 플랫폼 웹훅** | `/v2/webhooks` 및 `/v2/webhook-events` | **SmartEnroll**, **SmartScan**, **Document Liveness**, **SmartFleet**, **SmartBatch / SmartReports**, **SmartSign** | `{ "type": "<event>", "object": { ... } }` | `X-Verifik-Signature: t=<unix>,v1=<hex>` (24시간 이중 `v1` 순환; 레거시 웹훅은 순환 전까지 미서명) | **6회 재시도**: `1m`, `5m`, `15m`, `1h`, `4h`, `12h` (±10% 지터; `410 Gone` 시 재시도 중단) |
+| **1. 코어 플랫폼 웹훅** | `/v2/webhooks` 및 `/v2/webhook-events` | **SmartEnroll**, **SmartScan**, **문서 라이브니스**, **SmartFleet**, **SmartBatch / SmartReports**, **SmartSign** | `{ "type": "<event>", "object": { ... } }` | `X-Verifik-Signature: t=<unix>,v1=<hex>` (24시간 이중 `v1` 순환; 레거시 웹훅은 순환 전까지 미서명) | **6회 재시도**: `1m`, `5m`, `15m`, `1h`, `4h`, `12h` (±10% 지터; `410 Gone` 시 재시도 중단) |
 | **2. SmartAccess 인증 웹훅** | `/v3/auth/webhooks` | **SmartAccess** 신원 및 세션 수명 주기 (13개 `auth.*` 이벤트) | `{ "id", "type", "created", "data" }` | `X-Verifik-Signature: t=<unix>,v1=<hex>` | 데드레터 검사를 포함한 관리형 비동기 전달 ([SmartAccess 웹훅](/verifik-ko/access/users-sessions-webhooks)) |
 | **3. Reports B2C 웹훅** | `/v3/reports-b2c/webhooks` | **Reports B2C** 주문, 선불 팩 구매, PDF 내보내기, 공유 링크 | `{ "webhook_type", "status", "order_id" / "pack_order_id", "data" }` | `X-Signature-V2` (정규 JSON 대상 HMAC-SHA256) + `X-Signature-V2-Previous` (24시간 유예) | **총 3회 시도**: 최초 전송 + `15s`, `60s` ([Reports B2C 웹훅](/verifik-ko/resources/reports-b2c-webhooks)) |
 

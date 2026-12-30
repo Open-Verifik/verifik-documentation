@@ -1,16 +1,16 @@
 ---
 id: smart-scan
 title: "Smart Scan"
-description: "AI-powered document extraction with Scan Agent (POST /v2/ocr/scan-agent), Scan Prompt, Document Liveness integration, and SmartScan validation history (/v2/document-validations)."
+description: "Extração de documentos com IA usando o Scan Agent (POST /v2/ocr/scan-agent), Scan Prompt, integração com a vivacidade de documentos e histórico de validações do SmartScan (/v2/document-validations)."
 slug: /smart-scan
 ---
 
 # Smart Scan
 
-**Smart Scan** is Verifik's document extraction, authenticity, and audit suite. It combines **Scan Agent** (`POST /v2/ocr/scan-agent`) for intelligent global identity & business document OCR, **Scan Prompt** (`POST /v2/ocr/scan-prompt`) for custom template-driven extraction, **Document Liveness** (`POST /v2/document-liveness`) for anti-spoofing, and the **SmartScan Document Validation History API** (`/v2/document-validations`) for searching, auditing, and manually reviewing extracted records.
+**Smart Scan** é a suíte da Verifik para extração, autenticidade e auditoria de documentos. Combina o **Scan Agent** (`POST /v2/ocr/scan-agent`) para OCR inteligente de identidades e documentos empresariais do mundo todo, o **Scan Prompt** (`POST /v2/ocr/scan-prompt`) para extração com modelos próprios, a **vivacidade de documentos** (`POST /v2/document-liveness`) contra falsificação e a **API de histórico de validações do SmartScan** (`/v2/document-validations`) para buscar, auditar e revisar manualmente os registros extraídos.
 
-:::tip Pair OCR with Document Liveness
-Before extracting fields or running official registry lookups, validate that the submitted ID photo is a real physical document — not a screen replay, photocopy, swapped portrait, or digitally edited image — using [Document Liveness](/verifik-pt/resources/document-liveness). You can also re-run Document Liveness on any stored SmartScan record by passing `documentValidationId`.
+:::tip Combine o OCR com a vivacidade de documentos
+Antes de extrair campos ou consultar registros oficiais, confirme com a [vivacidade de documentos](/verifik-pt/resources/document-liveness) que a foto enviada é de um documento físico real, e não de uma tela, fotocópia, retrato trocado ou imagem editada. Você também pode repetir essa verificação em qualquer registro do SmartScan enviando `documentValidationId`.
 :::
 
 ---
@@ -19,9 +19,9 @@ Before extracting fields or running official registry lookups, validate that the
 
 | Motor | Endpoint | Ideal para | Status |
 | --- | --- | --- | --- |
-| **[Scan Agent](/verifik-pt/ocr-engines/scan-agent)** *(recomendado)* | `POST /v2/ocr/scan-agent` | Primary engine for global IDs, passports, driver licenses, MRZ, PDF417 Colombian barcodes (`colombianBarcodeValidation`), and structured JSON extraction | **Principal (recomendado)** |
-| **[Scan Prompt](/verifik-pt/ocr-engines/scan-prompt)** | `POST /v2/ocr/scan-prompt` | Custom prompt/template-driven extraction for invoices, certificates, contracts, and arbitrary documents | **Ativo** |
-| **[Scan Studio](/verifik-pt/ocr-engines/scan-studio)** | `POST /v3/ocr/scan-studio` | Endpoint de OCR legado | **Deprecated — migrate to Scan Agent** |
+| **[Scan Agent](/verifik-pt/ocr-engines/scan-agent)** *(recomendado)* | `POST /v2/ocr/scan-agent` | Motor principal para identidades do mundo todo, passaportes, carteiras de motorista, MRZ, códigos de barras colombianos PDF417 (`colombianBarcodeValidation`) e extração em JSON estruturado | **Principal (recomendado)** |
+| **[Scan Prompt](/verifik-pt/ocr-engines/scan-prompt)** | `POST /v2/ocr/scan-prompt` | Extração por prompt ou modelo para faturas, certificados, contratos e outros documentos | **Ativo** |
+| **[Scan Studio](/verifik-pt/ocr-engines/scan-studio)** | `POST /v3/ocr/scan-studio` | Endpoint de OCR legado | **Descontinuado: migre para o Scan Agent** |
 
 ### Início rápido: Scan Agent (`POST /v2/ocr/scan-agent`)
 
@@ -37,33 +37,33 @@ curl -X POST https://api.verifik.co/v2/ocr/scan-agent \
   }'
 ```
 
-See the full [Scan Agent API Reference](/verifik-pt/ocr-engines/scan-agent) for supported document types, response schemas, and Colombian PDF417 barcode cross-checks.
+Veja na [referência da API Scan Agent](/verifik-pt/ocr-engines/scan-agent) os tipos de documento aceitos, os esquemas de resposta e a verificação cruzada do código de barras colombiano PDF417.
 
 ---
 
-## SmartScan Document Validation History (`/v2/document-validations`)
+## Histórico de validações de documentos do SmartScan (`/v2/document-validations`)
 
-Every document processed through SmartScan or SmartEnroll creates a persistent `DocumentValidation` record with extracted OCR fields, presigned image URLs, official source verification results, and linked `documentLiveness` forensics.
+Cada documento processado pelo SmartScan ou SmartEnroll cria um registro `DocumentValidation` persistente com os campos extraídos por OCR, URLs de imagem pré-assinadas, resultados de verificação em fontes oficiais e a análise `documentLiveness` vinculada.
 
 ### Principais endpoints
 
 | Método | Endpoint | Finalidade |
 | --- | --- | --- |
-| `GET` | `/v2/document-validations` | List and search document scans with pagination and liveness filters |
-| `GET` | `/v2/document-validations/summary` | Retrieve KPI summary counts and Document Liveness pass/spoof breakdown |
-| `GET` | `/v2/document-validations/:id` | Retrieve a single scan with OCR fields, presigned image URLs, registry match, and populated `documentLiveness` |
-| `PUT` | `/v2/document-validations/:id/manual-verification` | Manually approve or reject a document validation |
-| `PUT` | `/v2/document-validations/:id/manual-name-review` | Record a manual name-match decision (`namesMatch`, `note`); emits `document_validation_manual_name_reviewed` webhook |
+| `GET` | `/v2/document-validations` | Lista e busca leituras de documentos com paginação e filtros de vivacidade |
+| `GET` | `/v2/document-validations/summary` | Obtém os totais dos indicadores e a divisão entre aprovados e falsificados na vivacidade de documentos |
+| `GET` | `/v2/document-validations/:id` | Obtém uma leitura com campos de OCR, URLs de imagem pré-assinadas, correspondência no registro e `documentLiveness` preenchido |
+| `PUT` | `/v2/document-validations/:id/manual-verification` | Aprova ou rejeita manualmente uma validação de documento |
+| `PUT` | `/v2/document-validations/:id/manual-name-review` | Registra uma decisão manual sobre a correspondência do nome (`namesMatch`, `note`); emite o webhook `document_validation_manual_name_reviewed` |
 
-### Query Filters on `GET /v2/document-validations`
+### Filtros de consulta em `GET /v2/document-validations`
 
 | Parâmetro de consulta | Tipo | Descrição |
 | --- | --- | --- |
-| `search` | `string` | Search across extracted full name, document number, or record ID |
-| `status` | `string` | Filter by validation status (e.g. `VALIDATED`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, `ASSESSING`) |
-| `documentType` | `string` | Filter by document type (`CC`, `CE`, `PA`, `DNI`, `INE`, `RG`, etc.) |
-| `hasDocumentLiveness` | `boolean` | Filter to records that have (`true`) or lack (`false`) a linked `DocumentLiveness` check |
-| `livenessStatus` | `string` | Filter by Document Liveness verdict: `live`, `spoof`, or `none` |
+| `search` | `string` | Busca por nome completo extraído, número do documento ou ID do registro |
+| `status` | `string` | Filtra por status da validação (ex.: `VALIDATED`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, `ASSESSING`) |
+| `documentType` | `string` | Filtra por tipo de documento (`CC`, `CE`, `PA`, `DNI`, `INE`, `RG` etc.) |
+| `hasDocumentLiveness` | `boolean` | Filtra registros com (`true`) ou sem (`false`) uma verificação `DocumentLiveness` vinculada |
+| `livenessStatus` | `string` | Filtra pelo resultado da vivacidade: `live`, `spoof` ou `none` |
 | `page` / `perPage` | `number` | Controles de paginação |
 
 ```bash
@@ -76,9 +76,9 @@ curl -X GET "https://api.verifik.co/v2/document-validations/summary" \
   -H "Authorization: Bearer <your_jwt_token>"
 ```
 
-### Re-Running Document Liveness on an Existing Scan
+### Repetir a vivacidade de documentos em uma leitura existente
 
-To run or re-run Document Liveness against a previously captured SmartScan record, call `POST /v2/document-liveness` with `documentValidationId`:
+Para executar ou repetir a vivacidade de documentos em um registro do SmartScan já capturado, chame `POST /v2/document-liveness` com `documentValidationId`:
 
 ```bash
 curl -X POST https://api.verifik.co/v2/document-liveness \
@@ -95,18 +95,18 @@ curl -X POST https://api.verifik.co/v2/document-liveness \
   }'
 ```
 
-The new `DocumentLiveness` record automatically links to `DocumentValidation.documentLiveness`, updates SmartScan filters (`hasDocumentLiveness`, `livenessStatus`), and dispatches `document_liveness_completed` or `document_liveness_failed` to subscribed webhooks.
+O novo registro `DocumentLiveness` é vinculado automaticamente a `DocumentValidation.documentLiveness`, atualiza os filtros do SmartScan (`hasDocumentLiveness`, `livenessStatus`) e envia `document_liveness_completed` ou `document_liveness_failed` aos webhooks inscritos.
 
 ---
 
 ## SmartScan pelo MCP da Verifik
 
-AI agents connected to `https://mcp.verifik.co/mcp` can manage SmartScan history directly using dedicated tools:
+Agentes de IA conectados a `https://mcp.verifik.co/mcp` podem gerenciar o histórico do SmartScan diretamente com ferramentas próprias:
 - `verifik_list_document_scans` · `verifik_document_scans_summary` · `verifik_get_document_scan`
 - `verifik_manual_verify_scan` · `verifik_manual_name_review`
-- `verifik_document_liveness` (with `documentValidationId` re-run support)
+- `verifik_document_liveness` (permite repetir com `documentValidationId`)
 
-See the [AI & MCP Guide](/verifik-pt/ai/mcp) for setup instructions.
+Veja as instruções de configuração no [guia de IA e MCP](/verifik-pt/ai/mcp).
 
 ---
 
@@ -114,6 +114,6 @@ See the [AI & MCP Guide](/verifik-pt/ai/mcp) for setup instructions.
 
 - [Referência da API Scan Agent](/verifik-pt/ocr-engines/scan-agent) — Motor de OCR principal (`POST /v2/ocr/scan-agent`)
 - [Referência da API Scan Prompt](/verifik-pt/ocr-engines/scan-prompt) — Extração com prompt personalizado (`POST /v2/ocr/scan-prompt`)
-- [Document Liveness Overview](/verifik-pt/resources/document-liveness) — 4-pipeline document anti-spoofing
-- [The Document Validation Object](/verifik-pt/resources/the-document-validation-object) — Full schema including `documentLiveness` and `manualReviewLog`
-- [Plans & Pricing](/verifik-pt/plans-and-pricing) — Unified global subscription discounts across SmartScan and Document Liveness
+- [Visão geral da vivacidade de documentos](/verifik-pt/resources/document-liveness): antifalsificação de documentos com 4 análises
+- [O objeto Validação de documento](/verifik-pt/resources/the-document-validation-object): esquema completo, com `documentLiveness` e `manualReviewLog`
+- [Planos e preços](/verifik-pt/plans-and-pricing): descontos de assinatura globais e unificados para SmartScan e vivacidade de documentos

@@ -2,7 +2,7 @@
 id: usage
 title: "API de uso"
 sidebar_label: "API de uso"
-description: "Request counts and cost for your account by day, month, endpoint, country, or cost center, plus monthly SmartCheck availability. Reading usage does not spend credits."
+description: "Quantidade de requisições e custo da sua conta por dia, mês, endpoint, país ou centro de custo, além da disponibilidade mensal do SmartCheck. Consultar o uso não gasta créditos."
 keywords:
   - v2/usage
   - GET /v2/usage
@@ -18,13 +18,13 @@ import TabItem from '@theme/TabItem';
 
 # API de uso
 
-The Usage API returns how many requests your account made, how many succeeded, and what they cost. You can group the totals by day, month, endpoint, country, or [cost center](/verifik-pt/resources/cost-centers), and download the same report as CSV. A second endpoint returns monthly SmartCheck availability against your target.
+A API de uso retorna quantas requisições sua conta fez, quantas tiveram sucesso e quanto custaram. Você pode agrupar os totais por dia, mês, endpoint, país ou [centro de custo](/verifik-pt/resources/cost-centers) e baixar o mesmo relatório em CSV. Um segundo endpoint retorna a disponibilidade mensal do SmartCheck em relação à sua meta.
 
-To attach a cost center to those requests before you read the report, follow [Link cost centers to your consumption](/verifik-pt/resources/cost-centers#link-cost-centers-to-your-consumption).
+Para associar um centro de custo a essas requisições antes de ler o relatório, siga [Vincular centros de custo ao seu consumo](/verifik-pt/resources/cost-centers#link-cost-centers-to-your-consumption).
 
-- Calls to these endpoints **do not spend credits**.
+- As chamadas a estes endpoints **não gastam créditos**.
 - Cada conta pode fazer **60 requisições por minuto** somando os dois endpoints.
-- Dates are in **UTC**. A report covers at most **12 months**.
+- As datas estão em **UTC**. Um relatório cobre no máximo **12 meses**.
 
 ## Obter uso
 
@@ -45,16 +45,16 @@ GET https://api.verifik.co/v2/usage
 
 | Nome         | Tipo    | Obrigatório | Descrição                                                                                                                               |
 | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `startDate`  | string  | No       | ISO 8601 start of the window. Defaults to 30 days before `endDate`.                                                                       |
-| `endDate`    | string  | No       | ISO 8601 end of the window. Defaults to now. The window can't be longer than 12 months.                                                   |
-| `groupBy`    | string  | No       | `day`, `month`, `endpoint`, `country`, or `costCenter`. Leave it out to get paginated request rows instead of groups.                      |
-| `costCenter` | string  | No       | Cost center id, or `none` for requests without a cost center.                                                                             |
+| `startDate`  | string  | No       | Início do período em ISO 8601. O padrão é 30 dias antes de `endDate`.                                                                       |
+| `endDate`    | string  | No       | Fim do período em ISO 8601. O padrão é agora. O período não pode passar de 12 meses.                                                   |
+| `groupBy`    | string  | No       | `day`, `month`, `endpoint`, `country` ou `costCenter`. Omita para receber linhas de requisições paginadas em vez de grupos.                      |
+| `costCenter` | string  | No       | Id do centro de custo, ou `none` para requisições sem centro de custo.                                                                             |
 | `status`     | string  | No       | `ok`, `failed`, or `timed-out`.                                                                                                           |
 | `page`       | number  | No       | Número da página, começando em 1.                                                                                                               |
-| `limit`      | number  | No       | Items per page. Groups: default 100, up to 500. Request rows (no `groupBy`): default 50, up to 100.                                        |
-| `format`     | string  | No       | `json` (default) or `csv`. CSV responses are sent as a file attachment.                                                                   |
+| `limit`      | number  | No       | Itens por página. Grupos: padrão 100, até 500. Linhas de requisições (sem `groupBy`): padrão 50, até 100.                                        |
+| `format`     | string  | No       | `json` (padrão) ou `csv`. Respostas CSV são enviadas como arquivo anexo.                                                                   |
 
-`country` is the ISO-2 code of the endpoint you called (`/v2/co/...` is `CO`). Endpoints that aren't tied to a country, such as biometrics, are grouped under `null`.
+`country` é o código ISO-2 do endpoint chamado (`/v2/co/...` é `CO`). Endpoints sem país, como os de biometria, ficam agrupados em `null`.
 
 ### Requisição
 
@@ -182,20 +182,20 @@ echo $response->getBody();
 
 | Campo                | Descrição                                                                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `source`             | `apiRequests` when the figures come from request logs. `credits` when the window has no request logs and the totals come from your billing ledger. |
-| `totals`             | Sums for the whole window.                                                                                                                          |
-| `groups[].key`       | The group value: a date, month, endpoint path, ISO-2 country, or cost center id.                                                                    |
-| `groups[].ok`        | Requests that returned a result.                                                                                                                    |
-| `groups[].failed`    | Requests that returned an error, including invalid input and records not found.                                                                     |
-| `groups[].timedOut`  | Requests that ran out of time upstream.                                                                                                             |
-| `groups[].costUSD`   | Amount charged. Only successful requests are charged, so failed and timed-out requests add nothing here.                                            |
-| `groups[].costCenterCode`, `costCenterName` | Present when `groupBy=costCenter`.                                                                                           |
+| `source`             | `apiRequests` quando os números vêm dos logs de requisições. `credits` quando o período não tem logs e os totais vêm do seu registro de cobrança. |
+| `totals`             | Somas de todo o período.                                                                                                                          |
+| `groups[].key`       | Valor do grupo: data, mês, caminho do endpoint, país ISO-2 ou id do centro de custo.                                                                    |
+| `groups[].ok`        | Requisições que retornaram um resultado.                                                                                                                    |
+| `groups[].failed`    | Requisições que retornaram erro, incluindo entrada inválida e registros não encontrados.                                                                     |
+| `groups[].timedOut`  | Requisições que esgotaram o tempo na fonte.                                                                                                             |
+| `groups[].costUSD`   | Valor cobrado. Só requisições bem-sucedidas são cobradas, portanto falhas e tempos esgotados não somam nada aqui.                                            |
+| `groups[].costCenterCode`, `costCenterName` | Presente quando `groupBy=costCenter`.                                                                                           |
 
-When `source` is `credits`, request-level detail such as `failed` and `timedOut` may be zero, because the billing ledger only records charged calls.
+Quando `source` é `credits`, detalhes como `failed` e `timedOut` podem ser zero, porque o registro de cobrança só guarda chamadas cobradas.
 
 ### Exportação CSV
 
-Add `format=csv` to download the same groups as a file:
+Adicione `format=csv` para baixar os mesmos grupos em arquivo:
 
 ```bash
 curl -G "https://api.verifik.co/v2/usage" \
@@ -211,11 +211,11 @@ costCenter,costCenterCode,costCenterName,totalRequests,ok,failed,timedOut,costUS
 ,,,42,30,12,0,8.4
 ```
 
-The last row holds requests without a cost center. Without `groupBy`, the CSV has one row per request with `createdAt`, `endpoint`, `code`, `status`, `statusCode`, `country`, `costCenter`, `cost`, and `duration`. Cells that start with `=`, `+`, `-`, or `@` are prefixed with `'` so spreadsheets don't run them as formulas.
+A última linha reúne as requisições sem centro de custo. Sem `groupBy`, o CSV tem uma linha por requisição com `createdAt`, `endpoint`, `code`, `status`, `statusCode`, `country`, `costCenter`, `cost` e `duration`. Células que começam com `=`, `+`, `-` ou `@` recebem o prefixo `'` para que planilhas não as executem como fórmulas.
 
 ### Cabeçalhos de limite de requisições
 
-Every response from the Usage endpoints on this page (`/v2/usage…`) includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` (Unix seconds). A `429` from these endpoints also includes `Retry-After` in seconds. Other Verifik endpoints do not send these headers on every response.
+Toda resposta dos endpoints de uso desta página (`/v2/usage…`) inclui `X-RateLimit-Limit`, `X-RateLimit-Remaining` e `X-RateLimit-Reset` (segundos Unix). Um `429` desses endpoints também inclui `Retry-After` em segundos. Outros endpoints da Verifik não enviam esses cabeçalhos em todas as respostas.
 
 ## Obter disponibilidade mensal
 
@@ -225,28 +225,28 @@ Every response from the Usage endpoints on this page (`/v2/usage…`) includes `
 GET https://api.verifik.co/v2/usage/availability
 ```
 
-Returns SmartCheck availability for your account for each calendar month (UTC), plus a per-service breakdown. The current month is marked `partial: true` and updates as the month goes on.
+Retorna a disponibilidade do SmartCheck da sua conta por mês calendário (UTC), com detalhamento por serviço. O mês atual vem marcado como `partial: true` e é atualizado ao longo do mês.
 
 ### Parâmetros
 
 | Nome     | Tipo   | Obrigatório | Descrição                                             |
 | -------- | ------ | -------- | ------------------------------------------------------- |
-| `months` | number | No       | How many months to return, 1 to 12. Defaults to 6.      |
-| `code`   | string | No       | Limit the breakdown to one service code.                |
+| `months` | number | No       | Quantos meses retornar, de 1 a 12. O padrão é 6.      |
+| `code`   | string | No       | Limita o detalhamento a um código de serviço.                |
 
-### How availability is measured
+### Como a disponibilidade é medida
 
-Availability is the share of requests the service answered:
+Disponibilidade é a parcela de requisições que o serviço respondeu:
 
 ```
 availability = successes / (successes + serviceFailures)
 ```
 
-- **Successes** are requests that returned a result.
-- **Service failures** are timeouts, `5xx` errors, `408` and `504` responses, and `Endpoint_out_of_service`.
-- **Client errors** (invalid parameters, records not found, authentication errors, and other `4xx` responses) are reported in `clientErrors` and **left out** of the calculation.
+- **Sucessos** são requisições que retornaram um resultado.
+- **Falhas do serviço** são tempos esgotados, erros `5xx`, respostas `408` e `504`, e `Endpoint_out_of_service`.
+- **Erros do cliente** (parâmetros inválidos, registros não encontrados, erros de autenticação e outras respostas `4xx`) aparecem em `clientErrors` e ficam **fora** do cálculo.
 
-`met` compares the month against `target`. It is `null` for a month with no measurable requests.
+`met` compara o mês com `target`. É `null` em um mês sem requisições mensuráveis.
 
 ### Requisição
 
@@ -287,6 +287,6 @@ curl -G "https://api.verifik.co/v2/usage/availability" \
 }
 ```
 
-The same figures appear in the client panel under [Status Check](https://ai.verifik.co/smart-monitor/status-check). See the [Service Level Agreement](/verifik-pt/legal/service-level-agreement) for the commitments these figures are measured against. The published smartCHECK reference target in that agreement is **90%**. The `target` field is the figure configured for the account.
+Os mesmos números aparecem no painel do cliente em [Status Check](https://ai.verifik.co/smart-monitor/status-check). Veja no [acordo de nível de serviço](/verifik-pt/legal/service-level-agreement) os compromissos usados como referência. A meta de referência do smartCHECK publicada nesse acordo é **90%**. O campo `target` é o valor configurado para a conta.
 
-How credits are charged, including the `includeCost=true` parameter on eligible queries, is described in the [Billing and Credit Consumption Policy](/verifik-pt/legal/billing-policy#include-cost).
+A forma de cobrança dos créditos, incluindo o parâmetro `includeCost=true` em consultas elegíveis, está descrita na [política de cobrança e consumo de créditos](/verifik-pt/legal/billing-policy#include-cost).

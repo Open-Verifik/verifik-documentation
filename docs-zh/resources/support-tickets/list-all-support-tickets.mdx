@@ -1,22 +1,22 @@
 ---
 id: list-all-support-tickets
-title: "List All Support Tickets"
+title: "列出所有支持工单"
 sidebar_label: "列出所有支持工单"
-description: "Retrieve a list of all support tickets with optional filtering and pagination"
+description: "获取所有支持工单列表，支持可选筛选和分页"
 hide_table_of_contents: true
 slug: /resources/list-all-support-tickets
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Support Tickets
+# 列出所有支持工单
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets"
-	title="List All Support Tickets"
-	summary="Retrieve a list of support tickets with optional filtering and pagination."
+	title="列出所有支持工单"
+	summary="获取支持工单列表，支持可选筛选和分页。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -36,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "number",
 			"required": false,
-			"description": "Page number for pagination.",
+			"description": "分页页码。",
 			"example": "1"
 		},
 		{
@@ -50,21 +50,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "status",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket status.",
+			"description": "按工单状态筛选。",
 			"example": "open"
 		},
 		{
 			"name": "category",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket category.",
+			"description": "按工单类别筛选。",
 			"example": "technical"
 		},
 		{
 			"name": "priority",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket priority.",
+			"description": "按工单优先级筛选。",
 			"example": "high"
 		}
 	]}

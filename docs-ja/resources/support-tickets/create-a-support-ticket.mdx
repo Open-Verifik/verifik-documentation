@@ -1,22 +1,22 @@
 ---
 id: create-a-support-ticket
-title: "Create a Support Ticket"
+title: "サポートチケットを作成"
 sidebar_label: "サポートチケットの作成"
-description: "Create a new support ticket for customer support"
+description: "カスタマーサポート向けの新しいチケットを作成します"
 hide_table_of_contents: true
 slug: /resources/create-a-support-ticket
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Support Ticket
+# サポートチケットを作成
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets"
-	title="Create a Support Ticket"
-	summary="This endpoint allows you to create a new support ticket for customer support and issue tracking."
+	title="サポートチケットを作成"
+	summary="このエンドポイントでは、カスタマーサポートと問題の追跡のための新しいサポートチケットを作成できます。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -36,14 +36,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "title",
 			"type": "string",
 			"required": true,
-			"description": "The title or subject of the support ticket.",
+			"description": "サポートチケットのタイトルまたは件名。",
 			"example": "API Integration Issue"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": true,
-			"description": "Detailed description of the issue or request."
+			"description": "問題または依頼の詳しい説明。"
 		},
 		{
 			"name": "priority",
@@ -63,12 +63,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "tags",
 			"type": "array of string",
 			"required": false,
-			"description": "Array of tags for categorizing the ticket."
+			"description": "チケットを分類するためのタグの配列。"
 		}
 	]}
 	sampleBody={{
 		"title": "API 連携の問題",
-		"description": "Having trouble integrating the biometric validation API. Getting 401 errors when trying to authenticate.",
+		"description": "生体認証 API の連携で問題が発生しています。認証時に 401 エラーになります。",
 		"priority": "high",
 		"category": "technical",
 		"tags": [
@@ -141,7 +141,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-2",
-			"label": "Error (2)",
+			"label": "エラー (2)",
 			"body": {
 				"error": "Invalid priority level",
 				"message": "INVALID_PRIORITY"

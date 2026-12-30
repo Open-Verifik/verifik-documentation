@@ -2,87 +2,87 @@
 id: support-tickets
 title: "Tickets de suporte"
 sidebar_label: "Tickets de suporte"
-description: "Manage support tickets and customer service interactions"
+description: "Gerencie chamados de suporte e interações de atendimento ao cliente"
 slug: /resources/support-tickets
 ---
 
 ### Visão geral
 
-Support tickets are essential for managing customer service inquiries and technical support. Verifik's Support Ticket system helps you track and resolve customer issues efficiently.
+Os chamados de suporte são essenciais para gerir dúvidas de clientes e suporte técnico. O sistema de chamados da Verifik ajuda você a acompanhar e resolver problemas com eficiência.
 
 #### Principais componentes
 
--   **Ticket Management** - Create and track support tickets
+-   **Gestão de chamados** - Crie e acompanhe chamados de suporte
 -   **Sistema de threads** - Mantém o histórico das conversas
--   **Priority Levels** - Categorize tickets by urgency
--   **Status Tracking** - Monitor ticket resolution progress
--   **File Attachments** - Support document uploads
--   **Assignment System** - Assign tickets to support agents
+-   **Níveis de prioridade** - Classifique chamados por urgência
+-   **Acompanhamento de status** - Monitore o progresso da resolução
+-   **Anexos** - Permite o envio de documentos
+-   **Sistema de atribuição** - Atribua chamados a agentes de suporte
 
 ### Como funcionam os tickets de suporte
 
-Every Support Ticket represents a single customer service interaction that tracks user issues, questions, and requests. When someone submits a support request, Verifik creates a Support Ticket to manage the entire support process from initial submission to resolution.
+Cada chamado representa uma única interação de atendimento, registrando problemas, dúvidas e solicitações do usuário. Quando alguém envia um pedido de suporte, a Verifik cria um chamado para gerir todo o processo, do envio inicial à resolução.
 
-1. **Ticket Creation** - Customers or staff create support tickets through the API
-2. **Categorization** - Tickets are categorized by type and priority
-3. **Assignment** - Tickets can be assigned to support agents
-4. **Communication** - Messages are added as threads to the ticket
+1. **Criação** - Clientes ou equipe criam chamados pela API
+2. **Categorização** - Os chamados são classificados por tipo e prioridade
+3. **Atribuição** - Os chamados podem ser atribuídos a agentes de suporte
+4. **Comunicação** - As mensagens são adicionadas ao chamado como conversas
 5. **Resolução** - Os tickets passam por vários status até serem resolvidos
-6. **Closure** - Resolved tickets are closed with resolution notes
+6. **Encerramento** - Chamados resolvidos são encerrados com notas de resolução
 
 ### O que os tickets de suporte acompanham
 
-Support Tickets are comprehensive tracking systems for customer service interactions:
+Os chamados de suporte são sistemas completos de acompanhamento das interações de atendimento:
 
-#### Ticket Information
+#### Informações do chamado
 
--   Title and description
--   Category and priority level
--   Current status
--   Creation and update timestamps
+-   Título e descrição
+-   Categoria e nível de prioridade
+-   Status atual
+-   Datas de criação e atualização
 -   Agente de suporte designado
 
 #### Processo de suporte
 
--   Status progression (open → in_progress → resolved → closed)
+-   Evolução do status (open → in_progress → resolved → closed)
 -   Escalonamento de prioridade
 -   Designação de agente
 -   Acompanhamento da resolução
 
 #### Comunicação
 
--   Message threads between customer and support
--   Internal notes and comments
+-   Conversas entre cliente e suporte
+-   Notas e comentários internos
 -   Anexos de arquivos
--   Response timestamps
+-   Datas e horários das respostas
 
 ### Endpoints da API
 
-#### Create a Support Ticket
+#### Criar um chamado de suporte
 
 **POST** `/v2/support-tickets`
 
-Creates a new support ticket with the specified details.
+Cria um novo chamado de suporte com os dados informados.
 
-#### Retrieve a Support Ticket
+#### Consultar um chamado de suporte
 
 **GET** `/v2/support-tickets/:id`
 
-Retrieves details of a specific support ticket.
+Obtém os detalhes de um chamado de suporte específico.
 
-#### List All Support Tickets
+#### Listar todos os chamados de suporte
 
 **GET** `/v2/support-tickets`
 
-Lists all support tickets with optional filtering.
+Lista todos os chamados de suporte, com filtros opcionais.
 
 ### Estrutura do objeto de ticket de suporte
 
-For detailed information about the Support Ticket object and its properties, see [The Support Ticket Object](/verifik-pt/resources/the-support-ticket-object).
+Para informações detalhadas sobre o objeto Chamado de suporte e suas propriedades, veja [O objeto Chamado de suporte](/verifik-pt/resources/the-support-ticket-object).
 
 ### Casos de uso
 
--   **Customer Support** - Manage and track customer service requests
+-   **Suporte ao cliente** - Gerencie e acompanhe solicitações de atendimento
 -   **Resolução de problemas** - Agilize os processos de solução
--   **SLA Management** - Track response times and resolution metrics
--   **Communication** - Maintain clear communication with users
+-   **Gestão de SLA** - Acompanhe tempos de resposta e métricas de resolução
+-   **Comunicação** - Mantenha uma comunicação clara com os usuários

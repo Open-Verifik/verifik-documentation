@@ -2,7 +2,7 @@
 id: api-and-permissions-reference
 title: "API, matrice des autorisations et référence MCP"
 sidebar_label: "Référence API, matrice des permissions et MCP"
-description: "Complete 27-module by 8-role RBAC permission matrix, REST API endpoint reference, structured error catalog, and 24 MCP tools for automated access control."
+description: "Matrice complète des permissions RBAC (27 modules, 8 rôles), référence des endpoints REST, catalogue d'erreurs structurées et 24 outils MCP pour automatiser le contrôle d'accès."
 keywords:
   - permission matrix
   - staff endpoints
@@ -19,32 +19,32 @@ import TabItem from '@theme/TabItem';
 
 # API, matrice des autorisations et référence MCP
 
-Use this reference to inspect every resource key, compact action code, REST API endpoint, structured error response, and MCP tool powering Verifik Staff RBAC and Sub-Teams.
+Cette référence présente chaque clé de ressource, code d'action, endpoint REST, réponse d'erreur structurée et outil MCP du RBAC Staff et des Sub-Teams de Verifik.
 
 ---
 
 ## Légende des codes d'action
 
-Verifik evaluates permissions per `(resource, action)` tuple across **27 resources** and **10 granular actions**:
+Verifik évalue les permissions par couple `(resource, action)` sur **27 ressources** et **10 actions précises** :
 
 | Code | Clé d'action | Signification |
 | --- | --- | --- |
-| `R` | `read` | View dashboards, records, configurations, or logs |
-| `C` | `create` | Create new records, invitations, teams, presets, or runs |
-| `U` | `update` | Edit existing records, templates, roles, or team policies |
-| `D` | `delete` | Delete records, templates, teams, or revoke API keys |
-| `E` | `execute` | Trigger live paid lookups, SmartScan, biometrics, or SmartBatch runs |
-| `A` | `approve` | Approve/reject KYC dossiers, KYB companies, alerts, or JIT access requests |
+| `R` | `read` | Consulter tableaux de bord, enregistrements, configurations ou journaux |
+| `C` | `create` | Créer des enregistrements, invitations, équipes, préréglages ou exécutions |
+| `U` | `update` | Modifier des enregistrements, modèles, rôles ou politiques d'équipe |
+| `D` | `delete` | Supprimer des enregistrements, modèles ou équipes, ou révoquer des clés API |
+| `E` | `execute` | Lancer des consultations payantes, SmartScan, de la biométrie ou SmartBatch |
+| `A` | `approve` | Approuver ou rejeter dossiers KYC, entreprises KYB, alertes ou demandes d'accès JIT |
 | `X` | `export` | Exporter des rapports CSV/XLSX, générer/envoyer/télécharger des PDF, créer des liens signés |
-| `K` | `manageKeys` | Mint/manage API keys, webhooks secrets, or workspace keys |
-| `L` | `readAll` | Bypass Sub-Team read isolation (`teamScopedVisibility`) across the workspace |
-| `M` | `manageOwnTeam` | Manage members, child sub-teams, budgets, and JIT requests inside owned/child teams (`team_manager`) |
+| `K` | `manageKeys` | Créer et gérer clés API, secrets de webhook ou clés d'espace de travail |
+| `L` | `readAll` | Contourner l'isolation de lecture des Sub-Teams (`teamScopedVisibility`) dans tout l'espace de travail |
+| `M` | `manageOwnTeam` | Gérer membres, sous-équipes, budgets et demandes JIT de ses équipes (`team_manager`) |
 
 ---
 
 ## Matrice par défaut complète : 27 ressources × 8 rôles
 
-Every column matches `DEFAULT_MATRIX_CODES` in Verifik's authorization engine:
+Chaque colonne correspond à `DEFAULT_MATRIX_CODES` dans le moteur d'autorisation de Verifik :
 
 | Groupe | Clé de ressource | Admin | Responsable d'équipe | Conformité | Développeur | Finance | Opérateur | Concepteur de docs | Lecteur |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -76,97 +76,97 @@ Every column matches `DEFAULT_MATRIX_CODES` in Verifik's authorization engine:
 | **Espace de travail et équipe** | `team` | `RCUDALM` | `RCUDAM` | — | — | — | — | — | — |
 | **Espace de travail et équipe** | `workspaceSettings` | `RUK` | `R` | `R` | `R` | `R` | `R` | `R` | `R` |
 
-:::info Owner-only enforcement
-`workspaceSettings.delete` is stripped on normalization and can **never** be held by any Staff role (`admin` included). Deleting a workspace setting requires a **Workspace Owner** token.
+:::info Réservé au propriétaire
+`workspaceSettings.delete` est retiré lors de la normalisation et ne peut **jamais** être accordé à un rôle Staff (`admin` compris). Supprimer un paramètre d'espace de travail exige un jeton **Workspace Owner**.
 :::
 
 ---
 
 ## Référence rapide des endpoints de l'API REST
 
-Base URL: `https://api.verifik.co` (identical `/v2/...` routes on `https://ai.verifik.co` with Bearer JWT).
+URL de base : `https://api.verifik.co` (routes `/v2/...` identiques sur `https://ai.verifik.co` avec Bearer JWT).
 
 ### Personnel et sessions
 
 | Méthode | Chemin | Description |
 | --- | --- | --- |
-| `GET` | `/v2/staff/me/permissions` | Inspect caller's effective matrix, teams, CECO policy, and request policy |
-| `GET` | `/v2/staff` | List workspace staff (scoped for `team_manager`) |
+| `GET` | `/v2/staff/me/permissions` | Consulter la matrice effective, les équipes et les politiques CECO et de demande de l'appelant |
+| `GET` | `/v2/staff` | Lister le personnel de l'espace de travail (limité pour `team_manager`) |
 | `POST` | `/v2/staff` | Inviter un membre du personnel (`role`, `customRole`, `team`, `additionalTeams`) |
 | `POST` | `/v2/staff/reinvite` | Renvoyer l'e-mail d'invitation du personnel |
 | `GET` | `/v2/staff/:id` | Afficher un membre du personnel |
-| `PUT` | `/v2/staff/:id` | Update role, `team`, `additionalTeams`, or `customPermissions` |
-| `POST` | `/v2/staff/:id/revoke-session` | Rotate staff `JWTPhrase` to invalidate all active tokens |
-| `DELETE` | `/v2/staff/:id/grants/:grantId` | Immediately revoke a staff temporary grant |
+| `PUT` | `/v2/staff/:id` | Mettre à jour le rôle, `team`, `additionalTeams` ou `customPermissions` |
+| `POST` | `/v2/staff/:id/revoke-session` | Renouveler `JWTPhrase` pour invalider tous les jetons actifs |
+| `DELETE` | `/v2/staff/:id/grants/:grantId` | Révoquer immédiatement une autorisation temporaire |
 | `DELETE` | `/v2/staff/:id` | Supprimer un membre du personnel |
 
 ### Rôles personnalisés et catalogue système
 
 | Méthode | Chemin | Description |
 | --- | --- | --- |
-| `GET` | `/v2/client-roles/resources` | List all 27 resource definitions and 10 actions |
-| `GET` | `/v2/client-roles/catalog` | Retrieve resources, built-in role presets, and custom roles |
-| `GET` | `/v2/client-roles` | List tenant custom roles |
+| `GET` | `/v2/client-roles/resources` | Lister les 27 ressources et les 10 actions |
+| `GET` | `/v2/client-roles/catalog` | Obtenir ressources, rôles prédéfinis et rôles personnalisés |
+| `GET` | `/v2/client-roles` | Lister les rôles personnalisés |
 | `POST` | `/v2/client-roles` | Créer un rôle personnalisé (`permissions`, `endpointPolicy`, `allowAccessRequests`) |
-| `POST` | `/v2/client-roles/:id/duplicate` | Clone any built-in preset or custom role |
+| `POST` | `/v2/client-roles/:id/duplicate` | Dupliquer un rôle prédéfini ou personnalisé |
 | `PUT` | `/v2/client-roles/:id` | Mettre à jour un rôle personnalisé |
-| `DELETE` | `/v2/client-roles/:id` | Delete custom role (with optional reassignment) |
+| `DELETE` | `/v2/client-roles/:id` | Supprimer un rôle personnalisé (réaffectation facultative) |
 
 ### Sous-équipes, budgets, clés API et affectations
 
 | Méthode | Chemin | Description |
 | --- | --- | --- |
-| `GET` | `/v2/teams` | List Sub-Teams (`parentTeam`, spend, member counts) |
-| `GET` | `/v2/teams/:id` | Show Sub-Team details |
+| `GET` | `/v2/teams` | Lister les Sub-Teams (`parentTeam`, dépenses, effectifs) |
+| `GET` | `/v2/teams/:id` | Afficher les détails d'une Sub-Team |
 | `POST` | `/v2/teams` | Créer une sous-équipe (`parentTeam`, `monthlyBudget`, verrouillages CECO, `endpointPolicy`) |
-| `PUT` | `/v2/teams/:id` | Update Sub-Team settings, members, or hierarchy |
-| `POST` | `/v2/teams/:id/boost` | Add one-time or recurring monthly budget boost |
-| `POST` | `/v2/teams/:id/api-keys` | Mint a Sub-Team-scoped API key JWT (`{ clientId, teamId }`) |
-| `POST` | `/v2/teams/:id/assign` | Bulk-assign resources or set `visibility: "workspace"` (`team.readAll`) |
+| `PUT` | `/v2/teams/:id` | Mettre à jour paramètres, membres ou hiérarchie de la Sub-Team |
+| `POST` | `/v2/teams/:id/boost` | Ajouter un complément de budget ponctuel ou mensuel récurrent |
+| `POST` | `/v2/teams/:id/api-keys` | Créer un JWT de clé API limité à une Sub-Team (`{ clientId, teamId }`) |
+| `POST` | `/v2/teams/:id/assign` | Affecter des ressources en masse ou définir `visibility: "workspace"` (`team.readAll`) |
 | `DELETE` | `/v2/teams/:id` | Supprimer une sous-équipe (rattache les équipes enfants, nettoie `additionalTeams`) |
 
 ### Demandes d'accès, journaux d'audit, CECO et liens signés
 
 | Méthode | Chemin | Description |
 | --- | --- | --- |
-| `POST` | `/v2/staff-access-requests` | Submit JIT request (`resource_access`, `role_upgrade`, `budget_increase`) |
-| `GET` | `/v2/staff-access-requests/mine` | List caller's own submitted access requests |
-| `GET` | `/v2/staff-access-requests` | List workspace/team pending & historical requests |
-| `POST` | `/v2/staff-access-requests/:id/approve` | Approve request and activate grant or budget boost |
-| `POST` | `/v2/staff-access-requests/:id/reject` | Reject pending request |
-| `POST` | `/v2/staff-access-requests/:id/cancel` | Cancel own pending request |
-| `POST` | `/v2/staff-access-requests/:id/revoke` | Immediately revoke an approved temporary grant |
-| `GET` | `/v2/staff-audit-logs` | Query/export immutable RBAC & team audit trail (`json` or `csv`) |
+| `POST` | `/v2/staff-access-requests` | Envoyer une demande JIT (`resource_access`, `role_upgrade`, `budget_increase`) |
+| `GET` | `/v2/staff-access-requests/mine` | Lister ses propres demandes d'accès |
+| `GET` | `/v2/staff-access-requests` | Lister les demandes en attente et passées de l'espace ou de l'équipe |
+| `POST` | `/v2/staff-access-requests/:id/approve` | Approuver la demande et activer l'autorisation ou le budget |
+| `POST` | `/v2/staff-access-requests/:id/reject` | Rejeter une demande en attente |
+| `POST` | `/v2/staff-access-requests/:id/cancel` | Annuler sa propre demande en attente |
+| `POST` | `/v2/staff-access-requests/:id/revoke` | Révoquer immédiatement une autorisation temporaire approuvée |
+| `GET` | `/v2/staff-audit-logs` | Consulter ou exporter la piste d'audit immuable RBAC et équipes (`json` ou `csv`) |
 | `PUT` | `/v2/client-settings/:id` | Configurer `staffAccessPolicy` (`teamScopedVisibility`, `requireTeamApiKeys`) |
-| `GET` / `POST` | `/v2/cost-centers` | List or create Cost Centers (CECOs) |
+| `GET` / `POST` | `/v2/cost-centers` | Lister ou créer des centres de coûts (CECO) |
 | `GET` | `/v2/usage/cost-center-statement` | Relevé de consommation mensuel par CECO et sous-équipe (`json`, `csv`, `xlsx`) |
 | `POST` | `/v2/smart-reports/:id/signed-link` | Générer une URL de téléchargement PDF signée HMAC de courte durée (max. `86400` s) |
-| `GET` | `/v2/smart-reports/:id/download` | Download PDF (HMAC `sig` + `exp` query params, or Bearer JWT) |
+| `GET` | `/v2/smart-reports/:id/download` | Télécharger le PDF (paramètres HMAC `sig` + `exp`, ou Bearer JWT) |
 
 ---
 
-## Structured Error Reference
+## Référence des erreurs structurées
 
-| HTTP | Error `message` / Reason | When It Occurs & How to Resolve |
+| HTTP | `message` d'erreur / motif | Quand elle survient et comment la résoudre |
 | --- | --- | --- |
-| `403` | `insufficient_staff_permissions` | Caller lacks `(resource, action)`. Includes `canRequestAccess` boolean so UI/agents know whether `POST /v2/staff-access-requests` is allowed (`false` for `report_builder`). |
-| `403` | `owner_only` | Operation requires Workspace Owner or SuperAdmin (for example deleting `ClientSettings`). |
-| `403` | `cannot_escalate_permissions` | Staff actor attempted to create/assign permissions above their own effective ceiling. |
-| `403` | `team_out_of_scope` | Cross-team read, write, staff invite, or request approval outside the caller's `team` + `additionalTeams` + `parentTeam` subtree. |
-| `403` | `team_api_key_required` | Workspace has `staffAccessPolicy.requireTeamApiKeys: true` and caller used a plain client token instead of a Sub-Team API key. |
-| `403` | `team_paused` | Target Sub-Team `status` is `"paused"`. Resume the Sub-Team to re-enable executions. |
-| `403` | `team_budget_exceeded` | Team monthly credit cap reached under `"hard"` enforcement. Payload includes boost metadata for requesting or applying `POST /v2/teams/:id/boost`. |
-| `403` | `team_feature_budget_exceeded` | Per-endpoint prefix cap (`featureBudgets`) reached for the target team. |
-| `400` | `cost_center_not_allowed_for_team` | Requested `x-cost-center` header is outside the Sub-Team's `allowedCostCenters` / `defaultCostCenter` when `enforceCostCenter: true`. |
+| `403` | `insufficient_staff_permissions` | L'appelant n'a pas `(resource, action)`. Inclut le booléen `canRequestAccess` pour que l'interface ou les agents sachent si `POST /v2/staff-access-requests` est autorisé (`false` pour `report_builder`). |
+| `403` | `owner_only` | L'opération exige Workspace Owner ou SuperAdmin (par exemple supprimer `ClientSettings`). |
+| `403` | `cannot_escalate_permissions` | Un membre du Staff a tenté de créer ou d'attribuer des permissions supérieures aux siennes. |
+| `403` | `team_out_of_scope` | Lecture, écriture, invitation ou approbation entre équipes hors du périmètre `team` + `additionalTeams` + `parentTeam` de l'appelant. |
+| `403` | `team_api_key_required` | L'espace de travail a `staffAccessPolicy.requireTeamApiKeys: true` et l'appelant a utilisé un jeton client simple au lieu d'une clé API de Sub-Team. |
+| `403` | `team_paused` | Le `status` de la Sub-Team cible est `"paused"`. Réactivez-la pour permettre à nouveau les exécutions. |
+| `403` | `team_budget_exceeded` | Plafond mensuel de crédits de l'équipe atteint en mode `"hard"`. La réponse inclut les informations pour demander ou appliquer `POST /v2/teams/:id/boost`. |
+| `403` | `team_feature_budget_exceeded` | Plafond par préfixe d'endpoint (`featureBudgets`) atteint pour l'équipe cible. |
+| `400` | `cost_center_not_allowed_for_team` | L'en-tête `x-cost-center` demandé n'est pas dans `allowedCostCenters` / `defaultCostCenter` de la Sub-Team alors que `enforceCostCenter: true`. |
 
 ---
 
 ## Intégration des agents IA et de MCP
 
-All Team, Role, Staff, Access Request, Audit Log, Cost Center, CECO Statement, and Signed Link operations are published as Bearer-authenticated MCP tools on **`https://ai.verifik.co/mcp`** so agents such as Claude, Cursor, Gemini, and Grok can automate multi-country provisioning safely.
+Toutes les opérations sur les équipes, rôles, Staff, demandes d'accès, journaux d'audit, centres de coûts, relevés CECO et liens signés sont publiées comme outils MCP authentifiés par Bearer sur **`https://ai.verifik.co/mcp`**, afin que des agents comme Claude, Cursor, Gemini et Grok automatisent la mise en place multi-pays en toute sécurité.
 
-:::warning Bearer JWT required on MCP
-`TeamRBAC` MCP tools require your own Verifik Bearer JWT (`VERIFIK_JWT`) and are never exposed unauthenticated or over anonymous x402 billing routes.
+:::warning Bearer JWT requis sur MCP
+Les outils MCP `TeamRBAC` exigent votre propre Bearer JWT Verifik (`VERIFIK_JWT`) et ne sont jamais exposés sans authentification ni via les routes de facturation anonymes x402.
 :::
 
 <Tabs groupId="mcp-config">
@@ -206,31 +206,31 @@ curl -X POST https://ai.verifik.co/mcp \
 </TabItem>
 </Tabs>
 
-### Complete Catalog of 24 Team & RBAC MCP Tools
+### Catalogue complet des 24 outils MCP Team et RBAC
 
-| Catégorie | MCP Tool Name | Correspondance HTTP | Objectif |
+| Catégorie | Nom de l'outil MCP | Correspondance HTTP | Objectif |
 | --- | --- | --- | --- |
-| **Sous-équipes** | `teams_list` | `GET /v2/teams` | List Sub-Teams, monthly spend, and members |
+| **Sous-équipes** | `teams_list` | `GET /v2/teams` | Lister les Sub-Teams, dépenses mensuelles et membres |
 | **Sous-équipes** | `teams_create` | `POST /v2/teams` | Créer une sous-équipe (`parentTeam`, verrouillage CECO, budget, politique) |
-| **Sous-équipes** | `teams_update` | `PUT /v2/teams/{id}` | Update Sub-Team hierarchy, budget, CECO lock, or members |
-| **Sous-équipes** | `teams_delete` | `DELETE /v2/teams/{id}` | Delete Sub-Team with optional reassignment |
-| **Sous-équipes** | `teams_assign_resources` | `POST /v2/teams/{id}/assign` | Bulk-assign assets or set `visibility: "workspace"` |
-| **Sous-équipes** | `teams_create_api_key` | `POST /v2/teams/{id}/api-keys` | Mint a `{ clientId, teamId }` Sub-Team API key JWT |
-| **Rôles** | `roles_catalog` | `GET /v2/client-roles/catalog` | Fetch resources, 8 system presets, and custom roles |
-| **Rôles** | `roles_create` | `POST /v2/client-roles` | Create a custom tenant role |
-| **Rôles** | `roles_update` | `PUT /v2/client-roles/{id}` | Update an existing custom role |
-| **Rôles** | `roles_duplicate` | `POST /v2/client-roles/{id}/duplicate` | Clone a built-in preset or custom role |
-| **Rôles** | `roles_delete` | `DELETE /v2/client-roles/{id}` | Delete a custom role |
-| **Personnel** | `staff_list` | `GET /v2/staff` | List workspace/team staff members |
-| **Personnel** | `staff_invite` | `POST /v2/staff` | Invite staff with role, `team`, and `additionalTeams` |
-| **Personnel** | `staff_update` | `PUT /v2/staff/{id}` | Update role, `team`, `additionalTeams`, or overrides |
-| **Personnel** | `staff_my_permissions` | `GET /v2/staff/me/permissions` | Inspect caller's effective RBAC matrix and policy |
-| **Demandes d'accès** | `access_requests_list` | `GET /v2/staff-access-requests` | List pending & historical JIT access requests |
-| **Demandes d'accès** | `access_requests_approve` | `POST /v2/staff-access-requests/{id}/approve` | Approve request and activate grant or boost |
-| **Demandes d'accès** | `access_requests_reject` | `POST /v2/staff-access-requests/{id}/reject` | Reject a pending access request |
-| **Demandes d'accès** | `access_requests_revoke` | `POST /v2/staff-access-requests/{id}/revoke` | Immediately revoke an active temporary grant |
-| **Centres de coûts** | `cost_centers_list` | `GET /v2/cost-centers` | List active CECO codes |
-| **Centres de coûts** | `cost_centers_create` | `POST /v2/cost-centers` | Create a Cost Center code |
+| **Sous-équipes** | `teams_update` | `PUT /v2/teams/{id}` | Mettre à jour hiérarchie, budget, verrou CECO ou membres de la Sub-Team |
+| **Sous-équipes** | `teams_delete` | `DELETE /v2/teams/{id}` | Supprimer une Sub-Team (réaffectation facultative) |
+| **Sous-équipes** | `teams_assign_resources` | `POST /v2/teams/{id}/assign` | Affecter des ressources en masse ou définir `visibility: "workspace"` |
+| **Sous-équipes** | `teams_create_api_key` | `POST /v2/teams/{id}/api-keys` | Créer un JWT de clé API de Sub-Team `{ clientId, teamId }` |
+| **Rôles** | `roles_catalog` | `GET /v2/client-roles/catalog` | Obtenir ressources, 8 rôles système et rôles personnalisés |
+| **Rôles** | `roles_create` | `POST /v2/client-roles` | Créer un rôle personnalisé |
+| **Rôles** | `roles_update` | `PUT /v2/client-roles/{id}` | Mettre à jour un rôle personnalisé |
+| **Rôles** | `roles_duplicate` | `POST /v2/client-roles/{id}/duplicate` | Dupliquer un rôle prédéfini ou personnalisé |
+| **Rôles** | `roles_delete` | `DELETE /v2/client-roles/{id}` | Supprimer un rôle personnalisé |
+| **Personnel** | `staff_list` | `GET /v2/staff` | Lister le personnel de l'espace ou de l'équipe |
+| **Personnel** | `staff_invite` | `POST /v2/staff` | Inviter du personnel avec rôle, `team` et `additionalTeams` |
+| **Personnel** | `staff_update` | `PUT /v2/staff/{id}` | Mettre à jour rôle, `team`, `additionalTeams` ou exceptions |
+| **Personnel** | `staff_my_permissions` | `GET /v2/staff/me/permissions` | Consulter la matrice RBAC effective et la politique de l'appelant |
+| **Demandes d'accès** | `access_requests_list` | `GET /v2/staff-access-requests` | Lister les demandes d'accès JIT en attente et passées |
+| **Demandes d'accès** | `access_requests_approve` | `POST /v2/staff-access-requests/{id}/approve` | Approuver la demande et activer l'autorisation ou le complément |
+| **Demandes d'accès** | `access_requests_reject` | `POST /v2/staff-access-requests/{id}/reject` | Rejeter une demande d'accès en attente |
+| **Demandes d'accès** | `access_requests_revoke` | `POST /v2/staff-access-requests/{id}/revoke` | Révoquer immédiatement une autorisation temporaire active |
+| **Centres de coûts** | `cost_centers_list` | `GET /v2/cost-centers` | Lister les codes CECO actifs |
+| **Centres de coûts** | `cost_centers_create` | `POST /v2/cost-centers` | Créer un code de centre de coûts |
 | **Consommation** | `usage_cost_center_statement` | `GET /v2/usage/cost-center-statement` | Exporter le relevé mensuel par CECO + sous-équipe (`json`/`csv`) |
 | **Audit** | `staff_audit_logs_list` | `GET /v2/staff-audit-logs` | Interroger les événements d'audit RBAC immuables, par équipe |
 | **SmartReports** | `smart_report_create_signed_link` | `POST /v2/smart-reports/{id}/signed-link` | Générer un lien PDF signé HMAC de courte durée (24 h max.) |

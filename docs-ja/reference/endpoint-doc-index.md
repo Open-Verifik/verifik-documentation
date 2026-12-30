@@ -6559,7 +6559,7 @@ grouped by country or topic. Use it when you have a raw URL fragment (e.g. `v2/c
 
 If the search bar didn't find your endpoint, this page lists every API path along with whitespace-tokenized aliases so it shows up regardless of how you typed the URL.
 
-_Last regenerated: 2026-12-30T03:08:35.438Z_
+_Last regenerated: 2026-12-30T04:38:19.497Z_
 
 ## Argentina
 
@@ -6639,7 +6639,7 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | `v2/cl/vehicle-soap-plate` | v2 cl vehicle-soap-plate cl/vehicle-soap-plate /cl/vehicle-soap-plate api/cl/vehicle-soap-plate /api/cl/vehicle-soap-plate api cl vehicle-soap-plate api.verifik.co/v2/cl/vehicle-soap-plate https://api.verifik.co/v2/cl/vehicle-soap-plate GET v2/cl/vehicle-soap-plate GET /v2/cl/vehicle-soap-plate | [🇨🇱 Chile - Vehicle SOAP (by plate)](/vehicle-validation/chile/vehicle-soap-plate) |
 | `v2/cl/vehicle-stolen` | v2 cl vehicle-stolen cl/vehicle-stolen /cl/vehicle-stolen api/cl/vehicle-stolen /api/cl/vehicle-stolen api cl vehicle-stolen api.verifik.co/v2/cl/vehicle-stolen https://api.verifik.co/v2/cl/vehicle-stolen GET v2/cl/vehicle-stolen GET /v2/cl/vehicle-stolen | [🇨🇱 Chile - Stolen Vehicle](/vehicle-validation/chile/vehicle-stolen) |
 
-## コロンビア
+## Colombia
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -6982,7 +6982,7 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/tw/company` | v2 tw company tw/company /tw/company api/tw/company /api/tw/company api tw company api.verifik.co/v2/tw/company https://api.verifik.co/v2/tw/company GET v2/tw/company GET /v2/tw/company | [Taiwan — Business & Corporate Registry Lookup (KYB)](/business-validation/taiwan-company-lookup) |
 
-## 米国
+## United States
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7011,14 +7011,14 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/anti-kleptocracy-visa` | v2 anti-kleptocracy-visa anti-kleptocracy-visa /anti-kleptocracy-visa api/anti-kleptocracy-visa /api/anti-kleptocracy-visa api anti-kleptocracy-visa api.verifik.co/v2/anti-kleptocracy-visa https://api.verifik.co/v2/anti-kleptocracy-visa GET v2/anti-kleptocracy-visa GET /v2/anti-kleptocracy-visa | [Anti-Kleptocracy and Human Rights Visa Restrictions](/background-check/international/anti-kleptocracy-visa) |
 
-## アプリログイン
+## App Logins
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
 | `v2/app-logins` | v2 app-logins app-logins /app-logins api/app-logins /api/app-logins api app-logins api.verifik.co/v2/app-logins https://api.verifik.co/v2/app-logins GET v2/app-logins GET /v2/app-logins | [List All App Logins](/resources/list-all-app-logins) |
-| `v2/app-logins/{id}` | v2/app-logins /v2/app-logins v2 app-logins app-logins /app-logins api/app-logins /api/app-logins api app-logins | [アプリログインの取得](/verifik-ja/resources/retrieve-an-app-login) |
+| `v2/app-logins/{id}` | v2/app-logins /v2/app-logins v2 app-logins app-logins /app-logins api/app-logins /api/app-logins api app-logins | [Retrieve an App Login](/resources/retrieve-an-app-login) |
 
-## アプリ登録
+## App Registrations
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7046,7 +7046,7 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/austria-sanctions` | v2 austria-sanctions austria-sanctions /austria-sanctions api/austria-sanctions /api/austria-sanctions api austria-sanctions api.verifik.co/v2/austria-sanctions https://api.verifik.co/v2/austria-sanctions GET v2/austria-sanctions GET /v2/austria-sanctions | [Austrian National Bank Terrorism Financing Restrictions](/background-check/international/austria-sanctions) |
 
-## 認証
+## Auth
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7073,7 +7073,7 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/belgium-sanctions` | v2 belgium-sanctions belgium-sanctions /belgium-sanctions api/belgium-sanctions /api/belgium-sanctions api belgium-sanctions api.verifik.co/v2/belgium-sanctions https://api.verifik.co/v2/belgium-sanctions GET v2/belgium-sanctions GET /v2/belgium-sanctions | [Belgian Financial Sanctions](/background-check/international/belgium-sanctions) |
 
-## 生体認証
+## Biometric Validations
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7177,7 +7177,7 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/clients/me` | v2 clients me clients/me /clients/me api/clients/me /api/clients/me api clients me api.verifik.co/v2/clients/me https://api.verifik.co/v2/clients/me GET v2/clients/me GET /v2/clients/me | [Account Information](/clients/account-information) |
 
-## コミュニケーション
+## Communication
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7192,7 +7192,7 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | `v2/cost-centers` | v2 cost-centers cost-centers /cost-centers api/cost-centers /api/cost-centers api cost-centers api.verifik.co/v2/cost-centers https://api.verifik.co/v2/cost-centers GET v2/cost-centers GET /v2/cost-centers | [Create a Cost Center](/resources/create-a-cost-center) |
 | `v2/cost-centers/{id}` | v2/cost-centers /v2/cost-centers v2 cost-centers cost-centers /cost-centers api/cost-centers /api/cost-centers api cost-centers | [Deactivate a Cost Center](/resources/delete-a-cost-center) |
 
-## クレジット
+## Credits
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7261,14 +7261,14 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/dea` | v2 dea dea /dea api/dea /api/dea api dea api.verifik.co/v2/dea https://api.verifik.co/v2/dea GET v2/dea GET /v2/dea | [DEA Background Check](/background-check/international/dea-background-check) |
 
-## 書類ライブネス
+## Document Liveness
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
 | `v2/document-liveness` | v2 document-liveness document-liveness /document-liveness api/document-liveness /api/document-liveness api document-liveness api.verifik.co/v2/document-liveness https://api.verifik.co/v2/document-liveness GET v2/document-liveness GET /v2/document-liveness | [Create a Document Liveness Validation](/resources/create-a-document-liveness) |
 | `v2/document-liveness/{id}` | v2/document-liveness /v2/document-liveness v2 document-liveness document-liveness /document-liveness api/document-liveness /api/document-liveness api document-liveness | [Delete a Document Liveness Validation](/resources/delete-a-document-liveness) |
 
-## 書類検証
+## Document Validations
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7296,13 +7296,13 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/egypt-terrorists` | v2 egypt-terrorists egypt-terrorists /egypt-terrorists api/egypt-terrorists /api/egypt-terrorists api egypt-terrorists api.verifik.co/v2/egypt-terrorists https://api.verifik.co/v2/egypt-terrorists GET v2/egypt-terrorists GET /v2/egypt-terrorists | [Egypt Domestic Terrorist List](/background-check/international/egypt-terrorists) |
 
-## メール検証
+## Email Validations
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
-| `v2/email-validations` | v2 email-validations email-validations /email-validations api/email-validations /api/email-validations api email-validations api.verifik.co/v2/email-validations https://api.verifik.co/v2/email-validations GET v2/email-validations GET /v2/email-validations | [メール検証の作成](/verifik-ja/resources/create-an-email-validation) |
+| `v2/email-validations` | v2 email-validations email-validations /email-validations api/email-validations /api/email-validations api email-validations api.verifik.co/v2/email-validations https://api.verifik.co/v2/email-validations GET v2/email-validations GET /v2/email-validations | [Create an Email Validation](/resources/create-an-email-validation) |
 | `v2/email-validations/{id}` | v2/email-validations /v2/email-validations v2 email-validations email-validations /email-validations api/email-validations /api/email-validations api email-validations | [Validate an App Registration Email Validation](/resources/app-registrations/validate-an-app-registration-email-validation) |
-| `v2/email-validations/{id}/validate` | v2/email-validations/validate /v2/email-validations/validate v2 email-validations validate email-validations/validate /email-validations/validate api/email-validations/validate /api/email-validations/validate api email-validations validate | [メール検証の確認](/verifik-ja/resources/validate-an-email-validation) |
+| `v2/email-validations/{id}/validate` | v2/email-validations/validate /v2/email-validations/validate v2 email-validations validate email-validations/validate /email-validations/validate api/email-validations/validate /api/email-validations/validate api email-validations validate | [Validate an Email Validation](/resources/validate-an-email-validation) |
 | `v2/email-validations/app-registration` | v2 email-validations app-registration email-validations/app-registration /email-validations/app-registration api/email-validations/app-registration /api/email-validations/app-registration api email-validations app-registration api.verifik.co/v2/email-validations/app-registration https://api.verifik.co/v2/email-validations/app-registration GET v2/email-validations/app-registration GET /v2/email-validations/app-registration | [Create an App Registration Email Validation](/resources/app-registrations/create-an-app-registration-email-validation) |
 
 ## Esma Sanctions
@@ -7378,10 +7378,10 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | `v2/face-recognition/face-validation` | v2 face-recognition face-validation face-recognition/face-validation /face-recognition/face-validation api/face-recognition/face-validation /api/face-recognition/face-validation api face-recognition face-validation api.verifik.co/v2/face-recognition/face-validation https://api.verifik.co/v2/face-recognition/face-validation GET v2/face-recognition/face-validation GET /v2/face-recognition/face-validation | [Face Detection](/biometrics/face-validation) |
 | `v2/face-recognition/liveness` | v2 face-recognition liveness face-recognition/liveness /face-recognition/liveness api/face-recognition/liveness /api/face-recognition/liveness api face-recognition liveness api.verifik.co/v2/face-recognition/liveness https://api.verifik.co/v2/face-recognition/liveness GET v2/face-recognition/liveness GET /v2/face-recognition/liveness | [Liveness Detection](/biometrics/liveness) |
 | `v2/face-recognition/liveness-score` | v2 face-recognition liveness-score face-recognition/liveness-score /face-recognition/liveness-score api/face-recognition/liveness-score /api/face-recognition/liveness-score api face-recognition liveness-score api.verifik.co/v2/face-recognition/liveness-score https://api.verifik.co/v2/face-recognition/liveness-score GET v2/face-recognition/liveness-score GET /v2/face-recognition/liveness-score | [Liveness Score](/biometrics/liveness-score) |
-| `v2/face-recognition/persons` | v2 face-recognition persons face-recognition/persons /face-recognition/persons api/face-recognition/persons /api/face-recognition/persons api face-recognition persons api.verifik.co/v2/face-recognition/persons https://api.verifik.co/v2/face-recognition/persons GET v2/face-recognition/persons GET /v2/face-recognition/persons | [人物を作成](/verifik-ja/resources/create-a-person) |
-| `v2/face-recognition/persons/{id}` | v2/face-recognition/persons /v2/face-recognition/persons v2 face-recognition persons face-recognition/persons /face-recognition/persons api/face-recognition/persons /api/face-recognition/persons api face-recognition persons | [人物を削除](/verifik-ja/resources/persons/delete-a-person) |
-| `v2/face-recognition/persons/lookup` | v2 face-recognition persons lookup face-recognition/persons/lookup /face-recognition/persons/lookup api/face-recognition/persons/lookup /api/face-recognition/persons/lookup api face-recognition persons lookup persons/lookup /persons/lookup api.verifik.co/v2/face-recognition/persons/lookup https://api.verifik.co/v2/face-recognition/persons/lookup GET v2/face-recognition/persons/lookup GET /v2/face-recognition/persons/lookup | [氏名による人物の照会](/verifik-ja/resources/lookup-a-person) |
-| `v2/face-recognition/persons/search-live-face` | v2 face-recognition persons search-live-face face-recognition/persons/search-live-face /face-recognition/persons/search-live-face api/face-recognition/persons/search-live-face /api/face-recognition/persons/search-live-face api face-recognition persons search-live-face persons/search-live-face /persons/search-live-face api.verifik.co/v2/face-recognition/persons/search-live-face https://api.verifik.co/v2/face-recognition/persons/search-live-face GET v2/face-recognition/persons/search-live-face GET /v2/face-recognition/persons/search-live-face | [ライブネス判定付きで人物を作成](/verifik-ja/resources/create-a-person-with-liveness) |
+| `v2/face-recognition/persons` | v2 face-recognition persons face-recognition/persons /face-recognition/persons api/face-recognition/persons /api/face-recognition/persons api face-recognition persons api.verifik.co/v2/face-recognition/persons https://api.verifik.co/v2/face-recognition/persons GET v2/face-recognition/persons GET /v2/face-recognition/persons | [Create a Person](/resources/create-a-person) |
+| `v2/face-recognition/persons/{id}` | v2/face-recognition/persons /v2/face-recognition/persons v2 face-recognition persons face-recognition/persons /face-recognition/persons api/face-recognition/persons /api/face-recognition/persons api face-recognition persons | [Delete a Person](/resources/persons/delete-a-person) |
+| `v2/face-recognition/persons/lookup` | v2 face-recognition persons lookup face-recognition/persons/lookup /face-recognition/persons/lookup api/face-recognition/persons/lookup /api/face-recognition/persons/lookup api face-recognition persons lookup persons/lookup /persons/lookup api.verifik.co/v2/face-recognition/persons/lookup https://api.verifik.co/v2/face-recognition/persons/lookup GET v2/face-recognition/persons/lookup GET /v2/face-recognition/persons/lookup | [Lookup a Person by Name](/resources/lookup-a-person) |
+| `v2/face-recognition/persons/search-live-face` | v2 face-recognition persons search-live-face face-recognition/persons/search-live-face /face-recognition/persons/search-live-face api/face-recognition/persons/search-live-face /api/face-recognition/persons/search-live-face api face-recognition persons search-live-face persons/search-live-face /persons/search-live-face api.verifik.co/v2/face-recognition/persons/search-live-face https://api.verifik.co/v2/face-recognition/persons/search-live-face GET v2/face-recognition/persons/search-live-face GET /v2/face-recognition/persons/search-live-face | [Create a Person with Liveness](/resources/create-a-person-with-liveness) |
 | `v2/face-recognition/search` | v2 face-recognition search face-recognition/search /face-recognition/search api/face-recognition/search /api/face-recognition/search api face-recognition search api.verifik.co/v2/face-recognition/search https://api.verifik.co/v2/face-recognition/search GET v2/face-recognition/search GET /v2/face-recognition/search | ['Face Search (1:N)'](/biometrics/search) |
 | `v2/face-recognition/search-active-user` | v2 face-recognition search-active-user face-recognition/search-active-user /face-recognition/search-active-user api/face-recognition/search-active-user /api/face-recognition/search-active-user api face-recognition search-active-user api.verifik.co/v2/face-recognition/search-active-user https://api.verifik.co/v2/face-recognition/search-active-user GET v2/face-recognition/search-active-user GET /v2/face-recognition/search-active-user | ['Face Search 1:N (Active User)'](/biometrics/search-active-user) |
 | `v2/face-recognition/search-live-face` | v2 face-recognition search-live-face face-recognition/search-live-face /face-recognition/search-live-face api/face-recognition/search-live-face /api/face-recognition/search-live-face api face-recognition search-live-face api.verifik.co/v2/face-recognition/search-live-face https://api.verifik.co/v2/face-recognition/search-live-face GET v2/face-recognition/search-live-face GET /v2/face-recognition/search-live-face | ['Face Search 1:N (Live)'](/biometrics/search-live-face) |
@@ -7782,7 +7782,7 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/palestine-pma-freezing` | v2 palestine-pma-freezing palestine-pma-freezing /palestine-pma-freezing api/palestine-pma-freezing /api/palestine-pma-freezing api palestine-pma-freezing api.verifik.co/v2/palestine-pma-freezing https://api.verifik.co/v2/palestine-pma-freezing GET v2/palestine-pma-freezing GET /v2/palestine-pma-freezing | [Palestine Monetary Authority Local Freezing List](/background-check/international/palestine-pma-freezing) |
 
-## パスポート
+## Passport
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7827,13 +7827,13 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/politie-opsporingslijst` | v2 politie-opsporingslijst politie-opsporingslijst /politie-opsporingslijst api/politie-opsporingslijst /api/politie-opsporingslijst api politie-opsporingslijst api.verifik.co/v2/politie-opsporingslijst https://api.verifik.co/v2/politie-opsporingslijst GET v2/politie-opsporingslijst GET /v2/politie-opsporingslijst | [Netherlands Police Nationale Opsporingslijst](/background-check/international/politie-opsporingslijst) |
 
-## プロジェクトフロー
+## Project Flows
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
 | `v2/project-flows` | v2 project-flows project-flows /project-flows api/project-flows /api/project-flows api project-flows api.verifik.co/v2/project-flows https://api.verifik.co/v2/project-flows GET v2/project-flows GET /v2/project-flows | [Smart Enroll Project Flow](/resources/project-flows/create-a-project-flow/smart-enroll-project-flow) |
 
-## プロジェクト
+## Projects
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |
@@ -7973,7 +7973,7 @@ _Last regenerated: 2026-12-30T03:08:35.438Z_
 | --- | --- | --- |
 | `v2/spain-police-wanted` | v2 spain-police-wanted spain-police-wanted /spain-police-wanted api/spain-police-wanted /api/spain-police-wanted api spain-police-wanted api.verifik.co/v2/spain-police-wanted https://api.verifik.co/v2/spain-police-wanted GET v2/spain-police-wanted GET /v2/spain-police-wanted | [Spain National Police Most Wanted List](/background-check/international/spain-police-wanted) |
 
-## サポートチケット
+## Support Tickets
 
 | Endpoint | Aliases | Page |
 | --- | --- | --- |

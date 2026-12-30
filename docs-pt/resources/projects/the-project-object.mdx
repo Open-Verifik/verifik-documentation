@@ -16,86 +16,86 @@ O objeto Project representa os projetos da sua conta Verifik. É no projeto que 
 **Tipo:** String  
 **Obrigatório:** Sim
 
-Name of the project.
+Nome do projeto.
 
 #### `allowedCountries`
 **Tipo:** Array de String  
 **Obrigatório:** Sim
 
-Countries where enrollment is allowed (geo allow-list). Use specific country names (for example `"Colombia"`, `"United States"`) or `"All"` to allow every country. This does **not** auto-configure accepted document types—those are set per country on the project flow Documents step.
+Países onde o cadastro é permitido (lista de permissão geográfica). Use nomes de países específicos (por exemplo `"Colombia"`, `"United States"`) ou `"All"` para permitir todos os países. Isso **não** configura automaticamente os tipos de documento aceitos: eles são definidos por país na etapa Documentos do fluxo de projeto.
 
 #### `contactEmail`
 **Tipo:** String  
 **Obrigatório:** Sim
 
-Primary email address of the project owner.
+E-mail principal do proprietário do projeto.
 
 #### `privacyUrl`
 **Tipo:** String  
 **Obrigatório:** Sim
 
-Link to your privacy policy.
+Link para a sua política de privacidade.
 
 #### `termsAndConditionsUrl`
 **Tipo:** String  
 **Obrigatório:** Sim
 
-Link to your terms and conditions.
+Link para os seus termos e condições.
 
 #### `client`
 **Tipo:** string (id de referência)  
 **Obrigatório:** Sim
 
-Reference to the client who owns this project.
+Referência ao cliente dono deste projeto.
 
 #### `status`
 **Tipo:** String  
 **Obrigatório:** Não
 
-Status of the project. Can be:
-* `active` - Project is active
-* `inactive` - Project is inactive
-* `pending` - Project is pending approval
+Status do projeto. Pode ser:
+* `active` - O projeto está ativo
+* `inactive` - O projeto está inativo
+* `pending` - O projeto aguarda aprovação
 
 #### `branding`
 **Tipo:** Object  
 **Obrigatório:** Não
 
-Branding information for the project:
+Informações de marca do projeto:
 * `logo` - URL do logotipo do projeto
 * `primaryColor` - Cor primária da marca
 * `secondaryColor` - Cor secundária da marca
-* `customDomain` - Custom domain for the project
+* `customDomain` - Domínio personalizado do projeto
 
 #### `settings`
 **Tipo:** Object  
 **Obrigatório:** Não
 
-Project-specific settings (legacy nested object in some docs examples):
+Configurações específicas do projeto (objeto aninhado legado em alguns exemplos da documentação):
 * `timezone` - Fuso horário do projeto
-* `webhookUrl` - Default webhook URL for notifications
+* `webhookUrl` - URL de webhook padrão para notificações
 
 #### `defaultLanguage`
 **Tipo:** String  
-**Required:** No  
+**Obrigatório:** Não  
 
-Default enrollee UI and OTP email locale for SmartEnroll / SmartAccess when the request omits `language` and the user has not saved another preference in the browser. Common values: `en`, `es`, `br`, `fr`, `ja`, `kr`, `cn`. Default: `"en"`. The enrollee can still override via the in-flow language picker; the SDK then sends that `language` on OTP requests.
+Idioma padrão da interface e dos e-mails de OTP no SmartEnroll / SmartAccess quando a requisição omite `language` e o usuário não salvou outra preferência no navegador. Valores comuns: `en`, `es`, `br`, `fr`, `ja`, `kr`, `cn`. Padrão: `"en"`. O usuário ainda pode mudar pelo seletor de idioma do fluxo; o SDK então envia esse `language` nas requisições de OTP.
 
 #### `createdAt`
 **Tipo:** Date  
 **Obrigatório:** Sim
 
-Timestamp when the project was created.
+Data e hora de criação do projeto.
 
 #### `updatedAt`
 **Tipo:** Date  
 **Obrigatório:** Sim
 
-Timestamp when the project was last updated.
+Data e hora da última atualização do projeto.
 
 ### Países permitidos
 
-Use `"All"` to allow enrollment from every country. Named countries commonly used include:
+Use `"All"` para permitir o cadastro de todos os países. Entre os países mais usados estão:
 
 | País | País | País |
 |---------|---------|---------|
