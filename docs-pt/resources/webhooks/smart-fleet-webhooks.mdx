@@ -14,9 +14,9 @@ O SmartFleet entrega notificações de alerta pelo mesmo registro **Webhook** us
 
 :::info Como a URL de destino é escolhida
 
-1. Se a regra de monitoramento definir uma **`webhookUrl`**, a Verifik busca um Webhook **ativo** do cliente com essa URL (ou recorre ao primeiro webhook ativo ao resolver a entrega).
-2. Caso contrário, usa-se o primeiro endpoint Webhook ativo do cliente.
-3. Se nenhum webhook puder ser resolvido, a entrega é registrada como **`skipped`** com `no_webhook_configured`.
+1. Se a regra de monitoramento definir uma **`webhookUrl`**, só é usado o Webhook **ativo** do cliente com exatamente essa URL. Se ele não existir, a entrega é registrada como **`failed`** com `webhook_url_not_registered` e o alerta não é enviado a nenhum outro webhook.
+2. Se a regra não tiver `webhookUrl`, usa-se o primeiro endpoint Webhook ativo do cliente.
+3. Se o cliente não tiver nenhum webhook ativo, a entrega é registrada como **`skipped`** com `no_webhook_configured`.
 
 Cadastre endpoints em **Webhooks** no painel e selecione o canal webhook na regra de monitoramento do SmartFleet.
 
