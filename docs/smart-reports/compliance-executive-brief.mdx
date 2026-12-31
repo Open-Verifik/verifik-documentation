@@ -1,0 +1,468 @@
+---
+id: compliance-executive-brief
+title: Compliance Executive Brief & Q&A
+description: Generate calibrated AI compliance triage, bilingual (EN/ES) executive briefs, and stateful analyst follow-up Q&A from VerificationScore checks or stored SmartReports.
+slug: /smart-reports/compliance-executive-brief
+hide_table_of_contents: true
+keywords:
+  - v2/score/verification/brief
+  - /v2/score/verification/brief
+  - v2/score/verification/qa
+  - /v2/score/verification/qa
+  - POST /v2/score/verification/brief
+  - POST /v2/score/verification/qa
+  - verification score brief
+  - compliance executive brief
+  - compliance qa
+  - verifik_compliance_brief
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import ApiEndpointWorkbench from "@site/src/components/ApiEndpointWorkbench";
+
+# Compliance Executive Brief & Q&A
+
+Extend Verifik's deterministic **VerificationScore** engine with calibrated compliance triage, bilingual (**English** / **Spanish**) structured executive briefs, and stateful multi-turn analyst Q&A over already-obtained verification check payloads or stored **SmartReport** batch rows.
+
+:::info Zero upstream re-queries & strict source confidentiality
+Both endpoints evaluate checks you have already obtained (or rows already stored on a SmartReport). They **never** re-query external registries, introduce **zero** additional registry billing side effects, and enforce a multi-layer confidentiality sanitizer so internal upstream identifiers are never exposed — referring generically to *"the official source"* (`en`) or *"la fuente oficial"* (`es`).
+:::
+
+---
+
+## 1. Generate Compliance Executive Brief
+
+`POST /v2/score/verification/brief` computes the deterministic **VerificationScore** (via the same engine as `POST /v2/score/verification`), evaluates calibrated triage probabilities (`APPROVE`, `MANUAL_REVIEW`, `ESCALATE`, `REJECT`), and produces a structured bilingual compliance brief together with a stateful `interactionId` for follow-up questions.
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/score/verification/brief"
+	title="Generate Compliance Executive Brief"
+	summary="Score inline checks[] or a stored SmartReport (reportId + optional rowIndex), compute calibrated compliance triage, and return a bilingual structured executive brief with a stateful interactionId."
+	badges={[
+		{ label: "Bilingual EN / ES", tone: "info" },
+		{ label: "Zero upstream re-queries", tone: "success" },
+		{ label: "MCP Tool: verifik_compliance_brief", tone: "success" },
+	]}
+	mcpTool="verifik_compliance_brief"
+	headers={[
+		{
+			name: "Content-Type",
+			value: "application/json",
+			required: true,
+			description: "Request payload format.",
+		},
+		{
+			name: "Accept",
+			value: "application/json",
+			required: true,
+			description: "Response format.",
+		},
+		{
+			name: "Authorization",
+			value: "Bearer <VERIFIK_JWT>",
+			required: true,
+			description: "Tenant-scoped Verifik Bearer JWT. Flow principals (AppRegistration/AppLogin) are rejected with 403.",
+		},
+	]}
+	bodyParams={[
+		{
+			name: "checks",
+			type: "array",
+			required: "conditional",
+			description: "Inline array of already-obtained verification check results (up to 200 items). Required if `reportId` is omitted.",
+		},
+		{
+			name: "reportId",
+			type: "string",
+			required: "conditional",
+			description: "Stored SmartReport ObjectId belonging to your tenant. Required if `checks` is omitted.",
+		},
+		{
+			name: "rowIndex",
+			type: "integer",
+			required: false,
+			description: "Optional zero-based batch row index when scoring a single row of a multi-row SmartReport.",
+		},
+		{
+			name: "profile",
+			type: "string",
+			required: false,
+			example: "kyc",
+			description: "Optional VerificationScore profile identifier (e.g. `kyc`, `kyb`, `cabify_driver`, `fleet`, `lending`). See [List score profiles](/smart-reports/list-score-profiles).",
+		},
+		{
+			name: "applicant",
+			type: "object",
+			required: false,
+			description: "Optional applicant metadata (`fullName`, `documentNumber`, `plate`, `vin`, `requiredLicenseClass`) for cross-check consistency scoring.",
+		},
+		{
+			name: "lang",
+			type: "string",
+			required: false,
+			default: "en",
+			example: "en",
+			description: "Output language for the executive brief: `en` (English, default) or `es` (Spanish).",
+		},
+	]}
+	sampleBody={{
+		profile: "kyc",
+		lang: "en",
+		applicant: {
+			fullName: "MARIA FERNANDA ROJAS",
+			documentNumber: "1020304050",
+		},
+		checks: [
+			{
+				featureCode: "colombia_api_identity_lookup",
+				httpStatus: 200,
+				data: {
+					fullName: "MARIA FERNANDA ROJAS",
+					documentNumber: "1020304050",
+					status: "VALID",
+				},
+			},
+			{
+				featureCode: "colombia_api_background_check",
+				httpStatus: 200,
+				data: {
+					hasRecords: false,
+				},
+			},
+		],
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-brief",
+			label: "200 (Calibrated Triage + Executive Brief)",
+			body: {
+				data: {
+					score: {
+						profile: "kyc",
+						profileLabel: "KYC",
+						score: 0.96,
+						score100: 96,
+						decision: "approve",
+						band: "high",
+						coverage: 1,
+						coveragePercent: 100,
+						confidence: 0.98,
+						confidenceLabel: "high",
+						knockouts: [],
+						categories: [
+							{
+								category: "identity",
+								score: 1,
+								status: "pass",
+								answered: 1,
+								total: 1,
+							},
+							{
+								category: "background",
+								score: 0.92,
+								status: "pass",
+								answered: 1,
+								total: 1,
+							},
+						],
+						reasons: [],
+					},
+					triage: {
+						triageAction: {
+							choice: "APPROVE",
+							confidence: 0.9412,
+							probabilities: {
+								APPROVE: 0.9412,
+								MANUAL_REVIEW: 0.0488,
+								ESCALATE: 0.0075,
+								REJECT: 0.0025,
+							},
+						},
+						amlSanctionsConcern: {
+							flagged: false,
+							probability: 0.021,
+							confidence: 0.979,
+						},
+						identityDiscrepancy: {
+							flagged: false,
+							probability: 0.015,
+							confidence: 0.985,
+						},
+						overallRiskTier: {
+							score: 0.18,
+							tier: 0,
+							label: "MINIMAL",
+							confidence: 0.93,
+							probabilities: {
+								"0": 0.93,
+								"1": 0.06,
+								"2": 0.01,
+								"3": 0,
+								"4": 0,
+							},
+						},
+					},
+					brief: {
+						headline: "Applicant cleared across identity and background checks (96/100)",
+						executiveSummary:
+							"All critical verification checks answered cleanly with 100% coverage and no knockout flags. The applicant's name and document number match the official source, and no adverse background indicators were detected.",
+						riskHighlights: [],
+						positiveSignals: [
+							"Identity document status confirmed valid against the official source.",
+							"No disqualifying criminal, sanctions, or watchlist indicators reported.",
+							"Full 100% check coverage with high scoring confidence.",
+						],
+						recommendedNextSteps: [
+							"Proceed with standard onboarding approval under the KYC profile.",
+							"Retain the verification brief in the customer compliance audit file.",
+						],
+						applicantFollowUpDraft:
+							"Thank you for completing your identity verification. Your verification has been approved and no further action is needed.",
+					},
+					interactionId: "int_01J9EXAMPLEBRIEF8X4K2M",
+					lang: "en",
+					aiAvailable: true,
+				},
+			},
+		},
+		{
+			status: 200,
+			id: "200-fallback",
+			label: "200 (Deterministic Fallback When AI Unconfigured)",
+			body: {
+				data: {
+					score: {
+						profile: "kyc",
+						score: 0.96,
+						score100: 96,
+						decision: "approve",
+						coverage: 1,
+						knockouts: [],
+					},
+					triage: null,
+					brief: null,
+					interactionId: null,
+					lang: "en",
+					aiAvailable: false,
+					reason: "ai_not_configured",
+				},
+			},
+		},
+		{
+			status: 409,
+			id: "409-missing",
+			label: "409 (Missing checks or reportId)",
+			body: {
+				code: "MissingParameter",
+				message: "checks or reportId is required",
+			},
+		},
+	]}
+/>
+
+### Calibrated `triage` Schema
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `triage.triageAction` | `object` | `{ choice, confidence, probabilities }` where `choice` is `APPROVE`, `MANUAL_REVIEW`, `ESCALATE`, or `REJECT`. |
+| `triage.amlSanctionsConcern` | `object` | `{ flagged, probability, confidence }` indicating potential AML, sanctions, PEP, debarment, or financial-crime signals (`flagged: probability >= 0.5`). |
+| `triage.identityDiscrepancy` | `object` | `{ flagged, probability, confidence }` indicating document validity issues, name mismatches, vital status flags, or biometric discrepancies. |
+| `triage.overallRiskTier` | `object` | `{ score, tier, label, confidence, probabilities }` on a `0–4` rubric scale (`0: MINIMAL`, `1: LOW`, `2: MODERATE`, `3: HIGH`, `4: CRITICAL`). |
+
+### Structured `brief` Schema
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `brief.headline` | `string` | Concise executive headline summarizing the verification outcome in the requested `lang`. |
+| `brief.executiveSummary` | `string` | 2–4 sentence compliance executive summary covering score, coverage, and material findings. |
+| `brief.riskHighlights` | `string[]` | Up to 10 risk findings, knockouts, discrepancies, or coverage gaps (sanitized to generic source phrasing). |
+| `brief.positiveSignals` | `string[]` | Up to 10 cleared checks and positive compliance indicators. |
+| `brief.recommendedNextSteps` | `string[]` | Up to 8 actionable compliance analyst recommendations. |
+| `brief.applicantFollowUpDraft` | `string` | Client-safe, polite follow-up message draft requesting clarification or confirming approval. |
+
+---
+
+## 2. Stateful Compliance Follow-Up Q&A
+
+`POST /v2/score/verification/qa` continues a compliance brief session using the returned `interactionId`, letting analysts or AI agents ask follow-up questions without re-sending raw check payloads. Each response returns an updated `interactionId` that can be chained across multiple turns.
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/score/verification/qa"
+	title="Ask Compliance Follow-Up Question"
+	summary="Ask a stateful follow-up compliance question grounded strictly in a prior executive brief interactionId, with tenant ownership enforcement and output confidentiality sanitization."
+	badges={[
+		{ label: "Stateful multi-turn Q&A", tone: "info" },
+		{ label: "Tenant-pinned interactionId", tone: "warning" },
+		{ label: "MCP Tool: verifik_compliance_brief", tone: "success" },
+	]}
+	mcpTool="verifik_compliance_brief"
+	headers={[
+		{
+			name: "Content-Type",
+			value: "application/json",
+			required: true,
+			description: "Request payload format.",
+		},
+		{
+			name: "Accept",
+			value: "application/json",
+			required: true,
+			description: "Response format.",
+		},
+		{
+			name: "Authorization",
+			value: "Bearer <VERIFIK_JWT>",
+			required: true,
+			description: "Must belong to the same tenant that created the `interactionId`.",
+		},
+	]}
+	bodyParams={[
+		{
+			name: "interactionId",
+			type: "string",
+			required: true,
+			example: "int_01J9EXAMPLEBRIEF8X4K2M",
+			description: "Stateful interaction identifier (`1–200` chars) returned by `POST /v2/score/verification/brief` or a prior `/v2/score/verification/qa` response.",
+		},
+		{
+			name: "question",
+			type: "string",
+			required: true,
+			example: "Did any identity or background checks flag a knockout condition?",
+			description: "Follow-up compliance question (`1–2000` chars) grounded in the prior verification brief.",
+		},
+		{
+			name: "lang",
+			type: "string",
+			required: false,
+			default: "en",
+			example: "en",
+			description: "Preferred answer language: `en` (English, default) or `es` (Spanish).",
+		},
+	]}
+	sampleBody={{
+		interactionId: "int_01J9EXAMPLEBRIEF8X4K2M",
+		question: "Did any identity or background checks flag a knockout condition?",
+		lang: "en",
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-qa",
+			label: "200 (Grounded Follow-Up Answer)",
+			body: {
+				data: {
+					answer:
+						"No knockout conditions were triggered. Both the identity verification against the official source and the background check passed with 100% check coverage and an overall score of 96/100.",
+					interactionId: "int_01J9EXAMPLEQA9Z7P1Q",
+					lang: "en",
+					aiAvailable: true,
+				},
+			},
+		},
+		{
+			status: 404,
+			id: "404-interaction",
+			label: "404 (Interaction Not Found / Cross-Tenant Denied)",
+			body: {
+				code: "interaction_not_found",
+				message: "Interaction not found",
+			},
+		},
+		{
+			status: 409,
+			id: "409-qa-missing",
+			label: "409 (Missing interactionId or question)",
+			body: {
+				code: "MissingParameter",
+				message: "interactionId and question are required",
+			},
+		},
+	]}
+/>
+
+---
+
+## End-to-End Examples (Brief → Follow-Up Q&A)
+
+<Tabs>
+  <TabItem value="report-id" label="From Stored SmartReport (cURL)" default>
+
+```bash
+# 1) Generate a Spanish compliance executive brief from a stored SmartReport row
+BRIEF_RES=$(curl -sS -X POST "https://api.verifik.co/v2/score/verification/brief" \
+  -H "Authorization: Bearer $VERIFIK_JWT" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "reportId": "6740a1b2c3d4e5f678901234",
+    "rowIndex": 0,
+    "profile": "kyc",
+    "lang": "es"
+  }')
+
+echo "$BRIEF_RES"
+
+# 2) Ask a stateful follow-up question using the returned interactionId
+INTERACTION_ID=$(echo "$BRIEF_RES" | jq -r '.data.interactionId')
+
+curl -sS -X POST "https://api.verifik.co/v2/score/verification/qa" \
+  -H "Authorization: Bearer $VERIFIK_JWT" \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"interactionId\": \"$INTERACTION_ID\",
+    \"question\": \"¿Qué documentos adicionales deberíamos solicitar al aplicante?\",
+    \"lang\": \"es\"
+  }"
+```
+
+  </TabItem>
+  <TabItem value="mcp" label="Via Verifik MCP (verifik_compliance_brief)">
+
+Both endpoints are exposed through a single curated MCP tool (`verifik_compliance_brief`) in the [Verifik Antigravity Plugin](/ai/antigravity-plugin):
+
+```json
+// Step 1: Generate brief from a stored SmartReport
+{
+  "name": "verifik_compliance_brief",
+  "arguments": {
+    "reportId": "6740a1b2c3d4e5f678901234",
+    "rowIndex": 0,
+    "lang": "en"
+  }
+}
+
+// Step 2: Ask a stateful follow-up question
+{
+  "name": "verifik_compliance_brief",
+  "arguments": {
+    "interactionId": "int_01J9EXAMPLEBRIEF8X4K2M",
+    "question": "Summarize the top risk highlights for our compliance committee.",
+    "lang": "en"
+  }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+---
+
+## Security & Tenant Isolation
+
+- **Per-client JWT required:** Both routes require a valid tenant JWT (`Client`, `Staff`, or `SuperAdmin`). End-user flow tokens (`AppRegistration`, `AppLogin`, or SmartLink sessions) are rejected with `403 Forbidden`.
+- **Cross-tenant `interactionId` isolation:** Interaction sessions are pinned to the creating tenant. Attempting to query another tenant's `interactionId` returns `404`.
+- **Defense-in-depth confidentiality sanitizer:** Input check payloads are scrubbed before AI evaluation and generated briefs/answers are scrubbed again before returning to your application, ensuring internal source names, hostnames, proxy IPs, and stack traces never appear in outputs.
+
+## Related
+
+- [SmartReports Overview](/smart-reports)
+- [List Score Profiles](/smart-reports/list-score-profiles)
+- [Run a Smart Report](/smart-reports/run-a-smart-report)
+- [Antigravity Plugin & MCP OAuth 2.1](/ai/antigravity-plugin)
+- [Adverse Media & AI Disambiguation](/background-check/adverse-media-google-rss)
