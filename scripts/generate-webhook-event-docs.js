@@ -7,7 +7,7 @@
  *   1. Validates `src/data/webhook-events-catalog.json` (schema, EN/ES parity, valid JSON,
  *      lifecycle links, and ZERO confidential upstream/third-party vendor leaks).
  *   2. Emits `static/webhooks-events-catalog.json` (public machine-readable spec).
- *   3. Emits standalone MDX pages for all 7 locales (84 x 7 = 588 pages):
+ *   3. Emits standalone MDX pages for all 7 locales (88 x 7 = 616 pages):
  *        - docs/resources/webhooks/events/<slugEn>.mdx
  *        - docs-es/resources/webhooks/eventos/<slugEs>.mdx
  *        - docs-{fr,pt,ko,ja,zh}/resources/webhooks/events/<slugEn>.mdx
