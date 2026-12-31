@@ -1,38 +1,39 @@
 ---
 id: verify-face
-title: 'Verify Face (1:1 vs enrolled person)'
-description: Match probe face images against a specific enrolled person by ID
-slug: /biometrics/verify-face
+title: "核验人脸（与已注册人员 1:1 比对）"
+sidebar_label: "验证人脸（与已登记人员 1:1）"
+description: "按 ID 将探测人脸图像与特定的已注册人员进行匹配"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/verify
   - POST /v2/face-recognition/verify
+slug: /biometrics/verify-face
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Verify Face (1:1 vs enrolled person)
+# 核验人脸（与已注册人员 1:1 比对）
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/verify"
-	title="Verify Face (1:1 vs Enrolled Person)"
-	summary="Verify that one or more probe face images match a specific enrolled person by MongoDB _id, returning the enrolled profile and similarity score when min_score is met."
+	title="核验人脸（与已注册人员 1:1 比对）"
+	summary="验证一张或多张探测人脸图像是否与通过 MongoDB _id 指定的已注册人员匹配，达到 min_score 时返回已注册的资料和相似度分数。"
 	badges={[
-		{ label: "1:1 Against Enrolled Person ID", tone: "info" },
-		{ label: "Optional Collection Scope", tone: "success" },
+		{ label: "与已注册人员 ID 进行 1:1 比对", tone: "info" },
+		{ label: "可选的集合范围", tone: "success" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{ name: "id", type: "string", required: true, example: "68defec6a9a7b4933d5652f3", description: "MongoDB `_id` of the enrolled person to verify against." },
-		{ name: "images", type: "string[]", required: true, description: "Raw base64 face images of the subject." },
-		{ name: "min_score", type: "number", required: true, example: 0.75, description: "Match threshold (`0.5`–`1.0`)." },
-		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Engine mode (`FAST` or `ACCURATE`)." },
-		{ name: "collection_id", type: "string", required: false, description: "Optional collection scope when the person belongs to multiple collections." },
+		{ name: "id", type: "string", required: true, example: "68defec6a9a7b4933d5652f3", description: "要验证的已注册人员的 MongoDB `_id`。" },
+		{ name: "images", type: "string[]", required: true, description: "对象的原始 base64 人脸图像。" },
+		{ name: "min_score", type: "number", required: true, example: 0.75, description: "匹配阈值（`0.5`–`1.0`）。" },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "引擎模式（`FAST` 或 `ACCURATE`）。" },
+		{ name: "collection_id", type: "string", required: false, description: "当人员属于多个集合时，可选的集合范围。" },
 	]}
 	sampleBody={{
 		id: "68defec6a9a7b4933d5652f3",
@@ -45,7 +46,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Verified enrolled person profile and similarity score.",
+			description: "已验证的注册人员资料和相似度分数。",
 			body: {
 				id: "9DVKW",
 				data: {
@@ -67,21 +68,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 说明
 
-- Unlike [Face Search (1:N)](/verifik-zh/biometrics/search), use this when you already know which enrolled person `id` to test against.
-- For comparing two arbitrary image sets without an enrolled `id`, use [Face Comparison](/verifik-zh/biometrics/compare).
+- 与[人脸搜索（1:N）](/verifik-zh/biometrics/search)不同，当您已知道要比对的已注册人员 `id` 时，请使用此接口。
+- 如需在没有已注册 `id` 的情况下比对任意两组图像，请使用[人脸比对](/verifik-zh/biometrics/compare)。
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/verify
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `id`, `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Optional: `collection_id`.
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`id`、`images`、`min_score`（`0.5`–`1.0`）、`search_mode`。可选：`collection_id`。
 
 </details>

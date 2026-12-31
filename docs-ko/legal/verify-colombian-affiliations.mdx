@@ -1,8 +1,7 @@
 ---
 id: verify-colombian-affiliations
-title: Colombia — Health & social security affiliations
-description: 'Query Colombian EPS, ARL, pension (AP), compensation funds, and severance (cesantías) via GET /v2/co/afiliaciones.'
-slug: /legal/verify-colombian-affiliations
+title: "콜롬비아 — 건강 및 사회보장 가입 정보"
+description: "GET /v2/co/afiliaciones로 콜롬비아의 EPS, ARL, 연금(AP), 가족수당기금, 퇴직금(cesantías)을 조회합니다."
 hide_table_of_contents: true
 keywords:
   - v2/co/afiliaciones
@@ -17,6 +16,7 @@ keywords:
   - GET /v2/co/afiliaciones
   - co/afiliaciones
   - /co/afiliaciones
+slug: /legal/verify-colombian-affiliations
 ---
 
 import Head from '@docusaurus/Head';
@@ -40,14 +40,14 @@ export const structuredData = {
 	<script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 </Head>
 
-# Colombia — Health & social security affiliations
+# 콜롬비아 — 건강 및 사회보장 가입 정보
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/afiliaciones"
-	title="Colombia — Health & social security affiliations"
-	summary="Query-only GET; pass documentType, documentNumber, and date (DD/MM/YYYY)."
+	title="콜롬비아 — 건강 및 사회보장 가입 정보"
+	summary="쿼리 전용 GET입니다. documentType, documentNumber, date(DD/MM/YYYY)를 전달하세요."
 	headers={[
 		{
 			"name": "Accept",
@@ -67,21 +67,21 @@ export const structuredData = {
 			"name": "documentType",
 			"type": "string",
 			"required": true,
-			"description": "One of CC, CE, PA, PE.",
+			"description": "CC, CE, PA, PE 중 하나.",
 			"example": "CC"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document number without spaces or punctuation (min. length enforced by API).",
+			"description": "공백이나 구두점 없는 문서 번호(최소 길이는 API에서 적용).",
 			"example": "123456789"
 		},
 		{
 			"name": "date",
 			"type": "string",
 			"required": true,
-			"description": "Issue date of the document in DD/MM/YYYY.",
+			"description": "DD/MM/YYYY 형식의 문서 발급일.",
 			"example": "05/05/2020"
 		}
 	]}
@@ -188,46 +188,46 @@ export const structuredData = {
 	]}
 />
 
-Verifik returns **affiliation and personal data** for a Colombian individual from official **health and social security** sources (including **RUAF / SISPRO** flows), using **document type**, **document number**, and **document issue date**. Typical blocks include **EPS** (health), **ARL** (occupational risk), **pension (AP)**, **caja de compensación**, and **cesantías**, plus **personal** fields when returned by the source.
+Verifik은 **문서 유형**, **문서 번호**, **문서 발급일**을 사용하여 공식 **건강 및 사회보장** 출처(**RUAF / SISPRO** 플로우 포함)에서 콜롬비아 개인의 **가입 및 개인 데이터**를 반환합니다. 일반적인 블록에는 **EPS**(건강), **ARL**(산업재해), **연금(AP)**, **caja de compensación**, **cesantías**가 있으며, 출처에서 반환하는 경우 **개인** 필드도 포함됩니다.
 
-This endpoint is **GET-only** (query parameters). Use it for **employment**, **benefits**, and **compliance** checks where this data is allowed.
+이 엔드포인트는 **GET 전용**입니다(쿼리 매개변수). 이 데이터의 사용이 허용되는 **고용**, **복리후생**, **규정 준수** 점검에 사용하세요.
 
-## What this API returns
+## 이 API가 반환하는 내용
 
-- **Personal** summary (names, ID line, sex, cut-off date) when available
-- **EPS**: regime, affiliation date, status, municipality, etc.
-- **ARL**: risk entries with administrator, activity, municipality
-- **Pension (AP)**: pension regimes and administrators
-- **Caja de compensación** and **cesantías** blocks (may be empty arrays)
-- A **signed** Verifik response
+- 제공되는 경우 **개인** 요약(이름, 신분증 정보, 성별, 기준일)
+- **EPS**: 제도 유형, 가입일, 상태, 지자체 등
+- **ARL**: 관리 기관, 활동, 지자체가 포함된 위험 항목
+- **연금(AP)**: 연금 제도 및 관리 기관
+- **caja de compensación** 및 **cesantías** 블록(빈 배열일 수 있음)
+- **서명된** Verifik 응답
 
-## Features
+## 기능
 
-- **Supported document types** at validation: **CC**, **CE**, **PA**, **PE**
-- **Issue date** must match **`DD/MM/YYYY`**
+- 검증 시 **지원되는 문서 유형**: **CC**, **CE**, **PA**, **PE**
+- **발급일**은 **`DD/MM/YYYY`** 형식이어야 합니다
 
-## Use cases
+## 사용 사례
 
-- **Employment** and **contractor** onboarding
-- **Benefits** and **payroll** eligibility checks
+- **직원** 및 **계약자** 온보딩
+- **복리후생** 및 **급여** 자격 점검
 
-### Notes
+### 참고
 
-- **`date`** is the **document issue date**, not the date of birth.
-- This route is exposed as **GET** with **query parameters** only (no **POST** in the current backend).
-- **`PE`** is **permiso especial de permanencia** (as used in the integration), not “PEP” in the sense of politically exposed persons.
-- A **404** (record not found or incorrect expedition date) is billed. Connection failures (captcha, timeout, or upstream outage) return **409** with `Unable to connect to the source. Please try again later.` and are not billed.
-- Response fields can include **special-category personal data**; use only where permitted by law and policy.
+- **`date`** 는 생년월일이 아니라 **문서 발급일**입니다.
+- 이 경로는 **쿼리 매개변수**만 사용하는 **GET**으로 제공됩니다(현재 백엔드에는 **POST** 없음).
+- **`PE`** 는 (연동에서 사용되는 의미로) **permiso especial de permanencia**이며, 정치적 주요 인물을 뜻하는 ‘PEP’가 아닙니다.
+- **404**(기록 없음 또는 잘못된 발급일)는 과금됩니다. 연결 실패(캡차, 시간 초과, 출처 장애)는 `Unable to connect to the source. Please try again later.` 메시지와 함께 **409**를 반환하며 과금되지 않습니다.
+- 응답 필드에는 **특수 범주의 개인 데이터**가 포함될 수 있습니다. 법률과 정책이 허용하는 경우에만 사용하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/co/afiliaciones
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `date`
 
 </details>

@@ -1,13 +1,13 @@
-# Update Account Retention Policy
+# 계정 보관 정책 업데이트
 
-> Configure default data retention and storage modes across your entire Verifik account
+> Verifik 계정 전체의 기본 데이터 보관 및 저장 모드를 설정합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/data-retention/update-client-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/client-settings/data`
 
-Updates the account-wide Data Retention Policy on ClientSettings.data. All projects and project flows inherit these settings unless explicitly overridden.
+ClientSettings.data의 계정 전체 데이터 보관 정책을 업데이트합니다. 명시적으로 재정의하지 않는 한 모든 프로젝트와 프로젝트 플로우가 이 설정을 상속합니다.
 
 ### Headers
 
@@ -20,10 +20,10 @@ Updates the account-wide Data Retention Policy on ClientSettings.data. All proje
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | `storage` | Default storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled |
+| `mode` | `string` | No | `storage` | 기본 저장 모드(store, ephemeral, none) |
+| `types` | `object` | No | — | documentImages, faceImages, ocrExtraction, documentLiveness에 대한 세부 설정 |
+| `webhookHoldHours` | `number` | No | — | 웹훅 보관 시간(24~72시간) |
+| `allowManualDelete` | `boolean` | No | — | 수동 삭제 경로의 활성화 여부 |
 
 ### Sample Responses
 
@@ -68,10 +68,10 @@ Updates the account-wide Data Retention Policy on ClientSettings.data. All proje
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/client-settings/data
 ```
 
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- 본문 매개변수: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`

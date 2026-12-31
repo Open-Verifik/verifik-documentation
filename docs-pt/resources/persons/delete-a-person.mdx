@@ -1,0 +1,75 @@
+---
+id: delete-a-person
+title: "Excluir uma pessoa"
+description: "Exclua o registro de uma pessoa do sistema de reconhecimento facial"
+slug: /resources/persons/delete-a-person
+hide_table_of_contents: true
+keywords:
+  - 'v2/face-recognition/persons/{id}'
+  - 'DELETE /v2/face-recognition/persons/{id}'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Excluir uma pessoa
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/persons/{id}"
+	title="Excluir uma pessoa"
+	summary="Exclua permanentemente uma pessoa e suas codificações faciais do índice de reconhecimento facial, ou envie o parâmetro de consulta opcional collection para removê-la de apenas uma coleção."
+	badges={[
+		{ label: "Exclusão biométrica permanente", tone: "warning" },
+		{ label: "MCP: face_recognition_persons_delete", tone: "info" },
+	]}
+	mcpTool="face_recognition_persons_delete"
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Formato da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "person_123456789", description: "`_id` do MongoDB da pessoa." },
+	]}
+	queryParams={[
+		{ name: "collection", type: "string", required: false, description: "ID opcional de uma coleção para remover a pessoa só dessa coleção, em vez de excluir o registro completo, quando ela ainda pertence a outras coleções." },
+	]}
+	sampleParams={{ id: "person_123456789" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Confirmação da pessoa excluída.",
+			body: {
+				id: "PD5M1",
+				data: { _id: "person_123456789" },
+				signature: { message: "Certified by Verifik.co", dateTime: "December 9, 2026 3:00 PM" },
+			},
+		},
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Person not found", message: "PERSON_NOT_FOUND" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+	]}
+	aiNotes={[
+		"Operação destrutiva: exige confirmação humana explícita (e confirm: true ao usar a ferramenta MCP face_recognition_persons_delete).",
+	]}
+/>
+
+## Notas
+
+- **Exclusão permanente**: quando a pessoa é removida por completo, as codificações faciais e os dados de cadastro relacionados são excluídos permanentemente.
+- **Parâmetro `collection`**: use quando você só precisa remover a pessoa de uma coleção.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/face-recognition/persons/{id}
+```
+
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de rota: `id` (obrigatório). Consulta opcional: `collection`.
+
+</details>

@@ -215,16 +215,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 一个人可以持有多本执照，因此 `cedulas` 是数组。CURP 持有人的民事记录见 [墨西哥公民（CURP）](/verifik-zh/identity/mexico)。选民凭证见 [INE 验证](/verifik-zh/identity/mexico-ine)。仅需卫生执照时见 [卫生从业人员执照](/verifik-zh/identity/mexico-health-worker)。
 
-## API reference
+## API 参考
 
-### How matching works
+### 匹配原理
 
 - **CURP。** 先返回与该 CURP 关联的执照（`matchMethod: "curp"`）。如果没有直接关联，Verifik 会解析 CURP 持有人的官方姓名，再搜索精确的全名匹配。这一步不另收费（`matchMethod: "curp_to_name"`，并带有 `matchNote`）。带有同一 CURP 的行优先。否则返回没有 CURP、但姓名精确匹配的行。
 - **`ambiguous: true`** 表示这些行属于多个机构与注册年份分组，因此可能是同名者。请核对各行，或改用执照号码查询。
 - **CEDULA。** 执照号码的精确匹配（`matchMethod: "license"`）。
 - **姓名。** 忽略重音和大小写的全名精确匹配（`matchMethod: "name"`）。`ambiguous` 使用同一机构/年份规则。优先使用 CURP。
 
-### Notes
+### 备注
 
 - 有效 CURP 的持有人若没有执照，则返回 **404**，沙盒中也是如此。空的 `cedulas` 数组不是成功响应。
 - `ambiguous: true` 表示各行跨越多个机构和注册年份。请核对各行，或按执照号码查询。
@@ -247,6 +247,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/mx/cedula-profesional
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- 查询参数：`documentType`、`documentNumber`、`firstName`、`lastName`
 
 </details>

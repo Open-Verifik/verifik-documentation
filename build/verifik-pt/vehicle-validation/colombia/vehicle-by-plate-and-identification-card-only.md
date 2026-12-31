@@ -122,70 +122,70 @@ Validação RUNT por placa e documento do proprietário.
 }
 ```
 
-Verifik's Vehicle Validation API allows you to query official information registered in Colombia's Registro Único Nacional de Tránsito (RUNT) using the vehicle's license plate number as the main identifier.
+A API de validação de veículos da Verifik permite consultar informações oficiais registradas no Registro Único Nacional de Tránsito (RUNT) da Colômbia, usando o número da placa do veículo como identificador principal.
 
-This integration is ideal for companies in the automotive, financial, insurance, and mobility sectors that need to confirm the authenticity of vehicle data before approving transactions, issuing insurance policies, or performing control and compliance procedures.
+Esta integração é ideal para empresas dos setores automotivo, financeiro, de seguros e de mobilidade que precisam confirmar a autenticidade dos dados do veículo antes de aprovar transações, emitir apólices de seguro ou realizar procedimentos de controle e conformidade.
 
 ## O que a API retorna?
 
-When a license plate query is made, the API returns updated data directly from RUNT, including:
+Quando uma consulta por placa é feita, a API retorna dados atualizados diretamente do RUNT, incluindo:
 
--   Vehicle license plate number
--   Make, line, and model
--   Class and service type
--   Current status (active, canceled, pending)
--   Registration date
--   Registration entity
--   Ownership and registration information
+-   Número da placa do veículo
+-   Marca, linha e modelo
+-   Classe e tipo de serviço
+-   Status atual (ativo, cancelado, pendente)
+-   Data de registro
+-   Entidade de registro
+-   Informações de propriedade e registro
 -   Seguradora e tipo de apólices (Responsabilidade Civil Contratual ou Extracontratual, não compreensiva / todo risco).
 
-This data enables verification of the existence, legality, and operational status of the queried vehicle.
+Esses dados permitem verificar a existência, a legalidade e a situação operacional do veículo consultado.
 
 ## Referência da API
 
 ### Notas
 
--   RUNT provides comprehensive vehicle information including technical specifications and legal status.
--   SOAT (Seguro Obligatorio de Accidentes de Tránsito) is mandatory accident insurance in Colombia.
--   "VIGENTE" status indicates active/current insurance policies.
--   Vehicle status "ACTIVO" means the vehicle is currently registered and operational.
+-   O RUNT fornece informações completas do veículo, incluindo especificações técnicas e situação legal.
+-   O SOAT (Seguro Obligatorio de Accidentes de Tránsito) é o seguro obrigatório de acidentes na Colômbia.
+-   O status "VIGENTE" indica apólices de seguro ativas/em vigor.
+-   O status "ACTIVO" significa que o veículo está registrado e em operação no momento.
 
 ---
 
 ## Casos de uso
 
-The RUNT vehicle query API by license plate is used across multiple industries:
+A API de consulta de veículos no RUNT por placa é usada em vários setores:
 
--   **Insurance and financial companies**: To verify vehicle assets before granting loans or issuing policies.
--   **Mobility and transportation companies**: To validate the legal and technical status of associated vehicles.
--   **Used car marketplaces**: To confirm registration details and prevent fraud.
--   **Government or regulatory entities**: To perform automated cross-checks for audits or oversight processes.
+-   **Seguradoras e instituições financeiras**: para verificar os veículos antes de conceder empréstimos ou emitir apólices.
+-   **Empresas de mobilidade e transporte**: para validar a situação legal e técnica dos veículos associados.
+-   **Marketplaces de carros usados**: para confirmar os dados de registro e prevenir fraudes.
+-   **Órgãos governamentais ou reguladores**: para realizar cruzamentos automatizados em auditorias ou processos de fiscalização.
 
 ## Conformidade e qualidade dos dados
 
-### Compliance, availability, and accuracy
+### Conformidade, disponibilidade e precisão
 
-The API connects directly to official sources such as RUNT, ensuring:
+A API se conecta diretamente a fontes oficiais como o RUNT, garantindo:
 
--   Verified and up-to-date information.
--   High availability and optimal response times.
--   Regulatory compliance with KYC, KYB, and AML standards.
--   Data protection in accordance with Law 1581 of 2012 and the regulations of the Superintendence of Transportation.
+-   Informações verificadas e atualizadas.
+-   Alta disponibilidade e tempos de resposta ideais.
+-   Conformidade regulatória com os padrões de KYC, KYB e AML.
+-   Proteção de dados de acordo com a Ley 1581 de 2012 e os regulamentos da Superintendencia de Transporte.
 
-Verifik continuously monitors source availability and updates its service to ensure operational continuity and data reliability.
+A Verifik monitora continuamente a disponibilidade das fontes e atualiza seu serviço para garantir a continuidade operacional e a confiabilidade dos dados.
 
-### Additional technical information
+### Informações técnicas adicionais
 
--   **Method**: GET
--   **Response format**: JSON
--   **Update frequency**: Real-time, according to RUNT source
--   **Official source**: Registro Único Nacional de Tránsito (RUNT), Colombia
--   **Coverage**: Nationwide
+-   **Método**: GET
+-   **Formato da resposta**: JSON
+-   **Frequência de atualização**: tempo real, conforme a fonte RUNT
+-   **Fonte oficial**: Registro Único Nacional de Tránsito (RUNT), Colômbia
+-   **Cobertura**: nacional
 
 ## Sobre a Verifik
 
-Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
-Its API solutions automate KYC, KYB, AML, and vehicle validation processes — reducing fraud risk and strengthening digital trust.
+A Verifik é uma plataforma de verificação de identidade e conformidade que conecta empresas a fontes oficiais de dados em toda a América Latina.
+Suas soluções de API automatizam processos de KYC, KYB, AML e validação de veículos, reduzindo o risco de fraude e fortalecendo a confiança digital.
 
 Referência Markdown em texto simples
 
@@ -195,4 +195,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `plate`

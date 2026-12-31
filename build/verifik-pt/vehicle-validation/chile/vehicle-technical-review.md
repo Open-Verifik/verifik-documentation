@@ -118,7 +118,7 @@ Endpoints veiculares relacionados no Chile:
 - **Revisão técnica veicular (`v3/cl/vehicle`)**: status e histórico de inspeções técnicas, e dados da ficha técnica quando disponíveis.
 - **SOAP veicular (`v2/cl/vehicle-soap`)**: certificado de seguro obrigatório por placa e número da apólice.
 
-### Notes
+### Observações
 
 - `technicalSheet` pode ser `null` ou parcialmente preenchido quando não há dados técnicos correspondentes.
 - `XH6640`, `FHDJ31` e `DCCH18` retornam perfis estáveis de revisão técnica.
@@ -132,4 +132,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v3/cl/vehicle
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

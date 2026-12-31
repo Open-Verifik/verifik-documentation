@@ -1,48 +1,48 @@
-# Create an App Login
+# Criar um login de aplicativo
 
-> App Logins are created automatically through validation methods
+> Os App Logins são criados automaticamente pelos métodos de validação
 
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/create-an-app-login/
-### Overview
+### Visão geral
 
-You cannot create an instance of an `AppLogin` directly. AppLogins are generated automatically when the user performs validation methods defined in the **Project > ProjectFlow**. The AppLogin is tied to the respective validation method used during the login process.
+Não é possível criar uma instância de `AppLogin` diretamente. Os AppLogins são gerados automaticamente quando o usuário executa os métodos de validação definidos em **Project > ProjectFlow**. O AppLogin fica vinculado ao método de validação usado durante o login.
 
-### Validation Methods
+### Métodos de validação
 
-AppLogins are created automatically through the following validation methods:
+Os AppLogins são criados automaticamente pelos seguintes métodos de validação:
 
-#### Email Validation
+#### Validação por e-mail
 
-The AppLogin will contain an `emailValidation` field that tracks the email-related authentication details.
+O AppLogin conterá um campo `emailValidation` que registra os dados de autenticação por e-mail.
 
-**Steps:**
+**Etapas:**
 
-1. User receives an OTP (One-Time Password) via email
-2. User enters the OTP on the login page or validates it via the [Validate an Email Validation](/resources/validate-an-email-validation) API
-3. Once verified, an AppLogin object is created with `type: email`
+1. O usuário recebe um OTP (senha de uso único) por e-mail
+2. O usuário informa o OTP na página de login ou o valida pela API [Validar uma validação de e-mail](/verifik-pt/resources/validate-an-email-validation)
+3. Após a verificação, um objeto AppLogin é criado com `type: email`
 
-See: [Email Access Example](/resources/email-access-example)
+See: [Email Access Example](/verifik-pt/resources/email-access-example)
 
-#### Phone Validation
+#### Validação por telefone
 
-The AppLogin will contain a `phoneValidation` field capturing the phone authentication.
+O AppLogin conterá um campo `phoneValidation` que registra a autenticação por telefone.
 
-**Steps:**
+**Etapas:**
 
-1. User receives an OTP via SMS
-2. User inputs the OTP to log in or validates it via the [Validate a Phone Validation](/resources/validate-a-phone-validation) API
-3. Once the OTP is validated, an AppLogin object is created with `type: phone`
+1. O usuário recebe um OTP por SMS
+2. O usuário informa o OTP para entrar ou o valida pela API [Validar uma validação de telefone](/verifik-pt/resources/validate-a-phone-validation)
+3. Após a validação do OTP, um objeto AppLogin é criado com `type: phone`
 
-#### Biometric Validation
+#### Validação biométrica
 
-The AppLogin will include a `biometricValidation` field recording the biometric authentication event.
+O AppLogin incluirá um campo `biometricValidation` que registra o evento de autenticação biométrica.
 
-**Steps:**
+**Etapas:**
 
-1. User provides biometric data (e.g., facial recognition, fingerprint)
-2. The biometric data is validated using liveness detection in the web app or via the [Validate an App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation) API
-3. Upon successful validation, an AppLogin object is generated with `type: faceLiveness`
+1. O usuário fornece dados biométricos (por exemplo, reconhecimento facial, impressão digital)
+2. Os dados biométricos são validados por prova de vida no aplicativo web ou pela API [Validar uma validação biométrica de login](/verifik-pt/resources/validate-an-app-login-biometric-validation)
+3. Após a validação bem-sucedida, um objeto AppLogin é gerado com `type: faceLiveness`
 
-### Notes
+### Notas
 
-Since AppLogins are automatically created during the interaction process with the **ProjectFlow**'s login methods (email, phone, or biometrics), you do not need to manually create them. Instead, focus on ensuring the correct validation methods are implemented in the login flow.
+Como os AppLogins são criados automaticamente durante a interação com os métodos de login do **ProjectFlow** (e-mail, telefone ou biometria), você não precisa criá-los manualmente. Em vez disso, concentre-se em garantir que os métodos de validação corretos estejam implementados no fluxo de login.

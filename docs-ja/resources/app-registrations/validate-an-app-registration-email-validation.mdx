@@ -1,7 +1,8 @@
 ---
 id: validate-an-app-registration-email-validation
-title: Validate an App Registration Email Validation
-description: Validate an OTP sent to a user's email address during the app registration process
+title: "アプリ登録のメール検証を確認する"
+sidebar_label: "アプリ登録のメール認証を検証"
+description: "アプリ登録中にユーザーのメールアドレスへ送信された OTP を検証します"
 hide_table_of_contents: true
 keywords:
   - 'v2/email-validations/{id}'
@@ -19,18 +20,19 @@ keywords:
   - 'GET /v2/email-validations/{id}'
   - email-validations
   - /email-validations
+slug: /resources/app-registrations/validate-an-app-registration-email-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Validate an App Registration Email Validation
+# アプリ登録のメール検証を確認する
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/email-validations/{id}"
-	title="Validate an App Registration Email Validation"
-	summary="This endpoint validates a one-time password (OTP) sent to a user's email address during the onboarding (app registration) process. It ensures the user-provided OTP is correct and updates the verification status accordingly. This route is specifically designed for users who are in the middle of an app registration flow."
+	title="アプリ登録のメール検証を確認する"
+	summary="このエンドポイントは、オンボーディング（アプリ登録）中にユーザーのメールアドレスへ送信されたワンタイムパスワード（OTP）を検証します。入力された OTP が正しいことを確認し、検証ステータスを更新します。このルートは、アプリ登録フローの途中にいるユーザー専用です。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the Email Validation you want to validate. This is the _id returned when creating the email validation"
+			"description": "確認するメール検証の一意の識別子。メール検証の作成時に返される _id です"
 		}
 	]}
 	bodyParams={[
@@ -58,14 +60,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "email",
 			"type": "string",
 			"required": true,
-			"description": "The email address that was used to create the email validation. Spaces will be automatically removed and converted to lowercase",
+			"description": "メール検証の作成時に使用したメールアドレス。スペースは自動的に削除され、小文字に変換されます",
 			"example": "user@example.com"
 		},
 		{
 			"name": "otp",
 			"type": "number",
 			"required": true,
-			"description": "The one-time password (OTP) that was sent to the user's email address",
+			"description": "ユーザーのメールアドレスに送信されたワンタイムパスワード（OTP）",
 			"example": "123456"
 		}
 	]}
@@ -129,29 +131,29 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when validating `Onboarding Email Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`Onboarding Email Validations` の検証に使用する JWT トークンは、`App Registration` の作成時に発行されます。このリクエストの認証には、[アプリ登録](/verifik-ja/resources/app-registrations/create-an-app-registration)の作成時に返されたトークンを使用する必要があります。
 :::
 
-### Notes
+### 注意事項
 
-- **Onboarding Flow**: This endpoint is specifically designed for users in the app registration process, where email validation is part of the onboarding journey.
-- **OTP Expiration**: OTPs have a limited lifespan (typically 10 minutes) and will expire after the predefined time. Expired OTPs cannot be validated.
-- **Status Updates**: Successful validation automatically updates the email validation status to "validated" and may trigger additional onboarding steps.
-- **Webhook Events**: Validation events trigger webhook notifications for tracking and integration purposes.
-- **App Registration Linking**: When validated through this endpoint, the email validation is automatically linked to the user's app registration record.
-- **Email Formatting**: Email addresses are automatically converted to lowercase and have spaces removed during processing.
-- **Demo Mode**: If the project is in demo mode, special demo OTPs may be accepted for testing purposes.
+- **オンボーディングフロー**: このエンドポイントは、メール検証がオンボーディングの一部となるアプリ登録中のユーザー専用です。
+- **OTP の有効期限**: OTP には有効期限があり（通常 10 分）、所定の時間を過ぎると失効します。失効した OTP は検証できません。
+- **ステータスの更新**: 検証に成功すると、メール検証のステータスが自動的に "validated" に更新され、追加のオンボーディングステップが開始される場合があります。
+- **Webhook イベント**: 検証イベントが発生すると、追跡や連携のための Webhook 通知が送信されます。
+- **アプリ登録との紐付け**: このエンドポイントで検証すると、メール検証はユーザーのアプリ登録レコードに自動的に紐付けられます。
+- **メールの書式**: 処理時に、メールアドレスは自動的に小文字に変換され、スペースが削除されます。
+- **デモモード**: プロジェクトがデモモードの場合、テスト用の特別なデモ OTP が受け付けられることがあります。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
-- Body params: `email`, `otp`
+- パスパラメータ: `id`
+- 本文パラメータ: `email`、`otp`
 
 </details>

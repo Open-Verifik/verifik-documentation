@@ -148,5 +148,5 @@ Smart-Agent 프록시(https://ai.verifik.co)도 동일한 /v2/... 경로를 제�
 POST https://api.verifik.co/v2/smart-report-templates/{id}/send-sample
 ```
 
-- Path params: `id`
-- Body params: `recipients`, `sampleData`, `subject`, `language`, `printHtml`, `pdfBase64`
+- 경로 매개변수: `id`
+- 본문 매개변수: `recipients`, `sampleData`, `subject`, `language`, `printHtml`, `pdfBase64`

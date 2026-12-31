@@ -1,8 +1,7 @@
 ---
 id: document-liveness
-title: Document Liveness
-description: Real-time document presentation attack detection (PAD) and tampering analysis. Detect screen replays, printed copies, portrait substitutions, and digital edits in a single API call.
-slug: /resources/document-liveness
+title: "Vivacité documentaire"
+description: "Détection en temps réel des attaques par présentation (PAD) et analyse des altérations de documents. Repérez les relectures d'écran, les copies imprimées, les substitutions de portrait et les retouches numériques en un seul appel d'API."
 keywords:
   - document liveness
   - document presentation attack detection
@@ -13,6 +12,7 @@ keywords:
   - digital manipulation detection
   - ID fraud detection API
   - POST /v2/document-liveness
+slug: /resources/document-liveness
 ---
 
 import { Card } from '@site/src/components/Card';
@@ -27,38 +27,38 @@ import {
   Bot,
 } from 'lucide-react';
 
-# Document Liveness
+# Vivacité documentaire
 
-**Document Liveness verifies that a submitted identity document image comes from a real, unaltered physical document** — not a photograph of a screen, a photocopy or printout, a physical card with a pasted portrait, or a digitally edited template.
+**La Vivacité des documents vérifie que l'image d'un document d'identité provient bien d'un document physique réel et non altéré**, et non de la photo d'un écran, d'une photocopie ou d'une impression, d'une carte physique au portrait collé ou d'un modèle retouché numériquement.
 
-In a single `POST /v2/document-liveness` request, you choose any combination of **four independent anti-spoofing pipelines**, tune each pipeline's sensitivity (`SOFT`, `REGULAR`, `HARD`), receive calibrated `0–1` probabilities and confidence scores, and optionally attach a structured AI **Forensic Analysis** report (`includeForensicReport: true`) at no extra cost.
+Dans une seule requête `POST /v2/document-liveness`, choisissez n'importe quelle combinaison de **quatre pipelines antifraude indépendants**, réglez la sensibilité de chacun (`SOFT`, `REGULAR`, `HARD`), recevez des probabilités `0–1` calibrées et des scores de confiance, et joignez si vous le souhaitez un rapport d'**analyse forensique** structuré par IA (`includeForensicReport: true`) sans coût supplémentaire.
 
 <div className="docs-intro-highlight">
   <div>
-    <strong>Ready to run your first check?</strong>
-    <span>Send a single base64 image or allowlisted URL to <code>POST /v2/document-liveness</code> — or discover the schema safely via Verifik MCP.</span>
+    <strong>Prêt à lancer votre premier contrôle ?</strong>
+    <span>Envoyez une seule image en base64 ou une URL autorisée à <code>POST /v2/document-liveness</code>, ou découvrez le schéma en toute sécurité via le MCP Verifik.</span>
   </div>
-  <a href="/resources/create-a-document-liveness">Create a check <span aria-hidden="true">→</span></a>
+  <a href="/verifik-fr/resources/create-a-document-liveness">Créer un contrôle <span aria-hidden="true">→</span></a>
 </div>
 
-## What Document Liveness detects
+## Ce que détecte la Vivacité des documents
 
-Each request evaluates one to four independent detection pipelines against the submitted document image. You pay **only for the pipelines you enable**.
+Chaque requête évalue l'image du document avec un à quatre pipelines de détection indépendants. Vous payez **uniquement les pipelines que vous activez**.
 
-| Pipeline | Parameter | Attack Vector | What the Detector Examines |
+| Pipeline | Paramètre | Vecteur d'attaque | Ce que le détecteur examine |
 | :--- | :--- | :--- | :--- |
-| **Screen Replay** | `validateScreenReplay` | Photographing a document displayed on a phone, tablet, laptop, or monitor | Moiré interference patterns, RGB subpixel grids, LCD/OLED backlight glow, screen refresh banding, monitor bezels, and display surface reflections |
-| **Printed Copy** | `validatePrintedCopy` | Presenting a color/B&W photocopy or home-printed reproduction instead of the original card | Halftone dot matrices, paper fiber grain, inkjet/toner banding, flat non-laminated surface specular response, missing card thickness/edges, and scan artifacts |
-| **Portrait Substitution** | `validatePortraitSubstitution` | Physically gluing, overlaying, or digitally swapping the headshot on a genuine ID | Edge seams around the portrait box, mismatched noise/resolution/compression between face and background, broken watermarks/holograms across the photo boundary, and lighting direction mismatches |
-| **Digital Manipulation** | `validateDigitalManipulation` | Editing text fields (name, DOB, ID number, expiry) or generating synthetic ID templates | Font/kerning/baseline inconsistencies, copy-move/cloning smudges, unnatural background smoothing behind altered text, alignment shifts, and tampered security backgrounds |
+| **Relecture d'écran** | `validateScreenReplay` | Photographier un document affiché sur un téléphone, une tablette, un ordinateur portable ou un moniteur | Motifs d'interférence de moiré, grilles de sous-pixels RVB, halo de rétroéclairage LCD/OLED, bandes de rafraîchissement, bords du moniteur et reflets à la surface de l'écran |
+| **Copie imprimée** | `validatePrintedCopy` | Présenter une photocopie en couleur ou en noir et blanc, ou une reproduction imprimée chez soi, à la place de la carte originale | Trames de points, grain des fibres du papier, bandes d'encre ou de toner, reflets d'une surface plate non plastifiée, absence d'épaisseur ou de bords de carte, et artefacts de numérisation |
+| **Substitution de portrait** | `validatePortraitSubstitution` | Coller ou superposer physiquement un autre portrait sur une pièce d'identité authentique, ou le remplacer numériquement | Raccords autour du cadre du portrait, différences de bruit, de résolution ou de compression entre le visage et l'arrière-plan, filigranes ou hologrammes interrompus au bord de la photo, et incohérences dans la direction de la lumière |
+| **Manipulation numérique** | `validateDigitalManipulation` | Modifier des champs de texte (nom, date de naissance, numéro d'identité, expiration) ou générer des modèles de pièces d'identité synthétiques | Incohérences de police, de crénage ou de ligne de base, traces de copier-déplacer ou de clonage, lissage anormal du fond derrière le texte modifié, décalages d'alignement et fonds de sécurité altérés |
 
-:::tip Single-image, multi-attack inspection
-All enabled pipelines run together on a single submitted image in **~0.5–1.5 seconds** (or **~5–6.5 seconds** when `includeForensicReport: true` is requested). No video recording or active user challenge is required.
+:::tip Inspection multi-attaques sur une seule image
+Tous les pipelines activés s'exécutent ensemble sur une seule image en **~0.5–1.5 seconde** (ou **~5–6.5 secondes** lorsque `includeForensicReport: true` est demandé). Aucun enregistrement vidéo ni défi actif de l'utilisateur n'est nécessaire.
 :::
 
-## How it fits into an end-to-end KYC pipeline
+## Sa place dans un parcours KYC de bout en bout
 
-Document Liveness stops forged or replayed documents **before** you spend downstream credits on government database lookups or manual compliance review:
+La Vivacité des documents arrête les documents falsifiés ou rejoués **avant** que vous ne dépensiez des crédits en aval dans des consultations de bases de données gouvernementales ou un examen de conformité manuel :
 
 ```text
   [1. Capture ID Photo]
@@ -78,63 +78,65 @@ Document Liveness stops forged or replayed documents **before** you spend downst
       Registry Lookup]
 ```
 
-- Pair with **[SmartScan](/smart-scan)** for structured OCR extraction after authenticity passes.
-- Pair with **[Face Liveness](/biometrics/liveness)** and **[Face Comparison](/biometrics/compare-with-liveness)** to prove the person holding the ID matches the authentic document portrait.
-- Or run the entire journey out of the box with **[SmartEnroll](/smartenroll)**.
+- Associez-la à **[SmartScan](/verifik-fr/smart-scan)** pour une extraction OCR structurée une fois l'authenticité confirmée, ou relancez la Vivacité des documents directement sur un enregistrement SmartScan stocké en transmettant `documentValidationId` dans `POST /v2/document-liveness` (ce qui relie et met à jour `DocumentValidation.documentLiveness` et peut émettre les webhooks autonomes `document_liveness_completed` / `document_liveness_failed`).
+- Associez-la à la **[détection de vivacité faciale](/verifik-fr/biometrics/liveness)** et à la **[comparaison faciale](/verifik-fr/biometrics/compare-with-liveness)** pour prouver que la personne qui tient la pièce d'identité correspond au portrait authentique du document.
+- Ou exécutez l'ensemble du parcours clé en main avec **[SmartEnroll](/verifik-fr/smartenroll)**. Lorsque `projectFlow.documents.documentLiveness.enabled` est activé à l'étape 2 de SmartEnroll :
+  - Les contrôles en échec émettent le webhook **`onboarding_document_liveness_failed`** (avec le résumé forensique) **avant** de renvoyer HTTP `409 document_liveness_failed`.
+  - Les contrôles réussis ajoutent le résumé **`documentLiveness`** renseigné à l'enregistrement `DocumentValidation` et à la charge utile du webhook `onboarding_document_validation_created`.
 
-## Deep-dive guides
+## Guides approfondis
 
 <div className="row">
   <div className="col col--6">
     <Card
-      eyebrow="Interpret results"
+      eyebrow="Interpréter les résultats"
       icon={<SlidersHorizontal />}
-      title="Scoring, Calibrations & Forensic Analysis"
-      description="Understand 0–1 liveness probabilities, SOFT/REGULAR/HARD thresholds, decisionConfidence, and opt-in forensicAnalysis reports."
-      link="/resources/document-liveness/scoring-and-forensics"
-      cta="Read scoring guide"
+      title="Scores, calibrations et analyse forensique"
+      description="Comprendre les probabilités de vivacité de 0 à 1, les seuils SOFT/REGULAR/HARD, decisionConfidence et les rapports forensicAnalysis en option."
+      link="/verifik-fr/resources/document-liveness/scoring-and-forensics"
+      cta="Lire le guide des scores"
     />
   </div>
   <div className="col col--6">
     <Card
-      eyebrow="Operate in production"
+      eyebrow="Exploiter en production"
       icon={<ShieldCheck />}
-      title="Capture, Pricing, Sandbox & Reliability"
-      description="Image requirements (8 MB cap), quality warnings, per-plan pricing ($0.04–$0.24 per document), Sandbox Mode, 25s fail-fast guarantees, and retention."
-      link="/resources/document-liveness/capture-pricing-and-reliability"
-      cta="Read operational guide"
+      title="Capture, tarifs, sandbox et fiabilité"
+      description="Exigences relatives aux images (limite de 8 MB), avertissements de qualité, tarifs par plan ($0.04–$0.24 par document), mode sandbox, garantie d'échec rapide en 25 s et conservation."
+      link="/verifik-fr/resources/document-liveness/capture-pricing-and-reliability"
+      cta="Lire le guide opérationnel"
     />
   </div>
 </div>
 
-## API reference
+## Référence de l'API
 
-| Endpoint | Method | Purpose |
+| Endpoint | Méthode | Objectif |
 | :--- | :--- | :--- |
-| `https://api.verifik.co/v2/document-liveness` | `POST` | Run Document Liveness across 1–4 enabled pipelines with optional forensic report |
-| `https://api.verifik.co/v2/document-liveness/{id}` | `GET` | Retrieve a single stored Document Liveness record (with presigned image URL if saved) |
-| `https://api.verifik.co/v2/document-liveness` | `GET` | List and filter your tenant's Document Liveness validations with pagination |
-| `https://api.verifik.co/v2/document-liveness/{id}` | `DELETE` | Delete a Document Liveness record and purge its stored image from object storage |
+| `https://api.verifik.co/v2/document-liveness` | `POST` | Exécuter la Vivacité des documents sur 1 à 4 pipelines activés, avec rapport forensique en option |
+| `https://api.verifik.co/v2/document-liveness/{id}` | `GET` | Récupérer un enregistrement de Vivacité des documents (avec l'URL présignée de l'image si elle a été sauvegardée) |
+| `https://api.verifik.co/v2/document-liveness` | `GET` | Lister et filtrer les validations de Vivacité des documents de votre compte, avec pagination |
+| `https://api.verifik.co/v2/document-liveness/{id}` | `DELETE` | Supprimer un enregistrement de Vivacité des documents et effacer son image du stockage d'objets |
 
 <div className="row">
   <div className="col col--6">
     <Card
-      eyebrow="Schema"
+      eyebrow="Schéma"
       icon={<FileCode2 />}
-      title="The Document Liveness Object"
-      description="Complete field-by-field reference for scores, probabilities, calibrations, quality warnings, confidence, and forensicAnalysis."
-      link="/resources/the-document-liveness-object"
-      cta="View object schema"
+      title="L'objet Document Liveness"
+      description="Référence complète, champ par champ, des scores, probabilités, calibrages, avertissements de qualité, niveaux de confiance et de forensicAnalysis."
+      link="/verifik-fr/resources/the-document-liveness-object"
+      cta="Voir le schéma de l'objet"
     />
   </div>
   <div className="col col--6">
     <Card
       eyebrow="POST /v2/document-liveness"
       icon={<Send />}
-      title="Create a Validation"
-      description="Run a live or sandbox liveness check with cURL, Node.js, Python, PHP, and Go examples plus full error codes."
-      link="/resources/create-a-document-liveness"
-      cta="Create a validation"
+      title="Créer une validation"
+      description="Lancez un contrôle réel ou en sandbox avec des exemples cURL, Node.js, Python, PHP et Go, ainsi que tous les codes d'erreur."
+      link="/verifik-fr/resources/create-a-document-liveness"
+      cta="Créer une validation"
     />
   </div>
 </div>
@@ -144,20 +146,20 @@ Document Liveness stops forged or replayed documents **before** you spend downst
     <Card
       eyebrow="GET /v2/document-liveness/{id}"
       icon={<Search />}
-      title="Retrieve a Validation"
-      description="Fetch an individual validation by 24-character ID with tenant scoping and time-limited presigned image URLs."
-      link="/resources/retrieve-a-document-liveness"
-      cta="Retrieve a validation"
+      title="Récupérer une validation"
+      description="Récupérez une validation par son ID de 24 caractères, limitée à votre compte, avec des URL d'image présignées à durée limitée."
+      link="/verifik-fr/resources/retrieve-a-document-liveness"
+      cta="Récupérer une validation"
     />
   </div>
   <div className="col col--6">
     <Card
       eyebrow="GET /v2/document-liveness"
       icon={<List />}
-      title="List All Validations"
-      description="Query historical validations with pagination, status/verdict filters, and optional relationship population."
-      link="/resources/list-all-document-liveness"
-      cta="List validations"
+      title="Lister toutes les validations"
+      description="Interrogez l'historique des validations avec pagination, filtres de statut ou de verdict et développement facultatif des relations."
+      link="/verifik-fr/resources/list-all-document-liveness"
+      cta="Lister les validations"
     />
   </div>
 </div>
@@ -167,27 +169,27 @@ Document Liveness stops forged or replayed documents **before** you spend downst
     <Card
       eyebrow="DELETE /v2/document-liveness/{id}"
       icon={<Trash2 />}
-      title="Delete a Validation"
-      description="Permanently delete a record and automatically remove any saved document image from private storage."
-      link="/resources/delete-a-document-liveness"
-      cta="Delete a validation"
+      title="Supprimer une validation"
+      description="Supprimez définitivement un enregistrement et retirez automatiquement du stockage privé toute image de document sauvegardée."
+      link="/verifik-fr/resources/delete-a-document-liveness"
+      cta="Supprimer une validation"
     />
   </div>
   <div className="col col--6">
     <Card
-      eyebrow="Agent-native"
+      eyebrow="Conçu pour les agents"
       icon={<Bot />}
-      title="Use with Verifik MCP"
-      description="Inspect document-liveness inputs and your account-specific plan pricing safely via verifik_get_feature before calling."
-      link="/ai/mcp"
-      cta="Connect MCP"
+      title="Utiliser avec le MCP Verifik"
+      description="Avant tout appel, consultez sans risque les entrées de document-liveness et le tarif propre à votre plan via verifik_get_feature."
+      link="/verifik-fr/ai/mcp"
+      cta="Connecter MCP"
     />
   </div>
 </div>
 
-## Real response snapshot
+## Exemple de réponse réelle
 
-Below is a trimmed example of a real `200 OK` payload returned by `POST /v2/document-liveness` with all four pipelines enabled and `includeForensicReport: true`:
+Voici un extrait d'une charge utile `200 OK` réelle renvoyée par `POST /v2/document-liveness` avec les quatre pipelines activés et `includeForensicReport: true` :
 
 ```json
 {

@@ -1,7 +1,8 @@
 ---
 id: us-consolidated-screening-list
-title: US Consolidated Screening List (CSL)
-description: Screen individuals and companies against 12 U.S. federal export control and restricted party lists maintained by Commerce, State, and Treasury.
+title: "US Consolidated Screening List(CSL)"
+sidebar_label: "🌐 미국 통합 심사 목록 (CSL)"
+description: "미국 상무부, 국무부, 재무부가 관리하는 12개 연방 수출 통제 및 거래 제한 대상 목록에서 개인과 회사를 조회합니다."
 slug: /background-check/international/us-consolidated-screening-list
 hide_table_of_contents: true
 keywords:
@@ -17,14 +18,14 @@ keywords:
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# U.S. Consolidated Screening List (CSL)
+# U.S. Consolidated Screening List(CSL)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/csl"
-	title="US Consolidated Screening List (CSL)"
-	summary="Screen individuals and companies against 12 U.S. federal export control and restricted party lists maintained by Commerce, State, and Treasury."
+	title="US Consolidated Screening List(CSL)"
+	summary="미국 상무부, 국무부, 재무부가 관리하는 12개 연방 수출 통제 및 거래 제한 대상 목록에서 개인과 회사를 조회합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,20 +51,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Complete corporate entity name or individual name (e.g. HUAWEI TECHNOLOGIES).",
+			"description": "기업의 전체 법인명 또는 개인 이름(예: HUAWEI TECHNOLOGIES).",
 			"example": "HUAWEI TECHNOLOGIES"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Tax ID, national registry number, or passport number."
+			"description": "납세자 번호, 국가 등록 번호 또는 여권 번호."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., NIT, PAS, EIN)."
+			"description": "문서 유형(예: NIT, PAS, EIN)."
 		}
 	]}
 	sampleQuery={{"fullName":"HUAWEI TECHNOLOGIES"}}
@@ -138,49 +139,49 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 :::
 
 
-The **Consolidated Screening List (CSL)** is maintained by the **U.S. International Trade Administration (ITA)** in collaboration with the Departments of Commerce, State, and the Treasury. It consolidates **12 distinct export screening and trade restriction lists** into a single federal clearinghouse.
+**Consolidated Screening List(CSL)** 는 **U.S. International Trade Administration(ITA)** 이 상무부, 국무부, 재무부와 협력하여 관리합니다. **12개의 개별 수출 심사 및 무역 제한 목록**을 하나의 연방 정보 센터로 통합합니다.
 
-Conducting business with parties listed on the CSL may violate U.S. Export Administration Regulations (EAR), International Traffic in Arms Regulations (ITAR), or trade sanction regimes, resulting in severe civil and criminal penalties, seizure of shipments, and forfeiture of U.S. export privileges.
+CSL에 등재된 당사자와 거래하면 미국 Export Administration Regulations(EAR), International Traffic in Arms Regulations(ITAR) 또는 무역 제재 체제를 위반할 수 있으며, 무거운 민형사상 처벌, 화물 압류, 미국 수출 권한 박탈로 이어질 수 있습니다.
 
 ---
 
-## The 12 Consolidated Federal Lists
+## 통합된 12개 연방 목록
 
-Verifik's CSL API screens all 12 official lists concurrently:
+Verifik의 CSL API는 12개 공식 목록을 모두 동시에 심사합니다:
 
-| Agency | List Name | Acronym | Regulatory Purpose |
+| 기관 | 목록 이름 | 약어 | 규제 목적 |
 | :--- | :--- | :--- | :--- |
-| **DOC (BIS)** | **Entity List** | `EL` | Parties posing risks of diverting items to weapons of mass destruction or military end-use. |
-| **DOC (BIS)** | **Denied Persons List** | `DPL` | Individuals and entities denied U.S. export privileges. |
-| **DOC (BIS)** | **Unverified List** | `UVL` | Parties where BIS could not complete end-use check authentications. |
-| **DOC (BIS)** | **Military End User List** | `MEU` | Military end-users subject to specialized export license requirements. |
-| **DOS (DDTC)** | **ITAR Debarred** | `DTC` | Entities disqualified from participating in defense article and services exports. |
-| **DOS (ISN)** | **Nonproliferation Sanctions** | `ISN` | Sanctioned for chemical, biological, or missile nonproliferation violations. |
-| **Treasury (OFAC)** | **Sectoral Sanctions Identifications** | `SSI` | Targets operating in specific Russian economy sectors (energy, defense, finance). |
-| **Treasury (OFAC)** | **Foreign Sanctions Evaders** | `FSE` | Non-U.S. persons facilitating sanctions evasion on Syria and Iran. |
-| **Treasury (OFAC)** | **Non-SDN CMIC** | `CMIC` | Chinese Military-Industrial Complex defense and surveillance technology firms. |
-| **Treasury (OFAC)** | **Non-SDN Palestinian Legislative Council** | `PLC` | Banned Palestinian Legislative Council members elected on the Hamas slate. |
-| **Treasury (OFAC)** | **CAPTA List** | `CAPTA` | Foreign financial institutions subject to correspondent account restrictions. |
-| **Treasury (OFAC)** | **Non-SDN Menu-Based Sanctions** | `NS-MBS` | Specific sanctions prohibitions governed by Executive Orders. |
+| **DOC (BIS)** | **Entity List** | `EL` | 품목을 대량살상무기나 군사적 최종 용도로 전용할 위험이 있는 당사자. |
+| **DOC (BIS)** | **Denied Persons List** | `DPL` | 미국 수출 권한이 거부된 개인과 단체. |
+| **DOC (BIS)** | **Unverified List** | `UVL` | BIS가 최종 용도 확인을 완료하지 못한 당사자. |
+| **DOC (BIS)** | **Military End User List** | `MEU` | 특별 수출 허가 요건이 적용되는 군사 최종 사용자. |
+| **DOS (DDTC)** | **ITAR Debarred** | `DTC` | 방산 물자 및 서비스 수출 참여 자격이 박탈된 단체. |
+| **DOS (ISN)** | **Nonproliferation Sanctions** | `ISN` | 화학, 생물학 또는 미사일 비확산 위반으로 제재된 대상. |
+| **Treasury (OFAC)** | **Sectoral Sanctions Identifications** | `SSI` | 러시아 경제의 특정 부문(에너지, 국방, 금융)에서 활동하는 대상. |
+| **Treasury (OFAC)** | **Foreign Sanctions Evaders** | `FSE` | 시리아와 이란에 대한 제재 회피를 돕는 비미국인. |
+| **Treasury (OFAC)** | **Non-SDN CMIC** | `CMIC` | 중국 군산복합체의 방위 및 감시 기술 기업. |
+| **Treasury (OFAC)** | **Non-SDN Palestinian Legislative Council** | `PLC` | 하마스 명부로 선출되어 거래가 금지된 팔레스타인 입법의회 의원. |
+| **Treasury (OFAC)** | **CAPTA List** | `CAPTA` | 환거래 계좌 제한을 받는 외국 금융기관. |
+| **Treasury (OFAC)** | **Non-SDN Menu-Based Sanctions** | `NS-MBS` | Executive Order에 따른 특정 제재 금지 조항. |
 
 ---
 
-## API Reference
+## API 참조
 
-### Use Cases
+### 사용 사례
 
-- **Global Trade & Supply Chain Compliance:** Prevent prohibited exports, transfers, and transshipments of hardware, software, and technology.
-- **Contractor & Vendor Screening:** Ensure international suppliers and distributors are clear of BIS or ITAR debarment orders.
-- **Cross-Border M&A:** Verify target acquisition entities have not committed EAR export control violations.
+- **글로벌 무역 및 공급망 규정 준수:** 하드웨어, 소프트웨어, 기술의 금지된 수출, 이전, 환적을 방지하세요.
+- **계약업체 및 공급업체 스크리닝:** 해외 공급업체와 유통업체가 BIS 또는 ITAR 거래 금지 명령을 받지 않았는지 확인하세요.
+- **국제 인수합병:** 인수 대상 기업이 EAR 수출 통제를 위반하지 않았는지 확인하세요.
 
 ---
 
-## Sandbox Probes
+## 샌드박스 테스트
 
-| Subject Query | Expected Result |
+| 대상자 쿼리 | 예상 결과 |
 | :--- | :--- |
-| `HUAWEI TECHNOLOGIES` | Listed Entity (`foundInCSL: true`, list: `BIS Entity List`). |
-| `ACME LOGISTICS CORP` | Clean trade record (`foundInCSL: false`). |
+| `HUAWEI TECHNOLOGIES` | 등재된 단체(`foundInCSL: true`, 목록: `BIS Entity List`). |
+| `ACME LOGISTICS CORP` | 무역 관련 일치 기록 없음(`foundInCSL: false`). |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -191,6 +192,6 @@ Verifik's CSL API screens all 12 official lists concurrently:
 GET https://api.verifik.co/v2/csl
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`
 
 </details>

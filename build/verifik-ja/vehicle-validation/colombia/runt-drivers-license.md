@@ -140,4 +140,4 @@ RUNT に **`P.`** と表示されている場合は `PPT` を送らないでく�
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`, `primerApellido`
+- クエリパラメータ: `documentType`、`documentNumber`、`primerApellido`

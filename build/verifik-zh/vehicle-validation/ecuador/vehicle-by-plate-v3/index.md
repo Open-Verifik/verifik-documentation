@@ -131,10 +131,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `plate: "ABC1234"` | 含识别、revision 和 technicalSheet 的 200。 |
-| 缺少必填值 | Omit `plate` | 409 MissingParameter。 |
+| 缺少必填值 | 省略 `plate` | 409 MissingParameter。 |
 | 未知的值 | `plate: "ZZZ0000"` | 车牌未知时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -144,4 +144,4 @@
 GET https://api.verifik.co/v3/ec/vehiculo/placa
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

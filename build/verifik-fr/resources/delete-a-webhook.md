@@ -1,13 +1,13 @@
-# Delete a Webhook
+# Supprimer un webhook
 
-> Permanently remove a specific webhook
+> Supprimer définitivement un webhook
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/delete-a-webhook/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/webhooks/{id}`
 
-To delete a specific webhook, make a DELETE request to the endpoint where {id} should be replaced with the unique identifier of the webhook you want to delete.
+Pour supprimer un webhook, envoyez une requête DELETE à l'endpoint en remplaçant {id} par l'identifiant unique du webhook à supprimer.
 
 ### Headers
 
@@ -20,7 +20,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Example Path Parameters
 
@@ -55,7 +55,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 }
 ```
 
-#### Error
+#### Erreur
 
 ```json
 {
@@ -72,4 +72,4 @@ Référence Markdown en texte brut
 DELETE https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

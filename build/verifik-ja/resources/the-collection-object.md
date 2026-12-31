@@ -1,73 +1,73 @@
-# The Collection Object
+# Collection オブジェクト
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/the-collection-object/
-### Overview
+### 概要
 
-A Collection is the place where all the faces generated using Verifik's Life Detection services will be stored. The majority of services require a Collection for their operation, making it crucial to understand how to generate a Collection and manipulate it at the API level.
+コレクションは、Verifik のライブネス検知サービスで生成されたすべての顔が保存される場所です。ほとんどのサービスの動作にコレクションが必要なため、API でコレクションを作成・操作する方法を理解しておくことが重要です。
 
-### Attributes
+### 属性
 
 #### `name`
-**Type:** String
-**Required:** Yes
+**型:** String
+**必須:** はい
 
-Name that you want to give the collection.
+コレクションに付ける名前。
 
 #### `description`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-Brief description of what the collection is used for or any notes you want to store.
+コレクションの用途の簡単な説明や、残しておきたいメモ。
 
 #### `_id`
-**Type:** string (resource id)
-**Required:** Yes
+**型:** string（リソース ID）
+**必須:** はい
 
-Unique identifier for the collection.
+コレクションの一意の識別子。
 
 #### `deleted`
-**Type:** Boolean
-**Required:** Yes
+**型:** Boolean
+**必須:** はい
 
-Whether the collection has been marked as deleted (soft delete flag when applicable).
+コレクションが削除済みとしてマークされているかどうか（該当する場合の論理削除フラグ）。
 
 #### `project`
-**Type:** string (reference id)
-**Required:** No
+**型:** string（参照 ID）
+**必須:** いいえ
 
-Reference to the Project model when the collection is linked to a specific project.
+コレクションが特定のプロジェクトに紐付けられている場合の Project モデルへの参照。
 
 #### `client`
-**Type:** string (reference id)
-**Required:** Yes
+**型:** string（参照 ID）
+**必須:** はい
 
-Reference to the Client model, linking the collection to a specific client account.
+コレクションを特定のクライアントアカウントに紐付ける Client モデルへの参照。
 
 #### `code`
-**Type:** String
-**Required:** Yes
+**型:** String
+**必須:** はい
 
-Unique code (UUID) for the collection used in API operations with the face engine (sometimes referred to as collection id in other services).
+顔エンジンを使用する API 操作で用いる、コレクションの一意のコード（UUID）。他のサービスではコレクション ID と呼ばれることもあります。
 
 #### `createdAt`
-**Type:** Date
-**Required:** Yes
+**型:** Date
+**必須:** はい
 
-Timestamp when the collection was created.
+コレクションの作成日時。
 
 #### `updatedAt`
-**Type:** Date
-**Required:** Yes
+**型:** Date
+**必須:** はい
 
-Timestamp when the collection was last updated.
+コレクションの最終更新日時。
 
 #### `__v`
-**Type:** Number
-**Required:** Yes
+**型:** Number
+**必須:** はい
 
-Version key for the collection document.
+コレクションドキュメントのバージョンキー。
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {

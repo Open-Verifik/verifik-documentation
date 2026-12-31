@@ -72,21 +72,21 @@ curl -G "https://api.verifik.co/v2/co/public/cedula" \
 
 ### Cómo funciona el enmascarado {#masking}
 
-Cada palabra del nombre conserva sus dos primeras y sus dos últimas letras; las letras intermedias se reemplazan por `*`. Por ejemplo, `MORALES` llega como `MO***ES` y `CASTRO` como `CA**RO`. La respuesta de abajo es una ilustración con un nombre inventado (CARLOS ANDRES MORALES CASTRO), no un registro real.
+Cada palabra del nombre con cinco o más letras conserva las dos primeras y las dos últimas; las letras intermedias se reemplazan por `*`. Las palabras de tres o cuatro letras conservan solo la primera y la última, y las de una o dos letras quedan igual. Por ejemplo, `MORALES` llega como `MO***ES` y `CASTRO` como `CA**RO`. La respuesta de abajo es una ilustración con un nombre inventado (CARLOS ANDRES MORALES CASTRO), no un registro real.
 
 ```json title="200 · respuesta"
 {
   "data": {
     "documentNumber": "123456789",
     "documentType": "CC",
-    "firstLastName": "…",
+    "firstLastName": "MO***ES",
     "firstName": "CA**OS AN**ES",
     "fullName": "CA**OS AN**ES MO***ES CA**RO",
     "gender": "M",
     "lastName": "MO***ES CA**RO",
     "nameSplitConfidence": "high",
-    "names": "…",
-    "secondLastName": "…"
+    "names": "CA**OS AN**ES",
+    "secondLastName": "CA**RO"
   }
 }
 ```
@@ -97,11 +97,7 @@ Cada palabra del nombre conserva sus dos primeras y sus dos últimas letras; las
 | `firstName`, `lastName`, `fullName` | Nombres, apellidos y nombre completo, enmascarados. |
 | `gender` | `"M"` o `"F"`. Si la fuente no devuelve el género, Verifik lo infiere a partir del primer nombre (por ejemplo CARLOS → `"M"`, CARLA → `"F"`). |
 | `nameSplitConfidence` | `"high"` o `"low"`. Si la fuente devuelve el nombre en una sola cadena, Verifik lo separa en nombres y apellidos; este campo indica qué tan segura es esa separación. Con `"low"`, revisa `names`, `firstLastName` y `secondLastName`. |
-| `names`, `firstLastName`, `secondLastName` | Aquí aparecen como `…`. |
-
-:::caution[Por confirmar — bloqueante]
-Hoy el endpoint real devuelve `names`, `firstLastName` y `secondLastName` **sin enmascarar**. Deben enmascararse o eliminarse en la API antes de publicar esta página.
-:::
+| `names`, `firstLastName`, `secondLastName` | Nombres, primer apellido y segundo apellido, enmascarados. |
 
 Una respuesta gratuita **no está certificada**: a diferencia de la API autenticada, no trae `signature` ni `id`. Úsala para explorar el formato, no como prueba de identidad.
 

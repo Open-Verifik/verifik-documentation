@@ -102,15 +102,15 @@ Ce service récupère une liste de toutes les validations téléphoniques avec f
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ## Fonctionnalités
 
@@ -131,4 +131,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/phone-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `countryCode`, `phone`
+- Paramètres de requête : `page`, `limit`, `project`, `status`, `type`, `countryCode`, `phone`

@@ -1,13 +1,13 @@
-# Panama — Politically Exposed Persons (PEP / Ley 23 de 2015 & SBP 10-2015)
+# パナマ — 重要な公的地位を有する者（PEP / Ley 23 de 2015・SBP 10-2015）
 
-> Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
+> Ley N° 23 de 2015、Acuerdo SBP N° 10-2015、国会議員、行政府高官に関する公式の PEP 登録簿で、パナマ国民（Cédula / CCPA）と氏名を照合します。退任後 2 年間の遡及期間が適用されます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/panama-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/pa/politically-exposed-persons`
 
-Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
+Ley N° 23 de 2015、Acuerdo SBP N° 10-2015、国会議員、行政府高官に関する公式の PEP 登録簿で、パナマ国民（Cédula / CCPA）と氏名を照合します。退任後 2 年間の遡及期間が適用されます。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `cedula` | `string` | Conditional | — | Panamanian Cédula (e.g. 8-204-1062 or 8-0204-01062). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for cedula. Example: `8-204-1062`. |
-| `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
-| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if cédula is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-mandate statutory window. Defaults to true. |
+| `cedula` | `string` | Conditional | — | パナマの Cédula（例: 8-204-1062 または 8-0204-01062）。fullName を省略する場合は必須です。 |
+| `documentNumber` | `string` | Conditional | — | cedula のエイリアス。 Example: `8-204-1062`. |
+| `documentType` | `string` | No | — | 書類の種類: CEDULA（デフォルト）または CCPA。 |
+| `fullName` | `string` | Conditional | — | 照合する個人の正式な氏名。cédula を省略する場合は必須です。 |
+| `includeFormer` | `boolean` | No | `s` | 退任後 2 年間の法定期間内にある元 PEP（*ex-PEP*）を含めます。デフォルトは true です。 |
 
 ### Example Query
 
@@ -115,28 +115,28 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 }
 ```
 
-Screen Panamanian citizens by **Cédula (`documentNumber` or `cedula`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering (AML/CFT) compliance under:
+マネーロンダリング対策（AML/CFT）のコンプライアンスのため、**Cédula（`documentNumber` または `cedula`）** または**正式な氏名（`fullName`）** で、パナマ国民を重要な公的地位を有する者（PEP）の統合公式登録簿と照合します。根拠となる規定は次のとおりです。
 
 - **Ley N° 23 de 2015** (*Que adopta medidas para prevenir el blanqueo de capitales, el financiamiento del terrorismo y el financiamiento de la proliferación de armas de destrucción masiva*)
 - **Acuerdo SBP N° 10-2015** (Superintendencia de Bancos de Panamá - Prevención de Blanqueo de Capitales)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+- 必須の**退任後 2 年間の遡及期間**（公職終了後の *período de carencia*）。
 
 ---
 
-## API Reference
+## API リファレンス
 
-### Notes
+### 注意事項
 
-- Mandatory compliance tool for financial entities, lawyers, accountants, real estate developers, and designated non-financial businesses (*APNFD*) regulated under Panamanian AML laws.
-- When `includeFormer=true`, individuals who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test cédulas include `8-204-1062` (Executive Official), `8-161-172` (National Assembly Deputy), and `8-712-901` (Clean / Non-PEP).
+- パナマの AML 法の規制を受ける金融機関、弁護士、会計士、不動産開発業者、指定非金融業者（*APNFD*）に必須のコンプライアンスツール。
+- `includeFormer=true` の場合、過去 2 年以内に退任した人物は `isFormerPep: true` および `isPep: true` として返されます。
+- サンドボックスモードのテスト用 cédula には、`8-204-1062`（行政府の高官）、`8-161-172`（国会議員）、`8-712-901`（該当なし／非 PEP）があります。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/pa/politically-exposed-persons
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- クエリパラメータ: `cedula`、`documentNumber`、`documentType`、`fullName`、`includeFormer`

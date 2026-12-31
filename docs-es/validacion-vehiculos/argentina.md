@@ -1,6 +1,7 @@
 ---
 id: argentina
 title: Argentina - Información Vehicular
+sidebar_label: "Resumen"
 description: Verificar información de vehículos argentinos usando placa de matrícula
 slug: /validacion-de-vehiculo/argentina
 hide_table_of_contents: true

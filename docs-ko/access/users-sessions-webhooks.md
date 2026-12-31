@@ -51,7 +51,7 @@ SmartAccess는 프로젝트별 통합 **`AuthUser`** 디렉터리, 서버 측 **
 
 ### 최종 사용자 셀프 서비스 포털 및 토큰 경계
 
-최종 사용자는 호스팅 `/account/security` 포털이나 셀프 서비스 `/v3/auth/sessions*` 및 `/v3/auth/passkeys*` API(명시적 기본 거부 허용 목록으로 격리됨)를 통해 활성 세션을 확인하고 패스키를 관리하며 TOTP MFA를 설정할 수 있습니다. 변경 작업이 `403:step_up_required`(`action_type`: `account.sessions.revoke_all`, `account.passkey.register`, `account.passkey.delete`)를 반환하면 클라이언트는 `POST /v3/auth/step-up/self`로 검증을 시작한 뒤 `x-step-up-proof` 또는 `stepUpProof`로 재시도합니다(`register/options` + `register/verify` 단일 증명 바인딩 및 `409:last_factor_cannot_be_removed` 보호 포함). 셀프 서비스 엔드포인트, 테넌트/주체 고정, 전체 최종 사용자 토큰 경계 허용 목록은 **[호스팅 보안 포털 및 셀프 서비스 API](/verifik-ko/access/security-portal)**를 참고하세요.
+최종 사용자는 호스팅 `/account/security` 포털이나 셀프 서비스 `/v3/auth/sessions*` 및 `/v3/auth/passkeys*` API(명시적 기본 거부 허용 목록으로 격리됨)를 통해 활성 세션을 확인하고 패스키를 관리하며 TOTP MFA를 설정할 수 있습니다. 변경 작업이 `403:step_up_required`(`action_type`: `account.sessions.revoke_all`, `account.passkey.register`, `account.passkey.delete`)를 반환하면 클라이언트는 `POST /v3/auth/step-up/self`로 검증을 시작한 뒤 `x-step-up-proof` 또는 `stepUpProof`로 재시도합니다(`register/options` + `register/verify` 단일 증명 바인딩 및 `409:last_factor_cannot_be_removed` 보호 포함). 셀프 서비스 엔드포인트, 테넌트/주체 고정, 전체 최종 사용자 토큰 경계 허용 목록은 <strong>[호스팅 보안 포털 및 셀프 서비스 API](/verifik-ko/access/security-portal)</strong>를 참고하세요.
 
 ---
 

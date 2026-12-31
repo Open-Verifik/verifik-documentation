@@ -95,7 +95,7 @@ Consultez les certificats d'inspection technique (CITV) enregistrés auprès du 
 }
 ```
 
-### Notes
+### Remarques
 
 - Envoyez `plate` sans espaces ni tirets (5 à 8 caractères alphanumériques).
 - `hasValidCertificate` vaut `true` lorsqu'au moins un certificat a le statut `VIGENTE`.
@@ -112,4 +112,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/vehiculo/inspeccion-tecnica
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

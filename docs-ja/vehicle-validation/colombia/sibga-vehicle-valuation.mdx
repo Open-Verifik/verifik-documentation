@@ -264,7 +264,7 @@ export const structuredData = {
 	]}
 />
 
-コロンビア車両の**運輸省（SIBGA）**公式商業評価額を返します。Verifikはナンバーを**RUNT**で照会し、メーカー、ライン、クラス、燃料、排気量をSIBGAカタログへ自動で対応付けます。対照表を別途維持する必要はありません。
+コロンビア車両の<strong>運輸省（SIBGA）</strong>公式商業評価額を返します。Verifikはナンバーを**RUNT**で照会し、メーカー、ライン、クラス、燃料、排気量をSIBGAカタログへ自動で対応付けます。対照表を別途維持する必要はありません。
 
 ナンバーだけを送るか、所有者の書類と一緒に送ります。書類がある場合は[ナンバーによる車両照会（詳細）](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate)と同様に、ナンバーと所有者でRUNTを照会します。書類がない場合は[ナンバーのみの車両照会](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate-only)と同じ経路です。
 
@@ -274,7 +274,7 @@ export const structuredData = {
 
 - **`valuation`** — 年式に対する**COP**の商業評価額。SIBGAがその年式を評価しないときは`null`（課税年度より新しい車両は請求書で評価）
 - **`valuesByModel`** — 課税年度の前年まで、およそ**25**年式の評価額
-- **`matched`** — SIBGAの車両種別、クラス、メーカー、ライン、排気量、証明書の**`avalId`**
+- **`matched`** — SIBGAの車両種別、クラス、メーカー、ライン、排気量、証明書の<strong>`avalId`</strong>
 - **`confidence`** — ライン、メーカー、クラスの対応の強さ（`exact`、`high`、`medium`、`low`、`none`）
 - **`needsReview`** / **`reviewReason`** — 対応が弱い、SIBGAが検索を拒否した、ラインがない、年式が未評価のときに設定
 - **`alternatives`** — 検討した他のカタログ行とスコア
@@ -284,13 +284,13 @@ export const structuredData = {
 
 ## APIリファレンス
 
-### Notes
+### 備考
 
-- AppFeatureコードは**`colombia_api_vehicle_valuation_sibga`**です。
-- **`valuation: null`**の本体も**HTTP 200**です。**`reviewReason`**を確認してください。`model_not_valued_in_period`、`low_confidence_match`、`no_matching_line`、`sibga_search_rejected`。
-- **`documentType`**と**`documentNumber`**はセットで送るか、両方省略します。
+- AppFeatureコードは<strong>`colombia_api_vehicle_valuation_sibga`</strong>です。
+- <strong>`valuation: null`</strong>の本体も**HTTP 200**です。<strong>`reviewReason`</strong>を確認してください。`model_not_valued_in_period`、`low_confidence_match`、`no_matching_line`、`sibga_search_rejected`。
+- <strong>`documentType`</strong>と<strong>`documentNumber`</strong>はセットで送るか、両方省略します。
 - セミトレーラーのように未対応のクラスは**404**を返します。
-- サンドボックスのナンバー**`AA123BA`–`AA123BF`**、**`AA123BH`**、**`AA123BI`**はそれぞれ別の評価済み車両を返します。**`AA123BG`**は`reviewReason: model_not_valued_in_period`の**200**です。**`AA123BJ`**と**`ERR40401`**は**404**です。書類**`90040401`**は**404**、**`90050001`**は**500**です。
+- サンドボックスのナンバー<strong>`AA123BA`–`AA123BF`</strong>、**`AA123BH`**、<strong>`AA123BI`</strong>はそれぞれ別の評価済み車両を返します。<strong>`AA123BG`</strong>は`reviewReason: model_not_valued_in_period`の**200**です。<strong>`AA123BJ`</strong>と<strong>`ERR40401`</strong>は**404**です。書類<strong>`90040401`</strong>は**404**、<strong>`90050001`</strong>は**500**です。
 - 関連するRUNT照会: [ナンバーによる車両](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate)、[ナンバーのみの車両](/verifik-ja/vehicle-validation/colombia/runt-vehicle-by-plate-only)。
 
 <details>
@@ -302,6 +302,6 @@ export const structuredData = {
 GET https://api.verifik.co/v2/co/sibga/valuation
 ```
 
-- Query params: `plate`, `documentType`, `documentNumber`, `period`
+- クエリパラメータ: `plate`、`documentType`、`documentNumber`、`period`
 
 </details>

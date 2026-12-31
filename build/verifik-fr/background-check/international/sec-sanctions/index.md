@@ -1,13 +1,13 @@
-# U.S. SEC Sanctions & Enforcement
+# Sanctions et mesures d'exécution de la SEC (États-Unis)
 
-> Screen individuals and entities against U.S. Securities and Exchange Commission enforcement actions, trading suspensions, and the PAUSE alert list.
+> Recherchez des personnes et des entités dans les mesures d'exécution de la U.S. Securities and Exchange Commission, les suspensions de cotation et la liste d'alerte PAUSE.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/sec-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/sec`
 
-*Alias route:* GET https://api.verifik.co/v2/sec-sanctions
+*Route alias :* GET https://api.verifik.co/v2/sec-sanctions
 
 ### Headers
 
@@ -21,9 +21,9 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Individual name (executive, broker, advisor) or registered legal entity name. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Tax identification number or corporate registration code. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., EIN, PAS, CC). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nom de la personne (dirigeant, courtier, conseiller) ou raison sociale enregistrée. Requis si les paramètres du document ne sont pas fournis. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Numéro d'identification fiscale ou code d'enregistrement de l'entreprise. Requis si fullName n'est pas fourni. |
+| `documentType` | `string` | No | `CC` | Type de document (par ex. EIN, PAS, CC). Par défaut : CC. |
 
 ### Example Query
 
@@ -92,28 +92,28 @@
 }
 ```
 
-The **U.S. Securities and Exchange Commission (SEC)** is the federal regulatory body responsible for protecting investors, maintaining fair, orderly, and efficient markets, and facilitating capital formation.
+La **U.S. Securities and Exchange Commission (SEC)** est l'organisme fédéral de régulation chargé de protéger les investisseurs, de maintenir des marchés équitables, ordonnés et efficaces, et de faciliter la formation de capital.
 
-The SEC enforcement registry tracks civil injunctive actions, administrative proceedings, trading suspensions, and the **PAUSE list** (*Public Alert: Unregistered Soliciting Entities*), which identifies entities falsely claiming to be registered or licensed in the U.S.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Capital Markets Due Diligence:** Screen broker-dealers, investment advisors, and fund managers prior to institutional onboarding.
-- **Investor Protection:** Identify solicitations originating from unregistered entities on the SEC PAUSE list.
-- **M&A Executive Screening:** Ensure target company officers and directors have no active SEC disqualifications or penny stock bars.
+Le registre des mesures d'exécution de la SEC recense les actions civiles en injonction, les procédures administratives, les suspensions de cotation et la **liste PAUSE** (*Public Alert: Unregistered Soliciting Entities*), qui identifie les entités prétendant faussement être enregistrées ou agréées aux États-Unis.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Endpoint | Expected Result |
+### Cas d'usage
+
+- **Vigilance sur les marchés de capitaux :** contrôlez les courtiers-négociants, conseillers en investissement et gestionnaires de fonds avant l'entrée en relation institutionnelle.
+- **Protection des investisseurs :** repérez les sollicitations émanant d'entités non enregistrées figurant sur la liste PAUSE de la SEC.
+- **Contrôle des dirigeants lors de fusions-acquisitions :** assurez-vous que les dirigeants et administrateurs de la société cible ne font l'objet d'aucune interdiction active de la SEC ni d'exclusion du marché des penny stocks.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Endpoint | Résultat attendu |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
-| Even Document `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
+| Document impair `10000001` | `/v2/sec` | Enregistrement SEC trouvé (`foundInSEC: true`). |
+| Document pair `10000002` | `/v2/sec` | Aucune correspondance (`foundInSEC: false`). |
 
 Référence Markdown en texte brut
 
@@ -123,4 +123,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/sec
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`

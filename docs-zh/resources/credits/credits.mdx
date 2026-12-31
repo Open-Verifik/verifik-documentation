@@ -1,37 +1,38 @@
 ---
 id: credits
-title: Credits
-description: Credits serve as the universal currency for accessing and consuming Verifik's suite of services
+title: "额度"
+sidebar_label: "积分"
+description: "额度是访问和使用 Verifik 系列服务的通用货币"
 slug: /resources/credits
 ---
 
-### Overview
+### 概述
 
-Credits serve as the universal currency for accessing and consuming our suite of services, including SmartCheck, SmartAccess, SmartEnroll, and more. Credits simplify billing and usage tracking by consolidating all interactions—whether via API or no-code solutions—into a single, manageable account. This system is designed to provide flexibility and scalability for clients, allowing both their staff and integrated systems to seamlessly utilize Verifik's offerings.
+额度是访问和使用我们系列服务（包括 SmartCheck、SmartAccess、SmartEnroll 等）的通用货币。无论通过 API 还是无代码方案，额度都将所有交互整合到一个易于管理的账户中，从而简化计费和用量跟踪。该体系旨在为客户提供灵活性和可扩展性，让员工和集成系统都能顺畅使用 Verifik 的服务。
 
-### Why We Use Credits
+### 我们为何使用额度
 
-Credits are the backbone of Verifik's service consumption model. Here's why:
+额度是 Verifik 服务消费模式的基础，原因如下：
 
-* **Unified Access:** Credits allow clients to access all Verifik services—such as SmartCheck (verification), SmartAccess (secure entry), and SmartEnroll (enrollment automation)—under one account. This eliminates the need for separate billing or tracking mechanisms per service.
-* **Team Collaboration:** Clients can assign staff to their account, and all team members can utilize credits for their respective tasks, whether through API calls or pre-built no-code solutions.
-* **API-Driven Flexibility:** Most interactions with Verifik occur via our APIs, and credits are deducted based on usage (e.g., API requests). This ensures a pay-as-you-go model that scales with your needs.
-* **No-Code Simplicity:** For clients who prefer plug-and-play solutions, our no-code tools integrate seamlessly with the same credit system, allowing non-technical users to leverage Verifik's features without custom development.
-* **Transparency and Control:** Credits provide a clear way to monitor usage, manage budgets, and track service consumption over time.
+* **统一访问：** 客户凭额度即可在一个账户下访问所有 Verifik 服务，例如 SmartCheck（核验）、SmartAccess（安全访问）和 SmartEnroll（注册自动化），无需为每项服务单独计费或跟踪。
+* **团队协作：** 客户可以为账户分配员工，所有团队成员都可以通过 API 调用或预构建的无代码方案，将额度用于各自的任务。
+* **API 驱动的灵活性：** 与 Verifik 的大多数交互都通过我们的 API 进行，额度按使用量（例如 API 请求）扣除，从而实现随需求扩展的按量付费模式。
+* **无代码的简便：** 对于偏好即插即用方案的客户，我们的无代码工具与同一额度体系无缝集成，非技术用户无需定制开发即可使用 Verifik 的功能。
+* **透明与可控：** 额度提供了一种清晰的方式来监控用量、管理预算，并跟踪一段时间内的服务消费情况。
 
-### API Endpoints
+### API 接口
 
-#### List All Credit Records
+#### 列出所有额度记录
 ```http
 GET https://api.verifik.co/v2/credits
 ```
 
-#### Retrieve a Credit Record
+#### 获取额度记录
 ```http
 GET https://api.verifik.co/v2/credits/{creditId}
 ```
 
-### Credit Object Structure
+### 额度对象结构
 
 ```json
 {
@@ -47,32 +48,32 @@ GET https://api.verifik.co/v2/credits/{creditId}
 }
 ```
 
-### Credit Types
+### 额度类型
 
-- **SmartCheck Credits**: For identity and document verification
-- **SmartAccess Credits**: For secure access and authentication
-- **SmartEnroll Credits**: For user enrollment and onboarding
-- **API Credits**: For direct API usage
-- **Biometric Credits**: For biometric verification services
+- **SmartCheck 额度**：用于身份和证件核验
+- **SmartAccess 额度**：用于安全访问和身份验证
+- **SmartEnroll 额度**：用于用户注册和 onboarding
+- **API 额度**：用于直接使用 API
+- **生物识别额度**：用于生物识别验证服务
 
-### Credit Management
+### 额度管理
 
-#### Purchasing Credits
-Credits can be purchased through the Verifik dashboard or via API integration with your billing system.
+#### 购买额度
+额度可通过 Verifik 控制台购买，也可通过与您计费系统的 API 集成购买。
 
-#### Usage Tracking
-All credit usage is tracked in real-time and can be monitored through:
-- Dashboard analytics
-- API endpoints
-- Webhook notifications
+#### 用量跟踪
+所有额度使用情况均实时跟踪，可通过以下方式监控：
+- 控制台分析
+- API 接口
+- Webhook 通知
 
-#### Expiration
-Credits have expiration dates to ensure active usage and prevent accumulation of unused credits.
+#### 过期
+额度设有到期日，以确保积极使用并避免未使用的额度累积。
 
-### Use Cases
+### 使用场景
 
-- **Pay-as-you-go**: Scale your usage based on actual needs
-- **Team Management**: Share credits across team members
-- **Budget Control**: Set limits and monitor spending
-- **Service Integration**: Use credits across all Verifik services
-- **Transparency**: Clear visibility into service consumption
+- **按量付费**：根据实际需求调整使用规模
+- **团队管理**：在团队成员之间共享额度
+- **预算控制**：设置限额并监控支出
+- **服务集成**：在所有 Verifik 服务中使用额度
+- **透明度**：清晰了解服务消耗情况

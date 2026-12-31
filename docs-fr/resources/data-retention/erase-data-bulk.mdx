@@ -1,20 +1,22 @@
 ---
 id: erase-data-bulk
-title: Bulk Erase Data
-description: Trigger asynchronous bulk erasure of stored KYC media and records across projects
+title: "Effacer des données en masse"
+sidebar_label: "Effacement de données en masse"
+description: "Déclencher l'effacement asynchrone en masse des médias et enregistrements KYC stockés dans les projets"
 hide_table_of_contents: true
+slug: /resources/data-retention/erase-data-bulk
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Bulk Erase Data
+# Effacer des données en masse
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/data-retention/erase"
-	title="Bulk Erase Data"
-	summary="Initiates an asynchronous bulk erasure operation. Permanently deletes stored DigitalOcean Spaces keys under the target prefix and unsets PII fields in MongoDB."
+	title="Effacer des données en masse"
+	summary="Lance une opération asynchrone d'effacement en masse. Supprime définitivement les clés DigitalOcean Spaces stockées sous le préfixe cible et retire les champs de données personnelles dans MongoDB."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -34,26 +36,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "scope",
 			"type": "string",
 			"required": true,
-			"description": "Target scope: \"project\" or \"client\"",
+			"description": "Portée cible : \"project\" ou \"client\"",
 			"example": "<scope>"
 		},
 		{
 			"name": "projectId",
 			"type": "string",
 			"required": "conditional",
-			"description": "Required when scope is \"project\""
+			"description": "Requis lorsque scope vaut \"project\""
 		},
 		{
 			"name": "before",
 			"type": "string (ISO 8601)",
 			"required": false,
-			"description": "Optional cutoff timestamp. Erases data created prior to this date."
+			"description": "Date limite facultative. Efface les données créées avant cette date."
 		},
 		{
 			"name": "types",
 			"type": "array",
 			"required": false,
-			"description": "Optional filter for specific media types (e.g. [\"documentImages\", \"faceImages\"])"
+			"description": "Filtre facultatif sur des types de médias précis (par ex. [\"documentImages\", \"faceImages\"])"
 		}
 	]}
 	sampleBody={{
@@ -95,6 +97,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/data-retention/erase
 ```
 
-- Body params: `scope`, `projectId`, `before`, `types`
+- Paramètres du corps : `scope`, `projectId`, `before`, `types`
 
 </details>

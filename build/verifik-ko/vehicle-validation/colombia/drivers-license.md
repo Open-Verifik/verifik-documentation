@@ -95,4 +95,4 @@ RUNT 에 등록된 운전면허 정보를 명의자 documentType·documentNumber
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

@@ -180,5 +180,5 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/rows/append
 ```
 
-- Path params: `id`
-- Body params: `rows`
+- 路径参数：`id`
+- 请求体参数：`rows`

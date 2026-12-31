@@ -1,72 +1,72 @@
-# Document Validations
+# Validations de documents
 
-> Core verification system that processes and validates user identity documents
+> Système de vérification central qui traite et valide les documents d'identité des utilisateurs
 
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/document-validations/
-### Overview
+### Présentation
 
-Document Validations are the core verification system within Verifik that processes and validates user identity documents during the app registration process. Think of them as the quality control system that ensures documents are authentic, readable, and match the user's claimed identity.
+Les validations de documents constituent le système de vérification central de Verifik : elles traitent et valident les documents d'identité des utilisateurs pendant l'inscription d'application. Voyez-les comme le contrôle qualité qui garantit que les documents sont authentiques, lisibles et conformes à l'identité déclarée par l'utilisateur.
 
-### How Document Validations Work
+### Fonctionnement des validations de documents
 
-Every Document Validation represents a single document verification session that processes user-submitted identity documents. When someone uploads or scans their ID, passport, or license, Verifik creates a Document Validation to analyze the document, extract information, and verify its authenticity.
+Chaque validation de document représente une session unique de vérification qui traite les documents d'identité soumis par l'utilisateur. Lorsqu'une personne téléverse ou scanne sa pièce d'identité, son passeport ou son permis, Verifik crée une validation de document pour analyser le document, en extraire les informations et vérifier son authenticité.
 
-Currently, Document Validations support these types:
+Les validations de documents prennent actuellement en charge les types suivants :
 
-* **validation** - Standard document verification process
-* **login** - Document verification for login flows
-* **signup** - Document verification for new user registration
-* **ocr** - Optical character recognition processing
-* **demo** - Demonstration and testing purposes
+* **validation** - Processus standard de vérification de document
+* **login** - Vérification de document pour les flux de connexion
+* **signup** - Vérification de document pour l'inscription de nouveaux utilisateurs
+* **ocr** - Traitement par reconnaissance optique de caractères
+* **demo** - À des fins de démonstration et de test
 
-### What Document Validations Track
+### Ce que suivent les validations de documents
 
-Document Validations are comprehensive verification systems that process every aspect of identity documents:
+Les validations de documents sont des systèmes complets qui traitent tous les aspects des documents d'identité :
 
-#### Document Information
+#### Informations sur le document
 
-* Document type and category (ID, passport, license)
-* Document number and identification details
-* Country and nationality verification
-* Age and gender information extraction
+* Type et catégorie de document (pièce d'identité, passeport, permis)
+* Numéro du document et données d'identification
+* Vérification du pays et de la nationalité
+* Extraction de l'âge et du sexe
 
-#### Verification Process
+#### Processus de vérification
 
-* Input method (camera, file upload, or not set)
-* Document quality and readability assessment
-* OCR text extraction and validation
-* Security feature verification
+* Mode de saisie (appareil photo, téléversement de fichier ou non défini)
+* Évaluation de la qualité et de la lisibilité du document
+* Extraction et validation du texte par OCR
+* Vérification des éléments de sécurité
 
-#### Validation Results
+#### Résultats de validation
 
-* Document authenticity verification
-* Information accuracy validation
-* Security feature detection
-* Risk assessment and scoring
+* Vérification de l'authenticité du document
+* Validation de l'exactitude des informations
+* Détection des éléments de sécurité
+* Évaluation et notation du risque
 
-### API Endpoints
+### Endpoints de l'API
 
-#### Create a Document Validation
+#### Créer une validation de document
 
 `POST https://api.verifik.co/v2/document-validations`
 
-#### List All Document Validations
+#### Lister toutes les validations de documents
 
 `GET https://api.verifik.co/v2/document-validations`
 
-#### Retrieve a Document Validation
+#### Récupérer une validation de document
 
 `GET https://api.verifik.co/v2/document-validations/{validationId}`
 
-#### Update a Document Validation
+#### Mettre à jour une validation de document
 
 `PUT https://api.verifik.co/v2/document-validations/{validationId}`
 
-#### Delete a Document Validation
+#### Supprimer une validation de document
 
 `DELETE https://api.verifik.co/v2/document-validations/{validationId}`
 
-### Document Validation Object Structure
+### Structure de l'objet Document Validation
 
 ```json
 {
@@ -94,12 +94,12 @@ Document Validations are comprehensive verification systems that process every a
 }
 ```
 
-### Use Cases
+### Cas d'usage
 
-* Identity Verification - Verify user identity through document validation
-* Compliance - Meet regulatory requirements for document verification
-* Fraud Prevention - Detect fraudulent or manipulated documents
-* Data Extraction - Extract structured data from identity documents
+* Vérification d'identité - Vérifiez l'identité des utilisateurs grâce à la validation de documents
+* Conformité - Respectez les exigences réglementaires en matière de vérification de documents
+* Prévention de la fraude - Détectez les documents frauduleux ou manipulés
+* Extraction de données - Extrayez des données structurées des documents d'identité
 }
 ```
 

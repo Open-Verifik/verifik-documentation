@@ -160,7 +160,7 @@ Mettez à jour un modèle Smart Report personnalisé appartenant à votre compte
 
 Dans les pipelines headless et IA, utilisez ce point de terminaison pour itérer sur les mises en page générées par [Générer la mise en page d'un modèle](/verifik-fr/smart-reports/generate-template-layout), actualiser les ressources de marque (`logo`, `primaryColor`, `customFonts`), mettre à jour les liaisons `SmartBatch` ou basculer `isActive`. Les modèles intégrés `"System"` sont en lecture seule et renvoient `403` (`system_template_readonly`) s'ils sont ciblés.
 
-### Notes
+### Remarques
 
 - Passer `security.password: "******"` ou omettre `security.password` conserve le mot de passe chiffré existant du modèle au lieu de l'écraser.
 - Les modèles intégrés `"System"` ne peuvent pas être mis à jour (`403` `system_template_readonly`). Créez une copie personnalisée via [Créer un modèle de rapport](/verifik-fr/smart-reports/create-a-report-template) lorsque vous personnalisez un modèle de démarrage système.
@@ -185,5 +185,5 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 - Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`

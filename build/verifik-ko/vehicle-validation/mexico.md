@@ -1,13 +1,13 @@
-# Mexico Vehicle by Plate
+# 멕시코
 
-> Verify Mexican vehicle information using license plate
+> 번호판으로 멕시코 차량 정보를 검증합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/vehicle-validation/mexico/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/mx/vehiculo/placa`
 
-The Vehicle Information service provides detailed information about a vehicle in Mexico based on its license plate number. This service specifically returns information about a vehicle's make, model, year, VIN, and other related details.
+차량 정보 서비스는 번호판을 기반으로 멕시코 내 차량의 상세 정보를 제공합니다. 본 서비스는 차량의 제조사, 모델, 연식, VIN 및 기타 관련 상세 정보를 반환합니다. 번호판을 GET 요청의 plate 쿼리 매개변수로 전달하면, 일치하는 항목이 있을 경우 등록 관련 필드가 응답에 포함됩니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ The Vehicle Information service provides detailed information about a vehicle in
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `plate` | `String` | Yes | — | Vehicle license plate to consult. Example: `ABC1234`. |
+| `plate` | `string` | Yes | — | 조회할 차량 번호판. Example: `ABC1234`. |
 
 ### Example Query
 
@@ -65,13 +65,13 @@ The Vehicle Information service provides detailed information about a vehicle in
 }
 ```
 
-## Use Cases
+## 활용 사례
 
-- **Insurance Verification**: Verify vehicle details for insurance purposes
-- **Car Dealerships**: Validate vehicle information before purchase
-- **Fleet Management**: Track company vehicle information
-- **Law Enforcement**: Verify vehicle registration and ownership
-- **Due Diligence**: Verify vehicle information for transactions
+- **보험 검증**: 보험 목적의 차량 상세 정보를 검증합니다.
+- **자동차 딜러**: 매매 전 차량 정보를 검증합니다.
+- **차량 운영 관리**: 사내 차량 정보를 추적합니다.
+- **법 집행**: 차량 등록 및 소유 관계를 검증합니다.
+- **실사**: 거래 목적의 차량 정보를 검증합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
@@ -81,4 +81,4 @@ The Vehicle Information service provides detailed information about a vehicle in
 GET https://api.verifik.co/v2/mx/vehiculo/placa
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

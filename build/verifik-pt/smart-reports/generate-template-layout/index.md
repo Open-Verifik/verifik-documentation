@@ -168,4 +168,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-report-templates/generate-layout
 ```
 
-- Body params: `prompt`, `mode`, `previewData`, `currentSections`, `selectedSection`
+- Parâmetros do corpo: `prompt`, `mode`, `previewData`, `currentSections`, `selectedSection`

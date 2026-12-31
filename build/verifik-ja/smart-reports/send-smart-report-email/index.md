@@ -166,5 +166,5 @@ PDF レポートを添付して `SmartReport` をメールで配信します。V
 POST https://api.verifik.co/v2/smart-reports/{id}/send-email
 ```
 
-- Path params: `id`
-- Body params: `recipients`, `subject`, `language`, `rowIndex`, `sendAll`, `engine`, `printHtml`, `pdfBase64`, `pdfFiles`
+- パスパラメータ: `id`
+- 本文パラメータ: `recipients`、`subject`、`language`、`rowIndex`、`sendAll`、`engine`、`printHtml`、`pdfBase64`、`pdfFiles`

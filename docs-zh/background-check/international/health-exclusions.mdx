@@ -1,8 +1,7 @@
 ---
 id: health-exclusions
-title: U.S. Health Exclusions (HHS OIG LEIE)
-description: Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
-slug: /background-check/international/health-exclusions
+title: "美国医疗排除名单（HHS OIG LEIE）"
+description: "将医疗服务提供者和实体与美国 HHS Office of Inspector General 的 List of Excluded Individuals and Entities（LEIE）进行比对。"
 hide_table_of_contents: true
 keywords:
   - v2/health-exclusions
@@ -11,36 +10,37 @@ keywords:
   - hhs oig leie
   - medicare exclusions
   - exclusions list
+slug: /background-check/international/health-exclusions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# U.S. Health Exclusions (HHS OIG LEIE)
+# 美国医疗排除名单（HHS OIG LEIE）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/health-exclusions"
-	title="U.S. Health Exclusions (HHS OIG LEIE)"
-	summary="Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE)."
+	title="美国医疗排除名单（HHS OIG LEIE）"
+	summary="将医疗服务提供者和实体与美国 HHS Office of Inspector General 的 List of Excluded Individuals and Entities（LEIE）进行比对。"
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "请求格式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "响应格式"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "客户端 JWT 身份认证令牌"
 		}
 	]}
 	queryParams={[
@@ -48,20 +48,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Healthcare provider full name or company name to search. Required if document parameters are not provided.",
+			"description": "要搜索的医疗服务提供者全名或公司名称。未提供证件参数时必填。",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "National Provider Identifier (NPI), Tax ID, or identity document number. Required if fullName is not provided."
+			"description": "National Provider Identifier（NPI）、税号或身份证件号码。未提供 fullName 时必填。"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., NPI, EIN, PAS, CC). Default: CC.",
+			"description": "证件类型（例如 NPI、EIN、PAS、CC）。默认：CC。",
 			"default": "CC"
 		}
 	]}
@@ -126,38 +126,38 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **List of Excluded Individuals and Entities (LEIE)** is administered by the **U.S. Department of Health and Human Services Office of Inspector General (HHS OIG)** pursuant to Sections 1128 and 1156 of the Social Security Act.
+<strong>List of Excluded Individuals and Entities（LEIE）</strong>由 **U.S. Department of Health and Human Services Office of Inspector General（HHS OIG）** 依据 Social Security Act 第 1128 条和第 1156 条管理。
 
-Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE are prohibited from participating in and receiving payments from federal healthcare programs—including Medicare, Medicaid, and TRICARE. Employing or contracting with an excluded party exposes healthcare organizations to mandatory Civil Monetary Penalties (CMP).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Healthcare Provider Credentialing:** Screen doctors, nurses, specialists, and administrative staff prior to onboarding and periodically during employment.
-- **Vendor & Supplier Screening:** Ensure medical equipment suppliers, pharmacies, and billing agencies are eligible to bill federal health programs.
-- **Regulatory CMP Penalty Prevention:** Prevent statutory penalties resulting from contracting with federally excluded healthcare entities.
+被列入 LEIE 的医疗从业者、诊所、药房和账单代理机构，不得参与包括 Medicare、Medicaid 和 TRICARE 在内的联邦医疗项目，也不得从中获得付款。医疗机构若雇用被排除方或与其签约，将面临强制性民事罚款（Civil Monetary Penalties，CMP）。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **医疗服务提供者资质审查：** 在入职前以及任职期间定期筛查医生、护士、专科医师和行政人员。
+- **供应商筛查：** 确保医疗设备供应商、药房和账单代理机构有资格向联邦医疗项目收费。
+- **预防 CMP 监管处罚：** 避免因与被联邦排除的医疗实体签约而受到法定处罚。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
-| Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
+| 奇数证件号 `10000001` | `/v2/health-exclusions` | 找到排除记录（`foundInHealthExclusions: true`）。 |
+| 偶数证件号 `10000002` | `/v2/health-exclusions` | 无匹配记录（`foundInHealthExclusions: false`）。 |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/health-exclusions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`
 
 </details>

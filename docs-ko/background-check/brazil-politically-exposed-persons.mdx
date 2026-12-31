@@ -1,8 +1,8 @@
 ---
 id: brazil-politically-exposed-persons
-title: Brazil — Politically Exposed Persons (PEP / COAF Resolução 40/2021)
-description: Screen Brazilian CPF numbers and full names against the official PEP registry under COAF Resolution 40/2021 and Decreto 10.889/2021 with mandatory 5-year grace period lookback.
-slug: /background-check/brazil-politically-exposed-persons
+title: "브라질 — 정치적 주요 인물(PEP / COAF Resolução 40/2021)"
+sidebar_label: "🇧🇷 브라질 — 정치적 주요 인물 (PEP / COAF)"
+description: "COAF 결의 40/2021 및 Decreto 10.889/2021에 따른 공식 PEP 등록부에서 브라질 CPF 번호와 전체 이름을 조회합니다. 의무적인 5년 유예 기간이 소급 적용됩니다."
 hide_table_of_contents: true
 keywords:
   - v2/br/politically-exposed-persons
@@ -15,18 +15,19 @@ keywords:
   - pessoas expostas politicamente brasil
   - aml brazil
   - cld-ft brasil
+slug: /background-check/brazil-politically-exposed-persons
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Brazil — Politically Exposed Persons (PEP / COAF Resolução 40/2021)
+# 브라질 — 정치적 주요 인물(PEP / COAF Resolução 40/2021)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/br/politically-exposed-persons"
-	title="Brazil — Politically Exposed Persons (PEP / COAF Resolução 40/2021)"
-	summary="Screen Brazilian CPF numbers and full names against the official PEP registry under COAF Resolution 40/2021 and Decreto 10.889/2021 with mandatory 5-year grace period lookback."
+	title="브라질 — 정치적 주요 인물(PEP / COAF Resolução 40/2021)"
+	summary="COAF 결의 40/2021 및 Decreto 10.889/2021에 따른 공식 PEP 등록부에서 브라질 CPF 번호와 전체 이름을 조회합니다. 의무적인 5년 유예 기간이 소급 적용됩니다."
 	headers={[
 		{
 			"name": "Accept",
@@ -46,32 +47,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "cpf",
 			"type": "string",
 			"required": "conditional",
-			"description": "Brazilian CPF number (11 digits, formatted 000.000.000-00 or raw digits). Required if fullName is omitted.",
+			"description": "브라질 CPF 번호(11자리, 000.000.000-00 형식 또는 숫자만). fullName을 생략하면 필수입니다.",
 			"example": "00068093800"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Alias for cpf. Peruvian/international standard document parameter."
+			"description": "cpf의 별칭. 페루/국제 표준 문서 매개변수입니다."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CPF (default)."
+			"description": "문서 유형: CPF(기본값)."
 		},
 		{
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full legal name of the individual to screen (e.g., LUIZ INACIO LULA DA SILVA). Required if cpf / documentNumber is omitted."
+			"description": "조회할 개인의 법적 전체 이름(예: LUIZ INACIO LULA DA SILVA). cpf / documentNumber를 생략하면 필수입니다."
 		},
 		{
 			"name": "includeFormer",
 			"type": "boolean",
 			"required": false,
-			"description": "Include former PEPs (*ex-PEP*) within the 5-year post-cessation look-back window established by COAF Resolução 40/2021 Art. 3°. Defaults to true. Set to false to return only currently active roles.",
+			"description": "COAF Resolução 40/2021 Art. 3°에서 정한 퇴임 후 5년 소급 기간 내의 전직 PEP(*ex-PEP*)를 포함합니다. 기본값은 true입니다. 현재 재직 중인 직책만 반환하려면 false로 설정하세요.",
 			"default": "s",
 			"example": "true"
 		}
@@ -173,53 +174,53 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Screen Brazilian **CPF** (*Cadastro de Pessoas Físicas*) numbers or **full legal names** against the consolidated Brazilian Politically Exposed Persons (PEP) registry for **PLD/FT** (*Prevenção à Lavagem de Dinheiro e ao Financiamento do Terrorismo*) compliance under:
+**PLD/FT**(*Prevenção à Lavagem de Dinheiro e ao Financiamento do Terrorismo*) 규정 준수를 위해 브라질 **CPF**(*Cadastro de Pessoas Físicas*) 번호 또는 **법적 전체 이름**을 브라질 통합 정치적 주요 인물(PEP) 등록부에서 조회합니다. 근거 규정은 다음과 같습니다:
 
 - **COAF Resolução N° 40/2021** (*Conselho de Controle de Atividades Financeiras*)
 - **Decreto N° 10.889/2021** (Sistema Eletrônico de Informações sobre PEP e Agentes Públicos)
-- Mandatory **5-year grace period / lookback window** (*período de carência* under Art. 3° da Resolução COAF N° 40/2021) following the cessation of public functions.
+- 공직 종료 후 의무적인 **5년 유예 기간 / 소급 기간**(Art. 3° da Resolução COAF N° 40/2021에 따른 *período de carência*).
 
 ---
 
-## COAF Resolução N° 40/2021 Categories (I – IX)
+## COAF Resolução N° 40/2021 범주(I – IX)
 
-Each matched record is classified into the corresponding **COAF Resolução N° 40/2021** category:
+일치하는 각 기록은 **COAF Resolução N° 40/2021**의 해당 범주로 분류됩니다:
 
-| Category | Description (COAF Resolução N° 40/2021) |
+| 범주 | 설명(COAF Resolução N° 40/2021) |
 | :--- | :--- |
-| `I` | President and Vice-President of the Republic, Ministers of State, and equivalent Executive Branch leadership |
-| `II` | Senators, Federal Deputies, and Senior Officials of the National Congress |
-| `III` | Ministers and Senior Judges of Superior Courts (STF, STJ, TST, TSE, STM) |
-| `IV` | Attorney General of the Republic (PGR) and Senior Officials of the Federal and State Public Ministries |
-| `V` | President and Directors of the Central Bank of Brazil (BACEN) and federal regulatory agencies (CVM, SUSEP, PREVIC, ANATEL, ANVISA, etc.) |
-| `VI` | State and District Governors, Vice-Governors, State Secretaries, and State Deputies (Assembleias Legislativas) |
-| `VII` | Municipal Mayors (*Prefeitos*), Vice-Mayors, Municipal Secretaries, and City Councilors (*Vereadores*) |
-| `VIII` | Presidents, CEOs, and Executive Directors of State-Owned and Mixed-Capital Enterprises (Petrobras, Banco do Brasil, Caixa Econômica Federal, BNDES) |
-| `IX` | National Presidents, Treasurers, and Legal Representatives of registered Political Parties |
+| `I` | 공화국 대통령 및 부통령, 국무장관 및 이에 준하는 행정부 지도부 |
+| `II` | 상원의원, 연방 하원의원 및 국회 고위 공직자 |
+| `III` | 상급 법원(STF, STJ, TST, TSE, STM)의 대법관 및 고위 판사 |
+| `IV` | 공화국 검찰총장(PGR) 및 연방·주 검찰의 고위 공직자 |
+| `V` | 브라질 중앙은행(BACEN) 및 연방 규제 기관(CVM, SUSEP, PREVIC, ANATEL, ANVISA 등)의 총재, 기관장 및 이사 |
+| `VI` | 주 및 연방구 주지사, 부지사, 주 장관 및 주의회 의원(Assembleias Legislativas) |
+| `VII` | 시장(*Prefeitos*), 부시장, 시 국장 및 시의원(*Vereadores*) |
+| `VIII` | 국영기업 및 혼합자본기업(Petrobras, Banco do Brasil, Caixa Econômica Federal, BNDES)의 사장, CEO 및 상임이사 |
+| `IX` | 등록된 정당의 전국 대표, 재무 책임자 및 법적 대표자 |
 
 ---
 
-## Sandbox Probes
+## 샌드박스 테스트
 
-Use these deterministic test identifiers in sandbox environments (`isSandbox` enabled):
+샌드박스 환경(`isSandbox` 활성화)에서 다음 결정론적 테스트 식별자를 사용하세요:
 
-| CPF / Document Number | Type | Full Name | Expected Result |
+| CPF / 문서 번호 | 유형 | 전체 이름 | 예상 결과 |
 | :--- | :--- | :--- | :--- |
-| `00068093800` | `CPF` | `LUIZ INACIO LULA DA SILVA` | Active PEP — President of the Federative Republic of Brazil (`isPep: true`, Category `I`) |
-| `00033117800` | `CPF` | `FERNANDO HADDAD` | Active PEP — Minister of Finance / *Ministro da Fazenda* (`isPep: true`, Category `I`) |
-| `00076850800` | `CPF` | `MIGUEL MOUBADDA HADDAD` | Former PEP (*ex-PEP* within COAF 5-year grace period: `isPep: true`, `isFormerPep: true` when `includeFormer=true`; `isPep: false` when `includeFormer=false`) |
-| `10000000009` | `CPF` | `JOAO SILVA OLIVEIRA` | Clean non-PEP record (`isPep: false`, `totalMatches: 0`) |
-| `90040401` | `CPF` | — | Returns `404 NotFound` simulation |
+| `00068093800` | `CPF` | `LUIZ INACIO LULA DA SILVA` | 현직 PEP — 브라질 연방공화국 대통령(`isPep: true`, 범주 `I`) |
+| `00033117800` | `CPF` | `FERNANDO HADDAD` | 현직 PEP — 재무부 장관 / *Ministro da Fazenda*(`isPep: true`, 범주 `I`) |
+| `00076850800` | `CPF` | `MIGUEL MOUBADDA HADDAD` | 전직 PEP(COAF 5년 유예 기간 내의 *ex-PEP*: `includeFormer=true`이면 `isPep: true`, `isFormerPep: true`, `includeFormer=false`이면 `isPep: false`) |
+| `10000000009` | `CPF` | `JOAO SILVA OLIVEIRA` | PEP가 아닌 정상 기록(`isPep: false`, `totalMatches: 0`) |
+| `90040401` | `CPF` | — | `404 NotFound` 시뮬레이션 반환 |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/br/politically-exposed-persons
 ```
 
-- Query params: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- 쿼리 매개변수: `cpf`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
 
 </details>

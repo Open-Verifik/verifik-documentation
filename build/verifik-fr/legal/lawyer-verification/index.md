@@ -93,4 +93,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/rama/abogados
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

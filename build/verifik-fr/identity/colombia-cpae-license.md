@@ -109,7 +109,7 @@ La consultation de **licence CPAE** lit le Consejo Profesional de Administració
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentNumber` est obligatoire.
 - Le CPAE répond 404 si le numéro n'a pas de carte professionnelle.
@@ -125,10 +125,10 @@ La consultation de **licence CPAE** lit le Consejo Profesional de Administració
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "52987654"` | 200 avec profession et indicateur actif. |
-| Valeur obligatoire absente | Omit `documentNumber` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `documentNumber` | 409 MissingParameter. |
 | Valeur inconnue | `documentNumber: "000000000"` | 404 NotFound si le CPAE n'a pas de carte. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -138,4 +138,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/cpae
 ```
 
-- Query params: `documentNumber`
+- Paramètres de requête : `documentNumber`

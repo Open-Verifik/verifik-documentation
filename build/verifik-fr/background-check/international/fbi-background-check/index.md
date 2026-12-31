@@ -89,7 +89,7 @@ Pour la liste complète des **types de documents** pris en charge ainsi que de l
 - **Conformité :** appuyez les contrôles pour les rôles ou transactions sensibles.
 - **Prévention de la fraude :** confirmez les identités avant d'établir une relation.
 
-### Notes
+### Remarques
 
 - Renvoie `foundInFBI` et, le cas échéant, `urlFBI` lorsqu'une page publique du FBI s'applique.
 
@@ -101,4 +101,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/fbi
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- Paramètres de requête : `documentType`, `documentNumber`, `fullName`

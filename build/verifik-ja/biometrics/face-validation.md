@@ -134,11 +134,11 @@
 
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
-| 情報源に記録あり | `image` only | face_count、faces、imageDimensions、engine のある 200。 |
-| 必須値が無い | Omit `image` | 409 MissingParameter。 |
+| 情報源に記録あり | `image` のみ | face_count、faces、imageDimensions、engine のある 200。 |
+| 必須値が無い | `image` を省略 | 409 MissingParameter。 |
 | 不明な値 | `min_score: 0.8`, `search_mode: "ACCURATE"` | 送った点数とモードで 200。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 

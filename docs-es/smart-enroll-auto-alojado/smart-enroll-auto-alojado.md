@@ -1,6 +1,7 @@
 ---
 id: smart-enroll-self-hosted
 title: "SmartEnroll: Auto-alojado"
+sidebar_label: "SmartEnroll: Auto-alojado"
 description: Acceso programático a la funcionalidad de SmartEnroll para flujos personalizados de KYC e incorporación
 slug: /smart-enroll-auto-alojado
 ---

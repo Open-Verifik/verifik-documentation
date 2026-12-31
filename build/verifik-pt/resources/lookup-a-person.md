@@ -85,7 +85,7 @@ Encontra pessoas já armazenadas para o seu cliente por nome (obrigatório) e da
 }
 ```
 
-### Notes
+### Observações
 
 - Prefira este helper (ou o objeto `data` de `412 person_already_set`) a uma busca 1:N quando você conhece parte do nome e, opcionalmente, a data de nascimento. Ambos incluem `thumbnails` para mostrar o rosto enrolado ao lado de uma nova captura.
 - Só o primeiro nome já basta (`name=Maria`). Adicione `date_of_birth` quando muitas pessoas compartilham esse nome.

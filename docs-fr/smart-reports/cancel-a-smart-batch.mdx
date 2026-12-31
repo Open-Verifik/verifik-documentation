@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "JWT lié au client (authUser.clientId)."
 		}
@@ -154,7 +154,7 @@ Annulez un `SmartBatch` (ainsi que toute exécution `FeatureRunner` associée). 
 
 Les lots déjà dans un statut terminal (`"completed"`, `"failed"` ou `"cancelled"`) ne peuvent pas être annulés et renvoient `400 BadRequest` (`batch_already_terminal`).
 
-### Notes
+### Remarques
 
 - Les lots annulés conservent tous les résultats de lignes collectés précédemment et peuvent être redémarrés ultérieurement via [Démarrer un Smart Batch](/verifik-fr/smart-reports/start-a-smart-batch).
 - Si vous souhaitez interrompre temporairement le traitement et continuer plus tard sans redémarrer, utilisez [Mettre en pause un Smart Batch](/verifik-fr/smart-reports/pause-a-smart-batch).
@@ -177,6 +177,6 @@ Les lots déjà dans un statut terminal (`"completed"`, `"failed"` ou `"cancelle
 POST https://api.verifik.co/v2/smart-batches/{id}/cancel
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

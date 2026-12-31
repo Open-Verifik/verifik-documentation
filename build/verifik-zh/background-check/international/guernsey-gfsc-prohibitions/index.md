@@ -103,7 +103,7 @@
 - **公司准入：** 在董事会任命或设立公司之前使用该结果。
 - **记录：** 将经认证的响应保存在公司档案中。
 
-### Notes
+### 备注
 
 - 请发送 `fullName` 或 `documentNumber`。至少提供一项。若两者都缺失，API 返回 HTTP 409，代码为 `MissingParameter`，消息为 `Either fullName or documentNumber must be provided`。
 - `foundInGuernseyGfscProhibitions` 在查询命中本名单记录时为 `true`，未命中时为 `false`。未命中时 `details` 为空对象。
@@ -120,4 +120,4 @@
 GET https://api.verifik.co/v2/guernsey-gfsc-prohibitions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 查询参数：`fullName`、`documentNumber`

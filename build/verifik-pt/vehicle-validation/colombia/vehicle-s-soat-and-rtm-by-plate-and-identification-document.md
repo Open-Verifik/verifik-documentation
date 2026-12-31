@@ -104,47 +104,47 @@ Verifique SOAT e revisão técnico-mecânica (RTM) de veículos colombianos em t
 
 Verifik's SOAT and RTM Validation API provides real-time access to the status of mandatory documents for vehicles registered in Colombia: the Mandatory Traffic Accident Insurance (SOAT) and the Mechanical Technical Review (RTM).
 
-This service is critical for ensuring that vehicles comply with Colombian traffic regulations, helping to prevent fines and legal issues.
+Este serviço é essencial para garantir que os veículos cumpram as normas de trânsito da Colômbia, ajudando a evitar multas e problemas legais.
 
 ## O que a API retorna?
 
-When a query is made using the license plate and owner's document, the API returns:
+Quando uma consulta é feita com a placa e o documento do proprietário, a API retorna:
 
--   **SOAT Status**: Validity, policy number, insurer, issuance and expiration dates.
--   **RTM Status**: Validity, certificate number, diagnostic center, issuance and expiration dates.
--   **Vehicle Details**: Make, line, model, color, and registration status.
--   **Owner Verification**: Confirmation of the document number associated with the vehicle.
+-   **Status do SOAT**: validade, número da apólice, seguradora, datas de emissão e vencimento.
+-   **Status da RTM**: validade, número do certificado, centro de diagnóstico, datas de emissão e vencimento.
+-   **Detalhes do veículo**: marca, linha, modelo, cor e status do registro.
+-   **Verificação do proprietário**: confirmação do número do documento associado ao veículo.
 
 ## Casos de uso
 
-The RUNT SOAT and RTM query API is widely used for:
+A API de consulta de SOAT e RTM no RUNT é amplamente usada para:
 
--   **Insurance Companies**: To verify current coverage before issuing new policies or processing claims.
--   **Fleet Management**: To automatically monitor expiration dates and schedule renewals.
--   **Ride-Hailing Apps**: To ensure that drivers' vehicles are legally compliant to operate.
--   **Traffic Authorities**: To automate compliance checks and enforcement.
+-   **Seguradoras**: para verificar a cobertura vigente antes de emitir novas apólices ou processar sinistros.
+-   **Gestão de frotas**: para monitorar automaticamente os vencimentos e programar renovações.
+-   **Aplicativos de transporte**: para garantir que os veículos dos motoristas estejam legalmente aptos a operar.
+-   **Autoridades de trânsito**: para automatizar verificações de conformidade e fiscalização.
 
 ## Conformidade e qualidade dos dados
 
-### Compliance, availability, and accuracy
+### Conformidade, disponibilidade e precisão
 
-The API connects directly to official sources such as RUNT, ensuring:
+A API se conecta diretamente a fontes oficiais como o RUNT, garantindo:
 
--   Verified and up-to-date information.
--   High availability and optimal response times.
--   Regulatory compliance with traffic laws.
+-   Informações verificadas e atualizadas.
+-   Alta disponibilidade e tempos de resposta ideais.
+-   Conformidade regulatória com as leis de trânsito.
 
-### Additional technical information
+### Informações técnicas adicionais
 
--   **Method**: GET
--   **Response format**: JSON
--   **Update frequency**: Real-time
--   **Official source**: RUNT Colombia
--   **Coverage**: Nationwide
+-   **Método**: GET
+-   **Formato da resposta**: JSON
+-   **Frequência de atualização**: tempo real
+-   **Fonte oficial**: RUNT Colômbia
+-   **Cobertura**: nacional
 
 ## Sobre a Verifik
 
-Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
+A Verifik é uma plataforma de verificação de identidade e conformidade que conecta empresas a fontes oficiais de dados em toda a América Latina.
 
 Referência Markdown em texto simples
 
@@ -154,4 +154,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `plate`

@@ -1,140 +1,81 @@
 ---
 id: zero-knowledge-face-proofs-preview
-title: Preview HumanID
-description: Examine a HumanID to view its metadata and configuration without performing biometric verification
-slug: /biometrics/humanID-preview
+title: "预览 HumanID"
+sidebar_label: "预览 HumanID"
+description: "无需执行生物识别验证即可查看 HumanID 的元数据和配置"
 hide_table_of_contents: true
 keywords:
   - v2/human-id/preview
-  - /v2/human-id/preview
-  - v2 human-id preview
-  - api/human-id/preview
-  - /api/human-id/preview
-  - api.verifik.co/v2/human-id/preview
-  - 'https://api.verifik.co/v2/human-id/preview'
   - POST /v2/human-id/preview
-  - human-id/preview
-  - /human-id/preview
+slug: /biometrics/humanID-preview
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Preview HumanID
+# 预览 HumanID
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/human-id/preview"
-	title="Preview HumanID"
-	summary="Examines any HumanID to view its metadata and configuration without performing actual biometric verification. This is useful for inspecting public information and settings attached to the HumanID without decrypting its content."
+	title="预览 HumanID（公开元数据）"
+	summary="无需执行生物识别验证或消耗额度，即可查看 HumanID 令牌的 publicData、passwordLayer 和 requireLiveness 设置。"
+	badges={[
+		{ label: "免费查看（0 额度）", tone: "success" },
+		{ label: "不执行生物识别验证", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求体编码。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	bodyParams={[
-		{
-			"name": "humanID",
-			"type": "string",
-			"required": true,
-			"description": "The encrypted HumanID token to examine"
-		},
-		{
-			"name": "verifierKey",
-			"type": "string",
-			"required": false,
-			"description": "Verifier key for additional validation"
-		}
+		{ name: "humanID", type: "string", required: true, example: "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFF...", description: "要查看的加密 HumanID 令牌。" },
+		{ name: "os", type: "string", required: false, enum: ["DESKTOP", "ANDROID", "IOS"], example: "DESKTOP", description: "可选的操作系统提示（`DESKTOP`、`ANDROID`、`IOS`）。" },
+		{ name: "verifierKey", type: "string", required: false, description: "用于额外验证的可选验证方密钥。" },
 	]}
 	sampleBody={{
-		"os": "DESKTOP",
-		"humanID": "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFFheQfYTmKQCUAJ99y4MWI/7A6ouXW1VIR8fAVCL4rgbNKYR/cjZpS085JPq4vedbB08ZIansX2cW+XPyJjFKRnY5qxRgwUfyzLMrCpu83qdORwfdX3YOXo4Poff0eYNtqho3h+bJB1uaMvK9QHN8uYWR9rxafMqFtNWJWSuC/V3yKeG3eRYSaoNcW6mHycjQMxvVcpDn1fMWK+93/8h12/iyBBbwH3JSlki4LlgaOeP/S8o1CRSrFpmysSpJDoh+pesDIpuTxlK7WMeNvv33n+nj+1oUZ51ijyV/m9CMvY+VjvuMzAZJogHh+dNEi57YWAVZTBBiwu/M02mPXCQcSYNyNCD1EPyFcEEGqVXRZb5fghdi0qpxN57YZ3dspMlmXnlv0Bq6nbnO4/KmuWtZqx/1riFK3ejb+EJu23p281IeXxAMet1+rHgPgQZYs4j7CSIHeGnY9YL1A53Ozb2/bYddQoAdwRx6M6BdtLbUG4XbUB3uZT3azQvf86Um0SnWrsJ1GejiIrlAXliOKqLc/sHY8XNWaDen0WzPB1R5dFi7Sn+egQSf2TA1oN0AhCxlBcJ85yHSnIYMOfLk+NnLgt3ImOcku9dZIWkhpvAcvAPqNx5437kBmo9bWchzZ5idfNhtCpgCkRyz8/yImGYnQH5YFBrsap0/ZeW5ISVOCooxEXFonWrUTjO5hqm/lfWiw16Lq8uvOi8CszvwuSQUN4O7gCdzUzgLoeDBv8XHXRkrTuKkfSPB2slZ3J1xHysMLW/o2Hv6v6e99rDwaL7UaMa/zZ5o1zr87/sz9SBWpQ/t8vGHjk68KmvMnnk3vQOOcrogrDN5fwKPqSwEQp7WnvKhm8ShBYt+T"
+		os: "DESKTOP",
+		humanID: "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFFheQfYTmKQCUAJ99y4MWI...",
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"data": {
-					"passwordLayer": "WithPassword",
-					"publicData": {
-						"a": "1",
-						"vida": "true",
-						"b": "2"
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "HumanID 的公开元数据和安全配置。",
+			body: {
+				data: {
+					passwordLayer: "WithPassword",
+					publicData: {
+						role: "verified_member",
+						country: "CO",
+						kycTier: "level_2",
 					},
-					"requireLiveness": true
-				}
-			}
+					requireLiveness: true,
+				},
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 403,
-			"id": "403-2",
-			"label": "403",
-			"body": {
-				"message": "Access Forbidden",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "\"humanID\" is required",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-4",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"humanID" is required', code: "MissingParameter" } },
 	]}
 />
 
-### Notes
+## 说明
 
-- The `passwordLayer` field indicates whether the HumanID is password-protected (`WithPassword` or `WithoutPassword`)
-- `publicData` contains the public data that was stored with the HumanID (this is visible to anyone with the proof)
-- `requireLiveness` indicates whether liveness detection was required when the HumanID was created
-- This endpoint does not perform biometric verification - it only examines the HumanID public metadata
-- No credits are charged for preview operations
-- The `os` parameter is required but doesn't affect the preview functionality
-- This is useful for debugging, inspection, and understanding HumanID configuration before attempting verification
-- Private metadata is securely stored within the HumanID since it is encrypted by the owner.
+- `passwordLayer` 表示是否需要密码（`WithPassword` 或 `WithoutPassword`）。
+- 私有 `metadata` 始终保持加密状态，`preview` 绝不会返回该内容。
+- 预览调用不收取额度。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/human-id/preview
 ```
 
-- Body params: `humanID`, `verifierKey`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`humanID`。可选：`os`、`verifierKey`。
 
 </details>

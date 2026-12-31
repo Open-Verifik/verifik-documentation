@@ -117,4 +117,4 @@
 GET https://api.verifik.co/v2/ar/buenos-aires/technical-inspection
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

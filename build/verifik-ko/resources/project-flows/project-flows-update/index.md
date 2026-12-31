@@ -1,13 +1,13 @@
-# Update Project Flow
+# 프로젝트 플로우 업데이트
 
-> Update project flow configuration for personal target flows
+> 개인 대상 플로우의 프로젝트 플로우 설정을 업데이트합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/project-flows/project-flows-update/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v3/project-flows/{id}`
 
-Update the configuration of an existing project flow. This endpoint supports partial updates and focuses on personal target flows.
+기존 프로젝트 플로우의 설정을 업데이트합니다. 이 엔드포인트는 부분 업데이트를 지원하며 개인 대상 플로우에 중점을 둡니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Update the configuration of an existing project flow. This endpoint supports par
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project flow to update |
+| `id` | `string` | Yes | — | 업데이트할 프로젝트 플로우의 고유 식별자 |
 
 ### Example Path Parameters
 
@@ -38,8 +38,17 @@ Update the configuration of an existing project flow. This endpoint supports par
     "attemptLimit": 5,
     "criminalHistoryVerification": true,
     "verificationMethods": [
-      "SCAN_PROMPT"
+      "SCAN_AGENT"
     ],
+    "documentLiveness": {
+      "enabled": true,
+      "validateScreenReplay": true,
+      "validatePrintedCopy": true,
+      "validatePortraitSubstitution": true,
+      "validateDigitalManipulation": true,
+      "screenReplayCalibration": "REGULAR",
+      "includeForensicReport": true
+    },
     "documentTypes": [
       {
         "country": "United States",
@@ -51,6 +60,25 @@ Update the configuration of an existing project flow. This endpoint supports par
         ]
       }
     ]
+  },
+  "liveness": {
+    "attemptLimit": 3,
+    "minScore": 0.7,
+    "kycType": "standard"
+  },
+  "humanAuthn": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "tolerance": "REGULAR",
+    "publicDataKeys": [
+      "documentType",
+      "country"
+    ],
+    "livenessAtCreation": true
+  },
+  "storage": {
+    "provider": "cloud"
   }
 }
 ```
@@ -171,22 +199,22 @@ Update the configuration of an existing project flow. This endpoint supports par
 }
 ```
 
-### Notes
+### 참고
 
-- **Partial Updates**: You can update any combination of fields. Only the fields you specify will be updated; others will remain unchanged.
-- **Updatable Fields**: `status`, `target`, `type`, `version`, `signUpForm`, `documents`, `liveness`, `steps`, `integrations`.
-- **Document Configuration**: `verificationMethods` required when `steps.document` is not "skip". `attemptLimit` must be between 1 and 5.
-- **Liveness Configuration**: `minScore` must be between 0.52 and 0.9; `searchMinScore` between 0.7 and 0.95; `attemptLimit` between 1 and 5.
-- **Integration Configuration**: `apiUrl`, `apiTestType`, and `apiTestValue` required when `source` is "API".
-- **Active Flows**: Be cautious when updating active project flows, as changes may affect users currently going through the process.
-- **Validation**: All updates are validated against the complete project flow configuration to ensure consistency and proper functionality.
+- **부분 업데이트**: 원하는 필드 조합을 업데이트할 수 있습니다. 지정한 필드만 업데이트되고 나머지는 그대로 유지됩니다.
+- **업데이트 가능한 필드**: `status`, `target`, `type`, `version`, `signUpForm`, `documents`(`documents.documentLiveness` 포함), `liveness`(`kycType` 포함), `humanAuthn`, `storage`(`provider`: `"ipfs" | "cloud" | "none"`), `onboardingSettings`, `steps`, `integrations`.
+- **문서 설정**: `steps.document`가 "skip"이 아니면 `verificationMethods`가 필수입니다. `attemptLimit`은 1에서 5 사이여야 합니다.
+- **라이브니스 설정**: `minScore`는 0.52~0.9, `searchMinScore`는 0.7~0.95, `attemptLimit`은 1~5 사이여야 합니다.
+- **연동 설정**: `source`가 "API"이면 `apiUrl`, `apiTestType`, `apiTestValue`가 필수입니다.
+- **활성 플로우**: 변경 사항이 현재 절차를 진행 중인 사용자에게 영향을 줄 수 있으므로 활성 프로젝트 플로우를 업데이트할 때 주의하세요.
+- **검증**: 일관성과 올바른 작동을 보장하기 위해 모든 업데이트는 전체 프로젝트 플로우 설정을 기준으로 검증됩니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v3/project-flows/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

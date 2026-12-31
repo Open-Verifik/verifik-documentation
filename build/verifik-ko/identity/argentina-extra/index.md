@@ -157,4 +157,4 @@ Verifik은 라틴 아메리카 전역의 신원 확인, 컴플라이언스, 사�
 GET https://api.verifik.co/v2/ar/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

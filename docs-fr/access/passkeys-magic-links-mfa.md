@@ -24,7 +24,7 @@ Activez `loginSettings.allowPasskeys: true` sur votre `ProjectFlow` SmartAccess 
 
 Les endpoints protégés d'enregistrement et de gestion de Passkeys (`register/{options,verify}`, `GET`, `PATCH`, `DELETE`) sont montés à la fois sous `/v3/passkeys/*` et `/v3/auth/passkeys/*`. Les routes publiques d'assertion (`authenticate/{options,verify}`) sont montées sous `/v3/passkeys/*` :
 
-| Endpoint | Méthode | Auth | Objectif |
+| Endpoint | Méthode | Authentification | Objectif |
 | --- | --- | --- | --- |
 | `/v3/passkeys/register/options` · `/v3/auth/passkeys/register/options` | `POST` | JWT utilisateur final | Génère les options d'enregistrement WebAuthn (`PublicKeyCredentialCreationOptions`) et un `challengeId` à usage unique ; lie `stepUpProof` / `x-step-up-proof` lorsque le Step-Up `account.passkey.register` est requis |
 | `/v3/passkeys/register/verify` · `/v3/auth/passkeys/register/verify` | `POST` | JWT utilisateur final | Vérifie l'attestation, valide le `stepUpProof` / `x-step-up-proof` à usage unique lié et stocke la clé publique d'authentification, l'`aaguid` et le compteur de signatures sur `AuthUser` |

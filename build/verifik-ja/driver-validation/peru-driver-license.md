@@ -110,4 +110,4 @@ DNI によりペルーの 運転免許 を照会します（区分、状態、�
 GET https://api.verifik.co/v2/pe/driver-license
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

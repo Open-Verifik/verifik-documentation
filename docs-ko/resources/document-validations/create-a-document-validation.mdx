@@ -18,24 +18,24 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations"
-	title="Create a Document Validation"
-	summary="Create a new Document Validation record directly under your authenticated client with documentType, documentNumber, document image URL, and optional webhook/redirect metadata. For hosted SmartEnroll onboarding sessions, see POST /v2/document-validations/app-registration."
+	title="문서 검증 생성"
+	summary="documentType, documentNumber, 문서 이미지 URL과 선택적 웹훅/리디렉션 메타데이터로 인증된 클라이언트 아래에 새 문서 검증 레코드를 직접 생성합니다. 호스팅된 SmartEnroll 온보딩 세션은 POST /v2/document-validations/app-registration을 참조하세요."
 	badges={[
-		{ label: "Direct Server-to-Server Create", tone: "info" },
-		{ label: "Webhook & Redirect Support", tone: "success" },
+		{ label: "서버 간 직접 생성", tone: "info" },
+		{ label: "웹훅 및 리디렉션 지원", tone: "success" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Client JWT with `smartEnrollScan:create` or `smartBusinessProjects:create` permission." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "`smartEnrollScan:create` 또는 `smartBusinessProjects:create` 권한이 있는 클라이언트 JWT." },
 	]}
 	bodyParams={[
-		{ name: "documentType", type: "string", required: true, example: "CC", description: "Document type code (for example `CC`, `DNI`, `INE`, `PA`)." },
-		{ name: "documentNumber", type: "string", required: false, example: "1234567890", description: "Document number associated with the validation record." },
-		{ name: "type", type: "string", required: false, default: "validation", enum: ["validation", "login", "signup", "ocr", "demo"], example: "validation", description: "Validation workflow type." },
-		{ name: "url", type: "string", required: false, example: "https://storage.verifik.co/docs/front.jpg", description: "Optional HTTPS URL of the document image." },
-		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/kyc/complete", description: "Optional redirect URL after validation completion." },
-		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/verifik", description: "Optional webhook callback URL." },
-		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "Whether two-factor authentication is required." },
+		{ name: "documentType", type: "string", required: true, example: "CC", description: "문서 유형 코드입니다(예: `CC`, `DNI`, `INE`, `PA`)." },
+		{ name: "documentNumber", type: "string", required: false, example: "1234567890", description: "검증 레코드와 연결된 문서 번호입니다." },
+		{ name: "type", type: "string", required: false, default: "validation", enum: ["validation", "login", "signup", "ocr", "demo"], example: "validation", description: "검증 워크플로 유형입니다." },
+		{ name: "url", type: "string", required: false, example: "https://storage.verifik.co/docs/front.jpg", description: "문서 이미지의 HTTPS URL입니다(선택 사항)." },
+		{ name: "redirectUrl", type: "string", required: false, example: "https://example.com/kyc/complete", description: "검증 완료 후 리디렉션 URL(선택 사항)." },
+		{ name: "webhookUrl", type: "string", required: false, example: "https://example.com/webhooks/verifik", description: "웹훅 콜백 URL(선택 사항)." },
+		{ name: "requires2FA", type: "boolean", required: false, default: false, description: "2단계 인증 필요 여부입니다." },
 	]}
 	sampleBody={{
 		documentType: "CC",
@@ -50,7 +50,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Newly created Document Validation record.",
+			description: "새로 생성된 문서 검증 레코드입니다.",
 			body: {
 				data: {
 					_id: "67a2b3c4d5e6f7a8b9c0d1e2",
@@ -72,13 +72,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Related Endpoints
+## 관련 엔드포인트
 
 - For SmartEnroll App Registration document scanning (front/back Base64 OCR + Colombian barcode cross-check), use [Create an App Registration Document Validation](/verifik-ko/resources/app-registrations/create-an-app-registration-document-validation).
-- To run official government name verification on an existing validation, use [Create a Name Validation](/verifik-ko/resources/create-a-name-validation).
+- 기존 검증에 대해 정부 공식 이름 검증을 실행하려면 [이름 검증 생성](/verifik-ko/resources/create-a-name-validation)을 사용하세요.
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>일반 텍스트 Markdown 참조</summary>
 
 ### Endpoint
 
@@ -86,7 +86,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/document-validations
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Body params: `documentType`, `documentNumber`, `type` (`validation` | `login` | `signup` | `ocr` | `demo`), `url`, `redirectUrl`, `webhookUrl`, `requires2FA`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 본문 매개변수: `documentType`, `documentNumber`, `type`(`validation` | `login` | `signup` | `ocr` | `demo`), `url`, `redirectUrl`, `webhookUrl`, `requires2FA`.
 
 </details>

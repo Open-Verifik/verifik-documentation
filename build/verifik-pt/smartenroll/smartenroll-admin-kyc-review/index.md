@@ -1,15 +1,15 @@
-# SmartEnroll Admin - KYC Review & Management
+# Administração do SmartEnroll - Revisão e gestão de KYC
 
-> Complete guide to reviewing and managing KYC verifications for registered users in SmartEnroll projects
+> Guia completo para revisar e gerenciar verificações de KYC de usuários registrados em projetos SmartEnroll
 > Canonical docs: https://docs.verifik.co/verifik-pt/smartenroll/smartenroll-admin-kyc-review/
 
-The **SmartEnroll Admin KYC Review** interface provides administrators with comprehensive tools to review, manage, and make decisions on user KYC verifications. This powerful dashboard allows you to monitor the entire enrollment process, review verification results, and take appropriate actions based on compliance requirements.
+A interface de **revisão de KYC do administrador do SmartEnroll** oferece ferramentas completas para revisar, gerenciar e decidir sobre verificações de KYC. Nesse painel você acompanha todo o processo de cadastro, revisa resultados e toma as ações adequadas conforme as exigências de conformidade.
 
-## Overview
+## Visão geral
 
-The Admin KYC Review interface is designed to give administrators complete visibility and control over the SmartEnroll verification process. From viewing registered users to reviewing detailed verification results, this interface ensures that you can make informed decisions about user onboarding while maintaining compliance and security standards.
+A interface de revisão de KYC dá aos administradores visibilidade e controle completos sobre a verificação do SmartEnroll. Da lista de usuários aos resultados detalhados, ela ajuda a tomar decisões bem fundamentadas mantendo os padrões de conformidade e segurança.
 
-## Key Features
+## Principais recursos
 
         <h3>User Management</h3>
 
@@ -25,556 +25,556 @@ The Admin KYC Review interface is designed to give administrators complete visib
 
 ---
 
-## User List Overview
+## Visão geral da lista de usuários
 
-![List of Users for Smart Enroll](/img/smartEnroll-admin-kyc-review/0-list-of-users-for-smart-enroll.png)
+![Lista de usuários do Smart Enroll](/img/smartEnroll-admin-kyc-review/0-list-of-users-for-smart-enroll.png)
 
-The main dashboard displays a comprehensive list of all users who have registered or attempted to register in your SmartEnroll project.
+O painel principal mostra a lista completa de usuários que se registraram ou tentaram se registrar no seu projeto SmartEnroll.
 
-### List Features
+### Recursos da lista
 
-The user list provides the following information and capabilities:
+A lista de usuários oferece as seguintes informações e funções:
 
-- **User Information**:
-  - User name and identification
-  - Registration date and time
-  - Current verification status
-  - Enrollment progress indicator
+- **Informações do usuário**:
+  - Nome e identificação do usuário
+  - Data e hora do registro
+  - Status atual da verificação
+  - Indicador de progresso do cadastro
 
-- **Status Indicators**:
-  - **Pending**: User has started but not completed the enrollment process
-  - **In Progress**: User is currently going through verification steps
-  - **Approved**: User has successfully completed all verification requirements
-  - **Rejected**: User has been rejected based on verification results
-  - **Under Review**: Manual review is required or in progress
+- **Indicadores de status**:
+  - **Pendente**: o usuário começou, mas não concluiu o cadastro
+  - **Em andamento**: o usuário está passando pelas etapas de verificação
+  - **Aprovado**: o usuário cumpriu todos os requisitos de verificação
+  - **Rejeitado**: o usuário foi rejeitado com base nos resultados da verificação
+  - **Em revisão**: revisão manual necessária ou em andamento
 
-- **Search and Filter**:
-  - Search by user name, email, or document number
-  - Filter by verification status
-  - Filter by registration date range
-  - Filter by project or enrollment type
+- **Busca e filtros**:
+  - Busca por nome, e-mail ou número do documento
+  - Filtro por status da verificação
+  - Filtro por período de registro
+  - Filtro por projeto ou tipo de cadastro
 
-- **Quick Actions**:
-  - View detailed user profile
-  - Access verification results
-  - Resend enrollment link
-  - Export user data
+- **Ações rápidas**:
+  - Ver perfil detalhado do usuário
+  - Acesso aos resultados da verificação
+  - Reenviar link de cadastro
+  - Exportar dados do usuário
 
-> **TIP: Pro Tip**
-Use the search and filter features to quickly find specific users or review users by status. This is especially useful when managing large numbers of enrollments.
-
----
-
-## User Registration Details
-
-### Sign-Up Form Information
-
-![Sign-Up Form Details](/img/smartEnroll-admin-kyc-review/1.-sign-up-form.png)
-
-When viewing a user's profile, you can see all the information they provided during the initial registration process.
-
-#### Registration Data Available
-
-- **Personal Information**:
-  - First name and last name
-  - Full name as entered
-  - Date of birth (if collected)
-
-- **Contact Information**:
-  - Email address
-  - Phone number with country code
-  - Verification status for email and phone
-
-- **Additional Information** (if configured):
-  - Company name
-  - Role or position
-  - Any custom fields configured for your project
-
-- **Registration Metadata**:
-  - Registration timestamp
-  - IP address (if logged)
-  - Device information
-  - Referral source (if applicable)
-
-#### Verification Status Indicators
-
-Each piece of information shows its verification status:
-
-- ✓ **Verified**: Successfully verified (email OTP, phone OTP, etc.)
-- ⏳ **Pending**: Verification in progress or not yet completed
-- ✗ **Failed**: Verification failed or expired
-- ⚠️ **Warning**: Verification completed but with issues
-
-:::important Important
-All registration information is displayed exactly as the user entered it. Compare this with the document information to identify any discrepancies that may require attention.
+> **TIP: Dica**
+Use a busca e os filtros para achar usuários rapidamente ou revisar por status. Isso ajuda muito ao lidar com grande volume de cadastros.
 
 ---
 
-## Resend Enrollment Link
+## Detalhes do registro do usuário
 
-![Resend Enrollment Link](/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png)
+### Informações do formulário de cadastro
 
-Administrators can resend enrollment links to users who may not have completed the process or need to restart their verification.
+![Detalhes do formulário de cadastro](/img/smartEnroll-admin-kyc-review/1.-sign-up-form.png)
 
-### When to Resend Enrollment Links
+Ao abrir o perfil de um usuário, você vê todas as informações fornecidas no registro inicial.
 
-Common scenarios for resending enrollment links:
+#### Dados de registro disponíveis
 
-- **Incomplete Enrollment**: User started but didn't finish the process
-- **Expired Link**: The original enrollment link has expired
-- **User Request**: User contacted support requesting a new link
-- **Technical Issues**: User experienced technical problems during enrollment
-- **Re-enrollment**: User needs to complete the process again after rejection
+- **Informações pessoais**:
+  - Nome e sobrenome
+  - Nome completo como digitado
+  - Data de nascimento (se coletada)
 
-### Resend Process
+- **Informações de contato**:
+  - Endereço de e-mail
+  - Telefone com código do país
+  - Status de verificação do e-mail e do telefone
 
-1. **Select User**: Navigate to the user's profile from the user list
-2. **Access Resend Option**: Click on "Resend Enrollment Link" or similar action button
-3. **Confirm Action**: Confirm that you want to send a new enrollment link
-4. **Link Sent**: The system sends a new enrollment link to the user's registered email address
+- **Informações adicionais** (se configuradas):
+  - Nome da empresa
+  - Função ou cargo
+  - Campos personalizados configurados no projeto
 
-### Link Configuration
+- **Metadados do registro**:
+  - Data e hora do registro
+  - Endereço IP (se registrado)
+  - Informações do dispositivo
+  - Origem da indicação (se houver)
 
-- **Expiration**: New links typically have the same expiration settings as configured for your project
-- **One-Time Use**: Links are typically single-use to maintain security
-- **Notification**: Users receive an email notification with the new link
+#### Indicadores de status da verificação
 
-> **WARNING: Security Note**
-Only resend enrollment links when necessary and verify the user's identity before sending. Unauthorized link resends could pose security risks.
+Cada informação mostra seu status de verificação:
 
----
+- ✓ **Verificado**: verificado com sucesso (OTP por e-mail, OTP por telefone etc.)
+- ⏳ ⏳ **Pendente**: verificação em andamento ou ainda não concluída
+- ✗ ✗ **Falhou**: verificação reprovada ou expirada
+- ⚠️ ⚠️ **Aviso**: verificação concluída, mas com problemas
 
-## Document Scanning Review
-
-![Document Scanning Review](/img/smartEnroll-admin-kyc-review/3-document-scanning.png)
-
-The document scanning section provides administrators with a detailed view of all documents uploaded by the user during the KYC process.
-
-### Document Information Available
-
-- **Document Type**:
-  - Government ID
-  - Passport
-  - Driving License
-  - Other accepted document types
-
-- **Document Images**:
-  - Front side of the document (high-resolution view)
-  - Back side of the document (if required)
-  - Quality indicators and validation status
-
-- **Upload Metadata**:
-  - Upload timestamp
-  - Capture method (camera or file upload)
-  - Image quality score
-  - File size and format
-
-### Document Validation Status
-
-Each document shows its validation status:
-
-- **✓ Valid**: Document passed all validation checks
-- **⚠️ Warning**: Document has minor issues but may still be acceptable
-- **✗ Invalid**: Document failed validation (expired, tampered, etc.)
-- **⏳ Processing**: Document is still being processed
-
-### Document Quality Indicators
-
-- **Clarity Score**: How clear and readable the document is
-- **Completeness**: Whether all required parts are visible
-- **Authenticity**: Results of tampering detection
-- **Expiration Status**: Whether the document is currently valid
-
-> **TIP: Review Tip**
-Always review both front and back sides of documents when available. Some security features or important information may be on the back.
+:::important Importante
+As informações do registro aparecem exatamente como o usuário digitou. Compare-as com as do documento para achar divergências que mereçam atenção.
 
 ---
 
-## OCR Extraction Results
+## Reenviar link de cadastro {#resend-enrollment-link}
 
-![OCR Extraction Results](/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png)
+![Reenviar link de cadastro](/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png)
 
-The OCR (Optical Character Recognition) extraction section displays all data automatically extracted from the user's identity document.
+Administradores podem reenviar o link de cadastro a usuários que não concluíram o processo ou precisam reiniciar a verificação.
 
-### Extracted Information
+### Quando reenviar o link de cadastro
 
-The system extracts and displays the following information from documents:
+Situações comuns para reenviar o link:
 
-- **Personal Information**:
-  - Full name (as it appears on the document)
-  - Date of birth
-  - Place of birth
-  - Nationality
-  - Gender
+- **Cadastro incompleto**: o usuário começou, mas não terminou
+- **Link expirado**: o link de cadastro original expirou
+- **Pedido do usuário**: o usuário pediu um novo link ao suporte
+- **Problemas técnicos**: o usuário teve problemas técnicos durante o cadastro
+- **Novo cadastro**: o usuário precisa refazer o processo após uma rejeição
 
-- **Document Details**:
-  - Document number
-  - Document type
-  - Issue date
-  - Expiration date
-  - Issuing authority
-  - Issuing location
+### Processo de reenvio
 
-- **Additional Information** (document-dependent):
-  - Address
-  - Blood type
-  - Height
-  - Other document-specific fields
+1. **Selecione o usuário**: abra o perfil a partir da lista
+2. **Abra a opção de reenvio**: clique em "Resend Enrollment Link" ou botão semelhante
+3. **Confirme a ação**: confirme que deseja enviar um novo link de cadastro
+4. **Link enviado**: o sistema envia um novo link ao e-mail registrado do usuário
 
-### OCR Quality Indicators
+### Configuração do link
 
-- **Confidence Score**: How confident the system is in the extracted data (percentage)
-- **Field-Level Confidence**: Individual confidence scores for each extracted field
-- **Extraction Status**: Whether extraction was successful for all required fields
+- **Expiração**: novos links normalmente seguem a expiração configurada no projeto
+- **Uso único**: os links normalmente servem uma única vez, por segurança
+- **Notificação**: o usuário recebe um e-mail com o novo link
 
-### Data Comparison
-
-The interface highlights:
-
-- **Matches**: Fields that match between registration data and document data
-- **Mismatches**: Fields that don't match (may require attention)
-- **Missing Data**: Required fields that couldn't be extracted
-
-:::important Important
-Review OCR extraction results carefully. While the system is highly accurate, manual verification may be needed for critical fields, especially when confidence scores are lower.
+> **WARNING: Observação de segurança**
+Só reenvie links quando necessário e confirme a identidade do usuário antes. Reenvios não autorizados podem gerar riscos de segurança.
 
 ---
 
-## Enrollment Scores & Comparisons
+## Revisão da leitura de documentos
 
-![Enrollment Scores and Comparisons](/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png)
+![Revisão da leitura de documentos](/img/smartEnroll-admin-kyc-review/3-document-scanning.png)
 
-This section provides comprehensive scoring and comparison results from the biometric verification process.
+A seção de leitura de documentos mostra em detalhe todos os documentos enviados pelo usuário durante o KYC.
 
-### Biometric Scores
+### Informações disponíveis do documento
 
-- **Liveness Score**:
-  - Indicates how confident the system is that the user is a live person
-  - Typically displayed as a percentage (e.g., 85%)
-  - Higher scores indicate stronger liveness detection
+- **Tipo de documento**:
+  - Documento de identidade oficial
+  - Passaporte
+  - Carteira de motorista
+  - Outros tipos de documento aceitos
 
-- **Face Comparison Score**:
-  - Similarity score between the selfie and the document photo
-  - Typically displayed as a percentage (e.g., 92%)
-  - Indicates how well the faces match
-  - Thresholds are configurable per project
+- **Imagens do documento**:
+  - Frente do documento (alta resolução)
+  - Verso do documento (se exigido)
+  - Indicadores de qualidade e status da validação
 
-### Score Breakdown
+- **Metadados do envio**:
+  - Data e hora do envio
+  - Método de captura (câmera ou envio de arquivo)
+  - Pontuação de qualidade da imagem
+  - Tamanho e formato do arquivo
 
-The interface may show:
+### Status da validação do documento
 
-- **Overall Score**: Combined or weighted score from all verification steps
-- **Step-by-Step Scores**: Individual scores for each verification component
-- **Threshold Comparison**: Whether scores meet configured thresholds
-- **Risk Level**: Overall risk assessment based on scores
+Cada documento mostra seu status de validação:
 
-### Comparison Results
+- **✓ Válido**: o documento passou em todas as verificações
+- **⚠️ Aviso**: problemas menores, mas o documento ainda pode ser aceito
+- **✗ Inválido**: o documento foi reprovado (vencido, adulterado etc.)
+- **⏳ Processando**: o documento ainda está sendo processado
 
-- **Name Matching**:
-  - Comparison between registration name and document name
-  - Highlights exact matches and variations
-  - May account for common name variations
+### Indicadores de qualidade do documento
 
-- **Face Matching**:
-  - Visual comparison indicators
-  - Side-by-side view of document photo and selfie
-  - Matching confidence percentage
+- **Nitidez**: quão claro e legível está o documento
+- **Completude**: se todas as partes exigidas estão visíveis
+- **Autenticidade**: resultados da detecção de adulteração
+- **Validade**: se o documento está dentro da validade
 
-- **Data Consistency**:
-  - Cross-field validation results
-  - Consistency checks across all provided information
-
-### Score Interpretation
-
-- **High Scores (85%+)**: Strong match against the hosted default threshold (`0.85`), typically auto-approved
-- **Medium Scores (70-84%)**: May require manual review; common for printed-document faces vs live selfies even when the person is the same
-- **Near API minimum (~67%)**: Allowed on direct face-recognition APIs (`0.67`–`0.95`); only appropriate if the project threshold was lowered after testing false-accept risk
-- **Low Scores (well below your project threshold)**: Likely rejection or requires investigation
-
-> **WARNING: Review Guidelines**
-Scores below the configured threshold should be carefully reviewed. Consider the context, document quality, and other factors before making a final decision. FaceVerification history is available via app-registration populate (`compareFaceVerification`), not a public GET-by-verification-id; records expire after about 90 days in production. For the full integrator recipe, see the [SmartEnroll API Companion](/smartenroll/api-companion).
+> **TIP: Dica de revisão**
+Sempre revise frente e verso, quando disponíveis. Itens de segurança ou informações importantes podem estar no verso.
 
 ---
 
-## Criminal Record Checks
+## Resultados da extração de OCR
 
-![Criminal Record Checks](/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png)
+![Resultados da extração de OCR](/img/smartEnroll-admin-kyc-review/4-ocr-extraction.png)
 
-If your SmartEnroll project is configured with database screening, this section displays the results of criminal record and background checks.
+A seção de extração por OCR (reconhecimento óptico de caracteres) mostra todos os dados extraídos automaticamente do documento de identidade.
 
-### Background Check Results
+### Informações extraídas
 
-- **Criminal Record Status**:
-  - Clean record indicator
-  - Record found indicator
-  - Check status (pending, completed, failed)
+O sistema extrai e exibe as seguintes informações dos documentos:
 
-- **Database Screening Results**:
-  - Government database checks
-  - Blacklist verification
-  - Watchlist screening
-  - Sanctions list checks
+- **Informações pessoais**:
+  - Nome completo (como consta no documento)
+  - Data de nascimento
+  - Local de nascimento
+  - Nacionalidade
+  - Gênero
 
-### Check Details
+- **Dados do documento**:
+  - Número do documento
+  - Tipo de documento
+  - Data de emissão
+  - Data de validade
+  - Autoridade emissora
+  - Local de emissão
 
-For each background check performed:
+- **Informações adicionais** (conforme o documento):
+  - Endereço
+  - Tipo sanguíneo
+  - Altura
+  - Outros campos específicos do documento
 
-- **Check Type**: Type of background check (criminal records, sanctions, etc.)
-- **Database Source**: Which database was queried
-- **Result**: Pass, Fail, or No Match Found
-- **Date Performed**: When the check was executed
-- **Details**: Additional information if records were found
+### Indicadores de qualidade do OCR
 
-### Risk Indicators
+- **Pontuação de confiança**: quanta certeza o sistema tem dos dados extraídos (porcentagem)
+- **Confiança por campo**: pontuação individual de cada campo extraído
+- **Status da extração**: se a extração funcionou em todos os campos obrigatórios
 
-- **✓ Clean**: No records found in any checked database
-- **⚠️ Warning**: Minor issues or records found that may require review
-- **✗ Alert**: Significant records found that may require rejection
+### Comparação de dados
 
-### Compliance Information
+A interface destaca:
 
-- **Regulatory Compliance**: Whether checks meet regulatory requirements
-- **Check Coverage**: Which databases were included in the screening
-- **Update Frequency**: How current the database information is
+- **Correspondências**: campos iguais no registro e no documento
+- **Divergências**: campos que não coincidem (podem exigir atenção)
+- **Dados ausentes**: campos obrigatórios que não puderam ser extraídos
 
-:::important Compliance Note
-Criminal record checks and background checks must comply with local regulations. Ensure your project configuration meets all applicable legal requirements for your jurisdiction.
-
----
-
-## Result Verdict & Actions
-
-![Result Verdict and Actions](/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png)
-
-The final section allows administrators to review the overall verification result and take appropriate actions.
-
-### Verification Status
-
-The system displays the current verification status:
-
-- **✓ Approved**: User has passed all verification requirements
-- **✗ Rejected**: User has been rejected based on verification results
-- **⏳ Pending**: Verification is still in progress
-- **⚠️ Under Review**: Manual review is required
-
-### Automated Decision
-
-If automated decision-making is enabled:
-
-- **Auto-Approved**: System automatically approved based on scores and checks
-- **Auto-Rejected**: System automatically rejected based on failed criteria
-- **Flagged for Review**: System flagged for manual review due to borderline scores or issues
-
-### Manual Override
-
-Administrators can manually change the verification result:
-
-#### Approve User
-
-- **When to Use**:
-  - Scores are borderline but acceptable
-  - Document quality issues that don't affect validity
-  - False positives in background checks
-  - Other extenuating circumstances
-
-- **Process**:
-  1. Review all verification data
-  2. Click "Approve" or "Override to Approve"
-  3. Add optional notes explaining the decision
-  4. Confirm the action
-
-#### Reject User
-
-- **When to Use**:
-  - Failed verification requirements
-  - Document authenticity concerns
-  - Background check issues
-  - Policy violations
-
-- **Process**:
-  1. Review all verification data
-  2. Click "Reject" or "Override to Reject"
-  3. Select rejection reason from predefined list
-  4. Add detailed notes explaining the rejection
-  5. Confirm the action
-
-#### Request Additional Information
-
-- **When to Use**:
-  - Missing or unclear information
-  - Need for additional documentation
-  - Clarification required
-
-- **Process**:
-  1. Click "Request Information"
-  2. Specify what information is needed
-  3. Send notification to user
-  4. User can provide additional information and resubmit
-
-### Decision History
-
-The interface maintains a complete audit trail:
-
-- **All Status Changes**: History of all status changes
-- **Decision Makers**: Who made each decision
-- **Timestamps**: When each decision was made
-- **Notes**: Comments and notes added with each decision
-- **Reason Codes**: Categorized reasons for rejections or approvals
-
-### Notification Settings
-
-- **User Notifications**: Whether users are notified of status changes
-- **Email Templates**: Customizable email templates for approvals/rejections
-- **Webhook Integration**: Automatic notifications to your systems
-
-> **WARNING: Important**
-Manual overrides should be used judiciously and documented thoroughly. All decisions should be based on clear policies and compliance requirements.
+:::important Importante
+Revise com atenção os resultados do OCR. O sistema é muito preciso, mas campos críticos podem exigir conferência manual, sobretudo quando a confiança é menor.
 
 ---
 
-## Best Practices for Admin Review
+## Pontuações e comparações do cadastro
 
-### Review Workflow
+![Pontuações e comparações do cadastro](/img/smartEnroll-admin-kyc-review/5-enrollment-scores-comparisons.png)
 
-1. **Start with Overview**: Review the user list and identify users requiring attention
-2. **Check Registration Data**: Verify all information provided during sign-up
-3. **Review Documents**: Examine document images for quality and authenticity
-4. **Verify OCR Extraction**: Ensure extracted data is accurate and complete
-5. **Analyze Scores**: Review biometric scores and comparison results
-6. **Check Background**: Review any background check results
-7. **Make Decision**: Based on all information, make an informed decision
-8. **Document Actions**: Add notes explaining any manual decisions
+Esta seção apresenta todas as pontuações e comparações da verificação biométrica.
 
-### Red Flags to Watch For
+### Pontuações biométricas
 
-- **Document Issues**:
-  - Expired documents
-  - Poor image quality
-  - Signs of tampering
-  - Mismatched information
+- **Pontuação de prova de vida**:
+  - Indica quanta certeza o sistema tem de que o usuário é uma pessoa real
+  - Normalmente exibida em porcentagem (ex.: 85%)
+  - Pontuações mais altas indicam uma prova de vida mais robusta
 
-- **Biometric Concerns**:
-  - Low liveness scores
-  - Poor face matching
-  - Multiple failed attempts
+- **Pontuação de comparação facial**:
+  - Pontuação de similaridade entre a selfie e a foto do documento
+  - Normalmente exibida em porcentagem (ex.: 92%)
+  - Indica o quanto os rostos correspondem
+  - Os limites são configuráveis por projeto
 
-- **Data Inconsistencies**:
-  - Name mismatches
-  - Date discrepancies
-  - Address inconsistencies
+### Detalhamento das pontuações
 
-- **Background Check Alerts**:
-  - Criminal records
-  - Sanctions list matches
-  - Blacklist hits
+A interface pode mostrar:
 
-### Compliance Considerations
+- **Pontuação geral**: pontuação combinada ou ponderada de todas as etapas
+- **Pontuações por etapa**: pontuação individual de cada componente
+- **Comparação com limiares**: se as pontuações atingem os limiares configurados
+- **Nível de risco**: avaliação geral baseada nas pontuações
 
-- **Data Privacy**: Ensure all data handling complies with privacy regulations
-- **Audit Trails**: Maintain complete records of all decisions
-- **Consistency**: Apply policies consistently across all reviews
-- **Documentation**: Document all manual overrides and exceptions
+### Resultados da comparação
 
----
+- **Correspondência do nome**:
+  - Comparação entre o nome do registro e o do documento
+  - Destaca correspondências exatas e variações
+  - Pode considerar variações comuns de nomes
 
-## Search and Filter Capabilities
+- **Correspondência facial**:
+  - Indicadores de comparação visual
+  - Foto do documento e selfie lado a lado
+  - Porcentagem de confiança da correspondência
 
-### Search Options
+- **Consistência dos dados**:
+  - Resultados da validação entre campos
+  - Verificações de consistência em todas as informações fornecidas
 
-- **By Name**: Search for users by first name, last name, or full name
-- **By Email**: Find users by email address
-- **By Document Number**: Search using document identification numbers
-- **By Phone**: Find users by phone number
+### Interpretação das pontuações
 
-### Filter Options
+- **Pontuações altas (85% ou mais)**: forte correspondência em relação ao limite padrão da versão hospedada (`0.85`), normalmente aprovadas automaticamente
+- **Pontuações médias (70-84%)**: podem exigir revisão manual; comuns entre rosto impresso e selfie ao vivo, mesmo sendo a mesma pessoa
+- **Perto do mínimo da API (~67%)**: permitido nas APIs diretas de reconhecimento facial (`0.67`–`0.95`); só é adequado se o limite do projeto foi reduzido após testar o risco de falsa aceitação
+- **Pontuações baixas (bem abaixo do limite do projeto)**: provável rejeição ou necessidade de investigação
 
-- **Status Filter**: Filter by verification status (Pending, Approved, Rejected, etc.)
-- **Date Range**: Filter by registration date or verification date
-- **Score Range**: Filter users by biometric scores
-- **Document Type**: Filter by type of document submitted
-- **Country**: Filter by user's country
-- **Project**: Filter by specific SmartEnroll project
-
-### Export Capabilities
-
-- **CSV Export**: Export user lists with selected data fields
-- **PDF Reports**: Generate detailed reports for specific users
-- **Bulk Actions**: Perform actions on multiple users at once
+> **WARNING: Diretrizes de revisão**
+Pontuações abaixo do limite configurado devem ser revisadas com cuidado. Considere o contexto, a qualidade do documento e outros fatores antes da decisão final. O histórico de FaceVerification fica disponível pelo populate do registro (`compareFaceVerification`), e não por um GET público por ID de verificação; os registros expiram após cerca de 90 dias em produção. Para a receita completa de integração, veja o [guia complementar da API do SmartEnroll](/verifik-pt/smartenroll/smartenroll-api-companion).
 
 ---
 
-## Security and Access Control
+## Verificações de antecedentes criminais
 
-### Role-Based Access
+![Verificações de antecedentes criminais](/img/smartEnroll-admin-kyc-review/6-criminal-record-checks.png)
 
-- **Admin**: Full access to all review features and manual overrides
-- **Reviewer**: Can review and make recommendations but may have limited override capabilities
-- **Viewer**: Read-only access to review information
+Se o seu projeto SmartEnroll tiver triagem em bancos de dados, esta seção mostra os resultados das consultas de antecedentes criminais e de histórico.
 
-### Audit Logging
+### Resultados da verificação de antecedentes
 
-All actions are logged:
+- **Status dos antecedentes criminais**:
+  - Indicador de registro limpo
+  - Indicador de registro encontrado
+  - Status da consulta (pendente, concluída, com falha)
 
-- **User Access**: Who accessed which user's information
-- **Decision Changes**: All status changes and who made them
-- **Data Exports**: When and by whom data was exported
-- **Link Resends**: When enrollment links were resent
+- **Resultados da triagem em bases de dados**:
+  - Consultas a bases de dados governamentais
+  - Verificação em listas de bloqueio
+  - Triagem em listas de observação
+  - Consulta a listas de sanções
 
-### Data Protection
+### Detalhes da consulta
 
-- **Encryption**: All data is encrypted in transit and at rest
-- **Access Controls**: Role-based access ensures only authorized personnel can view sensitive information
-- **Retention Policies**: Data retention follows configured policies and regulatory requirements
+Para cada consulta de antecedentes realizada:
 
----
+- **Tipo de consulta**: antecedentes criminais, sanções etc.
+- **Base de dados de origem**: qual base de dados foi consultada
+- **Resultado**: aprovado, reprovado ou nenhuma correspondência
+- **Data de execução**: quando a consulta foi feita
+- **Detalhes**: informações adicionais se houver registros
 
-## Support and Troubleshooting
+### Indicadores de risco
 
-### Common Issues
+- **✓ Sem registros**: nada encontrado nos bancos consultados
+- **⚠️ Aviso**: problemas menores ou registros que podem exigir revisão
+- **✗ Alerta**: registros relevantes que podem exigir rejeição
 
-**Issue**: Cannot see user in the list
-- **Solution**: Check filters, ensure user has completed registration, verify project assignment
+### Informações de conformidade
 
-**Issue**: Documents not displaying
-- **Solution**: Check image format, verify upload was successful, check browser compatibility
+- **Conformidade regulatória**: se as verificações atendem aos requisitos regulatórios
+- **Cobertura**: quais bancos de dados foram consultados
+- **Frequência de atualização**: quão recentes são os dados
 
-**Issue**: Scores not updating
-- **Solution**: Wait for processing to complete, refresh the page, check system status
-
-### Getting Help
-
-- **Documentation**: Refer to this guide and other SmartEnroll documentation
-- **Support Team**: Contact Verifik support for technical assistance
-- **Training**: Request admin training sessions for your team
-
----
-
-## Frequently Asked Questions
-
-### How long does it take for verification results to appear?
-
-Results typically appear within minutes of user completion, though complex background checks may take longer.
-
-### Can I bulk approve or reject users?
-
-Yes, bulk actions are available for users meeting specific criteria. Use filters to select groups of users.
-
-### What happens when I override an automated decision?
-
-The override is logged in the audit trail, and the user's status is updated immediately. Notifications are sent based on your configuration.
-
-### How do I export user data for compliance reporting?
-
-Use the export feature to generate CSV or PDF reports with selected data fields.
-
-### Can I customize the review interface?
-
-Some customization options are available. Contact support for advanced customization needs.
+:::important Observação de conformidade
+Consultas de antecedentes criminais e de histórico devem seguir as leis locais. Confirme que a configuração do projeto atende a todas as exigências legais da sua jurisdição.
 
 ---
 
-> **TIP: Pro Tip**
-Set up regular review schedules to ensure timely processing of pending verifications. This improves user experience and maintains compliance.
+## Veredito e ações
 
-> **WARNING: Important**
-Always review all available information before making manual decisions. Incomplete reviews can lead to compliance issues or security risks.
+![Resultado e ações](/img/smartEnroll-admin-kyc-review/7-result-veredict-and-action-to-change-it.png)
+
+A última seção permite revisar o resultado geral da verificação e tomar as ações adequadas.
+
+### Status da verificação
+
+O sistema mostra o status atual da verificação:
+
+- **✓ Aprovado**: o usuário cumpriu todos os requisitos
+- **✗ Rejeitado**: o usuário foi rejeitado com base nos resultados
+- **⏳ Pendente**: a verificação ainda está em andamento
+- **⚠️ Em revisão**: é necessária revisão manual
+
+### Decisão automatizada
+
+Se a decisão automática estiver ativada:
+
+- **Aprovado automaticamente**: o sistema aprovou com base em pontuações e verificações
+- **Rejeitado automaticamente**: o sistema rejeitou por critérios não atendidos
+- **Sinalizado para revisão**: o sistema pediu revisão manual por pontuações no limite ou problemas
+
+### Substituição manual
+
+Administradores podem alterar manualmente o resultado da verificação:
+
+#### Aprovar usuário
+
+- **Quando usar**:
+  - Pontuações no limite, mas aceitáveis
+  - Problemas de qualidade que não afetam a validade do documento
+  - Falsos positivos nas consultas de antecedentes
+  - Outras circunstâncias atenuantes
+
+- **Processo**:
+  1. Revise todos os dados da verificação
+  2. Clique em "Approve" ou "Override to Approve"
+  3. Adicione notas opcionais explicando a decisão
+  4. Confirme a ação
+
+#### Rejeitar usuário
+
+- **Quando usar**:
+  - Requisitos de verificação não cumpridos
+  - Dúvidas sobre a autenticidade do documento
+  - Problemas na verificação de antecedentes
+  - Violações de políticas
+
+- **Processo**:
+  1. Revise todos os dados da verificação
+  2. Clique em "Reject" ou "Override to Reject"
+  3. Selecione o motivo da rejeição na lista
+  4. Adicione notas detalhadas explicando a rejeição
+  5. Confirme a ação
+
+#### Solicitar informações adicionais
+
+- **Quando usar**:
+  - Informações ausentes ou pouco claras
+  - Necessidade de documentos adicionais
+  - Esclarecimento necessário
+
+- **Processo**:
+  1. Clique em "Request Information"
+  2. Especifique quais informações são necessárias
+  3. Envie a notificação ao usuário
+  4. O usuário pode complementar as informações e reenviar
+
+### Histórico de decisões
+
+A interface mantém uma trilha de auditoria completa:
+
+- **Todas as mudanças de status**: histórico completo
+- **Responsáveis pela decisão**: quem tomou cada decisão
+- **Data e hora**: quando cada decisão foi tomada
+- **Notas**: comentários adicionados a cada decisão
+- **Códigos de motivo**: motivos categorizados de rejeição ou aprovação
+
+### Configurações de notificação
+
+- **Notificações ao usuário**: se o usuário é avisado das mudanças de status
+- **Modelos de e-mail**: modelos personalizáveis para aprovações e rejeições
+- **Integração por webhook**: notificações automáticas aos seus sistemas
+
+> **WARNING: Importante**
+Alterações manuais devem ser usadas com critério e bem documentadas. Toda decisão deve se basear em políticas claras e exigências de conformidade.
+
+---
+
+## Boas práticas para a revisão do administrador
+
+### Fluxo de revisão
+
+1. **Comece pela visão geral**: revise a lista e identifique usuários que exigem atenção
+2. **Confira o registro**: verifique as informações dadas no cadastro
+3. **Revise os documentos**: examine a qualidade e a autenticidade das imagens
+4. **Verifique o OCR**: confirme que os dados extraídos estão corretos e completos
+5. **Analise as pontuações**: revise as pontuações biométricas e as comparações
+6. **Verificar antecedentes**: revise os resultados da verificação de antecedentes
+7. **Decida**: com base em todas as informações, tome uma decisão fundamentada
+8. **Documente as ações**: adicione notas explicando decisões manuais
+
+### Sinais de alerta
+
+- **Problemas no documento**:
+  - Documentos vencidos
+  - Baixa qualidade de imagem
+  - Sinais de adulteração
+  - Informações divergentes
+
+- **Problemas biométricos**:
+  - Pontuações baixas de prova de vida
+  - Correspondência facial insuficiente
+  - Várias tentativas malsucedidas
+
+- **Inconsistências de dados**:
+  - Nomes divergentes
+  - Datas divergentes
+  - Inconsistências de endereço
+
+- **Alertas da verificação de antecedentes**:
+  - Registros criminais
+  - Correspondências em listas de sanções
+  - Correspondências em listas de bloqueio
+
+### Considerações de conformidade
+
+- **Privacidade de dados**: garanta que o tratamento de dados siga as leis de privacidade
+- **Trilhas de auditoria**: mantenha registros completos de todas as decisões
+- **Consistência**: aplique as políticas de forma uniforme em todas as revisões
+- **Documentação**: registre todas as alterações manuais e exceções
+
+---
+
+## Recursos de busca e filtro
+
+### Opções de busca
+
+- **Por nome**: busca por nome, sobrenome ou nome completo
+- **Por e-mail**: busca por endereço de e-mail
+- **Por número do documento**: busca pelo número de identificação
+- **Por telefone**: busca por número de telefone
+
+### Opções de filtro
+
+- **Status**: filtro por status da verificação (pendente, aprovado, rejeitado etc.)
+- **Período**: filtro por data de registro ou de verificação
+- **Faixa de pontuação**: filtro por pontuações biométricas
+- **Tipo de documento**: filtro por tipo de documento enviado
+- **País**: filtro por país do usuário
+- **Projeto**: filtro por projeto SmartEnroll
+
+### Recursos de exportação
+
+- **Exportação CSV**: exporta listas com os campos selecionados
+- **Relatórios em PDF**: gera relatórios detalhados por usuário
+- **Ações em massa**: aplica ações a vários usuários de uma vez
+
+---
+
+## Segurança e controle de acesso
+
+### Acesso baseado em função
+
+- **Administrador**: acesso total a todas as funções de revisão e alterações manuais
+- **Revisor**: pode revisar e recomendar, mas pode ter permissões de alteração limitadas
+- **Leitor**: acesso somente leitura às informações de revisão
+
+### Registro de auditoria
+
+Todas as ações são registradas:
+
+- **Acesso a usuários**: quem acessou as informações de qual usuário
+- **Mudanças de decisão**: todas as mudanças de status e seus autores
+- **Exportações de dados**: quando e por quem os dados foram exportados
+- **Reenvios de link**: quando os links de cadastro foram reenviados
+
+### Proteção de dados
+
+- **Criptografia**: todos os dados são criptografados em trânsito e em repouso
+- **Controles de acesso**: o acesso por função garante que só pessoas autorizadas vejam informações sensíveis
+- **Políticas de retenção**: a retenção segue as políticas configuradas e as exigências legais
+
+---
+
+## Suporte e solução de problemas
+
+### Problemas comuns
+
+**Problema**: o usuário não aparece na lista
+- **Solução**: verifique os filtros, confirme se o usuário concluiu o registro e verifique a atribuição ao projeto
+
+**Problema**: os documentos não são exibidos
+- **Solução**: verifique o formato da imagem, se o envio foi bem-sucedido e a compatibilidade do navegador
+
+**Problema**: as pontuações não são atualizadas
+- **Solução**: aguarde o fim do processamento, atualize a página e confira o status do sistema
+
+### Como obter ajuda
+
+- **Documentação**: consulte este guia e os demais documentos do SmartEnroll
+- **Equipe de suporte**: fale com o suporte da Verifik para assistência técnica
+- **Treinamento**: solicite sessões de treinamento para administradores da sua equipe
+
+---
+
+## Perguntas frequentes
+
+### Quanto tempo leva para os resultados aparecerem?
+
+Os resultados normalmente aparecem minutos após a conclusão pelo usuário, mas consultas de antecedentes complexas podem demorar mais.
+
+### Posso aprovar ou rejeitar usuários em massa?
+
+Sim, há ações em massa para usuários que atendem a critérios específicos. Use os filtros para selecionar grupos.
+
+### O que acontece quando altero uma decisão automática?
+
+A alteração fica registrada na trilha de auditoria e o status do usuário é atualizado na hora. As notificações são enviadas conforme sua configuração.
+
+### Como exporto dados de usuários para relatórios de conformidade?
+
+Use a exportação para gerar relatórios em CSV ou PDF com os campos selecionados.
+
+### Posso personalizar a interface de revisão?
+
+Há algumas opções de personalização. Fale com o suporte para necessidades avançadas.
+
+---
+
+> **TIP: Dica**
+Defina horários regulares de revisão para processar as verificações pendentes a tempo. Isso melhora a experiência do usuário e mantém a conformidade.
+
+> **WARNING: Importante**
+Sempre revise todas as informações antes de decidir manualmente. Revisões incompletas podem causar problemas de conformidade ou riscos de segurança.

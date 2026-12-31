@@ -78,7 +78,7 @@ Passez le vin en paramètre de requête pour obtenir l’historique détaillé e
 
 - Assureur et type de polices (responsabilité civile contractuelle ou extracontractuelle, pas tous risques).
 
-### Notes
+### Remarques
 
 - Le **VIN / NIV** est l’identifiant **à 17 caractères** du véhicule.
 - La réponse peut inclure informations générales, SOAT, contrôles techniques, selon le **RUNT**.
@@ -92,4 +92,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/vehicle-by-vin
 ```
 
-- Query params: `vin`
+- Paramètres de requête : `vin`

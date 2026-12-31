@@ -90,4 +90,4 @@ CC（市民権 ID） 専用です。本番では documentType=CC、documentNumbe
 GET https://api.verifik.co/v2/co/registraduria/certificado
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- クエリパラメータ: `documentType`、`documentNumber`、`date`

@@ -1,17 +1,17 @@
 # SmartEnroll: Self-Hosted
 
-> Programmatic access to SmartEnroll functionality for custom KYC and onboarding flows
+> 独自の KYC・オンボーディングフローのための SmartEnroll 機能へのプログラムアクセス
 > Canonical docs: https://docs.verifik.co/verifik-ja/smart-enroll-self-hosted/
 
-The **SmartEnroll API** provides programmatic access to all SmartEnroll functionality, allowing you to build custom KYC and onboarding flows that integrate seamlessly with your existing systems. This solution is perfect for businesses that need more control over the user experience or want to integrate onboarding into their existing applications.
+**SmartEnroll API** は SmartEnroll の全機能へのプログラムアクセスを提供し、既存システムとスムーズに連携する独自の KYC・オンボーディングフローを構築できます。ユーザー体験をより細かく制御したい企業や、既存アプリにオンボーディングを組み込みたい企業に最適です。
 
-## Overview
+## 概要
 
-The SmartEnroll API enables you to create and manage KYC (Know Your Customer) projects programmatically, offering the same powerful verification capabilities as the SmartEnroll interface but with complete API control. Version 3 introduces a streamlined, step-by-step configuration process that makes it easier to build custom onboarding flows while maintaining flexibility and control.
+SmartEnroll API を使うと、KYC（Know Your Customer）プロジェクトをプログラムで作成・管理でき、画面版と同じ強力な検証機能を API で完全に制御できます。バージョン 3 では段階的で簡潔な設定手順が導入され、柔軟性と制御性を保ちながら独自のオンボーディングフローを作りやすくなりました。
 
-Whether you're onboarding individuals (personal KYC) or businesses (business KYB), the SmartEnroll API provides a structured approach to collecting user information, verifying documents, performing biometric checks, and integrating with your existing systems.
+個人（個人 KYC）でも企業（法人 KYB）でも、SmartEnroll API は、ユーザー情報の収集、書類の検証、生体チェック、既存システムとの連携を体系的に行えます。
 
-## Key Features
+## 主な機能
 
         <h3>Project Management</h3>
 
@@ -39,55 +39,55 @@ Whether you're onboarding individuals (personal KYC) or businesses (business KYB
 
 ---
 
-## Getting Started
+## はじめに
 
-### Authentication
+### 認証
 
-All API requests require a valid JWT token. Include the token in the Authorization header:
+すべての API リクエストには有効な JWT トークンが必要です。Authorization ヘッダーにトークンを含めてください。
 
 ```http
 Authorization: Bearer <your_jwt_token>
 ```
 
-### Base URLs
+### ベース URL
 
--   **本番・サンドボックスモード**: `https://api.verifik.co`
+-   **本番環境とサンドボックスモード**: `https://api.verifik.co`
 
-> **TIP: Environment Selection**
-Use the appropriate base URL based on your environment. All examples in this documentation use the production URL.
+> **TIP: サンドボックスモード**
+ステージングやサンドボックス専用のホストはありません。SmartEnroll API の呼び出し先はすべて `https://api.verifik.co` です。クレジットを消費せずにテストするには、Smart-Agent でアカウントの**サンドボックスモード**を有効にしてください。[MAU の計測とサンドボックスモード](/verifik-ja/access/usage-mau-and-sandbox)をご覧ください。
 
-### Quick Start Example
+### クイックスタートの例
 
-Here's a simple example of how to list all projects using the API:
+API ですべてのプロジェクトを一覧表示する簡単な例です。
 
-### API Resources
+### API リソース
 
-The SmartEnroll API provides two main resources:
+SmartEnroll API は、主に 2 つのリソースを提供します。
 
-#### Projects
+#### プロジェクト
 
-Manage your KYC projects with complete control over configuration, branding, and verification settings.
+設定、ブランディング、検証項目を完全に制御しながら KYC プロジェクトを管理します。
 
--   **[List Projects](/resources/projects/list-all-projects)** - Retrieve all projects
--   **[Get Project](/resources/projects/retrieve-a-project)** - Get project details
--   **[Create Project](/resources/projects/projects-create)** - Create new projects
--   **[Update Project](/resources/projects/update-a-project)** - Update project configuration
--   **[Delete Project](/resources/projects/projects-delete)** - Remove projects
+-   **[プロジェクト一覧](/verifik-ja/resources/projects/list-all-projects)** - すべてのプロジェクトを取得
+-   **[プロジェクトを取得](/verifik-ja/resources/projects/retrieve-a-project)** - プロジェクトの詳細を取得
+-   **[プロジェクトの作成](/verifik-ja/resources/projects/projects-create)** - 新しいプロジェクトを作成
+-   **[プロジェクトを更新](/verifik-ja/resources/projects/update-a-project)** - プロジェクトの設定を更新
+-   **[プロジェクトの削除](/verifik-ja/resources/projects/projects-delete)** - プロジェクトを削除
 
-#### Project Flows
+#### プロジェクトフロー
 
-Configure verification flows and manage project-specific settings.
+検証フローを設定し、プロジェクト固有の設定を管理します。
 
--   **[Update Project Flow](../resources/project-flows/project-flows-update)** - Update verification flow settings
--   **[Delete Project Flow](../resources/project-flows/project-flows-delete)** - Remove project flows
+-   **[プロジェクトフローを更新](../resources/project-flows/project-flows-update)** - 検証フローの設定を更新
+-   **[プロジェクトフローの削除](../resources/project-flows/project-flows-delete)** - プロジェクトフローを削除
 
 ---
 
-## Response Format
+## レスポンス形式
 
-All API responses follow a consistent format:
+API のレスポンスはすべて一貫した形式です。
 
-### Success Response
+### 成功時のレスポンス
 
 ```json
 {
@@ -101,7 +101,7 @@ All API responses follow a consistent format:
 }
 ```
 
-### Error Response
+### エラー時のレスポンス
 
 ```json
 {
@@ -112,261 +112,261 @@ All API responses follow a consistent format:
 
 ---
 
-## Rate Limits
+## レート制限
 
--   **Project Operations**: 100 requests per minute per user
--   **Project Flow Operations**: 50 requests per minute per user
--   **Document Verification**: 20 requests per minute per user
--   **Biometric Verification**: 10 requests per minute per user
--   **Background Checks**: 5 requests per minute per user
-
----
-
-## Building a KYC Project
-
-SmartEnroll Version 3 provides a structured, 6-step workflow for creating personal KYC (Know Your Customer) projects. Each step builds upon the previous one, allowing you to configure your onboarding flow progressively.
-
-### Understanding Project Targets
-
-Before you begin, it's important to understand the two types of projects:
-
--   **Personal (KYC)** - For onboarding individual users
--   **Business (KYB)** - For onboarding companies and their legal representatives _(covered in separate documentation)_
-
-This guide focuses on **Personal KYC projects**.
+-   **プロジェクト操作**: ユーザーごとに 1 分あたり 100 リクエスト
+-   **プロジェクトフロー操作**: ユーザーごとに 1 分あたり 50 リクエスト
+-   **書類検証**: 1 ユーザーあたり毎分 20 リクエスト
+-   **生体認証**: 1 ユーザーあたり毎分 10 リクエスト
+-   **身元調査**: ユーザーごとに 1 分あたり 5 リクエスト
 
 ---
 
-## Step 1: Basic Setup
+## KYC プロジェクトの作成
 
-The first step establishes the foundation of your KYC project. This includes basic project information, compliance details, and data protection settings required by privacy regulations.
+SmartEnroll バージョン 3 では、個人 KYC（Know Your Customer）プロジェクトを 6 つのステップで作成します。各ステップは前のステップを土台とし、オンボーディングフローを段階的に設定できます。
 
-### What You'll Configure
+### プロジェクトの対象について
 
--   **Project Name** - A descriptive name for your KYC project
--   **Allowed Countries** - Countries where users can complete onboarding. Use specific country names or `"All"` to allow every country. This allow-list is separate from document acceptance (Step 3).
--   **Contact Email** - Email address for project-related communications
--   **Privacy & Terms URLs** - Links to your privacy policy and terms of service
--   **Data Protection Information** - Details about your Data Protection Officer (required for GDPR compliance)
+始める前に、2 種類のプロジェクトを理解しておくことが重要です。
+
+-   **個人（KYC）** - 個人ユーザーのオンボーディング向け
+-   **法人（KYB）** - 企業とその法定代理人のオンボーディング向け _（別のドキュメントで説明）_
+
+このガイドでは**個人 KYC プロジェクト**を扱います。
+
+---
+
+## ステップ 1: 基本設定
+
+最初のステップでは KYC プロジェクトの土台を作ります。プロジェクトの基本情報、コンプライアンス情報、プライバシー規制で求められるデータ保護設定が含まれます。
+
+### 設定する内容
+
+-   **プロジェクト名** - KYC プロジェクトの内容がわかる名前
+-   **許可する国** - ユーザーがオンボーディングを完了できる国。具体的な国名、またはすべて許可する場合は `"All"` を使用します。この許可リストは書類の受付設定（ステップ 3）とは別です。
+-   **連絡先メール** - プロジェクト関連の連絡に使うメールアドレス
+-   **プライバシーと利用規約の URL** - プライバシーポリシーと利用規約へのリンク
+-   **データ保護情報** - データ保護責任者の情報（GDPR 準拠に必要）
 
 ### Example: Create a Basic Project
 
-> **TIP: Data Protection Information**
-The `dataProtection` field is required for compliance with privacy regulations like GDPR. Ensure you provide accurate information about your Data Protection Officer or privacy contact.
+> **TIP: データ保護情報**
+`dataProtection` フィールドは、GDPR などのプライバシー規制に準拠するために必須です。データ保護責任者またはプライバシー窓口の正確な情報を入力してください。
 
 ---
 
-## Step 2: Sign-Up Form
+## ステップ 2: 登録フォーム
 
-Configure what information to collect from users when they begin the onboarding process. This step determines the initial data collection before document verification.
+オンボーディング開始時にユーザーから収集する情報を設定します。このステップで、書類検証前の初期データ収集を決めます。
 
-### What You'll Configure
+### 設定する内容
 
--   **Full Name Collection** - Whether to collect user's full name (required)
--   **Name Format** - Collect name as one field or separate first/last name fields
--   **Email Collection** - Whether to collect and verify email addresses
--   **Email Gateway** - How to send verification emails (Mailgun or none)
--   **Phone Collection** - Whether to collect and verify phone numbers
--   **Phone Gateway** - How to send verification codes (SMS, WhatsApp, both, or none)
--   **Additional Fields** - Custom fields specific to your business needs
--   **Privacy & Terms Display** - Whether to show consent checkboxes
+-   **氏名の収集** - ユーザーの氏名を収集するか（必須）
+-   **氏名の形式** - 1 つの欄、または名と姓に分けて収集
+-   **メールの収集** - メールアドレスを収集・確認するか
+-   **メールゲートウェイ** - 確認メールの送信方法（Mailgun またはなし）
+-   **電話番号の収集** - 電話番号を収集・確認するか
+-   **電話ゲートウェイ** - 認証コードの送信方法（SMS、WhatsApp、両方、またはなし）
+-   **追加フィールド** - 業務に合わせたカスタムフィールド
+-   **プライバシーと規約の表示** - 同意チェックボックスを表示するか
 
 ### Example: Configure Sign-Up Form
 
-> **INFO: Name Format Options**
+> **INFO: 氏名の形式オプション**
 
--   **together** - Single field for full name (e.g., "John Doe")
--   **separate** - Separate fields for first and last name
+-   **together** - 氏名を 1 つの欄で入力（例: "John Doe"）
+-   **separate** - 名と姓を別々の欄で入力
 
-Choose based on your regional requirements and user experience preferences.
+地域の要件とユーザー体験の方針に応じて選択してください。
 
 ---
 
-## Step 3: Document Verification
+## ステップ 3: 書類検証
 
-Configure how users will verify their identity documents. This step is crucial for KYC compliance and identity verification.
+ユーザーが本人確認書類を検証する方法を設定します。KYC への準拠と本人確認に欠かせないステップです。
 
-### What You'll Configure
+### 設定する内容
 
--   **Document Step Requirement** - Whether document verification is mandatory, optional, or skipped
--   **Attempt Limit** - Maximum number of upload attempts (1-5)
--   **Document Types** - Which documents to accept per country (government ID, passport, driver's license)
--   **Verification Methods** - How documents will be validated (scanning, upload, or both)
--   **Advanced Verification** - Additional checks like information verification, screening, or criminal history
+-   **書類ステップの要否** - 書類検証を必須、任意、省略のいずれにするか
+-   **試行回数の上限** - アップロードの最大回数（1～5）
+-   **書類の種類** - 国ごとに受け付ける書類（政府発行 ID、パスポート、運転免許証）
+-   **検証方法** - 書類の検証方法（スキャン、アップロード、または両方）
+-   **高度な検証** - 情報確認、スクリーニング、犯罪歴などの追加チェック
 
-### Document Categories
+### 書類のカテゴリ
 
-For personal KYC, you can configure these document types:
+個人 KYC では、次の書類の種類を設定できます。
 
--   **government_id** - Government-issued identification cards
--   **passport** - International passports
--   **license** - Driver's licenses
+-   **government_id** - 政府発行の身分証
+-   **passport** - 国際パスポート
+-   **license** - 運転免許証
 
 ### Example: Configure Document Verification
 
-> **WARNING: Document Types Per Country**
-Each country must have at least one active document configuration when the document step is not skipped. Configure document types based on what's commonly used in each country. `"All"` in `allowedCountries` does **not** auto-create `documentTypes` rows—add one country block at a time.
+> **WARNING: 国ごとの書類の種類**
+書類ステップを省略しない場合、各国に少なくとも 1 つの有効な書類設定が必要です。各国でよく使われる書類に合わせて設定してください。`allowedCountries` の `"All"` では `documentTypes` の行は自動作成**されません**。国ブロックを 1 つずつ追加してください。
 
-> **INFO: Empty catalog vs incomplete configuration**
-An empty catalog message means there are no approved prompt templates for that **country + category** (including global `World` templates). For example, **United States** often has no `government_id` templates but many state driver licenses under `license`. Incomplete configuration errors mean a country row has an empty `country` value or an active category with no valid templates—pick a country on every row and leave empty categories inactive.
+> **INFO: 空のカタログと未完了の設定の違い**
+カタログが空というメッセージは、その**国 + カテゴリ**に承認済みのプロンプトテンプレート（グローバルの `World` テンプレートを含む）がないことを意味します。たとえば**米国**には `government_id` のテンプレートがないことが多い一方、`license` には多くの州の運転免許証があります。設定不完全のエラーは、国の行の `country` が空か、有効なカテゴリに有効なテンプレートがないことを示します。すべての行で国を選び、空のカテゴリは無効のままにしてください。
 
-> **TIP: Languages and OTP emails**
-Set `defaultLanguage` on the project (for example `"es"`) so new enrollees and OTP emails use that locale when `language` is omitted. When creating an app registration or email validation via API, you can still pass `language: "es"` explicitly. The hosted SmartEnroll SDK uses project default language, then sends the enrollee’s active UI language on OTP requests. Customizing Spanish copy in the email template editor only stores overrides.
+> **TIP: 言語と OTP メール**
+プロジェクトに `defaultLanguage`（例: `"es"`）を設定すると、`language` が省略された場合に、新しい登録者と OTP メールにその言語が使われます。API でアプリ登録やメール検証を作成する際に、`language: "es"` を明示的に渡すこともできます。ホスト型 SmartEnroll SDK はプロジェクトのデフォルト言語を使い、その後 OTP リクエストに登録者の画面で有効な言語を送信します。メールテンプレートエディターでスペイン語の文面を変更しても、上書き分だけが保存されます。
 
-### Step Requirements
+### ステップの要件
 
--   **mandatory** - Users must complete document verification to proceed
--   **optional** - Users can choose to skip document verification
--   **skip** - Document verification is not included in the flow
+-   **mandatory** - 続行するには書類検証の完了が必要
+-   **optional** - ユーザーは書類検証をスキップ可能
+-   **skip** - 書類検証はフローに含まれません
 
 ---
 
-## Step 4: Liveness Detection
+## ステップ 4: ライブネス検出
 
-Configure biometric verification to ensure users are physically present during onboarding. This step uses facial recognition and liveness detection to prevent fraud.
+オンボーディング中にユーザー本人がその場にいることを確認する生体認証を設定します。顔認識とライブネス判定で不正を防ぎます。
 
-### What You'll Configure
+### 設定する内容
 
--   **Liveness Step Requirement** - Whether biometric verification is mandatory, optional, or skipped
--   **Attempt Limit** - Maximum number of liveness verification attempts (1-5)
--   **Liveness Score** - Minimum score to confirm the user is live (0.52 - 0.90)
--   **Comparison Score** - Minimum score to match face with document photo (`0.65`–`0.95`; default `0.85`). Printed ID portraits (worn Colombian cédulas and similar documents in other countries) often score lower against a live selfie; `0.65` is the lowest hosted floor after you accept more false-accept risk.
--   **Search Mode** - Speed vs accuracy trade-off (FAST or ACCURATE)
+-   **ライブネスステップの要否** - 生体認証を必須、任意、省略のいずれにするか
+-   **試行回数の上限** - ライブネス検証の最大試行回数（1～5）
+-   **ライブネススコア** - 本人が実在することを確認する最低スコア（0.52 - 0.90）
+-   **比較スコア** - 顔と書類の写真を一致とみなす最低スコア（`0.65`～`0.95`、デフォルト `0.85`）。印刷された顔写真（摩耗したコロンビアの cédula や他国の類似書類）は、ライブのセルフィーとの比較でスコアが低くなりがちです。`0.65` は、誤受入リスクの増加を許容する場合のホスト版の下限です。
+-   **検索モード** - 速度と精度のバランス（FAST または ACCURATE）
 
 ### Example: Configure Liveness Detection
 
-> **TIP: Liveness Scores**
+> **TIP: ライブネススコア**
 
--   **minScore (0.65 recommended)** - Lower scores work with low-quality cameras but may increase false positives
--   **searchMinScore (0.80 recommended)** - Higher scores provide better face-to-document matching but require better image quality
+-   **minScore（0.65 推奨）** - 低いスコアは低品質のカメラでも使えますが、誤検知が増える可能性があります
+-   **searchMinScore（0.80 推奨）** - 高いスコアは顔と書類の照合精度を高めますが、より良い画質が必要です
 
-Start with recommended values and adjust based on your security requirements and user experience feedback.
+まず推奨値から始め、セキュリティ要件とユーザーの声に応じて調整してください。
 
-### Search Modes
+### 検索モード
 
--   **FAST** - Optimized for speed, suitable for most use cases
--   **ACCURATE** - Slower but more precise, recommended for high-security applications
+-   **FAST** - 速度重視で、ほとんどの用途に適しています
+-   **ACCURATE** - 低速ですが高精度で、高セキュリティ用途に推奨
 
 ---
 
-## Step 5: Integrations
+## ステップ 5: 連携
 
-Connect your KYC project to external systems, configure webhooks for real-time notifications, and set up post-onboarding redirects.
+KYC プロジェクトを外部システムに接続し、リアルタイム通知用の Webhook とオンボーディング後のリダイレクトを設定します。
 
-### What You'll Configure
+### 設定する内容
 
--   **Redirect URL** - Where to send users after completing onboarding (required)
--   **Webhook** - Endpoint to receive real-time onboarding events
--   **Blacklist Integration** - Connect to external databases to prevent enrollment
--   **API Integration** - Link to your customer database for data validation
+-   **リダイレクト URL** - オンボーディング完了後の遷移先（必須）
+-   **Webhook** - オンボーディングイベントをリアルタイムで受け取るエンドポイント
+-   **ブラックリスト連携** - 外部データベースに接続して登録を防止
+-   **API 連携** - データ検証のために顧客データベースと接続
 
 ### Example: Configure Integrations
 
-> **INFO: Blacklist Integration**
-The blacklist feature allows you to connect an external database. Users found in this database will be prevented from completing onboarding. Set `source` to "API" or "CSV" and configure the appropriate connection details.
+> **INFO: ブラックリストの連携**
+ブラックリスト機能では外部データベースを接続できます。そこに登録されているユーザーはオンボーディングを完了できません。`source` を "API" または "CSV" に設定し、接続情報を構成してください。
 
-### Integration Sources
+### 連携元
 
--   **NONE** - No external integration
--   **API** - Connect to a RESTful API endpoint
--   **CSV** - Upload a CSV file (coming soon)
+-   **NONE** - 外部連携なし
+-   **API** - RESTful API エンドポイントに接続
+-   **CSV** - CSV ファイルをアップロード（近日対応）
 
-### Integration Strategies
+### 連携の戦略
 
--   **none** - Allow all users to enroll
--   **blacklist** - Prevent users found in external database from enrolling
+-   **none** - すべてのユーザーの登録を許可
+-   **blacklist** - 外部データベースに登録されているユーザーの登録を防止
 
 ---
 
-## Step 6: User Interface Customization
+## ステップ 6: ユーザーインターフェースのカスタマイズ
 
-Customize the visual appearance of your onboarding flow to match your brand identity. This step is optional but recommended for a seamless user experience.
+ブランドに合わせてオンボーディングフローの見た目をカスタマイズします。任意のステップですが、統一感のある体験のために推奨します。
 
-### What You'll Configure
+### 設定する内容
 
--   **Logo** - Your company logo (displayed at the top)
--   **Background Color** - Main background color
--   **Button Color** - Primary button color
--   **Button Text Color** - Text color for buttons
--   **Title Color** - Color for headings and titles
--   **Text Color** - Color for body text
--   **Image** - Background or decorative image
--   **Image Background Color** - Background color for the image area
+-   **ロゴ** - 会社のロゴ（上部に表示）
+-   **背景色** - メインの背景色
+-   **ボタンの色** - 主要ボタンの色
+-   **ボタンの文字色** - ボタンに表示する文字の色
+-   **タイトルの色** - 見出しとタイトルの色
+-   **文字色** - 本文の色
+-   **画像** - 背景または装飾用の画像
+-   **画像の背景色** - 画像エリアの背景色
 
 ### Example: Configure Branding
 
-> **TIP: Color Guidelines**
+> **TIP: 配色ガイドライン**
 
--   Use high contrast between text and backgrounds for accessibility
--   Test your color scheme on both desktop and mobile devices
--   Ensure button colors stand out from the background
--   Consider your brand guidelines when choosing colors
+-   アクセシビリティのため、文字と背景のコントラストを高くする
+-   配色をデスクトップとモバイルの両方で確認する
+-   ボタンの色が背景から目立つようにする
+-   色を選ぶ際はブランドガイドラインを考慮する
     :::
 
 ---
 
-## Complete Project Example
+## プロジェクトの完全な例
 
-Here's a complete example showing how to create a fully configured KYC project in a single request:
-
----
-
-## Project Lifecycle Management
-
-### Activating Your Project
-
-Once you've configured all steps, change the project status to make it live:
-
-### Project Status Values
-
--   **draft** - Project is being configured, not accessible to end users
--   **active** - Project is live and accepting user enrollments
--   **paused** - Project is temporarily disabled, no new enrollments accepted
-
-> **WARNING: Before Activating**
-Ensure all required steps are properly configured and tested before setting status to "active". Users will not be able to complete onboarding if required steps are missing or misconfigured.
+1 回のリクエストで設定済みの KYC プロジェクトを作成する完全な例です。
 
 ---
 
-## Integration Patterns
+## プロジェクトのライフサイクル管理
 
-### Progressive Configuration
+### プロジェクトの有効化
 
-Build your project step-by-step, matching the SmartEnroll interface workflow:
+すべてのステップを設定したら、プロジェクトのステータスを変更して公開します。
 
-1. **Create** the project with basic information
-2. **Configure** sign-up form fields
-3. **Set up** document verification
-4. **Enable** liveness detection
-5. **Connect** integrations and webhooks
-6. **Customize** branding and appearance
-7. **Activate** the project
+### プロジェクトのステータス値
 
-This approach provides better error handling and validation at each step.
+-   **draft** - 設定中で、エンドユーザーはアクセス不可
+-   **active** - 公開中で、ユーザー登録を受付中
+-   **paused** - 一時停止中で、新規登録は受け付けない
 
-### Single-Request Configuration
-
-Create a complete project in one API call if you have all configuration details prepared. This is ideal for:
-
--   Automated project creation
--   Template-based deployments
--   Migration from other systems
-
-> **TIP: Best Practice**
-Use the progressive approach when building projects manually or through a user interface. Use the single-request approach for automation and templates.
+> **WARNING: 有効化の前に**
+ステータスを "active" にする前に、必須ステップがすべて正しく設定・テストされていることを確認してください。不足や設定ミスがあると、ユーザーはオンボーディングを完了できません。
 
 ---
 
-## Support
+## 連携パターン
 
-For technical support and API documentation assistance:
+### 段階的な設定
 
--   **Documentation**: Visit our [developer portal](https://docs.verifik.co)
--   **Support**: Contact our support team
--   **Status**: Check our [API status page](https://ai.verifik.co/smart-monitor/status-check)
+SmartEnroll の画面と同じ流れで、段階的にプロジェクトを作成します。
 
-> **TIP: Getting Help**
-When contacting support, include your project ID, API endpoint, and request/response details for faster assistance.
+1. 基本情報でプロジェクトを**作成**
+2. 登録フォームのフィールドを**設定**
+3. 書類検証を**設定**
+4. ライブネス検出を**有効化**
+5. 連携と Webhook を**接続**
+6. ブランディングと外観を**カスタマイズ**
+7. プロジェクトを**有効化**
 
-> **WARNING: Important**
-Always test your integration thoroughly in the development environment before deploying to production.
+この方法では、各ステップでエラー処理と検証がしやすくなります。
+
+### 1 回のリクエストで設定
+
+設定内容がすべて揃っている場合は、1 回の API 呼び出しでプロジェクトを作成できます。次の用途に最適です。
+
+-   プロジェクトの自動作成
+-   テンプレートベースのデプロイ
+-   他システムからの移行
+
+> **TIP: ベストプラクティス**
+手動または画面から作成する場合は段階的な方法を、自動化やテンプレートには 1 回のリクエストで行う方法を使ってください。
+
+---
+
+## サポート
+
+技術サポートおよび API ドキュメントに関するお問い合わせ:
+
+-   **ドキュメント**: [開発者ポータル](https://docs.verifik.co)をご覧ください
+-   **サポート**: サポートチームにお問い合わせください
+-   **ステータス**: [API ステータスページ](https://ai.verifik.co/smart-monitor/status-check)をご確認ください
+
+> **TIP: ヘルプ**
+サポートへのお問い合わせの際は、プロジェクト ID、API エンドポイント、リクエストとレスポンスの詳細を添えていただくと対応が早くなります。
+
+> **WARNING: 重要**
+本番環境に展開する前に、必ず開発環境で十分にテストしてください。

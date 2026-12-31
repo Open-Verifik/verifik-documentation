@@ -138,10 +138,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `fullName: "MARIA LOPEZ"` | 一致すると isPEP が true の 200。 |
-| 必須値が無い | Omit every search value | 検索値が無いと 409。 |
+| 必須値が無い | 検索値をすべて省略 | 検索値が無いと 409。 |
 | 不明な値 | `fullName: "CLEAN NAME"` | isPEP が false の 200。単なる未検出は 404 ではありません。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -151,4 +151,4 @@
 GET https://api.verifik.co/v2/co/pep/misiones-exterior
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

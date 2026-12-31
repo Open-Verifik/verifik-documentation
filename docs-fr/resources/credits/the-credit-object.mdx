@@ -1,101 +1,102 @@
 ---
 id: the-credit-object
-title: The Credit Object
-description: The Credit object represents credit transactions and balances within your Verifik account
+title: "L'objet Credit"
+sidebar_label: "L'objet Crédit"
+description: "L'objet Credit représente les transactions et les soldes de crédits de votre compte Verifik"
 slug: /resources/credits/the-credit-object
 ---
 
-### Overview
+### Présentation
 
-The Credit object represents credit transactions and balances within your Verifik account. This object tracks credit purchases, usage, and administrative operations.
+L'objet Credit représente les transactions et les soldes de crédits de votre compte Verifik. Il permet de suivre les achats de crédits, leur utilisation et les opérations administratives.
 
-### Attributes
+### Attributs
 
 #### `amount`
-Type: Number  
-Required: No
+Type : Number  
+Requis : non
 
-The number of credits (default: 0).
+Nombre de crédits (par défaut : 0).
 
 #### `status`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-The status of the credit transaction with possible values:
+Statut de la transaction de crédits. Valeurs possibles :
 
-* `approved` - Credit transaction approved
-* `pending` - Credit transaction pending
-* `failed` - Credit transaction failed
-* `postPaid` - Post-paid credit transaction
+* `approved` - Transaction de crédits approuvée
+* `pending` - Transaction de crédits en attente
+* `failed` - Échec de la transaction de crédits
+* `postPaid` - Transaction de crédits postpayée
 
 Default: null.
 
 #### `category`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-The category of the credit with possible values:
+Catégorie du crédit. Valeurs possibles :
 
-* `purchase` - Credit purchase transaction
-* `usage` - Credit usage transaction
+* `purchase` - Transaction d'achat de crédits
+* `usage` - Transaction de consommation de crédits
 
 Default: usage.
 
 #### `client`
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
-Reference to the Client model, linking credits to a specific client account. Default: null.
+Référence au modèle Client, qui relie les crédits à un compte client précis. Par défaut : null.
 
 #### `superAdmin`
-Type: string (reference id)  
-Required: No
+Type : string (identifiant de référence)  
+Requis : non
 
-Reference to the SuperAdmin model for administrative oversight. Default: null.
+Référence au modèle SuperAdmin pour la supervision administrative. Par défaut : null.
 
 #### `description`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-Description of the credit transaction.
+Description de la transaction de crédits.
 
 #### `transactionId`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-Unique identifier for the credit transaction.
+Identifiant unique de la transaction de crédits.
 
 #### `paymentMethod`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-Payment method used for credit purchase (e.g., "credit_card", "bank_transfer").
+Moyen de paiement utilisé pour l'achat de crédits (par ex. "credit_card", "bank_transfer").
 
 #### `currency`
-Type: String  
-Required: No
+Type : String  
+Requis : non
 
-Currency code for the transaction (e.g., "USD", "EUR").
+Code de devise de la transaction (par ex. "USD", "EUR").
 
 #### `exchangeRate`
-Type: Number  
-Required: No
+Type : Number  
+Requis : non
 
-Exchange rate applied to the transaction.
+Taux de change appliqué à la transaction.
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+Type : Date  
+Requis : oui
 
-Timestamp when the credit record was created.
+Horodatage de création de l'enregistrement de crédits.
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+Type : Date  
+Requis : oui
 
-Timestamp when the credit record was last updated.
+Horodatage de la dernière mise à jour de l'enregistrement de crédits.
 
-### Example Object
+### Exemple d'objet
 ```json
 {
   "_id": "credit_123456789",

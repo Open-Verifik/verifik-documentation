@@ -1,13 +1,16 @@
-# Face Search (1:N)
+# Busca facial (1:N)
 
-> Search for a face in a collection (1:N identification)
+> Busque um rosto em uma coleção (identificação 1:N)
 > Canonical docs: https://docs.verifik.co/verifik-pt/biometrics/search/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/search`
 
-Searches one or more images against a face collection and returns potential matches ranked by similarity.
+Busque uma ou mais imagens faciais em uma coleção cadastrada (1:N) e receba as pessoas correspondentes em ordem decrescente de pontuação de similaridade acima de min_score.
+
+- Deduplicação e identificação 1:N
+- Até 100 correspondências ordenadas
 
 ### Headers
 
@@ -20,11 +23,11 @@ Searches one or more images against a face collection and returns potential matc
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `images` | `string[]` | Yes | — | Array of base64 images (max suggested: 3) of the same person. |
-| `collectionid` | `string` | No | — | Restrict search to this collection. |
-| `maxresults` | `number` | No | `10` | Maximum results to return. Default 10, up to 100. |
-| `minscore` | `number` | Yes | — | Match threshold (0.2–1.0). No default — the request fails with 409 MissingParameter if omitted. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
+| `images` | `string[]` | Yes | — | Array de 1 a 3 imagens faciais em base64 da mesma pessoa. |
+| `min_score` | `number` | Yes | — | Limite de correspondência (`0.2`–`1.0`). Obrigatório: se omitido, retorna `409 MissingParameter`. Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | Modo do motor de busca (`FAST` ou `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | UUID `code` opcional da coleção para limitar a busca. Example: `<collection_uuid_code>`. |
+| `max_results` | `number` | No | `10` | Número máximo de correspondências ordenadas a retornar (até `100`). |
 
 ### Example Request Body
 
@@ -33,7 +36,7 @@ Searches one or more images against a face collection and returns potential matc
   "images": [
     "<base64>"
   ],
-  "collection_id": "<collection_id>",
+  "collection_id": "<collection_uuid_code>",
   "min_score": 0.7,
   "search_mode": "FAST",
   "max_results": 10
@@ -42,7 +45,9 @@ Searches one or more images against a face collection and returns potential matc
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Array ordenado das pessoas cadastradas correspondentes acima de min_score.
 
 ```json
 {
@@ -67,25 +72,7 @@ Searches one or more images against a face collection and returns potential matc
 }
 ```
 
-#### 401
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 403
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -94,25 +81,20 @@ Searches one or more images against a face collection and returns potential matc
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Image requirements
+## Notas
 
-Results are ranked by descending similarity score, and only entries above `min_score` are returned. Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- Provide 1–3 images of the same person in `images` for better recall.
-- Use `ACCURATE` for higher precision at the cost of latency; use `FAST` for speed.
+- Informe de 1 a 3 imagens da mesma pessoa em `images` para aumentar a taxa de localização.
+- Use `collections[].code` (UUID de 36 caracteres) como `collection_id`.
+- Consulte [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements).
 
 Referência Markdown em texto simples
 
@@ -122,4 +104,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/face-recognition/search
 ```
 
-- Body params: `images`, `collectionid`, `maxresults`, `minscore`, `searchmode`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corpo obrigatório: `images`, `min_score` (`0.2`–`1.0`), `search_mode` (`FAST` | `ACCURATE`). Opcional: `collection_id`, `max_results`.

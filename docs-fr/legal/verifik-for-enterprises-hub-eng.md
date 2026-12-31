@@ -1,6 +1,7 @@
 ---
 id: verifik-for-enterprises-hub-eng
 title: Verifik for Enterprises HUB
+sidebar_label: "HUB Verifik pour les entreprises"
 description: Programme Verifik for Enterprises HUB
 slug: /verifik-for-enterprises-hub
 ---

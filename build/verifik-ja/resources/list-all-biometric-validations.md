@@ -1,13 +1,16 @@
-# List All Biometric Validations
+# すべての生体認証検証を一覧表示する
 
-> Retrieve a list of biometric validation records based on specified filters and parameters
+> 指定したフィルターとパラメータに基づいて生体認証検証レコードの一覧を取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/list-all-biometric-validations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/biometric-validations`
 
-Retrieves a list of biometric validation records based on specified filters and parameters.
+認証済みクライアントが所有する生体認証検証レコードの一覧を、ページ分割とフィルター付きで取得します。
+
+- 無料の読み取り呼び出し（0 クレジット）
+- ページネーションと絞り込みに対応
 
 ### Headers
 
@@ -20,14 +23,16 @@ Retrieves a list of biometric validation records based on specified filters and 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Page number (starts at 1). |
-| `perPage` | `Number` | No | — | Items per page (default: 20). Example: `10`. |
-| `offset` | `Number` | No | — | Alternative to page for skipping records. Example: `20`. |
-| `populates[]` | `Array` | No | — | Fields to populate with related data. Example: `populates[]=client&populates[]=project`. |
-| `whereclient` | `String` | No | — | Filter by client ID. Example: `where_client=507f1f77bcf86cd799439013`. |
-| `wherestatus` | `String` | No | — | Filter by validation status. Example: `where_status=validated`. |
-| `wheretype` | `String` | No | — | Filter by validation type. Example: `where_type=login`. |
-| `wherelivenessSession` | `String` | No | — | Filter by liveness session ID. Example: `where_livenessSession=674de8df21c72be3cc42b8a7`. |
+| `page` | `number` | No | `1` | ページ番号（`1` から開始）。 |
+| `perPage` | `number` | No | `20` | 1 ページあたりの件数。 Example: `10`. |
+| `offset` | `number` | No | — | レコードをスキップするための、`page` の代わりとなるパラメータ。 |
+| `populates[]` | `string[]` | No | — | 展開する関連エンティティ。 Values: `client`, `project`, `projectFlow`. |
+| `where_status` | `string` | No | — | 検証ステータスで絞り込みます。 Values: `new`, `sent`, `validated`, `failed`, `expired`. Example: `validated`. |
+| `where_type` | `string` | No | — | 検証の種類で絞り込みます。 Values: `validation`, `login`, `onboarding`, `oneTimeLink`. Example: `login`. |
+| `where_livenessSession` | `string` | No | — | ライブネスセッションの ObjectId で絞り込みます。 |
+| `in_status` | `string[]` | No | — | 複数のステータスで絞り込みます（例: `in_status[]=validated&in_status[]=failed`）。 |
+| `where>_createdAt` | `string` | No | — | 指定した ISO 日付より後に作成されたレコードに絞り込みます（例: `2026-12-01`）。 |
+| `sort` | `string` | No | `-createdAt` | 並び順（降順にするには先頭に `-` を付けます）。 Example: `-createdAt`. |
 
 ### Example Query
 
@@ -35,24 +40,17 @@ Retrieves a list of biometric validation records based on specified filters and 
 {
   "page": 1,
   "perPage": 10,
-  "populates[]": [
-    "client",
-    "project"
-  ],
   "where_status": "validated",
   "where_type": "login",
-  "sort": "-createdAt",
-  "offset": "20",
-  "whereclient": "where_client=507f1f77bcf86cd799439013",
-  "wherestatus": "where_status=validated",
-  "wheretype": "where_type=login",
-  "wherelivenessSession": "where_livenessSession=674de8df21c72be3cc42b8a7"
+  "sort": "-createdAt"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+ページ分割された生体認証検証の一覧。
 
 ```json
 {
@@ -60,36 +58,13 @@ Retrieves a list of biometric validation records based on specified filters and 
   "data": [
     {
       "_id": "biometric_validation_123456789",
-      "client": {
-        "_id": "client_123456789",
-        "name": "Example Client",
-        "email": "client@example.com"
-      },
-      "project": {
-        "_id": "project_123456789",
-        "name": "Example Project",
-        "description": "Example project description"
-      },
-      "status": "completed",
+      "status": "validated",
       "identifier": "user@example.com",
       "type": "login",
-      "expiresAt": "2024-01-15T11:30:00Z",
-      "requires2FA": false,
-      "ipAddress": "192.168.1.1",
-      "biometricData": {
-        "quality": "good",
-        "livenessScore": 0.95
-      },
-      "verificationResults": {
-        "livenessDetection": "passed",
-        "identityMatch": "passed",
-        "qualityScore": 0.95,
-        "antiSpoofing": "passed"
-      },
+      "livenessScore": 0.95,
       "riskScore": 0.05,
-      "createdAt": "2024-01-15T10:30:00Z",
-      "updatedAt": "2024-01-15T10:32:00Z",
-      "completedAt": "2024-01-15T10:32:00Z"
+      "createdAt": "2026-12-09T10:30:00Z",
+      "updatedAt": "2026-12-09T10:32:00Z"
     }
   ],
   "pagination": {
@@ -101,40 +76,24 @@ Retrieves a list of biometric validation records based on specified filters and 
 }
 ```
 
-#### 400
+#### 401 Unauthorized
+
+Bearer トークンがないか無効です。
 
 ```json
 {
-  "success": false,
-  "error": "Invalid query parameters",
-  "code": "INVALID_PARAMETERS"
+  "code": "UNAUTHORIZED",
+  "message": "Authentication required"
 }
 ```
 
-#### `where>_createdAt`
-
-Type: String
-Required: No
-
-Filter records created after date.
-
-Example: `where>_createdAt=2024-12-01`
-
-#### `sort`
-
-Type: String
-Required: No
-
-Sort order (prefix with `-` for descending).
-
-Example: `sort=-createdAt`
-
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/biometric-validations
 ```
 
-- Query params: `page`, `perPage`, `offset`, `populates[]`, `whereclient`, `wherestatus`, `wheretype`, `wherelivenessSession`
+- ヘッダー: `Accept: application/json`、`Authorization: Bearer <token>`
+- クエリパラメータ: `page`、`perPage`、`offset`、`populates[]`、`where_status`、`where_type`、`where_livenessSession`、`in_status`、`where>_createdAt`、`sort`。

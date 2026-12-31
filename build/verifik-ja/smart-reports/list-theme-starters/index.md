@@ -130,4 +130,4 @@ Verifik 組み込みのテーマ付きスターターテンプレートを取得
 GET https://api.verifik.co/v2/smart-report-templates/theme-starters
 ```
 
-- Query params: `theme`
+- クエリパラメータ: `theme`

@@ -196,62 +196,62 @@ export const structuredData = {
 
 Verifik's Simplified Vehicle Validation API allows you to retrieve essential vehicle information from the Registro Único Nacional de Tránsito (RUNT) using the license plate and owner's document number.
 
-This lightweight version of the vehicle query is designed for applications that need quick verification of vehicle identity and basic characteristics without the extensive data load of insurance and technical inspection history.
+Cette version allégée de la consultation de véhicules est destinée aux applications qui doivent vérifier rapidement l'identité et les caractéristiques de base d'un véhicule, sans le volume de données de l'historique d'assurance et de contrôle technique.
 
 ## Que renvoie l'API ?
 
-When a query is made, the API returns key vehicle details, including:
+Lors d'une consultation, l'API renvoie les principales informations du véhicule, notamment :
 
--   Vehicle license plate number
--   Make, model, and line
--   Color and service type (e.g., Public, Private)
--   Class (e.g., Automobile, Truck)
--   Engine, chassis, and VIN numbers
--   Registration status (Active)
+-   Numéro de plaque du véhicule
+-   Marque, modèle et ligne
+-   Couleur et type de service (par exemple, public, privé)
+-   Classe (par exemple, automobile, camion)
+-   Numéros de moteur, de châssis et VIN
+-   Statut d'immatriculation (actif)
 
-This data is sufficient for basic identity verification and inventory management.
+Ces données suffisent pour une vérification d'identité de base et la gestion des stocks.
 
 ## Référence API
 
-### Notes
+### Remarques
 
--   This simplified version provides essential vehicle information without detailed insurance and technical inspection data.
--   Vehicle status "ACTIVO" means the vehicle is currently registered and operational.
--   VIN (Vehicle Identification Number) and chassis numbers are provided for vehicle identification.
--   This service is ideal for basic vehicle verification needs.
+-   Cette version simplifiée fournit les informations essentielles du véhicule, sans les données détaillées d'assurance et de contrôle technique.
+-   Le statut « ACTIVO » signifie que le véhicule est actuellement immatriculé et en circulation.
+-   Le VIN (numéro d'identification du véhicule) et le numéro de châssis sont fournis pour identifier le véhicule.
+-   Ce service est idéal pour les besoins de vérification de base des véhicules.
 
 ---
 
 ## Cas d'usage
 
-The Simplified RUNT vehicle query API is ideal for:
+L'API simplifiée de consultation de véhicules RUNT est idéale pour :
 
--   **Parking Management**: To verify vehicle details at entry/exit points.
--   **Logistics and Fleet Management**: Quick registration of vehicles in internal systems.
--   **Auto Parts Stores**: To confirm vehicle specifications for part compatibility.
--   **Toll Roads and Access Control**: Fast validation of vehicle category.
+-   **Gestion de parkings** : pour vérifier les informations des véhicules aux points d'entrée et de sortie.
+-   **Logistique et gestion de flotte** : enregistrement rapide des véhicules dans les systèmes internes.
+-   **Magasins de pièces automobiles** : pour confirmer les spécifications du véhicule et la compatibilité des pièces.
+-   **Péages et contrôle d'accès** : validation rapide de la catégorie du véhicule.
 
 ## Conformité et qualité des données
 
-### Compliance, availability, and accuracy
+### Conformité, disponibilité et exactitude
 
-The API connects directly to official sources such as RUNT, ensuring:
+L'API se connecte directement à des sources officielles telles que le RUNT, ce qui garantit :
 
--   Verified and up-to-date information.
--   High availability and optimal response times.
--   Regulatory compliance with data protection laws.
+-   Des informations vérifiées et à jour.
+-   Haute disponibilité et temps de réponse optimaux.
+-   Conformité réglementaire avec les lois sur la protection des données.
 
-### Additional technical information
+### Informations techniques complémentaires
 
--   **Method**: GET
--   **Response format**: JSON
--   **Update frequency**: Real-time
--   **Official source**: RUNT Colombia
--   **Coverage**: Nationwide
+-   **Méthode** : GET
+-   **Format de réponse** : JSON
+-   **Fréquence de mise à jour** : temps réel
+-   **Source officielle** : RUNT Colombie
+-   **Couverture** : nationale
 
 ## À propos de Verifik
 
-Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
+Verifik est une plateforme de vérification d'identité et de conformité qui connecte les entreprises aux sources officielles de données en Amérique latine.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -262,6 +262,6 @@ Verifik is an identity verification and compliance platform that connects compan
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Paramètres de requête : `documentType`, `documentNumber`, `plate`
 
 </details>

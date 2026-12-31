@@ -1,6 +1,7 @@
 ---
 id: verifik-for-enterprises-hub-esp
 title: Verifik para Corporaciones HUB
+sidebar_label: "Verifik para Corporaciones HUB"
 description: Programa Verifik para corporaciones y organizaciones
 slug: /verifik-para-corporaciones-hub
 ---

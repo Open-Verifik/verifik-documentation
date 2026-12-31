@@ -87,14 +87,14 @@ Precisa chamar um path do catálogo como fila no seu backend? Veja [Chamar endpo
   </div>
 </div>
 
-## Async vs Sync
+## Assíncrono vs. síncrono
 
 O assistente e o dashboard usam os rótulos de produto **Async** e **Sync**.
 
 | Modo de execução | O que acontece | Quando usar |
 | --- | --- | --- |
 | **Async** (padrão) | O lote roda em segundo plano. Você pode fechar a aba do Smart-Agent. Um worker reivindica cada linha, chama a URL do feature e registra a tentativa. | Consultas fire-and-forget, arquivos grandes, fluxos com webhook. |
-| **Sync** | O servidor executa as etapas em cadeia e espera cada resultado. Etapas seguintes podem usar saídas anteriores. | Receitas de vários passos em que a etapa 2 depende da etapa 1. |
+| **Síncrono** | O servidor executa as etapas em cadeia e espera cada resultado. Etapas seguintes podem usar saídas anteriores. | Receitas de vários passos em que a etapa 2 depende da etapa 1. |
 
 Os créditos são cobrados quando o feature realmente roda (chamada do worker no Async, chamada da etapa no Sync), não quando você enfileira uma linha.
 

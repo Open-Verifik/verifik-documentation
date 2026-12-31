@@ -1,50 +1,51 @@
 ---
 id: create-an-app-login
-title: Create an App Login
-description: App Logins are created automatically through validation methods
+title: "创建应用登录"
+sidebar_label: "创建应用登录"
+description: "应用登录通过验证方式自动创建"
 slug: /resources/create-an-app-login
 ---
 
-### Overview
+### 概述
 
-You cannot create an instance of an `AppLogin` directly. AppLogins are generated automatically when the user performs validation methods defined in the **Project > ProjectFlow**. The AppLogin is tied to the respective validation method used during the login process.
+您不能直接创建 `AppLogin` 实例。当用户执行 **Project > ProjectFlow** 中定义的验证方式时，AppLogin 会自动生成，并与登录过程中使用的验证方式关联。
 
-### Validation Methods
+### 验证方式
 
-AppLogins are created automatically through the following validation methods:
+AppLogin 通过以下验证方式自动创建：
 
-#### Email Validation
+#### 邮箱验证
 
-The AppLogin will contain an `emailValidation` field that tracks the email-related authentication details.
+AppLogin 将包含 `emailValidation` 字段，用于记录与邮箱相关的认证详情。
 
-**Steps:**
+**步骤：**
 
-1. User receives an OTP (One-Time Password) via email
-2. User enters the OTP on the login page or validates it via the [Validate an Email Validation](/resources/validate-an-email-validation) API
-3. Once verified, an AppLogin object is created with `type: email`
+1. 用户通过邮件收到 OTP（一次性密码）
+2. 用户在登录页面输入 OTP，或通过[确认邮箱验证](/verifik-zh/resources/validate-an-email-validation) API 进行验证
+3. 验证通过后，将创建 `type: email` 的 AppLogin 对象
 
-See: [Email Access Example](/resources/email-access-example)
+See: [Email Access Example](/verifik-zh/resources/email-access-example)
 
-#### Phone Validation
+#### 手机验证
 
-The AppLogin will contain a `phoneValidation` field capturing the phone authentication.
+AppLogin 将包含 `phoneValidation` 字段，用于记录电话认证。
 
-**Steps:**
+**步骤：**
 
-1. User receives an OTP via SMS
-2. User inputs the OTP to log in or validates it via the [Validate a Phone Validation](/resources/validate-a-phone-validation) API
-3. Once the OTP is validated, an AppLogin object is created with `type: phone`
+1. 用户通过短信收到 OTP
+2. 用户输入 OTP 登录，或通过[确认电话验证](/verifik-zh/resources/validate-a-phone-validation) API 进行验证
+3. OTP 验证通过后，将创建 `type: phone` 的 AppLogin 对象
 
-#### Biometric Validation
+#### 生物识别验证
 
-The AppLogin will include a `biometricValidation` field recording the biometric authentication event.
+AppLogin 将包含 `biometricValidation` 字段，用于记录生物识别认证事件。
 
-**Steps:**
+**步骤：**
 
-1. User provides biometric data (e.g., facial recognition, fingerprint)
-2. The biometric data is validated using liveness detection in the web app or via the [Validate an App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation) API
-3. Upon successful validation, an AppLogin object is generated with `type: faceLiveness`
+1. 用户提供生物特征数据（例如人脸识别、指纹）
+2. 生物识别数据通过网页应用中的活体检测，或通过[确认应用登录生物识别验证](/verifik-zh/resources/validate-an-app-login-biometric-validation) API 进行验证
+3. 验证成功后，将生成 `type: faceLiveness` 的 AppLogin 对象
 
-### Notes
+### 说明
 
-Since AppLogins are automatically created during the interaction process with the **ProjectFlow**'s login methods (email, phone, or biometrics), you do not need to manually create them. Instead, focus on ensuring the correct validation methods are implemented in the login flow.
+由于 AppLogin 会在与 **ProjectFlow** 的登录方式（邮箱、电话或生物识别）交互过程中自动创建，您无需手动创建。请重点确保在登录流程中实施了正确的验证方式。

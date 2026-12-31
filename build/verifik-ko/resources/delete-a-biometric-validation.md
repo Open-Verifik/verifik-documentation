@@ -7,10 +7,10 @@
 
 **DELETE** `https://api.verifik.co/v2/biometric-validations/{id}`
 
-Permanently deletes the Biometric Validation associated with an App Registration and cleanly unlinks both the biometricValidation and person references so the user can re-enroll or be purged.
+앱 등록과 연결된 생체 인증 검증을 영구 삭제하고 biometricValidation 및 person 참조를 모두 깔끔하게 해제하여 사용자가 다시 등록하거나 데이터를 완전히 삭제할 수 있게 합니다.
 
-- Permanent irreversible delete
-- Unlinks AppRegistration & Person
+- 되돌릴 수 없는 영구 삭제
+- AppRegistration 및 Person 연결 해제
 
 ### Headers
 
@@ -23,7 +23,7 @@ Permanently deletes the Biometric Validation associated with an App Registration
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal ObjectId of the App Registration / Biometric Validation to delete. Example: `674de8df21c72be3cc42b8a7`. |
+| `id` | `string` | Yes | — | 삭제할 앱 등록/생체 인증 검증의 24자리 16진수 ObjectId입니다. Example: `674de8df21c72be3cc42b8a7`. |
 
 ### Example Path Parameters
 
@@ -37,7 +37,7 @@ Permanently deletes the Biometric Validation associated with an App Registration
 
 #### 200 OK
 
-Biometric Validation deleted and unlinked from the App Registration.
+생체 인증 검증이 삭제되고 앱 등록에서 연결 해제되었습니다.
 
 ```json
 {
@@ -50,7 +50,7 @@ Biometric Validation deleted and unlinked from the App Registration.
 
 #### 403 Forbidden
 
-Token lacks required `appRegistrationId` claim or delete permission.
+토큰에 필수 `appRegistrationId` 클레임 또는 삭제 권한이 없습니다.
 
 ```json
 {
@@ -61,7 +61,7 @@ Token lacks required `appRegistrationId` claim or delete permission.
 
 #### 404 Not Found
 
-Associated App Registration or Biometric Validation not found.
+연결된 앱 등록 또는 생체 인증 검증을 찾을 수 없습니다.
 
 ```json
 {
@@ -70,10 +70,10 @@ Associated App Registration or Biometric Validation not found.
 }
 ```
 
-> **WARNING: Permanent action**
-Deleting a Biometric Validation permanently removes the biometric record and clears the `biometricValidation` link on the associated `AppRegistration`.
+> **WARNING: 영구 작업**
+생체 인증 검증을 삭제하면 생체 인증 레코드가 영구 제거되고 연결된 `AppRegistration`의 `biometricValidation` 링크가 지워집니다.
 
-Plaintext Markdown Reference
+일반 텍스트 Markdown 참조
 
 ### Endpoint
 
@@ -81,5 +81,5 @@ Plaintext Markdown Reference
 DELETE https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 헤더: `Accept: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id` (필수).

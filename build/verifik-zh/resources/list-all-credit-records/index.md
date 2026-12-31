@@ -1,13 +1,13 @@
-# List All Credit Records
+# 列出所有额度记录
 
-> Retrieve a list of all credit records with optional filtering and pagination
+> 获取所有额度记录的列表，可选择筛选和分页
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/list-all-credit-records/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits`
 
-Retrieve a list of Credit records in Verifik's system. This endpoint returns an array of credit objects, each containing detailed information about credit transactions, balances, and associated client accounts.
+获取 Verifik 系统中的额度记录列表。此接口返回额度对象数组，每个对象都包含额度交易、余额及关联客户端账户的详细信息。
 
 ### Headers
 
@@ -20,11 +20,11 @@ Retrieve a list of Credit records in Verifik's system. This endpoint returns an 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Specifies the page number for pagination, starting from 1. |
-| `perPage` | `Number` | No | — | Defines the number of items per page for pagination. Example: `20`. |
-| `populates[]` | `String` | No | — | Populates the specified field, transforming identifier references into full objects. Available options: client, superAdmin Values: `client`, `superAdmin`. |
-| `wherestatus` | `String` | No | — | Where condition to filter by status. Options: approved, pending, failed, postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
-| `wherecategory` | `String` | No | — | Where condition to filter by category. Options: purchase, usage Values: `purchase`, `usage`. |
+| `page` | `Number` | No | — | 指定分页的页码，从 1 开始。 |
+| `perPage` | `Number` | No | — | 定义分页时每页的条目数。 Example: `20`. |
+| `populates[]` | `String` | No | — | 展开指定字段，将标识符引用转换为完整对象。可用选项：client、superAdmin Values: `client`, `superAdmin`. |
+| `wherestatus` | `String` | No | — | 按状态筛选的 where 条件。选项：approved、pending、failed、postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
+| `wherecategory` | `String` | No | — | 按类别筛选的 where 条件。选项：purchase、usage Values: `purchase`, `usage`. |
 
 ### Example Query
 
@@ -88,10 +88,10 @@ Retrieve a list of Credit records in Verifik's system. This endpoint returns an 
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/credits
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`
+- 查询参数：`page`、`perPage`、`populates[]`、`wherestatus`、`wherecategory`

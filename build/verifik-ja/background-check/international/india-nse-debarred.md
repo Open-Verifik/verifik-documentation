@@ -103,7 +103,7 @@
 - **市場参加:** このリストが対象とする活動から排除されていないか確認します。
 - **記録:** 認証済みレスポンスを調達ファイルに残します。
 
-### Notes
+### 備考
 
 - `fullName` または `documentNumber` を送ってください。少なくとも一方は必須です。両方がない場合、API は HTTP 409、コード `MissingParameter`、メッセージ `Either fullName or documentNumber must be provided` を返します。
 - `foundInIndiaNseDebarred` は、このリストの記録と一致すると `true`、一致しないと `false` です。不一致のとき `details` は空のオブジェクトです。
@@ -120,4 +120,4 @@
 GET https://api.verifik.co/v2/india-nse-debarred
 ```
 
-- Query params: `fullName`, `documentNumber`
+- クエリパラメータ: `fullName`、`documentNumber`

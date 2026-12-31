@@ -1,16 +1,16 @@
-# Update a Collection
+# コレクションを更新する
 
-> Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection.
+> 一意の ID を指定して既存の顔認識コレクションを更新します。名前、説明、プロジェクトを変更でき、任意でコレクションに属する人物を同期できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/update-a-collection/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Update a face recognition collection you own by its unique _id. Supports renaming, updating descriptions or project links, and reconciling collection membership via the optional people array.
+所有する顔認識コレクションを、一意の _id を指定して更新します。名前の変更、説明やプロジェクトとの紐付けの更新、任意の people 配列によるコレクションのメンバー調整に対応しています。
 
-- Syncs with Face Engine
-- Optional people reconciliation
+- 顔エンジンと同期
+- 人物データの整合処理（任意）
 
 ### Headers
 
@@ -23,16 +23,16 @@ Update a face recognition collection you own by its unique _id. Supports renamin
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique identifier of the collection to update (`_id` in responses). Example: `65b9592267cc4f096dbe743d`. |
+| `id` | `string` | Yes | — | 更新するコレクションの一意の識別子（レスポンスの `_id`）。 Example: `65b9592267cc4f096dbe743d`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Display name for the collection (required on every update request). Example: `Updated name`. |
-| `description` | `string` | No | — | Optional description. Example: `Updated description`. |
-| `project` | `string` | No | — | Optional project ObjectId to associate with the collection. |
-| `people` | `object[]` | No | — | Optional list of person objects with `_id` or `id`; when sent, collection membership is reconciled. |
+| `name` | `string` | Yes | — | コレクションの表示名（すべての更新リクエストで必須）。 Example: `Updated name`. |
+| `description` | `string` | No | — | 説明（任意）。 Example: `Updated description`. |
+| `project` | `string` | No | — | コレクションに関連付けるプロジェクトの ObjectId（任意）。 |
+| `people` | `object[]` | No | — | `_id` または `id` を持つ人物オブジェクトのリスト（任意）。送信すると、コレクションのメンバーがこれに合わせて調整されます。 |
 
 ### Example Path Parameters
 
@@ -47,7 +47,7 @@ Update a face recognition collection you own by its unique _id. Supports renamin
 ```json
 {
   "name": "Updated name",
-  "description": "Updated description"
+  "description": "更新後の説明"
 }
 ```
 
@@ -55,7 +55,7 @@ Update a face recognition collection you own by its unique _id. Supports renamin
 
 #### 200 OK
 
-Updated collection object.
+更新されたコレクションオブジェクト。
 
 ```json
 {
@@ -100,19 +100,19 @@ Updated collection object.
 }
 ```
 
-## Notes
+## 注意事項
 
-- **`name`**: Required on every update request body.
-- **`people`**: When provided, the API reconciles collection membership against the listed person IDs.
-- **Face recognition sync**: The server also syncs collection metadata with Verifik's face recognition service when name or description change.
+- **`name`**: すべての更新リクエストの本文で必須です。
+- **`people`**: 指定すると、API は列挙された人物 ID に合わせてコレクションのメンバーを調整します。
+- **顔認識との同期**: 名前または説明が変更されると、サーバーはコレクションのメタデータを Verifik の顔認識サービスとも同期します。
 
-Plaintext Markdown Reference
+プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body: `name` (required), `description`, `project`, `people`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。本文: `name`（必須）、`description`、`project`、`people`。

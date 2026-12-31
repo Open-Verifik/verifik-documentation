@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-delete-a-scan-prompt-template
-title: Delete a Scan Prompt Template
-description: Delete a scan prompt template
-slug: /ocr-engines/scan-prompt/delete-a-scan-prompt-template
+title: "Scan Prompt 템플릿 삭제"
+sidebar_label: "Scan Prompt 템플릿 삭제"
+description: "Scan Prompt 템플릿을 삭제합니다"
 hide_table_of_contents: true
 keywords:
   - 'v2/ocr/scan-prompt/template/:id'
@@ -21,28 +21,29 @@ keywords:
   - '/scan-prompt/template/:id'
   - 'template/:id'
   - '/template/:id'
+slug: /ocr-engines/scan-prompt/delete-a-scan-prompt-template
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Scan Prompt Template
+# Scan Prompt 템플릿 삭제
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/template/{id}"
-	title="Delete a Scan Prompt Template"
-	summary="Permanently delete a client-owned scan prompt template. System templates cannot be deleted by client tokens."
+	title="Scan Prompt 템플릿 삭제"
+	summary="클라이언트 소유의 Scan Prompt 템플릿을 영구적으로 삭제합니다. 시스템 템플릿은 클라이언트 토큰으로 삭제할 수 없습니다."
 	badges={[
-		{ label: "Permanent Deletion", tone: "warning" },
-		{ label: "System Templates Protected", tone: "info" },
+		{ label: "영구 삭제", tone: "warning" },
+		{ label: "시스템 템플릿 보호", tone: "info" },
 	]}
 	headers={[
-		{ name: "Accept", value: "application/json", required: true, description: "Response format." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Accept", value: "application/json", required: true, description: "응답 형식." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to delete." },
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "삭제할 템플릿의 고유 ObjectId." },
 	]}
 	sampleParams={{ id: "template_id_123" }}
 	responses={[
@@ -50,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Deleted template confirmation.",
+			description: "삭제된 템플릿 확인 정보.",
 			body: {
 				data: {
 					_id: "template_id_123",
@@ -63,36 +64,36 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403",
 			label: "403 Forbidden",
-			description: "Attempted to delete a system template.",
+			description: "시스템 템플릿을 삭제하려고 했습니다.",
 			body: { code: "FORBIDDEN", message: "Clients cannot delete system templates" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Template not found.",
+			description: "템플릿을 찾을 수 없습니다.",
 			body: { code: "NOT_FOUND", message: "Template not found" },
 		},
 	]}
 />
 
-## Features
+## 기능
 
-- **Template Deletion**: Permanently delete templates
-- **Access Control**: Clients can only delete their own templates
-- **System Template Protection**: Clients cannot delete system templates
-- **Safe Deletion**: Verify template ownership before deletion
+- **템플릿 삭제**: 템플릿을 영구 삭제
+- **접근 제어**: 클라이언트는 자신의 템플릿만 삭제할 수 있습니다
+- **시스템 템플릿 보호**: 클라이언트는 시스템 템플릿을 삭제할 수 없습니다
+- **안전한 삭제**: 삭제 전에 템플릿 소유권 확인
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 헤더: `Accept: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id` (필수).
 
 </details>

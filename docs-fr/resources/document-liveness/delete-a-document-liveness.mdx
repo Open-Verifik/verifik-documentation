@@ -1,7 +1,8 @@
 ---
 id: delete-a-document-liveness
-title: Delete a Document Liveness Validation
-description: Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
+title: "Supprimer une validation de Vivacité des documents"
+sidebar_label: "Supprimer une validation de vivacité documentaire"
+description: "Supprimez définitivement une validation de Vivacité des documents enregistrée et effacez l'image associée du stockage d'objets privé."
 slug: /resources/delete-a-document-liveness
 hide_table_of_contents: true
 keywords:
@@ -11,13 +12,13 @@ keywords:
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Document Liveness Validation
+# Supprimer une validation de Vivacité des documents
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Delete a Document Liveness Validation"
+	title="Supprimer une validation de Vivacité des documents"
 	summary="Permanently deletes a Document Liveness record owned by your authenticated client. If the validation was created with saveImage: true, Verifik also removes the stored document image object from private storage."
 	headers={[
 		{
@@ -89,8 +90,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-:::warning Permanent action
-Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
+:::warning Action définitive
+La suppression est irréversible et retire immédiatement l'enregistrement de validation ainsi que tout fichier image associé.
 :::
 
 <details>
@@ -102,6 +103,6 @@ Deletion is irreversible and immediately removes both the validation record and 
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

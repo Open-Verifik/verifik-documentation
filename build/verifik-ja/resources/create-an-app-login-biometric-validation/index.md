@@ -1,13 +1,13 @@
-# Create an App Login Biometric Validation
+# アプリログインの生体認証を作成
 
-> Create a biometric validation specifically for app login flow
+> アプリログインフロー専用の生体認証を作成します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/create-an-app-login-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/app-login`
 
-Create a biometric validation specifically for app login flow
+アプリログインフロー専用の生体認証を作成します
 
 ### Headers
 
@@ -20,18 +20,18 @@ Create a biometric validation specifically for app login flow
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique identifier for the project where this biometric validation will be used. Example: `507f1f77bcf86cd799439011`. |
-| `projectFlow` | `string` | Yes | — | The unique identifier for the project flow configuration. Example: `507f1f77bcf86cd799439015`. |
-| `identifier` | `string` | Yes | — | A unique identifier for the user or session (e.g., email, phone, or custom ID). Example: `user@example.com`. |
-| `type` | `string` | Yes | — | Must be set to login for this endpoint. |
-| `expiresAt` | `string` | No | — | Optional expiration date for the validation session. Example: `2024-12-31T23:59:59.000Z`. |
-| `redirectUrl` | `string` | No | — | Optional URL for redirect after validation. Example: `https://yourapp.com/success`. |
-| `webhookUrl` | `string` | No | — | Optional webhook URL for validation notifications. Example: `https://yourapp.com/webhook`. |
-| `requires2FA` | `boolean` | No | — | Optional flag indicating if two-factor authentication is required. Example: `false`. |
-| `ipAddress` | `string` | No | — | Optional IP address of the user. Example: `192.168.1.1`. |
-| `sendViaEmail` | `boolean` | No | — | Optional flag to send validation link via email. Example: `true`. |
-| `email` | `string` | No | — | Email address to send validation link to (required if sendViaEmail is true). Example: `user@example.com`. |
-| `language` | `string` | No | `s` | Language for email templates (en/es). Defaults to "en". |
+| `project` | `string` | Yes | — | この生体認証を使用するプロジェクトの一意の識別子。 Example: `507f1f77bcf86cd799439011`. |
+| `projectFlow` | `string` | Yes | — | プロジェクトフロー設定の一意の識別子。 Example: `507f1f77bcf86cd799439015`. |
+| `identifier` | `string` | Yes | — | ユーザーまたはセッションの一意の識別子（例: メールアドレス、電話番号、カスタム ID）。 Example: `user@example.com`. |
+| `type` | `string` | Yes | — | このエンドポイントでは login を指定する必要があります。 |
+| `expiresAt` | `string` | No | — | 検証セッションの有効期限（任意）。 Example: `2024-12-31T23:59:59.000Z`. |
+| `redirectUrl` | `string` | No | — | 検証後のリダイレクト先 URL（任意）。 Example: `https://yourapp.com/success`. |
+| `webhookUrl` | `string` | No | — | 検証通知用の Webhook URL（任意）。 Example: `https://yourapp.com/webhook`. |
+| `requires2FA` | `boolean` | No | — | 二要素認証が必要かどうかを示すフラグ（任意）。 Example: `false`. |
+| `ipAddress` | `string` | No | — | ユーザーの IP アドレス（任意）。 Example: `192.168.1.1`. |
+| `sendViaEmail` | `boolean` | No | — | 検証リンクをメールで送信するための任意のフラグ。 Example: `true`. |
+| `email` | `string` | No | — | 検証リンクの送信先メールアドレス（sendViaEmail が true の場合は必須）。 Example: `user@example.com`. |
+| `language` | `string` | No | `s` | メールテンプレートの言語（en/es）。デフォルトは "en" です。 |
 
 ### Example Request Body
 
@@ -119,27 +119,27 @@ Create a biometric validation specifically for app login flow
 }
 ```
 
-### Overview
+### 概要
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the login process. This endpoint is specifically designed for users who are in the middle of an app login flow.
+生体認証（Biometric Validation）は、ログイン時に顔認証とライブネス検知でユーザーの本人確認を処理・検証する、Verifik システム内のインスタンスです。このエンドポイントは、アプリログインフローの途中にいるユーザー専用に設計されています。
 
-### Features
+### 機能
 
-- **Login-Specific Validation**: Designed specifically for app login biometric validation flows
-- **Liveness Detection**: Advanced facial recognition with anti-spoofing technology
-- **Secure Sessions**: Automatic creation of secure liveness sessions with expiration
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Email Integration**: Optional email notifications with validation links
-- **Webhook Support**: Real-time notifications for validation events
-- **Multi-language Templates**: Support for English and Spanish email templates
-- **Security Features**: IP address tracking and 2FA support
+- **ログイン専用の検証**: アプリログインの生体認証フロー専用に設計
+- **ライブネス検知**: なりすまし防止技術を備えた高度な顔認証
+- **安全なセッション**: 有効期限付きの安全なライブネスセッションを自動作成
+- **複数のプログラミング言語**: JavaScript、Python、PHP、Swift に対応
+- **メール連携**: 検証リンク付きの任意のメール通知
+- **Webhook 対応**: 検証イベントのリアルタイム通知
+- **多言語テンプレート**: 英語とスペイン語のメールテンプレートに対応
+- **セキュリティ機能**: IP アドレスの追跡と 2FA に対応
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/biometric-validations/app-login
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`
+- 本文パラメータ: `project`、`projectFlow`、`identifier`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`requires2FA`、`ipAddress`、`sendViaEmail`、`email`、`language`

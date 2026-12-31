@@ -1,59 +1,61 @@
-# Projects
+# 项目
+
+> 项目是您 Verifik 系统的基础，包含有关贵公司的所有重要信息
 
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/projects/projects/
-### Overview
+### 概述
 
-Projects are the foundation of your Verifik system - they contain all the essential information about your company or organization that will be used across all your verification services. Think of them as your company profile that ensures your brand is represented correctly and legally when using Verifik's services.
+项目是您 Verifik 系统的基础，包含有关贵公司或组织的所有重要信息，供您的所有验证服务使用。您可以把它看作公司资料，确保在使用 Verifik 服务时，您的品牌得到正确且合法的呈现。
 
-### How Projects Work
+### 项目的工作原理
 
-Every Project serves as a container for your company's identity, branding, and legal information. When users go through verification processes, Verifik uses your Project settings to display your brand, send communications, and ensure compliance with legal requirements.
+每个项目都是承载贵公司身份、品牌和法律信息的容器。当用户进行验证流程时，Verifik 会使用您的项目设置来展示品牌、发送通信并确保符合法律要求。
 
-### What Projects Store
+### 项目存储的内容
 
-Projects are comprehensive company profiles that define every aspect of how your brand appears to users:
+项目是全面的公司资料，定义您的品牌向用户呈现的各个方面：
 
-#### Company Identity
-* Your company name and contact information
-* Legal addresses and business details
-* Contact email for support and communications
-* Privacy policy and terms of service links
+#### 公司标识
+* 贵公司的名称和联系信息
+* 法定地址和业务详情
+* 用于支持和沟通的联系邮箱
+* 隐私政策和服务条款链接
 
-#### Branding & Design
-* Company logo and visual identity
-* Color schemes for buttons, text, and backgrounds
-* Custom images and positioning
-* Overall look and feel of your verification interface
+#### 品牌与设计
+* 公司徽标和视觉形象
+* 按钮、文本和背景的配色方案
+* 自定义图像及其位置
+* 验证界面的整体外观和风格
 
-#### Legal & Compliance
-* Privacy policy requirements
-* Terms and conditions links
-* Data protection officer information
-* Regulatory compliance settings
+#### 法律与合规
+* 隐私政策要求
+* 条款与条件链接
+* 数据保护官信息
+* 法规合规设置
 
-### API Endpoints
+### API 接口
 
-#### Create a Project
+#### 创建项目
 ```
 POST https://api.verifik.co/v2/projects
 ```
 
-#### List All Projects
+#### 列出所有项目
 ```
 GET https://api.verifik.co/v2/projects
 ```
 
-#### Retrieve a Project
+#### 获取项目
 ```
 GET https://api.verifik.co/v2/projects/{projectId}
 ```
 
-#### Update a Project
+#### 更新项目
 ```
 PUT https://api.verifik.co/v2/projects/{projectId}
 ```
 
-### Project Object Structure
+### 项目对象结构
 
 ```json
 {
@@ -76,9 +78,9 @@ PUT https://api.verifik.co/v2/projects/{projectId}
 }
 ```
 
-### Use Cases
+### 使用场景
 
-- **Brand Consistency**: Ensure your brand appears correctly across all verification flows
-- **Legal Compliance**: Meet regulatory requirements for data protection
-- **User Experience**: Provide a seamless, branded experience for your users
-- **Multi-tenant Support**: Manage multiple projects for different business units
+- **品牌一致性**：确保您的品牌在所有验证流程中正确呈现
+- **法律合规**：满足数据保护的监管要求
+- **用户体验**：为您的用户提供流畅且具有品牌特色的体验
+- **多租户支持**：为不同业务部门管理多个项目

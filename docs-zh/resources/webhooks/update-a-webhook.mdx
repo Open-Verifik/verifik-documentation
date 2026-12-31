@@ -1,21 +1,21 @@
 ---
 id: update-a-webhook
-title: Update a Webhook
-description: Update an existing webhook configuration
-slug: /resources/update-a-webhook
+title: "更新 Webhook"
+description: "更新现有 Webhook 配置"
 hide_table_of_contents: true
+slug: /resources/update-a-webhook
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Webhook
+# 更新 Webhook
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Update a Webhook"
-	summary="Method for updating an existing webhook. To make the service work, the _id parameter is required, which is generated when a webhook is created correctly."
+	title="更新 Webhook"
+	summary="用于更新现有 Webhook 的方法。需要提供 _id 参数，该参数在 Webhook 成功创建时生成。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "唯一 ID 路径参数。"
 		}
 	]}
 	bodyParams={[
@@ -43,35 +43,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "name",
 			"type": "string",
 			"required": false,
-			"description": "The new name you want this webhook to have.",
+			"description": "Webhook 的新名称。",
 			"example": "Updated webhook name"
 		},
 		{
 			"name": "url",
 			"type": "string",
 			"required": false,
-			"description": "You can update the url to where you want to receive the POST calls.",
+			"description": "您可以更新接收 POST 调用的 URL。",
 			"example": "https://your-app.example.com/webhooks/verifik"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
-			"description": "The new description you want this webhook to have.",
+			"description": "Webhook 的新描述。",
 			"example": "Updated description"
 		},
 		{
 			"name": "link",
 			"type": "array",
 			"required": false,
-			"description": "Array of projectFlows that you want to link this webhook to."
+			"description": "要与此 Webhook 关联的 projectFlows 数组。"
 		}
 	]}
 	sampleParams={{"id":"66de320d6a5c6ef0e02d4223"}}
 	sampleBody={{
 		"url": "https://your-app.example.com/webhooks/verifik",
 		"name": "Updated webhook name",
-		"description": "Updated description"
+		"description": "更新后的说明"
 	}}
 	responses={[
 		{
@@ -100,7 +100,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "错误",
 			"body": {
 				"code": "NotFound",
 				"message": "Record not found."
@@ -112,13 +112,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `url`, `description`, `link`
+- 路径参数：`id`
+- 请求体参数：`name`、`url`、`description`、`link`
 
 </details>

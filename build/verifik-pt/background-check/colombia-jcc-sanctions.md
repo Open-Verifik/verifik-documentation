@@ -1,13 +1,13 @@
-# Colombia — Junta Central de Contadores (JCC) Disciplinary Sanctions
+# Colômbia — Sanções disciplinares da Junta Central de Contadores (JCC)
 
-> Verify disciplinary sanctions, suspensions, and license cancellations of Colombian public accountants and auditing firms via the official JCC registry.
+> Verifique sanções disciplinares, suspensões e cancelamentos de registro de contadores públicos e empresas de auditoria da Colômbia no registro oficial da JCC.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/colombia-jcc-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/jcc`
 
-*Alias route:* GET https://api.verifik.co/v2/co/jcc/sanctions
+*Rota alternativa:* GET https://api.verifik.co/v2/co/jcc/sanctions
 
 ### Headers
 
@@ -21,8 +21,8 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Document number to consult (5 to 15 digits, without dots or hyphens). E.g. 14322443 or 900123456. |
-| `documentType` | `string` | No | — | Document type: CC (default), CE, or NIT. |
+| `documentNumber` | `string` | Yes | — | Número do documento a consultar (5 a 15 dígitos, sem pontos ou hífens). Ex.: 14322443 ou 900123456. |
+| `documentType` | `string` | No | — | Tipo de documento: CC (padrão), CE ou NIT. |
 
 ### Example Query
 
@@ -96,31 +96,31 @@
 }
 ```
 
-The **Junta Central de Contadores (JCC)** is the official disciplinary tribunal and regulatory authority for the accounting profession in Colombia under Law 43 of 1990 and Decree 1955 of 2010.
+A **Junta Central de Contadores (JCC)** é o tribunal disciplinar oficial e a autoridade reguladora da profissão contábil na Colômbia, conforme a Ley 43 de 1990 e o Decreto 1955 de 2010.
 
-Verifik provides direct integration with the official registry to verify whether an individual public accountant (*Contador Público*) or accounting firm (*Sociedad de Contadores Públicos*) has active or historical disciplinary sanctions, suspensions, or cancellations of their professional registration card (*Tarjeta Profesional*).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Vendor & Auditor Onboarding:** Ensure external audit teams, statutory auditors (*Revisores Fiscales*), and accounting advisors maintain unblemished professional standing.
-- **Corporate Compliance & SOX:** Mitigate financial reporting risk by validating that signing accountants are legally authorized to certify financial statements under Colombian law.
-- **Procurement & Tenders:** Comply with statutory requirements when contracting consulting or accounting firms for public and private tenders.
+A Verifik oferece integração direta com o registro oficial para verificar se um contador público (*Contador Público*) ou uma empresa de contabilidade (*Sociedad de Contadores Públicos*) tem sanções disciplinares, suspensões ou cancelamentos, ativos ou históricos, do seu registro profissional (*Tarjeta Profesional*).
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-Use these deterministic test identifiers in sandbox environments:
+### Casos de uso
 
-| Document Number | Type | Expected Result |
+- **Onboarding de fornecedores e auditores:** garanta que equipes de auditoria externa, auditores estatutários (*Revisores Fiscales*) e consultores contábeis mantenham um histórico profissional sem restrições.
+- **Conformidade corporativa e SOX:** reduza o risco nos relatórios financeiros confirmando que os contadores signatários estão legalmente autorizados a certificar demonstrações financeiras segundo a lei colombiana.
+- **Compras e licitações:** cumpra as exigências legais ao contratar empresas de consultoria ou contabilidade para licitações públicas e privadas.
+
+---
+
+## Testes no sandbox
+
+Use estes identificadores de teste determinísticos em ambientes sandbox:
+
+| Número do documento | Tipo | Resultado esperado |
 | :--- | :--- | :--- |
-| `14322443` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, active suspension resolution `T-018-2026`). |
-| `75086330` | `CC` | Sanctioned accountant profile (`hasSanctions: true`, 3-month suspension). |
-| `12345678` | `CC` | Clean record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `14322443` | `CC` | Perfil de contador sancionado (`hasSanctions: true`, resolução de suspensão ativa `T-018-2026`). |
+| `75086330` | `CC` | Perfil de contador sancionado (`hasSanctions: true`, suspensão de 3 meses). |
+| `12345678` | `CC` | Registro limpo (`hasSanctions: false`, `totalSanctions: 0`). |
 
 Referência Markdown em texto simples
 
@@ -130,4 +130,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/jcc
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Parâmetros de consulta: `documentNumber`, `documentType`

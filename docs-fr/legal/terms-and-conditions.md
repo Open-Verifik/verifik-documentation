@@ -121,9 +121,9 @@ En accédant à l'application Verifik, l'utilisateur constatera que chacun des s
 
 | **Services** | **Plan de paiement** | **Durée des crédits** |
 | --- | --- | --- |
-| **Database Screening** | **Abonnement :** Starter, Basic, Plus, Business, Enterprise | Mensuel ou annuel |
-| **Face Recognition** | **Contrat / Abonnement** | Mensuel ou annuel |
-| **Scan Doc** | **Contrat/PAYG** | Mensuel ou annuel |
+| **Filtrage de bases de données** | **Abonnement :** Starter, Basic, Plus, Business, Enterprise | Mensuel ou annuel |
+| **Reconnaissance faciale** | **Contrat / Abonnement** | Mensuel ou annuel |
+| **Numérisation de documents** | **Contrat/PAYG** | Mensuel ou annuel |
 | **HumanAuthn** | **Contrat** | Mensuel ou annuel |
 | **smartCHECK** | **Abonnement :** Starter, Basic, Plus, Business, Enterprise | Mensuel ou annuel |
 | **smartACCESS** | **Abonnement :** Free, Plus, Business, Enterprise | Mensuel ou annuel |
@@ -133,7 +133,7 @@ En accédant à l'application Verifik, l'utilisateur constatera que chacun des s
 
 L'Utilisateur sera soumis au tarif du forfait acheté sur l'Application ou convenu dans le contrat.&#x20;
 
-#### PAYG
+#### Paiement à l'usage
 
 Le plan Pay-As-You-Go (PAYG) s'applique aux services smartScan et scanDoc, tous deux intégrés au service smartENROLL. La consommation de ces deux services fera l'objet d'une réduction lorsque l'Utilisateur maintient un plan d'abonnement actif ou un solde de crédits disponible.
 
@@ -191,7 +191,7 @@ Verifik s'engage à effectuer des activités de maintenance préventive et corre
 
 Les périodes de maintenance pendant lesquelles l'application est hors ligne ou désactivée ne seront pas considérées comme générant des dommages à l'utilisateur, car elles sont considérées comme nécessaires au développement et à l'exécution du service et ne constitueront pas dans cette mesure un temps d'arrêt en application des accords de niveau de service.
 
-### **Comment le** support de l'application sera-t-il fourni ?**
+### **Comment le support de l'application sera-t-il fourni ?**
 
 Verifik mettra à la disposition de l'Utilisateur des canaux de courrier électronique ou d'autres canaux de communication via divers médias électroniques pour fournir une assistance permettant de répondre de la meilleure façon possible à ses besoins et préoccupations ; ceci, afin de répondre dans des délais raisonnables et les plus brefs possibles aux événements de défaillance qui surviennent.
 
@@ -215,7 +215,7 @@ En cas de résiliation du Contrat pour quelque cause que ce soit, l'Utilisateur 
 
 Verifik a le pouvoir de suspendre temporairement les Services si les actions ou omissions de l'Utilisateur représentent une menace pour le respect des dispositions énoncées aux présentes, ou si le compte de l'Utilisateur n'a pas de solde positif. Toutefois, si les causes ayant donné lieu aux menaces contre les dispositions du présent instrument sont corrigées ou éliminées, Verifik reprendra les Services dans un délai de trois (3) jours ouvrables au plus tard.
 
-### **Comment fonctionne votre droit d'utiliser** l'application ** ?**
+### **Comment fonctionne votre droit d'utiliser l'application ?**
 
 Pendant la durée de fourniture du Service, vous pouvez disposer d'un droit d'utilisation limité, non exclusif, non cessible et onéreux, pour accéder et utiliser les Services proposés par Verifik avec son Application.
 

@@ -1,13 +1,13 @@
-# Retrieve Retention Policy
+# 保持ポリシーの取得
 
-> Resolve the active effective data retention policy for an account or project
+> アカウントまたはプロジェクトで実際に有効なデータ保持ポリシーを確認します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/data-retention/retrieve-data-retention-policy/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/data-retention/policy`
 
-Resolves the hierarchical data retention policy for the authenticated client, with optional project and project flow overrides.
+認証済みクライアントの階層的なデータ保持ポリシーを確認します。任意で、プロジェクトおよびプロジェクトフロー単位の上書き設定も反映できます。
 
 ### Headers
 
@@ -20,8 +20,8 @@ Resolves the hierarchical data retention policy for the authenticated client, wi
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `projectId` | `string` | No | — | Optional project ID to resolve project-specific retention overrides Example: `6266193db77ccc8111730c90`. |
-| `projectFlowId` | `string` | No | — | Optional project flow ID to resolve flow-specific retention overrides |
+| `projectId` | `string` | No | — | プロジェクト固有の保持設定の上書きを確認するためのプロジェクト ID（任意） Example: `6266193db77ccc8111730c90`. |
+| `projectFlowId` | `string` | No | — | フロー固有の保持設定の上書きを確認するためのプロジェクトフロー ID（任意） |
 
 ### Example Query
 
@@ -74,10 +74,10 @@ Resolves the hierarchical data retention policy for the authenticated client, wi
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/data-retention/policy
 ```
 
-- Query params: `projectId`, `projectFlowId`
+- クエリパラメータ: `projectId`、`projectFlowId`

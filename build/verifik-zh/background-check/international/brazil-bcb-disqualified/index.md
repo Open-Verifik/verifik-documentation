@@ -134,10 +134,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `fullName: "SAMPLE NAME"` | 名单命中时 foundInBrBcbDisqualified 为 true 的 200。 |
-| 缺少必填值 | Omit fullName and the document pair | 缺少 fullName 和证件组合时为 409。 |
+| 缺少必填值 | 省略 fullName 和证件组合 | 缺少 fullName 和证件组合时为 409。 |
 | 未知的值 | `fullName: "CLEAN SAMPLE"` | 只是不在名单上时 foundInBrBcbDisqualified 为 false 的 200。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -147,4 +147,4 @@
 GET https://api.verifik.co/v2/br/bcb-disqualified
 ```
 
-- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+- 查询参数：`fullName`、`documentType`、`documentNumber`、`dateOfBirth`

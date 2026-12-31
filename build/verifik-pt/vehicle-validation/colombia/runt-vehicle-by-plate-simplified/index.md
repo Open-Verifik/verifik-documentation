@@ -140,4 +140,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `plate`

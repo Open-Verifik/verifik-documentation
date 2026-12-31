@@ -126,4 +126,4 @@ Verifik는 **RUES**(*Registro Único Empresarial y Social*)에서 **`NIT`**와 *
 GET https://api.verifik.co/v3/co/rues
 ```
 
-- Query params: `documentType`, `documentNumber`, `category`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `category`

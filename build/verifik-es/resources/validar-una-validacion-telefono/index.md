@@ -30,46 +30,6 @@ Los OTPs independientes se crean con [`POST /v2/phone-validations/manual`](./cre
 | `project` | string | No | Filtro opcional para registros de flujo. |
 | `projectFlow` | string | No | Filtro opcional de project flow. |
 
-### Ejemplo
-
-#### cURL
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/phone-validations" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "otp": 123456,
-    "phoneGateway": "whatsapp"
-  }'
-```
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.put(
-  "https://api.verifik.co/v2/phone-validations",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    otp: 123456,
-    phoneGateway: "whatsapp",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
 ### Vigencia del OTP
 
 Los OTP pendientes son válidos durante **10 minutos** desde el último envío/reenvío exitoso (`expiresAt` en la respuesta de creación). Después, este endpoint responde `412` `phoneValidation_has_expired`. Envía un OTP nuevo (respetando la ventana de ~2 minutos, o usa `force: true` en el create manual) antes de pedir al usuario que intente de nuevo.

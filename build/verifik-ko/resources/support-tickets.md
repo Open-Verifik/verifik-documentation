@@ -1,85 +1,85 @@
-# Support Tickets
+# 지원 티켓
 
-> Manage support tickets and customer service interactions
+> 지원 티켓과 고객 서비스 상호작용을 관리합니다
 
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/support-tickets/
-### Overview
+### 개요
 
-Support tickets are essential for managing customer service inquiries and technical support. Verifik's Support Ticket system helps you track and resolve customer issues efficiently.
+지원 티켓은 고객 문의와 기술 지원을 관리하는 데 필수적입니다. Verifik의 지원 티켓 시스템은 고객 문제를 효율적으로 추적하고 해결하도록 돕습니다.
 
-#### Key Components
+#### 주요 구성 요소
 
--   **Ticket Management** - Create and track support tickets
--   **Thread System** - Maintain conversation history
--   **Priority Levels** - Categorize tickets by urgency
--   **Status Tracking** - Monitor ticket resolution progress
--   **File Attachments** - Support document uploads
--   **Assignment System** - Assign tickets to support agents
+-   **티켓 관리** - 지원 티켓 생성 및 추적
+-   **스레드 시스템** - 대화 기록 유지
+-   **우선순위** - 긴급도별 티켓 분류
+-   **상태 추적** - 티켓 해결 진행 상황 모니터링
+-   **파일 첨부** - 문서 업로드 지원
+-   **배정 시스템** - 지원 담당자에게 티켓 배정
 
-### How Support Tickets Work
+### 지원 티켓 작동 방식
 
-Every Support Ticket represents a single customer service interaction that tracks user issues, questions, and requests. When someone submits a support request, Verifik creates a Support Ticket to manage the entire support process from initial submission to resolution.
+각 지원 티켓은 사용자의 문제, 질문, 요청을 추적하는 하나의 고객 서비스 상호작용입니다. 누군가 지원을 요청하면 Verifik이 티켓을 생성해 최초 접수부터 해결까지 전체 과정을 관리합니다.
 
-1. **Ticket Creation** - Customers or staff create support tickets through the API
-2. **Categorization** - Tickets are categorized by type and priority
-3. **Assignment** - Tickets can be assigned to support agents
-4. **Communication** - Messages are added as threads to the ticket
-5. **Resolution** - Tickets move through statuses until resolved
-6. **Closure** - Resolved tickets are closed with resolution notes
+1. **티켓 생성** - 고객 또는 직원이 API로 지원 티켓을 생성
+2. **분류** - 티켓을 유형과 우선순위별로 분류
+3. **배정** - 티켓을 지원 담당자에게 배정 가능
+4. **소통** - 메시지가 티켓에 스레드로 추가됨
+5. **해결** - 티켓은 해결될 때까지 여러 상태를 거칩니다
+6. **종료** - 해결된 티켓은 해결 메모와 함께 종료
 
-### What Support Tickets Track
+### 지원 티켓에서 추적하는 항목
 
-Support Tickets are comprehensive tracking systems for customer service interactions:
+지원 티켓은 고객 서비스 상호작용을 종합적으로 추적하는 시스템입니다:
 
-#### Ticket Information
+#### 티켓 정보
 
--   Title and description
--   Category and priority level
--   Current status
--   Creation and update timestamps
--   Assigned support agent
+-   제목 및 설명
+-   카테고리 및 우선순위
+-   현재 상태
+-   생성 및 업데이트 시각
+-   배정된 지원 담당자
 
-#### Support Process
+#### 지원 절차
 
--   Status progression (open → in_progress → resolved → closed)
--   Priority escalation
--   Agent assignment
--   Resolution tracking
+-   상태 진행 (open → in_progress → resolved → closed)
+-   우선순위 상향
+-   담당자 배정
+-   해결 추적
 
-#### Communication
+#### 커뮤니케이션
 
--   Message threads between customer and support
--   Internal notes and comments
--   File attachments
--   Response timestamps
+-   고객과 지원팀 간 메시지 스레드
+-   내부 메모 및 댓글
+-   파일 첨부
+-   응답 시각
 
-### API Endpoints
+### API 엔드포인트
 
-#### Create a Support Ticket
+#### 지원 티켓 생성
 
 **POST** `/v2/support-tickets`
 
-Creates a new support ticket with the specified details.
+지정한 정보로 새 지원 티켓을 생성합니다.
 
-#### Retrieve a Support Ticket
+#### 지원 티켓 조회
 
 **GET** `/v2/support-tickets/:id`
 
-Retrieves details of a specific support ticket.
+특정 지원 티켓의 상세 정보를 조회합니다.
 
-#### List All Support Tickets
+#### 모든 지원 티켓 목록 조회
 
 **GET** `/v2/support-tickets`
 
-Lists all support tickets with optional filtering.
+선택적 필터로 모든 지원 티켓을 나열합니다.
 
-### Support Ticket Object Structure
+### 지원 티켓 객체 구조
 
-For detailed information about the Support Ticket object and its properties, see [The Support Ticket Object](/resources/the-support-ticket-object).
+지원 티켓 객체와 속성에 대한 자세한 내용은 [지원 티켓 객체](/verifik-ko/resources/the-support-ticket-object)를 참조하세요.
 
-### Use Cases
+### 사용 사례
 
--   **Customer Support** - Manage and track customer service requests
--   **Issue Resolution** - Streamline problem-solving processes
--   **SLA Management** - Track response times and resolution metrics
--   **Communication** - Maintain clear communication with users
+-   **고객 지원** - 고객 서비스 요청 관리 및 추적
+-   **문제 해결** - 문제 해결 절차 간소화
+-   **SLA 관리** - 응답 시간과 해결 지표 추적
+-   **소통** - 사용자와의 명확한 소통 유지

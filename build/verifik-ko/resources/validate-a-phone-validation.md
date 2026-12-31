@@ -41,7 +41,7 @@
 > **TIP: 전송과 함께 사용**
 단독 OTP는 [`POST /v2/phone-validations/manual`](/verifik-ko/resources/create-a-manual-phone-validation)로 생성합니다. 앱 등록 OTP는 [`POST /v2/phone-validations/app-registration`](/verifik-ko/resources/phone-validations/create-an-app-registration-phone-validation)를 사용합니다.
 
-### Success response
+### 성공 응답
 
 ```json
 {
@@ -57,17 +57,17 @@
 }
 ```
 
-### OTP lifetime
+### OTP 유효 시간
 
 대기 중인 OTP는 마지막 성공적인 전송/재전송으로부터 **10분** 동안 유효합니다(생성 응답의 `expiresAt`). 그 이후에는 이 엔드포인트가 `412` `phoneValidation_has_expired`를 반환합니다. 사용자에게 다시 시도하도록 요청하기 전에 새 OTP를 전송하세요(약 2분 재전송 쿨다운을 준수하거나, 수동 생성 시 `force: true` 사용).
 
-### OTP attempts
+### OTP 시도 횟수
 
 현재 **서버 측 시도 횟수 제한은 없습니다**. 잘못된 코드는 레코드가 만료되거나 새 OTP가 전송될 때까지 `403` `otp_does_not_match`를 반환합니다. 필요하면 클라이언트에서 잠금 또는 시도 상한을 적용하세요.
 
-### Common errors
+### 일반적인 오류
 
-| Status | Message | When |
+| 상태 | 메시지 | 시점 |
 | --- | --- | --- |
 | 403 | `otp_does_not_match` | 코드가 대기 중인 OTP와 일치하지 않습니다. |
 | 412 | `phoneValidation_has_expired` | 대기 중인 OTP TTL(약 10분)이 경과했습니다. |
@@ -76,7 +76,7 @@
 | 404 | `phone_validation_not_found` | 이 전화번호에 일치하는 Phone Validation이 없습니다. |
 | 409 | `MissingParameter` | 필수 본문 필드가 누락되었습니다. |
 
-### Related
+### 관련 항목
 
 - [수동 전화번호 검증 생성](/verifik-ko/resources/create-a-manual-phone-validation)
 - [전화번호 검증 개요](/verifik-ko/resources/phone-validations)
@@ -89,4 +89,4 @@
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `phoneGateway`, `project`, `projectFlow`
+- 본문 매개변수: `phone`, `countryCode`, `otp`, `phoneGateway`, `project`, `projectFlow`

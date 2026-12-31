@@ -109,7 +109,7 @@ La consultation du **lieu de vote en Équateur** lit le padrón du CNE. `documen
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentType` doit valoir `CCEC`.
 - La cédula a 10 chiffres avec une province et une clé valides.
@@ -125,10 +125,10 @@ La consultation du **lieu de vote en Équateur** lit le padrón du CNE. `documen
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentType: "CCEC"`, `documentNumber: "1700000019"` | 200 avec province, canton, paroisse et junta. |
-| Valeur obligatoire absente | Omit `documentType` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `documentType` | 409 MissingParameter. |
 | Valeur inconnue | `documentNumber: "1700000092"` | 404 NotFound si le padrón n'a pas de ligne. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -138,4 +138,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ec/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

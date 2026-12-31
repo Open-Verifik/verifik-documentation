@@ -104,4 +104,4 @@
 GET https://api.verifik.co/v2/co/bogota/vehicle/fines
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

@@ -1,34 +1,35 @@
 ---
 id: delete-a-collection
-title: Delete a Collection
-description: Permanently delete a face recognition collection by its unique id. Removes the collection record and detaches it from related projects and persons.
-slug: /resources/delete-a-collection
+title: "删除集合"
+sidebar_label: "删除集合"
+description: "通过唯一 ID 永久删除人脸识别集合。移除集合记录，并解除其与相关项目和人员的关联。"
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
   - 'DELETE /v2/face-recognition/collections/{id}'
+slug: /resources/delete-a-collection
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Collection
+# 删除集合
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections/{id}"
-	title="Delete a Collection"
-	summary="Permanently delete a face recognition collection owned by your client by its unique _id. Hard-deletes the collection document and cleanly detaches it from related projects and persons."
+	title="删除集合"
+	summary="通过唯一 _id 永久删除您的客户端所拥有的人脸识别集合。该操作会硬删除集合文档，并彻底解除其与相关项目和人员的关联。"
 	badges={[
-		{ label: "Permanent hard delete", tone: "warning" },
-		{ label: "Detaches projects & persons", tone: "info" },
+		{ label: "永久硬删除", tone: "warning" },
+		{ label: "解除与项目和人员的关联", tone: "info" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request format." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "您的 Verifik JWT Bearer 令牌。" },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection to delete (`_id` in responses)." },
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "要删除的集合的唯一标识符（响应中的 `_id`）。" },
 	]}
 	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
 	responses={[
@@ -36,7 +37,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Snapshot of the deleted collection document.",
+			description: "已删除集合文档的快照。",
 			body: {
 				data: {
 					_id: "65b9592267cc4f096dbe743d",
@@ -57,22 +58,22 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 说明
 
-- **Irreversible**: Deletion removes the collection record and unlinks it from projects and persons.
-- **No body**: Only the path `id` is required; do not send a JSON body.
-- **Response**: `data` contains a snapshot of the deleted collection object for audit or UI confirmation.
+- **不可恢复**：删除操作会移除集合记录，并解除其与项目和人员的关联。
+- **无请求体**：只需提供路径中的 `id`；请勿发送 JSON 请求体。
+- **响应**：`data` 包含已删除集合对象的快照，可用于审计或界面确认。
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 DELETE https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。
 
 </details>

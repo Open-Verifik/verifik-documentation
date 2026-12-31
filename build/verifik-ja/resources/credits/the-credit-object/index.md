@@ -1,97 +1,97 @@
-# The Credit Object
+# Credit オブジェクト
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/credits/the-credit-object/
-### Overview
+### 概要
 
-The Credit object represents credit transactions and balances within your Verifik account. This object tracks credit purchases, usage, and administrative operations.
+Credit オブジェクトは、Verifik アカウント内のクレジットの取引と残高を表します。クレジットの購入、使用、管理操作を記録します。
 
-### Attributes
+### 属性
 
 #### `amount`
-Type: Number
-Required: No
+型: Number
+必須: いいえ
 
-The number of credits (default: 0).
+クレジット数（デフォルト: 0）。
 
 #### `status`
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-The status of the credit transaction with possible values:
+クレジット取引のステータス。取りうる値は次のとおりです。
 
-* `approved` - Credit transaction approved
-* `pending` - Credit transaction pending
-* `failed` - Credit transaction failed
-* `postPaid` - Post-paid credit transaction
+* `approved` - クレジット取引が承認済み
+* `pending` - クレジット取引が保留中
+* `failed` - クレジット取引に失敗
+* `postPaid` - 後払いのクレジット取引
 
 Default: null.
 
 #### `category`
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-The category of the credit with possible values:
+クレジットのカテゴリ。取りうる値は次のとおりです。
 
-* `purchase` - Credit purchase transaction
-* `usage` - Credit usage transaction
+* `purchase` - クレジットの購入取引
+* `usage` - クレジットの利用取引
 
 Default: usage.
 
 #### `client`
-Type: string (reference id)
-Required: No
+型: string（参照 ID）
+必須: いいえ
 
-Reference to the Client model, linking credits to a specific client account. Default: null.
+クレジットを特定のクライアントアカウントに紐付ける Client モデルへの参照。デフォルト: null。
 
 #### `superAdmin`
-Type: string (reference id)
-Required: No
+型: string（参照 ID）
+必須: いいえ
 
-Reference to the SuperAdmin model for administrative oversight. Default: null.
+管理上の監督に使用する SuperAdmin モデルへの参照。デフォルト: null。
 
 #### `description`
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-Description of the credit transaction.
+クレジット取引の説明。
 
 #### `transactionId`
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-Unique identifier for the credit transaction.
+クレジット取引の一意の識別子。
 
 #### `paymentMethod`
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-Payment method used for credit purchase (e.g., "credit_card", "bank_transfer").
+クレジットの購入に使用した支払い方法（例: "credit_card"、"bank_transfer"）。
 
 #### `currency`
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-Currency code for the transaction (e.g., "USD", "EUR").
+取引の通貨コード（例: "USD"、"EUR"）。
 
 #### `exchangeRate`
-Type: Number
-Required: No
+型: Number
+必須: いいえ
 
-Exchange rate applied to the transaction.
+取引に適用された為替レート。
 
 #### `createdAt`
-Type: Date
-Required: Yes
+型: Date
+必須: はい
 
-Timestamp when the credit record was created.
+クレジットレコードの作成日時。
 
 #### `updatedAt`
-Type: Date
-Required: Yes
+型: Date
+必須: はい
 
-Timestamp when the credit record was last updated.
+クレジットレコードの最終更新日時。
 
-### Example Object
+### オブジェクトの例
 ```json
 {
   "_id": "credit_123456789",

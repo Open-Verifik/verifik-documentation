@@ -88,7 +88,7 @@ Pour la liste complète des **types de documents** pris en charge ainsi que de l
 - **Prévention de la fraude :** détectez les risques associés aux dossiers de répression sur les substances contrôlées.
 - **KYC et LCB-FT :** soutenez les programmes santé, pharma, logistique et finance.
 
-### Notes
+### Remarques
 
 - Renvoie `foundInDEA` et, le cas échéant, `urlDEA` lorsqu'une référence publique de la DEA existe.
 
@@ -100,4 +100,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/dea
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- Paramètres de requête : `documentType`, `documentNumber`, `fullName`

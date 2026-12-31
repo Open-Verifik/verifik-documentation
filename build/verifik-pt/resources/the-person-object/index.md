@@ -1,101 +1,101 @@
-# The Person Object
+# O objeto Person
 
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/the-person-object/
-### Overview
+### Visão geral
 
-The Person object represents individuals in the facial recognition system. This object contains all the information needed to manage and track people within your Verifik projects.
+O objeto Person representa indivíduos no sistema de reconhecimento facial. Ele contém todas as informações necessárias para gerenciar e acompanhar pessoas nos seus projetos Verifik.
 
-### Attributes
+### Atributos
 
 #### `name`
 
-**Type:** String
-**Required:** Required
+**Tipo:** String
+**Obrigatório:** Obrigatório
 
-Name of the person that you are going to add to the DB.
+Nome da pessoa que você vai adicionar ao banco de dados.
 
 #### `gender`
 
-**Type:** String
-**Required:** Required
+**Tipo:** String
+**Obrigatório:** Obrigatório
 
-Gender of the person that you are going to add to the DB. Options: `M` (Male) or `F` (Female).
+Gênero da pessoa que você vai adicionar ao banco de dados. Opções: `M` (masculino) ou `F` (feminino).
 
 #### `date_of_birth`
 
-**Type:** Object
-**Required:** Required
+**Tipo:** Object
+**Obrigatório:** Obrigatório
 
-Date of birth of the person that you are going to add to the DB.
+Data de nascimento da pessoa que você vai adicionar ao banco de dados.
 
 #### `nationality`
 
-**Type:** String
-**Required:** Required
+**Tipo:** String
+**Obrigatório:** Obrigatório
 
-Nationality of the person that you are going to add to the DB.
+Nacionalidade da pessoa que você vai adicionar ao banco de dados.
 
 #### `images`
 
-**Type:** Array of String
-**Required:** Required
+**Tipo:** Array de String
+**Obrigatório:** Obrigatório
 
-Base64-encoded images for facial recognition. Multiple images can be provided for better recognition accuracy.
+Imagens codificadas em Base64 para reconhecimento facial. Várias imagens podem ser enviadas para melhorar a precisão.
 
 #### `collections`
 
-**Type:** Array of string (reference id)
-**Required:** Optional
+**Tipo:** Array de string (id de referência)
+**Obrigatório:** Opcional
 
-Array of collection IDs related to this person. Collections help organize people into groups.
+Array de IDs de coleções relacionadas a esta pessoa. As coleções ajudam a organizar pessoas em grupos.
 
 #### `notes`
 
-**Type:** String
-**Required:** Optional
+**Tipo:** String
+**Obrigatório:** Opcional
 
-Additional notes about the person.
+Observações adicionais sobre a pessoa.
 
 #### `client`
 
-**Type:** string (reference id)
-**Required:** Required
+**Tipo:** string (id de referência)
+**Obrigatório:** Obrigatório
 
-Reference to the client who owns this person record.
+Referência ao cliente proprietário deste registro de pessoa.
 
 #### `status`
 
-**Type:** String
-**Required:** Optional
+**Tipo:** String
+**Obrigatório:** Opcional
 
-Status of the person record. Can be:
+Status do registro da pessoa. Pode ser:
 
-* `active` - Person is active in the system
-* `inactive` - Person is inactive
-* `pending` - Person record is pending approval
+* `active` - A pessoa está ativa no sistema
+* `inactive` - A pessoa está inativa
+* `pending` - O registro da pessoa aguarda aprovação
 
 #### `faceEncodings`
 
-**Type:** Array
-**Required:** Optional
+**Tipo:** Array
+**Obrigatório:** Opcional
 
-Computed face encodings for facial recognition (automatically generated).
+Codificações faciais calculadas para reconhecimento facial (geradas automaticamente).
 
 #### `createdAt`
 
-**Type:** Date
-**Required:** Required
+**Tipo:** Date
+**Obrigatório:** Obrigatório
 
-Timestamp when the person record was created.
+Data e hora de criação do registro da pessoa.
 
 #### `updatedAt`
 
-**Type:** Date
-**Required:** Required
+**Tipo:** Date
+**Obrigatório:** Obrigatório
 
-Timestamp when the person record was last updated.
+Data e hora da última atualização do registro da pessoa.
 
-### Example Object
+### Objeto de exemplo
 
 ```json
 {
@@ -125,11 +125,11 @@ Timestamp when the person record was last updated.
 }
 ```
 
-### Related endpoints
+### Endpoints relacionados
 
-- [Create a Person](/resources/create-a-person)
-- [Create a Person with Liveness](/resources/create-a-person-with-liveness)
-- [List All Persons](/resources/list-all-persons)
-- [Retrieve a Person](/resources/retrieve-a-person)
-- [Update a Person](/resources/persons/update-a-person)
-- [Delete a Person](/resources/persons/delete-a-person)
+- [Criar uma pessoa](/verifik-pt/resources/create-a-person)
+- [Criar uma pessoa com prova de vida](/verifik-pt/resources/create-a-person-with-liveness)
+- [Listar todas as pessoas](/verifik-pt/resources/list-all-persons)
+- [Obter uma pessoa](/verifik-pt/resources/retrieve-a-person)
+- [Atualizar uma pessoa](/verifik-pt/resources/persons/update-a-person)
+- [Excluir uma pessoa](/verifik-pt/resources/persons/delete-a-person)

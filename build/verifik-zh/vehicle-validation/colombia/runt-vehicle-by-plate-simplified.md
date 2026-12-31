@@ -140,4 +140,4 @@ RUNT 简化版车辆核查，侧重法律与物理层面的关键状态（相比
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- 查询参数：`documentType`、`documentNumber`、`plate`

@@ -138,10 +138,10 @@ Filtre o corpo diplomático acreditado na Colômbia.
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `fullName: "MARIA LOPEZ"` | 200 com isPEP true num acerto. |
-| Valor obrigatório ausente | Omit every search value | 409 se nenhum valor for enviado. |
+| Valor obrigatório ausente | Omita todos os valores de busca | 409 se nenhum valor for enviado. |
 | Valor desconhecido | `fullName: "CLEAN NAME"` | 200 com isPEP false. A ausência limpa não é 404. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -151,4 +151,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/pep/cuerpo-diplomatico
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`

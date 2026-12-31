@@ -87,4 +87,4 @@ Verifik 身份核验 API 可对接玻利维亚官方记录，核验公民身份�
 GET https://api.verifik.co/v2/bo/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- 查询参数：`documentType`、`documentNumber`、`dateOfBirth`

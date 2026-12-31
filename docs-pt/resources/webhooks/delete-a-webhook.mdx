@@ -1,21 +1,21 @@
 ---
 id: delete-a-webhook
-title: Delete a Webhook
-description: Permanently remove a specific webhook
+title: "Excluir um webhook"
+description: "Remova permanentemente um webhook específico"
 slug: /resources/delete-a-webhook
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Webhook
+# Excluir um webhook
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Delete a Webhook"
-	summary="To delete a specific webhook, make a DELETE request to the endpoint where {id} should be replaced with the unique identifier of the webhook you want to delete."
+	title="Excluir um webhook"
+	summary="Para excluir um webhook, faça uma requisição DELETE ao endpoint, substituindo {id} pelo identificador único do webhook que deseja excluir."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "Parâmetro de caminho com o id único."
 		}
 	]}
 	sampleParams={{"id":"66df1c0ad08b9d244bd1c806"}}
@@ -66,7 +66,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "Erro",
 			"body": {
 				"code": "NotFound",
 				"message": "Record not found."
@@ -84,6 +84,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 DELETE https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

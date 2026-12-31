@@ -93,4 +93,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/ar/dnrec/antecedentes
 ```
 
-- Query params: `requestCode`, `securityCode`
+- Parâmetros de consulta: `requestCode`, `securityCode`

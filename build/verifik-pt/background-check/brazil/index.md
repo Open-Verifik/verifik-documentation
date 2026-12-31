@@ -110,4 +110,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/br/background-check
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `dateOfBirth`

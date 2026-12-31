@@ -1,13 +1,13 @@
-# Retrieve an App Login
+# アプリログインの取得
 
-> Retrieve a single app login record by its ID with optional populated fields
+> ID を指定してアプリログインのレコードを 1 件取得します。任意でフィールドを展開できます
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/retrieve-an-app-login/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-logins/{id}`
 
-Retrieve a single app login record by its ID with optional populated fields
+ID を指定してアプリログインのレコードを 1 件取得します。任意でフィールドを展開できます
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a single app login record by its ID with optional populated fields
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique ID of the app login record you want to retrieve |
+| `id` | `string` | Yes | — | 取得するアプリログインレコードの一意の ID |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `array` | No | — | An array specifying which validation fields to populate (e.g., biometricValidation) |
+| `populates[]` | `array` | No | — | 展開する検証フィールドを指定する配列（例: biometricValidation） |
 
 ### Example Path Parameters
 
@@ -80,11 +80,11 @@ Retrieve a single app login record by its ID with optional populated fields
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/app-logins/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- パスパラメータ: `id`
+- クエリパラメータ: `populates[]`

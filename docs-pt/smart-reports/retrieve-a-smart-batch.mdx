@@ -41,7 +41,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "JWT com escopo de cliente (authUser.clientId)."
 		}
@@ -203,7 +203,7 @@ Se o lote não existir ou pertencer a outra conta de cliente, o endpoint retorna
 GET https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Query params: `select`, `columns`, `populates[]`
+- Parâmetros de caminho: `id`
+- Parâmetros de consulta: `select`, `columns`, `populates[]`
 
 </details>

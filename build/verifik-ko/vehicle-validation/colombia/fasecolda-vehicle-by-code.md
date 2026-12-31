@@ -144,4 +144,4 @@ Fasecolda codeFasecolda(카탈로그 코드)를 쿼리로 보내 차량 속성�
 GET https://api.verifik.co/v2/co/fasecolda/values-by-code
 ```
 
-- Query params: `codeFasecolda`
+- 쿼리 매개변수: `codeFasecolda`

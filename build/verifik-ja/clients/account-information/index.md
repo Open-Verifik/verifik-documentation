@@ -1,13 +1,13 @@
-# Account Information
+# アカウント情報
 
-> Retrieve client information including credits, subscription plan and settings
+> クレジット、サブスクリプションプラン、設定を含むクライアント情報を取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/clients/account-information/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/clients/me`
 
-With this service, you can obtain your client information along with more information about your credits, subscription plan and settings.
+このサービスでは、クライアント情報に加え、クレジット、サブスクリプションプラン、設定の詳細を取得できます。
 
 ### Headers
 
@@ -20,7 +20,7 @@ With this service, you can obtain your client information along with more inform
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `string` | No | — | With this option you can include populates to know more information linked to your client account. Values: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings Values: `clientSubscriptionPlan`. |
+| `populates[]` | `string` | No | — | このオプションで populates を含めると、クライアントアカウントに紐づく詳細情報を取得できます。値: clientSubscriptionPlan、clientSubscriptionPlan.subscriptionPlan、clientSettings Values: `clientSubscriptionPlan`. |
 
 ### Example Query
 
@@ -63,7 +63,7 @@ With this service, you can obtain your client information along with more inform
     "emailOTPCount": 0,
     "isBiometricVerified": false,
     "language": "es",
-    "otp": "<bcrypt_hashed_otp>",
+    "otp": "$2a$10$Q3wDasZgVWLuhEoYatVun.RBdItctOPNZ5lnXNWisZI0L.cFqM5b.",
     "phoneOTPCount": 0,
     "emailOTPSentAt": "2023-08-03T05:21:42.000Z",
     "status": "joined",
@@ -140,27 +140,27 @@ With this service, you can obtain your client information along with more inform
 }
 ```
 
-## Response Fields
+## レスポンスのフィールド
 
-| Field | Type | Description |
+| フィールド | 型 | 説明 |
 |-------|------|-------------|
-| `_id` | String | Client ID |
-| `email` | String | Client email address |
-| `phone` | String | Client phone number |
-| `name` | String | Client full name |
-| `credits` | Number | Available credits |
-| `totalRequestsCount` | Number | Total API requests made |
-| `isEmailVerified` | Boolean | Email verification status |
-| `isPhoneVerified` | Boolean | Phone verification status |
-| `isBiometricVerified` | Boolean | Biometric verification status |
-| `clientSubscriptionPlan` | Object | Subscription plan details |
+| `_id` | String | クライアント ID |
+| `email` | String | クライアントのメールアドレス |
+| `phone` | String | クライアントの電話番号 |
+| `name` | String | クライアントの氏名 |
+| `credits` | Number | 利用可能なクレジット |
+| `totalRequestsCount` | Number | API リクエストの合計数 |
+| `isEmailVerified` | Boolean | メールアドレスの認証状況 |
+| `isPhoneVerified` | Boolean | 電話番号の認証状況 |
+| `isBiometricVerified` | Boolean | 生体認証の状況 |
+| `clientSubscriptionPlan` | Object | サブスクリプションプランの詳細 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/clients/me
 ```
 
-- Query params: `populates[]`
+- クエリパラメータ: `populates[]`

@@ -88,4 +88,4 @@
 GET https://api.verifik.co/v2/usa/vehicle-by-vin
 ```
 
-- Query params: `vin`
+- クエリパラメータ: `vin`

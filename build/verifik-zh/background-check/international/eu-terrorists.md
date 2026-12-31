@@ -1,13 +1,13 @@
-# EU Terrorists Sanctions (CP931)
+# 欧盟恐怖分子制裁（CP931）
 
-> Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism.
+> 筛查依据欧盟关于打击恐怖主义的第 2001/931/CFSP 号共同立场被列名的个人和团体。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/eu-terrorists/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/eu-terrorists`
 
-Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism.
+筛查依据欧盟关于打击恐怖主义的第 2001/931/CFSP 号共同立场被列名的个人和团体。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen individuals and groups designated under the European Union Common Positio
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name of the individual or group to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | 要搜索的个人或团体全名。未提供证件参数时必填。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 证件号码。未提供 fullName 时必填。 |
+| `documentType` | `string` | No | `CC` | 证件类型（如 PAS、CC、DNI）。默认：CC。 |
 
 ### Example Query
 
@@ -92,35 +92,35 @@ Screen individuals and groups designated under the European Union Common Positio
 }
 ```
 
-Compliance with European Union restrictive measures on combating terrorism is legally binding on all EU individuals, legal entities incorporated under the law of an EU Member State, and any business conducted within the European Union.
+欧盟关于打击恐怖主义的限制性措施，对所有欧盟个人、依据欧盟成员国法律设立的法律实体以及在欧盟境内开展的任何业务均具有法律约束力。
 
-The **EU Common Position 2001/931/CFSP** and Council Regulation (EC) No 2580/2001 establish specific restrictive measures directed against persons, groups, and entities involved in terrorist acts, enforcing asset freezes and prohibitions on making funds available.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Sanctions & CTF Compliance:** Comply with European Union anti-terrorism financing regulations and asset freezing obligations.
-- **Cross-Border Payments Screening:** Screen beneficiaries and remitter names prior to executing SEPA and SWIFT wire transfers.
-- **Customer Onboarding:** Prevent onboarding of designated terrorist entities or affiliated individuals.
+**欧盟第 2001/931/CFSP 号共同立场**和第 (EC) No 2580/2001 号理事会条例针对参与恐怖行为的个人、团体和实体规定了具体的限制性措施，实施资产冻结并禁止向其提供资金。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **制裁与 CTF 合规：** 遵守欧盟反恐怖融资法规和资产冻结义务。
+- **跨境支付筛查：** 在执行 SEPA 和 SWIFT 电汇之前，筛查收款人和汇款人姓名。
+- **客户准入：** 防止被列名的恐怖主义实体或关联个人通过准入。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-terrorists` | Designation found (`foundInEUTerrorists: true`). |
-| Even Document `10000002` | `/v2/eu-terrorists` | Clean record (`foundInEUTerrorists: false`). |
+| 奇数证件号 `10000001` | `/v2/eu-terrorists` | 找到列名记录（`foundInEUTerrorists: true`）。 |
+| 偶数证件号 `10000002` | `/v2/eu-terrorists` | 无匹配记录（`foundInEUTerrorists: false`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/eu-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

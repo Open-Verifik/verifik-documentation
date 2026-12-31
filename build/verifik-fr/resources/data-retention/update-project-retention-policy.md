@@ -1,13 +1,13 @@
-# Update Project Retention Policy
+# Mettre à jour la politique de conservation du projet
 
-> Configure project-specific data retention and storage override settings
+> Configurer les paramètres de conservation et de stockage propres à un projet
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/data-retention/update-project-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/projects/{id}/data-retention`
 
-Configures a project-level data retention override. When saved, enrollments and validations conducted under this project will honor these settings instead of account defaults.
+Configure une règle de conservation des données au niveau du projet. Une fois enregistrée, les inscriptions et validations effectuées dans ce projet suivent ces paramètres au lieu de ceux du compte.
 
 ### Headers
 
@@ -20,16 +20,16 @@ Configures a project-level data retention override. When saved, enrollments and 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | Identifiant unique du projet |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | — | Override storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled for this project |
+| `mode` | `string` | No | — | Mode de stockage dérogatoire (store, ephemeral, none) |
+| `types` | `object` | No | — | Paramètres détaillés pour documentImages, faceImages, ocrExtraction et documentLiveness |
+| `webhookHoldHours` | `number` | No | — | Durée de conservation pour les webhooks (24 à 72 heures) |
+| `allowManualDelete` | `boolean` | No | — | Indique si les routes d'effacement manuel sont activées pour ce projet |
 
 ### Example Path Parameters
 
@@ -88,5 +88,5 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/projects/{id}/data-retention
 ```
 
-- Path params: `id`
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `mode`, `types`, `webhookHoldHours`, `allowManualDelete`

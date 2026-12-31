@@ -42,7 +42,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "JWT limité au client (authUser.clientId)."
 		}
@@ -386,7 +386,7 @@ Pour les petites exécutions (jusqu'à 5 lignes), l'exécution est synchrone par
 - **Webhooks** : Lorsque `webhookUrl` est fourni (ou configuré sur le préréglage/la `BatchConfiguration`), Verifik émet `smart_batch_report_generated` ou `smart_batch_report_generation_failed` pour la génération du rapport, et `smart_batch_report_sent` ou `smart_batch_report_delivery_failed` lors de l'envoi via `emailTo`. Votre `externalRefId` est repris à la fois dans le document du rapport et dans les événements webhook. Consultez [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks).
 - **Équivalent MCP** : Les agents IA connectés via MCP peuvent invoquer l'outil `smart_report_run` avec les mêmes paramètres headless. Consultez [MCP et Agents IA](/verifik-fr/smart-reports/mcp-and-ai-agents).
 
-### Notes
+### Remarques
 
 - `data.pdf` n'est inclus que lorsque `generatePdf` vaut `true` (ou que `emailTo` déclenche le rendu PDF) ; `data.pdf.buffer` n'est inclus que lorsque `includePdfBase64` vaut `true`.
 - `data.email` n'est inclus que lorsque `emailTo` est fourni ; si l'envoi échoue, `data.email.error` contient le motif de l'échec.

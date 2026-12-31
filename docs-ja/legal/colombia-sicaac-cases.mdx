@@ -1,9 +1,8 @@
 ---
 id: colombia-sicaac-cases
-title: Colombia — Pre-Litigation & Conciliation Cases
-description: Query pre-litigation conciliation records and personal insolvency filings in Colombia by document number.
-sidebar_label: Colombia — Pre-Litigation & Conciliation
-slug: /legal/colombia-sicaac-cases
+title: "コロンビア — 訴訟前案件と調停案件"
+sidebar_label: "🇨🇴 コロンビア — 訴訟前調停と倒産"
+description: "書類番号で、コロンビアの訴訟前調停の記録と個人倒産の申立てを照会します。"
 keywords:
   - v2/co/sicaac/cases
   - /v2/co/sicaac/cases
@@ -13,44 +12,45 @@ keywords:
   - /v2/co/sicaac/insolvency
   - pre-litigation conciliation colombia
   - insolvency persona natural colombia
+slug: /legal/colombia-sicaac-cases
 ---
 
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
-# Colombia — Pre-Litigation Conciliation & Personal Insolvency
+# コロンビア — 訴訟前調停と個人の支払不能
 
-Verifik provides direct access to the official Colombian statutory dispute resolution and personal insolvency registry. Under Colombian Law (Ley 640 and Ley 2220), extrajudicial conciliation is a mandatory legal prerequisite (*requisito de procedibilidad*) before filing civil, commercial, or labor lawsuits in court.
+Verifik は、コロンビアの法定紛争解決と個人倒産に関する公式登録簿への直接アクセスを提供します。コロンビア法（Ley 640 および Ley 2220）では、民事・商事・労働訴訟を裁判所に提起する前に、裁判外調停が法的な必須要件（*requisito de procedibilidad*）とされています。
 
-This API provides **early warning fraud prevention signals**, detecting commercial disputes and insolvency petitions **60 to 120 days before** they appear in court dockets (Rama Judicial) or credit bureaus.
+この API は**不正防止のための早期警告シグナル**を提供し、商事紛争や倒産の申立てを、裁判所の記録（Rama Judicial）や信用情報機関に現れる **60～120 日前**に検出します。
 
 ---
 
-## 1. Pre-Litigation Conciliation Cases
+## 1. 訴訟前調停案件
 
-### Endpoint
+### エンドポイント
 
 ```http
 GET https://api.verifik.co/v2/co/sicaac/cases
 ```
 
-*Alias route:* `GET https://api.verifik.co/v2/co/legal/prelitigation`
+*エイリアスルート:* `GET https://api.verifik.co/v2/co/legal/prelitigation`
 
-### Headers
+### ヘッダー
 
-| Name          | Value              |
+| 名前          | 値              |
 | ------------- | ------------------ |
 | Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| 認可 | `Bearer <token>`   |
 
-### Query Parameters
+### クエリパラメータ
 
-| Parameter | Type | Required | Description |
+| パラメータ | 型 | 必須 | 説明 |
 | :--- | :--- | :--- | :--- |
-| `documentType` | string | No | Document type: `CC` (default), `CE`, `TI`, `RC`, `PAS`, `NIT`, `NIE`, `PPT`. |
-| `documentNumber` | string | **Yes** | Document number (e.g. `75086330` or `900123456`). |
+| `documentType` | string | No | 書類の種類: `CC`（デフォルト）、`CE`、`TI`、`RC`、`PAS`、`NIT`、`NIE`、`PPT`。 |
+| `documentNumber` | string | **はい** | 書類番号（例: `75086330` または `900123456`）。 |
 
-### Response Example
+### レスポンスの例
 
 ```json
 {
@@ -84,19 +84,19 @@ GET https://api.verifik.co/v2/co/sicaac/cases
 
 ---
 
-## 2. Personal Insolvency Registry (*Persona Natural No Comerciante*)
+## 2. 個人の支払不能登録簿（*Persona Natural No Comerciante*）
 
-Verify if an individual has filed for insolvency restructuring or liquidation under Title IV of the Colombian General Code of Process (Ley 1564 / Ley 2220).
+個人が、コロンビア一般訴訟法典第 IV 編（Ley 1564 / Ley 2220）に基づく倒産の再建または清算を申し立てているかどうかを確認します。
 
-### Endpoint
+### エンドポイント
 
 ```http
 GET https://api.verifik.co/v2/co/sicaac/insolvency
 ```
 
-*Alias route:* `GET https://api.verifik.co/v2/co/legal/insolvency`
+*エイリアスルート:* `GET https://api.verifik.co/v2/co/legal/insolvency`
 
-### Response Example
+### レスポンスの例
 
 ```json
 {
@@ -129,13 +129,14 @@ GET https://api.verifik.co/v2/co/sicaac/insolvency
 
 ---
 
-## Sandbox Probes
+## サンドボックスでのテスト
 
-Test in sandbox mode using these deterministic mock profiles:
+サンドボックスモードでは、結果が固定された次のモックプロファイルでテストできます。
 
-| Document Number | Type | Expected Behavior |
+| 書類番号 | 型 | 期待される動作 |
 | :--- | :--- | :--- |
-| `75086330` | `CC` | Active dispute record as `CONVOCADO` (High Risk) / Active Insolvency (Critical). |
-| `10254228` | `CC` | Conciliation record as `CONVOCANTE` (Low Risk). |
-| `900123456` | `NIT` | Corporate commercial conciliation cases (Medium Risk). |
-| `12345678` | `CC` | Clean record (`hasRecords: false`, `totalCases: 0`). |
+| `75086330` | `CC` | `CONVOCADO` として係争中の記録（高リスク）/ 進行中の支払不能（重大）。 |
+| `10254228` | `CC` | `CONVOCANTE` としての調停記録（低リスク）。 |
+| `900123456` | `NIT` | 企業の商事調停案件（中リスク）。 |
+| `12345678` | `CC` | 該当記録なし（`hasRecords: false`、`totalCases: 0`）。 |
+

@@ -1,13 +1,13 @@
-# Get App Registration
+# Obter registro de aplicativo
 
-> Retrieve a specific app registration by ID
+> Obtenha um registro de aplicativo específico pelo ID
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/app-registrations/retrieve-an-app-registration/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-registrations/{id}`
 
-Retrieve detailed information about a specific app registration by its ID. You can populate related objects like validations, project, and project flow.
+Obtenha informações detalhadas de um registro de aplicativo específico pelo ID. Você pode popular objetos relacionados, como validações, projeto e fluxo de projeto.
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve detailed information about a specific app registration by its ID. You c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the app registration |
+| `id` | `string` | Yes | — | O identificador único do registro de aplicativo |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `array` | No | — | Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person, face, documentFace, compareFaceVerification, cryptoValidation, formSubmittion, signature, accessControlLog |
+| `populates[]` | `array` | No | — | Inclui objetos relacionados. Disponíveis: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person, face, documentFace, compareFaceVerification, cryptoValidation, formSubmittion, signature, accessControlLog |
 
 ### Example Path Parameters
 
@@ -114,23 +114,23 @@ Retrieve detailed information about a specific app registration by its ID. You c
 }
 ```
 
-### Reading face-comparison scores (SmartEnroll)
+### Como ler as pontuações de comparação facial (SmartEnroll)
 
-There is **no** public `GET /v2/face-verifications/:id` (or similar) to load a FaceVerification by id alone. After a hosted face compare, the score lives on the linked `FaceVerification` document referenced by `compareFaceVerification` on the app registration.
+**Não** existe um `GET /v2/face-verifications/:id` público (ou similar) para carregar uma FaceVerification apenas pelo id. Após uma comparação facial hospedada, a pontuação fica no documento `FaceVerification` vinculado, referenciado por `compareFaceVerification` no registro de aplicativo.
 
 ```
 GET https://api.verifik.co/v2/app-registrations/{id}?populates[]=compareFaceVerification
 ```
 
-The populated object includes fields such as `result.score`, `result.passed`, `result.compare_min_score`, and `comparedAt`. FaceVerification records use a TTL of about **90 days** in production (shorter in development); after expiry the populate may be empty even if the app registration remains.
+O objeto populado inclui campos como `result.score`, `result.passed`, `result.compare_min_score` e `comparedAt`. Os registros FaceVerification têm TTL de cerca de **90 dias** em produção (menor em desenvolvimento); após a expiração, o objeto pode vir vazio mesmo que o registro de aplicativo permaneça.
 
-### Notes
+### Notas
 
-- **Populates**: Use `populates[]` query parameter to include related objects in the response. This reduces the need for additional API calls.
-- **No continuation URL**: This response does not include a hosted resume `link`. Use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) when the user needs to continue SmartEnroll.
-- **Token Access**: When using an app registration token, you can access your own registration by using the `/me` endpoint or by omitting the ID.
-- **Status Values**: Status can be `STARTED`, `ONGOING`, `COMPLETED`, `COMPLETED_WITHOUT_KYC`, `FAILED`, `NEEDS_MANUAL_VERIFICATION`, or `EXPIRED`.
-- **Related Objects**: Populated objects include full details instead of just identifier references.
+- **Populates**: use o parâmetro de consulta `populates[]` para incluir objetos relacionados na resposta. Isso reduz a necessidade de chamadas adicionais à API.
+- **Sem URL de continuação**: esta resposta não inclui um `link` hospedado de retomada. Use [Reenviar um link de registro de aplicativo](/verifik-pt/resources/app-registrations/resend-an-app-registration-link) quando o usuário precisar continuar o SmartEnroll.
+- **Acesso por token**: ao usar um token de registro de aplicativo, você pode acessar seu próprio registro pelo endpoint `/me` ou omitindo o ID.
+- **Valores de status**: o status pode ser `STARTED`, `ONGOING`, `COMPLETED`, `COMPLETED_WITHOUT_KYC`, `FAILED`, `NEEDS_MANUAL_VERIFICATION` ou `EXPIRED`.
+- **Objetos relacionados**: os objetos populados trazem todos os detalhes, e não apenas referências de identificador.
 
 Referência Markdown em texto simples
 
@@ -140,5 +140,5 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/app-registrations/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- Parâmetros de caminho: `id`
+- Parâmetros de consulta: `populates[]`

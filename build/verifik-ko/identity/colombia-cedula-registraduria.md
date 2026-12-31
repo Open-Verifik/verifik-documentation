@@ -120,4 +120,4 @@ POST도 동일합니다. GET은 아래 query parameters를 사용합니다.
 GET https://api.verifik.co/v2/co/cedula/registraduria
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

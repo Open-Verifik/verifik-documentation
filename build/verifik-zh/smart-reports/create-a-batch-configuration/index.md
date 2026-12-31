@@ -39,7 +39,7 @@
 ```json
 {
   "name": "Colombia KYC Workflow",
-  "description": "Validate citizen ID and run background checks",
+  "description": "验证公民身份号码并进行背景调查",
   "country": "CO",
   "inputFormat": "csv",
   "outputFormat": "csv",
@@ -189,4 +189,4 @@
 POST https://api.verifik.co/v2/batch-configurations
 ```
 
-- Body params: `name`, `country`, `steps`, `description`, `executor`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`
+- 请求体参数：`name`、`country`、`steps`、`description`、`executor`、`inputFormat`、`outputFormat`、`mergeStrategy`、`notification`、`scheduleExpression`、`preferredReportTemplate`、`visitaFlow`、`isActive`

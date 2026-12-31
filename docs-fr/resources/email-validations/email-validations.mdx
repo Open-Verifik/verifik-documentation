@@ -1,70 +1,71 @@
 ---
 id: email-validations
-title: Email Validations
+title: "Validations par e-mail"
+sidebar_label: "Validations d'e-mail"
+description: "Système de vérification central qui traite et valide les adresses e-mail des utilisateurs"
 slug: /resources/email-validations
-description: Core verification system that processes and validates user email addresses
 ---
 
-### Overview
+### Présentation
 
-Email Validations are the core verification system within Verifik that processes and validates user email addresses during the authentication and registration process. Think of them as the security checkpoint that ensures users are who they claim to be by verifying their email ownership through secure verification codes.
+Les validations d'e-mail constituent le système de vérification central de Verifik : elles traitent et valident les adresses e-mail des utilisateurs lors de l'authentification et de l'inscription. Voyez-les comme le point de contrôle qui garantit que les utilisateurs sont bien ceux qu'ils prétendent être, en vérifiant au moyen de codes sécurisés qu'ils sont titulaires de leur adresse e-mail.
 
-### How Email Validations Work
+### Fonctionnement des validations par e-mail
 
-Every Email Validation represents a single email verification session that processes user-submitted email addresses. When someone enters their email during signup, login, or account verification, Verifik creates an Email Validation to send a secure verification code and confirm the user's email ownership.
+Chaque validation d'e-mail représente une session unique de vérification qui traite l'adresse e-mail soumise par l'utilisateur. Lorsqu'une personne saisit son e-mail à l'inscription, à la connexion ou lors de la vérification de son compte, Verifik crée une validation d'e-mail pour envoyer un code sécurisé et confirmer que l'adresse lui appartient.
 
-Currently, Email Validations support these types:
+Les validations par e-mail prennent actuellement en charge les types suivants :
 
-* **validation** - Standard email verification process
-* **login** - Email verification for user authentication
-* **onboarding** - Email verification for new user registration
-* **oneTimeLink** - Single-use access link verification
+* **validation** - Processus standard de vérification d'e-mail
+* **login** - Vérification d'e-mail pour l'authentification des utilisateurs
+* **onboarding** - Vérification d'e-mail pour l'inscription de nouveaux utilisateurs
+* **oneTimeLink** - Vérification par lien d'accès à usage unique
 
-### What Email Validations Track
+### Ce que suivent les validations par e-mail
 
-Email Validations are comprehensive verification systems that process every aspect of email verification:
+Les validations d'e-mail sont des systèmes complets qui traitent tous les aspects de la vérification d'e-mail :
 
-#### Email Information
-* Email address and ownership verification
-* User name and contact details
-* Project and client association
-* Verification method and security settings
+#### Informations sur l'e-mail
+* Adresse e-mail et vérification de sa titularité
+* Nom et coordonnées de l'utilisateur
+* Association au projet et au client
+* Méthode de vérification et paramètres de sécurité
 
-#### Verification Process
-* One-time password (OTP) generation and delivery
-* Email sending status and delivery confirmation
-* Code validation and verification attempts
-* Expiration and security management
+#### Processus de vérification
+* Génération et envoi de mots de passe à usage unique (OTP)
+* Statut d'envoi de l'e-mail et confirmation de remise
+* Validation du code et tentatives de vérification
+* Gestion de l'expiration et de la sécurité
 
-#### Security Features
-* Rate limiting and abuse prevention
-* Secure code generation and validation
-* Delivery tracking and confirmation
-* Fraud detection and prevention
+#### Fonctions de sécurité
+* Limitation de débit et prévention des abus
+* Génération et validation sécurisées des codes
+* Suivi et confirmation de la remise
+* Détection et prévention de la fraude
 
-### API Endpoints
+### Endpoints de l'API
 
-#### Create an Email Validation
+#### Créer une validation d'e-mail
 ```http
 POST https://api.verifik.co/v2/email-validations
 ```
 
-#### List All Email Validations
+#### Lister toutes les validations d'e-mail
 ```http
 GET https://api.verifik.co/v2/email-validations
 ```
 
-#### Retrieve an Email Validation
+#### Récupérer une validation d'e-mail
 ```http
 GET https://api.verifik.co/v2/email-validations/{validationId}
 ```
 
-#### Validate an Email Validation
+#### Confirmer une validation d'e-mail
 ```http
 POST https://api.verifik.co/v2/email-validations/{validationId}/validate
 ```
 
-### Email Validation Object Structure
+### Structure de l'objet de validation par e-mail
 
 ```json
 {
@@ -82,9 +83,9 @@ POST https://api.verifik.co/v2/email-validations/{validationId}/validate
 }
 ```
 
-### Use Cases
+### Cas d'usage
 
-- **User Authentication**: Verify email ownership for secure login
-- **Account Registration**: Confirm email addresses during signup
-- **Password Reset**: Verify email ownership for password recovery
-- **Security**: Enhance account security through email verification
+- **Authentification des utilisateurs** : vérifiez la titularité de l'e-mail pour une connexion sécurisée
+- **Inscription de compte** : confirmez les adresses e-mail lors de l'inscription
+- **Réinitialisation du mot de passe** : vérifiez la titularité de l'e-mail pour récupérer le mot de passe
+- **Sécurité** : renforcez la sécurité des comptes grâce à la vérification d'e-mail

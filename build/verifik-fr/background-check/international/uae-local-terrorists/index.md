@@ -105,7 +105,7 @@ Envoyez `fullName`, `documentNumber`, ou les deux. Au moins l'un des deux est ob
 - **Contrôles CFT :** Utilisez le résultat dans le filtrage des paiements et les revues de financement du terrorisme.
 - **Escalade :** Transmettez une correspondance à la conformité avant de poursuivre.
 
-### Notes
+### Remarques
 
 - Envoyez `fullName` ou `documentNumber`. Au moins l'un des deux est obligatoire. S'ils manquent tous les deux, l'API renvoie HTTP 409 avec le code `MissingParameter` et le message `Either fullName or documentNumber must be provided`.
 - `foundInUaeLocalTerrorists` vaut `true` lorsque la requête correspond à un enregistrement de cette liste et `false` dans le cas contraire. `details` est un objet vide s'il n'y a pas de correspondance.
@@ -122,4 +122,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/uae-local-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`
+- Paramètres de requête : `fullName`, `documentNumber`

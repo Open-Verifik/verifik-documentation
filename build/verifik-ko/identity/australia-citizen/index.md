@@ -144,4 +144,4 @@ bearer 토큰이 없거나 거부되면 401.
 GET https://api.verifik.co/v2/au/citizen
 ```
 
-- Query params: `documentNumber`, `documentType`
+- 쿼리 매개변수: `documentNumber`, `documentType`

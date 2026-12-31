@@ -159,5 +159,5 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `status`, `executor`, `rows`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `name`, `status`, `executor`, `rows`

@@ -1,13 +1,13 @@
-# Create an App Registration Biometric Validation
+# 앱 등록 생체 인증 생성
 
-> Create a biometric validation for an app registration using facial recognition and liveness detection
+> 얼굴 인식과 라이브니스 감지를 사용하여 앱 등록용 생체 인증을 생성합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/app-registrations/create-an-app-registration-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/app-registration`
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the onboarding process. This process ensures the authenticity of users by verifying their unique biometric characteristics through advanced security technology. T…
+생체 인증은 온보딩 과정에서 얼굴 인식과 라이브니스 감지로 사용자의 신원을 처리하고 검증하는 Verifik 시스템 내 인스턴스입니다. 이 절차는 고급 보안 기술로 사용자의 고유한 생체 특성을 확인하여 사용자의 진위를 보장합니다…
 
 ### Headers
 
@@ -20,9 +20,9 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 encoded facial image that will be used for biometric validation and liveness detection. The image should be in data URI format (e.g., data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...) |
-| `os` | `string` | Yes | — | Operating system of the device. Valid values: DESKTOP, IOS, ANDROID |
-| `force` | `boolean` | No | `s` | Optional flag to force creation even if a person already exists. Defaults to false. When set to true, this will override existing person records if needed |
+| `image` | `string` | Yes | — | 생체 인증과 라이브니스 감지에 사용할 Base64 인코딩 얼굴 이미지. 이미지는 데이터 URI 형식이어야 합니다(예: data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...) |
+| `os` | `string` | Yes | — | 기기의 운영 체제. 유효한 값: DESKTOP, IOS, ANDROID |
+| `force` | `boolean` | No | `s` | 개인이 이미 존재하더라도 강제로 생성하는 선택적 플래그. 기본값은 false입니다. true로 설정하면 필요한 경우 기존 개인 레코드를 덮어씁니다 |
 
 ### Example Request Body
 
@@ -109,25 +109,25 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 ```
 
 > **WARNING**
-The JWT Token you should use when creating `App Registration Biometric Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Biometric Validations`를 생성할 때 사용할 JWT 토큰은 `App Registration` 생성 시 제공됩니다. 이 요청을 인증하려면 [앱 등록](/verifik-ko/resources/app-registrations/create-an-app-registration)을 생성할 때 반환된 토큰을 사용해야 합니다.
 
-### Notes
+### 참고
 
-- **App Registration Required**: This endpoint requires an active app registration session with status "STARTED" or "ONGOING".
-- **Liveness Detection**: Advanced anti-spoofing technology ensures the person being verified is physically present.
-- **Collection Integration**: The project must have an assigned collection for biometric data storage.
-- **Person Creation**: A person record is automatically created and linked to the app registration.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **Image Processing**: Facial images are processed for both biometric matching and liveness detection.
-- **Force Flag**: Use the force flag to override existing person records if needed.
-- **Liveness Configuration**: The system uses default liveness settings from the project flow (minimum score: 0.6, search mode: ACCURATE, search minimum score: 0.9). These can be customized in your project flow configuration.
+- **앱 등록 필수**: 이 엔드포인트에는 상태가 "STARTED" 또는 "ONGOING"인 활성 앱 등록 세션이 필요합니다.
+- **라이브니스 감지**: 고급 스푸핑 방지 기술로 확인 대상자가 실제로 현장에 있음을 보장합니다.
+- **컬렉션 연동**: 생체 데이터 저장을 위해 프로젝트에 컬렉션이 할당되어 있어야 합니다.
+- **개인 생성**: 개인 레코드가 자동으로 생성되어 앱 등록에 연결됩니다.
+- **크레딧 차감**: 이 엔드포인트는 SmartEnroll 요금제에서 크레딧을 자동으로 차감합니다.
+- **이미지 처리**: 얼굴 이미지는 생체 매칭과 라이브니스 감지 모두에 사용되도록 처리됩니다.
+- **force 플래그**: 필요한 경우 force 플래그를 사용하여 기존 개인 레코드를 덮어쓰세요.
+- **라이브니스 설정**: 시스템은 프로젝트 플로우의 기본 라이브니스 설정을 사용합니다(최소 점수: 0.6, 검색 모드: ACCURATE, 검색 최소 점수: 0.9). 프로젝트 플로우 구성에서 변경할 수 있습니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/biometric-validations/app-registration
 ```
 
-- Body params: `image`, `os`, `force`
+- 본문 매개변수: `image`, `os`, `force`

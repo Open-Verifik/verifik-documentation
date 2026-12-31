@@ -1,86 +1,87 @@
 ---
 id: the-app-login-object
-title: The App Login Object
-description: The App Login object represents user authentication sessions
+title: "O objeto App Login"
+sidebar_label: "O objeto Login de aplicativo"
+description: "O objeto App Login representa sessões de autenticação de usuários"
 slug: /resources/the-app-login-object
 ---
 
-### Overview
+### Visão geral
 
-The App Login object represents user authentication sessions in Verifik. It tracks login attempts and links them to specific validation methods (email, phone, or biometric).
+O objeto App Login representa sessões de autenticação de usuários na Verifik. Ele acompanha as tentativas de login e as vincula a métodos de validação específicos (e-mail, telefone ou biometria).
 
-### Attributes
+### Atributos
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**Tipo:** string (id de referência)  
+**Obrigatório:** Sim
 
-Client ID associated with this login request.
+ID do cliente associado a esta solicitação de login.
 
 #### `name`
-**Type:** String  
-**Required:** No
+**Tipo:** String  
+**Obrigatório:** Não
 
-Optional name for the login session.
+Nome opcional da sessão de login.
 
 #### `status`
-**Type:** String  
-**Required:** No
+**Tipo:** String  
+**Obrigatório:** Não
 
-Status of the login request (e.g., pending, completed, failed).
+Status da solicitação de login (por exemplo, pending, completed, failed).
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** Yes
+**Tipo:** string (id de referência)  
+**Obrigatório:** Sim
 
-Project ID linked to this login request.
+ID do projeto vinculado a esta solicitação de login.
 
 #### `projectFlow`
-**Type:** string (reference id)  
-**Required:** Yes
+**Tipo:** string (id de referência)  
+**Obrigatório:** Sim
 
-ProjectFlow ID that defines the flow configuration for this login.
+ID do ProjectFlow que define a configuração do fluxo deste login.
 
 #### `type`
-**Type:** String  
-**Required:** Yes
+**Tipo:** String  
+**Obrigatório:** Sim
 
-Type of login being attempted. Must be one of:
+Tipo de login em andamento. Deve ser um dos seguintes:
 * `email`
 * `phone`
 * `faceLiveness`
 
 #### `emailValidation`
-**Type:** string (reference id)  
-**Required:** No
+**Tipo:** string (id de referência)  
+**Obrigatório:** Não
 
-Reference to the EmailValidation object if an email-based login is used.
+Referência ao objeto EmailValidation quando o login é feito por e-mail.
 
 #### `phoneValidation`
-**Type:** string (reference id)  
-**Required:** No
+**Tipo:** string (id de referência)  
+**Obrigatório:** Não
 
-Reference to the PhoneValidation object if a phone-based login is used.
+Referência ao objeto PhoneValidation quando o login é feito por telefone.
 
 #### `biometricValidation`
-**Type:** string (reference id)  
-**Required:** No
+**Tipo:** string (id de referência)  
+**Obrigatório:** Não
 
-Reference to the BiometricValidation object if a biometric login is used.
+Referência ao objeto BiometricValidation quando o login é biométrico.
 
 #### `face`
-**Type:** string (reference id)  
-**Required:** No
+**Tipo:** string (id de referência)  
+**Obrigatório:** Não
 
-Reference to the IdentityImage object, used for facial recognition or liveness checks.
+Referência ao objeto IdentityImage, usado para reconhecimento facial ou verificações de prova de vida.
 
 #### `accessControlLog`
-**Type:** string (reference id)  
-**Required:** No
+**Tipo:** string (id de referência)  
+**Obrigatório:** Não
 
-Reference to the AccessControlLog object, used to log access control actions related to this login.
+Referência ao objeto AccessControlLog, usado para registrar ações de controle de acesso relacionadas a este login.
 
-### Example Object
+### Objeto de exemplo
 
 ```json
 {

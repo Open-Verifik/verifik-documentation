@@ -163,4 +163,4 @@
 GET https://api.verifik.co/v2/smart-reports
 ```
 
-- Query params: `smartBatch`, `template`, `status`, `externalRefId`, `createdByChannel`, `page`, `limit`, `sort`
+- 查询参数：`smartBatch`、`template`、`status`、`externalRefId`、`createdByChannel`、`page`、`limit`、`sort`

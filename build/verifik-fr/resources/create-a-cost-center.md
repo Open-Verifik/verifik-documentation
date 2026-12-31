@@ -61,4 +61,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/cost-centers
 ```
 
-- Body params: `name`, `code`, `country`
+- Paramètres du corps : `name`, `code`, `country`

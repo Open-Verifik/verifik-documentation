@@ -1,13 +1,13 @@
-# Retrieve a Webhook
+# 获取 Webhook
 
-> Retrieve a specific webhook using its unique identifier
+> 使用唯一标识符获取特定 Webhook
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-a-webhook/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/webhooks/{id}`
 
-We will query by ID any webhook that is stored in our Database.
+按 ID 查询存储在我们数据库中的任意 Webhook。
 
 ### Headers
 
@@ -20,7 +20,7 @@ We will query by ID any webhook that is stored in our Database.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 唯一 ID 路径参数。 |
 
 ### Example Path Parameters
 
@@ -41,7 +41,7 @@ We will query by ID any webhook that is stored in our Database.
     "client": "613375a1eab2fe08527f81e2",
     "projectFlow": [],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "KYC Onboarding Events",
     "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
@@ -55,7 +55,7 @@ We will query by ID any webhook that is stored in our Database.
 }
 ```
 
-#### Error
+#### 错误
 
 ```json
 {
@@ -66,10 +66,10 @@ We will query by ID any webhook that is stored in our Database.
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

@@ -92,4 +92,4 @@
 GET https://api.verifik.co/v2/co/runt/vehicle-by-vin
 ```
 
-- Query params: `vin`
+- 查询参数：`vin`

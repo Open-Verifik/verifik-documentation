@@ -1,13 +1,13 @@
-# Retrieve a Support Ticket
+# 获取支持工单
 
-> Retrieve a specific support ticket using its unique identifier
+> 使用唯一标识符获取特定支持工单
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-a-support-ticket/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets/{id}`
 
-This endpoint allows you to retrieve a specific support ticket by its unique identifier, including all its threads and attachments.
+此接口可通过唯一标识符获取特定支持工单，包括其所有会话和附件。
 
 ### Headers
 
@@ -20,7 +20,7 @@ This endpoint allows you to retrieve a specific support ticket by its unique ide
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 唯一 ID 路径参数。 |
 
 ### Example Path Parameters
 
@@ -83,10 +83,10 @@ This endpoint allows you to retrieve a specific support ticket by its unique ide
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/support-tickets/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

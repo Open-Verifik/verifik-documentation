@@ -92,7 +92,7 @@ Verifik는 **Donde Me Toca Votar** 국가 선거 조회 등록부에서 **DNIHN*
 - **선택 필드** — 소스에 포함된 경우 `latitude`, `longitude`
 - Verifik **서명** 응답
 
-### Notes
+### 참고 사항
 
 - **`documentType`**는 **`DNIHN`**이어야 하며, **`documentNumber`**는 정확히 **13**자리 숫자여야 합니다.
 - **프로덕션 예시 ID:** `0501199705651`, `0828200300064`, `0801198000420`, `0801198000427`, `0801198000428`, `0801197302222`, `0801198000421`.
@@ -109,4 +109,4 @@ Verifik는 **Donde Me Toca Votar** 국가 선거 조회 등록부에서 **DNIHN*
 GET https://api.verifik.co/v2/hn/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

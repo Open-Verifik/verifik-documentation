@@ -1,94 +1,59 @@
 ---
 id: update-a-document-validation
-title: Update a Document Validation
-description: Update an existing document validation record
-slug: /resources/update-a-document-validation
+title: "Mettre à jour une validation de document"
+sidebar_label: "Mettre à jour une validation de document"
+description: "Mettez à jour une validation de document existante via PUT /v2/document-validations/{id}."
 hide_table_of_contents: true
+keywords:
+  - PUT /v2/document-validations/{id}
+  - update document validation
+slug: /resources/update-a-document-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Document Validation
+# Mettre à jour une validation de document
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}"
-	title="Update a Document Validation"
-	summary="Method for updating an existing Document Validation. To make the service work, the _id parameter is required, which is generated when a Document Validation is created correctly."
+	title="Mettre à jour une validation de document"
+	summary="Mettez à jour une validation de document existante à partir de son _id. Remarque : les mises à jour génériques renvoient actuellement method_not_set ; utilisez les endpoints d'action dédiés, comme PUT /v2/document-validations/{id}/validate (validation de nom), pour les changements d'état pris en charge."
+	badges={[
+		{ label: "Voir PUT .../validate pour la validation de nom", tone: "warning" },
+		{ label: "Limité au locataire", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": "Request payload format."
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": "Your Verifik JWT Bearer token."
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
 	]}
 	pathParams={[
-		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "Unique id path parameter."
-		}
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "ObjectId unique de la validation de document." },
 	]}
 	bodyParams={[
-		{
-			"name": "status",
-			"type": "string",
-			"required": false,
-			"description": "Update the validation status"
-		},
-		{
-			"name": "documentData",
-			"type": "object",
-			"required": false,
-			"description": "Update document data fields"
-		}
+		{ name: "status", type: "string", required: false, description: "Statut de validation cible." },
+		{ name: "documentData", type: "object", required: false, description: "Charge utile des données du document." },
+		{ name: "riskScore", type: "number", required: false, description: "Score d'évaluation du risque." },
 	]}
-	sampleParams={{"id":"id_123456"}}
+	sampleParams={{ id: "document_validation_123456789" }}
+	sampleBody={{ status: "ACTIVE" }}
 	responses={[
 		{
-			"status": 400,
-			"id": "400-0",
-			"label": "Error",
-			"body": {
-				"error": "Method not allowed",
-				"message": "method_not_set"
-			}
-		}
+			status: 405,
+			id: "405-not-set",
+			label: "405 Not Implemented",
+			description: "La mise à jour générique d'une validation de document renvoie method_not_set.",
+			body: { error: "Method not allowed", message: "method_not_set" },
+		},
 	]}
 />
 
-:::warning
-The Document Validation update functionality is currently not implemented in the system. This endpoint will return a "method_not_set" error if called.
+:::warning Comportement actuel de la mise à jour
+Les mises à jour génériques sur `PUT /v2/document-validations/{id}` renvoient actuellement `method_not_set`. Utilisez plutôt les endpoints d'action dédiés :
+- [Créer une validation de nom](/verifik-fr/resources/create-a-name-validation) (`PUT /v2/document-validations/{id}/validate`)
+- [Créer une validation de document](/verifik-fr/resources/create-a-document-validation) (`POST /v2/document-validations`)
 :::
-
-### Important Notes
-
-* **Update Not Available**: The Document Validation update functionality is currently not implemented in the system.
-* **Alternative Methods**: To modify document validation data, you may need to:
-  * Create a new Document Validation record
-  * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
-  * Contact support for manual updates if required
-
-### Important Notes
-
-* **Update Not Available**: The Document Validation update functionality is currently not implemented in the system.
-* **Alternative Methods**: To modify document validation data, you may need to:
-  * Create a new Document Validation record
-  * Use the name validation endpoint (`PUT /document-validations/{id}/validate`) for specific validation updates
-  * Contact support for manual updates if required
-- **Alternative Methods**: Suggestions for update alternatives
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Error Handling**: Appropriate error response for unimplemented method
-- **Complete Documentation**: Detailed information about limitations and alternatives
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -99,7 +64,7 @@ The Document Validation update functionality is currently not implemented in the
 PUT https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Path params: `id`
-- Body params: `status`, `documentData`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Paramètres de chemin : `id` (requis). Remarque : renvoie `method_not_set` ; utilisez `PUT /v2/document-validations/{id}/validate` pour la validation de nom.
 
 </details>

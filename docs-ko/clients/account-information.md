@@ -1,7 +1,8 @@
 ---
 id: account-information
-title: Account Information
-description: 'Retrieve client information including credits, subscription plan and settings'
+title: "계정 정보"
+sidebar_label: "계정 정보"
+description: "크레딧, 구독 요금제, 설정을 포함한 고객 정보를 조회합니다"
 hide_table_of_contents: true
 keywords:
   - v2/clients/me
@@ -16,18 +17,19 @@ keywords:
   - GET /v2/clients/me
   - clients/me
   - /clients/me
+slug: /clients/account-information
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Account Information
+# 계정 정보
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/clients/me"
-	title="Account Information"
-	summary="With this service, you can obtain your client information along with more information about your credits, subscription plan and settings."
+	title="계정 정보"
+	summary="이 서비스를 통해 고객 정보와 함께 크레딧, 구독 요금제, 설정에 대한 자세한 정보를 얻을 수 있습니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -47,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "string",
 			"required": false,
-			"description": "With this option you can include populates to know more information linked to your client account. Values: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings",
+			"description": "이 옵션으로 populates를 포함하면 고객 계정과 연결된 추가 정보를 확인할 수 있습니다. 값: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings",
 			"enum": [
 				"clientSubscriptionPlan"
 			]
@@ -85,7 +87,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					"emailOTPCount": 0,
 					"isBiometricVerified": false,
 					"language": "es",
-					"otp": "<bcrypt_hashed_otp>",
+					"otp": "$2a$10$Q3wDasZgVWLuhEoYatVun.RBdItctOPNZ5lnXNWisZI0L.cFqM5b.",
 					"phoneOTPCount": 0,
 					"emailOTPSentAt": "2023-08-03T05:21:42.000Z",
 					"status": "joined",
@@ -164,30 +166,30 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Response Fields
+## 응답 필드
 
-| Field | Type | Description |
+| 필드 | 유형 | 설명 |
 |-------|------|-------------|
-| `_id` | String | Client ID |
-| `email` | String | Client email address |
-| `phone` | String | Client phone number |
-| `name` | String | Client full name |
-| `credits` | Number | Available credits |
-| `totalRequestsCount` | Number | Total API requests made |
-| `isEmailVerified` | Boolean | Email verification status |
-| `isPhoneVerified` | Boolean | Phone verification status |
-| `isBiometricVerified` | Boolean | Biometric verification status |
-| `clientSubscriptionPlan` | Object | Subscription plan details |
+| `_id` | String | 클라이언트 ID |
+| `email` | String | 클라이언트 이메일 주소 |
+| `phone` | String | 고객 전화번호 |
+| `name` | String | 고객 전체 이름 |
+| `credits` | Number | 사용 가능한 크레딧 |
+| `totalRequestsCount` | Number | 총 API 요청 수 |
+| `isEmailVerified` | Boolean | 이메일 인증 상태 |
+| `isPhoneVerified` | Boolean | 전화번호 인증 상태 |
+| `isBiometricVerified` | Boolean | 생체 인증 상태 |
+| `clientSubscriptionPlan` | Object | 구독 요금제 세부 정보 |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/clients/me
 ```
 
-- Query params: `populates[]`
+- 쿼리 매개변수: `populates[]`
 
 </details>

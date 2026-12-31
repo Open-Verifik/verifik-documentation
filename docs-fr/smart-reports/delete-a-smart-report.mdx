@@ -43,7 +43,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "JWT limité au client (authUser.clientId)."
 		}
@@ -129,7 +129,7 @@ Supprimez un enregistrement `SmartReport` appartenant au client authentifié. En
 
 Si l'ID du rapport est manquant ou appartient à un autre client, le point de terminaison renvoie `404 Not Found` (`{ "message": "not_found", "code": "NotFound" }`). La suppression d'un rapport retire le document `SmartReport` sans supprimer les données de vérification sous-jacentes du `SmartBatch`.
 
-### Notes
+### Remarques
 
 - Les appels suivants à `GET /v2/smart-reports/{id}` renvoient `{ "data": null }`, tandis que `PUT`, `DELETE`, `/generate`, `/download`, `/html` et `/send-email` renvoient `404` (`not_found`).
 - La suppression d'un `SmartReport` n'émet aucun webhook de livraison ou de génération ; consultez [Webhooks SmartReports](/verifik-fr/resources/smart-reports-webhooks) et [MCP et Agents IA](/verifik-fr/smart-reports/mcp-and-ai-agents) pour les détails d'automatisation du cycle de vie.
@@ -152,6 +152,6 @@ Si l'ID du rapport est manquant ou appartient à un autre client, le point de te
 DELETE https://api.verifik.co/v2/smart-reports/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

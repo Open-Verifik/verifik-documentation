@@ -1,38 +1,38 @@
-# Persons
+# 人员
 
-> Manage person records and biometric data in your verification system
+> 在您的验证系统中管理人员记录和生物识别数据
 
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/persons/
-### Overview
+### 概述
 
-The **face recognition** Persons API lets you create, list, retrieve, update, and delete person records used for enrollment, search, and verification. Each record typically includes a **name**, **images** (base64), optional demographics, **collections**, and server-side fields such as **`faceEncodings`**.
+**人脸识别** Persons API 可让您创建、列出、获取、更新和删除用于注册、搜索和验证的人员记录。每条记录通常包括 **name**、**images**（base64）、可选的人口统计信息、**collections**，以及 **`faceEncodings`** 等服务器端字段。
 
-For the full field reference, see [The Person Object](/resources/the-person-object).
+完整的字段参考请参阅 [Person 对象](/verifik-zh/resources/the-person-object)。
 
-### API endpoints
+### API 接口
 
-Base path: `https://api.verifik.co/v2/face-recognition/persons`
+基础路径：`https://api.verifik.co/v2/face-recognition/persons`
 
-| Action | Method & path | Documentation |
+| 操作 | 方法与路径 | 文档 |
 | --- | --- | --- |
-| Create | `POST /v2/face-recognition/persons` | [Create a Person](/resources/create-a-person) |
-| Create with liveness | `POST /v2/face-recognition/persons/search-live-face` | [Create a Person with Liveness](/resources/create-a-person-with-liveness) |
-| Lookup by name | `GET /v2/face-recognition/persons/lookup` | [Lookup a Person by Name](/resources/lookup-a-person) |
-| List | `GET /v2/face-recognition/persons` | [List All Persons](/resources/list-all-persons) |
-| Retrieve | `GET /v2/face-recognition/persons/{id}` | [Retrieve a Person](/resources/retrieve-a-person) |
-| Update | `PUT /v2/face-recognition/persons/{id}` | [Update a Person](/resources/persons/update-a-person) |
-| Delete | `DELETE /v2/face-recognition/persons/{id}` | [Delete a Person](/resources/persons/delete-a-person) |
+| 创建 | `POST /v2/face-recognition/persons` | [创建人员](/verifik-zh/resources/create-a-person) |
+| 通过活体检测创建 | `POST /v2/face-recognition/persons/search-live-face` | [通过活体检测创建人员](/verifik-zh/resources/create-a-person-with-liveness) |
+| 按姓名查找 | `GET /v2/face-recognition/persons/lookup` | [按姓名查询个人](/verifik-zh/resources/lookup-a-person) |
+| 列出 | `GET /v2/face-recognition/persons` | [列出所有人员](/verifik-zh/resources/list-all-persons) |
+| 获取 | `GET /v2/face-recognition/persons/{id}` | [获取人员](/verifik-zh/resources/retrieve-a-person) |
+| 更新 | `PUT /v2/face-recognition/persons/{id}` | [更新人员](/verifik-zh/resources/persons/update-a-person) |
+| 删除 | `DELETE /v2/face-recognition/persons/{id}` | [删除人员](/verifik-zh/resources/persons/delete-a-person) |
 
-### Person status (`status` field)
+### 人员状态（`status` 字段）
 
-Common values on list/filter:
+列表/筛选中的常用值：
 
-- **`active`** — enrolled and usable for matching flows
-- **`inactive`** — not used for new operations
-- **`pending`** — record not fully processed or approved
+- **`active`** — 已注册，可用于匹配流程
+- **`inactive`** — 不用于新操作
+- **`pending`** — 记录尚未完全处理或批准
 
-### Use cases
+### 使用场景
 
-- **Onboarding** — enroll users from ID capture or live capture flows
-- **Deduplication** — liveness + search flows before creating a duplicate
-- **Access and fraud** — maintain a gallery per collection or project
+- **Onboarding** — 通过证件拍摄或实时拍摄流程注册用户
+- **去重** — 在创建重复记录之前，先执行活体检测 + 搜索流程
+- **访问与防欺诈** — 按集合或项目维护图库

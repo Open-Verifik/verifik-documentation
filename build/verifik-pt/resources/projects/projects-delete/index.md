@@ -1,13 +1,13 @@
-# Delete Project
+# Excluir projeto
 
-> Remove a project and its associated project flows
+> Remova um projeto e seus fluxos de projeto associados
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/projects/projects-delete/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v3/projects/{id}`
 
-Permanently delete a project and all its associated project flows. This action cannot be undone.
+Exclua permanentemente um projeto e todos os seus fluxos de projeto associados. Esta ação não pode ser desfeita.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Permanently delete a project and all its associated project flows. This action c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project to delete |
+| `id` | `string` | Yes | — | O identificador único do projeto a ser excluído |
 
 ### Example Path Parameters
 
@@ -84,14 +84,14 @@ Permanently delete a project and all its associated project flows. This action c
 }
 ```
 
-### Notes
+### Notas
 
-- **Irreversible Action**: Project deletion is permanent and cannot be undone. All associated data will be permanently removed from the system.
-- **Cascade Deletion**: When a project is deleted, the following associated resources are also removed: Project Flows, Webhooks, Project Members, and Configuration Data.
-- **Pre-deletion Checks**: Before deleting, ensure no users are currently going through the KYC process, export any necessary data, check for external system dependencies, and ensure deletion complies with data retention requirements.
-- **Project Status**: Only projects with status `draft` or `paused` can be deleted. Active projects must be paused first.
-- **Safe Deletion**: Consider setting the project status to "paused" first to prevent new users from starting the process while you prepare for deletion.
-- **Data Retention**: Ensure you have exported any necessary data before deletion, as this action permanently removes all project data.
+- **Ação irreversível**: a exclusão do projeto é permanente e não pode ser desfeita. Todos os dados associados serão removidos permanentemente do sistema.
+- **Exclusão em cascata**: quando um projeto é excluído, os seguintes recursos associados também são removidos: fluxos de projeto, webhooks, membros do projeto e dados de configuração.
+- **Verificações antes da exclusão**: antes de excluir, confirme que nenhum usuário está passando pelo processo de KYC, exporte os dados necessários, verifique dependências de sistemas externos e garanta que a exclusão cumpra os requisitos de retenção de dados.
+- **Status do projeto**: somente projetos com status `draft` ou `paused` podem ser excluídos. Projetos ativos precisam ser pausados primeiro.
+- **Exclusão segura**: considere primeiro definir o status do projeto como "paused" para impedir que novos usuários iniciem o processo enquanto você prepara a exclusão.
+- **Retenção de dados**: exporte todos os dados necessários antes da exclusão, pois esta ação remove permanentemente todos os dados do projeto.
 
 Referência Markdown em texto simples
 
@@ -101,4 +101,4 @@ Referência Markdown em texto simples
 DELETE https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

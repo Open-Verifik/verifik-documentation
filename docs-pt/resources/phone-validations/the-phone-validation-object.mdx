@@ -13,29 +13,29 @@ O objeto Phone Validation representa o processo de verificação de números de 
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Read-Only
+**Tipo:** string (id de referência)  
+**Obrigatório:** Somente leitura
 
 A conta do cliente que possui esta validação de telefone. É definida automaticamente com base no seu token de autenticação.
 
 #### `project`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**Tipo:** string (id de referência)  
+**Obrigatório:** Opcional
 
 O projeto em que esta validação de telefone está sendo realizada. Opcional para envios **manuais / Smart Tools** (`POST /phone-validations/manual`).
 
 #### `projectFlow`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**Tipo:** string (id de referência)  
+**Obrigatório:** Opcional
 
 O fluxo de projeto em que esta validação de telefone está sendo realizada. Obrigatório na maioria dos fluxos baseados em projeto; omitido em envios manuais independentes.
 
 #### `source`
 
-**Type:** String  
-**Required:** Optional (defaults to `"flow"`)
+**Tipo:** String  
+**Obrigatório:** Opcional (padrão: `"flow"`)
 
 Como o OTP foi criado:
 
@@ -44,22 +44,22 @@ Como o OTP foi criado:
 
 #### `phoneGateway`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 Canal de entrega: `"sms"`, `"whatsapp"` ou `"none"`.
 
 #### `phoneData`
 
-**Type:** Object  
-**Required:** Optional
+**Tipo:** Object  
+**Obrigatório:** Opcional
 
 Metadados do template. Para OTPs de WhatsApp/SMS, `phoneData.title` é o nome da empresa / seção exibido na mensagem (máx. 15 caracteres).
 
 #### `status`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 O status atual do processo de validação de telefone. Pode ser:
 
@@ -70,22 +70,22 @@ O status atual do processo de validação de telefone. Pode ser:
 
 #### `countryCode`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 O código de discagem internacional do número de telefone (ex.: "+1" para EUA, "+44" para Reino Unido, "+57" para Colômbia).
 
 #### `phone`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 O número de telefone sendo validado (espaços são removidos automaticamente).
 
 #### `type`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 O tipo de validação de telefone sendo realizada:
 
@@ -95,8 +95,8 @@ O tipo de validação de telefone sendo realizada:
 
 #### `validationMethod`
 
-**Type:** String  
-**Required:** Required
+**Tipo:** String  
+**Obrigatório:** Obrigatório
 
 O método usado para a validação de telefone:
 
@@ -105,85 +105,85 @@ O método usado para a validação de telefone:
 
 #### `verificationCode`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 O código OTP gerado para a verificação de telefone (presente apenas quando `validationMethod` é `"verificationCode"`).
 
 #### `expiresAt`
 
-**Type:** Date  
-**Required:** Optional
+**Tipo:** Date  
+**Obrigatório:** Opcional
 
 A data e hora de expiração do código de validação. Por padrão, isso é **10 minutos** após o OTP ser enviado ou reenviado. Use para exibir uma contagem regressiva na sua UI; após esse tempo, a verificação falha com `phoneValidation_has_expired`.
 
 #### `redirectUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 URL para redirecionar após a validação bem-sucedida.
 
 #### `webhookUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 URL de webhook para notificações de status da validação.
 
 #### `identityUrl`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 URL de verificação de identidade para etapas adicionais de verificação.
 
 #### `requires2FA`
 
-**Type:** Boolean  
-**Required:** Optional
+**Tipo:** Boolean  
+**Obrigatório:** Opcional
 
 Flag que indica se a autenticação de dois fatores é necessária.
 
 #### `ipAddress`
 
-**Type:** String  
-**Required:** Optional
+**Tipo:** String  
+**Obrigatório:** Opcional
 
 Endereço IP do usuário que realiza a validação.
 
 #### `attempts`
 
-**Type:** Number  
-**Required:** Optional
+**Tipo:** Number  
+**Obrigatório:** Opcional
 
 Número de tentativas de validação realizadas.
 
 #### `maxAttempts`
 
-**Type:** Number  
-**Required:** Optional
+**Tipo:** Number  
+**Obrigatório:** Opcional
 
 Número máximo de tentativas de validação permitidas.
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**Tipo:** Date  
+**Obrigatório:** Obrigatório
 
 Timestamp de quando a validação de telefone foi criada.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**Tipo:** Date  
+**Obrigatório:** Obrigatório
 
 Timestamp de quando a validação de telefone foi atualizada pela última vez.
 
 #### `validatedAt`
 
-**Type:** Date  
-**Required:** Optional
+**Tipo:** Date  
+**Obrigatório:** Opcional
 
 Timestamp de quando a validação de telefone foi concluída com sucesso.
 

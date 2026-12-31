@@ -20,7 +20,7 @@ const palettes = {
 };
 
 ## URL base e autenticação
-- Base URL: https://api.verifik.co
+- URL base: https://api.verifik.co
 - Cabeçalhos: Authorization: Bearer , Content-Type: application/json
 - Nunca exponha VERIFIK_TOKEN no código frontend ou mobile.
 
@@ -75,7 +75,7 @@ Bloqueie ataques de apresentação, deepfakes, fotos de telas, retratos substitu
 
     - [HumanID e biometria facial](/verifik-pt/biometrics/humanauthn/): Provas faciais HumanAuthn sem templates armazenados, prova de vida passiva iBeta Nível 2, comparação 1:1, deduplicação 1:N e CRUD de Persons, Collections e Biometric Validations.
 
-    - [Document Liveness](/verifik-pt/resources/document-liveness/): Detecte fotos de tela, fotocópias, substituição de retrato e edição digital com calibrações SOFT/REGULAR/HARD, laudo forense de IA opcional e devolução de créditos quando a fonte não responde.
+    - [Vivacidade de documentos](/verifik-pt/resources/document-liveness/): Detecte fotos de tela, fotocópias, substituição de retrato e edição digital com calibrações SOFT/REGULAR/HARD, laudo forense de IA opcional e devolução de créditos quando a fonte não responde.
 
     - [Digitalização de documentos e OCR](/verifik-pt/ocr-engines/scan-studio/): Extraia campos normalizados, MRZ e códigos de barras antifraude PDF417 via Scan Studio v3, Scan Agent e Scan Prompt — integrados ao CRUD de Document Validations.
 
@@ -88,14 +88,14 @@ Quadrilhas de fraude raramente dependem de um único vetor. Executar OCR, Docume
 | Camada de defesa | Vetores de ataque bloqueados | Garantias principais |
 | :--- | :--- | :--- |
 | **1. HumanID e biometria facial** | Fraude de selfie, máscaras impressas, vídeos retransmitidos, impostores, criação de múltiplas contas e vazamento de bases biométricas | PAD passivo **iBeta Nível 2** em quadro único (`ISO 30107 L1/L2`), comparação 1:1 e 1:N, e **HumanID de conhecimento zero** sem armazenamento central de templates |
-| **2. Document Liveness** | Fotos de telas de celular/monitor, cópias coloridas, retratos colados ou editados no Photoshop, campos textuais adulterados | Limiares independentes `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`), **laudo forense IA** opcional sem cobrança adicional e **devolução de créditos** quando a fonte não responde (`4xx`/`503`/timeout) |
+| **2. Vivacidade de documentos** | Fotos de telas de celular/monitor, cópias coloridas, retratos colados ou editados no Photoshop, campos textuais adulterados | Limiares independentes `SOFT` (`0.35`) / `REGULAR` (`0.50`) / `HARD` (`0.70`), **laudo forense IA** opcional sem cobrança adicional e **devolução de créditos** quando a fonte não responde (`4xx`/`503`/timeout) |
 | **3. Digitalização e OCR** | Erros de digitação, frente adulterada divergente do código de barras traseiro, datas e tipos não normalizados | **Scan Studio v3** especializado, **Scan Agent** com cruzamento PDF417, modelos flexíveis **Scan Prompt** e registros auditáveis `DocumentValidation` |
 
 ### Pipeline antifraude ponta a ponta
 
 ```mermaid
 flowchart LR
-  A["1. Captura: Documento frente/verso + Selfie ao vivo"] --> B["2. SmartScan OCR: Scan Studio v3 / Scan Agent"]
+  A["1. Captura: Documento frente/verso + Selfie ao vivo"] --> B["2. OCR do SmartScan: Scan Studio v3 / Scan Agent"]
   B --> C["3. Document Liveness: 4 pipelines PAD + Forense IA"]
   C --> D["4. Biometria facial: PAD iBeta N2 + Match 1:1 / 1:N"]
   D --> E["5. HumanID / Identidade verificada"]
@@ -112,7 +112,7 @@ Autentique pessoas reais diretamente a partir da presença biométrica ao vivo s
 | Método | Endpoint / Guia | Recurso |
 | :--- | :--- | :--- |
 |  | Visão geral e comparação WebAuthn | [Visão geral HumanAuthn](/verifik-pt/biometrics/humanauthn/) |
-|  | Comparação de arquitetura | [HumanAuthn vs UR Codes](/verifik-pt/biometrics/humanauthn-vs-ur-codes/) |
+|  | Comparação de arquitetura | [HumanAuthn vs. UR Codes](/verifik-pt/biometrics/humanauthn-vs-ur-codes/) |
 |  | `POST /v2/human-id/encrypt` | [Criptografar prova HumanID](/verifik-pt/biometrics/humanID-encrypt/) |
 |  | `POST /v2/human-id/encrypt-qr-code` | [Criptografar QR Code HumanID](/verifik-pt/biometrics/humanID-encrypt-qr-code/) |
 |  | `POST /v2/human-id/decrypt` | [Descriptografar e verificar HumanID](/verifik-pt/biometrics/humanID-decrypt/) |

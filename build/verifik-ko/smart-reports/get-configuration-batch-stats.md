@@ -118,4 +118,4 @@
 GET https://api.verifik.co/v2/smart-batches/stats/{configId}
 ```
 
-- Path params: `configId`
+- 경로 매개변수: `configId`

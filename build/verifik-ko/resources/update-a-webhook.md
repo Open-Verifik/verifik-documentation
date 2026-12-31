@@ -1,13 +1,13 @@
-# Update a Webhook
+# 웹훅 업데이트
 
-> Update an existing webhook configuration
+> 기존 웹훅 설정을 업데이트합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/update-a-webhook/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/webhooks/{id}`
 
-Method for updating an existing webhook. To make the service work, the _id parameter is required, which is generated when a webhook is created correctly.
+기존 웹훅을 업데이트하는 메서드입니다. 웹훅이 정상적으로 생성될 때 만들어지는 _id 매개변수가 필요합니다.
 
 ### Headers
 
@@ -20,16 +20,16 @@ Method for updating an existing webhook. To make the service work, the _id param
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 고유 ID 경로 매개변수. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | No | — | The new name you want this webhook to have. Example: `Updated webhook name`. |
-| `url` | `string` | No | — | You can update the url to where you want to receive the POST calls. Example: `https://your-app.example.com/webhooks/verifik`. |
-| `description` | `string` | No | — | The new description you want this webhook to have. Example: `Updated description`. |
-| `link` | `array` | No | — | Array of projectFlows that you want to link this webhook to. |
+| `name` | `string` | No | — | 웹훅의 새 이름. Example: `Updated webhook name`. |
+| `url` | `string` | No | — | POST 호출을 받을 URL을 변경할 수 있습니다. Example: `https://your-app.example.com/webhooks/verifik`. |
+| `description` | `string` | No | — | 웹훅의 새 설명. Example: `Updated description`. |
+| `link` | `array` | No | — | 이 웹훅을 연결할 projectFlows 배열. |
 
 ### Example Path Parameters
 
@@ -45,7 +45,7 @@ Method for updating an existing webhook. To make the service work, the _id param
 {
   "url": "https://your-app.example.com/webhooks/verifik",
   "name": "Updated webhook name",
-  "description": "Updated description"
+  "description": "업데이트된 설명"
 }
 ```
 
@@ -74,7 +74,7 @@ Method for updating an existing webhook. To make the service work, the _id param
 }
 ```
 
-#### Error
+#### 오류
 
 ```json
 {
@@ -85,11 +85,11 @@ Method for updating an existing webhook. To make the service work, the _id param
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `url`, `description`, `link`
+- 경로 매개변수: `id`
+- 본문 매개변수: `name`, `url`, `description`, `link`

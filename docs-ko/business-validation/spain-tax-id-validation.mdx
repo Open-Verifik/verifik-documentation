@@ -1,8 +1,8 @@
 ---
 id: business-validation-spain-tax-id-validation
-title: Spain — Tax ID Validation (NIF / NIE / CIF)
-description: Validate Spanish fiscal identification codes (NIF, NIE, CIF) with cryptographic checksum validation, entity type breakdown, and VIES registration status.
-slug: /business-validation/spain-tax-id-validation
+title: "스페인 — 세금 ID 검증(NIF / NIE / CIF)"
+sidebar_label: "🇪🇸 스페인 — 세금 번호 검증 (NIF / NIE / CIF)"
+description: "암호화 체크섬 검증, 법인 유형 분류, VIES 등록 상태와 함께 스페인 납세자 식별 코드(NIF, NIE, CIF)를 검증합니다."
 hide_table_of_contents: true
 keywords:
   - v2/es/tax-id/validate
@@ -13,36 +13,37 @@ keywords:
   - spain nif validation
   - spain cif validation
   - spanish tax id verification
+slug: /business-validation/spain-tax-id-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Spain — Tax ID Validation (NIF / NIE / CIF)
+# 스페인 — 세금 ID 검증(NIF / NIE / CIF)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/es/tax-id/validate"
-	title="Spain — Tax ID Validation (NIF / NIE / CIF)"
-	summary="Validate a Spanish tax identifier against official cryptographic control formulas and the official tax authority database."
+	title="스페인 — 세금 ID 검증(NIF / NIE / CIF)"
+	summary="공식 암호 검증 공식과 세무 당국의 공식 데이터베이스를 기준으로 스페인 납세자 식별자를 검증합니다."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "요청 본문 형식"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "응답 형식"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "클라이언트 JWT 인증 토큰"
 		}
 	]}
 	queryParams={[
@@ -50,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Spanish fiscal identifier to validate (e.g., A28015865, 12345678Z, Y1234567X).",
+			"description": "검증할 스페인 납세자 식별자(예: A28015865, 12345678Z, Y1234567X).",
 			"example": "A28015865"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Explicit document classification (NIF, NIE, or CIF). If omitted, the service infers type automatically from syntax.",
+			"description": "명시적인 문서 분류(NIF, NIE 또는 CIF). 생략하면 서비스가 구문을 바탕으로 유형을 자동 추론합니다.",
 			"example": "CIF"
 		}
 	]}
@@ -126,43 +127,43 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Spain Tax ID Validation API** authenticates Spanish fiscal identification codes, verifying natural citizens (*NIF*), foreign residents (*NIE*), and corporate entities (*CIF*).
+**스페인 납세자 번호 검증 API**는 스페인 납세자 식별 코드를 인증하여 일반 시민(*NIF*), 외국인 거주자(*NIE*), 법인(*CIF*)을 확인합니다.
 
-The service evaluates official check-digit algorithms (modulo 23 control letters for personal NIF/NIE and modulo 11 checksums for corporate CIFs), classifies the legal structure and province of incorporation, and cross-references registration in the European VIES database.
-
----
-
-## API Reference
-
-### Notes
-
-- **Entity Types in CIFs:** The initial letter designates the legal form (`A`: Sociedad Anónima, `B`: Sociedad de Responsabilidad Limitada, `C`: Sociedad Colectiva, `G`: Asociaciones, etc.).
-- **Province Determination:** The first two digits of the numerical block identify the provincial delegation of incorporation (e.g., `28` for Madrid, `08` for Barcelona).
-- **VIES Registration:** The `viesRegistered` flag indicates whether the entity has an active intra-Community VAT operator listing with the official tax authority.
+이 서비스는 공식 검증 숫자 알고리즘(개인 NIF/NIE의 모듈로 23 검증 문자 및 법인 CIF의 모듈로 11 체크섬)을 평가하고, 법적 형태와 설립 주(province)를 분류하며, 유럽 VIES 데이터베이스에서 등록 여부를 교차 확인합니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 참고
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **CIF의 법인 유형:** 첫 글자는 법적 형태를 나타냅니다(`A`: Sociedad Anónima, `B`: Sociedad de Responsabilidad Limitada, `C`: Sociedad Colectiva, `G`: Asociaciones 등).
+- **주(province) 판별:** 숫자 블록의 처음 두 자리는 설립 지역의 주 지청을 나타냅니다(예: `28`은 마드리드, `08`은 바르셀로나).
+- **VIES 등록:** `viesRegistered` 플래그는 해당 법인이 공식 세무 당국에 EU 역내 VAT 사업자로 유효하게 등록되어 있는지 나타냅니다.
+
+---
+
+## 샌드박스 테스트
+
+샌드박스 모드에서 다음 테스트 매개변수를 사용하면 운영 크레딧을 소모하지 않고 각 응답 시나리오를 시뮬레이션할 수 있습니다:
+
+| 시나리오 | 전달할 매개변수 | 예상 HTTP 상태 및 결과 |
 | :--- | :--- | :--- |
-| **Valid Corporate CIF (Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
-| **Valid Individual DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
-| **Invalid Check Digit** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
-| **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **유효한 법인 CIF(Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
+| **유효한 개인 DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
+| **유효하지 않은 검증 숫자** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
+| **찾을 수 없음** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
+| **매개변수 누락** | `documentNumber` 생략 | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/es/tax-id/validate
 ```
 
-- Query params: `documentNumber`, `documentType`
+- 쿼리 매개변수: `documentNumber`, `documentType`
 
 </details>

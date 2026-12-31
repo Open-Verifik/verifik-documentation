@@ -155,19 +155,19 @@ Les champs optionnels couvrent les combinaisons par modèle de carte utilisées 
 
 Pour une recherche nominative par **CURP**, utilisez **[Citoyen mexicain (CURP)](/verifik-fr/identity/mexico)** (`v2/mx/curp`). Pour extraire des champs depuis des images INE, utilisez **[Mexique — OCR INE](/verifik-fr/identity/mexico-ine-ocr)** (`v2/mx/ine/ocr`).
 
-## API reference
+## Référence de l'API
 
-### Notes
+### Remarques
 
-- `documentType` must be `INE`.
-- `documentNumber` auto-detects CIC (`cic`, 9 digits), OCR (`ocr`, 13 digits), or clave de elector (`elector_key`, 18 alphanumeric uppercase characters).
-- `citizenIdentifier` (`citizen_identifier`) is 9 digits. `emissionNumber` (`emission_number`) is 1–2 digits. Invalid formats are rejected before any charge.
-- Models E–H typically need `citizenIdentifier` with CIC; model C needs `emissionNumber` with OCR and clave de elector.
-- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
-- **4xx** and **5xx** responses are not charged. Only a successful **200** is charged, including a negative electoral verdict.
+- `documentType` doit être `INE`.
+- `documentNumber` détecte automatiquement le CIC (`cic`, 9 chiffres), l'OCR (`ocr`, 13 chiffres) ou la clave de elector (`elector_key`, 18 caractères alphanumériques en majuscules).
+- `citizenIdentifier` (`citizen_identifier`) comporte 9 chiffres. `emissionNumber` (`emission_number`) comporte 1 à 2 chiffres. Les formats non valides sont rejetés avant toute facturation.
+- Les modèles E à H nécessitent généralement `citizenIdentifier` avec le CIC ; le modèle C nécessite `emissionNumber` avec l'OCR et la clave de elector.
+- La validation de la liste nominale de l'INE peut prendre environ 50 secondes. Réglez le délai d'expiration des requêtes côté client sur au moins 60 secondes.
+- Les réponses **4xx** et **5xx** ne sont pas facturées. Seul un **200** réussi est facturé, y compris en cas de verdict électoral négatif.
 - Negative electoral verdicts (for example not vigente) still return HTTP **200** with `status` and `message` reflecting the registry result.
-- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
-- Sandbox fixtures: `187639699`, `0276031206745`, `CSFTGV76061131H400`. Document `900404019` returns **404**.
+- Si la recherche ne peut pas aboutir à temps ou si le service est temporairement indisponible, l'API renvoie un **409** permettant une nouvelle tentative, avec le message `Endpoint timed out, try again later.` Vous pouvez réessayer plus tard sans risque de double facturation.
+- Données de test sandbox : `187639699`, `0276031206745`, `CSFTGV76061131H400`. Le document `900404019` renvoie **404**.
 - Related: [Mexican Citizen (CURP)](/verifik-fr/identity/mexico), [Mexico — INE OCR](/verifik-fr/identity/mexico-ine-ocr).
 
 <details>

@@ -235,7 +235,7 @@ plateをクエリパラメータで送ります。documentTypeとdocumentNumber�
 
 ## APIリファレンス
 
-### Notes
+### 備考
 
 - AppFeatureコードは**`colombia_api_vehicle_valuation_sibga`**です。
 - **`valuation: null`**の本体も**HTTP 200**です。**`reviewReason`**を確認してください。`model_not_valued_in_period`、`low_confidence_match`、`no_matching_line`、`sibga_search_rejected`。
@@ -252,4 +252,4 @@ plateをクエリパラメータで送ります。documentTypeとdocumentNumber�
 GET https://api.verifik.co/v2/co/sibga/valuation
 ```
 
-- Query params: `plate`, `documentType`, `documentNumber`, `period`
+- クエリパラメータ: `plate`、`documentType`、`documentNumber`、`period`

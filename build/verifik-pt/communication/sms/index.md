@@ -124,10 +124,10 @@ Um envio bem-sucedido devolve phoneGateway sms e estado sent. A cobrança ocorre
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `phone: "3001234567"`, `countryCode: "+57"` | 200 quando o OTP SMS é enviado. |
-| Valor obrigatório ausente | Omit `phone` | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita `phone` | 409 MissingParameter. |
 | Valor desconhecido | `countryCode: "57"` | 409 se countryCode não começar com +. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -137,4 +137,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/communication/sms
 ```
 
-- Body params: `phone`, `countryCode`, `title`, `language`
+- Parâmetros do corpo: `phone`, `countryCode`, `title`, `language`

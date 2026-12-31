@@ -96,4 +96,4 @@ Smart-Agent 프록시(https://ai.verifik.co)도 동일한 /v2/... 경로를 제�
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses
 ```
 
-- Query params: `country`, `q`
+- 쿼리 매개변수: `country`, `q`

@@ -139,7 +139,7 @@ Pour la liste complète des **types de documents** pris en charge ainsi que de l
 - **Vérification d'antécédents pénaux :** recrutement, habilitations sécuritaires ou conformité juridique, y compris dossiers internationaux.
 - **Forces de l'ordre :** filtrage d'agences habilitées contre les données Interpol.
 
-### Notes
+### Remarques
 
 - Ce service accède à la base de données d'Interpol et est destiné exclusivement aux forces de l'ordre et organismes de sécurité habilités. Tout usage non autorisé est strictement interdit.
 - Les données récupérées sont hautement sensibles et soumises aux lois internationales sur la confidentialité et la protection des données. Manipulez-les avec soin et veillez au respect de toutes les réglementations applicables.
@@ -155,4 +155,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/interpol
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- Paramètres de requête : `documentType`, `documentNumber`, `fullName`

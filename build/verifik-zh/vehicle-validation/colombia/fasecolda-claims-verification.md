@@ -96,4 +96,4 @@
 GET https://api.verifik.co/v2/co/fasecolda/sinister
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

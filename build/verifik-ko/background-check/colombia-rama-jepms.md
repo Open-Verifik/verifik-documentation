@@ -1,13 +1,13 @@
-# Colombia — Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)
+# 콜롬비아 — Juzgados de Ejecución de Penas y Medidas de Seguridad(JEPMS)
 
-> Query penal execution dockets, sentence compliance, custodial status (PPL), and parole orders across 25 Colombian JEPMS judicial districts.
+> 콜롬비아 25개 JEPMS 사법 관할구의 형 집행 사건 기록, 형 이행 여부, 수감 상태(PPL), 가석방 명령을 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/colombia-rama-jepms/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/rama/jepms`
 
-*Alias route:* GET https://api.verifik.co/v2/co/rama/juzgado/expedientes
+*별칭 경로:* GET https://api.verifik.co/v2/co/rama/juzgado/expedientes
 
 ### Headers
 
@@ -21,10 +21,10 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Conditional | — | Colombian national ID or foreigner ID number. Required if lastName is not specified. Example: `75086330`. |
-| `documentType` | `string` | No | — | Document type: CC (default), CE, PAS, TI. |
-| `lastName` | `string` | Conditional | — | Defendant surname. Required if documentNumber is not provided. |
-| `city` | `string` | No | `s` | Judicial city district slug (e.g. bogota, medellin, cali). Defaults to bogota. Set to all to search all major judicial circuits concurrently. |
+| `documentNumber` | `string` | Conditional | — | 콜롬비아 국민 신분증 또는 외국인 신분증 번호. lastName을 지정하지 않으면 필수입니다. Example: `75086330`. |
+| `documentType` | `string` | No | — | 문서 유형: CC(기본값), CE, PAS, TI. |
+| `lastName` | `string` | Conditional | — | 피고인의 성. documentNumber를 제공하지 않으면 필수입니다. |
+| `city` | `string` | No | `s` | 사법 관할 도시 슬러그(예: bogota, medellin, cali). 기본값은 bogota입니다. all로 설정하면 모든 주요 사법 관할구를 동시에 검색합니다. |
 
 ### Example Query
 
@@ -97,52 +97,52 @@
 }
 ```
 
-The **Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)** are specialized courts within the Colombian Judiciary (**Rama Judicial**) tasked with supervising the execution, enforcement, and compliance of criminal sentences and security measures under the Colombian Penal Code (*Ley 599 de 2000*) and Criminal Procedure Code (*Ley 906 de 2004*).
+**Juzgados de Ejecución de Penas y Medidas de Seguridad(JEPMS)** 는 콜롬비아 사법부(**Rama Judicial**) 소속 전문 법원으로, 콜롬비아 형법(*Ley 599 de 2000*)과 형사소송법(*Ley 906 de 2004*)에 따른 형사 판결 및 보안 처분의 집행, 시행, 준수를 감독합니다.
 
-Unlike general trial court dockets, JEPMS records specifically track individuals who have received formal criminal convictions. The system provides real-time visibility into prison execution status (*PPL - Persona Privada de la Libertad*), home detention (*prisión domiciliaria*), conditional parole (*libertad condicional*), work-release benefits, and sentence termination orders.
+일반 재판 법원의 사건 기록과 달리 JEPMS 기록은 공식적인 형사 유죄 판결을 받은 개인만을 추적합니다. 이 시스템은 수감 집행 상태(*PPL - Persona Privada de la Libertad*), 가택 구금(*prisión domiciliaria*), 가석방(*libertad condicional*), 외부 통근 혜택, 형 종료 명령을 실시간으로 보여줍니다.
 
 ---
 
-## Supported Judicial Districts
+## 지원되는 사법 관할구
 
-The API connects directly to the official judicial information system across **25 judicial districts**:
+API는 **25개 사법 관할구**의 공식 사법 정보 시스템에 직접 연결합니다:
 
-| Region | Supported City Slugs |
+| 지역 | 지원되는 도시 슬러그 |
 | :--- | :--- |
-| **Capital & Central** | `bogota`, `tunja`, `ibague`, `neiva`, `villavicencio`, `acacias` |
-| **Antioquia & Coffee Axis** | `medellin`, `pereira`, `manizales`, `armenia` |
-| **Southwestern** | `cali`, `palmira`, `buga`, `popayan`, `pasto`, `florencia` |
-| **Caribbean & Northern** | `barranquilla`, `cartagena`, `santamarta`, `valledupar`, `monteria`, `bucaramanga` |
-| **Frontier & Amazonian** | `arauca`, `quibdo`, `leticia` |
+| **수도 및 중부** | `bogota`, `tunja`, `ibague`, `neiva`, `villavicencio`, `acacias` |
+| **안티오키아 및 커피 지대** | `medellin`, `pereira`, `manizales`, `armenia` |
+| **남서부** | `cali`, `palmira`, `buga`, `popayan`, `pasto`, `florencia` |
+| **카리브 및 북부** | `barranquilla`, `cartagena`, `santamarta`, `valledupar`, `monteria`, `bucaramanga` |
+| **국경 및 아마존** | `arauca`, `quibdo`, `leticia` |
 
 ---
 
-## API Reference
+## API 참조
 
-### Use Cases
+### 사용 사례
 
-- **Enhanced Criminal Record Verification:** Goes beyond police clearance certificates by identifying active sentence execution proceedings, probation conditions, and pending arrest warrants.
-- **High-Trust Hiring & Security Clearances:** Essential for security guards, bullion transport, armored logistics, education staff, and executive leadership positions.
-- **Legal Compliance:** Ascertain whether an individual is subject to civil rights disqualifications (*inhabilidad para el ejercicio de funciones públicas*) stemming from an ongoing criminal sentence.
+- **강화된 범죄 경력 확인:** 진행 중인 형 집행 절차, 보호관찰 조건, 미집행 체포영장을 식별하여 경찰 범죄경력증명서보다 더 깊이 확인합니다.
+- **높은 신뢰가 필요한 채용 및 보안 인가:** 경비원, 귀금속 운송, 장갑 물류, 교육 인력, 경영진 직책에 필수적입니다.
+- **법규 준수:** 집행 중인 형사 판결로 인해 시민권 자격 제한(*inhabilidad para el ejercicio de funciones públicas*)을 받는지 확인하세요.
 
 ---
 
-## Sandbox Probes
+## 샌드박스 테스트
 
-Test deterministic execution scenarios in sandbox environments:
+샌드박스 환경에서 결정론적 형 집행 시나리오를 테스트하세요:
 
-| Identifier | Type | City | Expected Behavior |
+| 식별자 | 유형 | 도시 | 예상 동작 |
 | :--- | :--- | :--- | :--- |
-| `75086330` | `CC` | `bogota` | Active penal execution docket (`hasRecords: true`, `pplStatus: "EN_LIBERTAD_CONDICIONAL"`). |
-| `10254228` | `CC` | `medellin` | Historical docket with completed/extinguished penalty (`pplStatus: "EXTINGUIDA"`). |
-| `12345678` | `CC` | `bogota` | Clean record (`hasRecords: false`, `totalRecords: 0`). |
+| `75086330` | `CC` | `bogota` | 진행 중인 형 집행 사건(`hasRecords: true`, `pplStatus: "EN_LIBERTAD_CONDICIONAL"`). |
+| `10254228` | `CC` | `medellin` | 형이 완료/소멸된 과거 사건 기록(`pplStatus: "EXTINGUIDA"`). |
+| `12345678` | `CC` | `bogota` | 해당 기록 없음(`hasRecords: false`, `totalRecords: 0`). |
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/co/rama/jepms
 ```
 
-- Query params: `documentNumber`, `documentType`, `lastName`, `city`
+- 쿼리 매개변수: `documentNumber`, `documentType`, `lastName`, `city`

@@ -1,16 +1,16 @@
-# List of Scan Prompt Templates
+# Scan Prompt テンプレートの一覧
 
-> Retrieve a list of available scan prompt templates
+> 利用可能な Scan Prompt テンプレートの一覧を取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/ocr-engines/scan-prompt/list-of-scan-prompt-templates/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ocr/scan-prompt/templates`
 
-Retrieve a list of available scan prompt templates. Clients see their own custom templates alongside Verifik system templates.
+利用可能な Scan Prompt テンプレートの一覧を取得します。クライアントには、自分のカスタムテンプレートと Verifik のシステムテンプレートが表示されます。
 
-- Free read call (0 credits)
-- System & Client Templates
+- 無料の読み取り呼び出し（0 クレジット）
+- システムテンプレートとクライアントテンプレート
 
 ### Headers
 
@@ -23,7 +23,7 @@ Retrieve a list of available scan prompt templates. Clients see their own custom
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | No | — | Optional filter by document type (e.g. `CC`, `DNI`). |
+| `documentType` | `string` | No | — | 書類の種類による任意のフィルター（例: `CC`、`DNI`）。 |
 
 ### Example Query
 
@@ -37,7 +37,7 @@ Retrieve a list of available scan prompt templates. Clients see their own custom
 
 #### 200 OK
 
-List of matching system and client templates.
+該当するシステムテンプレートとクライアントテンプレートの一覧。
 
 ```json
 {
@@ -88,7 +88,7 @@ List of matching system and client templates.
 
 #### 401 Unauthorized
 
-Missing or invalid Bearer token.
+Bearer トークンがないか無効です。
 
 ```json
 {
@@ -97,21 +97,21 @@ Missing or invalid Bearer token.
 }
 ```
 
-## Features
+## 機能
 
-- **Template Management**: Retrieve all available templates
-- **Filtering**: Filter templates by document type
-- **Access Control**: Super admins see all templates, clients see their own and system templates
-- **System Templates**: Access to pre-configured system templates
-- **Client Templates**: Access to custom client-created templates
+- **テンプレート管理**: 利用可能なすべてのテンプレートを取得
+- **フィルタリング**: 書類の種類でテンプレートを絞り込みます
+- **アクセス制御**: スーパー管理者はすべてのテンプレートを、クライアントは自分のテンプレートとシステムテンプレートを閲覧できます
+- **システムテンプレート**: 設定済みのシステムテンプレートを利用できます
+- **クライアントテンプレート**: クライアントが作成したカスタムテンプレートを利用できます
 
-Plaintext Markdown Reference
+プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/ocr/scan-prompt/templates
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Optional query params: `documentType`.
+- ヘッダー: `Accept: application/json`、`Authorization: Bearer <token>`
+- 任意のクエリパラメータ: `documentType`。

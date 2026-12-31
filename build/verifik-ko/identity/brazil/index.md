@@ -123,4 +123,4 @@ Verifik 신원 확인 API는 **Cadastro de Pessoas Físicas(CPF)**로 브라질 
 GET https://api.verifik.co/v2/br/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `dateOfBirth`

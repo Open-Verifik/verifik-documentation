@@ -1,18 +1,19 @@
 ---
 id: health
-title: Health (Colombia)
-description: RETHUS health-professional registry and social security affiliations APIs for Colombia.
+title: "医疗健康（哥伦比亚）"
+description: "哥伦比亚 RETHUS 卫生专业人员登记和社会保障参保 API。"
+slug: /legal/health
 ---
 
-# Health
+# 医疗健康
 
-## Colombia — API coverage
+## 哥伦比亚 — API 覆盖范围
 
-- **[Colombia — RETHUS (health professionals registry)](/legal/colombia-rethus)** — `GET /v2/co/cedula/rethus` using **document type** (CC, CE, PPT) and **document number**.
+- **[哥伦比亚 — RETHUS（卫生专业人员登记）](/verifik-zh/legal/colombia-rethus)** — `GET /v2/co/cedula/rethus`，使用**证件类型**（CC、CE、PPT）和**证件号码**。
 
-- **[Colombia — Health & social security affiliations](/legal/verify-colombian-affiliations)** — `GET /v2/co/afiliaciones` (EPS, ARL, pension, compensation funds, severance) using **document type**, **document number**, and **issue date** (`DD/MM/YYYY`).
+- **[哥伦比亚 — 医疗与社会保障参保](/verifik-zh/legal/verify-colombian-affiliations)** — `GET /v2/co/afiliaciones`（EPS、ARL、养老金、家庭补偿基金、离职金），使用**证件类型**、**证件号码**和**签发日期**（`DD/MM/YYYY`）。
 
-## Use cases
+## 使用场景
 
-- **Healthcare verification** and **credentialing** (RETHUS)
-- **Employment** and **benefits** checks (affiliations / RUAF)
+- **医疗行业核验**与**资质认证**（RETHUS）
+- **雇佣**与**福利**核查（参保信息 / RUAF）

@@ -108,7 +108,7 @@ id로 Check List 하나를 불러옵니다. 목록은 JWT의 클라이언트에 
 
 이 호출은 조회를 실행하지 않으며 크레딧을 쓰지 않습니다. 문서의 `featureCodes`로 각 카탈로그 API를 직접 호출하세요.
 
-### Notes
+### 참고 사항
 
 - 잘못된 ObjectId와 다른 클라이언트의 목록 모두 `404` (`check_list_not_found`)입니다.
 - 응답에는 호스팅된 resume URL이나 배치 URL이 없습니다. Check List는 조합만 저장합니다.
@@ -124,6 +124,6 @@ id로 Check List 하나를 불러옵니다. 목록은 JWT의 클라이언트에 
 GET https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`
 
 </details>

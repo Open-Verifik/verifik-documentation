@@ -1,13 +1,13 @@
-# Validate an App Login Biometric Validation
+# 앱 로그인 생체 인증 확인
 
-> Process biometric data submitted by users to verify their identity and complete the validation process
+> 사용자가 제출한 생체 데이터를 처리하여 신원을 확인하고 검증 절차를 완료합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/validate-an-app-login-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/validate`
 
-Process biometric data submitted by users to verify their identity and complete the validation process
+사용자가 제출한 생체 데이터를 처리하여 신원을 확인하고 검증 절차를 완료합니다
 
 ### Headers
 
@@ -20,7 +20,7 @@ Process biometric data submitted by users to verify their identity and complete 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 encoded image of the user's face for biometric validation. Example: `base64_encoded_image_data`. |
+| `image` | `string` | Yes | — | 생체 인증을 위한 사용자 얼굴의 Base64 인코딩 이미지. Example: `base64_encoded_image_data`. |
 
 ### Example Request Body
 
@@ -86,27 +86,27 @@ Process biometric data submitted by users to verify their identity and complete 
 }
 ```
 
-### Overview
+### 개요
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This endpoint processes the biometric data submitted by users to verify their identity and complete the validation process. This is typically used after a user has completed their liveness detection session.
+생체 인증은 얼굴 인식과 라이브니스 감지로 사용자의 신원을 처리하고 검증하는 Verifik 시스템 내 인스턴스입니다. 이 엔드포인트는 사용자가 제출한 생체 데이터를 처리하여 신원을 확인하고 검증 절차를 완료합니다. 일반적으로 사용자가 라이브니스 감지 세션을 완료한 후에 사용합니다.
 
-### Features
+### 기능
 
-- **Biometric Verification**: Process facial recognition and liveness detection
-- **Quality Assessment**: Analyze image quality and biometric template quality
-- **Anti-Spoofing Protection**: Advanced security against fake biometric attempts
-- **Risk Scoring**: Calculate risk scores for authentication decisions
-- **Authentication Token**: Generate secure tokens for application access
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Comprehensive Results**: Detailed verification results and biometric data
-- **Security Features**: Liveness session validation and secure token generation
+- **생체 확인**: 얼굴 인식 및 라이브니스 감지 처리
+- **품질 평가**: 이미지 품질과 생체 템플릿 품질 분석
+- **위조 방지 보호**: 가짜 생체 인증 시도에 대한 고급 보안
+- **위험 점수**: 인증 결정을 위한 위험 점수 계산
+- **인증 토큰**: 애플리케이션 접근을 위한 안전한 토큰 생성
+- **다양한 프로그래밍 언어**: JavaScript, Python, PHP, Swift 지원
+- **종합 결과**: 상세한 확인 결과 및 생체 데이터
+- **보안 기능**: 라이브니스 세션 검증 및 안전한 토큰 생성
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/biometric-validations/validate
 ```
 
-- Body params: `image`
+- 본문 매개변수: `image`

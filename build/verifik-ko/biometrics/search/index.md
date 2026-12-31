@@ -1,13 +1,16 @@
-# Face Search (1:N)
+# 얼굴 검색(1:N)
 
-> Search for a face in a collection (1:N identification)
+> 컬렉션에서 얼굴 검색(1:N 식별)
 > Canonical docs: https://docs.verifik.co/verifik-ko/biometrics/search/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/search`
 
-Searches one or more images against a face collection and returns potential matches ranked by similarity.
+하나 이상의 프로브 얼굴 이미지를 등록된 컬렉션에서 검색하고(1:N), min_score를 초과하는 일치 인물을 유사도 점수 내림차순으로 반환합니다.
+
+- 1:N 중복 제거 및 식별
+- 최대 100개의 순위별 일치 결과
 
 ### Headers
 
@@ -20,11 +23,11 @@ Searches one or more images against a face collection and returns potential matc
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `images` | `string[]` | Yes | — | Array of base64 images (max suggested: 3) of the same person. |
-| `collectionid` | `string` | No | — | Restrict search to this collection. |
-| `maxresults` | `number` | No | `10` | Maximum results to return. Default 10, up to 100. |
-| `minscore` | `number` | Yes | — | Match threshold (0.2–1.0). No default — the request fails with 409 MissingParameter if omitted. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
+| `images` | `string[]` | Yes | — | 동일 인물의 base64 얼굴 이미지 1~3개로 구성된 배열. |
+| `min_score` | `number` | Yes | — | 일치 임계값(`0.2`–`1.0`). 필수이며, 생략하면 `409 MissingParameter`를 반환합니다. Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | 검색 엔진 모드 (`FAST` 또는 `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | 검색 범위를 제한하는 선택적 컬렉션 UUID `code`. Example: `<collection_uuid_code>`. |
+| `max_results` | `number` | No | `10` | 반환할 순위별 일치 결과의 최대 개수(최대 `100`). |
 
 ### Example Request Body
 
@@ -33,7 +36,7 @@ Searches one or more images against a face collection and returns potential matc
   "images": [
     "<base64>"
   ],
-  "collection_id": "<collection_id>",
+  "collection_id": "<collection_uuid_code>",
   "min_score": 0.7,
   "search_mode": "FAST",
   "max_results": 10
@@ -42,7 +45,9 @@ Searches one or more images against a face collection and returns potential matc
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+min_score를 초과하는, 일치하는 등록 인물의 순위 배열.
 
 ```json
 {
@@ -67,25 +72,7 @@ Searches one or more images against a face collection and returns potential matc
 }
 ```
 
-#### 401
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 403
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -94,32 +81,28 @@ Searches one or more images against a face collection and returns potential matc
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Image requirements
+## 참고
 
-Results are ranked by descending similarity score, and only entries above `min_score` are returned. Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- Provide 1–3 images of the same person in `images` for better recall.
-- Use `ACCURATE` for higher precision at the cost of latency; use `FAST` for speed.
+- 재현율을 높이려면 `images`에 동일 인물의 이미지를 1~3개 제공하세요.
+- `collections[].code`(36자 UUID)를 `collection_id`로 사용하세요.
+- [얼굴 이미지 요구 사항](/verifik-ko/biometrics/face-image-requirements)을 참고하세요.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/face-recognition/search
 ```
 
-- Body params: `images`, `collectionid`, `maxresults`, `minscore`, `searchmode`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `images`, `min_score`(`0.2`–`1.0`), `search_mode`(`FAST` | `ACCURATE`). 선택: `collection_id`, `max_results`.

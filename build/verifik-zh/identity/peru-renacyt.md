@@ -128,10 +128,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentType: "DNI"`, `documentNumber: "12345678"` | 含学位或研究人员字段的 200。 |
-| 缺少必填值 | Omit every search value | 409 MissingParameter。 |
+| 缺少必填值 | 省略所有搜索值 | 409 MissingParameter。 |
 | 未知的值 | `documentNumber: "00000000"` | SUNEDU 和 RENACYT 都没有记录时为 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -141,4 +141,4 @@
 GET https://api.verifik.co/v2/pe/education/renacyt
 ```
 
-- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`
+- 查询参数：`documentNumber`、`codigoRegistro`、`orcid`、`fullName`

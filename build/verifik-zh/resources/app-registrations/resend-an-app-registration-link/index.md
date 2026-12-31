@@ -1,13 +1,13 @@
-# Resend an App Registration Link
+# 重新发送应用注册链接
 
-> Generate a fresh hosted SmartEnroll continuation URL for an incomplete App Registration
+> 为未完成的应用注册生成新的 SmartEnroll 托管续办 URL
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/app-registrations/resend-an-app-registration-link/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/app-registrations/{id}/resend-link`
 
-Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App Registration. Redirect the end user to data.link so they resume from the current step instead of starting a new sign-up.
+为已有但未完成的应用注册生成新的 SmartEnroll 托管续办 URL。将最终用户重定向到 data.link，使其从当前步骤继续，而无需重新注册。
 
 ### Headers
 
@@ -20,14 +20,14 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | App Registration _id to resume. Path parameter. |
+| `id` | `string` | Yes | — | 要恢复的应用注册的 _id。路径参数。 |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `sendEmail` | `boolean` | No | — | If true (or "true"), email the continuation link to the enrollee. If omitted or false, only return token and link. |
-| `recipientEmail` | `string` | No | — | Override the email recipient. Super-admin only. Client tokens must omit this field; the enrollee email on the registration is used. |
+| `sendEmail` | `boolean` | No | — | 如果为 true（或 "true"），则将续办链接通过邮件发送给注册人。如果省略或为 false，则仅返回 token 和 link。 |
+| `recipientEmail` | `string` | No | — | 覆盖邮件收件人。仅限超级管理员。客户端令牌必须省略此字段；系统将使用注册记录中的注册人邮箱。 |
 
 ### Example Path Parameters
 
@@ -54,9 +54,9 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
   "data": {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "link": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "firstName": "Robert",
-    "lastName": "Sánchez",
-    "fullName": "Robert Sánchez",
+    "firstName": "Alex",
+    "lastName": "Rivera",
+    "fullName": "Alex Rivera",
     "email": "alex.rivera@example.com",
     "step": "signUpForm",
     "steps": {
@@ -113,21 +113,21 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 }
 ```
 
-### Notes
+### 说明
 
 - **Hosted URL**: `data.link` is `{accessAppUrl}/verify/{projectId}?token={token}`. Production host is `https://access.verifik.co`.
-- **Resume, do not recreate**: Do not call `POST /v2/app-registrations` again with the same email or phone. That returns `409:email_is_registered_already` or `409:phone_is_registered_already`.
-- **Create token window**: The JWT from create is valid for **120 minutes**. After it expires, mint a new link here instead of reusing the original URL.
-- **Not a resume URL**: [`GET /v2/app-registrations/{id}`](/resources/app-registrations/retrieve-an-app-registration) and [`PUT /{id}/sync`](/resources/app-registrations/sync-app-registration-status) do not generate a hosted continuation URL. `smartLink` on the App Registration object is the OneTimeLink product (`link.verifik.co`), not this flow.
-- **Authorization**: Enrollee session tokens cannot call this endpoint. Use the client API token that owns the project.
+- **恢复，而非重新创建**：请勿使用相同的邮箱或电话再次调用 `POST /v2/app-registrations`，否则会返回 `409:email_is_registered_already` 或 `409:phone_is_registered_already`。
+- **创建令牌有效期**：创建时返回的 JWT 有效期为 **120 分钟**。过期后，请在此处生成新链接，而不要重复使用原始 URL。
+- **并非恢复 URL**：[`GET /v2/app-registrations/{id}`](/verifik-zh/resources/app-registrations/retrieve-an-app-registration) 和 [`PUT /{id}/sync`](/verifik-zh/resources/app-registrations/sync-app-registration-status) 不会生成托管续办 URL。App Registration 对象中的 `smartLink` 属于 OneTimeLink 产品（`link.verifik.co`），而非此流程。
+- **授权**：注册人会话令牌无法调用此接口。请使用拥有该项目的客户 API 令牌。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/app-registrations/{id}/resend-link
 ```
 
-- Path params: `id`
-- Body params: `sendEmail`, `recipientEmail`
+- 路径参数：`id`
+- 请求体参数：`sendEmail`、`recipientEmail`

@@ -1,13 +1,16 @@
-# Face Search 1:N (Active User)
+# 얼굴 검색 1:N(활성 사용자)
 
-> 1:N search variant without liveness, for active sessions
+> 활성 세션을 위한, 라이브니스 없는 1:N 검색 방식
 > Canonical docs: https://docs.verifik.co/verifik-ko/biometrics/search-active-user/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/search-active-user`
 
-Performs 1:N search using a single probe image without liveness. Intended for active-user verification flows.
+라이브니스 없이 단일 프로브 이미지로 수행하는 빠른 1:N 얼굴 식별입니다. 신뢰할 수 있는 활성 사용자 세션과 반복 인증 흐름을 위해 설계되었습니다.
+
+- 활성 세션 고속 1:N 검색
+- 라이브니스 처리 부담 없음
 
 ### Headers
 
@@ -20,18 +23,18 @@ Performs 1:N search using a single probe image without liveness. Intended for ac
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 image string. Example: `<base64>`. |
-| `collectionid` | `string` | No | — | Restrict search to this collection. |
-| `os` | `string` | Yes | — | ANDROID, IOS, or DESKTOP. |
-| `minscore` | `number` | Yes | — | Match threshold (0.5–1.0). |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
+| `image` | `string` | Yes | — | base64 얼굴 이미지 문자열. Example: `<base64>`. |
+| `os` | `string` | Yes | — | 캡처 출처(`ANDROID`, `IOS` 또는 `DESKTOP`). Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `min_score` | `number` | Yes | — | 매칭 임계값(`0.5`–`1.0`). Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | 검색 엔진 모드 (`FAST` 또는 `ACCURATE`). Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | 검색 범위를 제한하는 선택적 컬렉션 UUID `code`. Example: `<collection_uuid_code>`. |
 
 ### Example Request Body
 
 ```json
 {
   "image": "<base64>",
-  "collection_id": "<collection_id>",
+  "collection_id": "<collection_uuid_code>",
   "os": "DESKTOP",
   "min_score": 0.7,
   "search_mode": "FAST"
@@ -40,7 +43,9 @@ Performs 1:N search using a single probe image without liveness. Intended for ac
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+min_score를 초과하는 활성 사용자 매칭 결과(순위순).
 
 ```json
 {
@@ -58,7 +63,7 @@ Performs 1:N search using a single probe image without liveness. Intended for ac
 }
 ```
 
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -67,22 +72,18 @@ Performs 1:N search using a single probe image without liveness. Intended for ac
 }
 ```
 
-### Image requirements
+## 참고
 
-Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- No liveness is performed; use when you already trust the capture context.
+- 라이브니스 검사를 수행하지 않습니다. 캡처 환경을 이미 신뢰할 수 있을 때 사용하세요.
+- [얼굴 이미지 요구 사항](/verifik-ko/biometrics/face-image-requirements)을 참고하세요.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/face-recognition/search-active-user
 ```
 
-- Body params: `image`, `collectionid`, `os`, `minscore`, `searchmode`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `image`, `os`, `min_score`, `search_mode`. 선택: `collection_id`.

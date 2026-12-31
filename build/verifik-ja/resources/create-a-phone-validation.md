@@ -83,7 +83,7 @@ Phone Validation は、認証および登録プロセス中に電話番号を処
 }
 ```
 
-#### Error
+#### エラー
 
 ```json
 {
@@ -104,26 +104,26 @@ Phone Validation は、認証および登録プロセス中に電話番号を処
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**型:** String
+**必須:** 必須
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String
+**必須:** 必須
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### `validationMethod` Values
+### `validationMethod` の値
 
-| Value              | Description                                                           |
+| 値              | 説明                                                           |
 | ------------------ | --------------------------------------------------------------------- |
 | `verificationCode` | 確認用のワンタイムパスワード（OTP）を電話番号に送信します。 |
 | `manual`           | OTP なしの手動検証プロセス。                              |
 
-### `type` Values
+### `type` の値
 
-| Value        | Description                                                                                                                                                                                                                  |
+| 値        | 説明                                                                                                                                                                                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `validation` | 一般的な電話番号検証。                                                                                                                                                                                             |
 | `login`      | ユーザーログイン時の電話番号確認。                                                                                                                                                                                        |
@@ -137,4 +137,4 @@ Phone Validation は、認証および登録プロセス中に電話番号を処
 POST https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
+- 本文パラメータ: `project`、`validationMethod`、`phone`、`countryCode`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`identityUrl`、`requires2FA`

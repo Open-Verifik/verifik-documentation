@@ -1,13 +1,13 @@
-# U.S. SEC Sanctions & Enforcement
+# 米国 SEC の制裁と執行措置
 
-> Screen individuals and entities against U.S. Securities and Exchange Commission enforcement actions, trading suspensions, and the PAUSE alert list.
+> U.S. Securities and Exchange Commission の執行措置、取引停止、PAUSE 警告リストで、個人と団体を照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/sec-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/sec`
 
-*Alias route:* GET https://api.verifik.co/v2/sec-sanctions
+*エイリアスルート:* GET https://api.verifik.co/v2/sec-sanctions
 
 ### Headers
 
@@ -21,9 +21,9 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Individual name (executive, broker, advisor) or registered legal entity name. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Tax identification number or corporate registration code. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., EIN, PAS, CC). Default: CC. |
+| `fullName` | `string` | Conditional | — | 個人名（役員、ブローカー、アドバイザー）または登録法人名。書類のパラメータを指定しない場合は必須です。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 納税者識別番号または法人登録コード。fullName を指定しない場合は必須です。 |
+| `documentType` | `string` | No | `CC` | 書類の種類（例: EIN、PAS、CC）。デフォルト: CC。 |
 
 ### Example Query
 
@@ -92,35 +92,35 @@
 }
 ```
 
-The **U.S. Securities and Exchange Commission (SEC)** is the federal regulatory body responsible for protecting investors, maintaining fair, orderly, and efficient markets, and facilitating capital formation.
+**U.S. Securities and Exchange Commission（SEC）** は、投資家を保護し、公正で秩序ある効率的な市場を維持し、資本形成を促進する責任を負う連邦規制機関です。
 
-The SEC enforcement registry tracks civil injunctive actions, administrative proceedings, trading suspensions, and the **PAUSE list** (*Public Alert: Unregistered Soliciting Entities*), which identifies entities falsely claiming to be registered or licensed in the U.S.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Capital Markets Due Diligence:** Screen broker-dealers, investment advisors, and fund managers prior to institutional onboarding.
-- **Investor Protection:** Identify solicitations originating from unregistered entities on the SEC PAUSE list.
-- **M&A Executive Screening:** Ensure target company officers and directors have no active SEC disqualifications or penny stock bars.
+SEC の執行記録には、民事差止訴訟、行政手続き、取引停止、および米国で登録や認可を受けていると偽る団体を示す **PAUSE リスト**（*Public Alert: Unregistered Soliciting Entities*）が含まれます。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Endpoint | Expected Result |
+### ユースケース
+
+- **資本市場のデューデリジェンス:** 機関のオンボーディング前に、ブローカーディーラー、投資顧問、ファンドマネージャーを照合します。
+- **投資家保護:** SEC の PAUSE リストに掲載された未登録団体による勧誘を特定します。
+- **M&A における役員のスクリーニング:** 対象企業の役員や取締役に、有効な SEC の資格停止やペニーストック取引禁止がないことを確認します。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
-| Even Document `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
+| 奇数の書類番号 `10000001` | `/v2/sec` | SEC の記録あり（`foundInSEC: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/sec` | 該当なし（`foundInSEC: false`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/sec
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

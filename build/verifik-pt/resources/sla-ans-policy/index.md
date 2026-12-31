@@ -1,63 +1,63 @@
-# Service Level Agreement (SLA / ANS)
+# Acordo de nível de serviço (SLA / ANS)
 
-> Official response and resolution time targets, business hours schedule, and staff-initiated ticket policies.
+> Metas oficiais de tempo de resposta e resolução, horário comercial e políticas de chamados abertos pela equipe.
 
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/sla-ans-policy/
-### Overview
+### Visão geral
 
-Verifik provides clear, guaranteed Service Level Agreements (SLA / *Acuerdos de Nivel de Servicio - ANS*) for technical assistance, billing inquiries, and production incident management. Every ticket created in our support platform is tracked by an automated compliance engine that measures first response time and full resolution time.
+A Verifik oferece acordos de nível de serviço (SLA / *Acuerdos de Nivel de Servicio - ANS*) claros e garantidos para assistência técnica, dúvidas de cobrança e gestão de incidentes de produção. Cada chamado criado na nossa plataforma de suporte é acompanhado por um mecanismo de conformidade automatizado que mede o tempo da primeira resposta e o tempo total de resolução.
 
 ---
 
-### Priority Levels & Service Commitments
+### Níveis de prioridade e compromissos de serviço
 
-Support requests are categorized into three official priority tiers:
+As solicitações de suporte são classificadas em três níveis oficiais de prioridade:
 
-| Priority | First Response Target | Target Resolution | Coverage Window |
+| Prioridade | Meta de primeira resposta | Meta de resolução | Janela de cobertura |
 | :--- | :--- | :--- | :--- |
-| **Critical (`critical`)** | **< 1 hour** | **< 24 hours** | **24/7 Continuous (On-Call)** |
-| **High (`high`)** | **< 4 business hours** | **< 2 business days (18h)** | **Business Hours** |
-| **Normal / Low (`low`)** | **< 8 business hours** | **< 5 business days (45h)** | **Business Hours** |
+| **Crítica (`critical`)** | **< 1 hora** | **< 24 horas** | **24/7 contínuo (plantão)** |
+| **Alta (`high`)** | **< 4 horas úteis** | **< 2 dias úteis (18h)** | **Horário comercial** |
+| **Normal / baixa (`low`)** | **< 8 horas úteis** | **< 5 dias úteis (45h)** | **Horário comercial** |
 
 > [!NOTE]
-> Enterprise customers with **Premium Support** contracts have 24/7 continuous clocks (`slaContinuous: true`) applied across all priority levels.
+> > Clientes Enterprise com contrato de **Premium Support** têm contagem contínua 24/7 (`slaContinuous: true`) em todos os níveis de prioridade.
 
 ---
 
-### Business Hours Schedule & Holiday Observance
+### Horário comercial e feriados observados
 
-For **High** and **Normal / Low** tickets, the SLA clock runs during official support hours:
+Para chamados de prioridade **alta** e **normal / baixa**, o SLA é contado durante o horário oficial de suporte:
 
-- **Business Hours Window:** Monday to Friday, **08:00 to 17:00** (America/Bogota, UTC-5).
-- **After-Hours Submission:** Tickets submitted after 17:00 or during weekends begin their SLA clock at **08:00 America/Bogota on the next business day**.
-- **Recognized Holidays:** The business clock automatically pauses during federal and national bank holidays observed in **Colombia**, the **United States**, and **Canada**.
-
----
-
-### Staff-Initiated Outbound Tickets Policy
-
-To enhance customer communication, Verifik staff and automated assistants (such as Pam AI) occasionally open proactive tickets directly on client accounts. Common examples include:
-- New workspace welcome messages (e.g. *Bienvenida a Verifik*).
-- Proactive KYC and verification documentation reviews.
-- Scheduled platform maintenance and security notices.
-- Feature announcements and optimization recommendations.
-
-#### How the SLA Clock Applies to Outbound Tickets:
-1. **Clock Remains Inactive (`slaAnchorAt: null`):**
-   Because outbound tickets represent proactive outreach with no pending customer request, the ANS clock does **not** run upon creation. Deadlines (`firstResponseDueAt`, `resolutionDueAt`) remain `null`, and the ticket is never marked as breached.
-2. **Clock Begins Upon Customer Reply:**
-   If the customer replies to an outbound ticket with a question or request, the ANS clock starts immediately at the timestamp of the customer's message (`slaAnchorAt = clientReply.createdAt`).
-3. **Response Accounting:**
-   The initial staff message does not consume the response budget; the subsequent reply from Verifik staff is measured as the official first response.
+- **Horário comercial:** segunda a sexta-feira, das **08:00 às 17:00** (America/Bogota, UTC-5).
+- **Envio fora do horário:** chamados enviados após as 17:00 ou nos fins de semana iniciam a contagem do SLA às **08:00 America/Bogota do próximo dia útil**.
+- **Feriados reconhecidos:** a contagem é pausada automaticamente nos feriados bancários federais e nacionais da **Colômbia**, dos **Estados Unidos** e do **Canadá**.
 
 ---
 
-### Monitoring & Status via API
+### Política de tickets de saída abertos pela equipe
 
-When retrieving tickets via `GET /v2/support-tickets/{id}`, the following SLA metadata fields are available:
+Para melhorar a comunicação, a equipe da Verifik e assistentes automatizados (como a Pam AI) às vezes abrem chamados proativos diretamente nas contas dos clientes. Exemplos comuns:
+- Mensagens de boas-vindas a novos espaços de trabalho (ex.: *Bienvenida a Verifik*).
+- Revisões proativas da documentação de KYC e verificação.
+- Avisos de manutenção programada e segurança da plataforma.
+- Anúncios de recursos e recomendações de otimização.
 
-- **`slaAnchorAt`**: The exact timestamp when the SLA clock began.
-- **`firstResponseDueAt`**: The deadline for the first staff response.
-- **`resolutionDueAt`**: The deadline for resolving the ticket.
-- **`firstRespondedAt`**: The timestamp of the first qualifying staff reply.
-- **`slaBreached`**: A boolean flag (`true` or `false`) indicating if any deadline was exceeded.
+#### Como o SLA se aplica a chamados abertos pela equipe:
+1. **O relógio permanece inativo (`slaAnchorAt: null`):**
+   Como esses chamados são contatos proativos, sem solicitação pendente do cliente, o ANS **não** é contado na criação. Os prazos (`firstResponseDueAt`, `resolutionDueAt`) permanecem `null`, e o chamado nunca é marcado como violado.
+2. **O relógio começa com a resposta do cliente:**
+   Se o cliente responder com uma pergunta ou solicitação, o ANS começa a contar imediatamente, no horário da mensagem do cliente (`slaAnchorAt = clientReply.createdAt`).
+3. **Contabilização das respostas:**
+   A mensagem inicial da equipe não consome o prazo de resposta; a resposta seguinte da equipe da Verifik é medida como a primeira resposta oficial.
+
+---
+
+### Monitoramento e status pela API
+
+Ao consultar chamados com `GET /v2/support-tickets/{id}`, estes campos de metadados de SLA estão disponíveis:
+
+- **`slaAnchorAt`**: data e hora exatas em que o SLA começou a contar.
+- **`firstResponseDueAt`**: prazo para a primeira resposta da equipe.
+- **`resolutionDueAt`**: prazo para resolver o chamado.
+- **`firstRespondedAt`**: data e hora da primeira resposta válida da equipe.
+- **`slaBreached`**: indicador booleano (`true` ou `false`) que mostra se algum prazo foi ultrapassado.

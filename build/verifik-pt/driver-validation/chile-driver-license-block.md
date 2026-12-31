@@ -134,4 +134,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`
+- Parâmetros de consulta: `documentNumber`

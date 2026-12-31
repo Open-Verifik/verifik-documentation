@@ -91,4 +91,4 @@
 GET https://api.verifik.co/v2/co/medellin/vehicle/fines
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

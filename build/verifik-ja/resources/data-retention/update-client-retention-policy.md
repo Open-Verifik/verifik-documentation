@@ -1,13 +1,13 @@
-# Update Account Retention Policy
+# アカウントの保持ポリシーの更新
 
-> Configure default data retention and storage modes across your entire Verifik account
+> Verifik アカウント全体のデフォルトのデータ保持・保存モードを設定します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/data-retention/update-client-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/client-settings/data`
 
-Updates the account-wide Data Retention Policy on ClientSettings.data. All projects and project flows inherit these settings unless explicitly overridden.
+ClientSettings.data にあるアカウント全体のデータ保持ポリシーを更新します。明示的に上書きしない限り、すべてのプロジェクトとプロジェクトフローがこの設定を継承します。
 
 ### Headers
 
@@ -20,10 +20,10 @@ Updates the account-wide Data Retention Policy on ClientSettings.data. All proje
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | `storage` | Default storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled |
+| `mode` | `string` | No | `storage` | 既定の保存モード（store、ephemeral、none） |
+| `types` | `object` | No | — | documentImages、faceImages、ocrExtraction、documentLiveness の詳細設定 |
+| `webhookHoldHours` | `number` | No | — | Webhook 用の保持時間（24～72 時間） |
+| `allowManualDelete` | `boolean` | No | — | 手動消去ルートが有効かどうか |
 
 ### Sample Responses
 
@@ -68,10 +68,10 @@ Updates the account-wide Data Retention Policy on ClientSettings.data. All proje
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/client-settings/data
 ```
 
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- 本文パラメータ: `mode`、`types`、`webhookHoldHours`、`allowManualDelete`

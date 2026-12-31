@@ -88,4 +88,4 @@
 GET https://api.verifik.co/v2/usa/florida/driver-license
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

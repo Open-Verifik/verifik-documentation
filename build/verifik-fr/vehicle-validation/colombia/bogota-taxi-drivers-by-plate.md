@@ -144,4 +144,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

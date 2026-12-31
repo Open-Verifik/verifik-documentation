@@ -1,13 +1,13 @@
-# Create a Support Ticket
+# 创建支持工单
 
-> Create a new support ticket for customer support
+> 为客户支持创建新的工单
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/create-a-support-ticket/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/support-tickets`
 
-This endpoint allows you to create a new support ticket for customer support and issue tracking.
+此接口用于为客户支持和问题跟踪创建新的支持工单。
 
 ### Headers
 
@@ -20,18 +20,18 @@ This endpoint allows you to create a new support ticket for customer support and
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `title` | `string` | Yes | — | The title or subject of the support ticket. Example: `API Integration Issue`. |
-| `description` | `string` | Yes | — | Detailed description of the issue or request. |
-| `priority` | `string` | Yes | — | Priority level: low, medium, high, urgent |
+| `title` | `string` | Yes | — | 支持工单的标题或主题。 Example: `API Integration Issue`. |
+| `description` | `string` | Yes | — | 问题或请求的详细描述。 |
+| `priority` | `string` | Yes | — | 优先级：low、medium、high、urgent |
 | `category` | `string` | Yes | — | Category: technical, billing, account, feature_request, general |
-| `tags` | `array of string` | No | — | Array of tags for categorizing the ticket. |
+| `tags` | `array of string` | No | — | 用于对工单分类的标签数组。 |
 
 ### Example Request Body
 
 ```json
 {
-  "title": "API Integration Issue",
-  "description": "Having trouble integrating the biometric validation API. Getting 401 errors when trying to authenticate.",
+  "title": "API 集成问题",
+  "description": "集成生物识别验证 API 时遇到问题，认证时出现 401 错误。",
   "priority": "high",
   "category": "technical",
   "tags": [
@@ -95,7 +95,7 @@ This endpoint allows you to create a new support ticket for customer support and
 }
 ```
 
-#### Error
+#### 错误
 
 ```json
 {
@@ -104,7 +104,7 @@ This endpoint allows you to create a new support ticket for customer support and
 }
 ```
 
-#### Error (2)
+#### 错误 (2)
 
 ```json
 {
@@ -115,10 +115,10 @@ This endpoint allows you to create a new support ticket for customer support and
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/support-tickets
 ```
 
-- Body params: `title`, `description`, `priority`, `category`, `tags`
+- 请求体参数：`title`、`description`、`priority`、`category`、`tags`

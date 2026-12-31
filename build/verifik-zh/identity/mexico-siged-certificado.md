@@ -107,9 +107,9 @@
 
 这是核验证书记录。它本身不能证明身份。CURP 民事记录见 [墨西哥公民（CURP）](/verifik-zh/identity/mexico)。专业执照见 [专业执照](/verifik-zh/identity/mexico-cedula-profesional)。
 
-## API reference
+## API 参考
 
-### Notes
+### 备注
 
 - `folio` 为必填。`fullName` 和 `curp` 是可选的持有人核验。两者都发送时使用 `curp`，并忽略 `fullName`。
 - 登记册中没有的 folio 返回 **404**。不属于该证书的姓名或 CURP 返回 **409** `name_mismatch`。
@@ -130,4 +130,4 @@
 GET https://api.verifik.co/v2/mx/siged/certificado
 ```
 
-- Query params: `folio`, `fullName`, `curp`
+- 查询参数：`folio`、`fullName`、`curp`

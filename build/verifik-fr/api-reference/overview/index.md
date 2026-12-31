@@ -22,7 +22,7 @@ Tous utilisent un jeton client unique (`Authorization: Bearer `) et une envelopp
 
 ## URLs de base, Authentification et Enveloppe
 
-| Surface | URL de base | En-tête Auth | Rôle |
+| Interface | URL de base | En-tête Auth | Rôle |
 | :--- | :--- | :--- | :--- |
 | **API REST Principale** | `https://api.verifik.co` | `Authorization: Bearer ` | Flux hébergés, recherches par pays, biométrie, OCR, gestion, crédits et usage |
 | **Passerelle File Asynchrone** | `https://async.verifik.co` | `Authorization: Bearer ` | Ajoutez `type=queue` sur une route du catalogue pour recevoir HTTP `202` |
@@ -81,8 +81,8 @@ Les flux hébergés constituent la **voie la plus rapide pour l'onboarding et la
 | :--- | :--- | :--- |
 | **Vivacité documentaire** | [`POST /v2/document-liveness`](/verifik-fr/resources/create-a-document-liveness) | Détection d'écran, impression, substitution de portrait et retouche numérique avec rapport forensique |
 | **Biométrie et Visage** | [`POST /v2/face-recognition/liveness`](/verifik-fr/biometrics/liveness) [`POST /v2/face-recognition/compare`](/verifik-fr/biometrics/compare) [`POST /v2/face-recognition/compare-with-liveness`](/verifik-fr/biometrics/compare-with-liveness) [`POST /v2/face-recognition/search`](/verifik-fr/biometrics/search) | Vivacité iBeta Niveau 2, comparaison 1:1, recherche 1:N et preuves ZK [HumanAuthn](/verifik-fr/biometrics/humanauthn) |
-| **SmartScan OCR** | [`POST /v3/ocr/scan-studio`](/verifik-fr/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-fr/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-fr/ocr-engines/scan-prompt) | Extraction structurée de pièces d'identité, lecture recto/verso et extraction par prompt |
-| **Communication OTP** | [`POST /v2/communication/email`](/verifik-fr/communication/email-otp) [`POST /v2/communication/sms`](/verifik-fr/communication/sms) [`POST /v2/communication/whatsapp`](/verifik-fr/communication/whatsapp) | Envoi de codes OTP par e-mail, SMS et WhatsApp |
+| **OCR SmartScan** | [`POST /v3/ocr/scan-studio`](/verifik-fr/ocr-engines/scan-studio) [`POST /v2/ocr/scan-agent`](/verifik-fr/ocr-engines/scan-agent) [`POST /v2/ocr/scan-prompt`](/verifik-fr/ocr-engines/scan-prompt) | Extraction structurée de pièces d'identité, lecture recto/verso et extraction par prompt |
+| **OTP de communication** | [`POST /v2/communication/email`](/verifik-fr/communication/email-otp) [`POST /v2/communication/sms`](/verifik-fr/communication/sms) [`POST /v2/communication/whatsapp`](/verifik-fr/communication/whatsapp) | Envoi de codes OTP par e-mail, SMS et WhatsApp |
 
 ### Catalogue par pays (240+ endpoints documentés par pays)
 

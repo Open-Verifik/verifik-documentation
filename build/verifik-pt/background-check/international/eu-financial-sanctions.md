@@ -1,13 +1,13 @@
-# EU Consolidated Financial Sanctions (FSF)
+# Sanções financeiras consolidadas da UE (FSF)
 
-> Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA.
+> Consulte pessoas e entidades nos arquivos consolidados de sanções financeiras da União Europeia (FSF), mantidos pelo SEAE e pela DG FISMA.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/eu-financial-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/eu-financial-sanctions`
 
-Screen individuals and entities against the European Union Consolidated Financial Sanctions Files (FSF) maintained by the EEAS and DG FISMA.
+Consulte pessoas e entidades nos arquivos consolidados de sanções financeiras da União Europeia (FSF), mantidos pelo SEAE e pela DG FISMA.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen individuals and entities against the European Union Consolidated Financia
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or company name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI, NIT). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nome completo ou nome da empresa a pesquisar. Obrigatório se os parâmetros do documento não forem informados. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Número do documento. Obrigatório se fullName não for informado. |
+| `documentType` | `string` | No | `CC` | Tipo de documento (ex.: PAS, CC, DNI, NIT). Padrão: CC. |
 
 ### Example Query
 
@@ -93,28 +93,28 @@ Screen individuals and entities against the European Union Consolidated Financia
 }
 ```
 
-The **European Union Consolidated Financial Sanctions Database (FSF)** is the official database maintained by the **European External Action Service (EEAS)** and Directorate-General for Financial Stability, Financial Services and Capital Markets Union (**DG FISMA**).
+A **base de dados consolidada de sanções financeiras da União Europeia (FSF)** é a base oficial mantida pelo **Serviço Europeu para a Ação Externa (EEAS)** e pela Direção-Geral da Estabilidade Financeira, dos Serviços Financeiros e da União dos Mercados de Capitais (**DG FISMA**).
 
-It contains all individuals, groups, and entities subject to EU financial sanctions under Council Regulations, including asset freezes, prohibitions on providing funds or economic resources, and sector-specific restrictions.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Mandatory EU Sanctions Screening:** Comply with European Union asset freezing orders and trade restrictions across financial institutions.
-- **Trade & Export Due Diligence:** Screen trading partners, consignees, and buyers to avoid prohibited transactions with EU-sanctioned actors.
-- **Vendor & Corporate KYC:** Screen beneficial owners and corporate entities against European restrictive measures.
+Contém todas as pessoas, grupos e entidades sujeitos a sanções financeiras da UE por regulamentos do Conselho, incluindo congelamento de ativos, proibição de fornecer fundos ou recursos econômicos e restrições setoriais.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Triagem obrigatória de sanções da UE:** cumpra as ordens de congelamento de ativos e as restrições comerciais da União Europeia em instituições financeiras.
+- **Due diligence de comércio e exportação:** consulte parceiros comerciais, consignatários e compradores para evitar transações proibidas com agentes sancionados pela UE.
+- **KYC de fornecedores e empresas:** consulte beneficiários finais e pessoas jurídicas nas medidas restritivas europeias.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-financial-sanctions` | Sanction record found (`foundInEUFinancialSanctions: true`). |
-| Even Document `10000002` | `/v2/eu-financial-sanctions` | Clean record (`foundInEUFinancialSanctions: false`). |
+| Documento ímpar `10000001` | `/v2/eu-financial-sanctions` | Registro de sanção encontrado (`foundInEUFinancialSanctions: true`). |
+| Documento par `10000002` | `/v2/eu-financial-sanctions` | Registro limpo (`foundInEUFinancialSanctions: false`). |
 
 Referência Markdown em texto simples
 
@@ -124,4 +124,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/eu-financial-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`

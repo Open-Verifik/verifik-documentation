@@ -113,7 +113,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ### Champs de la réponse
 
-| Champ | Valeur typique | Notes |
+| Champ | Valeur typique | Remarques |
 | ----- | -------------- | ----- |
 | `department` | Chaîne, par exemple `CALLAO` ou `ANCASH` | Département ou région. |
 | `province` | Chaîne, par exemple `CALLAO` ou `HUAYLAS` | Province. |
@@ -162,4 +162,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/pe/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

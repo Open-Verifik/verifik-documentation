@@ -424,7 +424,7 @@ func main() {
 - 私有 IP 网段、回环地址（`localhost`、`127.0.0.1`、`::1`）、云元数据 IP（`169.254.169.254`）以及内部主机名会在建立任何出站连接前被 Verifik 的 SSRF 校验器拦截。
 
 ### 临时数据保留与终态事件
-当 SmartEnroll 项目启用**数据保留（`ephemeral` 模式）**时，Verifik 会在按保留窗口清理 PII 与生物特征数据**之前**投递终态 Webhook 事件（`onboarding_app_registration_completed`、`onboarding_app_registration_failed` 或 `onboarding_app_registration_completed_without_kyc`）。请在收到终态事件时立即持久化所需字段。详见 [数据保留](/verifik-zh/smartenroll/data-retention)。
+当 SmartEnroll 项目启用<strong>数据保留（`ephemeral` 模式）</strong>时，Verifik 会在按保留窗口清理 PII 与生物特征数据**之前**投递终态 Webhook 事件（`onboarding_app_registration_completed`、`onboarding_app_registration_failed` 或 `onboarding_app_registration_completed_without_kyc`）。请在收到终态事件时立即持久化所需字段。详见 [数据保留](/verifik-zh/smartenroll/data-retention)。
 
 ---
 

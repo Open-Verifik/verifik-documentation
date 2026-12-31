@@ -127,7 +127,7 @@ En vérifiant ces éléments, vous pouvez réduire les risques de fraude et sout
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentNumber` doit comporter exactement 13 chiffres, sans séparateurs.
 - RUC de démonstration sandbox : `1790008959001` (ACERO COMERCIAL ECUATORIANO S.A.).
@@ -173,4 +173,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/ec/company
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

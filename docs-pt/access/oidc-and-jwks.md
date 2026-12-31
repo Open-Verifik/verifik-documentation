@@ -1,6 +1,7 @@
 ---
 id: oidc-and-jwks
 title: OAuth 2.0 / OIDC e JWKS ES256
+sidebar_label: "OAuth 2.0 / OIDC e JWKS ES256"
 description: Integre o SmartAccess como um Provedor OpenID Connect em conformidade com os padrões, com assinatura JWT assimétrica ES256, PKCE S256 e rotação de refresh tokens
 slug: /access/oidc-and-jwks
 ---

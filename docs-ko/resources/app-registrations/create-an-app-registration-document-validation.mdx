@@ -1,7 +1,8 @@
 ---
 id: create-an-app-registration-document-validation
-title: Create an App Registration Document Validation
-description: Create a document validation for an app registration to verify identity documents
+title: "앱 등록용 문서 검증 생성"
+sidebar_label: "앱 등록 문서 검증 생성"
+description: "앱 등록에 대한 문서 검증을 생성해 신분증을 확인합니다"
 hide_table_of_contents: true
 keywords:
   - v2/document-validations/app-registration
@@ -16,18 +17,19 @@ keywords:
   - GET /v2/document-validations/app-registration
   - document-validations/app-registration
   - /document-validations/app-registration
+slug: /resources/app-registrations/create-an-app-registration-document-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Registration Document Validation
+# 앱 등록용 문서 검증 생성
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/app-registration"
-	title="Create an App Registration Document Validation"
-	summary="A Document Validation is an instance within Verifik's system that allows you to process and validate identity documents during the app registration process. This process ensures the authenticity of user documents and provides secure verification through various analysis methods."
+	title="앱 등록용 문서 검증 생성"
+	summary="문서 검증은 앱 등록 과정에서 신분증을 처리하고 검증하는 Verifik 시스템 내 인스턴스입니다. 이 절차는 사용자 문서의 진위를 보장하고 다양한 분석 방법으로 안전하게 확인합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -47,21 +49,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "image",
 			"type": "string",
 			"required": false,
-			"description": "The base64 encoded image of the document that will be scanned and analyzed. Either image or backImage is required",
+			"description": "스캔하고 분석할 문서의 base64 인코딩 이미지. image 또는 backImage 중 하나는 필수입니다",
 			"example": "base64_encoded_document_image"
 		},
 		{
 			"name": "backImage",
 			"type": "string",
 			"required": false,
-			"description": "The base64 encoded image of the back side of the document that will be scanned and analyzed. Either image or backImage is required",
+			"description": "스캔하고 분석할 문서 뒷면의 base64 인코딩 이미지. image 또는 backImage 중 하나는 필수입니다",
 			"example": "base64_encoded_back_image"
 		},
 		{
 			"name": "force",
 			"type": "boolean",
 			"required": false,
-			"description": "Use force to overwrite values from previous attempts. When set to true, this will allow creating a new document validation even if one already exists for the app registration. Defaults to false",
+			"description": "이전 시도의 값을 덮어쓰려면 force를 사용하세요. true로 설정하면 앱 등록에 문서 검증이 이미 있더라도 새로 생성할 수 있습니다. 기본값은 false입니다",
 			"default": "s",
 			"example": "true"
 		}
@@ -122,10 +124,27 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 409,
 			"id": "409-3",
-			"label": "409",
+			"label": "409 (Already Exists)",
 			"body": {
 				"code": "already_exists",
 				"message": "409:already_exists"
+			}
+		},
+		{
+			"status": 409,
+			"id": "409-dl",
+			"label": "409 (Document Liveness Failed)",
+			"body": {
+				"code": "document_liveness_failed",
+				"message": "409:document_liveness_failed",
+				"data": {
+					"documentLiveness": {
+						"_id": "69001b0d3440483cbaae2d68",
+						"isLive": false,
+						"aggregatedScore": 0.142,
+						"screenReplayScore": 0.142
+					}
+				}
 			}
 		},
 		{
@@ -150,27 +169,30 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when creating `App Registration Document Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Document Validations`를 생성할 때 사용할 JWT 토큰은 `App Registration` 생성 시 제공됩니다. 이 요청을 인증하려면 [앱 등록](/verifik-ko/resources/app-registrations/create-an-app-registration)을 생성할 때 반환된 토큰을 사용해야 합니다.
 :::
 
-### Notes
+### 참고
 
-- **App Registration Required**: This endpoint requires an active app registration session. You must use the token returned from creating an App Registration.
-- **At Least One Image Required**: Either `image` or `backImage` (or both) must be provided in the request.
-- **Document Processing**: Documents are processed using OCR (Optical Character Recognition) to extract and validate information.
-- **Status Values**: The document validation status can be `ASSESSING`, `VALIDATED`, `FAILED`, or other status values depending on the validation process.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **Force Flag**: Use the `force` parameter to overwrite existing document validations if needed.
+- **앱 등록 필요**: 이 엔드포인트에는 활성 앱 등록 세션이 필요합니다. 앱 등록 생성 시 반환된 토큰을 사용해야 합니다.
+- **최소 한 개의 이미지 필수**: 요청에 `image` 또는 `backImage`(또는 둘 다)를 제공해야 합니다.
+- **문서 처리**: OCR(광학 문자 인식)로 문서를 처리하여 정보를 추출하고 검증합니다.
+- **상태 값**: 문서 검증 상태는 `ASSESSING`, `VALIDATED`, `FAILED`이거나 검증 과정에 따라 다른 값일 수 있습니다.
+- **크레딧 차감**: 이 엔드포인트는 SmartEnroll 요금제에서 크레딧을 자동으로 차감합니다.
+- **SmartEnroll 2단계 문서 라이브니스**: `projectFlow.documents.documentLiveness.enabled`가 `true`이면 Verifik은 OCR과 등록부 조회 전에 제출된 신분증 이미지에 문서 라이브니스를 자동으로 실행합니다.
+  - 스푸핑이 감지되면(`isLive: false`) Verifik은 HTTP `409 document_liveness_failed`를 반환하기 **전에** **`onboarding_document_liveness_failed`** 웹훅(포렌식 요약 포함)을 전송합니다.
+  - 통과하면(`isLive: true`) 채워진 **`documentLiveness`** 요약이 `DocumentValidation` 레코드에 첨부되고 `onboarding_document_validation_created` 웹훅에 포함됩니다.
+- **force 플래그**: 필요한 경우 `force` 매개변수를 사용하여 기존 문서 검증을 덮어쓰세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/document-validations/app-registration
 ```
 
-- Body params: `image`, `backImage`, `force`
+- 본문 매개변수: `image`, `backImage`, `force`
 
 </details>

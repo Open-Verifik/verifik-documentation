@@ -221,4 +221,4 @@
 GET https://api.verifik.co/v2/lv/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `fullName`, `documentType`, `includeFormer`
+- 쿼리 매개변수: `documentNumber`, `fullName`, `documentType`, `includeFormer`

@@ -22,8 +22,8 @@ Ative qualquer combinação de métodos de login em uma única grade da Etapa 1 
 
 - **OTP por telefone** (`SMS` / `WhatsApp`)
 - **OTP por e-mail**
-- **Magic Links**
-- **Passkeys (FIDO2 / WebAuthn)**
+- **Links mágicos**
+- **Chaves de acesso (FIDO2 / WebAuthn)**
 - **Login com HumanID** (`loginSettings.humanId`): a opção de rosto e prova de vida. Precisa de um projeto que emita os HumanID. Veja [de onde vêm os HumanID](#human-id-source).
 
 ### Login com HumanID: escolha de onde vêm os HumanID {#human-id-source}

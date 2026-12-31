@@ -1,70 +1,71 @@
 ---
 id: email-validations
-title: Email Validations
+title: "メール検証"
+sidebar_label: "メール認証"
+description: "ユーザーのメールアドレスを処理・検証する中核的な検証システム"
 slug: /resources/email-validations
-description: Core verification system that processes and validates user email addresses
 ---
 
-### Overview
+### 概要
 
-Email Validations are the core verification system within Verifik that processes and validates user email addresses during the authentication and registration process. Think of them as the security checkpoint that ensures users are who they claim to be by verifying their email ownership through secure verification codes.
+メール検証は、認証や登録の過程でユーザーのメールアドレスを処理・検証する、Verifik の中核的な検証システムです。安全な確認コードでメールの所有権を確認し、ユーザーが本人であることを確かめるセキュリティのチェックポイントと考えてください。
 
-### How Email Validations Work
+### メール検証の仕組み
 
-Every Email Validation represents a single email verification session that processes user-submitted email addresses. When someone enters their email during signup, login, or account verification, Verifik creates an Email Validation to send a secure verification code and confirm the user's email ownership.
+各メール検証は、ユーザーが送信したメールアドレスを処理する 1 回の検証セッションを表します。サインアップ、ログイン、アカウント確認の際にメールアドレスが入力されると、Verifik はメール検証を作成し、安全な確認コードを送信してメールの所有権を確認します。
 
-Currently, Email Validations support these types:
+現在、メール検証は次の種類に対応しています。
 
-* **validation** - Standard email verification process
-* **login** - Email verification for user authentication
-* **onboarding** - Email verification for new user registration
-* **oneTimeLink** - Single-use access link verification
+* **validation** - 標準のメール検証プロセス
+* **login** - ユーザー認証のためのメール検証
+* **onboarding** - 新規ユーザー登録のためのメール検証
+* **oneTimeLink** - 1 回限りのアクセスリンクによる検証
 
-### What Email Validations Track
+### メール検証で追跡する内容
 
-Email Validations are comprehensive verification systems that process every aspect of email verification:
+メール検証は、メール確認のあらゆる側面を処理する包括的な検証システムです。
 
-#### Email Information
-* Email address and ownership verification
-* User name and contact details
-* Project and client association
-* Verification method and security settings
+#### メール情報
+* メールアドレスと所有権の確認
+* ユーザー名と連絡先情報
+* プロジェクトとクライアントの関連付け
+* 検証方法とセキュリティ設定
 
-#### Verification Process
-* One-time password (OTP) generation and delivery
-* Email sending status and delivery confirmation
-* Code validation and verification attempts
-* Expiration and security management
+#### 検証プロセス
+* ワンタイムパスワード（OTP）の生成と送信
+* メールの送信状況と到達確認
+* コードの検証と試行回数
+* 有効期限とセキュリティの管理
 
-#### Security Features
-* Rate limiting and abuse prevention
-* Secure code generation and validation
-* Delivery tracking and confirmation
-* Fraud detection and prevention
+#### セキュリティ機能
+* レート制限と不正利用の防止
+* 安全なコードの生成と検証
+* 配信の追跡と確認
+* 不正の検知と防止
 
-### API Endpoints
+### API エンドポイント
 
-#### Create an Email Validation
+#### メール検証を作成する
 ```http
 POST https://api.verifik.co/v2/email-validations
 ```
 
-#### List All Email Validations
+#### すべてのメール検証を一覧表示する
 ```http
 GET https://api.verifik.co/v2/email-validations
 ```
 
-#### Retrieve an Email Validation
+#### メール検証を取得する
 ```http
 GET https://api.verifik.co/v2/email-validations/{validationId}
 ```
 
-#### Validate an Email Validation
+#### メール検証を確認する
 ```http
 POST https://api.verifik.co/v2/email-validations/{validationId}/validate
 ```
 
-### Email Validation Object Structure
+### メール検証オブジェクトの構造
 
 ```json
 {
@@ -82,9 +83,9 @@ POST https://api.verifik.co/v2/email-validations/{validationId}/validate
 }
 ```
 
-### Use Cases
+### ユースケース
 
-- **User Authentication**: Verify email ownership for secure login
-- **Account Registration**: Confirm email addresses during signup
-- **Password Reset**: Verify email ownership for password recovery
-- **Security**: Enhance account security through email verification
+- **ユーザー認証**: 安全なログインのためにメールの所有権を確認します
+- **アカウント登録**: 登録時にメールアドレスを確認
+- **パスワードの再設定**: パスワード復旧のためにメールの所有権を確認します
+- **セキュリティ**: メール検証によってアカウントの安全性を高めます

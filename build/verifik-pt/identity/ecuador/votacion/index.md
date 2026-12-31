@@ -125,10 +125,10 @@ A consulta de **local de votação do Equador** lê o padrón do CNE. `documentT
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentType: "CCEC"`, `documentNumber: "1700000019"` | 200 com província, cantão, paróquia e junta. |
-| Valor obrigatório ausente | Omit `documentType` | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita `documentType` | 409 MissingParameter. |
 | Valor desconhecido | `documentNumber: "1700000092"` | 404 NotFound se o padrón não tiver linha. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -138,4 +138,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/ec/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

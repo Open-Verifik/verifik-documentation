@@ -1,33 +1,38 @@
-# API Key Access via Phone
+# 通过手机获取 API 密钥
 
-> Get your API Key to access Verifik services via phone authentication. Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.
+> 通过短信或 WhatsApp 手机 OTP 验证，以编程方式获取 Verifik JWT 访问令牌。
 > Canonical docs: https://docs.verifik.co/verifik-zh/authentication/api-key-access-via-phone/
 
-### Endpoint
+通过两个步骤以编程方式获取 Verifik JWT 访问令牌：先请求将一次性密码（OTP）发送到您账户的注册手机号，然后确认 OTP 以获取您的 Bearer JWT。
+
+> **TIP: 通过控制台的更快方式**
+已登录 Smart-Agent？您可以直接在 [**Settings → API Keys**](https://ai.verifik.co/settings/api-key) 中创建或复制 API 令牌。
+
+## 步骤 1：请求手机 OTP
+
+### 端点
 
 ```
-https://api.verifik.co/v2/projects/phone-login
+POST https://api.verifik.co/v2/projects/phone-login
 ```
 
-Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.
+发送一次性密码（OTP），以验证该手机号属于您已注册的 Verifik 客户账户。
 
-These services create an OTP (One Time Password) request necessary to validate that the phone or email belongs to a Verifik client.
+### 请求头
 
-### Headers
-
-| Name          | Value              |
+| 姓名          | 值              |
 | ------------- | ------------------ |
 | Content-Type  | `application/json` |
 
-### Parameters
+### 参数
 
-| Name           | Type   | Required | Description                                    |
+| 姓名           | 类型   | 必填 | 说明                                    |
 | -------------- | ------ | -------- | ---------------------------------------------- |
-| `countryCode`  | string | Yes      | Country code for the phone number             |
-| `phone`        | number | Yes      | Phone number                                   |
-| `type`         | string | Yes      | Type of request. Use "login" for authentication |
+| `countryCode`  | string | 是      | 手机号的国家/地区代码             |
+| `phone`        | number | 是      | 电话号码                                   |
+| `type`         | string | 是      | 请求类型。身份验证请使用 "login" |
 
-### Request
+### 请求
 
 #### JavaScript
 
@@ -139,7 +144,7 @@ $response = $client->request('POST', 'https://api.verifik.co/v2/projects/phone-l
 echo $response->getBody();
 ```
 
-### Response
+### 响应
 
 #### 200
 
@@ -153,7 +158,7 @@ echo $response->getBody();
         "countryCode": "+1",
         "phone": "1234566663",
         "phoneGateway": "whatsapp",
-        "otp": "<bcrypt_hashed_otp>",
+        "otp": "$2a$10$fdoxDgtv6J7E4nnZoCORSOiUbpCGOOE5JWghrvAUNZIoX5h81zJLq",
         "expiresAt": "2024-05-29T03:51:26.000Z",
         "phoneData": {
             "title": "Verifik Client"
@@ -199,25 +204,25 @@ echo $response->getBody();
 }
 ```
 
-## OTP Confirmation
+## OTP 确认
 
-### Endpoint
+### 端点
 
 ```
 https://api.verifik.co/v2/projects/phone-login/confirm
 ```
 
-The OTP confirmation services aim to generate a "login" to the Verifik account by validating that the sent OTP matches the one sent to the phone. As a response, the access token is obtained, which the user can use for queries.
+OTP 确认服务通过验证所提交的 OTP 与发送到手机的 OTP 是否一致，来完成 Verifik 账户的 "login"。响应中会返回访问令牌，用户可用其进行查询。
 
-### Parameters
+### 参数
 
-| Name           | Type   | Required | Description                                    |
+| 姓名           | 类型   | 必填 | 说明                                    |
 | -------------- | ------ | -------- | ---------------------------------------------- |
-| `countryCode`  | string | Yes      | Country code for the phone number             |
-| `phone`        | number | Yes      | Phone number                                   |
-| `otp`          | string | Yes      | One Time Password received via phone           |
+| `countryCode`  | string | 是      | 手机号的国家/地区代码             |
+| `phone`        | number | 是      | 电话号码                                   |
+| `otp`          | string | 是      | 通过手机收到的一次性密码           |
 
-### Request
+### 请求
 
 #### JavaScript
 
@@ -329,7 +334,7 @@ $response = $client->request('POST', 'https://api.verifik.co/v2/projects/phone-l
 echo $response->getBody();
 ```
 
-### Response
+### 响应
 
 #### 200
 
@@ -364,13 +369,13 @@ echo $response->getBody();
 }
 ```
 
-### Features
+### 功能
 
--   **Phone Authentication**: Login using phone number with OTP verification
--   **OTP Generation**: Secure one-time password sent via WhatsApp/SMS
--   **Token Generation**: Access token valid for 30 days upon successful authentication
--   **Structured Response**: Organized data format for easy integration
--   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
--   **Error Handling**: Comprehensive error responses for various scenarios
+-   **手机认证**：使用手机号和 OTP 验证登录
+-   **OTP 生成**：通过 WhatsApp/短信发送安全的一次性密码
+-   **令牌生成**：认证成功后，访问令牌有效期为 30 天
+-   **结构化响应**：数据格式规整，便于集成
+-   **多种编程语言**：支持 JavaScript、Python、PHP 和 Swift
+-   **错误处理**：针对各种场景提供完整的错误响应
 
-**Note**: A token generated by this means will be valid for 30 days from the time the successful response is received. Verifik is not responsible for handling the Access Token. It is recommended to be very careful in determining who or what uses it to avoid potential consumption issues.
+**注意**：通过此方式生成的令牌自收到成功响应之时起 30 天内有效。Verifik 不对访问令牌的保管和使用负责。建议您谨慎确定由谁或什么程序使用该令牌，以避免潜在的消耗问题。

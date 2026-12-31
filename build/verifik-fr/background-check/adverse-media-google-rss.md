@@ -1,13 +1,13 @@
-# Adverse Media & Negative News Screening
+# Recherche de presse négative et d'actualités défavorables
 
-> Real-time adverse media and negative news screening for AML/CFT compliance, cross-referencing subjects against financial crime and corruption news feeds.
+> Recherche en temps réel de médias défavorables et d'actualités négatives pour la conformité AML/CFT, en croisant les personnes et entités avec les flux d'actualités sur la criminalité financière et la corruption.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/adverse-media-google-rss/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/media/adverse`
 
-*Global multi-region news search route:* GET https://api.verifik.co/v2/media/google-rss
+*Route de recherche d'actualités mondiale et multirégionale :* GET https://api.verifik.co/v2/media/google-rss
 
 ### Headers
 
@@ -21,12 +21,12 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name of the individual or registered commercial business name. Required if documentNumber is omitted. Example: `PEDRO PABLO RAMIREZ GOMEZ`. |
-| `documentNumber` | `string` | Conditional | — | National ID (CC, NIT, CE). When supplied, the API automatically resolves the official name from national registries before querying. |
-| `documentType` | `string` | No | — | Document type: CC (default), NIT, CE, PAS. |
-| `country` | `string` | No | — | Regional jurisdiction filter: co (Colombia, default), mx (Mexico), us (United States), or global. |
-| `lang` | `string` | No | — | Language of the media search: es (Spanish, default) or en (English). |
-| `limit` | `number` | No | `20` | Maximum number of articles returned (default: 20, maximum: 50). |
+| `fullName` | `string` | Conditional | — | Nom complet de la personne ou raison sociale enregistrée. Requis si documentNumber est omis. Example: `PEDRO PABLO RAMIREZ GOMEZ`. |
+| `documentNumber` | `string` | Conditional | — | Identifiant national (CC, NIT, CE). S'il est fourni, l'API retrouve automatiquement le nom officiel dans les registres nationaux avant la recherche. |
+| `documentType` | `string` | No | — | Type de document : CC (par défaut), NIT, CE, PAS. |
+| `country` | `string` | No | — | Filtre de juridiction régionale : co (Colombie, par défaut), mx (Mexique), us (États-Unis) ou global. |
+| `lang` | `string` | No | — | Langue de la recherche dans les médias : es (espagnol, par défaut) ou en (anglais). |
+| `limit` | `number` | No | `20` | Nombre maximal d'articles renvoyés (par défaut : 20, maximum : 50). |
 
 ### Example Query
 
@@ -119,41 +119,41 @@
 }
 ```
 
-Under **Financial Action Task Force (FATF / GAFI)** recommendations and statutory Anti-Money Laundering and Counter-Terrorist Financing (AML/CFT) regulations, adverse media screening is essential to detect illicit activities before formal convictions or judicial indictments appear on public registries.
+Selon les recommandations du **Groupe d'action financière (FATF / GAFI)** et la réglementation relative à la lutte contre le blanchiment de capitaux et le financement du terrorisme (AML/CFT), la recherche de médias défavorables est essentielle pour détecter des activités illicites avant que des condamnations formelles ou des inculpations n'apparaissent dans les registres publics.
 
-Verifik's Adverse Media API performs real-time searches across indexed news articles, regulatory press releases, and investigative journalism reports via Google News RSS feeds, combining subject names with targeted legal and criminal typologies. The API extracts sentiment, filters false positives, deduplicates headlines, and computes a standardized **AML Risk Score (0–100)**.
-
----
-
-## Targeted Adverse Crime Typologies
-
-The engine automatically expands queries with localized multi-language criminal taxonomy keywords:
-
-- **Financial & Corporate Crimes:** Fraud (*estafa*), embezzlement (*peculado*), bribery (*soborno*), tax evasion (*evasión fiscal*), Ponzi schemes (*captación ilegal*).
-- **AML / CFT:** Money laundering (*lavado de activos*), terrorism financing (*financiación del terrorismo*), shell companies (*empresas de fachada*).
-- **Public Corruption:** Bid-rigging (*cartelización*), influence peddling (*tráfico de influencias*), illicit enrichment (*enriquecimiento ilícito*).
-- **Organized Crime & Penal:** Drug trafficking (*narcotráfico*), extortion (*extorsión*), asset forfeiture (*extinción de dominio*), arrest warrants (*orden de captura*).
+L'API Médias défavorables de Verifik effectue des recherches en temps réel dans les articles de presse indexés, les communiqués des autorités et les enquêtes journalistiques via les flux RSS de Google News, en associant les noms recherchés à des typologies juridiques et criminelles ciblées. L'API extrait le sentiment, filtre les faux positifs, déduplique les titres et calcule un **score de risque AML (0–100)** standardisé.
 
 ---
 
-## API Reference
+## Typologies d'infractions ciblées
 
-### Use Cases
+Le moteur enrichit automatiquement les recherches avec des mots-clés de taxonomie criminelle localisés en plusieurs langues :
 
-- **Enhanced Due Diligence (EDD):** Supplement standard watchlist checks for high-risk clients, PEPs, and corporate counterparties.
-- **Merchant & Executive Onboarding:** Safeguard brand reputation by identifying controversies before formal partnerships or hires.
-- **Ongoing AML Monitoring:** Periodically scan supplier bases for early-warning indicators of regulatory probes or criminal investigations.
+- **Criminalité financière et d'entreprise :** fraude (*estafa*), détournement de fonds (*peculado*), corruption (*soborno*), évasion fiscale (*evasión fiscal*), pyramides de Ponzi (*captación ilegal*).
+- **AML / CFT :** blanchiment d'argent (*lavado de activos*), financement du terrorisme (*financiación del terrorismo*), sociétés écrans (*empresas de fachada*).
+- **Corruption publique :** ententes sur appels d'offres (*cartelización*), trafic d'influence (*tráfico de influencias*), enrichissement illicite (*enriquecimiento ilícito*).
+- **Crime organisé et affaires pénales :** trafic de drogue (*narcotráfico*), extorsion (*extorsión*), confiscation d'avoirs (*extinción de dominio*), mandats d'arrêt (*orden de captura*).
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-Test deterministic risk profiles in sandbox mode:
+### Cas d'usage
 
-| Input Query | Country | Expected Result |
+- **Vigilance renforcée (EDD) :** complétez les contrôles habituels sur listes de surveillance pour les clients à haut risque, les PEP et les contreparties d'entreprise.
+- **Intégration de commerçants et de dirigeants :** protégez la réputation de votre marque en repérant les controverses avant tout partenariat ou recrutement officiel.
+- **Surveillance AML continue :** analysez périodiquement votre base de fournisseurs pour repérer les signes avant-coureurs d'enquêtes réglementaires ou pénales.
+
+---
+
+## Tests en sandbox
+
+Testez des profils de risque déterministes en mode sandbox :
+
+| Requête d'entrée | Pays | Résultat attendu |
 | :--- | :--- | :--- |
-| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | High AML Risk profile (`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
-| `MARIA FERNANDA ROJAS` / `12345678` | `co` | Clean record (`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
+| `PEDRO PABLO RAMIREZ GOMEZ` / `75086330` | `co` | Profil à risque AML élevé (`hasAdverseMedia: true`, `riskScore: 85`, `riskLevel: "HIGH"`). |
+| `MARIA FERNANDA ROJAS` / `12345678` | `co` | Dossier sans signalement (`hasAdverseMedia: false`, `riskScore: 0`, `riskLevel: "LOW"`). |
 
 Référence Markdown en texte brut
 
@@ -163,4 +163,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/media/adverse
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`, `country`, `lang`, `limit`

@@ -1,13 +1,13 @@
-# Resend an App Registration Link
+# Renvoyer un lien d'inscription d'application
 
-> Generate a fresh hosted SmartEnroll continuation URL for an incomplete App Registration
+> Générez une nouvelle URL SmartEnroll hébergée pour poursuivre une inscription d'application incomplète
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/app-registrations/resend-an-app-registration-link/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/app-registrations/{id}/resend-link`
 
-Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App Registration. Redirect the end user to data.link so they resume from the current step instead of starting a new sign-up.
+Générez une nouvelle URL SmartEnroll hébergée pour poursuivre une inscription d'application existante et incomplète. Redirigez l'utilisateur final vers data.link pour qu'il reprenne à l'étape en cours au lieu de recommencer une inscription.
 
 ### Headers
 
@@ -20,14 +20,14 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | App Registration _id to resume. Path parameter. |
+| `id` | `string` | Yes | — | _id de l'inscription d'application à reprendre. Paramètre de chemin. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `sendEmail` | `boolean` | No | — | If true (or "true"), email the continuation link to the enrollee. If omitted or false, only return token and link. |
-| `recipientEmail` | `string` | No | — | Override the email recipient. Super-admin only. Client tokens must omit this field; the enrollee email on the registration is used. |
+| `sendEmail` | `boolean` | No | — | Avec true (ou "true"), le lien de reprise est envoyé par e-mail à la personne inscrite. S'il est omis ou vaut false, seuls token et link sont renvoyés. |
+| `recipientEmail` | `string` | No | — | Remplace le destinataire de l'e-mail. Réservé aux super-administrateurs. Les jetons client doivent omettre ce champ ; l'e-mail figurant dans l'inscription est alors utilisé. |
 
 ### Example Path Parameters
 
@@ -54,9 +54,9 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
   "data": {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "link": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "firstName": "Robert",
-    "lastName": "Sánchez",
-    "fullName": "Robert Sánchez",
+    "firstName": "Alex",
+    "lastName": "Rivera",
+    "fullName": "Alex Rivera",
     "email": "alex.rivera@example.com",
     "step": "signUpForm",
     "steps": {
@@ -113,13 +113,13 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 }
 ```
 
-### Notes
+### Remarques
 
 - **Hosted URL**: `data.link` is `{accessAppUrl}/verify/{projectId}?token={token}`. Production host is `https://access.verifik.co`.
-- **Resume, do not recreate**: Do not call `POST /v2/app-registrations` again with the same email or phone. That returns `409:email_is_registered_already` or `409:phone_is_registered_already`.
-- **Create token window**: The JWT from create is valid for **120 minutes**. After it expires, mint a new link here instead of reusing the original URL.
-- **Not a resume URL**: [`GET /v2/app-registrations/{id}`](/resources/app-registrations/retrieve-an-app-registration) and [`PUT /{id}/sync`](/resources/app-registrations/sync-app-registration-status) do not generate a hosted continuation URL. `smartLink` on the App Registration object is the OneTimeLink product (`link.verifik.co`), not this flow.
-- **Authorization**: Enrollee session tokens cannot call this endpoint. Use the client API token that owns the project.
+- **Reprendre, ne pas recréer** : ne rappelez pas `POST /v2/app-registrations` avec le même e-mail ou téléphone. L'appel renverrait `409:email_is_registered_already` ou `409:phone_is_registered_already`.
+- **Durée du jeton de création** : le JWT renvoyé à la création est valable **120 minutes**. Une fois expiré, générez un nouveau lien ici au lieu de réutiliser l'URL d'origine.
+- **Pas une URL de reprise** : [`GET /v2/app-registrations/{id}`](/verifik-fr/resources/app-registrations/retrieve-an-app-registration) et [`PUT /{id}/sync`](/verifik-fr/resources/app-registrations/sync-app-registration-status) ne génèrent pas d'URL de reprise hébergée. `smartLink` dans l'objet App Registration correspond au produit OneTimeLink (`link.verifik.co`), et non à ce flux.
+- **Autorisation** : les jetons de session des personnes inscrites ne peuvent pas appeler cet endpoint. Utilisez le jeton d'API client propriétaire du projet.
 
 Référence Markdown en texte brut
 
@@ -129,5 +129,5 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/app-registrations/{id}/resend-link
 ```
 
-- Path params: `id`
-- Body params: `sendEmail`, `recipientEmail`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `sendEmail`, `recipientEmail`

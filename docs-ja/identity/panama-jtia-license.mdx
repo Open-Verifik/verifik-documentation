@@ -159,10 +159,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentNumber: "8-224-2444"` | 正規化された市民証と免許のある 200。 |
-| 必須値が無い | Omit cédula, license, and name | 409 MissingParameter。 |
+| 必須値が無い | cédula、免許、氏名を省略 | 409 MissingParameter。 |
 | 不明な値 | `documentNumber: "1-1-1"` | 市民証を正規化できなければ 409、JTIA に行が無ければ 404。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
@@ -173,6 +173,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/pa/professional/jtia
 ```
 
-- Query params: `documentNumber`, `licenseNumber`, `fullName`
+- クエリパラメータ: `documentNumber`、`licenseNumber`、`fullName`
 
 </details>

@@ -13,7 +13,7 @@ A Verifik foi projetada para evitar aprisionamento em SDKs proprietários pesado
 | **APIs REST próprias** | Controle total de UX sobre mais de 240 consultas de ID, KYB, Veículos, Liveness e Antecedentes | Horas | Personalizado ou apenas backend | [Referência da API](/verifik-pt/api-reference/overview/) |
 | **Captura biométrica Web / Mobile** | Interface de câmera personalizada para PAD facial (`iBeta N2`) e Document Liveness | 1–2 dias | Câmera WebRTC / iOS / Android | [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements/), [Document Liveness](/verifik-pt/resources/document-liveness/) |
 | **SmartAccess OIDC e Passkeys** | Autenticação pronta com OAuth 2.0 / OIDC, PKCE (`S256`), Passkeys e TOTP | Horas | Qualquer biblioteca OIDC ou `@verifik/access*` | [SDKs do SmartAccess](/verifik-pt/access/sdks/), [OIDC e JWKS](/verifik-pt/access/oidc-and-jwks/) |
-| **Verifik MCP (`@verifik/mcp`)** | Descoberta e integração autônomas no Cursor, Claude Code, VS Code e Codex | 2 minutos | Nenhum (orientado por agente) | [IA e MCP](/verifik-pt/ai/mcp/), [Agent Skills](/verifik-pt/ai/skills/) |
+| **MCP da Verifik (`@verifik/mcp`)** | Descoberta e integração autônomas no Cursor, Claude Code, VS Code e Codex | 2 minutos | Nenhum (orientado por agente) | [IA e MCP](/verifik-pt/ai/mcp/), [Agent Skills](/verifik-pt/ai/skills/) |
 
 ---
 
@@ -27,7 +27,7 @@ Inicie jornadas completas de verificação ou autenticação sem precisar constr
 
 | Fluxo hospedado (`access.verifik.co`) | Padrão de URL | Caso de uso |
 | :--- | :--- | :--- |
-| **SmartAccess Sign-In** | `https://access.verifik.co/sign-in/{projectId}` | OTP sem senha, Passkeys, Magic Links, MFA TOTP, OIDC |
+| **Login com SmartAccess** | `https://access.verifik.co/sign-in/{projectId}` | OTP sem senha, Passkeys, Magic Links, MFA TOTP, OIDC |
 | **SmartEnroll (KYC v2)** | `https://access.verifik.co/verify/{projectId}` | Onboarding de identidade (formulário, OCR, Document Liveness, prova de vida facial) |
 | **Retomada de sessão** | `https://access.verifik.co/s/{code}` | Link curto de continuação para cadastros em andamento |
 | **Step-Up Auth vinculado à ação** | `https://access.verifik.co/step-up/{challengeId}` | Desafio AAL2 fail-closed (Passkey, TOTP, prova de vida facial, HumanID, KYC) com provas JWKS ES256 |
@@ -153,7 +153,7 @@ Ao construir sua própria interface de câmera na Web (WebRTC `getUserMedia`), i
 - Informe `os: "IOS" | "ANDROID" | "DESKTOP"` corretamente para alinhar os limiares de qualidade à plataforma.
 - Veja os códigos de rejeição e orientações em [Requisitos de imagem facial](/verifik-pt/biometrics/face-image-requirements/).
 
-### Document Liveness (`POST /v2/document-liveness`)
+### Vivacidade de documentos (`POST /v2/document-liveness`)
 - Fotografe o documento completo sobre uma superfície fosca e contrastada sem reflexo de flash.
 - Envie Base64 puro, `data:image/...;base64,...` ou URL HTTPS Verifik permitida (`JPEG`, `PNG`, `WebP`, `HEIC`, máx. **`8 MB`**).
 - Ajuste calibrações `SOFT` / `REGULAR` / `HARD` por verificação — teste no [Simulador Document Liveness](/verifik-pt/demos/).

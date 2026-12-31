@@ -93,4 +93,4 @@ GET のみ（v3 ルーターに POST なし）。クエリ: documentType, docume
 GET https://api.verifik.co/v3/co/ministerio-de-trabajo/certificados
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

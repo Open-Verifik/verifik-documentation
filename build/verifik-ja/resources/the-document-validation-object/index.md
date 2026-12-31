@@ -1,175 +1,187 @@
-# The Document Validation Object
+# Document Validation オブジェクト
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/the-document-validation-object/
-### Overview
+### 概要
 
-The Document Validation object represents the process of verifying documents within your Verifik projects. This object contains all the information needed to track and manage document verification requests, including document scanning, OCR processing, and validation results.
+Document Validation オブジェクトは、Verifik プロジェクト内の書類検証プロセスを表します。書類のスキャン、OCR 処理、検証結果など、書類検証リクエストの追跡・管理に必要な情報がすべて含まれています。
 
-### Attributes
+### 属性
 
 #### `appRegistration`
 
-Type: string (reference id)
-Required: No
+型: string（参照 ID）
+必須: いいえ
 
-Reference to the AppRegistration object associated with this document validation.
+この書類検証に関連付けられた AppRegistration オブジェクトへの参照。
 
 #### `client`
 
-Type: string (reference id)
-Required: No
+型: string（参照 ID）
+必須: いいえ
 
-Reference to the Client object associated with this document validation.
+この書類検証に関連付けられた Client オブジェクトへの参照。
 
 #### `project`
 
-Type: string (reference id)
-Required: No
+型: string（参照 ID）
+必須: いいえ
 
-Reference to the Project object associated with this document validation.
+この書類検証に関連付けられた Project オブジェクトへの参照。
 
 #### `projectFlow`
 
-Type: string (reference id)
-Required: No
+型: string（参照 ID）
+必須: いいえ
 
-Reference to the ProjectFlow object associated with this document validation.
+この書類検証に関連付けられた ProjectFlow オブジェクトへの参照。
 
 #### `status`
 
-Type: String
-Required: Yes
+型: String
+必須: はい
 
-The current status of the document validation process. Can be:
+書類検証プロセスの現在のステータス。次のいずれかです。
 
-* `"new"` - Validation request created but not yet processed (default)
-* `"pending"` - Document is being processed
-* `"completed"` - Document validation completed successfully
-* `"failed"` - Document validation failed
-* `"expired"` - Validation session has expired
+* `"new"` - 検証リクエストは作成済みで未処理（デフォルト）
+* `"pending"` - 書類を処理中
+* `"completed"` - 書類検証が正常に完了
+* `"failed"` - 書類検証に失敗
+* `"expired"` - 検証セッションの有効期限切れ
 
 #### `documentType`
 
-Type: String
-Required: Yes
+型: String
+必須: はい
 
-The type of document being validated:
+検証対象の書類の種類:
 
-* `"id"` - National ID card
-* `"passport"` - Passport
-* `"driver_license"` - Driver's license
-* `"other"` - Other document type
+* `"id"` - 国民身分証
+* `"passport"` - パスポート
+* `"driver_license"` - 運転免許証
+* `"other"` - その他の種類の書類
 
 #### `country`
 
-Type: String
-Required: Yes
+型: String
+必須: はい
 
-The country code where the document was issued (e.g., "US", "CO", "MX").
+書類が発行された国のコード（例: "US"、"CO"、"MX"）。
 
 #### `documentData`
 
 Type: Object
-Required: No
+必須: いいえ
 
-Contains the extracted document data:
+抽出された書類データが含まれます。
 
-* `firstName` - First name from document
-* `lastName` - Last name from document
-* `middleName` - Middle name from document
-* `documentNumber` - Document number
-* `birthDate` - Birth date
-* `expirationDate` - Document expiration date
-* `issueDate` - Document issue date
-* `gender` - Gender
-* `nationality` - Nationality
+* `firstName` - 書類に記載された名
+* `lastName` - 書類に記載された姓
+* `middleName` - 書類に記載されたミドルネーム
+* `documentNumber` - 書類番号
+* `birthDate` - 生年月日
+* `expirationDate` - 書類の有効期限
+* `issueDate` - 書類の発行日
+* `gender` - 性別
+* `nationality` - 国籍
 
 #### `ocrResults`
 
 Type: Object
-Required: No
+必須: いいえ
 
-Contains OCR processing results:
+OCR 処理の結果が含まれます。
 
-* `confidence` - OCR confidence score
-* `rawText` - Raw extracted text
-* `fields` - Structured field extraction results
+* `confidence` - OCR の信頼度スコア
+* `rawText` - 抽出された生テキスト
+* `fields` - 構造化されたフィールドの抽出結果
 
 #### `validationResults`
 
 Type: Object
-Required: No
+必須: いいえ
 
-Contains validation results:
+検証結果が含まれます。
 
-* `documentAuthenticity` - Document authenticity check result
-* `dataConsistency` - Data consistency check result
-* `livenessDetection` - Liveness detection result
-* `antiSpoofing` - Anti-spoofing detection result
+* `documentAuthenticity` - 書類の真正性チェックの結果
+* `dataConsistency` - データ整合性チェックの結果
+* `livenessDetection` - ライブネス検出の結果
+* `antiSpoofing` - なりすまし検知の結果
 
 #### `images`
 
 Type: Object
-Required: No
+必須: いいえ
 
-Contains document images:
+書類画像が含まれます。
 
-* `frontImage` - Front side image (base64)
-* `backImage` - Back side image (base64)
-* `selfieImage` - Selfie image for comparison
+* `frontImage` - 表面の画像（base64）
+* `backImage` - 裏面の画像（base64）
+* `selfieImage` - 比較用の自撮り画像
 
 #### `riskScore`
 
-Type: Number
-Required: No
+型: Number
+必須: いいえ
 
-Risk assessment score for the validation.
+検証のリスク評価スコア。
 
 #### `age`
 
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-Calculated age from birth date.
+生年月日から算出した年齢。
 
 #### `backUrl`
 
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-URL to redirect back to after validation.
+検証後に戻る先のリダイレクト URL。
 
 #### `frontUrl`
 
-Type: String
-Required: No
+型: String
+必須: いいえ
 
-URL to redirect to front after validation.
+検証後にフロントへリダイレクトする URL。
+
+#### `documentLiveness`
+
+Type: string (reference id) | Object
+必須: いいえ
+
+紐付けられた [`DocumentLiveness`](/verifik-ja/resources/the-document-liveness-object) レコードへの参照（または展開された要約オブジェクト）。SmartEnroll のステップ 2（`projectFlow.documents.documentLiveness.enabled`）で自動作成されるか、SmartScan の再実行（`documentValidationId` を指定した `POST /v2/document-liveness`）によって付加されます。`isLive`、`aggregatedScore`、パイプラインごとの確率、`decisionConfidence`、任意の `forensicAnalysis` が含まれます。
+
+#### `manualReviewLog`
+
+Type: Array of Object
+必須: いいえ
+
+手動の書類検証と手動の氏名審査（`PUT /v2/document-validations/:id/manual-verification` と `PUT /v2/document-validations/:id/manual-name-review`）の監査履歴。審査者、`namesMatch`、`note`、`reviewedAt` を記録します。
 
 #### `createdAt`
 
-Type: Date
-Required: Yes
+型: Date
+必須: はい
 
-Timestamp when the document validation was created.
+書類検証の作成日時。
 
 #### `updatedAt`
 
-Type: Date
-Required: Yes
+型: Date
+必須: はい
 
-Timestamp when the document validation was last updated.
+書類検証の最終更新日時。
 
 #### `completedAt`
 
-Type: Date
-Required: No
+型: Date
+必須: いいえ
 
-Timestamp when the document validation was completed successfully.
+書類検証が正常に完了した日時。
 
-### Example Object
-
-## Example Object
+### オブジェクトの例
 
 ```json
 {
@@ -178,9 +190,9 @@ Timestamp when the document validation was completed successfully.
   "client": "client_123456789",
   "project": "project_123456789",
   "projectFlow": "flow_123456789",
-  "status": "completed",
-  "documentType": "id",
-  "country": "US",
+  "status": "VALIDATED",
+  "documentType": "CC",
+  "country": "CO",
   "documentData": {
     "firstName": "John",
     "lastName": "Doe",
@@ -190,48 +202,40 @@ Timestamp when the document validation was completed successfully.
     "expirationDate": "2030-01-15",
     "issueDate": "2020-01-15",
     "gender": "M",
-    "nationality": "US"
+    "nationality": "CO"
   },
   "ocrResults": {
     "confidence": 0.95,
-    "rawText": "US DRIVER LICENSE...",
+    "rawText": "REPUBLICA DE COLOMBIA...",
     "fields": {
       "firstName": "John",
       "lastName": "Doe"
     }
   },
-  "validationResults": {
-    "documentAuthenticity": "passed",
-    "dataConsistency": "passed",
-    "livenessDetection": "passed",
-    "antiSpoofing": "passed"
+  "documentLiveness": {
+    "_id": "69001b0d3440483cbaae2d68",
+    "isLive": true,
+    "aggregatedScore": 0.8921,
+    "screenReplayScore": 0.9412
   },
-  "images": {
-    "frontImage": "base64_encoded_front_image",
-    "backImage": "base64_encoded_back_image",
-    "selfieImage": "base64_encoded_selfie_image"
-  },
+  "manualReviewLog": [],
   "riskScore": 0.05,
   "age": "34",
-  "backUrl": "https://example.com/back",
-  "frontUrl": "https://example.com/front",
-  "createdAt": "2024-01-15T10:30:00Z",
-  "updatedAt": "2024-01-15T10:32:00Z",
-    "completedAt": "2024-01-15T10:32:00Z"
-}
-```
+  "createdAt": "2026-10-30T10:30:00Z",
+  "updatedAt": "2026-10-30T10:32:00Z",
+  "completedAt": "2026-10-30T10:32:00Z"
 }
 ```
 
-### Features
+### 機能
 
-- **Unique Identification**: Each validation has a unique ID for reference
-- **Multiple States**: Support for different validation process states
-- **Document Types**: Support for IDs, passports, driver's licenses, and others
-- **Extracted Data**: Complete information extracted from the document
-- **OCR Processing**: Optical character recognition results
-- **Validation Results**: Authenticity and consistency verification
-- **Images**: Front, back, and selfie images in base64
-- **Risk Assessment**: Risk score for the validation
-- **Complete Timestamps**: Record of creation, update, and completion
-- **Context Information**: Client, project, and project flow data
+- **一意の識別**: 各検証には参照用の一意の ID があります
+- **複数の状態**: 検証プロセスのさまざまな状態に対応しています
+- **書類の種類**: 身分証、パスポート、運転免許証などに対応しています
+- **抽出データ**: 書類から抽出された完全な情報
+- **OCR 処理**: 光学文字認識の結果
+- **検証結果**: 真正性と整合性の確認
+- **画像**: base64 形式の表面、裏面、自撮り画像
+- **リスク評価**: 検証のリスクスコア
+- **完全なタイムスタンプ**: 作成、更新、完了の記録
+- **コンテキスト情報**: クライアント、プロジェクト、プロジェクトフローのデータ

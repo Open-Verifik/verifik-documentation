@@ -7,10 +7,10 @@
 
 **DELETE** `https://api.verifik.co/v2/biometric-validations/{id}`
 
-Permanently deletes the Biometric Validation associated with an App Registration and cleanly unlinks both the biometricValidation and person references so the user can re-enroll or be purged.
+永久删除与应用注册关联的生物识别验证，并彻底解除 biometricValidation 和 person 两个引用，以便用户重新注册或被清除。
 
-- Permanent irreversible delete
-- Unlinks AppRegistration & Person
+- 永久删除，不可恢复
+- 解除与 AppRegistration 和 Person 的关联
 
 ### Headers
 
@@ -23,7 +23,7 @@ Permanently deletes the Biometric Validation associated with an App Registration
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal ObjectId of the App Registration / Biometric Validation to delete. Example: `674de8df21c72be3cc42b8a7`. |
+| `id` | `string` | Yes | — | 要删除的应用注册/生物识别验证的 24 位十六进制 ObjectId。 Example: `674de8df21c72be3cc42b8a7`. |
 
 ### Example Path Parameters
 
@@ -37,7 +37,7 @@ Permanently deletes the Biometric Validation associated with an App Registration
 
 #### 200 OK
 
-Biometric Validation deleted and unlinked from the App Registration.
+生物识别验证已删除，并已解除与应用注册的关联。
 
 ```json
 {
@@ -50,7 +50,7 @@ Biometric Validation deleted and unlinked from the App Registration.
 
 #### 403 Forbidden
 
-Token lacks required `appRegistrationId` claim or delete permission.
+令牌缺少必需的 `appRegistrationId` 声明或删除权限。
 
 ```json
 {
@@ -61,7 +61,7 @@ Token lacks required `appRegistrationId` claim or delete permission.
 
 #### 404 Not Found
 
-Associated App Registration or Biometric Validation not found.
+未找到关联的应用注册或生物识别验证。
 
 ```json
 {
@@ -70,10 +70,10 @@ Associated App Registration or Biometric Validation not found.
 }
 ```
 
-> **WARNING: Permanent action**
-Deleting a Biometric Validation permanently removes the biometric record and clears the `biometricValidation` link on the associated `AppRegistration`.
+> **WARNING: 永久性操作**
+删除生物识别验证会永久移除该生物识别记录，并清除关联 `AppRegistration` 上的 `biometricValidation` 链接。
 
-Plaintext Markdown Reference
+纯文本 Markdown 参考
 
 ### Endpoint
 
@@ -81,5 +81,5 @@ Plaintext Markdown Reference
 DELETE https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 标头：`Accept: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。

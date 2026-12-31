@@ -1,50 +1,51 @@
 ---
 id: create-an-app-login
-title: Create an App Login
-description: App Logins are created automatically through validation methods
+title: "Créer une connexion à l'application"
+sidebar_label: "Créer une connexion d'application"
+description: "Les App Logins sont créés automatiquement par les méthodes de validation"
 slug: /resources/create-an-app-login
 ---
 
-### Overview
+### Présentation
 
-You cannot create an instance of an `AppLogin` directly. AppLogins are generated automatically when the user performs validation methods defined in the **Project > ProjectFlow**. The AppLogin is tied to the respective validation method used during the login process.
+Vous ne pouvez pas créer directement une instance d'`AppLogin`. Les AppLogins sont générés automatiquement lorsque l'utilisateur effectue les méthodes de validation définies dans **Project > ProjectFlow**. L'AppLogin est lié à la méthode de validation utilisée lors de la connexion.
 
-### Validation Methods
+### Méthodes de validation
 
-AppLogins are created automatically through the following validation methods:
+Les AppLogins sont créés automatiquement par les méthodes de validation suivantes :
 
-#### Email Validation
+#### Validation par e-mail
 
-The AppLogin will contain an `emailValidation` field that tracks the email-related authentication details.
+L'AppLogin contiendra un champ `emailValidation` qui consigne les informations d'authentification par e-mail.
 
-**Steps:**
+**Étapes :**
 
-1. User receives an OTP (One-Time Password) via email
-2. User enters the OTP on the login page or validates it via the [Validate an Email Validation](/resources/validate-an-email-validation) API
-3. Once verified, an AppLogin object is created with `type: email`
+1. L'utilisateur reçoit un OTP (mot de passe à usage unique) par e-mail
+2. L'utilisateur saisit l'OTP sur la page de connexion ou le valide via l'API [Valider une validation d'e-mail](/verifik-fr/resources/validate-an-email-validation)
+3. Une fois la vérification effectuée, un objet AppLogin est créé avec `type: email`
 
-See: [Email Access Example](/resources/email-access-example)
+See: [Email Access Example](/verifik-fr/resources/email-access-example)
 
-#### Phone Validation
+#### Validation par téléphone
 
-The AppLogin will contain a `phoneValidation` field capturing the phone authentication.
+L'AppLogin contiendra un champ `phoneValidation` qui consigne l'authentification par téléphone.
 
-**Steps:**
+**Étapes :**
 
-1. User receives an OTP via SMS
-2. User inputs the OTP to log in or validates it via the [Validate a Phone Validation](/resources/validate-a-phone-validation) API
-3. Once the OTP is validated, an AppLogin object is created with `type: phone`
+1. L'utilisateur reçoit un OTP par SMS
+2. L'utilisateur saisit l'OTP pour se connecter ou le valide via l'API [Valider une validation de téléphone](/verifik-fr/resources/validate-a-phone-validation)
+3. Une fois l'OTP validé, un objet AppLogin est créé avec `type: phone`
 
-#### Biometric Validation
+#### Validation biométrique
 
-The AppLogin will include a `biometricValidation` field recording the biometric authentication event.
+L'AppLogin inclura un champ `biometricValidation` qui consigne l'événement d'authentification biométrique.
 
-**Steps:**
+**Étapes :**
 
-1. User provides biometric data (e.g., facial recognition, fingerprint)
-2. The biometric data is validated using liveness detection in the web app or via the [Validate an App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation) API
-3. Upon successful validation, an AppLogin object is generated with `type: faceLiveness`
+1. L'utilisateur fournit des données biométriques (par exemple, reconnaissance faciale, empreinte digitale)
+2. Les données biométriques sont validées par détection de vivacité dans l'application web ou via l'API [Valider une validation biométrique de connexion](/verifik-fr/resources/validate-an-app-login-biometric-validation)
+3. Une fois la validation réussie, un objet AppLogin est généré avec `type: faceLiveness`
 
-### Notes
+### Remarques
 
-Since AppLogins are automatically created during the interaction process with the **ProjectFlow**'s login methods (email, phone, or biometrics), you do not need to manually create them. Instead, focus on ensuring the correct validation methods are implemented in the login flow.
+Les AppLogins étant créés automatiquement lors de l'interaction avec les méthodes de connexion du **ProjectFlow** (e-mail, téléphone ou biométrie), vous n'avez pas à les créer manuellement. Veillez plutôt à ce que les bonnes méthodes de validation soient mises en place dans le flux de connexion.

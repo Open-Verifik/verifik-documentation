@@ -1,26 +1,26 @@
-# Renew your token (JWT)
+# 续期您的令牌（JWT）
 
-> Renew your access token to extend its validity period. This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days.
+> 续期您的访问令牌以延长其有效期。此方法用于续期通过其他登录接口生成的访问令牌，该令牌的有效期为 30 天。
 > Canonical docs: https://docs.verifik.co/verifik-zh/authentication/renew-your-token-jwt/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/auth/session`
 
-This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days. After this period, it is necessary to generate a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens t…
+在 30 天到期之前延长有效的 Verifik JWT 访问令牌的有效期。请在 Authorization 请求头中传入当前有效的令牌，并附上 origin=refresh 以及可选的 expiresIn 时长（以月为单位）。
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Authorization` | `<token>` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `origin` | `string` | No | — | Define what we are going to do with the token. In this case, the action will be "refresh". |
-| `expiresIn` | `number` | No | — | Number that can range from 1 to any number you wish. Each multiple represents a month, meaning 1: 1 month, 2: two months, 100: 100 months. Example: `120`. |
+| `origin` | `string` | No | — | 定义要对令牌执行的操作。此处的操作为 "refresh"。 |
+| `expiresIn` | `number` | No | — | 可从 1 到任意数字。每个单位代表一个月，即 1：1 个月，2：两个月，100：100 个月。 Example: `120`. |
 
 ### Example Query
 
@@ -64,21 +64,21 @@ This method is responsible for renewing the access token generated using other l
 }
 ```
 
-### Features
+### 功能
 
--   **Token Renewal**: Renew access tokens to extend their validity period
--   **30-Day Validity**: Extended tokens remain valid for 30 days
--   **Simple Process**: Only requires the existing valid token
--   **Structured Response**: Organized data format for easy integration
--   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
--   **Error Handling**: Comprehensive error responses for various scenarios
+-   **令牌续期**：续期访问令牌以延长其有效期
+-   **30 天有效期**：延长后的令牌在 30 天内有效
+-   **流程简单**：只需现有的有效令牌
+-   **结构化响应**：数据格式规整，便于集成
+-   **多种编程语言**：支持 JavaScript、Python、PHP 和 Swift
+-   **错误处理**：针对各种场景提供完整的错误响应
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/auth/session
 ```
 
-- Query params: `origin`, `expiresIn`
+- 查询参数：`origin`、`expiresIn`

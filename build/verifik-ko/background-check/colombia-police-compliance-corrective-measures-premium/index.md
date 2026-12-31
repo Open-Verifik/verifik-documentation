@@ -1,13 +1,13 @@
-# Police RNMC premium
+# 경찰 RNMC 프리미엄
 
-> CC-only Policía RNMC lookup. Send the document number and Verifik resolves the issue date. Costs 1.20 credits.
+> CC 전용 Policía RNMC 조회입니다. 문서 번호를 보내면 Verifik이 발급일을 확인합니다. 비용은 1.20 크레딧입니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/colombia-police-compliance-corrective-measures-premium/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/policia/rnmc/premium`
 
-CC-only Policía RNMC lookup. Send the document number and Verifik resolves the issue date. Costs 1.20 credits.
+CC 전용 Policía RNMC 조회입니다. 문서 번호를 보내면 Verifik이 발급일을 확인합니다. 비용은 1.20 크레딧입니다.
 
 ### Headers
 
@@ -20,8 +20,8 @@ CC-only Policía RNMC lookup. Send the document number and Verifik resolves the 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Must be CC. |
-| `documentNumber` | `string` | Yes | — | Citizenship card number, without spaces or dots. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | CC여야 합니다. |
+| `documentNumber` | `string` | Yes | — | 시민증 번호(공백이나 점 제외). Example: `123456789`. |
 
 ### Example Query
 
@@ -32,26 +32,26 @@ CC-only Policía RNMC lookup. Send the document number and Verifik resolves the 
 }
 ```
 
-Same corrective-measures result as [Police RNMC](/background-check/colombia-police-compliance-corrective-measures). You send a Colombian citizenship card number. Verifik resolves the issue date. You do not send `date`.
+[경찰 RNMC](/verifik-ko/background-check/colombia-police-compliance-corrective-measures)와 동일한 시정 조치 결과를 제공합니다. 콜롬비아 시민증 번호를 보내면 Verifik이 발급일을 확인합니다. `date`는 보내지 않습니다.
 
-## Which lookup to use
+## 어떤 조회를 사용할지
 
-| | Standard RNMC | RNMC premium |
+| | RNMC 표준 | RNMC 프리미엄 |
 | --- | --- | --- |
-| Endpoint | `GET /v2/co/policia/rnmc` | `GET /v2/co/policia/rnmc/premium` |
-| Credits | **0.30** | **1.20** |
-| Document types | `CC`, `CE`, `PPT`, `PA` | `CC` only |
-| Expedition date | You send `date` (`DD/MM/YYYY`) | Not an input. Verifik resolves it |
-| Result | Pending corrective measures | The same fields |
+| 엔드포인트 | `GET /v2/co/policia/rnmc` | `GET /v2/co/policia/rnmc/premium` |
+| 크레딧 | **0.30** | **1.20** |
+| 문서 유형 | `CC`, `CE`, `PPT`, `PA` | `CC`만 지원 |
+| 발급일 | `date`(`DD/MM/YYYY`) 전송 | 입력 항목이 아닙니다. Verifik이 확인합니다 |
+| 결과 | 미이행 시정 조치 | 동일한 필드 |
 
-Use the standard lookup when you already have the expedition date, or when the document is `CE`, `PPT`, or `PA`. Use premium when you only have a `CC` number and want Verifik to resolve the issue date. Premium costs more because that extra resolution is included.
+이미 발급일을 알고 있거나 문서가 `CE`, `PPT` 또는 `PA`인 경우 표준 조회를 사용하세요. `CC` 번호만 있고 Verifik이 발급일을 확인하기를 원하면 프리미엄을 사용하세요. 프리미엄은 이 추가 확인이 포함되어 비용이 더 높습니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/co/policia/rnmc/premium
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

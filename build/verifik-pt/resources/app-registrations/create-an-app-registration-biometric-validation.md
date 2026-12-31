@@ -1,13 +1,13 @@
-# Create an App Registration Biometric Validation
+# Criar uma validação biométrica de registro de aplicativo
 
-> Create a biometric validation for an app registration using facial recognition and liveness detection
+> Crie uma validação biométrica para um registro de aplicativo usando reconhecimento facial e prova de vida
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/app-registrations/create-an-app-registration-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/app-registration`
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the onboarding process. This process ensures the authenticity of users by verifying their unique biometric characteristics through advanced security technology. T…
+Uma validação biométrica é uma instância no sistema da Verifik que permite processar e validar a identidade dos usuários por reconhecimento facial e prova de vida durante o onboarding. Esse processo garante a autenticidade dos usuários ao verificar suas características biométricas únicas com tecnologia de segurança avançada…
 
 ### Headers
 
@@ -20,9 +20,9 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | Yes | — | Base64 encoded facial image that will be used for biometric validation and liveness detection. The image should be in data URI format (e.g., data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...) |
-| `os` | `string` | Yes | — | Operating system of the device. Valid values: DESKTOP, IOS, ANDROID |
-| `force` | `boolean` | No | `s` | Optional flag to force creation even if a person already exists. Defaults to false. When set to true, this will override existing person records if needed |
+| `image` | `string` | Yes | — | Imagem facial codificada em Base64 que será usada para validação biométrica e prova de vida. A imagem deve estar no formato data URI (por exemplo, data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...) |
+| `os` | `string` | Yes | — | Sistema operacional do dispositivo. Valores válidos: DESKTOP, IOS, ANDROID |
+| `force` | `boolean` | No | `s` | Indicador opcional para forçar a criação mesmo que a pessoa já exista. O padrão é false. Quando definido como true, substitui os registros de pessoa existentes, se necessário |
 
 ### Example Request Body
 
@@ -109,18 +109,18 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 ```
 
 > **WARNING**
-The JWT Token you should use when creating `App Registration Biometric Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+O token JWT que você deve usar ao criar `App Registration Biometric Validations` é fornecido pelo `App Registration` na criação. Você deve usar o token retornado ao criar um [registro de aplicativo](/verifik-pt/resources/app-registrations/create-an-app-registration) para autenticar esta requisição.
 
-### Notes
+### Notas
 
-- **App Registration Required**: This endpoint requires an active app registration session with status "STARTED" or "ONGOING".
-- **Liveness Detection**: Advanced anti-spoofing technology ensures the person being verified is physically present.
-- **Collection Integration**: The project must have an assigned collection for biometric data storage.
-- **Person Creation**: A person record is automatically created and linked to the app registration.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **Image Processing**: Facial images are processed for both biometric matching and liveness detection.
-- **Force Flag**: Use the force flag to override existing person records if needed.
-- **Liveness Configuration**: The system uses default liveness settings from the project flow (minimum score: 0.6, search mode: ACCURATE, search minimum score: 0.9). These can be customized in your project flow configuration.
+- **Registro de aplicativo obrigatório**: este endpoint exige uma sessão ativa de registro de aplicativo com status "STARTED" ou "ONGOING".
+- **Prova de vida**: tecnologia antifalsificação avançada garante que a pessoa verificada esteja fisicamente presente.
+- **Integração com coleção**: o projeto deve ter uma coleção atribuída para armazenar os dados biométricos.
+- **Criação da pessoa**: um registro de pessoa é criado automaticamente e vinculado ao registro de aplicativo.
+- **Cobrança de créditos**: este endpoint debita automaticamente créditos do seu plano SmartEnroll.
+- **Processamento de imagem**: as imagens faciais são processadas tanto para correspondência biométrica quanto para prova de vida.
+- **Indicador force**: use o indicador force para substituir registros de pessoa existentes, se necessário.
+- **Configuração da prova de vida**: o sistema usa as configurações padrão de prova de vida do fluxo de projeto (pontuação mínima: 0.6, modo de busca: ACCURATE, pontuação mínima de busca: 0.9). Elas podem ser personalizadas na configuração do seu fluxo de projeto.
 
 Referência Markdown em texto simples
 
@@ -130,4 +130,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/biometric-validations/app-registration
 ```
 
-- Body params: `image`, `os`, `force`
+- Parâmetros do corpo: `image`, `os`, `force`

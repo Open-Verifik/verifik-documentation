@@ -146,4 +146,4 @@ Verifik の DIAN 確認 API は、公的データを用いてコロンビア企�
 GET https://api.verifik.co/v2/co/company/dian
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

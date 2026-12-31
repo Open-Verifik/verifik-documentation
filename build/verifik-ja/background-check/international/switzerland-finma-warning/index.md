@@ -103,7 +103,7 @@ FINMAの警告リストは、スイスで認可なく金融サービスを提供
 - **不正防止:** 金融仲介者の登録時に、無許可営業の警告を確認します。
 - **記録:** 認証済みレスポンスを登録ファイルに残します。
 
-### Notes
+### 備考
 
 - `fullName` または `documentNumber` を送ってください。少なくとも一方は必須です。両方がない場合、API は HTTP 409、コード `MissingParameter`、メッセージ `Either fullName or documentNumber must be provided` を返します。
 - `foundInSwitzerlandFinmaWarning` は、このリストの記録と一致すると `true`、一致しないと `false` です。不一致のとき `details` は空のオブジェクトです。
@@ -120,4 +120,4 @@ FINMAの警告リストは、スイスで認可なく金融サービスを提供
 GET https://api.verifik.co/v2/switzerland-finma-warning
 ```
 
-- Query params: `fullName`, `documentNumber`
+- クエリパラメータ: `fullName`、`documentNumber`

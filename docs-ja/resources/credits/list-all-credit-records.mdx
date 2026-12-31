@@ -1,33 +1,34 @@
 ---
 id: list-all-credit-records
-title: List All Credit Records
-description: Retrieve a list of all credit records with optional filtering and pagination
-slug: /resources/list-all-credit-records
+title: "すべてのクレジットレコードを一覧表示する"
+sidebar_label: "すべてのクレジット記録の一覧"
+description: "すべてのクレジットレコードの一覧を取得します。フィルタリングとページ分割も利用できます"
 hide_table_of_contents: true
+slug: /resources/list-all-credit-records
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Credit Records
+# すべてのクレジットレコードを一覧表示する
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/credits"
-	title="List All Credit Records"
-	summary="Retrieve a list of Credit records in Verifik's system. This endpoint returns an array of credit objects, each containing detailed information about credit transactions, balances, and associated client accounts."
+	title="すべてのクレジットレコードを一覧表示する"
+	summary="Verifik システム内のクレジットレコードの一覧を取得します。このエンドポイントはクレジットオブジェクトの配列を返し、各オブジェクトには取引、残高、関連するクライアントアカウントの詳細情報が含まれます。"
 	headers={[
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format."
+			"description": "レスポンス形式。"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Your Verifik JWT Bearer token."
+			"description": "Verifik の JWT Bearer トークン。"
 		}
 	]}
 	queryParams={[
@@ -35,21 +36,21 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "Number",
 			"required": false,
-			"description": "Specifies the page number for pagination, starting from 1.",
+			"description": "ページ分割で取得するページ番号を指定します。1 から始まります。",
 			"example": "1"
 		},
 		{
 			"name": "perPage",
 			"type": "Number",
 			"required": false,
-			"description": "Defines the number of items per page for pagination.",
+			"description": "ページ分割での 1 ページあたりの件数を定義します。",
 			"example": "20"
 		},
 		{
 			"name": "populates[]",
 			"type": "String",
 			"required": false,
-			"description": "Populates the specified field, transforming identifier references into full objects. Available options: client, superAdmin",
+			"description": "指定したフィールドを展開し、識別子の参照を完全なオブジェクトに変換します。使用できる値: client、superAdmin",
 			"enum": [
 				"client",
 				"superAdmin"
@@ -59,7 +60,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherestatus",
 			"type": "String",
 			"required": false,
-			"description": "Where condition to filter by status. Options: approved, pending, failed, postPaid",
+			"description": "ステータスで絞り込む where 条件。使用できる値: approved、pending、failed、postPaid",
 			"enum": [
 				"approved",
 				"pending",
@@ -71,7 +72,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherecategory",
 			"type": "String",
 			"required": false,
-			"description": "Where condition to filter by category. Options: purchase, usage",
+			"description": "カテゴリで絞り込む where 条件。使用できる値: purchase、usage",
 			"enum": [
 				"purchase",
 				"usage"
@@ -130,12 +131,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/credits
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`
+- クエリパラメータ: `page`、`perPage`、`populates[]`、`wherestatus`、`wherecategory`
 
 </details>

@@ -1,13 +1,13 @@
-# Colombia — Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)
+# Colômbia — Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)
 
-> Query penal execution dockets, sentence compliance, custodial status (PPL), and parole orders across 25 Colombian JEPMS judicial districts.
+> Consulte processos de execução penal, cumprimento de penas, situação de custódia (PPL) e decisões de liberdade condicional em 25 distritos judiciais JEPMS da Colômbia.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/colombia-rama-jepms/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/rama/jepms`
 
-*Alias route:* GET https://api.verifik.co/v2/co/rama/juzgado/expedientes
+*Rota alternativa:* GET https://api.verifik.co/v2/co/rama/juzgado/expedientes
 
 ### Headers
 
@@ -21,10 +21,10 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Conditional | — | Colombian national ID or foreigner ID number. Required if lastName is not specified. Example: `75086330`. |
-| `documentType` | `string` | No | — | Document type: CC (default), CE, PAS, TI. |
-| `lastName` | `string` | Conditional | — | Defendant surname. Required if documentNumber is not provided. |
-| `city` | `string` | No | `s` | Judicial city district slug (e.g. bogota, medellin, cali). Defaults to bogota. Set to all to search all major judicial circuits concurrently. |
+| `documentNumber` | `string` | Conditional | — | Número do documento nacional colombiano ou da identidade de estrangeiro. Obrigatório se lastName não for informado. Example: `75086330`. |
+| `documentType` | `string` | No | — | Tipo de documento: CC (padrão), CE, PAS, TI. |
+| `lastName` | `string` | Conditional | — | Sobrenome do réu. Obrigatório se documentNumber não for informado. |
+| `city` | `string` | No | `s` | Slug da cidade do distrito judicial (ex.: bogota, medellin, cali). O padrão é bogota. Use all para pesquisar todos os principais circuitos judiciais ao mesmo tempo. |
 
 ### Example Query
 
@@ -97,45 +97,45 @@
 }
 ```
 
-The **Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)** are specialized courts within the Colombian Judiciary (**Rama Judicial**) tasked with supervising the execution, enforcement, and compliance of criminal sentences and security measures under the Colombian Penal Code (*Ley 599 de 2000*) and Criminal Procedure Code (*Ley 906 de 2004*).
+Os **Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)** são tribunais especializados do Judiciário colombiano (**Rama Judicial**), encarregados de supervisionar a execução, a aplicação e o cumprimento de sentenças penais e medidas de segurança segundo o Código Penal colombiano (*Ley 599 de 2000*) e o Código de Processo Penal (*Ley 906 de 2004*).
 
-Unlike general trial court dockets, JEPMS records specifically track individuals who have received formal criminal convictions. The system provides real-time visibility into prison execution status (*PPL - Persona Privada de la Libertad*), home detention (*prisión domiciliaria*), conditional parole (*libertad condicional*), work-release benefits, and sentence termination orders.
+Ao contrário dos processos de tribunais comuns, os registros do JEPMS acompanham especificamente pessoas com condenação penal formal. O sistema oferece visibilidade em tempo real da execução da pena em prisão (*PPL - Persona Privada de la Libertad*), prisão domiciliar (*prisión domiciliaria*), liberdade condicional (*libertad condicional*), benefícios de trabalho externo e ordens de extinção da pena.
 
 ---
 
-## Supported Judicial Districts
+## Distritos judiciais disponíveis
 
-The API connects directly to the official judicial information system across **25 judicial districts**:
+A API se conecta diretamente ao sistema oficial de informações judiciais em **25 distritos judiciais**:
 
-| Region | Supported City Slugs |
+| Região | Slugs de cidade aceitos |
 | :--- | :--- |
-| **Capital & Central** | `bogota`, `tunja`, `ibague`, `neiva`, `villavicencio`, `acacias` |
-| **Antioquia & Coffee Axis** | `medellin`, `pereira`, `manizales`, `armenia` |
-| **Southwestern** | `cali`, `palmira`, `buga`, `popayan`, `pasto`, `florencia` |
-| **Caribbean & Northern** | `barranquilla`, `cartagena`, `santamarta`, `valledupar`, `monteria`, `bucaramanga` |
-| **Frontier & Amazonian** | `arauca`, `quibdo`, `leticia` |
+| **Capital e centro** | `bogota`, `tunja`, `ibague`, `neiva`, `villavicencio`, `acacias` |
+| **Antioquia e Eixo Cafeeiro** | `medellin`, `pereira`, `manizales`, `armenia` |
+| **Sudoeste** | `cali`, `palmira`, `buga`, `popayan`, `pasto`, `florencia` |
+| **Caribe e norte** | `barranquilla`, `cartagena`, `santamarta`, `valledupar`, `monteria`, `bucaramanga` |
+| **Fronteira e Amazônia** | `arauca`, `quibdo`, `leticia` |
 
 ---
 
-## API Reference
+## Referência da API
 
-### Use Cases
+### Casos de uso
 
-- **Enhanced Criminal Record Verification:** Goes beyond police clearance certificates by identifying active sentence execution proceedings, probation conditions, and pending arrest warrants.
-- **High-Trust Hiring & Security Clearances:** Essential for security guards, bullion transport, armored logistics, education staff, and executive leadership positions.
-- **Legal Compliance:** Ascertain whether an individual is subject to civil rights disqualifications (*inhabilidad para el ejercicio de funciones públicas*) stemming from an ongoing criminal sentence.
+- **Verificação reforçada de antecedentes criminais:** vai além das certidões policiais ao identificar execuções penais em andamento, condições de liberdade vigiada e mandados de prisão pendentes.
+- **Contratações de alta confiança e credenciais de segurança:** essencial para vigilantes, transporte de valores, logística blindada, profissionais da educação e cargos executivos.
+- **Conformidade legal:** verifique se uma pessoa está sujeita à perda de direitos civis (*inhabilidad para el ejercicio de funciones públicas*) decorrente de uma pena criminal em curso.
 
 ---
 
-## Sandbox Probes
+## Testes no sandbox
 
-Test deterministic execution scenarios in sandbox environments:
+Teste cenários determinísticos de execução em ambientes sandbox:
 
-| Identifier | Type | City | Expected Behavior |
+| Identificador | Tipo | Cidade | Comportamento esperado |
 | :--- | :--- | :--- | :--- |
-| `75086330` | `CC` | `bogota` | Active penal execution docket (`hasRecords: true`, `pplStatus: "EN_LIBERTAD_CONDICIONAL"`). |
-| `10254228` | `CC` | `medellin` | Historical docket with completed/extinguished penalty (`pplStatus: "EXTINGUIDA"`). |
-| `12345678` | `CC` | `bogota` | Clean record (`hasRecords: false`, `totalRecords: 0`). |
+| `75086330` | `CC` | `bogota` | Processo de execução penal ativo (`hasRecords: true`, `pplStatus: "EN_LIBERTAD_CONDICIONAL"`). |
+| `10254228` | `CC` | `medellin` | Processo histórico com pena cumprida/extinta (`pplStatus: "EXTINGUIDA"`). |
+| `12345678` | `CC` | `bogota` | Registro limpo (`hasRecords: false`, `totalRecords: 0`). |
 
 Referência Markdown em texto simples
 
@@ -145,4 +145,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/rama/jepms
 ```
 
-- Query params: `documentNumber`, `documentType`, `lastName`, `city`
+- Parâmetros de consulta: `documentNumber`, `documentType`, `lastName`, `city`

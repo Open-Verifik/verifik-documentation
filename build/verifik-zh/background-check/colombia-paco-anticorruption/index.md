@@ -1,13 +1,13 @@
-# Colombia — PACO Anti-Corruption Observatory
+# 哥伦比亚 — PACO 反腐败观察站
 
-> Check consolidated integrity records, SIRI disciplinary sanctions, fiscal liabilities, and SECOP public contract penalties via the official Colombian anti-corruption portal.
+> 通过哥伦比亚官方反腐败门户，查询整合后的诚信记录、SIRI 纪律处分、财政责任以及 SECOP 公共合同处罚。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/colombia-paco-anticorruption/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/paco`
 
-*Alias route:* GET https://api.verifik.co/v2/co/anticorruption
+*别名路由：* GET https://api.verifik.co/v2/co/anticorruption
 
 ### Headers
 
@@ -21,8 +21,8 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Document or tax number (NIT or CC without spaces or hyphens). E.g. 900123456 or 75086330. |
-| `documentType` | `string` | No | — | Document type: CC (default), CE, NIT, TI, PAS. |
+| `documentNumber` | `string` | Yes | — | 证件号码或税号（NIT 或 CC，不含空格或连字符）。例如 900123456 或 75086330。 |
+| `documentType` | `string` | No | — | 证件类型：CC（默认）、CE、NIT、TI、PAS。 |
 
 ### Example Query
 
@@ -139,42 +139,42 @@
 }
 ```
 
-The **Portal Anticorrupción de Colombia (PACO)** is the national transparency observatory and integrity clearinghouse managed by the **Secretaría de Transparencia de la Presidencia de la República**.
+**Portal Anticorrupción de Colombia（PACO）**是由 **Secretaría de Transparencia de la Presidencia de la República** 管理的国家透明度观察平台和诚信信息中心。
 
-PACO unifies and cross-references data across Colombia's primary oversight bodies:
-1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)**: Disciplinary disqualifications and sanctions registered by the competent disciplinary authority.
-2. **Boletín de Responsables Fiscales**: Unresolved fiscal liability rulings issued by the Contraloría General de la República.
-3. **SECOP I, SECOP II & Tienda Virtual**: Administrative contract breach fines, forfeiture declarations, and procurement disqualifications (*inhabilidades para contratar con el Estado*).
-4. **Historical Public Contracting History**: Volume and total contract values executed across municipal, departmental, and national public entities.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Third-Party & Vendor Due Diligence:** Screen prospective suppliers and contractors against government-wide debarment lists before issuing contracts.
-- **M&A and Joint Ventures:** Perform statutory compliance audits on target entities and executive leadership in Colombia.
-- **Public Procurement Compliance:** Verify legal capacity (*habilidad contractual*) to avoid entering into legally void public contracts under Law 80 of 1993 and Law 1474 of 2011 (Anti-Corruption Statute).
+PACO 整合并交叉比对哥伦比亚主要监督机构的数据：
+1. **SIRI（Sistema de Información de Registro de Inhabilidades y Sanciones）**：主管纪律机构登记的资格取消和纪律处分。
+2. **Boletín de Responsables Fiscales**：Contraloría General de la República 作出的尚未了结的财政责任裁定。
+3. **SECOP I、SECOP II 和 Tienda Virtual**：行政合同违约罚款、合同失效声明以及采购资格取消（*inhabilidades para contratar con el Estado*）。
+4. **历史公共合同记录**：在市级、省级和国家级公共实体执行的合同数量和总金额。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-Test deterministic behaviors in sandbox environments using these profiles:
+### 使用场景
 
-| Document Number | Type | Expected Behavior |
+- **第三方与供应商尽职调查：** 在签订合同之前，将潜在供应商和承包商与政府范围内的禁止交易名单进行比对。
+- **并购与合资：** 对哥伦比亚的目标实体及其高管进行法定合规审计。
+- **公共采购合规：** 核实缔约资格（*habilidad contractual*），避免签订依据 Ley 80 de 1993 和 Ley 1474 de 2011（反腐败法）属于无效的公共合同。
+
+---
+
+## 沙盒测试
+
+在沙盒环境中使用以下档案测试结果固定的行为：
+
+| 证件号码 | 类型 | 预期行为 |
 | :--- | :--- | :--- |
-| `900123456` | `NIT` | Corporate contractor profile with 1 fiscal liability and 1 SECOP penalty record (`hasSanctions: true`). |
-| `75086330` | `CC` | Individual contractor profile with active SIRI disciplinary sanction. |
-| `12345678` | `CC` | Clean integrity record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `900123456` | `NIT` | 具有 1 项财政责任和 1 条 SECOP 处罚记录的企业承包商档案（`hasSanctions: true`）。 |
+| `75086330` | `CC` | 存在有效 SIRI 纪律处分的个人承包商档案。 |
+| `12345678` | `CC` | 廉洁记录无异常（`hasSanctions: false`、`totalSanctions: 0`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/co/paco
 ```
 
-- Query params: `documentNumber`, `documentType`
+- 查询参数：`documentNumber`、`documentType`

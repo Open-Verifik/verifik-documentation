@@ -102,17 +102,17 @@
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**유형:** String
+**필수:** 필수
+**값:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**유형:** String
+**필수:** 필수
+**값:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-## Features
+## 기능
 
 - **전체 목록**: 계정의 모든 전화 검증을 조회합니다
 - **페이지네이션**: page 및 limit 제어를 통한 페이지네이션 지원
@@ -131,4 +131,4 @@
 GET https://api.verifik.co/v2/phone-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `countryCode`, `phone`
+- 쿼리 매개변수: `page`, `limit`, `project`, `status`, `type`, `countryCode`, `phone`

@@ -79,7 +79,7 @@ Apague uma Check List sua. A API devolve o documento apagado em `{ data }`. Um O
 
 Apagar não executa consultas e não gasta créditos. O histórico do catálogo e os trabalhos SmartBatch que usaram os mesmos códigos de feature não são removidos.
 
-### Notes
+### Observações
 
 - O corpo `200` é o documento apagado, não um objeto vazio.
 - ObjectIds inválidos e listas de outros clientes devolvem `404` (`check_list_not_found`).
@@ -94,4 +94,4 @@ Referência Markdown em texto simples
 DELETE https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`

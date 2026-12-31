@@ -78,4 +78,4 @@
 GET https://api.verifik.co/v2/co/simit/comparendo
 ```
 
-- Query params: `documentType`, `documentNumber`, `numeroComparendo`, `idOrganismoTransito`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `numeroComparendo`, `idOrganismoTransito`

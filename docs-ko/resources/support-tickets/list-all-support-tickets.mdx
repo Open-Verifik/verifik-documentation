@@ -1,21 +1,22 @@
 ---
 id: list-all-support-tickets
-title: List All Support Tickets
-description: Retrieve a list of all support tickets with optional filtering and pagination
-slug: /resources/list-all-support-tickets
+title: "모든 지원 티켓 목록 조회"
+sidebar_label: "전체 지원 티켓 목록"
+description: "선택적 필터와 페이지네이션으로 모든 지원 티켓 목록을 조회합니다"
 hide_table_of_contents: true
+slug: /resources/list-all-support-tickets
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Support Tickets
+# 모든 지원 티켓 목록 조회
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets"
-	title="List All Support Tickets"
-	summary="Retrieve a list of support tickets with optional filtering and pagination."
+	title="모든 지원 티켓 목록 조회"
+	summary="선택적 필터와 페이지네이션으로 지원 티켓 목록을 조회합니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,35 +36,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "number",
 			"required": false,
-			"description": "Page number for pagination.",
+			"description": "페이지네이션용 페이지 번호.",
 			"example": "1"
 		},
 		{
 			"name": "limit",
 			"type": "number",
 			"required": false,
-			"description": "Number of items per page.",
+			"description": "페이지당 항목 수입니다.",
 			"example": "10"
 		},
 		{
 			"name": "status",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket status.",
+			"description": "티켓 상태로 필터링.",
 			"example": "open"
 		},
 		{
 			"name": "category",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket category.",
+			"description": "티켓 카테고리로 필터링.",
 			"example": "technical"
 		},
 		{
 			"name": "priority",
 			"type": "string",
 			"required": false,
-			"description": "Filter by ticket priority.",
+			"description": "티켓 우선순위로 필터링.",
 			"example": "high"
 		}
 	]}
@@ -112,7 +113,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "오류",
 			"body": {
 				"success": false,
 				"error": "Invalid query parameters",
@@ -125,12 +126,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/support-tickets
 ```
 
-- Query params: `page`, `limit`, `status`, `category`, `priority`
+- 쿼리 매개변수: `page`, `limit`, `status`, `category`, `priority`
 
 </details>

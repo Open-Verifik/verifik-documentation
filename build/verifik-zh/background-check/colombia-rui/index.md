@@ -1,13 +1,13 @@
-# Colombia — RUI Classification
+# 哥伦比亚 — RUI 分类
 
-> Query DNP Ventanilla Social Registro Universal de Ingresos (RUI) classification via GET /v2/co/rui.
+> 通过 GET /v2/co/rui 查询 DNP Ventanilla Social 的 Registro Universal de Ingresos（RUI）分类。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/colombia-rui/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/rui`
 
-This endpoint is GET-only (query parameters). POST is also accepted with the same body fields.
+此接口使用 GET（查询参数）。也接受请求体字段相同的 POST。
 
 ### Headers
 
@@ -20,8 +20,8 @@ This endpoint is GET-only (query parameters). POST is also accepted with the sam
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, TI, PPT, PEP, RC. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation (5–15 characters). Example: `10000001`. |
+| `documentType` | `string` | Yes | — | CC、CE、TI、PPT、PEP、RC 之一。 |
+| `documentNumber` | `string` | Yes | — | 证件号码，不含空格或标点（5–15 个字符）。 Example: `10000001`. |
 
 ### Example Query
 
@@ -76,31 +76,31 @@ This endpoint is GET-only (query parameters). POST is also accepted with the sam
 }
 ```
 
-Verifik queries the **Registro Universal de Ingresos (RUI)** via **DNP Ventanilla Social** using **`documentType`** and **`documentNumber`**.
+Verifik 使用 **`documentType`** 和 **`documentNumber`**，通过 **DNP Ventanilla Social** 查询 **Registro Universal de Ingresos（RUI）**。
 
-> **INFO: Replaces SISBEN**
-This product replaces the retired SISBEN lookup (`GET /v2/co/sisben`). Use **`GET /v2/co/rui`** for current income-group classification from Ventanilla Social.
+> **INFO: 取代 SISBEN**
+本产品取代已停用的 SISBEN 查询（`GET /v2/co/sisben`）。如需获取 Ventanilla Social 当前的收入组分类，请使用 **`GET /v2/co/rui`**。
 
-## What this API returns
+## 此 API 返回的内容
 
-- **`grupoIngresos`** — income-group description when returned by the source
-- **`grupRui`** / **`nivelRui`** — RUI group letter and classification level (for example `A` / `A01`)
-- **Location** — `municipio`, `departamento`, `codMpio`
-- **Person fields** — `nombre`, `sexo`, `edad` when present
-- Document identifiers (`documentType`, `documentNumber`) and a **signed** Verifik response
+- **`grupoIngresos`** — 收入组说明（来源返回时提供）
+- **`grupRui`** / **`nivelRui`** — RUI 组别字母和分类级别（例如 `A` / `A01`）
+- **位置** — `municipio`、`departamento`、`codMpio`
+- **个人字段** — `nombre`、`sexo`、`edad`（如有）
+- 证件标识（`documentType`、`documentNumber`）以及**已签名**的 Verifik 响应
 
-## Notes
+## 说明
 
-- **Sandbox**: use document numbers **`10000001`–`10000010`** (and standard sandbox error fixtures) to exercise classification responses without calling the live source.
-- Treat responses as **sensitive personal data**; comply with Colombian privacy rules.
-- Field presence can vary by source availability; always handle nulls for optional person/location fields.
+- **沙盒**：使用证件号码 **`10000001`–`10000010`**（以及标准沙盒错误用例），无需调用真实数据源即可测试分类响应。
+- 请将响应视为**敏感个人数据**，并遵守哥伦比亚的隐私规定。
+- 字段是否存在可能因数据源的可用性而异；对于可选的个人/位置字段，请始终处理空值。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/co/rui
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

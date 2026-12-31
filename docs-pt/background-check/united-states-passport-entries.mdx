@@ -1,8 +1,8 @@
 ---
 id: united-states-passport-entries
-title: United States - Passport & U.S. entries
-description: Query passport-related U.S. entry and exit information using traveler and passport fields
-slug: /background-check/united-states-passport-entries
+title: "Estados Unidos - Passaporte e entradas nos EUA"
+sidebar_label: "🇺🇸 Estados Unidos — Passaporte e entradas nos EUA"
+description: "Consulte entradas e saídas dos EUA vinculadas ao passaporte usando os dados do viajante e do passaporte"
 hide_table_of_contents: true
 keywords:
   - v2/passport/us/entries
@@ -19,18 +19,19 @@ keywords:
   - /passport/us/entries
   - us/entries
   - /us/entries
+slug: /background-check/united-states-passport-entries
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# United States - Passport & U.S. entries
+# Estados Unidos - Passaporte e entradas nos EUA
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/passport/us/entries"
-	title="United States - Passport & U.S. entries"
-	summary="Submit firstName, lastName, dateOfBirth, passportNumber, and passportCountry as query parameters. Date format should match your integration contract (commonly YYYY-MM-DD or dd/mm/yyyy)."
+	title="Estados Unidos - Passaporte e entradas nos EUA"
+	summary="Envie firstName, lastName, dateOfBirth, passportNumber e passportCountry como parâmetros de consulta. O formato da data deve seguir seu contrato de integração (geralmente YYYY-MM-DD ou dd/mm/yyyy)."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,35 +51,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "firstName",
 			"type": "string",
 			"required": true,
-			"description": "Traveler’s first name as on the passport.",
+			"description": "Nome do viajante conforme consta no passaporte.",
 			"example": "JOHN"
 		},
 		{
 			"name": "lastName",
 			"type": "string",
 			"required": true,
-			"description": "Traveler’s last name as on the passport.",
+			"description": "Sobrenome do viajante conforme consta no passaporte.",
 			"example": "DOE"
 		},
 		{
 			"name": "dateOfBirth",
 			"type": "string",
 			"required": true,
-			"description": "Date of birth (use the format agreed for your project).",
+			"description": "Data de nascimento (use o formato definido para o seu projeto).",
 			"example": "1990-01-15"
 		},
 		{
 			"name": "passportNumber",
 			"type": "string",
 			"required": true,
-			"description": "Machine-readable passport number.",
+			"description": "Número do passaporte legível por máquina.",
 			"example": "P12345678"
 		},
 		{
 			"name": "passportCountry",
 			"type": "string",
 			"required": true,
-			"description": "Issuing country of the passport (ISO code or country name, per integration).",
+			"description": "País emissor do passaporte (código ISO ou nome do país, conforme a integração).",
 			"example": "CO"
 		}
 	]}
@@ -109,14 +110,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Use this endpoint to request **passport-linked U.S. travel history** (entries and exits) for screening and compliance workflows. Provide the traveler’s identity fields and passport identifiers as query parameters.
+Use este endpoint para solicitar o **histórico de viagens aos EUA vinculado ao passaporte** (entradas e saídas) em fluxos de triagem e conformidade. Informe os dados de identidade do viajante e os identificadores do passaporte como parâmetros de consulta.
 
-## API Reference
+## Referência da API
 
-### Notes
+### Notas
 
-- **Availability** of this product may be restricted; confirm with your account team before production use.
-- **Field formats** (especially `dateOfBirth`) must follow the contract used by your Verifik integration.
+- A **disponibilidade** deste produto pode ser restrita; confirme com sua equipe de conta antes do uso em produção.
+- Os **formatos dos campos** (especialmente `dateOfBirth`) devem seguir o contrato usado pela sua integração com a Verifik.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -127,6 +128,6 @@ Use this endpoint to request **passport-linked U.S. travel history** (entries an
 GET https://api.verifik.co/v2/passport/us/entries
 ```
 
-- Query params: `firstName`, `lastName`, `dateOfBirth`, `passportNumber`, `passportCountry`
+- Parâmetros de consulta: `firstName`, `lastName`, `dateOfBirth`, `passportNumber`, `passportCountry`
 
 </details>

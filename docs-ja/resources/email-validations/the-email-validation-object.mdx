@@ -1,164 +1,165 @@
 ---
 id: the-email-validation-object
-title: The Email Validation Object
+title: "Email Validation オブジェクト"
+sidebar_label: "メール認証オブジェクト"
+description: "Email Validation オブジェクトは、Verifik プロジェクト内のメールアドレス検証プロセスを表します"
 slug: /resources/the-email-validation-object
-description: The Email Validation object represents the process of verifying email addresses within your Verifik projects
 ---
 
-### Overview
+### 概要
 
-The Email Validation object represents the process of verifying email addresses within your Verifik projects. This object contains all the information needed to track and manage email validation requests.
+Email Validation オブジェクトは、Verifik プロジェクト内のメールアドレス検証プロセスを表します。メール検証リクエストの追跡・管理に必要な情報がすべて含まれています。
 
-### Attributes
+### 属性
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**型:** string（参照 ID）  
+**必須:** 任意
 
-The client account that owns this email validation. This is automatically set based on your authentication token.
+このメール検証を所有するクライアントアカウント。認証トークンに基づいて自動的に設定されます。
 
 #### `project`
 
-**Type:** string (reference id)  
-**Required:** Optional
+**型:** string（参照 ID）  
+**必須:** 任意
 
-The project where this email validation is being performed. This is the `_id` generated when creating a project.
+このメール検証が実行されるプロジェクト。プロジェクトの作成時に生成される `_id` です。
 
 #### `projectFlow`
 
-**Type:** string (reference id)  
-**Required:** Required
+**型:** string（参照 ID）  
+**必須:** 必須
 
-The project flow where this email validation is being performed. This is the `_id` generated when creating a project flow.
+このメール検証が実行されるプロジェクトフロー。プロジェクトフローの作成時に生成される `_id` です。
 
 #### `status`
 
-**Type:** String  
-**Required:** Required
+**型:** String  
+**必須:** 必須
 
-The current status of the email validation process. Can be:
+メール検証プロセスの現在のステータス。次のいずれかです。
 
-* `"new"` - Validation request created but not yet processed (default)
-* `"sent"` - Verification email has been sent to the user
-* `"validated"` - Email validation completed successfully
-* `"expired"` - Validation code has expired
-* `"failed"` - Validation failed or was rejected
+* `"new"` - 検証リクエストは作成済みで未処理（デフォルト）
+* `"sent"` - ユーザーに確認メールを送信済み
+* `"validated"` - メール検証が正常に完了
+* `"expired"` - 検証コードの有効期限切れ
+* `"failed"` - 検証に失敗したか、拒否された
 
 #### `email`
 
-**Type:** String  
-**Required:** Required
+**型:** String  
+**必須:** 必須
 
-The email address being validated. Spaces are automatically removed and converted to lowercase.
+検証対象のメールアドレス。スペースは自動的に削除され、小文字に変換されます。
 
 #### `type`
 
-**Type:** String  
-**Required:** Required
+**型:** String  
+**必須:** 必須
 
-The type of email validation being performed:
+実行されるメール検証の種類:
 
-* `"validation"` - Standard email verification
-* `"login"` - Email verification for login
-* `"onboarding"` - Email verification for new user registration
-* `"oneTimeLink"` - Single-use access link verification
+* `"validation"` - 標準のメール検証
+* `"login"` - ログイン用のメール検証
+* `"onboarding"` - 新規ユーザー登録用のメール検証
+* `"oneTimeLink"` - 1 回限りのアクセスリンクによる検証
 
 #### `validationMethod`
 
-**Type:** String  
-**Required:** Required
+**型:** String  
+**必須:** 必須
 
-The method used for email validation:
+メール検証に使用する方法:
 
-* `"verificationCode"` - OTP code sent via email
-* `"oneTimeLink"` - Single-use link sent via email
+* `"verificationCode"` - メールで送信される OTP コード
+* `"oneTimeLink"` - メールで送信される 1 回限りのリンク
 
 #### `verificationCode`
 
-**Type:** String  
-**Required:** Optional
+**型:** String  
+**必須:** 任意
 
-The OTP code generated for email verification (only present when `validationMethod` is `"verificationCode"`).
+メール検証用に生成された OTP コード（`validationMethod` が `"verificationCode"` の場合にのみ含まれます）。
 
 #### `expiresAt`
 
-**Type:** Date  
-**Required:** Optional
+**型:** Date  
+**必須:** 任意
 
-The expiration date and time for the validation code.
+検証コードの有効期限の日時。
 
 #### `redirectUrl`
 
-**Type:** String  
-**Required:** Optional
+**型:** String  
+**必須:** 任意
 
-URL to redirect to after successful validation.
+検証成功後のリダイレクト先 URL。
 
 #### `webhookUrl`
 
-**Type:** String  
-**Required:** Optional
+**型:** String  
+**必須:** 任意
 
-Webhook URL for validation status notifications.
+検証ステータス通知用の Webhook URL。
 
 #### `identityUrl`
 
-**Type:** String  
-**Required:** Optional
+**型:** String  
+**必須:** 任意
 
-Identity verification URL for additional verification steps.
+追加の検証ステップで使用する本人確認用の URL。
 
 #### `requires2FA`
 
-**Type:** Boolean  
-**Required:** Optional
+**型:** Boolean  
+**必須:** 任意
 
-Flag indicating if two-factor authentication is required.
+二要素認証が必要かどうかを示すフラグ。
 
 #### `ipAddress`
 
-**Type:** String  
-**Required:** Optional
+**型:** String  
+**必須:** 任意
 
-IP address of the user performing the validation.
+検証を行うユーザーの IP アドレス。
 
 #### `attempts`
 
-**Type:** Number  
-**Required:** Optional
+**型:** Number  
+**必須:** 任意
 
-Number of validation attempts made.
+実行された検証の試行回数。
 
 #### `maxAttempts`
 
-**Type:** Number  
-**Required:** Optional
+**型:** Number  
+**必須:** 任意
 
-Maximum number of validation attempts allowed.
+許可される検証の最大試行回数。
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Required
+**型:** Date  
+**必須:** 必須
 
-Timestamp when the email validation was created.
+メール検証の作成日時。
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Required
+**型:** Date  
+**必須:** 必須
 
-Timestamp when the email validation was last updated.
+メール検証の最終更新日時。
 
 #### `validatedAt`
 
-**Type:** Date  
-**Required:** Optional
+**型:** Date  
+**必須:** 任意
 
-Timestamp when the email validation was completed successfully.
+メール検証が正常に完了した日時。
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {

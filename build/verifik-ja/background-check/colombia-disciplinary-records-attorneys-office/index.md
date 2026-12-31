@@ -158,4 +158,4 @@
 GET https://api.verifik.co/v2/co/procuraduria/antecedentes
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

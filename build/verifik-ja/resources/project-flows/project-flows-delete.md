@@ -1,13 +1,13 @@
-# Delete Project Flow
+# プロジェクトフローの削除
 
-> Remove a project flow and its associated configuration
+> プロジェクトフローと関連する設定を削除します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/project-flows/project-flows-delete/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v3/project-flows/{id}`
 
-Permanently delete a project flow and all its associated configuration. This action cannot be undone.
+プロジェクトフローと、関連するすべての設定を完全に削除します。この操作は取り消せません。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Permanently delete a project flow and all its associated configuration. This act
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project flow to delete |
+| `id` | `string` | Yes | — | 削除するプロジェクトフローの一意の識別子 |
 
 ### Example Path Parameters
 
@@ -81,22 +81,22 @@ Permanently delete a project flow and all its associated configuration. This act
 }
 ```
 
-### Notes
+### 注意事項
 
-- **Irreversible Action**: Project flow deletion is permanent and cannot be undone. All associated configuration data will be permanently removed from the system.
-- **Soft Delete Behavior**: In development environments, project flows are soft-deleted (marked as deleted but remain in database). In production, they are permanently removed.
-- **Cascade Deletion**: When a project flow is deleted, the following associated resources are also removed: Configuration Data, Webhook References, Integration Settings, and Document Templates.
-- **Impact on Parent Project**: Deleting a project flow will remove it from the parent project's `projectFlows` array and may affect the project's overall configuration status.
-- **Pre-deletion Checks**: Before deleting, ensure no users are currently going through the verification process, check if the parent project depends on this flow, export any necessary configuration data, and verify no external systems depend on this flow.
-- **Safe Deletion**: Consider setting the project flow status to "paused" first to prevent new users from starting the process while you prepare for deletion.
-- **Data Retention**: Ensure you have exported any necessary configuration data before deletion, as this action permanently removes all flow-specific settings.
+- **取り消せない操作**: プロジェクトフローの削除は永続的で、元に戻せません。関連するすべての設定データがシステムから完全に削除されます。
+- **論理削除の動作**: 開発環境では、プロジェクトフローは論理削除されます（削除済みとしてマークされますが、データベースには残ります）。本番環境では完全に削除されます。
+- **連鎖削除**: プロジェクトフローを削除すると、関連する設定データ、Webhook の参照、連携設定、書類テンプレートも削除されます。
+- **親プロジェクトへの影響**: プロジェクトフローを削除すると、親プロジェクトの `projectFlows` 配列から取り除かれ、プロジェクト全体の設定状況に影響する場合があります。
+- **削除前の確認**: 削除する前に、検証プロセスの途中にいるユーザーがいないこと、親プロジェクトがこのフローに依存していないか、外部システムがこのフローに依存していないことを確認し、必要な設定データをエクスポートしてください。
+- **安全な削除**: 削除の準備中に新しいユーザーがプロセスを開始しないよう、まずプロジェクトフローのステータスを "paused" に設定することをご検討ください。
+- **データ保持**: この操作ではフロー固有の設定がすべて完全に削除されるため、削除前に必要な設定データをエクスポートしておいてください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v3/project-flows/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

@@ -101,4 +101,4 @@
 GET https://api.verifik.co/v2/co/bogota/vehicle/tax
 ```
 
-- Query params: `plate`, `documentNumber`, `documentType`
+- 查询参数：`plate`、`documentNumber`、`documentType`

@@ -174,5 +174,5 @@
 GET https://api.verifik.co/v2/smart-batches/{id}/rows/{rowIndex}/report
 ```
 
-- Path params: `id`, `rowIndex`
-- Query params: `score`, `scoreProfile`
+- 路径参数：`id`、`rowIndex`
+- 查询参数：`score`、`scoreProfile`

@@ -144,4 +144,4 @@ Verifik は、ラテンアメリカをはじめ世界各地で本人確認、コ
 GET https://api.verifik.co/v2/ca/company
 ```
 
-- Query params: `business`, `province`
+- クエリパラメータ: `business`、`province`

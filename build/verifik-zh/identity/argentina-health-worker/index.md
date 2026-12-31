@@ -1,13 +1,13 @@
-# Argentina — Health Worker & Medical Professional Verification (SISA / REFEPS)
+# 阿根廷 — 卫生工作者与医疗专业人员核验（SISA / REFEPS）
 
-> Validate Argentine physicians, dentists, psychologists, nurses, and healthcare professionals across national and provincial jurisdictions via the Federal Health Professionals Registry (REFEPS / SISA / Ministerio de Salud).
+> 通过联邦卫生专业人员登记系统（REFEPS / SISA / Ministerio de Salud），验证阿根廷国家和省级辖区内的医生、牙医、心理学家、护士及其他医疗专业人员。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/argentina-health-worker/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ar/health-worker`
 
-*(Also available via alias https://api.verifik.co/v2/ar/cedula/medico-profesional)*
+通过联邦卫生专业人员登记系统（REFEPS / SISA），验证阿根廷国家和省级辖区内的医生、牙医、心理学家、护士及其他医疗专业人员。也可通过别名 GET /v2/ar/cedula/medico-profesional 使用。
 
 ### Headers
 
@@ -20,10 +20,10 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Conditional | — | Argentine DNI (e.g. 20123456 or 28456789). Required if fullName is omitted. |
-| `documentType` | `string` | No | — | Document type: DNI (default). |
-| `fullName` | `string` | Conditional | — | Full name of the medical professional. Required if DNI is omitted. |
-| `matricula` | `string` | No | — | Provincial or national professional license number (optional filter). |
+| `documentNumber` | `string` | Conditional | — | 阿根廷 DNI（例如 20123456 或 28456789）。省略 fullName 时必填。 |
+| `documentType` | `string` | No | — | 证件类型：DNI（默认）。 |
+| `fullName` | `string` | Conditional | — | 医疗专业人员的全名。省略 DNI 时必填。 |
+| `matricula` | `string` | No | — | 省级或国家级专业执照号码（可选筛选条件）。 |
 
 ### Example Query
 
@@ -95,30 +95,30 @@
 }
 ```
 
-Validates and verifies medical professionals and healthcare practitioners across the Argentine Republic by **DNI (`documentNumber`)** or **Full Name (`fullName`)**, with optional professional license number (**`matricula`**).
+通过 **DNI（`documentNumber`）**或**全名（`fullName`）**验证和核实阿根廷共和国全境的医疗专业人员和医护从业者，并可选填专业执照号码（**`matricula`**）。
 
-The service queries the official **Registro Federal de Profesionales de la Salud (REFEPS)** integrated in the **Sistema de Información Sanitaria Argentino (SISA)** of the **Ministerio de Salud de la Nación (MSAL)**, confirming professional license numbers, degree titles, specialties, provincial health authority, and authorization status.
+该服务查询 **Ministerio de Salud de la Nación (MSAL)** 旗下 **Sistema de Información Sanitaria Argentino (SISA)** 中集成的官方 **Registro Federal de Profesionales de la Salud (REFEPS)**，确认专业执照号码、学位、专科、省级卫生主管部门和执业授权状态。
 
-- **National and Provincial Scope:** Unifies records across the 23 provinces and the Autonomous City of Buenos Aires (CABA).
-- **Comprehensive Health Disciplines:** Validates physicians (*médicos*), dentists (*odontólogos*), psychologists, nurses, pharmacists, and biochemists.
-- **Accredited Specialties:** Confirms medical and clinical specialties registered with provincial colleges and the national ministry.
+- **覆盖国家和省级：** 整合 23 个省和布宜诺斯艾利斯自治市（CABA）的记录。
+- **全面的卫生专业领域：** 验证医生（*médicos*）、牙医（*odontólogos*）、心理学家、护士、药剂师和生物化学师。
+- **认证专科：** 确认在省级专业协会和国家卫生部登记的医学及临床专科。
 
 ---
 
-## API Reference
+## API 参考
 
-### Notes
+### 说明
 
-- Use either `documentNumber` (DNI) or `fullName`.
-- `matricula` can be supplied alongside `documentNumber` or `fullName` to narrow down provincial registrations.
-- In sandbox mode, test DNIs include `20123456` (Médico - Cardiología) and `28456789` (Médico - Pediatría).
+- 使用 `documentNumber`（DNI）或 `fullName`。
+- 可将 `matricula` 与 `documentNumber` 或 `fullName` 一起提供，以缩小省级登记的范围。
+- 在沙盒模式下，测试 DNI 包括 `20123456`（Médico - Cardiología）和 `28456789`（Médico - Pediatría）。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/ar/health-worker
 ```
 
-- Query params: `documentNumber`, `documentType`, `fullName`, `matricula`
+- 查询参数：`documentNumber`、`documentType`、`fullName`、`matricula`

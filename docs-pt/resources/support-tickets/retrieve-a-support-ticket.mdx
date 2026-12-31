@@ -1,21 +1,22 @@
 ---
 id: retrieve-a-support-ticket
-title: Retrieve a Support Ticket
-description: Retrieve a specific support ticket using its unique identifier
+title: "Consultar um chamado de suporte"
+sidebar_label: "Consultar um ticket de suporte"
+description: "Obtenha um chamado de suporte específico pelo identificador único"
 slug: /resources/retrieve-a-support-ticket
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Retrieve a Support Ticket
+# Consultar um chamado de suporte
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/support-tickets/{id}"
-	title="Retrieve a Support Ticket"
-	summary="This endpoint allows you to retrieve a specific support ticket by its unique identifier, including all its threads and attachments."
+	title="Consultar um chamado de suporte"
+	summary="Este endpoint permite obter um chamado de suporte específico pelo identificador único, incluindo todas as conversas e anexos."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +36,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "Parâmetro de caminho com o id único."
 		}
 	]}
 	sampleParams={{"id":"support_ticket_123456789"}}
@@ -101,6 +102,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/support-tickets/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

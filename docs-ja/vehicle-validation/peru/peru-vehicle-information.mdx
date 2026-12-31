@@ -112,7 +112,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ペルー車両情報サービスは、ナンバープレート（**`plate`**）に対する登録車両詳細を返します：メーカー、モデル、年式、エンジン・シャシー識別子、ステータス、利用可能な場合の所有者、任意の技術仕様フィールド。
 
-### Notes
+### 備考
 
 - 一致する技術データがない場合、`technicalSheet` は `null` または部分的にしか埋まらないことがあります。
 - `ABC10001`–`ABC10010` などのサンドボックスプレートは安定したデモプロファイルを返します。
@@ -126,6 +126,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v3/pe/vehiculo/placa
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`
 
 </details>

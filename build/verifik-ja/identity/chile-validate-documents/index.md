@@ -91,4 +91,4 @@ RUN または RUT、文書番号、印字シリアル を送信し、戸籍ま�
 GET https://api.verifik.co/v2/cl/validate/documents
 ```
 
-- Query params: `documentType`, `documentNumber`, `serialNumber`
+- クエリパラメータ: `documentType`、`documentNumber`、`serialNumber`

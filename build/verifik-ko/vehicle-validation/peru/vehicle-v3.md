@@ -111,4 +111,4 @@
 GET https://api.verifik.co/v3/pe/vehiculo/placa
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

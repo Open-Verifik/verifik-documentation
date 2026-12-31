@@ -1,21 +1,22 @@
 ---
 id: data-retention
-title: Data Retention & Privacy
-description: Configure automated storage lifecycle, PII redaction, encryption, and GDPR/Habeas Data compliance in Verifik.
+title: "데이터 보관 및 개인정보 보호"
+sidebar_label: "데이터 보존 및 개인정보 보호"
+description: "Verifik에서 자동 저장 수명 주기, PII 가림, 암호화, GDPR/Habeas Data 준수를 설정하세요."
 slug: /smartenroll/data-retention
 ---
 
 import { Shield, Clock, Lock, Trash2, Key, Database, RefreshCw, AlertTriangle } from 'lucide-react';
 
-# Data Retention & Privacy
+# 데이터 보관 및 개인정보 보호
 
-Verifik provides configurable data retention policies and automated purge mechanisms to help organizations comply with global privacy regulations, including **GDPR (General Data Protection Regulation)**, **Colombia Ley 1581 (Habeas Data)**, and **ISO 27001** data minimization standards.
+Verifik은 **GDPR(일반 개인정보 보호법)**, **콜롬비아 Ley 1581(Habeas Data)**, **ISO 27001** 데이터 최소화 표준 등 전 세계 개인정보 보호 규정을 준수하도록 설정 가능한 데이터 보존 정책과 자동 삭제 기능을 제공합니다.
 
-With granular per-media retention controls, organizations can store images for the minimum necessary duration, redact Personally Identifiable Information (PII), encrypt sensitive extracted data, and execute permanent deletions via API or automated background jobs.
+미디어별 세밀한 보존 제어로 조직은 이미지를 필요한 최소 기간만 저장하고, 개인 식별 정보(PII)를 가리고, 추출된 민감 데이터를 암호화하고, API나 자동 백그라운드 작업으로 영구 삭제할 수 있습니다.
 
 ---
 
-## Key Features
+## 주요 기능
 
 <div className="row">
   <div className="col col--4">
@@ -85,68 +86,68 @@ With granular per-media retention controls, organizations can store images for t
 
 ---
 
-## Retention Modes
+## 보관 모드
 
-Verifik supports three operational storage modes configured at the account, project, or project flow level:
+Verifik은 계정, 프로젝트 또는 프로젝트 플로우 수준에서 설정하는 세 가지 저장 모드를 지원합니다:
 
-| Mode | Behavior | Best Used For |
+| 모드 | 동작 | 권장 용도 |
 | :--- | :--- | :--- |
-| **`store`** | Persists files in DigitalOcean Spaces for a specified duration (`retentionHours`). If `retentionHours` is not set, files are kept indefinitely until policy change or manual deletion. | Long-term auditing, KYC re-verification, regulated banking compliance. |
-| **`ephemeral`** | Retains images temporarily during the active session. Once the webhook is delivered or the session reaches a terminal state (plus the webhook hold window), objects are purged. | Short-term verification where downstream systems archive the assets. |
-| **`none`** | **Zero-storage mode**. Document scans are processed in-memory. Image files are not permanently stored in DigitalOcean Spaces. Results are returned synchronously to the caller. | High-security, strict GDPR compliance, zero-persistence requirements. |
+| **`store`** | 지정된 기간(`retentionHours`) 동안 DigitalOcean Spaces에 파일을 보관합니다. `retentionHours`를 설정하지 않으면 정책 변경이나 수동 삭제 전까지 무기한 보관됩니다. | 장기 감사, KYC 재검증, 규제 대상 은행 컴플라이언스. |
+| **`ephemeral`** | 활성 세션 동안 이미지를 임시 보관합니다. 웹훅이 전달되거나 세션이 종료 상태(웹훅 보류 기간 포함)에 도달하면 객체가 삭제됩니다. | 다운스트림 시스템이 자료를 보관하는 단기 검증. |
+| **`none`** | **무저장 모드**. 문서 스캔은 메모리에서 처리됩니다. 이미지 파일은 DigitalOcean Spaces에 영구 저장되지 않으며 결과는 호출자에게 동기식으로 반환됩니다. | 높은 보안, 엄격한 GDPR 준수, 데이터 비저장 요구 사항. |
 
 ---
 
-## Granular Media Types
+## 세분화된 미디어 유형
 
-Retention settings can be customized per media type:
+보존 설정은 미디어 유형별로 사용자 지정할 수 있습니다:
 
-1. **`documentImages`**: Front and back document photos captured during scanning.
-2. **`faceImages`**: Facial photos and selfies captured during biometric enrollment and liveness checks. *(Note: During active enrollment sessions, temporary face images are kept until the comparison completes).*
-3. **`ocrExtraction`**: Text data extracted from the document.
-4. **`documentLiveness`**: Physical document presence photos and tilt analysis frames.
-
----
-
-## OCR Masking & AES-256-GCM Encryption
-
-To balance compliance and operational review capabilities, Verifik employs a two-tier OCR security model:
-
-1. **Unmasked Root `documentNumber`**: The top-level document number is stored in clear text to maintain database indexing, exact user lookup, and audit reconciliation.
-2. **Masked Presentation (`OCRExtraction`)**: PII fields within the extraction (e.g. document number, names, address) are masked credit-card style (e.g., `10****2104|RS**DLXD` or `JU*N MI***L`). This enables human reviewers in Smart-Agent to identify the document without exposing full personal data.
-3. **AES-256-GCM Encryption (`encryptedOcr`)**: The complete raw OCR payload is encrypted using the client/system `RETENTION_PRIVATE_KEY` with a random 12-byte initialization vector (IV) and authentication tag.
-4. **On-Demand Decryption**: Verification steps such as `nameValidation` and government lookups (`colombia_api_identity_lookup`, `getCitizenByCountry`) decrypt the payload in-memory on demand to execute name matching.
-5. **30-Day Purge**: Raw encrypted OCR is automatically purged after 30 days (`retention.encryptedOcrPurgeAfter`), permanently destroying the raw PII while preserving the masked record for audit history.
+1. **`documentImages`**: 스캔 중 촬영한 문서 앞면과 뒷면 사진.
+2. **`faceImages`**: 생체 등록과 라이브니스 확인 중 촬영한 얼굴 사진과 셀피. (참고: 진행 중인 등록 세션에서는 비교가 끝날 때까지 임시 얼굴 이미지가 보관됩니다.)
+3. **`ocrExtraction`**: 문서에서 추출한 텍스트 데이터.
+4. **`documentLiveness`**: 실물 문서 존재 확인 사진과 기울기 분석 프레임.
 
 ---
 
-## Webhook Hold Safety Floor
+## OCR 마스킹 및 AES-256-GCM 암호화
 
-When records are configured in `ephemeral` or `none` mode, Verifik enforces a minimum **24-hour webhook hold window** (configurable up to 72 hours). 
+컴플라이언스와 운영 검토의 균형을 위해 Verifik은 2단계 OCR 보안 모델을 사용합니다:
 
-This guarantees:
-- If a client's webhook endpoint is temporarily unreachable, retry chains (which can run up to ~23 hours) will still have access to the data until delivery succeeds.
-- Once the terminal webhook is acknowledged, the purge countdown is triggered.
+1. **마스킹되지 않은 루트 `documentNumber`**: 최상위 문서 번호는 데이터베이스 인덱싱, 정확한 사용자 조회, 감사 대조를 위해 평문으로 저장됩니다.
+2. **마스킹된 표시(`OCRExtraction`)**: 추출 결과의 PII 필드(문서 번호, 이름, 주소 등)는 신용카드 방식으로 마스킹됩니다(예: `10****2104|RS**DLXD` 또는 `JU*N MI***L`). Smart-Agent의 검토자는 전체 개인정보를 보지 않고 문서를 식별할 수 있습니다.
+3. **AES-256-GCM 암호화(`encryptedOcr`)**: 전체 원시 OCR 페이로드는 클라이언트/시스템 `RETENTION_PRIVATE_KEY`와 무작위 12바이트 초기화 벡터(IV), 인증 태그로 암호화됩니다.
+4. **온디맨드 복호화**: `nameValidation` 같은 검증 단계와 정부 조회(`colombia_api_identity_lookup`, `getCitizenByCountry`)는 이름 일치 확인을 위해 필요할 때 메모리에서 페이로드를 복호화합니다.
+5. **30일 삭제**: 암호화된 원시 OCR은 30일 후 자동 삭제되어(`retention.encryptedOcrPurgeAfter`) 원시 PII는 영구 파기되고 마스킹된 기록은 감사 이력으로 보존됩니다.
 
 ---
 
-## Policy Inheritance Hierarchy
+## 웹훅 보류 최소 안전 시간
 
-Policies resolve hierarchically with strict safety clamping:
+기록이 `ephemeral` 또는 `none` 모드로 설정된 경우 Verifik은 최소 **24시간의 웹훅 보류 기간**을 적용합니다(최대 72시간까지 설정 가능). 
+
+이를 통해 다음이 보장됩니다:
+- 클라이언트의 웹훅 엔드포인트에 일시적으로 연결할 수 없어도 재시도(최대 약 23시간)가 전달에 성공할 때까지 데이터에 접근할 수 있습니다.
+- 최종 웹훅이 확인되면 삭제 카운트다운이 시작됩니다.
+
+---
+
+## 정책 상속 계층
+
+정책은 엄격한 안전 제한과 함께 계층적으로 적용됩니다:
 
 ```
 System Defaults ➔ Client Account ➔ Project Override ➔ Project Flow Override
 ```
 
 > [!IMPORTANT]
-> **Compliance Floor:** A less restrictive policy cannot override a more restrictive parent policy. For example, if an account enforces `none` mode, a child project flow cannot loosen the mode back to `store`.
+> > **컴플라이언스 하한:** 덜 엄격한 정책은 더 엄격한 상위 정책을 재정의할 수 없습니다. 예를 들어 계정이 `none` 모드를 적용하면 하위 프로젝트 플로우는 모드를 `store`로 완화할 수 없습니다.
 
 ---
 
-## Right to Erasure & Manual Deletion
+## 삭제권 및 수동 삭제
 
-Organizations can trigger immediate erasure via API:
+조직은 API로 즉시 삭제를 실행할 수 있습니다:
 
-- **Erase Images Only**: `DELETE /v2/document-validations/:id/files` removes Spaces objects while keeping the verification score and status for billing.
-- **Erase Enrollee Data (GDPR)**: `DELETE /v2/app-registrations/:id/data` permanently wipes all images, selfies, and PII fields for an enrollee.
-- **Bulk Erase**: `POST /v2/data-retention/erase` triggers an asynchronous project-wide purge before a given date.
+- **이미지만 삭제**: `DELETE /v2/document-validations/:id/files`는 청구를 위해 검증 점수와 상태는 유지하면서 Spaces 객체를 제거합니다.
+- **등록자 데이터 삭제(GDPR)**: `DELETE /v2/app-registrations/:id/data`는 등록자의 모든 이미지, 셀피, PII 필드를 영구 삭제합니다.
+- **일괄 삭제**: `POST /v2/data-retention/erase`는 지정한 날짜 이전의 데이터를 프로젝트 전체에서 비동기로 삭제합니다.

@@ -144,4 +144,4 @@
 GET https://api.verifik.co/v2/co/bogota/taxi-drivers/plate
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

@@ -57,7 +57,7 @@ As definições a seguir serão utilizadas para interpretar estes Termos e Condi
 4. **Scan Doc.** Extrair dados de documentos com OCR
 5. **HumanAuthn.** Uma nova primitiva para criptografia e detecção
 
-#### APPS
+#### APLICATIVOS
 
 1. **SmartCHECK.** Cruzamento e verificação de titulares de dados com bases de dados públicas oficiais.
 2. **SmartACCESS.** Autenticação sem senha para seus aplicativos
@@ -121,9 +121,9 @@ Ao acessar o App da Verifik, o Usuário verificará que cada um dos serviços of
 
 | **Serviços** | **Plano de pagamento** | **Validade dos Créditos** |
 | --- | --- | --- |
-| **Database Screening** | **Assinatura:** Starter, Basic, Plus, Business, Enterprise | Mensal ou Anual |
-| **Face Recognition** | **Contrato / Assinatura** | Mensal ou Anual |
-| **Scan Doc** | **Contrato/PAYG** | Mensal ou Anual |
+| **Triagem em bases de dados** | **Assinatura:** Starter, Basic, Plus, Business, Enterprise | Mensal ou Anual |
+| **Reconhecimento facial** | **Contrato / Assinatura** | Mensal ou Anual |
+| **Digitalização de documentos** | **Contrato/PAYG** | Mensal ou Anual |
 | **HumanAuthn** | **Contrato** | Mensal ou Anual |
 | **smartCHECK** | **Assinatura:** Starter, Basic, Plus, Business, Enterprise | Mensal ou Anual |
 | **smartACCESS** | **Assinatura:** Free, Plus, Business, Enterprise | Mensal ou Anual |
@@ -133,7 +133,7 @@ Ao acessar o App da Verifik, o Usuário verificará que cada um dos serviços of
 
 O Usuário estará sujeito à tarifa do plano adquirido no App ou acordada em contrato.
 
-#### PAYG
+#### Pagamento por uso
 
 O plano Pay-As-You-Go (PAYG) aplica-se aos serviços smartScan e scanDoc, ambos integrados ao serviço smartENROLL. O consumo de ambos os serviços será descontado quando o Usuário mantiver um plano de assinatura ativo ou um saldo de crédito disponível.
 
@@ -157,7 +157,7 @@ Os planos de assinatura variam conforme a arquitetura e o escopo dos Serviços, 
 
 Ao configurar um projeto em qualquer um dos Serviços (smartCHECK, smartENROLL, smartACCESS, smartLINK), sempre que uma funcionalidade for habilitada, imediatamente após seu consumo o App cobrará automaticamente o preço associado. O preço de cada funcionalidade é exibido na seção de Projeto ou no Dashboard.
 
-#### Enterprise
+#### Empresarial
 
 A Verifik oferece plano enterprise para todos os serviços, que só pode ser adquirido mediante contato com um representante comercial da Verifik. Os detalhes das tarifas, volume de consumo e prazos dos créditos serão negociados em contrato anual.
 

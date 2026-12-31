@@ -158,4 +158,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/procuraduria/antecedentes
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

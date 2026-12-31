@@ -1,6 +1,7 @@
 ---
 id: argentina
 title: 🇦🇷 Argentina — veículo
+sidebar_label: "Visão geral"
 description: Consulte informações de veículos na Argentina pela placa.
 slug: /vehicle-validation/argentina
 hide_table_of_contents: true
@@ -123,6 +124,6 @@ O serviço de informações de veículos na Argentina fornece detalhes de veícu
 GET https://api.verifik.co/v2/ar/vehicle
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`
 
 </details>

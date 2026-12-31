@@ -1,8 +1,8 @@
 ---
 id: multi-country-setup-guide
-title: Multi-Country & Multi-Unit Setup Guide
-description: Step-by-step enterprise playbook for Cost Centers (CECOs), hierarchical Sub-Teams, Country Managers, isolated Document Builders, signed PDF links, Monthly CECO Statements, and MCP automation.
-slug: /team-and-access/multi-country-setup-guide
+title: "多国与多部门设置指南"
+sidebar_label: "多国家与多部门配置指南"
+description: "企业分步指南：成本中心（CECO）、分层 Sub-Teams、国家经理、隔离的文档创建者、签名 PDF 链接、月度 CECO 对账单和 MCP 自动化。"
 keywords:
   - multi-country setup
   - cabify
@@ -12,20 +12,21 @@ keywords:
   - report_builder
   - signed-link
   - mcp
+slug: /team-and-access/multi-country-setup-guide
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Multi-Country & Multi-Unit Enterprise Setup
+# 多国与多部门企业设置
 
-This guide walks through configuring an organization with multiple countries or business units (for example Colombia, Mexico, Peru, and Chile) sharing one Verifik billing account with strict PII isolation, budget guardrails, signed report sharing, and monthly financial reconciliation by Cost Center (CECO).
+本指南介绍如何配置拥有多个国家或业务单元（例如哥伦比亚、墨西哥、秘鲁和智利）并共用一个 Verifik 计费账户的组织，实现严格的 PII 隔离、预算控制、签名报告共享以及按成本中心（CECO）的月度财务对账。
 
 ---
 
-## Step 1: Create Cost Centers (CECOs) per Country or Unit
+## 第 1 步：按国家或单元创建成本中心（CECO）
 
-Create a Cost Center (`POST /v2/cost-centers`) for every accounting bucket:
+为每个会计分类创建成本中心（`POST /v2/cost-centers`）：
 
 <Tabs groupId="http-js">
 <TabItem value="curl" label="cURL" default>
@@ -66,10 +67,10 @@ for (const ceco of [
 
 ---
 
-## Step 2: Build the Regional & Country Sub-Team Hierarchy
+## 第 2 步：构建区域与国家 Sub-Team 层级
 
-1. Create an optional regional parent team (`LATAM Regional`) so a Regional Lead using role `team_manager` can supervise all child countries at once.
-2. Create child country teams setting `parentTeam`, `defaultCostCenter`, `allowedCostCenters`, `enforceCostCenter: true`, and `monthlyBudget`.
+1. 可选择创建区域上级团队（`LATAM Regional`），使拥有 `team_manager` 角色的区域负责人可同时管理所有下属国家。
+2. 创建国家下级团队，并设置 `parentTeam`、`defaultCostCenter`、`allowedCostCenters`、`enforceCostCenter: true` 和 `monthlyBudget`。
 
 ```bash
 # 1. Parent regional team
@@ -100,9 +101,9 @@ curl -X POST https://api.verifik.co/v2/teams \
 
 ---
 
-## Step 3: Enable Strict Isolation & Publish Shared Blueprints
+## 步骤 3：启用严格隔离并发布共享蓝图
 
-Update your workspace access policy in **Team & Access → Access Policy** or via `PUT /v2/client-settings/:id`:
+在 **Team & Access → Access Policy** 中或通过 `PUT /v2/client-settings/:id` 更新工作区的访问策略：
 
 ```bash
 curl -X PUT https://api.verifik.co/v2/client-settings/<CLIENT_SETTINGS_ID> \
@@ -116,7 +117,7 @@ curl -X PUT https://api.verifik.co/v2/client-settings/<CLIENT_SETTINGS_ID> \
   }'
 ```
 
-- Mark central report blueprints (`SmartReportTemplates`, `BatchConfigurations`, `Projects`, `ProjectFlows`) as workspace-shared so every country executes the same blueprint without copying definitions:
+- 将中央报告蓝图（`SmartReportTemplates`、`BatchConfigurations`、`Projects`、`ProjectFlows`）标记为工作区共享，让每个国家都能执行同一蓝图，无需复制定义：
 
 ```bash
 curl -X POST https://api.verifik.co/v2/teams/<TEMPLATE_TEAM_ID>/assign \
@@ -129,23 +130,23 @@ curl -X POST https://api.verifik.co/v2/teams/<TEMPLATE_TEAM_ID>/assign \
   }'
 ```
 
-:::caution Before enabling `requireTeamApiKeys` in production
-Mint and roll out Sub-Team API keys to every server-to-server service **before** flipping `requireTeamApiKeys: true`. Legacy client API keys without a `teamId` claim receive `403 team_api_key_required` as soon as enforcement turns on.
+:::caution 在生产环境启用 `requireTeamApiKeys` 之前
+在切换为 `requireTeamApiKeys: true` **之前**，请为每个服务器到服务器的服务签发并部署子团队 API 密钥。一旦开始强制执行，不含 `teamId` 声明的旧版客户端 API 密钥会立即收到 `403 team_api_key_required`。
 :::
 
 ---
 
-## Step 4: Onboard Managers, Auditors & Document Builders
+## 步骤 4：添加经理、审计员和文档设计者
 
-- **Country / Regional Leads (`team_manager`)**: Invite with `"role": "team_manager"` and `"team": "<CO_TEAM_ID>"` (or `"<LATAM_TEAM_ID>"`). They can invite operators in their subtree, adjust child teams/budgets, approve access requests, export CECO statements, and read audit logs for their own teams.
-- **Cross-Country Reviewers (`additionalTeams`)**: Pass `"additionalTeams": ["<MX_TEAM_ID>", "<PE_TEAM_ID>"]` on `POST /v2/staff` or `PUT /v2/staff/:id` so backup leads or regional auditors inspect multiple countries without granting `team.readAll`.
-- **Template Designers (`report_builder`)**: Assign `"role": "report_builder"` so template engineers maintain PDF layouts and batch presets with zero access to executed results, applicant PII, or API keys.
+- **国家/区域负责人（`team_manager`）**：使用 `"role": "team_manager"` 和 `"team": "<CO_TEAM_ID>"`（或 `"<LATAM_TEAM_ID>"`）邀请。他们可以在自己的子树内邀请操作员、调整下级团队和预算、批准访问请求、导出 CECO 对账单，并查看本团队的审计日志。
+- **跨国审核人员（`additionalTeams`）**：在 `POST /v2/staff` 或 `PUT /v2/staff/:id` 中传入 `"additionalTeams": ["<MX_TEAM_ID>", "<PE_TEAM_ID>"]`，即可让后备负责人或区域审计员查看多个国家，而无需授予 `team.readAll`。
+- **模板设计者（`report_builder`）**：分配 `"role": "report_builder"`，让模板工程师维护 PDF 版式和批处理预设，同时完全无法访问执行结果、申请人个人信息或 API 密钥。
 
 ---
 
-## Step 5: Share Generated PDFs Safely with Signed Links
+## 步骤 5：通过签名链接安全分享生成的 PDF
 
-When compliance or operations teams need to share an individual report PDF externally without exposing long-lived Bearer tokens, mint a short-lived HMAC-signed URL (`ttlSeconds` capped at `86400` / 24 hours):
+当合规或运营团队需要对外分享单份报告 PDF 而不暴露长期有效的 Bearer 令牌时，可签发短期有效的 HMAC 签名 URL（`ttlSeconds` 上限为 `86400` / 24 小时）：
 
 ```bash
 curl -X POST https://api.verifik.co/v2/smart-reports/<REPORT_ID>/signed-link \
@@ -157,13 +158,13 @@ curl -X POST https://api.verifik.co/v2/smart-reports/<REPORT_ID>/signed-link \
   }'
 ```
 
-Anyone holding the returned signed `url` can download the PDF cleanly until expiration; expired or tampered signatures return `401` / `403`. Normal `GET /v2/smart-reports/:id/download` requests without `sig` / `exp` continue to enforce standard Bearer JWT + RBAC authentication.
+任何持有返回的签名 `url` 的人都可以在过期前下载该 PDF；过期或被篡改的签名会返回 `401` / `403`。不带 `sig` / `exp` 的普通 `GET /v2/smart-reports/:id/download` 请求仍执行标准的 Bearer JWT + RBAC 认证。
 
 ---
 
-## Step 6: Export Monthly Per-CECO Financial Statements
+## 步骤 6：导出按 CECO 的月度财务对账单
 
-Reconcile all API request spend and metered SmartReport credits grouped by **Cost Center + Sub-Team** (including the top 5 endpoints per CECO) at zero credit cost:
+按**成本中心 + 子团队**分组核对所有 API 请求支出和计量的 SmartReport 额度（包括每个 CECO 的前 5 个接口），不消耗额度：
 
 <Tabs groupId="http-js">
 <TabItem value="curl" label="cURL" default>
@@ -199,7 +200,7 @@ console.table(data.rows);
 </TabItem>
 </Tabs>
 
-Sample JSON output:
+JSON 输出示例：
 
 ```json
 {
@@ -228,19 +229,19 @@ Sample JSON output:
 }
 ```
 
-You can also view and export the Monthly CECO Statement visually under **Settings → Usage Report** in the Smart-Agent portal.
+您也可以在 Smart-Agent 门户的 [Settings → Usage Report](https://ai.verifik.co/settings/usage-report) 中直观地查看并导出月度 CECO 对账单。
 
 ---
 
-## Enterprise Rollout Best-Practices Checklist
+## 企业部署最佳实践清单
 
-1. **Create CECOs & Sub-Teams first** (`teamScopedVisibility` off) while organizing resources via `POST /v2/teams/:id/assign`.
-2. **Mint Sub-Team API keys** per service and verify CECO attribution in `GET /v2/usage/cost-center-statement?format=json`.
-3. **Verify role assignments & audit trail** via `GET /v2/staff/me/permissions` and `GET /v2/staff-audit-logs`.
-4. **Enable `teamScopedVisibility: true`**, verify cross-country isolation, and finally enable **`requireTeamApiKeys: true`** once no legacy client keys remain active in automated workers.
+1. 在通过 `POST /v2/teams/:id/assign` 整理资源期间，**先创建 CECO 和子团队**（`teamScopedVisibility` 关闭）。
+2. 为每个服务**签发子团队 API 密钥**，并在 `GET /v2/usage/cost-center-statement?format=json` 中核实 CECO 归属。
+3. 通过 `GET /v2/staff/me/permissions` 和 `GET /v2/staff-audit-logs` **核实角色分配和审计记录**。
+4. **启用 `teamScopedVisibility: true`**，验证跨国隔离；当自动化任务中不再有活跃的旧版客户端密钥时，最后启用 **`requireTeamApiKeys: true`**。
 
 ---
 
-## Automating Setup via MCP (`https://ai.verifik.co/mcp`)
+## 通过 MCP 自动化设置（`https://ai.verifik.co/mcp`）
 
-AI coding and ops assistants (Claude, Cursor, Gemini) can provision the full hierarchy, mint Team API keys, inspect audit logs, create signed links, and download CECO statements directly via Verifik's MCP server using **24 dedicated Team/RBAC tools**. See [API, Full Matrix & MCP Reference](/team-and-access/api-and-permissions-reference#ai-agent--mcp-integration) for client setup and the full tool catalog.
+AI 编码和运维助手（Claude、Cursor、Gemini）可通过 Verifik 的 MCP 服务器，使用 **24 个专用 Team/RBAC 工具**直接搭建完整层级、签发团队 API 密钥、查看审计日志、创建签名链接并下载 CECO 对账单。客户端设置和完整工具目录请参阅 [API、完整权限矩阵与 MCP 参考](/verifik-zh/team-and-access/api-and-permissions-reference#ai-agent--mcp-integration)。

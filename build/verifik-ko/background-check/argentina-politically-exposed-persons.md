@@ -1,13 +1,13 @@
-# Argentina — Politically Exposed Persons (PEP / UIF Res. 35/2023)
+# 아르헨티나 — 정치적 주요 인물(PEP / UIF Res. 35/2023)
 
-> Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback.
+> UIF 결의 35/2023, Decreto 823/2021 및 국가 공공행정에 따른 공식 PEP 등록부에서 아르헨티나 시민(DNI, CUIT, CUIL)과 전체 이름을 조회합니다. 퇴임 후 2년의 소급 기간이 적용됩니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/argentina-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ar/politically-exposed-persons`
 
-Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback.
+UIF 결의 35/2023, Decreto 823/2021 및 국가 공공행정에 따른 공식 PEP 등록부에서 아르헨티나 시민(DNI, CUIT, CUIL)과 전체 이름을 조회합니다. 퇴임 후 2년의 소급 기간이 적용됩니다.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Conditional | — | Argentine DNI, CUIT, or CUIL (e.g. 12063372 or 22195694). Required if fullName is omitted. |
-| `dni` | `string` | Conditional | — | Alias for documentNumber. |
-| `documentType` | `string` | No | — | Document type: DNI (default), CUIT, or CUIL. |
-| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if document number is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to true. |
+| `documentNumber` | `string` | Conditional | — | 아르헨티나 DNI, CUIT 또는 CUIL(예: 12063372 또는 22195694). fullName을 생략하면 필수입니다. |
+| `dni` | `string` | Conditional | — | documentNumber의 별칭. |
+| `documentType` | `string` | No | — | 문서 유형: DNI(기본값), CUIT 또는 CUIL. |
+| `fullName` | `string` | Conditional | — | 조회할 개인의 법적 전체 이름. 문서 번호를 생략하면 필수입니다. |
+| `includeFormer` | `boolean` | No | `s` | 법정 2년 소급 기간 내의 전직 PEP(*ex-PEP*)를 포함합니다. 기본값은 true입니다. |
 
 ### Example Query
 
@@ -115,28 +115,28 @@ Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP 
 }
 ```
 
-Screen Argentine citizens by **DNI, CUIT, or CUIL (`documentNumber`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering and terrorism financing prevention (AML/CFT) under:
+자금세탁 및 테러자금조달 방지(AML/CFT)를 위해 **DNI, CUIT 또는 CUIL(`documentNumber`)** 이나 **법적 전체 이름(`fullName`)** 으로 아르헨티나 시민을 통합된 공식 정치적 주요 인물(PEP) 등록부에서 조회합니다. 근거 규정은 다음과 같습니다:
 
 - **Resolución UIF N° 35/2023** (*Nómina de Personas Expuestas Políticamente de la Unidad de Información Financiera*)
 - **Decreto N° 823/2021** (Régimen de Integridad y Transparencia de la Administración Pública Nacional)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+- 의무적인 **퇴임 후 2년 소급 기간**(공직 종료 후의 *período de carencia*).
 
 ---
 
-## API Reference
+## API 참조
 
-### Notes
+### 참고
 
-- Regulatory screening for financial institutions, fintechs, exchange houses, insurance companies, and entities supervised by UIF Argentina.
-- When `includeFormer=true`, former public officials within the 2-year statutory lookback window are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test DNIs include `12063372` (President of Argentina), `22195694` (Minister of Economy), and `35123456` (Clean / Non-PEP).
+- 금융기관, 핀테크, 환전소, 보험사 및 UIF Argentina의 감독을 받는 기관을 위한 규제 스크리닝.
+- `includeFormer=true`이면 법정 2년 소급 기간 내의 전직 공직자가 `isFormerPep: true` 및 `isPep: true`로 반환됩니다.
+- 샌드박스 모드의 테스트 DNI에는 `12063372`(아르헨티나 대통령), `22195694`(경제부 장관), `35123456`(이상 없음 / PEP 아님)이 있습니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/ar/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`
+- 쿼리 매개변수: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`

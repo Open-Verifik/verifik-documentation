@@ -131,10 +131,10 @@ A consulta de **veículo v3 do Equador** é `GET /v3/ec/vehiculo/placa`. `plate`
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `plate: "ABC1234"` | 200 com identificação, revision e technicalSheet. |
-| Valor obrigatório ausente | Omit `plate` | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita `plate` | 409 MissingParameter. |
 | Valor desconhecido | `plate: "ZZZ0000"` | 404 NotFound se a placa for desconhecida. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -144,4 +144,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v3/ec/vehiculo/placa
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

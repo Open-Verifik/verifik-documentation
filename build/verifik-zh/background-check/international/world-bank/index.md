@@ -1,13 +1,13 @@
-# World Bank Debarred Firms & Individuals
+# 世界银行除名企业与个人
 
-> Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices.
+> 筛查因腐败、欺诈或串通行为而被禁止参与世界银行资助合同的供应商、承包商和个人。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/world-bank/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/world-bank`
 
-Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices.
+筛查因腐败、欺诈或串通行为而被禁止参与世界银行资助合同的供应商、承包商和个人。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen vendors, contractors, and individuals debarred from World Bank-financed c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Company or individual name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Tax registration ID or national identity number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NIT, EIN, CC, PAS). Default: CC. |
+| `fullName` | `string` | Conditional | — | 要搜索的公司名称或个人姓名。未提供证件参数时必填。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 税务登记号或国民身份号码。未提供 fullName 时必填。 |
+| `documentType` | `string` | No | `CC` | 证件类型（例如 NIT、EIN、CC、PAS）。默认：CC。 |
 
 ### Example Query
 
@@ -90,35 +90,35 @@ Screen vendors, contractors, and individuals debarred from World Bank-financed c
 }
 ```
 
-The **World Bank Listing of Ineligible Firms & Individuals** contains businesses and individuals that have been sanctioned and declared ineligible to be awarded World Bank-financed contracts. Debarments are adjudicated under World Bank Group Sanctions Procedures for fraudulent, corrupt, collusive, coercive, or obstructive practices.
+**World Bank Listing of Ineligible Firms & Individuals** 收录受到制裁并被宣布无资格获得世界银行资助合同的企业和个人。禁入决定依据世界银行集团制裁程序，针对欺诈、腐败、串通、胁迫或阻挠行为作出。
 
-Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multilateral Cross-Debarment Agreement)**, debarments exceeding one year are cross-enforced by participating multilateral development banks (IDB, ADB, EBRD, and AfDB).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Procurement & Tender Compliance:** Verify that bidding engineering firms and consultants are not subject to multilateral debarment before contract award.
-- **Multilateral Financing Compliance:** Comply with international development project guidelines prohibiting subcontracting with debarred entities.
-- **Corporate Vendor Onboarding:** Screen global suppliers and consortium partners in public works and infrastructure projects.
+根据 2010 年的 **Agreement for Mutual Enforcement of Debarment Decisions（多边交叉禁入协议）**，超过一年的禁入决定由参与的多边开发银行（IDB、ADB、EBRD 和 AfDB）相互执行。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **采购与招标合规：** 在授予合同之前，核实投标的工程公司和顾问未受到多边禁入。
+- **多边融资合规：** 遵守国际开发项目中禁止向被禁入实体分包的准则。
+- **企业供应商准入：** 筛查公共工程和基础设施项目中的全球供应商和联合体合作伙伴。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/world-bank` | Debarred record found (`foundInWorldBank: true`). |
-| Even Document `10000002` | `/v2/world-bank` | Clean record (`foundInWorldBank: false`). |
+| 奇数证件号 `10000001` | `/v2/world-bank` | 找到禁入记录（`foundInWorldBank: true`）。 |
+| 偶数证件号 `10000002` | `/v2/world-bank` | 无匹配记录（`foundInWorldBank: false`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/world-bank
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

@@ -78,7 +78,7 @@ Le service Accords SIMIT propose une méthode efficace pour récupérer les acco
 }
 ```
 
-### Notes
+### Remarques
 
 - Les accords SIMIT permettent aux contrevenants de régler leurs amendes routières en plusieurs versements.
 - Le statut « Acuerdo de pago » indique un accord de paiement actif.
@@ -94,4 +94,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/simit/acuerdos
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

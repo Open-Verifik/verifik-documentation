@@ -84,4 +84,4 @@ documentType と documentNumber でディレクトリを検索します。氏名
 GET https://api.verifik.co/v2/co/sigep/number
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

@@ -79,7 +79,7 @@ Pour la liste complète des **types de documents** pris en charge ainsi que de l
 - **Vérification d'identité :** confirmez la légitimité des données personnelles transmises.
 - **Conformité :** alimentez les contrôles KYC et LCB-FT dans la banque, la finance et l'immobilier.
 
-### Notes
+### Remarques
 
 - **Vérification dans la base Europol** par document ou par nom complet.
 - **Détection de correspondance** pouvant inclure une URL Europol directe le cas échéant.
@@ -93,4 +93,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/europol
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- Paramètres de requête : `documentType`, `documentNumber`, `fullName`

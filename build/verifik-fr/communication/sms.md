@@ -108,7 +108,7 @@ Un envoi réussi renvoie phoneGateway sms et le statut sent. Vous êtes facturé
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Cette route est POST, pas GET.
 - `phone` et `countryCode` sont obligatoires. `countryCode` doit commencer par `+`.
@@ -124,10 +124,10 @@ Un envoi réussi renvoie phoneGateway sms et le statut sent. Vous êtes facturé
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `phone: "3001234567"`, `countryCode: "+57"` | 200 lorsque l'OTP SMS est envoyé. |
-| Valeur obligatoire absente | Omit `phone` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `phone` | 409 MissingParameter. |
 | Valeur inconnue | `countryCode: "57"` | 409 si countryCode ne commence pas par +. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -137,4 +137,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/communication/sms
 ```
 
-- Body params: `phone`, `countryCode`, `title`, `language`
+- Paramètres du corps : `phone`, `countryCode`, `title`, `language`

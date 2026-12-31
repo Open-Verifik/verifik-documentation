@@ -1,13 +1,13 @@
-# United States — Vehicle Safety Recalls
+# 米国 — 車両の安全リコール
 
-> Query official automotive safety recalls, safety campaigns, and defect investigations across US vehicles by VIN or Make/Model/Year.
+> 米国車両の公式の安全リコール、安全キャンペーン、欠陥調査を、VIN またはメーカー/モデル/年式で照会できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/vehicle-validation/united-states/vehicle-safety-recalls/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/usa/vehicle/recalls`
 
-Lookup open automotive safety recalls and defect campaigns by VIN or vehicle make/model/year combination.
+未完了の自動車安全リコールと欠陥キャンペーンを、VIN または車両のメーカー/モデル/年式の組み合わせで照会します。
 
 ### Headers
 
@@ -21,10 +21,10 @@ Lookup open automotive safety recalls and defect campaigns by VIN or vehicle mak
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `vin` | `string` | Conditional | — | 17-character standardized Vehicle Identification Number (e.g., 5YJSA1E26MF123456). Required if make, model, and modelYear are not provided. |
-| `make` | `string` | Conditional | — | Vehicle manufacturer make (e.g., TESLA, FORD, TOYOTA). Required if vin is not provided. |
-| `model` | `string` | Conditional | — | Vehicle model name (e.g., MODEL S, F-150, CAMRY). Required if vin is not provided. |
-| `modelYear` | `string` | Conditional | — | 4-digit manufacturing model year (e.g., 2021). Required if vin is not provided. |
+| `vin` | `string` | Conditional | — | 標準化された 17 文字の車両識別番号（例: 5YJSA1E26MF123456）。make、model、modelYear を指定しない場合は必須です。 |
+| `make` | `string` | Conditional | — | 車両メーカー（例: TESLA、FORD、TOYOTA）。vin を指定しない場合は必須です。 |
+| `model` | `string` | Conditional | — | 車両のモデル名（例: MODEL S、F-150、CAMRY）。vin を指定しない場合は必須です。 |
+| `modelYear` | `string` | Conditional | — | 4 桁の年式（例: 2021）。vin を指定しない場合は必須です。 |
 
 ### Example Query
 
@@ -111,39 +111,39 @@ Lookup open automotive safety recalls and defect campaigns by VIN or vehicle mak
 }
 ```
 
-The **United States Vehicle Safety Recalls API** queries official federal vehicle safety records to retrieve active safety campaigns, uncompleted defect remedies, and manufacturer recalls affecting motor vehicles operating on American roads.
+**米国車両安全リコール API** は、連邦政府の公式な車両安全記録を照会し、米国の道路を走行する自動車に関する実施中の安全キャンペーン、未完了の欠陥対策、メーカーのリコールを取得します。
 
-Whether checking an individual car by its unique 17-character Vehicle Identification Number (VIN) or screening an entire commercial fleet by manufacturer Make, Model, and Model Year, this endpoint provides defect summaries, risk consequences, remedy actions, and campaign identification numbers directly from the official vehicle safety authority.
-
----
-
-## API Reference
-
-### Notes
-
-- **Federal Safety Standards:** Recall campaigns reflect official defect determinations and safety notifications coordinated by the official vehicle safety authority in accordance with Federal Motor Vehicle Safety Standards (FMVSS).
-- **Fleet Management & Underwriting:** Insurance carriers, auto lenders, and fleet managers leverage this endpoint to identify vehicles requiring urgent repairs before approving leases or issuing commercial policies.
-- **Remedy Cost Exemption:** Under US federal law, safety recall repairs are executed free of charge by franchised brand dealerships regardless of vehicle ownership history or warranty status.
+固有の 17 文字の車両識別番号（VIN）で個別の車両を確認する場合も、メーカー、モデル、年式で商用車両全体を調べる場合も、このエンドポイントは欠陥の概要、リスクの影響、対策、キャンペーン識別番号を公式の車両安全当局から直接提供します。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 注意事項
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **連邦安全基準:** リコールキャンペーンは、Federal Motor Vehicle Safety Standards（FMVSS）に従って公式の車両安全当局が取りまとめた、公式の欠陥認定と安全通知を反映しています。
+- **車両管理と保険引受:** 保険会社、自動車ローン会社、車両管理者は、リースの承認や法人向け保険証券の発行前に、緊急の修理が必要な車両を特定するためにこのエンドポイントを利用します。
+- **対策費用の免除:** 米国連邦法により、安全リコールの修理は、車両の所有履歴や保証状況にかかわらず、ブランドの正規ディーラーが無償で行います。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
+
+| シナリオ | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
-| **Vehicle with Recalls (by 17-char VIN)** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
-| **Vehicle with Recalls (by Make/Model/Year)** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`, `hasRecalls: true`, full recall campaign details |
-| **VIN Not Found** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `vin` and `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
+| **リコールのある車両（17 文字の VIN）** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
+| **リコールのある車両（メーカー/モデル/年式）** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`、`hasRecalls: true`、リコールキャンペーンの全詳細 |
+| **VIN が見つからない** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **パラメータ不足** | `vin` と `make`/`model`/`modelYear` を省略 | `409 Conflict` — `code: "MissingParameter"` |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/usa/vehicle/recalls
 ```
 
-- Query params: `vin`, `make`, `model`, `modelYear`
+- クエリパラメータ: `vin`、`make`、`model`、`modelYear`

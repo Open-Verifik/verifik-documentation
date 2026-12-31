@@ -1,6 +1,7 @@
 ---
 id: angular
 title: Angular SDK (@verifik/access-angular)
+sidebar_label: "Angular SDK (@verifik/access-angular)"
 description: Angular 17+ スタンドアロンプロバイダー、VERIFIK_ACCESS_CONFIG、Signal ベースの VerifikAccessService、関数型ルートガード、オリジン制限 verifikAuthInterceptor
 slug: /access/sdks/angular
 ---
@@ -86,7 +87,7 @@ export const appConfig: ApplicationConfig = {
 ### 読み取り専用 Signals
 
 - `user` (`VerifikUser | null`)
-- `isAuthenticated` (`boolean`, computed)
+- `isAuthenticated`（`boolean`、算出値）
 - `isLoading` (`boolean`)
 - `error` (`Error | null`)
 - `stepUpGrants` (`Record<string, StepUpGrantRecord>`)

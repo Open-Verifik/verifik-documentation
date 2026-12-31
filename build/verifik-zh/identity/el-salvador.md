@@ -1,13 +1,13 @@
-# Identity Verification in El Salvador
+# 萨尔瓦多身份核验
 
-> Validate the identity of individuals in El Salvador with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
+> 使用 Verifik 的 KYC API 验证萨尔瓦多个人的身份。连接官方来源，数秒内完成个人数据核验。
 > Canonical docs: https://docs.verifik.co/verifik-zh/identity/el-salvador/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/sv/dui`
 
-Validate the identity of individuals in El Salvador with Verifik's KYC API. Connect with official sources and verify personal data in seconds.
+使用 Verifik 的 KYC API 验证萨尔瓦多个人的身份。连接官方来源，数秒内完成个人数据核验。
 
 ### Headers
 
@@ -20,8 +20,8 @@ Validate the identity of individuals in El Salvador with Verifik's KYC API. Conn
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | DUI number without spaces. Example: `123456789`. |
-| `dateOfBirth` | `string` | Yes | — | Date of birth in DD/MM/YYYY format. Example: `01/12/1995`. |
+| `documentNumber` | `string` | Yes | — | 不含空格的 DUI 号码。 Example: `123456789`. |
+| `dateOfBirth` | `string` | Yes | — | DD/MM/YYYY 格式的出生日期。 Example: `01/12/1995`. |
 
 ### Example Query
 
@@ -77,63 +77,63 @@ Validate the identity of individuals in El Salvador with Verifik's KYC API. Conn
 }
 ```
 
-Verifik's Identity Verification API helps you authenticate Salvadoran citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+Verifik 的身份核验 API 使用官方政府数据，帮助您验证萨尔瓦多公民的身份。它旨在简化您的 KYC（Know Your Customer）流程、防范欺诈，并确保您轻松满足所有监管要求。
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
+此集成面向需要以快速、安全、自动化的方式确认用户、员工或客户真实身份的企业。
 
-## What does this API validate?
+## 此 API 验证哪些内容？
 
-Our API connects directly with official records to validate:
+我们的 API 直接连接官方记录，以验证：
 
--   **Full Name & DUI Number**: Supports *Documento Único de Identidad* (DUI).
--   **Identity Match**: Confirms that the name provided matches the DUI number.
--   **Date of Birth Verification**: Validates the date of birth matches the official records.
+-   **全名与 DUI 号码**：支持 *Documento Único de Identidad*（DUI）。
+-   **身份匹配**：确认所提供的姓名与 DUI 号码一致。
+-   **出生日期核验**：验证出生日期是否与官方记录一致。
 
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+通过核验这些信息，您可以确信对方真实存在并持有有效证件，从而显著降低冒充和欺诈风险。
 
-## API Reference
+## API 参考
 
-### Notes
+### 说明
 
-- Birth date is required and must be in `DD/MM/YYYY`.
+- 出生日期为必填项，且必须为 `DD/MM/YYYY` 格式。
 
 ---
 
-## Common Use Cases
+## 常见使用场景
 
--   **Fintech & Banking**: Verify identities instantly during account opening or loan applications.
--   **E-commerce & Delivery**: Authenticate users and couriers before they become active on your platform.
--   **HR & Recruitment**: Validate candidate documents as part of your hiring workflow.
--   **Insurance & Healthcare**: Confirm identities before issuing policies or providing medical benefits.
+-   **金融科技与银行**：在开户或贷款申请时即时核验身份。
+-   **电商与配送**：在用户和配送员上线之前完成身份认证。
+-   **人力资源与招聘**：在招聘流程中验证候选人的证件。
+-   **保险与医疗**：在签发保单或提供医疗福利前确认身份。
 
-## Official Sources & Reliability
+## 官方来源与可靠性
 
-We connect directly with official Salvadoran government sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+我们直接连接萨尔瓦多政府官方来源，确保您获得经过核实的最新信息。
+每次查询都严格遵守安全和监管标准。
 
-## Key Benefits
+## 主要优势
 
--   **Automated Compliance**: Streamline your KYC checks to prevent fraud without adding friction for your users.
--   **Instant Results**: Process verifications in seconds, perfect for real-time digital onboarding.
--   **Trusted Data**: Rely on data sourced directly from official records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **自动化合规**：简化 KYC 检查，在不给用户增加阻力的情况下防范欺诈。
+-   **即时结果**：数秒内完成核验，非常适合实时数字化开户。
+-   **可信数据**：数据直接来自官方记录。
+-   **轻松集成**：通过我们的 REST API 轻松连接，或使用兼容的 SDK。
 
-## Compliance & Security
+## 合规与安全
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+我们优先保障您的数据安全。Verifik 采用高级加密（HTTPS/TLS 1.3）和严格的隐私管理标准来确保机密性。
+我们的服务全天候监控可用性，并提供基于角色的访问控制，保障团队访问安全。
 
-## About Verifik
+## 关于 Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, El Salvador, and beyond.
+Verifik 是拉丁美洲领先的身份核验、合规与反欺诈平台。
+我们的 API 自动化 KYC、KYB、AML 和生物识别验证流程，将企业与哥伦比亚、墨西哥、秘鲁、智利、乌拉圭、阿根廷、巴西、萨尔瓦多等国的官方数据源连接起来。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/sv/dui
 ```
 
-- Query params: `documentNumber`, `dateOfBirth`
+- 查询参数：`documentNumber`、`dateOfBirth`

@@ -1,6 +1,7 @@
 ---
 id: nextjs
 title: Next.js SDK 开发包 (@verifik/access-nextjs)
+sidebar_label: "Next.js SDK (@verifik/access-nextjs)"
 description: 安全优先的 Next.js App Router BFF 处理器、Edge Middleware、getServerSession、requireStepUp、__Host- AES-GCM HttpOnly Cookie 以及 CSRF/开放重定向防护
 slug: /access/sdks/nextjs
 ---

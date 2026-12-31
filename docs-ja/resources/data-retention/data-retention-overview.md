@@ -1,22 +1,24 @@
 ---
 id: data-retention-overview
-title: Data Retention & Privacy APIs
-description: API endpoints for managing data retention policies, right to erasure, and automated purge workflows
+title: "データ保持とプライバシーの API"
+sidebar_label: "データ保持とプライバシーの API"
+description: "データ保持ポリシー、消去権、自動削除ワークフローを管理するための API エンドポイント"
+slug: /resources/data-retention/data-retention-overview
 ---
 
-### Overview
+### 概要
 
-The Data Retention APIs allow you to manage storage policies, configure GDPR / Habeas Data compliance lifecycles, and execute manual erasure requests on individual records or entire projects.
+データ保持 API を使用すると、保存ポリシーの管理、GDPR／Habeas Data に準拠したライフサイクルの設定、個々のレコードやプロジェクト全体に対する手動の消去リクエストの実行が可能です。
 
-### Available Endpoints
+### 利用可能なエンドポイント
 
-| Method | Endpoint | Description |
+| メソッド | エンドポイント | 説明 |
 | :--- | :--- | :--- |
-| `GET` | [`/v2/data-retention/policy`](/resources/data-retention/retrieve-data-retention-policy) | Retrieve the resolved data retention policy for an account or project |
-| `PUT` | [`/v2/client-settings/data`](/resources/data-retention/update-client-retention-policy) | Update account-wide data retention settings |
-| `PUT` | [`/v2/projects/:id/data-retention`](/resources/data-retention/update-project-retention-policy) | Configure project-level retention overrides |
-| `DELETE` | [`/v2/document-validations/:id/files`](/resources/data-retention/delete-document-validation-files) | Erase stored document images, preserving verification results |
-| `DELETE` | [`/v2/app-registrations/:id/data`](/resources/data-retention/delete-app-registration-data) | Right to Erasure: permanently delete all images and PII for an enrollee |
-| `POST` | [`/v2/data-retention/erase`](/resources/data-retention/erase-data-bulk) | Trigger asynchronous bulk erasure across projects |
+| `GET` | [`/v2/data-retention/policy`](/verifik-ja/resources/data-retention/retrieve-data-retention-policy) | アカウントまたはプロジェクトに最終的に適用されるデータ保持ポリシーを取得します |
+| `PUT` | [`/v2/client-settings/data`](/verifik-ja/resources/data-retention/update-client-retention-policy) | アカウント全体のデータ保持設定を更新 |
+| `PUT` | [`/v2/projects/:id/data-retention`](/verifik-ja/resources/data-retention/update-project-retention-policy) | プロジェクト単位の保持設定の上書きを構成 |
+| `DELETE` | [`/v2/document-validations/:id/files`](/verifik-ja/resources/data-retention/delete-document-validation-files) | 検証結果を残したまま、保存されている書類画像を消去します |
+| `DELETE` | [`/v2/app-registrations/:id/data`](/verifik-ja/resources/data-retention/delete-app-registration-data) | 消去権: 登録者のすべての画像と個人情報を完全に削除します |
+| `POST` | [`/v2/data-retention/erase`](/verifik-ja/resources/data-retention/erase-data-bulk) | 複数プロジェクトにわたる非同期の一括消去を実行 |
 
-For an in-depth explanation of retention modes, media types, and automated background purge mechanics, see the [SmartEnroll Data Retention & Privacy Guide](/smartenroll/data-retention).
+保持モード、メディアの種類、バックグラウンドでの自動削除の仕組みについて詳しくは、[SmartEnroll データ保持・プライバシーガイド](/verifik-ja/smartenroll/data-retention)をご覧ください。

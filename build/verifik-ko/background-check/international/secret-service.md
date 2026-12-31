@@ -1,13 +1,13 @@
-# U.S. Secret Service Most Wanted Fugitives
+# U.S. Secret Service 주요 도주 수배자
 
-> Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ransomware syndicates, bank fraud, and currency counterfeiting.
+> 대형 금융 사기, 랜섬웨어 조직, 은행 사기, 통화 위조 혐의로 U.S. Secret Service가 수배한 도주자를 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/secret-service/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/secret-service`
 
-Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ransomware syndicates, bank fraud, and currency counterfeiting.
+대형 금융 사기, 랜섬웨어 조직, 은행 사기, 통화 위조 혐의로 U.S. Secret Service가 수배한 도주자를 조회합니다.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ra
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or known alias of the individual to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | 검색할 개인의 전체 이름 또는 알려진 별칭. 문서 매개변수를 제공하지 않으면 필수입니다. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 문서 번호. fullName이 제공되지 않으면 필수입니다. |
+| `documentType` | `string` | No | `CC` | 문서 유형 (예: PAS, CC, DNI). 기본값: CC. |
 
 ### Example Query
 
@@ -85,35 +85,35 @@ Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ra
 }
 ```
 
-The **United States Secret Service (USSS)**, an agency of the **Department of Homeland Security**, investigates major financial crimes, transnational cybercrime, payment systems fraud, ransomware attacks, identity theft, and currency counterfeiting.
+**Department of Homeland Security** 산하 기관인 **United States Secret Service(USSS)** 는 주요 금융 범죄, 초국가적 사이버 범죄, 결제 시스템 사기, 랜섬웨어 공격, 신원 도용, 통화 위조를 수사합니다.
 
-The USSS Most Wanted list tracks international suspects and cybercriminals facing federal indictments with active arrest warrants and multi-million dollar rewards.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Anti-Fraud & Financial Crime Screening:** Detect suspects wanted for large-scale wire fraud, payment processor exploitation, or banking breaches.
-- **Cybersecurity & Executive Due Diligence:** Screen key technical personnel and third-party contractors against federal cybercrime watchlists.
-- **AML / SAR Investigations:** Cross-reference flagged transactions against Secret Service fugitives.
+USSS Most Wanted 목록은 연방 기소를 받고 유효한 체포영장과 수백만 달러의 현상금이 걸린 국제 용의자와 사이버 범죄자를 추적합니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-| Subject Query | Endpoint | Expected Result |
+### 사용 사례
+
+- **사기 방지 및 금융 범죄 스크리닝:** 대규모 전신 사기, 결제 처리업체 악용, 은행 침해 혐의로 수배된 용의자를 탐지하세요.
+- **사이버 보안 및 임원 실사:** 핵심 기술 인력과 제3자 계약업체를 연방 사이버 범죄 감시 목록과 대조하세요.
+- **AML / SAR 조사:** 의심 거래를 Secret Service 수배자와 대조합니다.
+
+---
+
+## 샌드박스 테스트
+
+| 대상자 쿼리 | 엔드포인트 | 예상 결과 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/secret-service` | High-profile fugitive (`foundInSecretService: true`). |
-| Even Document `10000002` | `/v2/secret-service` | Clean record (`foundInSecretService: false`). |
+| 홀수 문서 `10000001` | `/v2/secret-service` | 주요 수배자(`foundInSecretService: true`). |
+| 짝수 문서 `10000002` | `/v2/secret-service` | 일치 기록 없음(`foundInSecretService: false`). |
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/secret-service
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`

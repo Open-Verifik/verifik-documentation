@@ -1,64 +1,64 @@
-# Project Flows
+# プロジェクトフロー
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/project-flows/project-flows/
-### Overview
+### 概要
 
-Project Flows are the blueprints that define how users will verify their identity in your system. Think of them as the instruction manual that tells Verifik exactly what steps to follow, what information to collect, and how strict to be during the verification process.
+プロジェクトフローは、ユーザーがシステムでどのように本人確認を行うかを定義する設計図です。検証の際にどのステップに従い、どの情報を収集し、どの程度厳格に確認するかを Verifik に正確に伝える取扱説明書と考えてください。
 
-### How Project Flows Work
+### プロジェクトフローの仕組み
 
-Every Project Flow is a configuration template that defines the complete user verification journey. When someone wants to use your system, Verifik follows your Project Flow step-by-step to ensure they meet your security and compliance requirements.
+各プロジェクトフローは、ユーザー検証の全行程を定義する設定テンプレートです。誰かがシステムを利用しようとすると、Verifik はプロジェクトフローに沿って順に処理し、セキュリティとコンプライアンスの要件を満たしていることを確認します。
 
-Currently, Project Flows support these types:
+現在、プロジェクトフローは次の種類に対応しています。
 
-* **onboarding** - For new users to enroll and create accounts
-* **login** - For existing users to access your system
+* **onboarding** - 新規ユーザーの登録とアカウント作成
+* **login** - 既存ユーザーがシステムにアクセスするためのもの
 
-### What Project Flows Configure
+### プロジェクトフローで設定する内容
 
-Project Flows are comprehensive configuration systems that define every aspect of your verification process:
+プロジェクトフローは、検証プロセスのあらゆる側面を定義する包括的な設定システムです。
 
-#### User Experience
-* Which forms to show and in what order
-* What information is required vs. optional
-* How users can submit documents
-* Whether signatures are needed
+#### ユーザー体験
+* どのフォームをどの順序で表示するか
+* どの情報が必須で、どの情報が任意か
+* ユーザーが書類を提出する方法
+* 署名が必要かどうか
 
-#### Security Settings
-* Who can access your system (whitelist/blacklist)
-* How strict to be with identity verification
-* What security checks to perform
-* How to handle suspicious activity
+#### セキュリティ設定
+* 誰がシステムにアクセスできるか（許可リスト／拒否リスト）
+* 本人確認をどの程度厳格に行うか
+* どのセキュリティチェックを行うか
+* 不審な行動にどう対応するか
 
-#### Integration Options
-* Which databases to check against
-* What external services to use
-* How to handle verification failures
-* Custom business logic and rules
+#### 連携オプション
+* どのデータベースと照合するか
+* どの外部サービスを使用するか
+* 検証の失敗にどう対応するか
+* 独自のビジネスロジックとルール
 
-### API Endpoints
+### API エンドポイント
 
-#### Create a Project Flow
+#### プロジェクトフローを作成する
 ```
 POST https://api.verifik.co/v2/project-flows
 ```
 
-#### List All Project Flows
+#### すべてのプロジェクトフローを一覧表示する
 ```
 GET https://api.verifik.co/v2/project-flows
 ```
 
-#### Retrieve a Project Flow
+#### プロジェクトフローを取得する
 ```
 GET https://api.verifik.co/v2/project-flows/{flowId}
 ```
 
-#### Update a Project Flow
+#### プロジェクトフローを更新する
 ```
 PUT https://api.verifik.co/v2/project-flows/{flowId}
 ```
 
-### Project Flow Object Structure
+### プロジェクトフローオブジェクトの構造
 
 ```json
 {
@@ -96,9 +96,9 @@ PUT https://api.verifik.co/v2/project-flows/{flowId}
 }
 ```
 
-### Use Cases
+### ユースケース
 
-- **Custom Onboarding**: Define specific verification steps for new users
-- **Compliance Requirements**: Meet regulatory requirements for identity verification
-- **Risk Management**: Configure different security levels based on user type
-- **Integration Flexibility**: Customize verification flows for different business needs
+- **オンボーディングのカスタマイズ**: 新規ユーザー向けの検証ステップを個別に定義します
+- **コンプライアンス要件**: 本人確認に関する規制要件を満たします
+- **リスク管理**: ユーザーの種類に応じて異なるセキュリティレベルを設定します
+- **連携の柔軟性**: さまざまなビジネスニーズに合わせて検証フローをカスタマイズします

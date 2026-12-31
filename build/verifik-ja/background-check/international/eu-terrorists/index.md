@@ -1,13 +1,13 @@
-# EU Terrorists Sanctions (CP931)
+# EU テロリスト制裁（CP931）
 
-> Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism.
+> テロ対策に関する欧州連合の共通の立場 2001/931/CFSP に基づいて指定された個人とグループを照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/eu-terrorists/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/eu-terrorists`
 
-Screen individuals and groups designated under the European Union Common Position 2001/931/CFSP on combating terrorism.
+テロ対策に関する欧州連合の共通の立場 2001/931/CFSP に基づいて指定された個人とグループを照合します。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen individuals and groups designated under the European Union Common Positio
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name of the individual or group to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | 検索する個人またはグループの正式名称。書類のパラメータを指定しない場合は必須です。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 書類番号。fullName を指定しない場合は必須です。 |
+| `documentType` | `string` | No | `CC` | 書類の種類（例: PAS、CC、DNI）。デフォルト: CC。 |
 
 ### Example Query
 
@@ -92,35 +92,35 @@ Screen individuals and groups designated under the European Union Common Positio
 }
 ```
 
-Compliance with European Union restrictive measures on combating terrorism is legally binding on all EU individuals, legal entities incorporated under the law of an EU Member State, and any business conducted within the European Union.
+テロ対策に関する欧州連合の制限措置の遵守は、すべての EU の個人、EU 加盟国の法律に基づいて設立された法人、および欧州連合内で行われるあらゆる事業に対して法的拘束力を持ちます。
 
-The **EU Common Position 2001/931/CFSP** and Council Regulation (EC) No 2580/2001 establish specific restrictive measures directed against persons, groups, and entities involved in terrorist acts, enforcing asset freezes and prohibitions on making funds available.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Sanctions & CTF Compliance:** Comply with European Union anti-terrorism financing regulations and asset freezing obligations.
-- **Cross-Border Payments Screening:** Screen beneficiaries and remitter names prior to executing SEPA and SWIFT wire transfers.
-- **Customer Onboarding:** Prevent onboarding of designated terrorist entities or affiliated individuals.
+**EU の共通の立場 2001/931/CFSP** と理事会規則 (EC) No 2580/2001 は、テロ行為に関与した個人、グループ、団体に対する具体的な制限措置を定め、資産凍結と資金提供の禁止を課しています。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Endpoint | Expected Result |
+### ユースケース
+
+- **制裁・CTF コンプライアンス:** 欧州連合のテロ資金供与対策規制と資産凍結義務を遵守します。
+- **クロスボーダー決済のスクリーニング:** SEPA や SWIFT の送金を実行する前に、受取人と送金人の名前を照合します。
+- **顧客のオンボーディング:** 指定されたテロ組織や関係者の受け入れを防ぎます。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/eu-terrorists` | Designation found (`foundInEUTerrorists: true`). |
-| Even Document `10000002` | `/v2/eu-terrorists` | Clean record (`foundInEUTerrorists: false`). |
+| 奇数の書類番号 `10000001` | `/v2/eu-terrorists` | 指定記録あり（`foundInEUTerrorists: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/eu-terrorists` | 該当なし（`foundInEUTerrorists: false`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/eu-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

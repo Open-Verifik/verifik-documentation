@@ -123,7 +123,7 @@ Le service Contraventions et amendes routières permet d'accéder aux informatio
 }
 ```
 
-### Notes
+### Remarques
 
 - Ce service complet fournit l'ensemble des données SIMIT pour une personne : amendes, cours et accords de paiement.
 - « Multas » contient les détails des infractions routières avec codes et descriptions.
@@ -139,4 +139,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/simit/consultar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

@@ -68,4 +68,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cost-centers
 ```
 
-- Query params: `active`, `country`, `page`
+- Paramètres de requête : `active`, `country`, `page`

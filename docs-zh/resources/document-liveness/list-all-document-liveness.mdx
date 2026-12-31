@@ -1,136 +1,96 @@
 ---
 id: list-all-document-liveness
-title: List All Document Liveness Validations
-description: Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population.
-slug: /resources/list-all-document-liveness
+title: "列出所有证件活体检测验证"
+sidebar_label: "列出所有证件活体检测"
+description: "获取限定在租户范围内的证件活体检测验证分页列表，可选择筛选和展开关联数据。"
 hide_table_of_contents: true
 keywords:
   - GET /v2/document-liveness
   - list document liveness
+slug: /resources/list-all-document-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Document Liveness Validations
+# 列出所有证件活体检测验证
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness"
-	title="List All Document Liveness Validations"
-	summary="Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding AppRegistration). Saved imageUrl fields are automatically returned as time-limited presigned URLs."
+	title="列出所有证件活体检测验证"
+	summary="返回您已认证客户端（或活动的 onboarding AppRegistration）所拥有的证件活体检测验证记录分页列表。已保存的 imageUrl 字段会自动以限时预签名 URL 的形式返回。"
+	badges={[
+		{ label: "免费读取调用（0 额度）", tone: "success" },
+		{ label: "支持分页与筛选", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "请求格式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "客户端 JWT 或 onboarding 流程令牌。" },
 	]}
 	queryParams={[
-		{
-			"name": "page",
-			"type": "number",
-			"required": false,
-			"description": "Page number to retrieve.",
-			"default": 1,
-			"example": "1"
-		},
-		{
-			"name": "perPage",
-			"type": "number",
-			"required": false,
-			"description": "Number of records per page.",
-			"default": 25,
-			"example": "10"
-		},
-		{
-			"name": "sort",
-			"type": "string",
-			"required": false,
-			"description": "Sort order (e.g., -createdAt, aggregatedScore).",
-			"default": "-createdAt"
-		},
-		{
-			"name": "whereisLive",
-			"type": "boolean",
-			"required": false,
-			"description": "Filter by overall verdict (true or false)."
-		},
-		{
-			"name": "whereappRegistration",
-			"type": "string",
-			"required": false,
-			"description": "Filter by associated AppRegistration ObjectId."
-		},
-		{
-			"name": "populates[]",
-			"type": "string[]",
-			"required": false,
-			"description": "Optional related objects to expand (client, appRegistration)."
-		}
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "要获取的页码。" },
+		{ name: "perPage", type: "number", required: false, default: 25, example: 10, description: "每页记录数。" },
+		{ name: "sort", type: "string", required: false, default: "-createdAt", description: "排序方式（例如 `-createdAt`、`aggregatedScore`）。" },
+		{ name: "where_isLive", type: "boolean", required: false, example: false, description: "按总体判定结果筛选（`true` 或 `false`）。" },
+		{ name: "where_appRegistration", type: "string", required: false, description: "按关联的 `AppRegistration` ObjectId 筛选。" },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "appRegistration"], description: "要展开的关联对象（可选：`client`、`appRegistration`）。" },
 	]}
-	sampleQuery={{"page":1,"perPage":10,"where_isLive":"false"}}
+	sampleQuery={{ page: 1, perPage: 10, where_isLive: "false" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200 OK",
-			"body": {
-				"data": [
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "分页的证件活体检测验证记录列表。",
+			body: {
+				data: [
 					{
-						"_id": "69001b0d3440483cbaae2d69",
-						"client": "68f18d25aafc7dbd2a0bd416",
-						"imageSaved": false,
-						"imageUrl": null,
-						"validateScreenReplay": true,
-						"validatePrintedCopy": true,
-						"validatePortraitSubstitution": true,
-						"validateDigitalManipulation": true,
-						"screenReplayProbability": 0.085,
-						"printedCopyProbability": 0.842,
-						"portraitSubstitutionProbability": 0.911,
-						"digitalManipulationProbability": 0.887,
-						"isLive": false,
-						"aggregatedScore": 0.085,
-						"aggregateWarnings": [],
-						"createdAt": "2026-12-08T17:31:00.000Z",
-						"updatedAt": "2026-12-08T17:31:00.000Z"
-					}
+						_id: "69001b0d3440483cbaae2d69",
+						client: "68f18d25aafc7dbd2a0bd416",
+						imageSaved: false,
+						imageUrl: null,
+						validateScreenReplay: true,
+						validatePrintedCopy: true,
+						validatePortraitSubstitution: true,
+						validateDigitalManipulation: true,
+						screenReplayProbability: 0.085,
+						printedCopyProbability: 0.842,
+						portraitSubstitutionProbability: 0.911,
+						digitalManipulationProbability: 0.887,
+						isLive: false,
+						aggregatedScore: 0.085,
+						aggregateWarnings: [],
+						createdAt: "2026-12-08T17:31:00.000Z",
+						updatedAt: "2026-12-08T17:31:00.000Z",
+					},
 				],
-				"total": 1,
-				"limit": 10,
-				"page": 1,
-				"pages": 1
-			}
+				total: 1,
+				limit: 10,
+				page: 1,
+				pages: 1,
+			},
 		},
 		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401 / 403",
-			"body": {
-				"code": "Forbidden",
-				"message": "forbidden"
-			}
-		}
+			status: 403,
+			id: "403-forbidden",
+			label: "401 / 403",
+			description: "缺少身份验证或读取权限不足。",
+			body: { code: "Forbidden", message: "forbidden" },
+		},
 	]}
 />
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/document-liveness
 ```
 
-- Query params: `page`, `perPage`, `sort`, `whereisLive`, `whereappRegistration`, `populates[]`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 查询参数：`page`、`perPage`、`sort`、`where_isLive`、`where_appRegistration`、`populates[]`
 
 </details>

@@ -106,4 +106,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/usa/kansas/driver-license
 ```
 
-- Query params: `documentNumber`, `dateOfBirth`, `firstName`, `lastName`
+- Parâmetros de consulta: `documentNumber`, `dateOfBirth`, `firstName`, `lastName`

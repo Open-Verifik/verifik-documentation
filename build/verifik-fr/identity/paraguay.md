@@ -74,7 +74,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Transmettez le CIC sans séparateurs.
 
@@ -117,4 +117,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/py/cic
 ```
 
-- Query params: `documentNumber`
+- Paramètres de requête : `documentNumber`

@@ -7,10 +7,10 @@
 
 **PUT** `https://api.verifik.co/v2/biometric-validations/{id}`
 
-Update mutable fields on an existing Biometric Validation record — including status, type, redirectUrl, webhookUrl, assignedCollection, livenessScore, or failure metadata. At least one field must be provided in the JSON body.
+既存の生体認証検証レコードの変更可能なフィールド（status、type、redirectUrl、webhookUrl、assignedCollection、livenessScore、失敗時のメタデータなど）を更新します。JSON 本文に少なくとも 1 つのフィールドを指定する必要があります。
 
-- Tenant-scoped update
-- Requires >= 1 body field
+- テナント単位の更新
+- 本文フィールドが >= 1 個必要
 
 ### Headers
 
@@ -23,24 +23,24 @@ Update mutable fields on an existing Biometric Validation record — including s
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal ObjectId of the Biometric Validation to update. Example: `674de8df21c72be3cc42b8a7`. |
+| `id` | `string` | Yes | — | 更新する生体認証検証の 24 文字の 16 進数 ObjectId。 Example: `674de8df21c72be3cc42b8a7`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `status` | `string` | No | — | Updated validation lifecycle status. Values: `failed`, `validated`, `sent`, `new`, `expired`. Example: `validated`. |
-| `type` | `string` | No | — | Validation flow category. Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
-| `redirectUrl` | `string` | No | — | Updated redirect destination URL. Example: `https://example.com/onboarding/done`. |
-| `webhookUrl` | `string` | No | — | Updated webhook callback URL. Example: `https://example.com/webhooks/biometric`. |
-| `url` | `string` | No | — | Stored face image URL reference. |
-| `requires2FA` | `boolean` | No | — | Toggle two-factor authentication requirement. |
-| `assignedCollection` | `string` | No | — | Collection ObjectId assigned to this biometric record. |
-| `collectionCode` | `string` | No | — | Collection code string. |
-| `livenessScore` | `number` | No | — | Numeric liveness score. |
-| `failedReason` | `string` | No | — | Human-readable failure explanation when `status` is `failed`. |
-| `location` | `string` | No | — | Optional geographic location string. |
-| `response` | `object` | No | — | Optional raw provider response payload object. |
+| `status` | `string` | No | — | 更新後の検証ライフサイクルのステータス。 Values: `failed`, `validated`, `sent`, `new`, `expired`. Example: `validated`. |
+| `type` | `string` | No | — | 検証フローのカテゴリ。 Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `redirectUrl` | `string` | No | — | 更新後のリダイレクト先 URL。 Example: `https://example.com/onboarding/done`. |
+| `webhookUrl` | `string` | No | — | 更新後の Webhook コールバック URL。 Example: `https://example.com/webhooks/biometric`. |
+| `url` | `string` | No | — | 保存された顔画像の URL 参照。 |
+| `requires2FA` | `boolean` | No | — | 二要素認証の必須設定を切り替えます。 |
+| `assignedCollection` | `string` | No | — | この生体認証レコードに割り当てられたコレクションの ObjectId。 |
+| `collectionCode` | `string` | No | — | コレクションコードの文字列。 |
+| `livenessScore` | `number` | No | — | 数値のライブネススコア。 |
+| `failedReason` | `string` | No | — | `status` が `failed` の場合の、人が読める形式の失敗理由。 |
+| `location` | `string` | No | — | 地理的位置の文字列（任意）。 |
+| `response` | `object` | No | — | プロバイダーの生のレスポンスペイロードオブジェクト（任意）。 |
 
 ### Example Path Parameters
 
@@ -64,7 +64,7 @@ Update mutable fields on an existing Biometric Validation record — including s
 
 #### 200 OK
 
-Updated Biometric Validation record.
+更新された生体認証レコード。
 
 ```json
 {
@@ -84,7 +84,7 @@ Updated Biometric Validation record.
 
 #### 409 MissingParameter
 
-Empty body or invalid enum value.
+本文が空であるか、列挙値が無効です。
 
 ```json
 {
@@ -95,7 +95,7 @@ Empty body or invalid enum value.
 
 #### 404 Not Found
 
-Biometric Validation not found for this client.
+このクライアントの生体認証検証が見つかりません。
 
 ```json
 {
@@ -104,7 +104,7 @@ Biometric Validation not found for this client.
 }
 ```
 
-Plaintext Markdown Reference
+プレーンテキストの Markdown リファレンス
 
 ### Endpoint
 
@@ -112,6 +112,6 @@ Plaintext Markdown Reference
 PUT https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
-- Body params (at least one): `status` (`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。
+- 本文パラメータ（1 つ以上）: `status`（`failed` | `validated` | `sent` | `new` | `expired`）、`type`、`redirectUrl`、`webhookUrl`、`url`、`requires2FA`、`assignedCollection`、`collectionCode`、`livenessScore`、`failedReason`、`location`、`response`。

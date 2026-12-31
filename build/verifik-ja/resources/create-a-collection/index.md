@@ -1,13 +1,16 @@
-# Create a Collection
+# コレクションを作成する
 
-> Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
+> Verifik のライブネス検知サービスで生成された顔を保存する新しいコレクションを作成します。ほとんどの生体認証サービスでコレクションが必要です。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/create-a-collection/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/collections`
 
-Create a new collection for storing faces generated using Verifik's Life Detection services. Collections are required for the majority of biometric services.
+1:N の生体検索、重複排除、ライブネス検証のワークフローに向けて、登録済みの人物を整理する新しい顔認識コレクションを作成します。
+
+- 顔認識の名前空間
+- クライアント単位
 
 ### Headers
 
@@ -20,21 +23,23 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Display name for the collection Example: `Test Example`. |
-| `description` | `string` | No | — | Optional description Example: `Example on how to create a collection`. |
+| `name` | `string` | Yes | — | コレクションの表示名。 Example: `Test Example`. |
+| `description` | `string` | No | — | わかりやすい説明文（任意）。 Example: `Example on how to create a collection`. |
 
 ### Example Request Body
 
 ```json
 {
   "name": "Test Example",
-  "description": "Example on how to create a collection"
+  "description": "コレクションの作成例"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+新しく作成された顔認識コレクション。
 
 ```json
 {
@@ -52,7 +57,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 401/403
+#### 401 / 403
 
 ```json
 {
@@ -61,7 +66,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -70,7 +75,7 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-#### 400
+#### 400 Bad Request
 
 ```json
 {
@@ -78,18 +83,19 @@ Create a new collection for storing faces generated using Verifik's Life Detecti
 }
 ```
 
-### Notes
+## 注意事項
 
-- **Authentication**: Send a valid bearer token; the new collection is associated with your client.
-- **Name**: `name` is required; `description` is optional but recommended for organization.
-- **Errors**: `409` / `MissingParameter` typically indicates missing or invalid body fields per API validation.
+- **認証**: 有効な Bearer トークンを送信してください。新しいコレクションはお使いのクライアントに関連付けられます。
+- **名前**: `name` は必須です。`description` は任意ですが、整理のために指定することをお勧めします。
+- **エラー**: `409` / `MissingParameter` は通常、API の検証で本文のフィールドが不足しているか無効であると判断されたことを示します。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/collections
 ```
 
-- Body params: `name`, `description`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- Body: `name` (required), `description` (optional).

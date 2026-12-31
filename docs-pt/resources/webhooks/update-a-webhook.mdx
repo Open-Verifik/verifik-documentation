@@ -1,21 +1,21 @@
 ---
 id: update-a-webhook
-title: Update a Webhook
-description: Update an existing webhook configuration
-slug: /resources/update-a-webhook
+title: "Atualizar um webhook"
+description: "Atualize a configuração de um webhook existente"
 hide_table_of_contents: true
+slug: /resources/update-a-webhook
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Webhook
+# Atualizar um webhook
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/webhooks/{id}"
-	title="Update a Webhook"
-	summary="Method for updating an existing webhook. To make the service work, the _id parameter is required, which is generated when a webhook is created correctly."
+	title="Atualizar um webhook"
+	summary="Método para atualizar um webhook existente. O parâmetro _id, gerado quando o webhook é criado corretamente, é obrigatório."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -35,7 +35,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "Unique id path parameter."
+			"description": "Parâmetro de caminho com o id único."
 		}
 	]}
 	bodyParams={[
@@ -43,35 +43,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "name",
 			"type": "string",
 			"required": false,
-			"description": "The new name you want this webhook to have.",
+			"description": "Novo nome desejado para o webhook.",
 			"example": "Updated webhook name"
 		},
 		{
 			"name": "url",
 			"type": "string",
 			"required": false,
-			"description": "You can update the url to where you want to receive the POST calls.",
+			"description": "Você pode atualizar a URL onde deseja receber as chamadas POST.",
 			"example": "https://your-app.example.com/webhooks/verifik"
 		},
 		{
 			"name": "description",
 			"type": "string",
 			"required": false,
-			"description": "The new description you want this webhook to have.",
+			"description": "Nova descrição desejada para o webhook.",
 			"example": "Updated description"
 		},
 		{
 			"name": "link",
 			"type": "array",
 			"required": false,
-			"description": "Array of projectFlows that you want to link this webhook to."
+			"description": "Array de projectFlows aos quais deseja vincular este webhook."
 		}
 	]}
 	sampleParams={{"id":"66de320d6a5c6ef0e02d4223"}}
 	sampleBody={{
 		"url": "https://your-app.example.com/webhooks/verifik",
 		"name": "Updated webhook name",
-		"description": "Updated description"
+		"description": "Descrição atualizada"
 	}}
 	responses={[
 		{
@@ -100,7 +100,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		{
 			"status": 400,
 			"id": "400-1",
-			"label": "Error",
+			"label": "Erro",
 			"body": {
 				"code": "NotFound",
 				"message": "Record not found."
@@ -118,7 +118,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 PUT https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `url`, `description`, `link`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `name`, `url`, `description`, `link`
 
 </details>

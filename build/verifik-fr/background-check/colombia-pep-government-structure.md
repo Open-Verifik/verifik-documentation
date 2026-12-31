@@ -120,7 +120,7 @@ Filtrez les agents publics de la structure gouvernementale colombienne.
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Une absence nette est un HTTP 200 avec `isPEP` à false.
 - Envoyez au moins une valeur de recherche.
@@ -136,10 +136,10 @@ Filtrez les agents publics de la structure gouvernementale colombienne.
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `fullName: "MARIA LOPEZ"` | 200 avec isPEP à true si ça correspond. |
-| Valeur obligatoire absente | Omit every search value | 409 si aucune valeur n'est envoyée. |
+| Valeur obligatoire absente | Omettez toutes les valeurs de recherche | 409 si aucune valeur n'est envoyée. |
 | Valeur inconnue | `fullName: "CLEAN NAME"` | 200 avec isPEP à false. L'absence nette n'est pas un 404. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -149,4 +149,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/pep/estructura-gobierno
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`

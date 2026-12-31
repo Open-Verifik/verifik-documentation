@@ -1,152 +1,164 @@
-# The App Registration Object
+# App Registration オブジェクト
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/the-app-registration-object/
-### Overview
+### 概要
 
-The App Registration object represents user registration processes within your Verifik projects. This object contains all the information needed to track and manage user registration requests and their associated validation processes.
+App Registration オブジェクトは、Verifik プロジェクト内のユーザー登録プロセスを表します。ユーザーの登録リクエストと関連する検証プロセスの追跡・管理に必要な情報がすべて含まれています。
 
-### Attributes
+### 属性
 
 #### `client`
-**Type:** string (reference id)
-**Required:** Yes
+**型:** string（参照 ID）
+**必須:** はい
 
-The client associated with this registration.
+この登録に関連付けられたクライアント。
 
 #### `project`
-**Type:** string (reference id)
-**Required:** Yes
+**型:** string（参照 ID）
+**必須:** はい
 
-The project this registration belongs to.
+この登録が属するプロジェクト。
 
 #### `projectFlow`
-**Type:** string (reference id)
-**Required:** Yes
+**型:** string（参照 ID）
+**必須:** はい
 
-The specific flow configuration for this registration.
+この登録に使用される特定のフロー設定。
 
 #### `smartLink`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-Reference to a **OneTimeLink** (`link.verifik.co`) when the registration was created through that product. This is **not** the hosted SmartEnroll continuation URL. To resume an incomplete `/verify/{projectId}` session, call [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
+登録が **OneTimeLink**（`link.verifik.co`）経由で作成された場合の、その参照です。ホスト型 SmartEnroll の再開 URL では**ありません**。未完了の `/verify/{projectId}` セッションを再開するには、[アプリ登録リンクの再送信](/verifik-ja/resources/app-registrations/resend-an-app-registration-link)を呼び出してください。
 
 #### `status`
-**Type:** String
-**Required:** Yes
+**型:** String
+**必須:** はい
 
-The current status of the registration process. Can be:
-* `STARTED` - Registration request created but not yet processed
-* `ONGOING` - Registration is in progress
-* `COMPLETED` - Registration completed successfully
-* `COMPLETED_WITHOUT_KYC` - Registration completed without KYC verification
-* `FAILED` - Registration failed
-* `NEEDS_MANUAL_VERIFICATION` - Registration requires manual review
-* `EXPIRED` - Registration session has expired
+登録プロセスの現在のステータス。次のいずれかです。
+* `STARTED` - 登録リクエストが作成されたが、まだ処理されていない
+* `ONGOING` - 登録が進行中
+* `COMPLETED` - 登録が正常に完了
+* `COMPLETED_WITHOUT_KYC` - KYC 検証なしで登録が完了
+* `FAILED` - 登録に失敗
+* `NEEDS_MANUAL_VERIFICATION` - 登録の手動確認が必要
+* `EXPIRED` - 登録セッションの有効期限切れ
 
 #### `email`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-The email address for the user to be registered. Either `email` or `phone` is required.
+登録するユーザーのメールアドレス。`email` または `phone` のいずれかが必須です。
 
 #### `phone`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-The phone number for the user to be registered. Either `email` or `phone` is required.
+登録するユーザーの電話番号。`email` または `phone` のいずれかが必須です。
 
 #### `countryCode`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-The country code associated with the phone number. Required if `phone` is provided. Format: `+123`
+電話番号の国番号。`phone` を指定する場合は必須です。形式: `+123`
 
 #### `fullName`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-The full name of the person being registered. Can also use `firstName` and `lastName` instead.
+登録する人物の氏名。代わりに `firstName` と `lastName` を使用することもできます。
 
 #### `firstName`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-The first name of the person being registered.
+登録する人の名。
 
 #### `lastName`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-The last name of the person being registered.
+登録する人の姓。
 
 #### `language`
-**Type:** String
-**Required:** No
+**型:** String
+**必須:** いいえ
 
-Locale used for OTP and related emails for this registration (common values: `en`, `es`; other supported backend locales include `fr`, `br`, `ja`, and more). The hosted SmartEnroll SDK sets this from the enrollee’s active UI language. Editing a language tab in the project-flow email template editor only stores per-locale copy overrides—it does not change which language is sent. Default: `"en"`.
+この登録の OTP および関連メールに使用される言語（一般的な値: `en`、`es`。バックエンドは `fr`、`br`、`ja` などにも対応）。ホスト型 SmartEnroll SDK は、登録者が使用中の UI 言語からこの値を設定します。プロジェクトフローのメールテンプレートエディターで言語タブを編集しても、その言語の文面が保存されるだけで、送信される言語は変わりません。デフォルト: `"en"`。
 
 #### `currentStep`
-**Type:** String
-**Required:** Yes
+**型:** String
+**必須:** はい
 
-The current step in the registration process.
+登録プロセスの現在のステップ。
 
 #### `informationValidation`
-**Type:** string (reference id)
-**Required:** No
+**型:** string（参照 ID）
+**必須:** いいえ
 
-Reference to the Information Validation object if basic information was collected.
+基本情報を収集した場合の Information Validation オブジェクトへの参照。
 
 #### `emailValidation`
-**Type:** string (reference id)
-**Required:** No
+**型:** string（参照 ID）
+**必須:** いいえ
 
-Reference to the Email Validation object if email validation was performed.
+メール検証を実施した場合の Email Validation オブジェクトへの参照。
 
 #### `phoneValidation`
-**Type:** string (reference id)
-**Required:** No
+**型:** string（参照 ID）
+**必須:** いいえ
 
-Reference to the Phone Validation object if phone validation was performed.
+電話番号検証を実施した場合の Phone Validation オブジェクトへの参照。
 
 #### `biometricValidation`
-**Type:** string (reference id)
-**Required:** No
+**型:** string（参照 ID）
+**必須:** いいえ
 
-Reference to the Biometric Validation object if biometric validation was performed.
+生体認証検証を実施した場合の Biometric Validation オブジェクトへの参照。
 
 #### `documentValidation`
-**Type:** string (reference id)
-**Required:** No
+**型:** string（参照 ID）
+**必須:** いいえ
 
-Reference to the Document Validation object if document validation was performed.
+書類検証を実施した場合の Document Validation オブジェクトへの参照。
 
 #### `person`
-**Type:** string (reference id)
-**Required:** No
+**型:** string（参照 ID）
+**必須:** いいえ
 
-Reference to the Person object created during biometric validation.
+生体認証検証中に作成された Person オブジェクトへの参照。
 
 #### `assignedCollection`
-**Type:** string (reference id)
-**Required:** No
+**型:** string（参照 ID）
+**必須:** いいえ
 
-Reference to the Collection assigned for storing biometric data.
+生体データの保存先として割り当てられた Collection への参照。
+
+#### `zelfKey`
+**型:** Object または null
+**必須:** いいえ
+
+`ProjectFlow` で統合版の **HumanID (`humanAuthn`)** が有効な場合に設定されます。生成された HumanID クレデンシャルのメタデータ（`enabled`、`mode`、`outputFormat`、`storageProvider` `"ipfs" | "cloud" | "none"`、証明 URI／QR 参照）が含まれます。`onboarding_app_registration_completed` Webhook のペイロードにも含まれます。
+
+#### `manualReviewLog`
+**型:** Object の配列
+**必須:** いいえ
+
+担当者による手動検証の判断と `adminOverride` によるステータス変更を記録した、変更不可の監査証跡（審査者 ID、変更前のステータス、新しいステータス、理由／メモ、タイムスタンプ）。
 
 #### `createdAt`
-**Type:** Date
-**Required:** Yes
+**型:** Date
+**必須:** はい
 
-Timestamp when the app registration was created.
+アプリ登録の作成日時。
 
 #### `updatedAt`
-**Type:** Date
-**Required:** Yes
+**型:** Date
+**必須:** はい
 
-Timestamp when the app registration was last updated.
+アプリ登録の最終更新日時。
 
-### Example Object
+### オブジェクトの例
 
 ```json
 {
@@ -155,7 +167,7 @@ Timestamp when the app registration was last updated.
   "project": "project_123456789",
   "projectFlow": "flow_123456789",
   "smartLink": "smart_link_123456789",
-  "status": "completed",
+  "status": "COMPLETED",
   "email": "user@example.com",
   "phone": "1234567890",
   "countryCode": "+1",
@@ -166,6 +178,13 @@ Timestamp when the app registration was last updated.
   "phoneValidation": "phone_validation_123456789",
   "biometricValidation": "biometric_validation_123456789",
   "documentValidation": "document_validation_123456789",
+  "zelfKey": {
+    "enabled": true,
+    "mode": "human_id",
+    "outputFormat": "qr_code",
+    "storageProvider": "cloud"
+  },
+  "manualReviewLog": [],
   "ipAddress": "192.168.1.1",
   "userAgent": "Mozilla/5.0...",
   "expiresAt": "2024-01-15T11:30:00Z",

@@ -1,13 +1,17 @@
-# Create an App Registration
+# 创建应用注册
 
-> Create a new app registration for user authentication and validation
+> 创建新的应用注册，用于用户认证和验证
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/app-registrations/create-an-app-registration/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/app-registrations`
 
-An App Registration is an instance within Verifik's system that allows a user to initiate the authentication and validation process using specified project flows, email, and/or phone details. This process ensures the identity of the user and provides secure validation through various verification steps.
+创建应用注册实例，为特定项目和项目流程启动用户开户、KYC 验证和认证。返回有效期 120 分钟的限定范围 JWT 令牌，用于关联证件、邮箱、电话和生物识别验证。
+
+- 托管 SmartEnroll 入口
+- 会话令牌 TTL：120 分钟
+- 不会创建重复会话
 
 ### Headers
 
@@ -20,15 +24,17 @@ An App Registration is an instance within Verifik's system that allows a user to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique ID of the project associated with this registration Example: `507f1f77bcf86cd799439011`. |
-| `projectFlow` | `string` | Yes | — | The unique ID of the project flow that defines the registration and validation process Example: `507f1f77bcf86cd799439015`. |
-| `email` | `string` | No | — | The email address for the user to be registered. Either email or phone is required Example: `user@example.com`. |
-| `phone` | `string` | No | — | The phone number for the user to be registered (digits only, no spaces). Either email or phone is required Example: `1234567890`. |
-| `countryCode` | `string` | No | — | The country code associated with the phone number. Required if phone is provided. Format: +123 |
-| `fullName` | `string` | No | — | The full name of the person being registered Example: `John Doe`. |
-| `firstName` | `string` | No | — | The first name of the person being registered |
-| `lastName` | `string` | No | — | The last name of the person being registered |
-| `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example en, es). The hosted SmartEnroll SDK sends the enrollee’s active UI language. This is not controlled by which language tab you last edited in the project-flow email template editor. Default: "en" |
+| `project` | `string` | Yes | — | 与此注册关联的项目的唯一 ID。 Example: `507f1f77bcf86cd799439011`. |
+| `projectFlow` | `string` | Yes | — | 定义注册和验证流程的项目流程的唯一 ID。 Example: `507f1f77bcf86cd799439015`. |
+| `email` | `string` | Conditional | — | 要注册的用户的邮箱地址。`email` 或 `phone` 必须提供其一。 Example: `user@example.com`. |
+| `phone` | `string` | Conditional | — | The phone number for the user to be registered (digits only, no spaces). Either `email` or `phone` is required. Example: `1234567890`. |
+| `countryCode` | `string` | Conditional | — | 与电话号码关联的国家区号。提供 `phone` 时必填。格式：`+123`（1–3 位数字）。 |
+| `fullName` | `string` | No | — | 注册人的全名。 Example: `John Doe`. |
+| `firstName` | `string` | No | — | 注册人的名字。 |
+| `lastName` | `string` | No | — | 注册人的姓氏。 |
+| `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example `en`, `es`). The hosted SmartEnroll SDK sends the enrollee's active UI language. This is **not** controlled by which language tab you last edited in the project-flow email template editor. Values: `en`, `es`, `fr`, `pt`. |
+
+请至少提供 `email` 或 `phone`（附 `countryCode`）。创建后如需恢复未完成的注册，请调用 `POST /v2/app-registrations/{id}/resend-link`，而不要再次调用此接口。
 
 ### Example Request Body
 
@@ -46,7 +52,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+应用注册已创建，初始状态为 STARTED，并附有效期 120 分钟的注册令牌。
 
 ```json
 {
@@ -76,7 +84,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409
+#### 409 Missing Contact
+
+未提供邮箱或手机号。
 
 ```json
 {
@@ -86,7 +96,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409 (Email Domain)
+#### 409 Email Domain
+
+邮箱域名被项目流程策略阻止。
 
 ```json
 {
@@ -96,7 +108,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409 (Country Code)
+#### 409 Country Code
+
+提供了电话号码但缺少必填的 countryCode。
 
 ```json
 {
@@ -106,28 +120,30 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-> **WARNING**
-When creating an App Registration, a `token` is returned in the request. You must use this token to create [document validations](/resources/app-registrations/create-an-app-registration-document-validation), [email validations](/resources/app-registrations/create-an-app-registration-email-validation), [phone validations](/resources/app-registrations/create-an-app-registration-phone-validation) and [biometric validations](/resources/app-registrations/create-an-app-registration-biometric-validation) **for App Registrations**. This ensures the validations are related to the app registrant.
+> **WARNING: 会话令牌与继续注册**
+创建应用注册时会返回一个 `token`。您必须使用此令牌为**应用注册**创建[证件验证](/verifik-zh/resources/app-registrations/create-an-app-registration-document-validation)、[邮箱验证](/verifik-zh/resources/app-registrations/create-an-app-registration-email-validation)、[电话验证](/verifik-zh/resources/app-registrations/create-an-app-registration-phone-validation)和[生物识别验证](/verifik-zh/resources/app-registrations/create-an-app-registration-biometric-validation)，以确保这些验证与应用注册人关联。
 
-The create token is valid for **120 minutes**. Do **not** call this endpoint again with the same `email` or `phone` to "refresh" the session — that returns `409:email_is_registered_already` or `409:phone_is_registered_already`. To resume an incomplete hosted enrollment, call [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) and redirect the user to `data.link`. Product guide: [Resume an Incomplete Enrollment](/smartenroll/resume).
+创建令牌的有效期为 **120 分钟**。请**勿**使用相同的 `email` 或 `phone` 再次调用此接口来“刷新”会话，否则会返回 `409:email_is_registered_already` 或 `409:phone_is_registered_already`。如需恢复未完成的托管注册，请调用[重新发送应用注册链接](/verifik-zh/resources/app-registrations/resend-an-app-registration-link)，并将用户重定向到 `data.link`。产品指南：[恢复未完成的注册](/verifik-zh/smartenroll/resume)。
 
-### Notes
+## 说明
 
--   **Token Generation**: A JWT token is returned in the response that must be used for subsequent validation requests (email, phone, document, biometric).
--   **Contact Information**: Either `email` or `phone` (with `countryCode`) must be provided. Both can be provided.
--   **Name Fields**: You can use either `fullName` or `firstName`/`lastName` combination.
--   **Phone Format**: Phone numbers should contain only digits (no spaces, dashes, or other characters).
--   **Country Code**: Must be in format `+XXX` where X are digits (1-3 digits maximum).
--   **Status**: New app registrations start with status `STARTED`.
--   **Language**: Defaults to `"en"` if not provided.
--   **Resume an incomplete session**: Use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link). Do not recreate the registration with the same contact details.
+- **生成令牌**：响应中会返回 JWT 令牌，后续验证请求（邮箱、电话、证件、生物识别）必须使用该令牌。
+- **联系信息**：必须提供 `email` 或 `phone`（附 `countryCode`），也可以两者都提供。
+- **姓名字段**：可以使用 `fullName`，或使用 `firstName`/`lastName` 组合。
+- **电话格式**：电话号码只能包含数字（不含空格、连字符或其他字符）。
+- **国家区号**：必须为 `+XXX` 格式，其中 X 为数字（1–3 位）。
+- **状态**：新的应用注册以 `STARTED` 状态开始。
+- **语言**：如未提供，默认为 `"en"`。
+- **恢复未完成的会话**：请使用[重新发送应用注册链接](/verifik-zh/resources/app-registrations/resend-an-app-registration-link)。不要使用相同的联系信息重新创建注册。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/app-registrations
 ```
 
-- Body params: `project`, `projectFlow`, `email`, `phone`, `countryCode`, `fullName`, `firstName`, `lastName`, `language`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填参数：`project`、`projectFlow`，以及至少 `email` 或 `phone`（附 `countryCode`）之一。
+- 可选参数：`fullName`、`firstName`、`lastName`、`language`（默认 `"en"`）。

@@ -120,4 +120,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pe/foreigner-id/ce
 ```
 
-- Query params: `documentNumber`, `dateOfBirth`
+- Paramètres de requête : `documentNumber`, `dateOfBirth`

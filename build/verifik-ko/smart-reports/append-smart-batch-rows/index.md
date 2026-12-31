@@ -180,5 +180,5 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/rows/append
 ```
 
-- Path params: `id`
-- Body params: `rows`
+- 경로 매개변수: `id`
+- 본문 매개변수: `rows`

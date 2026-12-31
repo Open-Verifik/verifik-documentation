@@ -129,10 +129,10 @@ O **score de educação** junta graus universitários e licenças profissionais 
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `country: "CO"`, `documentNumber: "80123456"` | 200 com educationScore e nível. |
-| Valor obrigatório ausente | Omit `country` | 409 `{ validationError }` se faltar country ou a identidade. |
+| Valor obrigatório ausente | Omita `country` | 409 `{ validationError }` se faltar country ou a identidade. |
 | Valor desconhecido | `country: "US"`, `documentNumber: "1"` | 409 se o código do país não for suportado. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -142,4 +142,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/score/education
 ```
 
-- Query params: `country`, `documentNumber`, `licenseNumber`, `fullName`
+- Parâmetros de consulta: `country`, `documentNumber`, `licenseNumber`, `fullName`

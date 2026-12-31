@@ -100,4 +100,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

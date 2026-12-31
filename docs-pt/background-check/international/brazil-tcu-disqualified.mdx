@@ -174,10 +174,10 @@ Filtre a lista do TCU do Brasil de pessoas inabilitadas para o serviço público
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `fullName: "SAMPLE NAME"` | 200 com foundInBrTcuDisqualified true se a lista coincidir. |
-| Valor obrigatório ausente | Omit fullName and the document pair | 409 se faltarem fullName e o par de documento. |
+| Valor obrigatório ausente | Omita fullName e o par do documento | 409 se faltarem fullName e o par de documento. |
 | Valor desconhecido | `fullName: "CLEAN SAMPLE"` | 200 com foundInBrTcuDisqualified false se o sujeito simplesmente não estiver. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -188,6 +188,6 @@ Filtre a lista do TCU do Brasil de pessoas inabilitadas para o serviço público
 GET https://api.verifik.co/v2/br/tcu-disqualified
 ```
 
-- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+- Parâmetros de consulta: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
 
 </details>

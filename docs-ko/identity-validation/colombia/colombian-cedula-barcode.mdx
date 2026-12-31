@@ -1,8 +1,8 @@
 ---
 id: colombian-cedula-barcode
-title: Colombia — Cédula barcode (PDF417)
-description: Decode and optionally cross-check the PDF417 barcode on the back of a Colombian cédula from a rear image via POST /v2/co/cedula/barcode.
-slug: /identity-validation/colombia/colombian-cedula-barcode
+title: "콜롬비아 — Cédula 바코드(PDF417)"
+sidebar_label: "🇨🇴 콜롬비아 — 세둘라 바코드 (PDF417)"
+description: "POST /v2/co/cedula/barcode를 통해 뒷면 이미지에서 콜롬비아 cédula 뒷면의 PDF417 바코드를 디코딩하고, 선택적으로 교차 확인합니다."
 hide_table_of_contents: true
 keywords:
   - v2/co/cedula/barcode
@@ -19,18 +19,19 @@ keywords:
   - /co/cedula/barcode
   - colombia cedula barcode
   - PDF417
+slug: /identity-validation/colombia/colombian-cedula-barcode
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Colombia — Cédula barcode (PDF417)
+# 콜롬비아 — Cédula 바코드(PDF417)
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/cedula/barcode"
-	title="Colombia — Cédula barcode (PDF417)"
-	summary="Same path on the app host: POST https://verifik.app/v2/co/cedula/barcode."
+	title="콜롬비아 — Cédula 바코드(PDF417)"
+	summary="앱 호스트에서도 동일한 경로를 사용합니다: POST https://verifik.app/v2/co/cedula/barcode."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "backImage",
 			"type": "string",
 			"required": true,
-			"description": "Rear of the cédula as base64 (with or without a data: prefix) or a public HTTPS URL to the image. The barcode must be visible and in focus.",
+			"description": "cédula 뒷면의 base64(data: 접두사 포함 또는 미포함) 또는 이미지의 공개 HTTPS URL. 바코드가 잘 보이고 초점이 맞아야 합니다.",
 			"example": "https://example.com/sample-cedula-back.jpg"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type. Defaults to CC.",
+			"description": "문서 유형. 기본값은 CC입니다.",
 			"default": "s",
 			"example": "CC"
 		},
@@ -65,49 +66,49 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": false,
-			"description": "Cross-check: NUIP / document number to compare against the barcode payload."
+			"description": "교차 확인: 바코드 데이터와 비교할 NUIP / 문서 번호."
 		},
 		{
 			"name": "firstName",
 			"type": "string",
 			"required": false,
-			"description": "Cross-check: first name(s) to compare."
+			"description": "교차 확인: 비교할 이름."
 		},
 		{
 			"name": "lastName",
 			"type": "string",
 			"required": false,
-			"description": "Cross-check: last name(s) to compare."
+			"description": "교차 확인: 비교할 성."
 		},
 		{
 			"name": "gender",
 			"type": "string",
 			"required": false,
-			"description": "Cross-check: gender code or label to compare."
+			"description": "교차 확인: 비교할 성별 코드 또는 라벨."
 		},
 		{
 			"name": "dateOfBirth",
 			"type": "string",
 			"required": false,
-			"description": "Cross-check: date of birth to compare (use the same format you store for the person, e.g. DD/MM/YYYY)."
+			"description": "교차 확인: 비교할 생년월일(해당 개인에 대해 저장한 형식과 동일하게 사용, 예: DD/MM/YYYY)."
 		},
 		{
 			"name": "bloodType",
 			"type": "string",
 			"required": false,
-			"description": "Cross-check: blood type to compare."
+			"description": "교차 확인: 비교할 혈액형."
 		},
 		{
 			"name": "crossCheck",
 			"type": "object",
 			"required": false,
-			"description": "Alternative to top-level cross-check fields. Same keys: documentNumber, firstName, lastName, gender, dateOfBirth, bloodType. If both are sent, the API merges them with explicit body fields taking precedence."
+			"description": "최상위 교차 확인 필드의 대안입니다. 동일한 키를 사용합니다: documentNumber, firstName, lastName, gender, dateOfBirth, bloodType. 둘 다 보내면 API가 병합하며, 본문에 명시된 필드가 우선합니다."
 		},
 		{
 			"name": "barcodeReadAttempts",
 			"type": "number",
 			"required": false,
-			"description": "Optional cap on internal read attempts when the image is difficult (glare, blur). When omitted, the service uses its default retry budget.",
+			"description": "이미지 판독이 어려울 때(빛 반사, 흐림) 내부 판독 시도 횟수의 선택적 상한. 생략하면 서비스의 기본 재시도 횟수를 사용합니다.",
 			"default": "retry"
 		}
 	]}
@@ -261,56 +262,56 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Read the **PDF417 barcode** printed on the **reverse** of a Colombian *cédula de ciudadanía* (CC). Use this endpoint when you already have a capture of the back of the card and want machine-readable identity fields from the barcode, with optional fuzzy matching against values you collected elsewhere (OCR, user input, or a prior `/v2/co/cedula` lookup).
+콜롬비아 *cédula de ciudadanía*(CC) **뒷면**에 인쇄된 **PDF417 바코드**를 읽습니다. 카드 뒷면 이미지를 이미 확보했고 바코드에서 기계 판독 가능한 신원 필드를 얻으려는 경우 이 엔드포인트를 사용하세요. 다른 곳(OCR, 사용자 입력 또는 이전의 `/v2/co/cedula` 조회)에서 수집한 값과 선택적으로 유사 일치 비교를 할 수 있습니다.
 
-This is **not** a Registraduría or Procuraduría identity lookup. For official name resolution by document number, use [Colombian Citizen](/identity-validation/colombia/colombian-citizen) (`GET/POST /v2/co/cedula`). For barcode validation inside SmartScan flows, see [Scan Agent — Colombian barcode](/ocr-engines/scan-agent#colombian-barcode-validation).
+이는 Registraduría나 Procuraduría의 신원 조회가 **아닙니다**. 문서 번호로 공식 이름을 확인하려면 [콜롬비아 시민](/verifik-ko/identity-validation/colombia/colombian-citizen)(`GET/POST /v2/co/cedula`)을 사용하세요. SmartScan 플로우 내의 바코드 검증은 [Scan Agent — 콜롬비아 바코드](/verifik-ko/ocr-engines/scan-agent#colombian-barcode-validation)를 참고하세요.
 
-:::important Anti-Fraud & Document Alteration Detection
-This endpoint is specifically engineered as a **critical anti-fraud mechanism**. In real-world fraud scenarios, bad actors commonly modify the printed text or photo on the front of a cédula, but are unable to forge the proprietary 2D PDF417 barcode on the back. Cross-checking the barcode against front OCR exposes physical tampering immediately (**`verdict: "mismatch"`**). Furthermore, any attempt to tamper with or smudge the barcode itself breaks its Reed-Solomon error correction codewords, causing the read to fail completely (**`verdict: "unreadable"`**).
+:::important 사기 방지 및 문서 변조 탐지
+이 엔드포인트는 **핵심적인 사기 방지 메커니즘**으로 특별히 설계되었습니다. 실제 사기 상황에서 범죄자는 흔히 cédula 앞면의 인쇄 텍스트나 사진을 변조하지만, 뒷면의 독자적인 2D PDF417 바코드는 위조하지 못합니다. 바코드를 앞면 OCR과 교차 확인하면 물리적 변조가 즉시 드러납니다(**`verdict: "mismatch"`**). 또한 바코드 자체를 변조하거나 번지게 하면 Reed-Solomon 오류 정정 코드워드가 손상되어 판독이 완전히 실패합니다(**`verdict: "unreadable"`**).
 :::
 
-## Fraud Prevention: How It Detects Altered Cédulas
+## 사기 방지: 변조된 Cédula 탐지 방법
 
-In Colombian identity fraud, scammers rarely forge a valid 2D barcode from scratch. Instead, bad actors typically doctor the printed text or photo on the front of a stolen or synthetic card using graphic software or physical alterations (e.g. changing the document number or substituting the holder's names).
+콜롬비아 신원 사기에서 사기범이 유효한 2D 바코드를 처음부터 위조하는 경우는 드뭅니다. 대신 그래픽 소프트웨어나 물리적 변조를 통해 도난 또는 합성 카드 앞면의 인쇄 텍스트나 사진을 조작하는 것이 일반적입니다(예: 문서 번호 변경, 소지자 이름 교체).
 
-### Two Primary Attack Vectors and How They Fail
+### 두 가지 주요 공격 경로와 실패하는 이유
 
-1. **Front-Face Tampering (Altered Names or NUIP)**
-   - The fraudster modifies the front text, but the rear **PDF417 barcode remains unaltered**, retaining the legitimate citizen data encoded by the *Registraduría Nacional del Estado Civil*.
-   - When you supply front OCR values via `crossCheck` (or enable barcode validation in SmartScan / SmartEnroll), Verifik cross-references the front values against the decoded barcode.
-   - Any discrepancy yields **`verdict: "mismatch"`** and pinpoints the exact tampered fields in **`disagreements`** (for example `["documentNumber", "firstName"]`). In SmartEnroll and hosted registration flows, this automatically halts automated onboarding and flags the record for manual verification (`NEEDS_MANUAL_VERIFICATION`).
+1. **앞면 변조(이름 또는 NUIP 변경)**
+   - 사기범은 앞면 텍스트를 수정하지만 뒷면의 **PDF417 바코드는 그대로 남아** *Registraduría Nacional del Estado Civil*이 인코딩한 정당한 시민 데이터를 유지합니다.
+   - `crossCheck`를 통해 앞면 OCR 값을 제공하거나 SmartScan / SmartEnroll에서 바코드 검증을 활성화하면, Verifik이 앞면 값을 디코딩된 바코드와 교차 대조합니다.
+   - 불일치가 하나라도 있으면 **`verdict: "mismatch"`** 가 반환되고, 변조된 필드가 **`disagreements`** 에 정확히 표시됩니다(예: `["documentNumber", "firstName"]`). SmartEnroll과 호스팅 등록 플로우에서는 자동 온보딩이 즉시 중단되고 해당 기록이 수동 검증 대상(`NEEDS_MANUAL_VERIFICATION`)으로 표시됩니다.
 
-2. **Barcode Tampering or Synthetic Barcode Insertion**
-   - If a fraudster attempts to physically alter, smudge, or splice the barcode matrix to conceal their identity or match a forged front, the **PDF417 Reed-Solomon error correction** codewords fail.
-   - The decoding engine fails to reconstruct the symbol, returning **`verdict: "unreadable"`** with `reason: "barcode_not_detected"`.
-   - If a fraudster attempts to generate an arbitrary custom barcode, Verifik's parser validates the official Registraduría byte structure. Any invalid format is rejected or results in a `mismatch` when cross-checked against front fields.
+2. **바코드 변조 또는 합성 바코드 삽입**
+   - 사기범이 신원을 숨기거나 위조된 앞면에 맞추려고 바코드 매트릭스를 물리적으로 변형하거나 번지게 하거나 이어 붙이면 **PDF417 Reed-Solomon 오류 정정** 코드워드가 실패합니다.
+   - 디코딩 엔진이 심볼을 복원하지 못하고 **`verdict: "unreadable"`** 와 `reason: "barcode_not_detected"`를 반환합니다.
+   - 사기범이 임의의 바코드를 생성하려 해도 Verifik 파서가 Registraduría의 공식 바이트 구조를 검증합니다. 유효하지 않은 형식은 거부되거나 앞면 필드와 교차 확인할 때 `mismatch`로 처리됩니다.
 
-:::tip Anti-Fraud Best Practice
-For automated onboarding and KYC risk assessment, always capture both **front** and **back** images of a Colombian Cédula. Any result with `verdict: "mismatch"` should be treated as an explicit indicator of an altered, counterfeit, or fraudulent document.
+:::tip 사기 방지 모범 사례
+자동 온보딩과 KYC 위험 평가에서는 항상 콜롬비아 Cédula의 **앞면**과 **뒷면** 이미지를 모두 촬영하세요. `verdict: "mismatch"` 결과는 변조, 위조 또는 사기 문서임을 나타내는 명확한 징후로 취급해야 합니다.
 :::
 
-### Billing
+### 과금
 
-- **HTTP 200** responses are **charged**, including when `data.verdict` is **`unreadable`** (the service attempted a billable barcode read).
-- **HTTP 409** validation errors (missing `backImage`, invalid payload, and similar) are **not** charged, consistent with the [Billing and Credit Consumption Policy](/legal/billing-policy).
-- Credit amounts depend on your **configured feature pricing** (client panel, Postman collection, or account manager). This page does not list a fixed price.
+- **HTTP 200** 응답은 `data.verdict`가 **`unreadable`** 인 경우를 포함하여 **과금됩니다**(서비스가 과금 대상 바코드 판독을 시도했기 때문입니다).
+- **HTTP 409** 검증 오류(`backImage` 누락, 잘못된 페이로드 등)는 [청구 및 크레딧 사용 정책](/verifik-ko/legal/billing-policy)에 따라 과금되지 **않습니다**.
+- 크레딧 사용량은 **설정된 기능별 요금**에 따라 달라집니다(클라이언트 패널, Postman 컬렉션 또는 계정 담당자에게서 확인). 이 페이지에는 고정 가격을 표시하지 않습니다.
 
-### Notes
+### 참고
 
-- Use a **rear** image with the PDF417 barcode fully visible; front-only captures will return **`unreadable`**.
-- `backImage` accepts the same **base64** or **HTTPS URL** patterns as other Verifik vision endpoints (for example [Face Detection](/verifik-biometrics-apis/liveness/face-detection)).
-- Cross-check compares your supplied values against the barcode payload; it does **not** call `/v2/co/cedula` or Registraduría on your behalf.
-- Related: [Colombia identity documents guide](/identity-validation/colombia/colombia-identity-documents-guide) · [SmartScan Scan Agent](/ocr-engines/scan-agent) · [App registration document validation](/resources/document-validations/create-an-app-registration-document-validation).
+- PDF417 바코드가 완전히 보이는 **뒷면** 이미지를 사용하세요. 앞면만 촬영한 이미지는 **`unreadable`** 을 반환합니다.
+- `backImage`는 다른 Verifik 비전 엔드포인트(예: [얼굴 감지](/verifik-biometrics-apis/liveness/face-detection))와 동일하게 **base64** 또는 **HTTPS URL** 형식을 받습니다.
+- 교차 확인은 제공한 값을 바코드 페이로드와 비교할 뿐이며, 사용자를 대신해 `/v2/co/cedula`나 Registraduría를 호출하지 **않습니다**.
+- 관련 문서: [콜롬비아 신분증 가이드](/verifik-ko/identity-validation/colombia/colombia-identity-documents-guide) · [SmartScan Scan Agent](/verifik-ko/ocr-engines/scan-agent) · [앱 등록 문서 검증](/verifik-ko/resources/document-validations/create-an-app-registration-document-validation).
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/co/cedula/barcode
 ```
 
-- Body params: `backImage`, `documentType`, `documentNumber`, `firstName`, `lastName`, `gender`, `dateOfBirth`, `bloodType`, `crossCheck`, `barcodeReadAttempts`
+- 본문 매개변수: `backImage`, `documentType`, `documentNumber`, `firstName`, `lastName`, `gender`, `dateOfBirth`, `bloodType`, `crossCheck`, `barcodeReadAttempts`
 
 </details>

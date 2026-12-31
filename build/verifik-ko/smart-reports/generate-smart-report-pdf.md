@@ -20,7 +20,7 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | SmartReport ObjectId. |
+| `id` | `string` | Yes | — | SmartReport의 ObjectId. |
 
 ### Body Parameters
 
@@ -170,5 +170,5 @@
 POST https://api.verifik.co/v2/smart-reports/{id}/generate
 ```
 
-- Path params: `id`
-- Body params: `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`
+- 경로 매개변수: `id`
+- 본문 매개변수: `engine`, `rowIndex`, `printHtml`, `score`, `scoreProfile`

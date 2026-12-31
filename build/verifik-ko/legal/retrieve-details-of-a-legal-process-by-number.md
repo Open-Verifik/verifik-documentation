@@ -73,4 +73,4 @@ processNumber 를 경로 마지막 세그먼트로 붙입니다. 보통 사법 �
 GET https://api.verifik.co/v2/co/rama/proceso
 ```
 
-- Query params: `processNumber`
+- 쿼리 매개변수: `processNumber`

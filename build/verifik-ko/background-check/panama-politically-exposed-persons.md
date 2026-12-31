@@ -1,13 +1,13 @@
-# Panama — Politically Exposed Persons (PEP / Ley 23 de 2015 & SBP 10-2015)
+# 파나마 — 정치적 주요 인물(PEP / Ley 23 de 2015 및 SBP 10-2015)
 
-> Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
+> Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, 국회의원 및 행정부 고위 공직자에 관한 공식 PEP 등록부에서 파나마 시민(Cédula / CCPA)과 전체 이름을 조회합니다. 퇴임 후 2년의 소급 기간이 적용됩니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/panama-politically-exposed-persons/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/pa/politically-exposed-persons`
 
-Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, National Assembly Deputies, and Executive High-Ranking Officials PEP registries with 2-year post-mandate look-back.
+Ley N° 23 de 2015, Acuerdo SBP N° 10-2015, 국회의원 및 행정부 고위 공직자에 관한 공식 PEP 등록부에서 파나마 시민(Cédula / CCPA)과 전체 이름을 조회합니다. 퇴임 후 2년의 소급 기간이 적용됩니다.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `cedula` | `string` | Conditional | — | Panamanian Cédula (e.g. 8-204-1062 or 8-0204-01062). Required if fullName is omitted. |
-| `documentNumber` | `string` | Conditional | — | Alias for cedula. Example: `8-204-1062`. |
-| `documentType` | `string` | No | — | Document type: CEDULA (default) or CCPA. |
-| `fullName` | `string` | Conditional | — | Full legal name of the individual to screen. Required if cédula is omitted. |
-| `includeFormer` | `boolean` | No | `s` | Include former PEPs (*ex-PEP*) within the 2-year post-mandate statutory window. Defaults to true. |
+| `cedula` | `string` | Conditional | — | 파나마 Cédula(예: 8-204-1062 또는 8-0204-01062). fullName을 생략하면 필수입니다. |
+| `documentNumber` | `string` | Conditional | — | cedula의 별칭. Example: `8-204-1062`. |
+| `documentType` | `string` | No | — | 문서 유형: CEDULA(기본값) 또는 CCPA. |
+| `fullName` | `string` | Conditional | — | 조회할 개인의 법적 전체 이름. cédula를 생략하면 필수입니다. |
+| `includeFormer` | `boolean` | No | `s` | 퇴임 후 법정 2년 기간 내의 전직 PEP(*ex-PEP*)를 포함합니다. 기본값은 true입니다. |
 
 ### Example Query
 
@@ -115,28 +115,28 @@ Screen Panamanian citizens (Cédula / CCPA) and full names against official Ley 
 }
 ```
 
-Screen Panamanian citizens by **Cédula (`documentNumber` or `cedula`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering (AML/CFT) compliance under:
+자금세탁방지(AML/CFT) 규정 준수를 위해 **Cédula(`documentNumber` 또는 `cedula`)** 나 **법적 전체 이름(`fullName`)** 으로 파나마 시민을 통합된 공식 정치적 주요 인물(PEP) 등록부에서 조회합니다. 근거 규정은 다음과 같습니다:
 
 - **Ley N° 23 de 2015** (*Que adopta medidas para prevenir el blanqueo de capitales, el financiamiento del terrorismo y el financiamiento de la proliferación de armas de destrucción masiva*)
 - **Acuerdo SBP N° 10-2015** (Superintendencia de Bancos de Panamá - Prevención de Blanqueo de Capitales)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+- 의무적인 **퇴임 후 2년 소급 기간**(공직 종료 후의 *período de carencia*).
 
 ---
 
-## API Reference
+## API 참조
 
-### Notes
+### 참고
 
-- Mandatory compliance tool for financial entities, lawyers, accountants, real estate developers, and designated non-financial businesses (*APNFD*) regulated under Panamanian AML laws.
-- When `includeFormer=true`, individuals who stepped down within the last 2 years are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test cédulas include `8-204-1062` (Executive Official), `8-161-172` (National Assembly Deputy), and `8-712-901` (Clean / Non-PEP).
+- 파나마 AML 법률의 규제를 받는 금융기관, 변호사, 회계사, 부동산 개발업체, 지정 비금융 사업자(*APNFD*)를 위한 의무 규정 준수 도구.
+- `includeFormer=true`이면 최근 2년 이내에 퇴임한 사람이 `isFormerPep: true` 및 `isPep: true`로 반환됩니다.
+- 샌드박스 모드의 테스트 cédula에는 `8-204-1062`(행정부 공직자), `8-161-172`(국회의원), `8-712-901`(이상 없음 / PEP 아님)이 있습니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/pa/politically-exposed-persons
 ```
 
-- Query params: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`
+- 쿼리 매개변수: `cedula`, `documentNumber`, `documentType`, `fullName`, `includeFormer`

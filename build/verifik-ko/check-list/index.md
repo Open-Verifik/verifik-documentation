@@ -1,4 +1,4 @@
-# Check List
+# 체크리스트
 
 > Smart-Agent에서 사람·차량·기업 조회 조합을 저장하고, 하나를 실행하거나 SmartBatch로 보내세요
 > Canonical docs: https://docs.verifik.co/verifik-ko/check-list/

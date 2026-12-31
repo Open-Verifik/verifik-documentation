@@ -1,114 +1,68 @@
 ---
 id: delete-a-document-validation
-title: Delete a Document Validation
-description: Permanently remove a specific document validation record
-slug: /resources/delete-a-document-validation
+title: "書類検証を削除する"
+sidebar_label: "書類検証の削除"
+description: "特定の書類検証レコードを完全に削除します"
 hide_table_of_contents: true
+keywords:
+  - DELETE /v2/document-validations/{id}
+  - delete document validation
+slug: /resources/delete-a-document-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Document Validation
+# 書類検証を削除する
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-validations/{id}"
-	title="Delete a Document Validation"
-	summary="With this service, you can permanently remove a specific Document Validation record from your Verifik account. This action cannot be undone and will completely remove the document validation data."
+	title="書類検証を削除する"
+	summary="Verifik アカウントから特定の書類検証レコードを完全に削除します。監査用メタデータを残し、保存済みの書類画像だけを消去するには、DELETE /v2/document-validations/{id}/files を使用してください。"
+	badges={[
+		{ label: "元に戻せない完全削除", tone: "warning" },
+		{ label: "テナント単位", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Accept",
-			"value": "application/json",
-			"required": true,
-			"description": "Response format."
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": "Your Verifik JWT Bearer token."
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik の JWT Bearer トークン。" },
 	]}
 	pathParams={[
-		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "Unique id path parameter."
-		}
+		{ name: "id", type: "string", required: true, example: "document_validation_123456789", description: "完全に削除する書類検証の一意の ObjectId。" },
 	]}
-	sampleParams={{"id":"document_validation_123456789"}}
+	sampleParams={{ id: "document_validation_123456789" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"success": true,
-				"message": "Document validation deleted successfully",
-				"signature": {
-					"dateTime": "April 11, 2023 12:25 PM",
-					"message": "Certified by Verifik.co"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "書類検証が削除されました。",
+			body: {
+				success: true,
+				message: "Document validation deleted successfully",
+				signature: { dateTime: "April 11, 2023 12:25 PM", message: "Certified by Verifik.co" },
+			},
 		},
-		{
-			"status": 404,
-			"id": "404-1",
-			"label": "404",
-			"body": {
-				"error": "Document validation not found",
-				"message": "DOCUMENT_VALIDATION_NOT_FOUND"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401",
-			"body": {
-				"error": "Unauthorized",
-				"message": "UNAUTHORIZED"
-			}
-		}
+		{ status: 404, id: "404", label: "404 Not Found", body: { error: "Document validation not found", message: "DOCUMENT_VALIDATION_NOT_FOUND" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { error: "Unauthorized", message: "UNAUTHORIZED" } },
 	]}
 />
 
-### Important Notes
-
-* **Permanent Deletion**: This action cannot be undone. All document validation data will be permanently removed.
-* **Associated Data**: Deleting a document validation may affect related app registrations or project flows.
-* **Backup**: Consider backing up important data before deletion.
-```
-
-  
-
-
-### Important Notes
-
-* **Permanent Deletion**: This action cannot be undone. All document validation data will be permanently removed.
-* **Associated Data**: Deleting a document validation may affect related app registrations or project flows.
-* **Backup**: Consider backing up important data before deletion.
-
-### Features
-
-- **Permanent Deletion**: Completely removes the document validation record
-- **ID Identification**: Uses unique ID to identify the validation to delete
-- **Success Confirmation**: Confirmation response when deletion is successful
-- **Error Handling**: Error responses for not found and unauthorized cases
-- **Multiple Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Security**: Requires authentication with access token
-- **Warnings**: Important notes about the permanent nature of deletion
+:::warning 完全削除
+この操作は取り消せず、関連するアプリ登録やプロジェクトフローのレコードに影響する場合があります。削除する前に監査データをエクスポートすることをご検討ください。
+:::
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v2/document-validations/{id}
 ```
 
-- Path params: `id`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。
 
 </details>

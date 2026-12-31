@@ -1,13 +1,16 @@
-# Face Comparison
+# 人脸比对
 
-> 1:1 face comparison to verify identity
+> 用于核验身份的 1:1 人脸比对
 > Canonical docs: https://docs.verifik.co/verifik-zh/biometrics/compare/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/compare`
 
-Compares a probe image against one or more gallery images and returns a similarity score. Use search_mode to balance speed and accuracy.
+将探测人脸图像与一张或多张图库人脸图像进行比对（例如自拍与身份证件照片），并返回归一化的相似度分数。
+
+- 1:1 人脸匹配
+- FAST 与 ACCURATE 模式
 
 ### Headers
 
@@ -20,10 +23,10 @@ Compares a probe image against one or more gallery images and returns a similari
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `probe` | `string[]` | Yes | — | Array with at least one base64 image string. |
-| `gallery` | `string[]` | Yes | — | Array of base64 image strings to compare against. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
-| `compareminscore` | `number` | No | `0.85` | Pass threshold for the comparison score (0.67–0.95). Default: 0.85. |
+| `probe` | `string[]` | Yes | — | 至少包含一个原始 base64 人脸图像字符串的数组。 |
+| `gallery` | `string[]` | Yes | — | 用于比对的原始 base64 人脸图像字符串数组。 |
+| `search_mode` | `string` | Yes | — | 速度优先或精度优先的引擎模式（`FAST` 或 `ACCURATE`）。 Values: `FAST`, `ACCURATE`. |
+| `compare_min_score` | `number` | No | `0.85` | 比对分数的通过阈值（`0.67`–`0.95`）。 Example: `0.85`. |
 
 ### Example Request Body
 
@@ -36,13 +39,16 @@ Compares a probe image against one or more gallery images and returns a similari
     "<base64>",
     "<base64>"
   ],
-  "search_mode": "FAST"
+  "search_mode": "ACCURATE",
+  "compare_min_score": 0.85
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+在经认证的 Verifik 封装中返回的 1:1 相似度分数。
 
 ```json
 {
@@ -57,25 +63,7 @@ Compares a probe image against one or more gallery images and returns a similari
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -84,7 +72,7 @@ Compares a probe image against one or more gallery images and returns a similari
 }
 ```
 
-#### 412
+#### 412 Base64 Required
 
 ```json
 {
@@ -93,35 +81,38 @@ Compares a probe image against one or more gallery images and returns a similari
 }
 ```
 
-### Image requirements
+#### 401 Unauthorized
 
-Match scores degrade when either face is small, cropped, heavily rotated or occluded. Comparison is more forgiving than liveness, but the same capture guidance still raises your match rates.
+```json
+{
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
+}
+```
 
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the comparison, liveness and search endpoints.
+## 人脸匹配阈值
 
-### Face-match thresholds
-
-| Context | Typical / allowed values |
+| 场景 | 典型值 / 允许值 |
 | --- | --- |
-| Hosted SmartEnroll / project flow default | **`0.85`** (`compareMinScore`) |
-| Hosted SmartEnroll / project flow allowed range | **`0.65`–`0.95`** |
-| Direct API (`compare_min_score`) | **`0.67`–`0.95`** (default `0.85` if omitted) |
+| 托管 SmartEnroll / 项目流程默认值 | **`0.85`** (`compareMinScore`) |
+| 托管 SmartEnroll / 项目流程允许范围 | **`0.65`–`0.95`** |
+| 直接 API（`compare_min_score`） | **`0.67`–`0.95`**（省略时默认为 `0.85`） |
 
-Printed ID portraits are often faded, scratched, or low-resolution. Some Colombian cédulas are especially poor, and the same document-quality problem can appear in other countries. Live selfie vs printed photo scores **lower** than live-vs-live. A score around **0.65–0.75** can still be a valid match for printed-document gallery images. Lowering the hosted threshold toward **`0.65`** increases acceptance of genuine printed-doc matches and may raise false accepts. Keep `0.85` unless you see real users failing. Prefer face-focused gallery/probe images; server-side `cropFace` is **not supported** on face-recognition compare endpoints (omit the field; prepare crops client-side if needed).
+证件上的印刷肖像与实时自拍比对时，得分通常低于两张实时图像之间的比对。请参阅[人脸图像要求](/verifik-zh/biometrics/face-image-requirements)。
 
-### Notes
+## 说明
 
-- `probe` and `gallery` must be base64 strings; images shorter than ~100 characters are rejected with `412:only_images_in_base64`.
-- `search_mode` must be `FAST` or `ACCURATE` (required by validation).
-- Response is wrapped with `id`, `data`, and `signature` per standard middleware.
-- There is **no** `GET /v2/face-verifications/:id`. To read a SmartEnroll face-compare result, use [`GET /v2/app-registrations/:id?populates[]=compareFaceVerification`](/resources/app-registrations/retrieve-an-app-registration). FaceVerification records expire after about **90 days** in production (shorter in development).
+- `probe` 和 `gallery` 必须是 base64 字符串；短于约 100 个字符的图像会返回 `412:only_images_in_base64`。
+- 比对接口不支持服务端 `cropFace`。
+- 如需读取 SmartEnroll 人脸比对结果，请使用 [`GET /v2/app-registrations/:id?populates[]=compareFaceVerification`](/verifik-zh/resources/app-registrations/retrieve-an-app-registration)。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/face-recognition/compare
 ```
 
-- Body params: `probe`, `gallery`, `searchmode`, `compareminscore`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必填请求体：`probe`（`string[]`）、`gallery`（`string[]`）、`search_mode`（`FAST` | `ACCURATE`）。可选：`compare_min_score`（`0.67`–`0.95`）。

@@ -93,4 +93,4 @@ SIMIT で、運転免許の停止・取消や関連制裁（ソースが返す�
 GET https://api.verifik.co/v2/co/simit/suspensiones
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

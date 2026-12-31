@@ -1,8 +1,8 @@
 ---
 id: vehicle-validation-usa-vehicle-safety-recalls
-title: United States — Vehicle Safety Recalls
-description: Query official automotive safety recalls, safety campaigns, and defect investigations across US vehicles by VIN or Make/Model/Year.
-slug: /vehicle-validation/united-states/vehicle-safety-recalls
+title: "美国 — 车辆安全召回"
+sidebar_label: "🇺🇸 美国 — 车辆安全召回"
+description: "按 VIN 或品牌/型号/年份查询美国车辆的官方汽车安全召回、安全活动和缺陷调查。"
 hide_table_of_contents: true
 keywords:
   - v2/usa/vehicle/recalls
@@ -13,36 +13,37 @@ keywords:
   - usa vehicle recalls api
   - vin recall lookup
   - vehicle safety campaigns
+slug: /vehicle-validation/united-states/vehicle-safety-recalls
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# United States — Vehicle Safety Recalls
+# 美国 — 车辆安全召回
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/usa/vehicle/recalls"
-	title="United States — Vehicle Safety Recalls"
-	summary="Lookup open automotive safety recalls and defect campaigns by VIN or vehicle make/model/year combination."
+	title="美国 — 车辆安全召回"
+	summary="按 VIN 或车辆品牌/型号/年份组合查询未完成的汽车安全召回和缺陷活动。"
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "请求体格式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "响应格式"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "客户端 JWT 身份认证令牌"
 		}
 	]}
 	queryParams={[
@@ -50,26 +51,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "vin",
 			"type": "string",
 			"required": "conditional",
-			"description": "17-character standardized Vehicle Identification Number (e.g., 5YJSA1E26MF123456). Required if make, model, and modelYear are not provided.",
+			"description": "标准化的 17 位车辆识别码（例如 5YJSA1E26MF123456）。未提供 make、model 和 modelYear 时必填。",
 			"example": "5YJSA1E26MF123456"
 		},
 		{
 			"name": "make",
 			"type": "string",
 			"required": "conditional",
-			"description": "Vehicle manufacturer make (e.g., TESLA, FORD, TOYOTA). Required if vin is not provided."
+			"description": "车辆制造商品牌（例如 TESLA、FORD、TOYOTA）。未提供 vin 时必填。"
 		},
 		{
 			"name": "model",
 			"type": "string",
 			"required": "conditional",
-			"description": "Vehicle model name (e.g., MODEL S, F-150, CAMRY). Required if vin is not provided."
+			"description": "车辆型号名称（例如 MODEL S、F-150、CAMRY）。未提供 vin 时必填。"
 		},
 		{
 			"name": "modelYear",
 			"type": "string",
 			"required": "conditional",
-			"description": "4-digit manufacturing model year (e.g., 2021). Required if vin is not provided."
+			"description": "4 位数的车型年份（例如 2021）。未提供 vin 时必填。"
 		}
 	]}
 	sampleQuery={{"vin":"5YJSA1E26MF123456"}}
@@ -152,42 +153,42 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **United States Vehicle Safety Recalls API** queries official federal vehicle safety records to retrieve active safety campaigns, uncompleted defect remedies, and manufacturer recalls affecting motor vehicles operating on American roads.
+**美国车辆安全召回 API** 查询联邦官方车辆安全记录，获取影响美国道路上机动车的有效安全活动、尚未完成的缺陷补救以及制造商召回信息。
 
-Whether checking an individual car by its unique 17-character Vehicle Identification Number (VIN) or screening an entire commercial fleet by manufacturer Make, Model, and Model Year, this endpoint provides defect summaries, risk consequences, remedy actions, and campaign identification numbers directly from the official vehicle safety authority.
-
----
-
-## API Reference
-
-### Notes
-
-- **Federal Safety Standards:** Recall campaigns reflect official defect determinations and safety notifications coordinated by the official vehicle safety authority in accordance with Federal Motor Vehicle Safety Standards (FMVSS).
-- **Fleet Management & Underwriting:** Insurance carriers, auto lenders, and fleet managers leverage this endpoint to identify vehicles requiring urgent repairs before approving leases or issuing commercial policies.
-- **Remedy Cost Exemption:** Under US federal law, safety recall repairs are executed free of charge by franchised brand dealerships regardless of vehicle ownership history or warranty status.
+无论是通过唯一的 17 位车辆识别码（VIN）检查单辆汽车，还是按制造商品牌、型号和车型年份筛查整个商用车队，此接口都会直接从官方车辆安全主管部门提供缺陷摘要、风险后果、补救措施和召回活动编号。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 说明
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **联邦安全标准：** 召回活动反映由官方车辆安全主管部门依据 Federal Motor Vehicle Safety Standards（FMVSS）协调的官方缺陷认定和安全通知。
+- **车队管理与承保：** 保险公司、汽车贷款机构和车队管理者可利用此接口，在批准租赁或签发商业保单前识别需要紧急维修的车辆。
+- **补救费用豁免：** 根据美国联邦法律，无论车辆所有权历史或保修状态如何，安全召回维修均由品牌授权经销商免费进行。
+
+---
+
+## 沙盒测试
+
+在沙盒模式下使用以下测试参数，可模拟每种响应场景，且不消耗生产额度：
+
+| 场景 | 需传入的参数 | 预期的 HTTP 状态与结果 |
 | :--- | :--- | :--- |
-| **Vehicle with Recalls (by 17-char VIN)** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
-| **Vehicle with Recalls (by Make/Model/Year)** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`, `hasRecalls: true`, full recall campaign details |
-| **VIN Not Found** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `vin` and `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
+| **有召回的车辆（按 17 位 VIN）** | `vin: "5YJSA1E26MF123456"` | `200 OK` — `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"`, `recallsCount: 2`, `hasRecalls: true` |
+| **有召回的车辆（按品牌/型号/年份）** | `make: "TESLA"`, `model: "MODEL S"`, `modelYear: "2021"` | `200 OK` — `recallsCount: 2`、`hasRecalls: true`，完整的召回活动详情 |
+| **未找到 VIN** | `vin: "00000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **缺少参数** | 省略 `vin` 和 `make`/`model`/`modelYear` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/usa/vehicle/recalls
 ```
 
-- Query params: `vin`, `make`, `model`, `modelYear`
+- 查询参数：`vin`、`make`、`model`、`modelYear`
 
 </details>

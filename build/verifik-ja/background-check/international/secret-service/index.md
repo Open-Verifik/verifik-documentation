@@ -1,13 +1,13 @@
-# U.S. Secret Service Most Wanted Fugitives
+# U.S. Secret Service 最重要指名手配逃亡者
 
-> Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ransomware syndicates, bank fraud, and currency counterfeiting.
+> 大規模な金融詐欺、ランサムウェア組織、銀行詐欺、通貨偽造で U.S. Secret Service に指名手配されている逃亡者を照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/secret-service/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/secret-service`
 
-Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ransomware syndicates, bank fraud, and currency counterfeiting.
+大規模な金融詐欺、ランサムウェア組織、銀行詐欺、通貨偽造で U.S. Secret Service に指名手配されている逃亡者を照合します。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ra
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or known alias of the individual to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | 検索する個人の氏名または既知の別名。書類のパラメータを指定しない場合は必須です。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 書類番号。fullName を指定しない場合は必須です。 |
+| `documentType` | `string` | No | `CC` | 書類の種類（例: PAS、CC、DNI）。デフォルト: CC。 |
 
 ### Example Query
 
@@ -85,35 +85,35 @@ Screen fugitives wanted by the U.S. Secret Service for major financial fraud, ra
 }
 ```
 
-The **United States Secret Service (USSS)**, an agency of the **Department of Homeland Security**, investigates major financial crimes, transnational cybercrime, payment systems fraud, ransomware attacks, identity theft, and currency counterfeiting.
+**Department of Homeland Security** の機関である **United States Secret Service（USSS）** は、重大な金融犯罪、越境サイバー犯罪、決済システム詐欺、ランサムウェア攻撃、個人情報の盗用、通貨偽造を捜査します。
 
-The USSS Most Wanted list tracks international suspects and cybercriminals facing federal indictments with active arrest warrants and multi-million dollar rewards.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Anti-Fraud & Financial Crime Screening:** Detect suspects wanted for large-scale wire fraud, payment processor exploitation, or banking breaches.
-- **Cybersecurity & Executive Due Diligence:** Screen key technical personnel and third-party contractors against federal cybercrime watchlists.
-- **AML / SAR Investigations:** Cross-reference flagged transactions against Secret Service fugitives.
+USSS の Most Wanted リストには、連邦で起訴され、有効な逮捕状と数百万ドル規模の懸賞金が出ている国際的な容疑者やサイバー犯罪者が掲載されています。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Endpoint | Expected Result |
+### ユースケース
+
+- **不正防止・金融犯罪スクリーニング:** 大規模な通信詐欺、決済代行業者の悪用、銀行への不正侵入で手配されている容疑者を検出します。
+- **サイバーセキュリティ・役員のデューデリジェンス:** 主要な技術者や外部請負業者を、連邦のサイバー犯罪ウォッチリストと照合します。
+- **AML / SAR 調査:** 警告対象の取引を Secret Service の逃亡者リストと照合します。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/secret-service` | High-profile fugitive (`foundInSecretService: true`). |
-| Even Document `10000002` | `/v2/secret-service` | Clean record (`foundInSecretService: false`). |
+| 奇数の書類番号 `10000001` | `/v2/secret-service` | 重要逃亡者（`foundInSecretService: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/secret-service` | 該当なし（`foundInSecretService: false`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/secret-service
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

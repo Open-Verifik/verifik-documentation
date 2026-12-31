@@ -1,5 +1,5 @@
 # Verifik API Endpoint Cheat-Sheet (llms-api.txt)
-# 240+ documented country endpoints across 51 countries/regions
+# 241+ documented country endpoints across 51 countries/regions
 # Format: METHOD | PATH | TITLE | COUNTRY | MD_URL
 # Base URL: https://api.verifik.co (Async Queue: https://async.verifik.co with ?type=queue)
 # Auth: Authorization: Bearer <VERIFIK_TOKEN>
@@ -51,6 +51,7 @@ GET | /v2/au/citizen | Australia — Citizen Identity & Sole Proprietor Verifica
 GET | /v2/au/company | Australia — Business & Corporate Registry Lookup (KYB) | Australia | https://docs.verifik.co/business-validation/australia-company-lookup.md
 GET | /v2/australia-sanctions | Australian Sanctions Consolidated List | Global | https://docs.verifik.co/background-check/international/australia-sanctions.md
 GET | /v2/austria-sanctions | Austrian National Bank Terrorism Financing Restrictions | Global | https://docs.verifik.co/background-check/international/austria-sanctions.md
+POST | /v2/auth/renew-and-revoke | Create new token & revoke previous tokens | Global | https://docs.verifik.co/authentication/create-new-token-and-revoke-previous-tokens.md
 GET | /v2/auth/session | Renew your token (JWT) | Global | https://docs.verifik.co/authentication/renew-your-token-jwt.md
 GET | /v2/azerbaijan-fms-sanctions | Azerbaijan Domestic List | Global | https://docs.verifik.co/background-check/international/azerbaijan-fms-sanctions.md
 GET | /v2/batch-configurations | List batch configurations | Global | https://docs.verifik.co/smart-reports/list-batch-configurations.md

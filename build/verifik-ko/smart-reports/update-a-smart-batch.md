@@ -159,5 +159,5 @@
 PUT https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `status`, `executor`, `rows`
+- 경로 매개변수: `id`
+- 본문 매개변수: `name`, `status`, `executor`, `rows`

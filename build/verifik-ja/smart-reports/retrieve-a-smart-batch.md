@@ -164,5 +164,5 @@
 GET https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Query params: `select`, `columns`, `populates[]`
+- パスパラメータ: `id`
+- クエリパラメータ: `select`、`columns`、`populates[]`

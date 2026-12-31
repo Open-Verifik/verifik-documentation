@@ -168,4 +168,4 @@
 GET https://api.verifik.co/v2/smart-batches
 ```
 
-- Query params: `batchConfiguration`, `status`, `page`, `limit`, `perPage`, `includeRows`, `search`, `sort`, `sortBy`, `sortOrder`
+- クエリパラメータ: `batchConfiguration`、`status`、`page`、`limit`、`perPage`、`includeRows`、`search`、`sort`、`sortBy`、`sortOrder`

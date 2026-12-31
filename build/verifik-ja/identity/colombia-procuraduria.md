@@ -99,7 +99,7 @@ Procuraduría から氏名だけが必要な場合、/cedula の他ソースが�
 - 複数ソースの `/cedula` 統合から Procuraduría だけを切り出す
 - 懲戒記録を別請求したくない場合の専用プロダクト
 
-### Notes
+### 備考
 
 - 氏名抽出のみ — レスポンスに `antecedentes` や `legend` は**含まれません**。
 - 懲戒記録は [コロンビア懲戒記録](/verifik-ja/background-check/colombia-disciplinary-records-attorneys-office) を使ってください。
@@ -115,4 +115,4 @@ Procuraduría から氏名だけが必要な場合、/cedula の他ソースが�
 GET https://api.verifik.co/v2/co/procuraduria
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

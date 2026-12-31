@@ -117,7 +117,7 @@ La consultation d'**insolvabilité financière** lit les concordats et liquidati
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Une absence nette est un HTTP 200 avec `inConcordatoOrLiquidation` à false.
 - Envoyez un numéro ou un nom.
@@ -133,10 +133,10 @@ La consultation d'**insolvabilité financière** lit les concordats et liquidati
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "860000001"` | 200 avec inConcordatoOrLiquidation à true en cas de correspondance. |
-| Valeur obligatoire absente | Omit number and name | 409 si aucune valeur n'est envoyée. |
+| Valeur obligatoire absente | Omettez le numéro et le nom | 409 si aucune valeur n'est envoyée. |
 | Valeur inconnue | `documentNumber: "800000111"` | 200 avec inConcordatoOrLiquidation à false. Une absence nette n'est pas un 404. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -146,4 +146,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/superfinanciera/concordatos
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- Paramètres de requête : `documentNumber`, `businessName`, `documentType`

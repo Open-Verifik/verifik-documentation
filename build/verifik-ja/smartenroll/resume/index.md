@@ -1,17 +1,17 @@
-# Resume an Incomplete Enrollment
+# 未完了の登録を再開する
 
-> Send someone back into SmartEnroll when they started verification and left before finishing
+> 検証を始めて途中で離れた人を SmartEnroll に戻します
 > Canonical docs: https://docs.verifik.co/verifik-ja/smartenroll/resume/
 
-Someone started **SmartEnroll**, got part-way through (email done, ID not yet), and left. When they come back, they must **not** start over with the same email. That tries to create a second enrollment and fails as **already registered**.
+**SmartEnroll** を始めた人が、途中（メールは完了、本人確認書類は未完了）で離れました。戻ってきたときに、同じメールで最初からやり直しては**いけません**。2 つ目の登録を作成しようとして **already registered** で失敗します。
 
-Send them a **new link** for the enrollment they already began. They continue from the last step they completed.
+すでに始めた登録の**新しいリンク**を送ってください。最後に完了したステップから続けられます。
 
-![SmartEnroll resume flow: starts verification, leaves mid-way, comes back later, you send a new link, they continue from the last step](/img/smartenroll/resume-enrollment-flow.png)
+![SmartEnroll の再開フロー: 検証を開始、途中で離脱、後で戻る、新しいリンクを送信、最後のステップから継続](/img/smartenroll/resume-enrollment-flow.png)
 
-You can send that new link in two ways: **Resend link in Verifik**, or **your app asks Verifik for a new link**.
+新しいリンクの送り方は 2 つあります。**Verifik の Resend link** を使う方法と、**アプリから Verifik に新しいリンクを要求する**方法です。
 
-## Two ways to send the new link
+## 新しいリンクを送る 2 つの方法
 
         <h3>In Verifik</h3>
 
@@ -23,33 +23,33 @@ You can send that new link in two ways: **Resend link in Verifik**, or **your ap
 
 ---
 
-## In Verifik
+## Verifik で
 
-Open the enrollment in Verifik and use **Resend link**. You can copy the URL or send it by email — same action as on the [admin KYC review](/smartenroll/smartenroll-admin-kyc-review#resend-enrollment-link) screen.
+Verifik で登録を開き、**Resend link** を使います。URL をコピーするか、メールで送信できます。[管理者 KYC 審査](/verifik-ja/smartenroll/smartenroll-admin-kyc-review#resend-enrollment-link)画面と同じ操作です。
 
-![Resend enrollment link in Verifik](/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png)
+![Verifik で登録リンクを再送する](/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png)
 
-That new link is what they should open. Do not send them the original invite after it has expired.
+ユーザーにはこの新しいリンクを開いてもらいます。期限が切れた元の招待は送らないでください。
 
 > **TIP**
-If they still have the first link and it still works, they can keep using it. After about two hours it expires — send a new one instead of asking them to submit the sign-up form again.
+最初のリンクがまだ有効なら、そのまま使えます。約 2 時間で期限が切れるため、フォームの再入力を求めるのではなく、新しいリンクを送ってください。
 
 ---
 
-## In your application
+## アプリケーションで
 
-1. When they **start** verification, store the enrollment id Verifik returns.
-2. When they click **Continue Verification**, ask Verifik for a **new** link for that same id.
-3. Send them to that new URL. They pick up from the last step — not a new registration.
+1. 検証の**開始**時に、Verifik が返す登録 ID を保存します。
+2. **Continue Verification** がクリックされたら、同じ ID の**新しい**リンクを Verifik に要求します。
+3. その新しい URL に遷移させます。新規登録ではなく、最後のステップから再開します。
 
-Need the request body and response? See [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
+リクエスト本文とレスポンスについては、[App Registration リンクの再送](/verifik-ja/resources/app-registrations/resend-an-app-registration-link)をご覧ください。
 
 :::important
-Do not create a second enrollment with the same email or phone. Use the id you stored and request a new link.
+同じメールや電話番号で 2 つ目の登録を作成しないでください。保存した ID で新しいリンクを要求します。
 
 ---
 
-## Why they see “already registered”
+## 「登録済み」と表示される理由
 
     <h3>The first link expired</h3>
 
@@ -57,23 +57,23 @@ Do not create a second enrollment with the same email or phone. Use the id you s
 
 ---
 
-## Who you can send a new link to
+## 新しいリンクを送れる対象
 
-You can resume enrollments that are still in progress (started, but not finished). You cannot resend a link after the enrollment has **completed** or **failed**.
+進行中（開始済みで未完了）の登録は再開できます。登録が**完了**または**失敗**した後は、リンクを再送できません。
 
-### What not to use
+### 使ってはいけない方法
 
-| Avoid | Why |
+| 避けること | 理由 |
 | --- | --- |
-| Starting a new enrollment with the same email or phone | That is a second registration, not a resume |
-| Looking up the enrollment or syncing its status | Those do not give you a new hosted link |
-| A `smartLink` on the record | Different product (`link.verifik.co`), not hosted SmartEnroll |
+| 同じメールや電話番号で新しい登録を始める | 再開ではなく 2 つ目の登録になります |
+| 登録の照会やステータスの同期 | 新しいホスト型リンクは発行されません |
+| 記録にある `smartLink` | ホスト型 SmartEnroll ではなく別の製品（`link.verifik.co`）です |
 
 ---
 
-## Related
+## 関連項目
 
-- [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) — API request and response
-- [Create an App Registration](/resources/app-registrations/create-an-app-registration) — first session
-- [SmartEnroll KYC Flow](/smartenroll/smartenroll-kyc-flow) — the steps they walk through
-- [SmartEnroll API Companion](/smartenroll/api-companion) — scores and webhooks after KYC
+- [App Registration リンクの再送](/verifik-ja/resources/app-registrations/resend-an-app-registration-link): API のリクエストとレスポンス
+- [App Registration の作成](/verifik-ja/resources/app-registrations/create-an-app-registration): 最初のセッション
+- [SmartEnroll KYC フロー](/verifik-ja/smartenroll/smartenroll-kyc-flow): ユーザーが進むステップ
+- [SmartEnroll API コンパニオン](/verifik-ja/smartenroll/smartenroll-api-companion): KYC 後のスコアと Webhook

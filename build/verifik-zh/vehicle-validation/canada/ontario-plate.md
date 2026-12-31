@@ -85,4 +85,4 @@
 GET https://api.verifik.co/v2/ca/ontario/plate
 ```
 
-- Query params: `plate`, `permitNumber`
+- 查询参数：`plate`、`permitNumber`

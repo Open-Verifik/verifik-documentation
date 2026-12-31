@@ -1,13 +1,13 @@
-# Account Information
+# Informações da conta
 
-> Retrieve client information including credits, subscription plan and settings
+> Obtenha as informações do cliente, incluindo créditos, plano de assinatura e configurações
 > Canonical docs: https://docs.verifik.co/verifik-pt/clients/account-information/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/clients/me`
 
-With this service, you can obtain your client information along with more information about your credits, subscription plan and settings.
+Com este serviço, você obtém suas informações de cliente e mais detalhes sobre seus créditos, plano de assinatura e configurações.
 
 ### Headers
 
@@ -20,7 +20,7 @@ With this service, you can obtain your client information along with more inform
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `string` | No | — | With this option you can include populates to know more information linked to your client account. Values: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings Values: `clientSubscriptionPlan`. |
+| `populates[]` | `string` | No | — | Com esta opção, você pode incluir populates para obter mais informações vinculadas à sua conta de cliente. Valores: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings Values: `clientSubscriptionPlan`. |
 
 ### Example Query
 
@@ -63,7 +63,7 @@ With this service, you can obtain your client information along with more inform
     "emailOTPCount": 0,
     "isBiometricVerified": false,
     "language": "es",
-    "otp": "<bcrypt_hashed_otp>",
+    "otp": "$2a$10$Q3wDasZgVWLuhEoYatVun.RBdItctOPNZ5lnXNWisZI0L.cFqM5b.",
     "phoneOTPCount": 0,
     "emailOTPSentAt": "2023-08-03T05:21:42.000Z",
     "status": "joined",
@@ -140,20 +140,20 @@ With this service, you can obtain your client information along with more inform
 }
 ```
 
-## Response Fields
+## Campos da resposta
 
-| Field | Type | Description |
+| Campo | Tipo | Descrição |
 |-------|------|-------------|
-| `_id` | String | Client ID |
-| `email` | String | Client email address |
-| `phone` | String | Client phone number |
-| `name` | String | Client full name |
-| `credits` | Number | Available credits |
-| `totalRequestsCount` | Number | Total API requests made |
-| `isEmailVerified` | Boolean | Email verification status |
-| `isPhoneVerified` | Boolean | Phone verification status |
-| `isBiometricVerified` | Boolean | Biometric verification status |
-| `clientSubscriptionPlan` | Object | Subscription plan details |
+| `_id` | String | ID do cliente |
+| `email` | String | Endereço de e-mail do cliente |
+| `phone` | String | Número de telefone do cliente |
+| `name` | String | Nome completo do cliente |
+| `credits` | Number | Créditos disponíveis |
+| `totalRequestsCount` | Number | Total de requisições de API feitas |
+| `isEmailVerified` | Boolean | Status da verificação do e-mail |
+| `isPhoneVerified` | Boolean | Status da verificação do telefone |
+| `isBiometricVerified` | Boolean | Status da verificação biométrica |
+| `clientSubscriptionPlan` | Object | Detalhes do plano de assinatura |
 
 Referência Markdown em texto simples
 
@@ -163,4 +163,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/clients/me
 ```
 
-- Query params: `populates[]`
+- Parâmetros de consulta: `populates[]`

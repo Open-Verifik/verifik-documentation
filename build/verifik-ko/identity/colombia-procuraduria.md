@@ -101,7 +101,7 @@ Procuraduría에서 이름만 필요할 때, /cedula의 다른 출처가 다루�
 - 다중 소스 `/cedula` 통합에서 Procuraduría만 분리
 - 징계 기록을 별도 과금하고 싶지 않을 때 전용 상품 사용
 
-### Notes
+### 참고 사항
 
 - 이름 추출만 — 응답에 `antecedentes`나 `legend`가 **없습니다**.
 - 징계 기록은 [콜롬비아 징계 기록](/verifik-ko/background-check/colombia-disciplinary-records-attorneys-office)을 사용하세요.
@@ -117,4 +117,4 @@ Procuraduría에서 이름만 필요할 때, /cedula의 다른 출처가 다루�
 GET https://api.verifik.co/v2/co/procuraduria
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

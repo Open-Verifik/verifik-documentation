@@ -1,4 +1,4 @@
-# Access API
+# API Access
 
 > Authentification programmatique sans mot de passe par OTP e-mail, OTP téléphone (SMS/WhatsApp), Passkeys, liens magiques, HumanID Zero-Knowledge, outils Console DX et SDKs npm officiels
 > Canonical docs: https://docs.verifik.co/verifik-fr/access/

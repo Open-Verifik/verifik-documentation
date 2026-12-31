@@ -97,4 +97,4 @@ documentNumber 와 발급일 expeditionDate(DD/MM/YYYY)로 조회합니다. 동�
 GET https://api.verifik.co/v2/co/foreigner-id/ppt
 ```
 
-- Query params: `documentNumber`, `expeditionDate`
+- 쿼리 매개변수: `documentNumber`, `expeditionDate`

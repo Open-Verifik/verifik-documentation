@@ -142,5 +142,5 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/retry-steps
 ```
 
-- Path params: `id`
-- Body params: `rowIndex`, `sequences`
+- パスパラメータ: `id`
+- 本文パラメータ: `rowIndex`、`sequences`

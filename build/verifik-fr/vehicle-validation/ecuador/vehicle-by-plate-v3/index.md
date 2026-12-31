@@ -115,7 +115,7 @@ La consultation **véhicule v3 d'Équateur** est `GET /v3/ec/vehiculo/placa`. `p
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Le chemin est en version 3 : `/v3/ec/vehiculo/placa`.
 - `plate` est le seul paramètre obligatoire.
@@ -131,10 +131,10 @@ La consultation **véhicule v3 d'Équateur** est `GET /v3/ec/vehiculo/placa`. `p
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `plate: "ABC1234"` | 200 avec identification, revision et technicalSheet. |
-| Valeur obligatoire absente | Omit `plate` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `plate` | 409 MissingParameter. |
 | Valeur inconnue | `plate: "ZZZ0000"` | 404 NotFound si la plaque est inconnue. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -144,4 +144,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/ec/vehiculo/placa
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

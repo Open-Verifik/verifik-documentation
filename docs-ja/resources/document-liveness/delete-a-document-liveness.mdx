@@ -1,107 +1,103 @@
 ---
 id: delete-a-document-liveness
-title: Delete a Document Liveness Validation
-description: Permanently delete a stored Document Liveness validation record and purge its associated document image from private object storage.
-slug: /resources/delete-a-document-liveness
+title: "書類ライブネス検証を削除する"
+sidebar_label: "書類ライブネス検証の削除"
+description: "保存されている書類ライブネス検証レコードを完全に削除し、関連する書類画像をプライベートなオブジェクトストレージから消去します。"
 hide_table_of_contents: true
 keywords:
   - DELETE /v2/document-liveness/{id}
   - delete document liveness
+slug: /resources/delete-a-document-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Delete a Document Liveness Validation
+# 書類ライブネス検証を削除する
 
 <ApiEndpointWorkbench
 	method="DELETE"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness/{id}"
-	title="Delete a Document Liveness Validation"
-	summary="Permanently deletes a Document Liveness record owned by your authenticated client. If the validation was created with saveImage: true, Verifik also removes the stored document image object from private storage."
+	title="書類ライブネス検証を削除する"
+	summary="認証済みクライアントが所有する書類ライブネスレコードを完全に削除します。saveImage: true で作成された場合は、保存済みの書類画像オブジェクトもプライベートストレージから削除されます。"
+	badges={[
+		{ label: "元に戻せない完全消去", tone: "warning" },
+		{ label: "保存された画像とメタデータを削除", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "リクエスト形式。" },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "削除権限を持つクライアント JWT。" },
 	]}
 	pathParams={[
 		{
-			"name": "id",
-			"type": "string",
-			"required": true,
-			"description": "24-character hexadecimal MongoDB ObjectId of the Document Liveness record to delete. Malformed IDs return 400:invalid_id."
-		}
+			name: "id",
+			type: "string",
+			required: true,
+			example: "69001b0d3440483cbaae2d68",
+			description: "削除する書類ライブネスレコードの 24 文字の 16 進数 MongoDB ObjectId。形式が正しくない ID の場合は `400:invalid_id` が返されます。",
+		},
 	]}
-	sampleParams={{"id":"69001b0d3440483cbaae2d68"}}
+	sampleParams={{ id: "69001b0d3440483cbaae2d68" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200 OK",
-			"body": {
-				"data": {
-					"_id": "69001b0d3440483cbaae2d68",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": true,
-					"isLive": true,
-					"aggregatedScore": 0.7764,
-					"createdAt": "2026-12-08T17:30:00.000Z",
-					"updatedAt": "2026-12-08T17:30:00.000Z"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "書類ライブネスレコードの削除確認。",
+			body: {
+				data: {
+					_id: "69001b0d3440483cbaae2d68",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: true,
+					isLive: true,
+					aggregatedScore: 0.7764,
+					createdAt: "2026-12-08T17:30:00.000Z",
+					updatedAt: "2026-12-08T17:30:00.000Z",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400 Invalid ID",
-			"body": {
-				"code": "BadRequest",
-				"message": "invalid_id"
-			}
+			status: 400,
+			id: "400-invalid",
+			label: "400 Invalid ID",
+			description: "ObjectId パラメータの形式が不正です。",
+			body: { code: "BadRequest", message: "invalid_id" },
 		},
 		{
-			"status": 403,
-			"id": "403-2",
-			"label": "403 Forbidden",
-			"body": {
-				"code": "Forbidden",
-				"message": "forbidden"
-			}
+			status: 403,
+			id: "403-forbidden",
+			label: "403 Forbidden",
+			description: "スタッフ/トークンに削除権限がありません。",
+			body: { code: "Forbidden", message: "forbidden" },
 		},
 		{
-			"status": 404,
-			"id": "404-3",
-			"label": "404 Not Found",
-			"body": {
-				"code": "NotFound",
-				"message": "The endpoint does not contain the data requested"
-			}
-		}
+			status: 404,
+			id: "404-not-found",
+			label: "404 Not Found",
+			description: "レコードが見つからないか、別のテナントが所有しています。",
+			body: { code: "NotFound", message: "The endpoint does not contain the data requested" },
+		},
+	]}
+	aiNotes={[
+		"取り消せない操作です。DELETE /v2/document-liveness/{id} を実行する前に、ユーザーの明確な意思を確認してください。",
+		"書類ライブネスレコードは変更できないフォレンジック評価です（PUT エンドポイントはありません）。",
 	]}
 />
 
-:::warning Permanent action
-Deletion is irreversible and immediately removes both the validation record and any persisted image file associated with it.
+:::warning 元に戻せない操作
+削除は取り消せません。検証レコードと、それに関連付けられた保存済みの画像ファイルの両方が直ちに削除されます。
 :::
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v2/document-liveness/{id}
 ```
 
-- Path params: `id`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（24 文字の 16 進数 ObjectId、必須）
 
 </details>

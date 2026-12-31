@@ -1,8 +1,8 @@
 ---
 id: business-validation-world-gleif-lei
-title: Global — Legal Entity Identifier (GLEIF LEI)
-description: Verify global corporate legal entities, parent relationships, and cross-border regulatory identifiers via the 20-character ISO 17442 LEI registry.
-slug: /business-validation/world-gleif-lei
+title: "Mondial — Identifiant d'entité juridique (GLEIF LEI)"
+sidebar_label: "🌐 Monde — Identifiant d'entité juridique (GLEIF LEI)"
+description: "Vérifiez les entités juridiques, les liens avec les sociétés mères et les identifiants réglementaires internationaux dans le monde entier, grâce au registre LEI à 20 caractères (ISO 17442)."
 hide_table_of_contents: true
 keywords:
   - v2/world/lei
@@ -13,36 +13,37 @@ keywords:
   - gleif lei verification
   - legal entity identifier api
   - global corporate lei lookup
+slug: /business-validation/world-gleif-lei
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Global — Legal Entity Identifier (GLEIF LEI)
+# Mondial — Identifiant d'entité juridique (GLEIF LEI)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/world/lei"
-	title="Global — Legal Entity Identifier (GLEIF LEI)"
-	summary="Lookup an internationally verified entity by its 20-character ISO 17442 LEI code, local business registration number, corporate name, or jurisdiction."
+	title="Mondial — Identifiant d'entité juridique (GLEIF LEI)"
+	summary="Recherchez une entité vérifiée à l'échelle internationale par son code LEI ISO 17442 à 20 caractères, son numéro d'immatriculation local, sa dénomination sociale ou sa juridiction."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "Format du corps de la requête"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Format de réponse"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Jeton d'authentification JWT du client"
 		}
 	]}
 	queryParams={[
@@ -50,26 +51,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "lei",
 			"type": "string",
 			"required": "conditional",
-			"description": "20-character alphanumeric ISO 17442 Legal Entity Identifier (e.g., 5493006MHB84DD0ZWV18). Required if no other criteria are supplied.",
+			"description": "Legal Entity Identifier ISO 17442 alphanumérique à 20 caractères (par ex. 5493006MHB84DD0ZWV18). Requis si aucun autre critère n'est fourni.",
 			"example": "5493006MHB84DD0ZWV18"
 		},
 		{
 			"name": "companyName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Legal business name to search (e.g., ALPHABET INC.)."
+			"description": "Dénomination sociale à rechercher (par ex. ALPHABET INC.)."
 		},
 		{
 			"name": "registrationNumber",
 			"type": "string",
 			"required": false,
-			"description": "Local business registry or chamber of commerce number (e.g., 5786925)."
+			"description": "Numéro du registre local des entreprises ou de la chambre de commerce (par ex. 5786925)."
 		},
 		{
 			"name": "countryCode",
 			"type": "string",
 			"required": false,
-			"description": "Two-letter ISO 3166-1 alpha-2 country code of the jurisdiction (e.g., US, GB, DE)."
+			"description": "Code pays ISO 3166-1 alpha-2 à deux lettres de la juridiction (par ex. US, GB, DE)."
 		}
 	]}
 	sampleQuery={{"lei":"5493006MHB84DD0ZWV18"}}
@@ -136,32 +137,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Global Legal Entity Identifier (LEI) API** queries the worldwide corporate registry governed by the Global Legal Entity Identifier Foundation (GLEIF) under the international standard **ISO 17442**.
+L'**API Global Legal Entity Identifier (LEI)** interroge le registre mondial des entreprises géré par la Global Legal Entity Identifier Foundation (GLEIF) selon la norme internationale **ISO 17442**.
 
-Verify international financial counterparties, multinational corporations, subsidiaries, and institutional trading entities across more than 200 jurisdictions to satisfy mandatory global financial mandates including Dodd-Frank, EMIR, MiFID II, and Basel III.
-
----
-
-## API Reference
-
-### Notes
-
-- **ISO 17442 Structure:** An LEI code is a 20-character alphanumeric string: 4 characters identifying the Local Operating Unit (LOU), 2 reserved characters (`00`), 12 characters for the entity identifier, and 2 check digits (modulo 97).
-- **Jurisdiction ISO Codes:** The `jurisdiction` string adopts ISO 3166-2 sub-entity codes where applicable (e.g., `US-DE` for Delaware, USA).
-- **Annual Renewal Audits:** Legal Entity Identifiers must be renewed annually by the registrant. The `status` field reflects current active standing in the official global corporate registry.
+Vérifiez les contreparties financières internationales, multinationales, filiales et institutions de négociation dans plus de 200 juridictions, afin de respecter les obligations financières mondiales, notamment Dodd-Frank, EMIR, MiFID II et Bâle III.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### Remarques
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **Structure ISO 17442 :** un code LEI est une chaîne alphanumérique de 20 caractères : 4 identifient la Local Operating Unit (LOU), 2 sont réservés (`00`), 12 identifient l'entité et 2 servent de clé de contrôle (modulo 97).
+- **Codes ISO de juridiction :** la chaîne `jurisdiction` utilise les codes de subdivision ISO 3166-2 le cas échéant (par ex. `US-DE` pour le Delaware, États-Unis).
+- **Renouvellement annuel :** les Legal Entity Identifiers doivent être renouvelés chaque année par leur titulaire. Le champ `status` indique la situation actuelle dans le registre mondial officiel des entreprises.
+
+---
+
+## Tests en sandbox
+
+Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque scénario de réponse sans consommer de crédits de production :
+
+| Scénario | Paramètres à envoyer | Statut HTTP et résultat attendus |
 | :--- | :--- | :--- |
-| **Active Entity (by 20-char LEI)** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
-| **Active Entity (by Company Name)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
-| **Not Found** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **Entité active (par LEI à 20 caractères)** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
+| **Entité active (par nom d'entreprise)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
+| **Introuvable** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **Paramètres manquants** | Omettre `lei`, `registrationNumber` et `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -172,6 +173,6 @@ Use the following test parameters in Sandbox mode to simulate each response scen
 GET https://api.verifik.co/v2/world/lei
 ```
 
-- Query params: `lei`, `companyName`, `registrationNumber`, `countryCode`
+- Paramètres de requête : `lei`, `companyName`, `registrationNumber`, `countryCode`
 
 </details>

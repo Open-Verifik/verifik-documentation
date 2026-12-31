@@ -100,4 +100,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

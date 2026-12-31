@@ -1,21 +1,21 @@
-# App Logins
+# Connexions aux applications
 
-> Manage user login sessions and authentication flows
+> Gérez les sessions de connexion et les flux d'authentification des utilisateurs
 
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/app-logins/
-### Overview
+### Présentation
 
-App Logins represent user authentication sessions in Verifik. They are automatically created when users authenticate through email, phone, or biometric validation methods configured in your Project Flows.
+Les connexions d'application (App Logins) représentent les sessions d'authentification des utilisateurs dans Verifik. Elles sont créées automatiquement lorsque les utilisateurs s'authentifient par e-mail, téléphone ou biométrie, selon les méthodes de validation configurées dans vos flux de projet.
 
-### API Endpoints
+### Endpoints de l'API
 
--   [Create an App Login](/resources/create-an-app-login)
--   [Retrieve an App Login](/resources/retrieve-an-app-login)
--   [List all App Logins](/resources/list-all-app-logins)
--   [Create an App Login Biometric Validation](/resources/create-an-app-login-biometric-validation)
--   [Validate an App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation)
+-   [Créer une connexion à l'application](/verifik-fr/resources/create-an-app-login)
+-   [Récupérer une connexion à l'application](/verifik-fr/resources/retrieve-an-app-login)
+-   [Lister toutes les connexions à l'application](/verifik-fr/resources/list-all-app-logins)
+-   [Créer une validation biométrique de connexion](/verifik-fr/resources/create-an-app-login-biometric-validation)
+-   [Valider une validation biométrique de connexion](/verifik-fr/resources/validate-an-app-login-biometric-validation)
 
-### Related Resources
+### Ressources associées
 
--   [The App Login Object](/resources/the-app-login-object)
--   [Email Access Example](/resources/email-access-example)
+-   [L'objet App Login](/verifik-fr/resources/the-app-login-object)
+-   [Exemple d'accès par e-mail](/verifik-fr/resources/email-access-example)

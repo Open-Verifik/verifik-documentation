@@ -116,5 +116,5 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/smart-report-templates/{id}/download-sample
 ```
 
-- Path params: `id`
-- Body params: `sampleData`, `printHtml`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `sampleData`, `printHtml`

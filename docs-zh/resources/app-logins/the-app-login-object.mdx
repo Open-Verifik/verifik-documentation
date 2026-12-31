@@ -1,86 +1,87 @@
 ---
 id: the-app-login-object
-title: The App Login Object
-description: The App Login object represents user authentication sessions
+title: "App Login 对象"
+sidebar_label: "应用登录对象"
+description: "App Login 对象表示用户认证会话"
 slug: /resources/the-app-login-object
 ---
 
-### Overview
+### 概述
 
-The App Login object represents user authentication sessions in Verifik. It tracks login attempts and links them to specific validation methods (email, phone, or biometric).
+App Login 对象表示 Verifik 中的用户认证会话。它跟踪登录尝试，并将其与特定的验证方式（邮箱、电话或生物识别）关联。
 
-### Attributes
+### 属性
 
 #### `client`
-**Type:** string (reference id)  
-**Required:** Yes
+**类型：** string（引用 ID）  
+**必填：** 是
 
-Client ID associated with this login request.
+与此登录请求关联的客户 ID。
 
 #### `name`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-Optional name for the login session.
+登录会话的名称（可选）。
 
 #### `status`
-**Type:** String  
-**Required:** No
+**类型：** String  
+**必填：** 否
 
-Status of the login request (e.g., pending, completed, failed).
+登录请求的状态（例如 pending、completed、failed）。
 
 #### `project`
-**Type:** string (reference id)  
-**Required:** Yes
+**类型：** string（引用 ID）  
+**必填：** 是
 
-Project ID linked to this login request.
+与此登录请求关联的项目 ID。
 
 #### `projectFlow`
-**Type:** string (reference id)  
-**Required:** Yes
+**类型：** string（引用 ID）  
+**必填：** 是
 
-ProjectFlow ID that defines the flow configuration for this login.
+定义此登录流程配置的 ProjectFlow ID。
 
 #### `type`
-**Type:** String  
-**Required:** Yes
+**类型：** String  
+**必填：** 是
 
-Type of login being attempted. Must be one of:
+所尝试的登录类型。必须为以下之一：
 * `email`
 * `phone`
 * `faceLiveness`
 
 #### `emailValidation`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the EmailValidation object if an email-based login is used.
+使用邮箱登录时，对 EmailValidation 对象的引用。
 
 #### `phoneValidation`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the PhoneValidation object if a phone-based login is used.
+使用电话登录时，对 PhoneValidation 对象的引用。
 
 #### `biometricValidation`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the BiometricValidation object if a biometric login is used.
+使用生物识别登录时，对 BiometricValidation 对象的引用。
 
 #### `face`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the IdentityImage object, used for facial recognition or liveness checks.
+对 IdentityImage 对象的引用，用于人脸识别或活体检测。
 
 #### `accessControlLog`
-**Type:** string (reference id)  
-**Required:** No
+**类型：** string（引用 ID）  
+**必填：** 否
 
-Reference to the AccessControlLog object, used to log access control actions related to this login.
+对 AccessControlLog 对象的引用，用于记录与此登录相关的访问控制操作。
 
-### Example Object
+### 对象示例
 
 ```json
 {

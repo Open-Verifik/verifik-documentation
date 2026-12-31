@@ -128,10 +128,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentType: "DNI"`, `documentNumber: "12345678"` | 学位または研究者項目のある 200。 |
-| 必須値が無い | Omit every search value | 409 MissingParameter。 |
+| 必須値が無い | 検索値をすべて省略 | 409 MissingParameter。 |
 | 不明な値 | `documentNumber: "00000000"` | SUNEDU も RENACYT も行が無いと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -141,4 +141,4 @@
 GET https://api.verifik.co/v2/pe/education/renacyt
 ```
 
-- Query params: `documentNumber`, `codigoRegistro`, `orcid`, `fullName`
+- クエリパラメータ: `documentNumber`、`codigoRegistro`、`orcid`、`fullName`

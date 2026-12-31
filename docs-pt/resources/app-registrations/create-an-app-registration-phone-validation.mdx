@@ -1,7 +1,8 @@
 ---
 id: create-an-app-registration-phone-validation
-title: Create an App Registration Phone Validation
-description: Create a phone validation for an app registration to verify user phone numbers
+title: "Criar uma validação de telefone de registro de aplicativo"
+sidebar_label: "Criar uma validação de telefone de cadastro"
+description: "Crie uma validação de telefone para um registro de aplicativo a fim de verificar o número de telefone dos usuários"
 hide_table_of_contents: true
 keywords:
   - v2/phone-validations/app-registration
@@ -16,18 +17,19 @@ keywords:
   - GET /v2/phone-validations/app-registration
   - phone-validations/app-registration
   - /phone-validations/app-registration
+slug: /resources/app-registrations/create-an-app-registration-phone-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Registration Phone Validation
+# Criar uma validação de telefone de registro de aplicativo
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/phone-validations/app-registration"
-	title="Create an App Registration Phone Validation"
-	summary="A Phone Validation is an instance within Verifik's system that allows you to process and validate phone numbers during the app registration process. This process ensures the authenticity of user phone numbers and provides secure verification through SMS or WhatsApp delivery methods."
+	title="Criar uma validação de telefone de registro de aplicativo"
+	summary="Uma validação de telefone é uma instância no sistema da Verifik que permite processar e validar números de telefone durante o registro de aplicativo. Esse processo garante a autenticidade dos números de telefone dos usuários e oferece verificação segura por SMS ou WhatsApp."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -47,35 +49,35 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "project",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier for the project where this phone validation will be used",
+			"description": "O identificador único do projeto em que esta validação de telefone será usada",
 			"example": "507f1f77bcf86cd799439011"
 		},
 		{
 			"name": "validationMethod",
 			"type": "string",
 			"required": true,
-			"description": "The validation method. Must be verificationCode",
+			"description": "O método de validação. Deve ser verificationCode",
 			"example": "verificationCode"
 		},
 		{
 			"name": "phone",
 			"type": "string",
 			"required": true,
-			"description": "The phone number that will be validated. Spaces will be automatically removed during processing",
+			"description": "O número de telefone que será validado. Os espaços são removidos automaticamente durante o processamento",
 			"example": "62647737"
 		},
 		{
 			"name": "countryCode",
 			"type": "string",
 			"required": true,
-			"description": "The country code of the phone number in format +XXX (e.g., +507 for Panama, +1 for United States). Must match the format + followed by 1 to 3 digits",
+			"description": "Código do país do telefone no formato +XXX (ex.: +507 para o Panamá, +1 para os Estados Unidos). Deve ter + seguido de 1 a 3 dígitos",
 			"example": "+507"
 		},
 		{
 			"name": "type",
 			"type": "string",
 			"required": true,
-			"description": "Type of validation. Must be one of: validation, login, onboarding, or oneTimeLink",
+			"description": "Tipo de validação. Deve ser um dos seguintes: validation, login, onboarding ou oneTimeLink",
 			"enum": [
 				"validation",
 				"login",
@@ -88,39 +90,39 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "expiresAt",
 			"type": "string",
 			"required": false,
-			"description": "Optional expiration date for the validation code. If not provided, a default expiration time will be set. Format: ISO 8601 (e.g., 2024-12-31T23:59:59.000Z)",
+			"description": "Data de expiração opcional do código de validação. Se não informada, será usado um prazo de expiração padrão. Formato: ISO 8601 (por exemplo, 2024-12-31T23:59:59.000Z)",
 			"default": "expiration"
 		},
 		{
 			"name": "redirectUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional URL for redirect after validation"
+			"description": "URL opcional para redirecionamento após a validação"
 		},
 		{
 			"name": "webhookUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional webhook URL for validation notifications"
+			"description": "URL opcional de webhook para notificações de validação"
 		},
 		{
 			"name": "identityUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional identity verification URL"
+			"description": "URL opcional de verificação de identidade"
 		},
 		{
 			"name": "requires2FA",
 			"type": "boolean",
 			"required": false,
-			"description": "Optional flag indicating if two-factor authentication is required. Defaults to false",
+			"description": "Indicador opcional que informa se a autenticação de dois fatores é obrigatória. O padrão é false",
 			"default": "s"
 		},
 		{
 			"name": "ipAddress",
 			"type": "string",
 			"required": false,
-			"description": "Optional IP address of the user"
+			"description": "Endereço IP opcional do usuário"
 		}
 	]}
 	sampleBody={{
@@ -200,33 +202,33 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 />
 
 :::warning
-The JWT Token you should use when creating `App Registration Phone Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+O token JWT que você deve usar ao criar `App Registration Phone Validations` é fornecido pelo `App Registration` na criação. Você deve usar o token retornado ao criar um [registro de aplicativo](/verifik-pt/resources/app-registrations/create-an-app-registration) para autenticar esta requisição.
 :::
 
-#### Validation Method Values
+#### Valores do método de validação
 
-| Value | Description |
+| Valor | Descrição |
 | --- | --- |
-| `verificationCode` | Sends a one-time password (OTP) to the phone number for verification |
+| `verificationCode` | Envia uma senha de uso único (OTP) ao número de telefone para verificação |
 
-#### Type Values
+#### Valores de tipo
 
-| Value | Description |
+| Valor | Descrição |
 | --- | --- |
-| `onboarding` | Phone verification during user registration (recommended for app registrations) |
-| `validation` | General phone number validation |
-| `login` | Phone verification during user login |
-| `oneTimeLink` | One-time link validation |
+| `onboarding` | Verificação de telefone durante o registro do usuário (recomendado para registros de aplicativo) |
+| `validation` | Validação geral de número de telefone |
+| `login` | Verificação de telefone durante o login do usuário |
+| `oneTimeLink` | Validação por link de uso único |
 
-### Notes
+### Notas
 
-- **Country Code Format**: The `countryCode` must be in the format `+XXX` where X are digits (1-3 digits maximum). For example: `+1`, `+507`, `+52`.
-- **Phone Number**: Spaces in phone numbers are automatically removed during processing.
-- **OTP Security**: The OTP is encrypted using bcrypt before storage for security.
-- **Default Gateway**: Phone validations default to WhatsApp delivery method based on your project flow configuration.
-- **Automatic Linking**: When created through the app-registration endpoint, the phone validation is automatically linked to the user's app registration record.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **App Registration Required**: This endpoint requires an active app registration session. You must use the token returned from creating an App Registration.
+- **Formato do código do país**: `countryCode` deve estar no formato `+XXX`, em que X são dígitos (de 1 a 3 dígitos no máximo). Por exemplo: `+1`, `+507`, `+52`.
+- **Número de telefone**: os espaços nos números de telefone são removidos automaticamente durante o processamento.
+- **Segurança do OTP**: por segurança, o OTP é criptografado com bcrypt antes do armazenamento.
+- **Gateway padrão**: as validações de telefone usam o WhatsApp como método de envio padrão, conforme a configuração do seu fluxo de projeto.
+- **Vínculo automático**: quando criada pelo endpoint app-registration, a validação de telefone é vinculada automaticamente ao registro de aplicativo do usuário.
+- **Cobrança de créditos**: este endpoint debita automaticamente créditos do seu plano SmartEnroll.
+- **Registro de aplicativo obrigatório**: este endpoint exige uma sessão ativa de registro de aplicativo. Use o token retornado ao criar o registro de aplicativo.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -237,6 +239,6 @@ The JWT Token you should use when creating `App Registration Phone Validations` 
 POST https://api.verifik.co/v2/phone-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
+- Parâmetros do corpo: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
 
 </details>

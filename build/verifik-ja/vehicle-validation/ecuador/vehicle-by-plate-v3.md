@@ -131,10 +131,10 @@ plate、識別項目、revision、technicalSheet を期待します。不明な�
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `plate: "ABC1234"` | 識別、revision、technicalSheet のある 200。 |
-| 必須値が無い | Omit `plate` | 409 MissingParameter。 |
+| 必須値が無い | `plate` を省略 | 409 MissingParameter。 |
 | 不明な値 | `plate: "ZZZ0000"` | ナンバーが不明だと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -144,4 +144,4 @@ plate、識別項目、revision、technicalSheet を期待します。不明な�
 GET https://api.verifik.co/v3/ec/vehiculo/placa
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`

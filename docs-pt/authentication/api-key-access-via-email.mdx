@@ -1,7 +1,8 @@
 ---
 id: api-key-access-via-email
-title: API Key Access via Email
-description: Request and confirm an email OTP to obtain your JWT access token
+title: "Acesso à chave de API por e-mail"
+sidebar_label: "Acesso com API Key por e-mail"
+description: "Solicite e confirme um OTP por e-mail para obter seu token de acesso JWT"
 keywords:
   - v2/projects/email-login
   - /v2/projects/email-login
@@ -15,34 +16,53 @@ keywords:
   - GET /v2/projects/email-login
   - projects/email-login
   - /projects/email-login
+slug: /authentication/api-key-access-via-email
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+# Acesso à chave de API por e-mail
+
+Obtenha um token de acesso JWT da Verifik de forma programática em duas etapas: solicite uma senha de uso único (OTP) para o e-mail cadastrado na sua conta e confirme o OTP para receber seu `accessToken`.
+
+:::tip Opção mais rápida pelo painel
+Já está conectado ao Smart-Agent? Você pode criar ou copiar um token de API diretamente em [**Settings → API Keys**](https://ai.verifik.co/settings/api-key).
+:::
+
+## Etapa 1: solicitar um OTP por e-mail
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
-Request an OTP to be sent to a registered client email.
+Solicite o envio de um OTP para o e-mail de um cliente cadastrado.
 
-### Headers
+### Cabeçalhos
 
-| Name | Value |
+| Nome | Valor |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### Parâmetros
 
-| Name | Type | Required | Description |
+| Nome | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Client email to receive the OTP. |
+| `email` | string | Sim | E-mail do cliente que receberá o OTP. |
 
-### Request
+### Requisição
 
 <Tabs>
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
+
+  </TabItem>
   <TabItem value="node" label="Node.js">
 
 ```javascript
@@ -100,7 +120,7 @@ func main() {
   </TabItem>
 </Tabs>
 
-### Response
+### Resposta
 
 <Tabs>
   <TabItem value="200" label="200">
@@ -132,30 +152,42 @@ func main() {
 
 ---
 
+## Etapa 2: confirmar o OTP e receber o JWT
+
 ### Endpoint
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
-Confirm the OTP and obtain a JWT access token.
+Confirme o OTP e obtenha um token de acesso JWT.
 
-### Headers
+### Cabeçalhos
 
-| Name | Value |
+| Nome | Valor |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### Parâmetros
 
-| Name | Type | Required | Description |
+| Nome | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Email used in the OTP request. |
-| `otp` | string | Yes | OTP received by email. |
+| `email` | string | Sim | E-mail usado na solicitação do OTP. |
+| `otp` | string | Sim | OTP recebido por e-mail. |
 
-### Request
+### Requisição
 
 <Tabs>
+  <TabItem value="curl" label="cURL" default>
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
+
+  </TabItem>
   <TabItem value="node" label="Node.js">
 
 ```javascript
@@ -211,7 +243,7 @@ func main() {
   </TabItem>
 </Tabs>
 
-### Response
+### Resposta
 
 <Tabs>
   <TabItem value="200" label="200">
@@ -237,3 +269,4 @@ func main() {
 
   </TabItem>
 </Tabs>
+

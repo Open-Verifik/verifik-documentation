@@ -1,23 +1,24 @@
 ---
 id: chile-d80
-title: Chile - Vehicle in the transport register (D80)
-description: Confirm a Chilean taxi or D80 vehicle by plate in the Ministry of Transport (MTT) register. Returns serviceType, vehicleStatus, and service expiry from the transport vehicle endpoint.
-slug: /background-check/chile-d80
+title: "칠레 - 운송 등록부의 차량(D80)"
+sidebar_label: "🇨🇱 칠레 — 운송 등록부 (D80)"
+description: "교통부(MTT) 등록부에서 번호판으로 칠레 택시 또는 D80 차량을 확인합니다. 운송 차량 엔드포인트에서 serviceType, vehicleStatus, 서비스 만료일을 반환합니다."
 keywords:
   - D80 Chile
   - taxi Chile plate
   - MTT registro transporte
   - v2/cl/transport-vehicle
   - driver onboarding Chile
+slug: /background-check/chile-d80
 ---
 
-# Chile - Vehicle in the transport register (D80)
+# 칠레 - 운송 등록부의 차량(D80)
 
-Ride-hailing platforms in Chile ask drivers whether they use a private car, a taxi, or a **D80** vehicle. Taxis and D80 vehicles must be registered with the Ministry of Transport and Telecommunications (MTT).
+칠레의 차량 호출 플랫폼은 운전기사에게 자가용, 택시, **D80** 차량 중 무엇을 사용하는지 묻습니다. 택시와 D80 차량은 교통통신부(MTT)에 등록되어 있어야 합니다.
 
-Verifik checks that registration by plate with the [Chile Transport Vehicle](/vehicle-validation/chile/transport-vehicle) endpoint. You don't need a separate product.
+Verifik은 [칠레 운송 차량](/verifik-ko/vehicle-validation/chile/transport-vehicle) 엔드포인트로 번호판을 사용해 해당 등록을 확인합니다. 별도의 제품은 필요하지 않습니다.
 
-## Request
+## 요청
 
 ```bash
 curl -G "https://api.verifik.co/v2/cl/transport-vehicle" \
@@ -25,23 +26,23 @@ curl -G "https://api.verifik.co/v2/cl/transport-vehicle" \
   --data-urlencode "plate=BBCC12"
 ```
 
-Send the plate without spaces, dots, or dashes.
+번호판은 공백, 점, 하이픈 없이 보내세요.
 
-## What to check in the response
+## 응답에서 확인할 사항
 
-| Field               | Use it to                                                                                  |
+| 필드               | 용도                                                                                  |
 | ------------------- | ------------------------------------------------------------------------------------------ |
-| `serviceType`       | Confirm the category the vehicle is registered for, such as `TRANSPORTE URBANO DE PASAJEROS`. Compare it with the categories your program accepts. |
-| `vehicleStatus`     | Accept only vehicles whose status is `VIGENTE`.                                            |
-| `serviceExpiryDate` | Reject or flag registrations that expire before your next review.                          |
-| `serviceResponsibleName` | Compare with the driver or the fleet owner on file.                                   |
-| `brand`, `model`, `plate` | Match the vehicle the driver declared.                                               |
+| `serviceType`       | `TRANSPORTE URBANO DE PASAJEROS`처럼 차량이 등록된 범주를 확인합니다. 프로그램에서 허용하는 범주와 비교하세요. |
+| `vehicleStatus`     | 상태가 `VIGENTE`인 차량만 허용합니다.                                            |
+| `serviceExpiryDate` | 다음 검토 전에 만료되는 등록을 거부하거나 표시합니다.                          |
+| `serviceResponsibleName` | 등록된 운전기사 또는 차량단 소유주와 비교합니다.                                   |
+| `brand`, `model`, `plate` | 운전기사가 신고한 차량과 일치하는지 대조합니다.                                               |
 
-A plate that isn't in the MTT register returns `404`. That means the vehicle isn't registered for passenger transport, which is the expected result for a private car.
+MTT 등록부에 없는 번호판은 `404`를 반환합니다. 이는 차량이 여객 운송용으로 등록되어 있지 않다는 뜻이며, 자가용이라면 예상되는 결과입니다.
 
-See the [full reference](/vehicle-validation/chile/transport-vehicle) for every field and error.
+모든 필드와 오류는 [전체 참조 문서](/verifik-ko/vehicle-validation/chile/transport-vehicle)를 확인하세요.
 
-## Related
+## 관련 항목
 
-- [Chile - Certificado de Antecedentes](/background-check/chile-antecedentes)
-- [Usage API](/resources/usage) to report how many checks each country ran
+- [칠레 - Certificado de Antecedentes](/verifik-ko/background-check/chile-antecedentes)
+- 국가별 확인 실행 횟수를 보고하는 [사용량 API](/verifik-ko/resources/usage)

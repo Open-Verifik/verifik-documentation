@@ -51,4 +51,4 @@
 GET https://api.verifik.co/v3/co/rues-complete
 ```
 
-- Query params: `documentType`, `documentNumber`, `category`
+- 查询参数：`documentType`、`documentNumber`、`category`

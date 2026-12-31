@@ -106,16 +106,16 @@ Flux one-shot pour une **INE** mexicaine : OCR Verifik sur recto/verso, puis val
 
 Pour une validation numéros seuls, utilisez **[Mexique — Validation INE](/verifik-fr/identity/mexico-ine)** (`GET v2/mx/ine`). Pour le CURP, utilisez **[Citoyen mexicain (CURP)](/verifik-fr/identity/mexico)** (`v2/mx/curp`).
 
-## API reference
+## Référence de l'API
 
-### Notes
+### Remarques
 
 - `front` is required; `back` is optional but recommended for CIC, OCR, citizen identifier, and MRZ fields.
 - Images may be public URLs or base64 (with or without `data:` prefix). Supported formats: JPG, JPEG, PNG, GIF, PDF.
-- Identifiers sent to the INE nominal list validation use these formats: `cic` and `citizen_identifier` are 9 digits, `ocr` is 13 digits, `elector_key` is 18 alphanumeric uppercase characters, and `emission_number` is 1–2 digits. Invalid formats are rejected before any charge.
-- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
-- Billed as **`mexico_api_ine_ocr`** once for the combined Verifik OCR and INE nominal list validation, and only on a successful **200** (including a negative electoral verdict). **4xx** and **5xx** responses are not charged.
-- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
+- Les identifiants envoyés à la validation de la liste nominale de l'INE suivent ces formats : `cic` et `citizen_identifier` comportent 9 chiffres, `ocr` 13 chiffres, `elector_key` 18 caractères alphanumériques en majuscules et `emission_number` 1 à 2 chiffres. Les formats non valides sont rejetés avant toute facturation.
+- La validation de la liste nominale de l'INE peut prendre environ 50 secondes. Réglez le délai d'expiration des requêtes côté client sur au moins 60 secondes.
+- Facturé une seule fois sous **`mexico_api_ine_ocr`** pour l'OCR Verifik et la validation de la liste nominale de l'INE combinés, et uniquement en cas de **200** réussi (y compris un verdict électoral négatif). Les réponses **4xx** et **5xx** ne sont pas facturées.
+- Si la recherche ne peut pas aboutir à temps ou si le service est temporairement indisponible, l'API renvoie un **409** permettant une nouvelle tentative, avec le message `Endpoint timed out, try again later.` Vous pouvez réessayer plus tard sans risque de double facturation.
 - Sandbox: any valid `front` string returns a fixture; a `front` value containing `404` returns **404**.
 - Related: [Mexico — INE Validation](/verifik-fr/identity/mexico-ine), [Mexican Citizen (CURP)](/verifik-fr/identity/mexico).
 
@@ -127,4 +127,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/mx/ine/ocr
 ```
 
-- Body params: `front`, `back`
+- Paramètres du corps : `front`, `back`

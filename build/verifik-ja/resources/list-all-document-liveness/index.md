@@ -1,13 +1,16 @@
-# List All Document Liveness Validations
+# すべての書類ライブネス検証を一覧表示する
 
-> Retrieve a paginated, tenant-scoped list of Document Liveness validations with optional filtering and relationship population.
+> テナント内の書類ライブネス検証の一覧をページ分割で取得します。フィルタリングと関連データの展開も利用できます。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/list-all-document-liveness/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/document-liveness`
 
-Returns a paginated list of Document Liveness validation records owned by your authenticated client (or active onboarding AppRegistration). Saved imageUrl fields are automatically returned as time-limited presigned URLs.
+認証済みクライアント（または有効なオンボーディングの AppRegistration）が所有する書類ライブネス検証レコードの一覧を、ページ分割で返します。保存された imageUrl フィールドは、自動的に有効期限付きの署名付き URL として返されます。
+
+- 無料の読み取り呼び出し（0 クレジット）
+- ページネーションと絞り込みに対応
 
 ### Headers
 
@@ -20,12 +23,12 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Page number to retrieve. Example: `1`. |
-| `perPage` | `number` | No | `25` | Number of records per page. Example: `10`. |
-| `sort` | `string` | No | `-createdAt` | Sort order (e.g., -createdAt, aggregatedScore). |
-| `whereisLive` | `boolean` | No | — | Filter by overall verdict (true or false). |
-| `whereappRegistration` | `string` | No | — | Filter by associated AppRegistration ObjectId. |
-| `populates[]` | `string[]` | No | — | Optional related objects to expand (client, appRegistration). |
+| `page` | `number` | No | `1` | 取得するページ番号。 Example: `1`. |
+| `perPage` | `number` | No | `25` | 1 ページあたりのレコード数。 Example: `10`. |
+| `sort` | `string` | No | `-createdAt` | 並べ替え順（例: `-createdAt`、`aggregatedScore`）。 |
+| `where_isLive` | `boolean` | No | — | 総合判定で絞り込みます（`true` または `false`）。 |
+| `where_appRegistration` | `string` | No | — | 関連する `AppRegistration` の ObjectId で絞り込みます。 |
+| `populates[]` | `string[]` | No | — | 展開する関連オブジェクト（任意。`client`、`appRegistration`）。 Values: `client`, `appRegistration`. |
 
 ### Example Query
 
@@ -40,6 +43,8 @@ Returns a paginated list of Document Liveness validation records owned by your a
 ### Sample Responses
 
 #### 200 OK
+
+ページ分割された書類ライブネス検証レコードの一覧。
 
 ```json
 {
@@ -73,6 +78,8 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 #### 401 / 403
 
+認証がないか、読み取り権限が不足しています。
+
 ```json
 {
   "code": "Forbidden",
@@ -82,10 +89,11 @@ Returns a paginated list of Document Liveness validation records owned by your a
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/document-liveness
 ```
 
-- Query params: `page`, `perPage`, `sort`, `whereisLive`, `whereappRegistration`, `populates[]`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- クエリパラメータ: `page`、`perPage`、`sort`、`where_isLive`、`where_appRegistration`、`populates[]`

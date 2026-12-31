@@ -1,4 +1,4 @@
-# Check List
+# 检查清单
 
 > 在 Smart-Agent 中保存人员、车辆和企业查询组合，试跑一项，或发送到 SmartBatch
 > Canonical docs: https://docs.verifik.co/verifik-zh/check-list/

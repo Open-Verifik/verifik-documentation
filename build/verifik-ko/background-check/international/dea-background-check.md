@@ -100,4 +100,4 @@ documentType과 documentNumber, 또는 fullName을 사용해 미국 마약단속
 GET https://api.verifik.co/v2/dea
 ```
 
-- Query params: `documentType`, `documentNumber`, `fullName`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `fullName`

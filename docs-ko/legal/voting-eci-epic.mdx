@@ -1,6 +1,7 @@
 ---
 id: voting-eci-epic
 title: 인도 EPIC (Voter ID) — 투표소 및 투표 위치 | Verifik
+sidebar_label: "🇮🇳 인도 — EPIC 투표소 위치"
 description: 인도 EPIC(Voter ID)에 대한 의회구, 섹션, 투표소 세부 정보를 ECI 기반 출처와 Verifik API로 조회합니다.
 slug: /legal/voting-eci-epic
 hide_table_of_contents: true
@@ -169,7 +170,7 @@ API는 주어진 EPIC에 대한 선거 **위치 및 배정** 데이터를 반환
 
 ## API 레퍼런스
 
-### Notes
+### 참고 사항
 
 - `documentNumber`는 **정확히 10자**여야 합니다. 잘못된 길이/형식은 `409`를 반환할 수 있습니다.
 - 필드 존재 여부는 주와 ECI 데이터 가용성에 따라 달라질 수 있으며, 선택 문자열에 `null`이 나타날 수 있습니다.
@@ -216,6 +217,6 @@ Verifik는 하나의 보안 모델 뒤에서 글로벌 신원·차량·등록부
 GET https://api.verifik.co/v2/in/epic/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`
 
 </details>

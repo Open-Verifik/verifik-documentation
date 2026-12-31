@@ -118,4 +118,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/policia/rnmc
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `date`

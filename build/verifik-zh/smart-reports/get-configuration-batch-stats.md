@@ -118,4 +118,4 @@
 GET https://api.verifik.co/v2/smart-batches/stats/{configId}
 ```
 
-- Path params: `configId`
+- 路径参数：`configId`

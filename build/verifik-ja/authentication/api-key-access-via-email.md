@@ -1,29 +1,43 @@
-# API Key Access via Email
+# メールで API キーを取得
 
-> Request and confirm an email OTP to obtain your JWT access token
-
+> メール OTP をリクエストして確認し、JWT アクセストークンを取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/authentication/api-key-access-via-email/
-### Endpoint
+
+Verifik の JWT アクセストークンを、2 つのステップでプログラムから取得できます。登録済みアカウントのメールアドレス宛にワンタイムパスワード（OTP）をリクエストし、その OTP を確認して `accessToken` を受け取ります。
+
+> **TIP: より早い方法: ダッシュボードから取得**
+すでに Smart-Agent にサインインしていますか？[**Settings → API Keys**](https://ai.verifik.co/settings/api-key) で API トークンを直接作成またはコピーできます。
+
+## ステップ 1: メール OTP をリクエストする
+
+### エンドポイント
 
 ```
-https://api.verifik.co/v2/projects/email-login
+POST https://api.verifik.co/v2/projects/email-login
 ```
 
-Request an OTP to be sent to a registered client email.
+登録済みクライアントのメールアドレス宛に OTP の送信をリクエストします。
 
-### Headers
+### ヘッダー
 
-| Name | Value |
+| 名前 | 値 |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### パラメータ
 
-| Name | Type | Required | Description |
+| 名前 | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Client email to receive the OTP. |
+| `email` | string | はい | OTP を受け取るクライアントのメールアドレス。 |
 
-### Request
+### リクエスト
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login?email=user@example.com" \
+  -H "Accept: application/json"
+```
 
 #### Node.js
 
@@ -76,7 +90,7 @@ func main() {
 }
 ```
 
-### Response
+### レスポンス
 
 #### 200
 
@@ -103,28 +117,39 @@ func main() {
 
 ---
 
-### Endpoint
+## ステップ 2: OTP を確認して JWT を受け取る
+
+### エンドポイント
 
 ```
-https://api.verifik.co/v2/projects/email-login/confirm
+POST https://api.verifik.co/v2/projects/email-login/confirm
 ```
 
-Confirm the OTP and obtain a JWT access token.
+OTP を確認し、JWT アクセストークンを取得します。
 
-### Headers
+### ヘッダー
 
-| Name | Value |
+| 名前 | 値 |
 | --- | --- |
 | Accept | `application/json` |
 
-### Params
+### パラメータ
 
-| Name | Type | Required | Description |
+| 名前 | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
-| `email` | string | Yes | Email used in the OTP request. |
-| `otp` | string | Yes | OTP received by email. |
+| `email` | string | はい | OTP のリクエストに使用したメールアドレス。 |
+| `otp` | string | はい | メールで受け取った OTP。 |
 
-### Request
+### リクエスト
+
+#### cURL
+
+```bash
+curl -X POST "https://api.verifik.co/v2/projects/email-login/confirm" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com","otp":"123456"}'
+```
 
 #### Node.js
 
@@ -175,7 +200,7 @@ func main() {
 }
 ```
 
-### Response
+### レスポンス
 
 #### 200
 

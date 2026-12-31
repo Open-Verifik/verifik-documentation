@@ -1,13 +1,13 @@
-# Colombia — ADRES (BDUA affiliation)
+# Colombie — ADRES (affiliation BDUA)
 
-> Query Colombian ADRES / BDUA health affiliation status via GET /v2/co/adres.
+> Consultez le statut d'affiliation santé ADRES / BDUA en Colombie via GET /v2/co/adres.
 > Canonical docs: https://docs.verifik.co/verifik-fr/legal/colombia-adres/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/adres`
 
-This endpoint is GET-only (query parameters).
+Cet endpoint accepte uniquement GET (paramètres de requête).
 
 ### Headers
 
@@ -20,8 +20,8 @@ This endpoint is GET-only (query parameters).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | One of CC, CE, PA, PE, PEP, PPT. |
-| `documentNumber` | `string` | Yes | — | Document number without spaces or punctuation. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | L'une des valeurs CC, CE, PA, PE, PEP, PPT. |
+| `documentNumber` | `string` | Yes | — | Numéro du document sans espaces ni ponctuation. Example: `123456789`. |
 
 ### Example Query
 
@@ -86,22 +86,22 @@ This endpoint is GET-only (query parameters).
 }
 ```
 
-Verifik queries **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** affiliation status using **`documentType`** and **`documentNumber`**.
+Verifik consulte le statut d'affiliation **ADRES** (*Administradora de los Recursos del Sistema General de Seguridad Social en Salud*) / **BDUA** à partir de **`documentType`** et **`documentNumber`**.
 
-Use this endpoint when you need **EPS affiliation**, **regime**, and **status** from ADRES/BDUA. It is **not** the same as [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations), which returns a broader RUAF/SISPRO social-security bundle (EPS, ARL, pension, cajas, cesantías) and requires a document issue **`date`**.
+Utilisez cet endpoint lorsque vous avez besoin de l'**affiliation EPS**, du **régime** et du **statut** issus d'ADRES/BDUA. Il est **différent** de [`GET /v2/co/afiliaciones`](/verifik-fr/legal/verify-colombian-affiliations), qui renvoie un ensemble RUAF/SISPRO plus large de données de sécurité sociale (EPS, ARL, pension, cajas, cesantías) et exige la **`date`** de délivrance du document.
 
-## What this API returns
+## Ce que renvoie cette API
 
-- **Identity** fields when present (`firstName`, `lastName`, `fullName`, `arrayName`, document type/number)
-- **Location** (`department`, `municipality`) when returned by the source
-- **`affiliations`** — array of affiliation rows with `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
-- A **signed** Verifik response
+- Champs d'**identité**, lorsqu'ils sont présents (`firstName`, `lastName`, `fullName`, `arrayName`, type et numéro du document)
+- **Localisation** (`department`, `municipality`) lorsqu'elle est renvoyée par la source
+- **`affiliations`** — tableau de lignes d'affiliation avec `status`, `entity` (EPS), `regime`, `effectiveDate`, `endDate`, `affiliationType`
+- Une réponse Verifik **signée**
 
-## Notes
+## Remarques
 
-- **`affiliations`** may be empty or contain inactive historical rows depending on the source.
-- Treat responses as **sensitive personal / health data**; comply with Colombian privacy rules.
-- For the multi-block RUAF/SISPRO product (EPS + ARL + pension + …), use [`GET /v2/co/afiliaciones`](/legal/verify-colombian-affiliations) instead.
+- **`affiliations`** peut être vide ou contenir des lignes historiques inactives, selon la source.
+- Traitez les réponses comme des **données personnelles / de santé sensibles** ; respectez les règles colombiennes en matière de vie privée.
+- Pour le produit RUAF/SISPRO à plusieurs blocs (EPS + ARL + pension + …), utilisez plutôt [`GET /v2/co/afiliaciones`](/verifik-fr/legal/verify-colombian-affiliations).
 
 Référence Markdown en texte brut
 
@@ -111,4 +111,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/adres
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

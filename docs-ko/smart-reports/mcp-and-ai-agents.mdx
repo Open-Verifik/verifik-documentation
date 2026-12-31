@@ -56,7 +56,7 @@ MCP 검색(discovery)과 테넌트 과금 실행은 엄격히 분리되어 있�
 Authorization: Bearer <VERIFIK_JWT>
 ```
 
-`Authorization` 헤더가 누락되었거나 형식이 잘못되었거나 공유 프록시 서비스 토큰과 일치할 경우, MCP 서버는 **HTTP `401`** 및 JSON-RPC 오류 코드 **`-32001`**로 `tools/call`을 거부합니다.
+`Authorization` 헤더가 누락되었거나 형식이 잘못되었거나 공유 프록시 서비스 토큰과 일치할 경우, MCP 서버는 **HTTP `401`** 및 JSON-RPC 오류 코드 <strong>`-32001`</strong>로 `tools/call`을 거부합니다.
 
 ```json
 {
@@ -433,9 +433,9 @@ Workflow rules:
 
 ### Smart-Agent에서 여는 위치
 
-1. **배치 대시보드**(`BatchDashboardComponent`): 대시보드 헤더에서 **`API & AI Agent`**를 클릭하면 활성 구성의 `Config ID`, `Template ID`, `Preset Key`(복제된 경우), 필수 입력 예제 및 연결된 웹훅 URL이 미리 채워진 확장된 **Developer & AI Agent Kit** 패널을 전환할 수 있습니다.
-2. **리포트 뷰어 모달**(`ReportViewerComponent`): 뷰어 도구 모음에서 **`API & AI Agent`**를 클릭하면 활성 `Report ID`(및 선택된 행 인덱스)를 대상으로 실시간 `/download`, `/html`, `/send-email` 호출이 포함된 **`Developer & AI Agent Kit`** 대화 상자가 열립니다.
-3. **템플릿 미리보기 모달**(`SmartBatchComponent`): 미리보기 모달 헤더에서 **`API / MCP`**를 클릭하여(돌아가려면 **`Back to Preview`** 클릭) 해당 템플릿 또는 시스템 프리셋용으로 미리 채워진 컴팩트 키트를 확인할 수 있습니다.
+1. **배치 대시보드**(`BatchDashboardComponent`): 대시보드 헤더에서 <strong>`API & AI Agent`</strong>를 클릭하면 활성 구성의 `Config ID`, `Template ID`, `Preset Key`(복제된 경우), 필수 입력 예제 및 연결된 웹훅 URL이 미리 채워진 확장된 **Developer & AI Agent Kit** 패널을 전환할 수 있습니다.
+2. **리포트 뷰어 모달**(`ReportViewerComponent`): 뷰어 도구 모음에서 <strong>`API & AI Agent`</strong>를 클릭하면 활성 `Report ID`(및 선택된 행 인덱스)를 대상으로 실시간 `/download`, `/html`, `/send-email` 호출이 포함된 **`Developer & AI Agent Kit`** 대화 상자가 열립니다.
+3. **템플릿 미리보기 모달**(`SmartBatchComponent`): 미리보기 모달 헤더에서 <strong>`API / MCP`</strong>를 클릭하여(돌아가려면 **`Back to Preview`** 클릭) 해당 템플릿 또는 시스템 프리셋용으로 미리 채워진 컴팩트 키트를 확인할 수 있습니다.
 
 ### 키트 컨트롤, 칩 및 탭
 

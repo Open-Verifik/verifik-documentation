@@ -79,4 +79,4 @@ firstName、lastName、dateOfBirth、passportNumber、passportCountry をクエ�
 GET https://api.verifik.co/v2/passport/us/entries
 ```
 
-- Query params: `firstName`, `lastName`, `dateOfBirth`, `passportNumber`, `passportCountry`
+- クエリパラメータ: `firstName`、`lastName`、`dateOfBirth`、`passportNumber`、`passportCountry`

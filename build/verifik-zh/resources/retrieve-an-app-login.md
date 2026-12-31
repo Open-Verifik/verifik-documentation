@@ -1,13 +1,13 @@
-# Retrieve an App Login
+# 获取应用登录
 
-> Retrieve a single app login record by its ID with optional populated fields
+> 按 ID 获取单条应用登录记录，可选填充字段
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-an-app-login/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-logins/{id}`
 
-Retrieve a single app login record by its ID with optional populated fields
+按 ID 获取单条应用登录记录，可选填充字段
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a single app login record by its ID with optional populated fields
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique ID of the app login record you want to retrieve |
+| `id` | `string` | Yes | — | 要获取的应用登录记录的唯一 ID |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `array` | No | — | An array specifying which validation fields to populate (e.g., biometricValidation) |
+| `populates[]` | `array` | No | — | 指定要填充哪些验证字段的数组（例如 biometricValidation） |
 
 ### Example Path Parameters
 
@@ -80,11 +80,11 @@ Retrieve a single app login record by its ID with optional populated fields
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/app-logins/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`
+- 路径参数：`id`
+- 查询参数：`populates[]`

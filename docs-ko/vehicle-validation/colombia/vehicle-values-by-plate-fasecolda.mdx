@@ -273,7 +273,7 @@ Verifik의 Fasecolda 번호판 차량 가치 조회 API는 번호판만으로 �
 1. **1차 조회 (번호판-코드 직접 인덱스)**: 번호판에 연결된 Fasecolda 코드를 직접 조회합니다.
 2. **2차 조회 (교차 소스 제원 매칭)**: 직접 코드가 없는 경우 공식 차량 등록 제원(`brand`, `line`, `cylinderCapacity`, `year`, `vehicleClass`)을 검증하여 Fasecolda 카탈로그와 매칭(`matchSource: "runt_fallback"`)하고 `matchConfidence`, `matchNote`, `matchDetails`, `runtVehicle`을 함께 반환합니다.
 
-### Notes
+### 참고 사항
 
 - **이중 소스 커버리지**: 번호판 직접 인덱스와 공식 차량 제원 교차 매칭(`matchSource: "runt_fallback"`)을 결합합니다.
 - **신뢰도 공식(`matchConfidence` 및 `matchDetails`)**: `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` (최소 `0.60`), 감점 요인은 `matchDetails.penalties`에 기록됩니다.
@@ -288,6 +288,6 @@ Verifik의 Fasecolda 번호판 차량 가치 조회 API는 번호판만으로 �
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`
 
 </details>

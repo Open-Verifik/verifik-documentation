@@ -1,182 +1,184 @@
-# The Support Ticket Object
+# 支持工单对象
+
+> 支持工单对象表示客户支持工单及其会话
 
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/the-support-ticket-object/
-### Overview
+### 概述
 
-The Support Ticket object represents customer support tickets and their threads for customer support and issue tracking. This object contains all the information needed to manage and track support requests.
+支持工单对象表示用于客户支持和问题跟踪的工单及其会话，包含管理和跟踪支持请求所需的全部信息。
 
-### Attributes
+### 属性
 
 #### `title`
 
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-The title or subject of the support ticket.
+支持工单的标题或主题。
 
 #### `description`
 
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-Detailed description of the issue or request.
+问题或请求的详细描述。
 
 #### `status`
 
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-Current status of the support ticket. Can be:
+支持工单的当前状态，可为：
 
-* `open` - Ticket is open and awaiting response
-* `pending` - Ticket is pending action
-* `in_progress` - Ticket is being worked on
-* `resolved` - Ticket has been resolved
-* `closed` - Ticket is closed
+* `open` - 工单已打开，等待响应
+* `pending` - 工单等待处理
+* `in_progress` - 工单处理中
+* `resolved` - 工单已解决
+* `closed` - 工单已关闭
 
 #### `priority`
 
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-Priority level of the ticket. Can be:
+工单优先级，可为：
 
-* `low` - Low priority
-* `medium` - Medium priority
-* `high` - High priority
-* `urgent` - Urgent priority
+* `low` - 低优先级
+* `medium` - 中优先级
+* `high` - 高优先级
+* `urgent` - 紧急优先级
 
 #### `category`
 
-**Type:** String
-**Required:** Yes
+**类型：** String
+**必填：** 是
 
-Category of the support ticket. Can be:
+支持工单类别，可为：
 
-* `technical` - Technical issues
-* `billing` - Billing and payment issues
-* `account` - Account-related issues
-* `feature_request` - Feature requests
-* `general` - General inquiries
+* `technical` - 技术问题
+* `billing` - 账单和付款问题
+* `account` - 账户相关问题
+* `feature_request` - 功能请求
+* `general` - 一般咨询
 
 #### `client`
 
-**Type:** string (reference id)
-**Required:** Yes
+**类型：** string（引用 ID）
+**必填：** 是
 
-Reference to the client who created the ticket.
+创建工单的客户的引用。
 
 #### `assignedTo`
 
-**Type:** string (reference id)
-**Required:** No
+**类型：** string（引用 ID）
+**必填：** 否
 
-Reference to the support agent assigned to handle the ticket.
+负责处理工单的支持人员的引用。
 
 #### `threads`
 
-**Type:** Array
-**Required:** No
+**类型：** Array
+**必填：** 否
 
-Array of message threads in the ticket:
+工单中消息会话的数组：
 
-* `author` - Author of the message
-* `message` - Message content
-* `timestamp` - When the message was sent
-* `type` - Type of message (user, agent, system)
+* `author` - 消息作者
+* `message` - 消息内容
+* `timestamp` - 消息发送时间
+* `type` - 消息类型（user、agent、system）
 
 #### `attachments`
 
-**Type:** Array
-**Required:** No
+**类型：** Array
+**必填：** 否
 
-Array of file attachments:
+文件附件数组：
 
-* `filename` - Name of the file
-* `url` - URL to access the file
-* `size` - File size in bytes
-* `type` - File type/MIME type
+* `filename` - 文件名
+* `url` - 访问文件的 URL
+* `size` - 文件大小（字节）
+* `type` - 文件类型/MIME 类型
 
 #### `tags`
 
-**Type:** Array
-**Required:** No
+**类型：** Array
+**必填：** 否
 
-Array of tags for categorizing and filtering tickets.
+用于对工单分类和筛选的标签数组。
 
 #### `resolution`
 
-**Type:** String
-**Required:** No
+**类型：** String
+**必填：** 否
 
-Resolution details when the ticket is resolved.
+工单解决后的解决详情。
 
 #### `createdAt`
 
-**Type:** Date
-**Required:** Yes
+**类型：** Date
+**必填：** 是
 
-Timestamp when the support ticket was created.
+支持工单创建时间。
 
 #### `updatedAt`
 
-**Type:** Date
-**Required:** Yes
+**类型：** Date
+**必填：** 是
 
-Timestamp when the support ticket was last updated.
+支持工单最后更新时间。
 
 #### `resolvedAt`
 
-**Type:** Date
-**Required:** No
+**类型：** Date
+**必填：** 否
 
-Timestamp when the ticket was resolved.
+工单解决时间。
 
 #### `slaAnchorAt`
 
-**Type:** Date
-**Required:** No
+**类型：** Date
+**必填：** 否
 
-The timestamp when the Service Level Agreement (ANS / SLA) clock starts. For client-initiated tickets, this defaults to `createdAt`. For staff-initiated tickets (outbound messages from Verifik or Pam AI), this remains `null` until the client sends their first reply.
+服务级别协议（ANS / SLA）开始计时的时间。客户发起的工单默认为 `createdAt`。员工发起的工单（Verifik 或 Pam AI 主动发送的消息）在客户首次回复前保持为 `null`。
 
 #### `firstResponseDueAt`
 
-**Type:** Date
-**Required:** No
+**类型：** Date
+**必填：** 否
 
-The target deadline for the first staff response. Computed according to ticket priority and business hours schedule (or continuous on-call clock for Critical tickets).
+员工首次响应的目标截止时间。根据工单优先级和工作时间计算（紧急工单为连续值班计时）。
 
 #### `resolutionDueAt`
 
-**Type:** Date
-**Required:** No
+**类型：** Date
+**必填：** 否
 
-The target deadline for ticket resolution.
+工单解决的目标截止时间。
 
 #### `firstRespondedAt`
 
-**Type:** Date
-**Required:** No
+**类型：** Date
+**必填：** 否
 
-The timestamp when the first qualifying staff response was sent to the client.
+员工首次有效响应发送给客户的时间。
 
 #### `slaBreached`
 
-**Type:** Boolean
-**Required:** No
-**Default:** `false`
+**类型：** Boolean
+**必填：** 否
+**默认值：** `false`
 
-Indicates whether either the first response deadline or the resolution deadline was missed.
+表示是否错过首次响应截止时间或解决截止时间。
 
 #### `slaContinuous`
 
-**Type:** Boolean
-**Required:** No
-**Default:** `false`
+**类型：** Boolean
+**必填：** 否
+**默认值：** `false`
 
-Indicates whether the SLA clock runs 24/7 continuously (e.g. for Critical priority or Enterprise Premium Support contracts) rather than pausing outside business hours.
+表示 SLA 是否 24/7 连续计时（如紧急优先级或 Enterprise Premium Support 合同），而不是在非工作时间暂停。
 
-### Example Object
+### 对象示例
 
 ```json
 {

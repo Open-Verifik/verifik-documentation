@@ -85,7 +85,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 Un CURP compte 18 caractères. Verifik contrôle la structure et le chiffre de contrôle RENAPO avant d'interroger le registre.
 
-| Positions | Signification |
+| Postes | Signification |
 | --- | --- |
 | 1–4 | Lettres tirées du nom |
 | 5–10 | Date de naissance au format `YYMMDD` |
@@ -107,7 +107,7 @@ Un CURP qui échoue sur la longueur, la structure, la date, le sexe, l'état, l'
 }
 ```
 
-### Notes
+### Remarques
 
 -   `documentNumber` doit respecter le [format CURP](#curp-format). Une valeur dont la structure ou le chiffre de contrôle est incorrect renvoie 409 `InvalidCurp` sans interroger le registre.
 
@@ -150,4 +150,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/mx/curp
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

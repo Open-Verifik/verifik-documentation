@@ -78,4 +78,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/simit/comparendo
 ```
 
-- Query params: `documentType`, `documentNumber`, `numeroComparendo`, `idOrganismoTransito`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `numeroComparendo`, `idOrganismoTransito`

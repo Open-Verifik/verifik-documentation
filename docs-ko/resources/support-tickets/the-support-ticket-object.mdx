@@ -1,186 +1,187 @@
 ---
 id: the-support-ticket-object
-title: The Support Ticket Object
-description: The Support Ticket object represents customer support tickets and their threads
+title: "지원 티켓 객체"
+sidebar_label: "지원 티켓 객체"
+description: "지원 티켓 객체는 고객 지원 티켓과 그 스레드를 나타냅니다"
 slug: /resources/the-support-ticket-object
 ---
 
-### Overview
+### 개요
 
-The Support Ticket object represents customer support tickets and their threads for customer support and issue tracking. This object contains all the information needed to manage and track support requests.
+지원 티켓 객체는 고객 지원과 문제 추적을 위한 티켓과 스레드를 나타냅니다. 지원 요청을 관리하고 추적하는 데 필요한 모든 정보를 담고 있습니다.
 
-### Attributes
+### 속성
 
 #### `title`
 
-**Type:** String  
-**Required:** Yes
+**유형:** String  
+**필수:** 예
 
-The title or subject of the support ticket.
+지원 티켓의 제목 또는 주제.
 
 #### `description`
 
-**Type:** String  
-**Required:** Yes
+**유형:** String  
+**필수:** 예
 
-Detailed description of the issue or request.
+문제 또는 요청에 대한 자세한 설명.
 
 #### `status`
 
-**Type:** String  
-**Required:** Yes
+**유형:** String  
+**필수:** 예
 
-Current status of the support ticket. Can be:
+지원 티켓의 현재 상태. 가능한 값:
 
-* `open` - Ticket is open and awaiting response
-* `pending` - Ticket is pending action
-* `in_progress` - Ticket is being worked on
-* `resolved` - Ticket has been resolved
-* `closed` - Ticket is closed
+* `open` - 티켓이 열려 있고 응답 대기 중
+* `pending` - 조치 대기 중
+* `in_progress` - 처리 중
+* `resolved` - 티켓이 해결됨
+* `closed` - 종료됨
 
 #### `priority`
 
-**Type:** String  
-**Required:** Yes
+**유형:** String  
+**필수:** 예
 
-Priority level of the ticket. Can be:
+티켓 우선순위. 가능한 값:
 
-* `low` - Low priority
-* `medium` - Medium priority
-* `high` - High priority
-* `urgent` - Urgent priority
+* `low` - 낮은 우선순위
+* `medium` - 중간 우선순위
+* `high` - 높은 우선순위
+* `urgent` - 긴급 우선순위
 
 #### `category`
 
-**Type:** String  
-**Required:** Yes
+**유형:** String  
+**필수:** 예
 
-Category of the support ticket. Can be:
+지원 티켓 카테고리. 가능한 값:
 
-* `technical` - Technical issues
-* `billing` - Billing and payment issues
-* `account` - Account-related issues
-* `feature_request` - Feature requests
-* `general` - General inquiries
+* `technical` - 기술 문제
+* `billing` - 청구 및 결제 문제
+* `account` - 계정 관련 문제
+* `feature_request` - 기능 요청
+* `general` - 일반 문의
 
 #### `client`
 
-**Type:** string (reference id)  
-**Required:** Yes
+**유형:** string (참조 ID)  
+**필수:** 예
 
-Reference to the client who created the ticket.
+티켓을 생성한 클라이언트에 대한 참조.
 
 #### `assignedTo`
 
-**Type:** string (reference id)  
-**Required:** No
+**유형:** string (참조 ID)  
+**필수:** 아니요
 
-Reference to the support agent assigned to handle the ticket.
+티켓을 담당하는 지원 담당자에 대한 참조.
 
 #### `threads`
 
-**Type:** Array  
-**Required:** No
+**유형:** Array  
+**필수:** 아니요
 
-Array of message threads in the ticket:
+티켓의 메시지 스레드 배열:
 
-* `author` - Author of the message
-* `message` - Message content
-* `timestamp` - When the message was sent
-* `type` - Type of message (user, agent, system)
+* `author` - 메시지 작성자
+* `message` - 메시지 내용
+* `timestamp` - 메시지가 전송된 시각
+* `type` - 메시지 유형 (user, agent, system)
 
 #### `attachments`
 
-**Type:** Array  
-**Required:** No
+**유형:** Array  
+**필수:** 아니요
 
-Array of file attachments:
+첨부 파일 배열:
 
-* `filename` - Name of the file
-* `url` - URL to access the file
-* `size` - File size in bytes
-* `type` - File type/MIME type
+* `filename` - 파일 이름
+* `url` - 파일 접근 URL
+* `size` - 파일 크기(바이트)
+* `type` - 파일 유형/MIME 유형
 
 #### `tags`
 
-**Type:** Array  
-**Required:** No
+**유형:** Array  
+**필수:** 아니요
 
-Array of tags for categorizing and filtering tickets.
+티켓 분류 및 필터링용 태그 배열.
 
 #### `resolution`
 
-**Type:** String  
-**Required:** No
+**유형:** String  
+**필수:** 아니요
 
-Resolution details when the ticket is resolved.
+티켓이 해결되었을 때의 해결 상세 정보.
 
 #### `createdAt`
 
-**Type:** Date  
-**Required:** Yes
+**유형:** Date  
+**필수:** 예
 
-Timestamp when the support ticket was created.
+지원 티켓이 생성된 시각.
 
 #### `updatedAt`
 
-**Type:** Date  
-**Required:** Yes
+**유형:** Date  
+**필수:** 예
 
-Timestamp when the support ticket was last updated.
+지원 티켓이 마지막으로 업데이트된 시각.
 
 #### `resolvedAt`
 
-**Type:** Date  
-**Required:** No
+**유형:** Date  
+**필수:** 아니요
 
-Timestamp when the ticket was resolved.
+티켓이 해결된 시각.
 
 #### `slaAnchorAt`
 
-**Type:** Date  
-**Required:** No
+**유형:** Date  
+**필수:** 아니요
 
-The timestamp when the Service Level Agreement (ANS / SLA) clock starts. For client-initiated tickets, this defaults to `createdAt`. For staff-initiated tickets (outbound messages from Verifik or Pam AI), this remains `null` until the client sends their first reply.
+서비스 수준 계약(ANS / SLA) 시계가 시작되는 시각. 고객이 개설한 티켓은 기본값이 `createdAt`입니다. 직원이 개설한 티켓(Verifik 또는 Pam AI의 발신 메시지)은 고객이 처음 답변할 때까지 `null`로 유지됩니다.
 
 #### `firstResponseDueAt`
 
-**Type:** Date  
-**Required:** No
+**유형:** Date  
+**필수:** 아니요
 
-The target deadline for the first staff response. Computed according to ticket priority and business hours schedule (or continuous on-call clock for Critical tickets).
+직원의 최초 응답 목표 기한. 티켓 우선순위와 업무 시간(긴급 티켓은 연속 온콜 시계)에 따라 계산됩니다.
 
 #### `resolutionDueAt`
 
-**Type:** Date  
-**Required:** No
+**유형:** Date  
+**필수:** 아니요
 
-The target deadline for ticket resolution.
+티켓 해결 목표 기한.
 
 #### `firstRespondedAt`
 
-**Type:** Date  
-**Required:** No
+**유형:** Date  
+**필수:** 아니요
 
-The timestamp when the first qualifying staff response was sent to the client.
+요건을 충족한 직원의 최초 응답이 고객에게 전송된 시각.
 
 #### `slaBreached`
 
-**Type:** Boolean  
-**Required:** No  
-**Default:** `false`
+**유형:** Boolean  
+**필수:** 아니요  
+**기본값:** `false`
 
-Indicates whether either the first response deadline or the resolution deadline was missed.
+최초 응답 기한 또는 해결 기한을 넘겼는지 나타냅니다.
 
 #### `slaContinuous`
 
-**Type:** Boolean  
-**Required:** No  
-**Default:** `false`
+**유형:** Boolean  
+**필수:** 아니요  
+**기본값:** `false`
 
-Indicates whether the SLA clock runs 24/7 continuously (e.g. for Critical priority or Enterprise Premium Support contracts) rather than pausing outside business hours.
+SLA 시계가 업무 시간 외에 멈추지 않고 24/7 연속으로 작동하는지 나타냅니다(예: 긴급 우선순위 또는 Enterprise Premium Support 계약).
 
-### Example Object
+### 객체 예시
 
 ```json
 {

@@ -1,8 +1,8 @@
 ---
 id: dss-most-wanted
-title: Diplomatic Security Service (DSS) Most Wanted
-description: Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
-slug: /background-check/international/dss-most-wanted
+title: "Diplomatic Security Service（DSS）头号通缉犯"
+sidebar_label: "🌐 DSS 通缉名单 (Rewards for Justice)"
+description: "筛查因伪造护照、签证欺诈、反间谍和恐怖主义而被通缉，且在 Rewards for Justice 计划下有有效悬赏的逃犯和嫌疑人。"
 hide_table_of_contents: true
 keywords:
   - v2/dss-most-wanted
@@ -10,36 +10,37 @@ keywords:
   - dss most wanted
   - rewards for justice
   - diplomatic security service
+slug: /background-check/international/dss-most-wanted
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Diplomatic Security Service (DSS) Most Wanted
+# Diplomatic Security Service（DSS）头号通缉犯
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/dss-most-wanted"
-	title="Diplomatic Security Service (DSS) Most Wanted"
-	summary="Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program."
+	title="Diplomatic Security Service（DSS）头号通缉犯"
+	summary="筛查因伪造护照、签证欺诈、反间谍和恐怖主义而被通缉，且在 Rewards for Justice 计划下有有效悬赏的逃犯和嫌疑人。"
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "请求格式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "响应格式"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "客户端 JWT 身份认证令牌"
 		}
 	]}
 	queryParams={[
@@ -47,20 +48,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full name or known alias of the individual to search. Required if document parameters are not provided.",
+			"description": "要搜索个人的全名或已知别名。未提供证件参数时必填。",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Document number. Required if fullName is not provided."
+			"description": "证件号码。未提供 fullName 时必填。"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., PAS, CC, DNI). Default: CC.",
+			"description": "证件类型（如 PAS、CC、DNI）。默认：CC。",
 			"default": "CC"
 		}
 	]}
@@ -120,38 +121,38 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Diplomatic Security Service (DSS)** is the law enforcement and security arm of the **U.S. Department of State**. DSS investigates transnational crimes that threaten diplomatic security, including international passport and visa fraud, human smuggling, counterintelligence, and international terrorism.
+<strong>Diplomatic Security Service（DSS）</strong>是 **U.S. Department of State** 的执法和安全部门，负责调查威胁外交安全的跨国犯罪，包括国际护照和签证欺诈、偷运人口、反间谍和国际恐怖主义。
 
-Through the **Rewards for Justice (RFJ)** program, the State Department offers substantial monetary rewards for information leading to the arrest or conviction of high-profile international fugitives.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Identity Verification & Travel Screening:** Flag individuals suspected of passport tampering, visa falsification, or stolen credentials.
-- **High-Risk Background Checks:** Identify subjects with active federal bounties under the Rewards for Justice program.
-- **Immigration & Onboarding Due Diligence:** Screen foreign nationals and contractor candidates against international diplomatic security registries.
+Department of State 通过 **Rewards for Justice（RFJ）** 计划，为能够促成逮捕或定罪重要国际逃犯的信息提供高额奖金。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **身份核验与旅行筛查：** 标记涉嫌篡改护照、伪造签证或使用被盗证件的个人。
+- **高风险背景调查：** 识别在 Rewards for Justice 计划下有有效联邦悬赏的对象。
+- **移民与准入尽职调查：** 将外国公民和承包商候选人与国际外交安全登记进行比对。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| 奇数证件号 `10000001` | `/v2/dss-most-wanted` | 找到记录（`foundInDSS: true`）。 |
+| 偶数证件号 `10000002` | `/v2/dss-most-wanted` | 无匹配记录（`foundInDSS: false`）。 |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/dss-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`
 
 </details>

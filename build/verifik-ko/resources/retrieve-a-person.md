@@ -1,13 +1,16 @@
-# Retrieve a Person
+# 인물 조회
 
-> Retrieve a specific person record using its unique identifier
+> 고유 식별자로 특정 인물 레코드를 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-a-person/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/face-recognition/persons/{id}`
 
-Returns one person by MongoDB _id (the {id} path segment).
+MongoDB _id로 등록된 단일 인물 레코드를 조회합니다. 컬렉션, 메모, 상태, 등록 메타데이터가 포함됩니다.
+
+- 무료 읽기 호출(0 크레딧)
+- 테넌트 범위
 
 ### Headers
 
@@ -20,23 +23,25 @@ Returns one person by MongoDB _id (the {id} path segment).
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Person ID in the URL path (/persons/{id}). |
+| `id` | `string` | Yes | — | 인물의 MongoDB `_id`. Example: `person_123456789`. |
 
 ### Example Path Parameters
 
 ```json
 {
-  "id": "id_123456"
+  "id": "person_123456789"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+등록된 인물 객체.
 
 ```json
 {
-  "id": "…",
+  "id": "PR2K9",
   "data": {
     "_id": "person_123456789",
     "name": "John Doe",
@@ -47,49 +52,23 @@ Returns one person by MongoDB _id (the {id} path segment).
       "day": 15
     },
     "nationality": "US",
-    "images": [
-      "<base64>",
-      "<base64>"
-    ],
     "collections": [
       "collection_123456789"
     ],
     "notes": "VIP customer",
     "client": "client_123456789",
     "status": "active",
-    "faceEncodings": [
-      "…",
-      "…"
-    ],
     "createdAt": "2024-01-15T10:30:00.000Z",
     "updatedAt": "2024-01-15T10:30:00.000Z"
   },
   "signature": {
     "message": "Certified by Verifik.co",
-    "dateTime": "…"
+    "dateTime": "December 9, 2026 3:00 PM"
   }
 }
 ```
 
-#### 401/403
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 401/403 (2)
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 404
+#### 404 Not Found
 
 ```json
 {
@@ -98,27 +77,27 @@ Returns one person by MongoDB _id (the {id} path segment).
 }
 ```
 
-#### 409
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "Validation message or missing parameter",
-  "code": "MissingParameter"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Notes
+## 참고
 
-- `{id}` is the person’s `_id` returned from create or list endpoints.
-- Successful payloads follow [The Person Object](/resources/the-person-object); `faceEncodings` and other fields depend on enrollment and API version.
-- **404** indicates no person exists for that ID (or it is outside your client scope).
+- `{id}`는 생성, 조회, 목록 엔드포인트에서 반환된 인물의 `_id`입니다.
+- 모든 필드는 [Person 객체](/verifik-ko/resources/the-person-object)를 참조하세요.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/face-recognition/persons/{id}
 ```
 
-- Path params: `id`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id` (필수).

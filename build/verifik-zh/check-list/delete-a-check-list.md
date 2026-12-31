@@ -79,7 +79,7 @@
 
 删除不会执行查询，也不会消耗积分。使用过相同功能代码的目录历史和 SmartBatch 任务不会被移除。
 
-### Notes
+### 备注
 
 - `200` 响应体是被删除的文档，不是空对象。
 - 无效的 ObjectId 和其他客户的列表都返回 `404`（`check_list_not_found`）。
@@ -94,4 +94,4 @@
 DELETE https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

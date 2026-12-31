@@ -1,8 +1,8 @@
 ---
 id: ocr-engines-scan-prompt-update-a-scan-prompt-template
-title: Update a Scan Prompt Template
-description: Update an existing scan prompt template
-slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
+title: "Scan Prompt 템플릿 업데이트"
+sidebar_label: "Scan Prompt 템플릿 업데이트"
+description: "기존 Scan Prompt 템플릿을 업데이트합니다"
 hide_table_of_contents: true
 keywords:
   - 'v2/ocr/scan-prompt/template/:id'
@@ -21,43 +21,44 @@ keywords:
   - '/scan-prompt/template/:id'
   - 'template/:id'
   - '/template/:id'
+slug: /ocr-engines/scan-prompt/update-a-scan-prompt-template
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Scan Prompt Template
+# Scan Prompt 템플릿 업데이트
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ocr/scan-prompt/template/{id}"
-	title="Update a Scan Prompt Template"
-	summary="Update an existing scan prompt template. Clients can update their own custom templates; system templates are protected."
+	title="Scan Prompt 템플릿 업데이트"
+	summary="기존 Scan Prompt 템플릿을 업데이트합니다. 클라이언트는 자신의 사용자 지정 템플릿을 업데이트할 수 있으며, 시스템 템플릿은 보호됩니다."
 	badges={[
-		{ label: "Client-owned Templates Only", tone: "info" },
-		{ label: "System Templates Protected", tone: "warning" },
+		{ label: "클라이언트 소유 템플릿만 가능", tone: "info" },
+		{ label: "시스템 템플릿 보호", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "template_id_123", description: "The unique ObjectId of the template to update." },
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "업데이트할 템플릿의 고유 ObjectId." },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: false, example: "Updated CC Template", description: "Template name." },
-		{ name: "description", type: "string", required: false, example: "Updated description", description: "Template description." },
-		{ name: "prompt", type: "string", required: false, description: "The prompt text (minimum `50` characters)." },
-		{ name: "documentTypes", type: "string[]", required: false, description: "Array of document types this template applies to." },
-		{ name: "fields", type: "string[]", required: false, description: "Array of fields to extract." },
-		{ name: "format", type: "string", required: false, example: "json", description: "Output format (e.g. `json`)." },
-		{ name: "requiresBackSide", type: "boolean", required: false, description: "Whether the template requires a back side image." },
-		{ name: "active", type: "boolean", required: false, description: "Whether the template is active." },
+		{ name: "name", type: "string", required: false, example: "Updated CC Template", description: "템플릿 이름." },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "템플릿 설명." },
+		{ name: "prompt", type: "string", required: false, description: "프롬프트 텍스트(최소 `50`자)." },
+		{ name: "documentTypes", type: "string[]", required: false, description: "이 템플릿을 적용할 문서 유형 배열." },
+		{ name: "fields", type: "string[]", required: false, description: "추출할 필드 배열." },
+		{ name: "format", type: "string", required: false, example: "json", description: "출력 형식(예: `json`)." },
+		{ name: "requiresBackSide", type: "boolean", required: false, description: "템플릿에 뒷면 이미지가 필요한지 여부." },
+		{ name: "active", type: "boolean", required: false, description: "템플릿의 활성 여부." },
 	]}
 	sampleParams={{ id: "template_id_123" }}
 	sampleBody={{
 		name: "Updated CC Template",
-		description: "Updated description",
+		description: "업데이트된 설명",
 		prompt: "From the provided image, extract the following fields: {{fields}} in {{format}} format.",
 		documentTypes: ["CC"],
 		fields: ["firstName", "lastName", "documentNumber"],
@@ -70,7 +71,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Updated Scan Prompt template.",
+			description: "업데이트된 Scan Prompt 템플릿.",
 			body: {
 				data: {
 					_id: "template_id_123",
@@ -93,36 +94,36 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			status: 403,
 			id: "403",
 			label: "403 Forbidden",
-			description: "Attempted to modify a system template.",
+			description: "시스템 템플릿을 수정하려고 했습니다.",
 			body: { code: "FORBIDDEN", message: "Clients cannot update system templates" },
 		},
 		{
 			status: 404,
 			id: "404",
 			label: "404 Not Found",
-			description: "Template ID not found.",
+			description: "템플릿 ID를 찾을 수 없습니다.",
 			body: { code: "NOT_FOUND", message: "Template not found" },
 		},
 	]}
 />
 
-## Features
+## 기능
 
-- **Template Updates**: Update existing template properties
-- **Access Control**: Clients can only update their own templates
-- **System Template Protection**: Clients cannot update system templates
-- **Flexible Updates**: Update any template property as needed
+- **템플릿 업데이트**: 기존 템플릿 속성 업데이트
+- **접근 제어**: 클라이언트는 자신의 템플릿만 업데이트할 수 있습니다
+- **시스템 템플릿 보호**: 클라이언트는 시스템 템플릿을 업데이트할 수 없습니다
+- **유연한 업데이트**: 필요에 따라 모든 템플릿 속성 업데이트
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body params: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 본문 매개변수: `name`, `description`, `prompt`, `documentTypes`, `fields`, `format`, `requiresBackSide`, `active`.
 
 </details>

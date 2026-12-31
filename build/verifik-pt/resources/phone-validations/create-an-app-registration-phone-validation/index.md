@@ -116,13 +116,13 @@ O token JWT que você deve usar ao criar `App Registration Phone Validations` é
 
 #### Valores de Validation Method
 
-| Value | Description |
+| Valor | Descrição |
 | --- | --- |
 | `verificationCode` | Envia uma senha de uso único (OTP) ao número de telefone para verificação |
 
 #### Valores de Type
 
-| Value | Description |
+| Valor | Descrição |
 | --- | --- |
 | `onboarding` | Verificação de telefone durante o cadastro do usuário (recomendado para app registrations) |
 | `validation` | Validação geral de número de telefone |
@@ -147,4 +147,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/phone-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
+- Parâmetros do corpo: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`

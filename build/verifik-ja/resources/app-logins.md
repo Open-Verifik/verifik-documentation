@@ -1,21 +1,21 @@
-# App Logins
+# アプリログイン
 
-> Manage user login sessions and authentication flows
+> ユーザーのログインセッションと認証フローを管理します
 
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-logins/
-### Overview
+### 概要
 
-App Logins represent user authentication sessions in Verifik. They are automatically created when users authenticate through email, phone, or biometric validation methods configured in your Project Flows.
+アプリログイン（App Logins）は、Verifik におけるユーザー認証セッションを表します。プロジェクトフローで設定したメール、電話、生体認証の検証方法でユーザーが認証すると、自動的に作成されます。
 
-### API Endpoints
+### API エンドポイント
 
--   [Create an App Login](/resources/create-an-app-login)
--   [Retrieve an App Login](/resources/retrieve-an-app-login)
--   [List all App Logins](/resources/list-all-app-logins)
--   [Create an App Login Biometric Validation](/resources/create-an-app-login-biometric-validation)
--   [Validate an App Login Biometric Validation](/resources/validate-an-app-login-biometric-validation)
+-   [アプリログインの作成](/verifik-ja/resources/create-an-app-login)
+-   [アプリログインの取得](/verifik-ja/resources/retrieve-an-app-login)
+-   [すべてのアプリログインの一覧](/verifik-ja/resources/list-all-app-logins)
+-   [アプリログインの生体認証を作成](/verifik-ja/resources/create-an-app-login-biometric-validation)
+-   [アプリログインの生体認証を確認](/verifik-ja/resources/validate-an-app-login-biometric-validation)
 
-### Related Resources
+### 関連リソース
 
--   [The App Login Object](/resources/the-app-login-object)
--   [Email Access Example](/resources/email-access-example)
+-   [App Login オブジェクト](/verifik-ja/resources/the-app-login-object)
+-   [メールアクセスの例](/verifik-ja/resources/email-access-example)

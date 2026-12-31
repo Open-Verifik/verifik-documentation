@@ -73,7 +73,7 @@ Listez les points de terminaison du catalogue Verifik disposant de réponses sim
 
 Dans les générateurs de rapports headless et les pipelines d'agents IA, utilisez ce point de terminaison de découverte du catalogue pour sélectionner des jeux de données fictifs réalistes sans exécuter de requêtes réelles facturables ni manipuler de données personnelles (PII) de production. Transmettez n'importe quel `code` renvoyé à [Récupérer une réponse simulée](/verifik-fr/smart-reports/retrieve-simulated-response) afin d'obtenir des payloads d'exemple pour [Introspecter des données d'exemple](/verifik-fr/smart-reports/introspect-sample-data), [Générer la mise en page d'un modèle](/verifik-fr/smart-reports/generate-template-layout) ou [Prévisualiser le HTML d'un modèle](/verifik-fr/smart-reports/preview-template-html).
 
-### Notes
+### Remarques
 
 - L'interrogation des réponses simulées n'exécute aucune consultation réelle du catalogue et ne consomme pas de crédits.
 - Utilisez le `code` de chaque élément avec [Récupérer une réponse simulée](/verifik-fr/smart-reports/retrieve-simulated-response) pour récupérer les payloads complets `dataSample` et `emptySample`.
@@ -96,4 +96,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses
 ```
 
-- Query params: `country`, `q`
+- Paramètres de requête : `country`, `q`

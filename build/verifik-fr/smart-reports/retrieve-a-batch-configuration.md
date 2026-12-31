@@ -107,7 +107,7 @@ Récupérez une seule `BatchConfiguration` par son ObjectId (`{id}`). La recherc
 
 Si aucune configuration correspondante n'existe ou si l'identifiant appartient à un autre compte client, le point de terminaison renvoie HTTP `200` avec `data: null`. La lecture d'une configuration n'exécute aucune consultation et ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - Si `{id}` n'existe pas ou appartient à un autre compte client, ce point de terminaison renvoie HTTP `200` avec `{ "data": null }`.
 - Vérifiez `data !== null` dans votre intégration avant de lire les propriétés de `data`.
@@ -132,4 +132,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

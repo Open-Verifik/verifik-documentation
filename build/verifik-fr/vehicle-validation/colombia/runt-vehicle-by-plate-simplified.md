@@ -125,7 +125,7 @@ Version simplifiée de l’interrogation RUNT, centrée sur les indicateurs juri
 }
 ```
 
-### Notes
+### Remarques
 
 - Réponse **allégée** : pas l’historique complet assurance/contrôle technique.
 - **ACTIVO** : exemple de statut d’immatriculation active.
@@ -140,4 +140,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-simplified
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Paramètres de requête : `documentType`, `documentNumber`, `plate`

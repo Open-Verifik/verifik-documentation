@@ -42,7 +42,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "クライアントスコープの JWT（authUser.clientId）。"
 		}
@@ -261,6 +261,6 @@ CSV、XLSX、または JSONL ペイロードを新しい `SmartBatch` に取り�
 POST https://api.verifik.co/v2/smart-batches/from-file
 ```
 
-- Body params: `batchConfiguration`, `name`, `content`, `format`, `autoStart`
+- 本文パラメータ: `batchConfiguration`、`name`、`content`、`format`、`autoStart`
 
 </details>

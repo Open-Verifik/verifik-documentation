@@ -108,4 +108,4 @@
 GET https://api.verifik.co/v2/look-ups/phone
 ```
 
-- Query params: `countryCode`, `phone`
+- 쿼리 매개변수: `countryCode`, `phone`

@@ -1,16 +1,16 @@
-# Delete a Collection
+# コレクションを削除する
 
-> Permanently delete a face recognition collection by its unique id. Removes the collection record and detaches it from related projects and persons.
+> 一意の ID を指定して顔認識コレクションを完全に削除します。コレクションのレコードを削除し、関連するプロジェクトや人物との紐付けを解除します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/delete-a-collection/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/face-recognition/collections/{id}`
 
-Permanently delete a face recognition collection owned by your client by its unique _id. Hard-deletes the collection document and cleanly detaches it from related projects and persons.
+クライアントが所有する顔認識コレクションを、一意の _id を指定して完全に削除します。コレクションのドキュメントを物理削除し、関連するプロジェクトや人物との紐付けを解除します。
 
-- Permanent hard delete
-- Detaches projects & persons
+- 完全な物理削除
+- プロジェクトと人物の関連付けを解除
 
 ### Headers
 
@@ -23,7 +23,7 @@ Permanently delete a face recognition collection owned by your client by its uni
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique identifier of the collection to delete (`_id` in responses). Example: `65b9592267cc4f096dbe743d`. |
+| `id` | `string` | Yes | — | 削除するコレクションの一意の識別子（レスポンスの `_id`）。 Example: `65b9592267cc4f096dbe743d`. |
 
 ### Example Path Parameters
 
@@ -37,7 +37,7 @@ Permanently delete a face recognition collection owned by your client by its uni
 
 #### 200 OK
 
-Snapshot of the deleted collection document.
+削除されたコレクションドキュメントのスナップショット。
 
 ```json
 {
@@ -74,19 +74,19 @@ Snapshot of the deleted collection document.
 }
 ```
 
-## Notes
+## 注意事項
 
-- **Irreversible**: Deletion removes the collection record and unlinks it from projects and persons.
-- **No body**: Only the path `id` is required; do not send a JSON body.
-- **Response**: `data` contains a snapshot of the deleted collection object for audit or UI confirmation.
+- **取り消し不可**: 削除するとコレクションのレコードが失われ、プロジェクトや人物との紐付けも解除されます。
+- **本文なし**: 必要なのはパスの `id` のみです。JSON 本文は送信しないでください。
+- **レスポンス**: `data` には、監査や UI での確認に使える、削除されたコレクションオブジェクトのスナップショットが含まれます。
 
-Plaintext Markdown Reference
+プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 DELETE https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。

@@ -1,0 +1,78 @@
+---
+id: delete-a-collection
+title: "Excluir uma coleção"
+description: "Exclua permanentemente uma coleção de reconhecimento facial pelo id único. Remove o registro da coleção e a desvincula dos projetos e pessoas relacionados."
+slug: /resources/delete-a-collection
+hide_table_of_contents: true
+keywords:
+  - 'v2/face-recognition/collections/{id}'
+  - 'DELETE /v2/face-recognition/collections/{id}'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Excluir uma coleção
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/collections/{id}"
+	title="Excluir uma coleção"
+	summary="Exclua permanentemente uma coleção de reconhecimento facial do seu cliente pelo _id único. Apaga o documento da coleção e a desvincula dos projetos e pessoas relacionados."
+	badges={[
+		{ label: "Exclusão física permanente", tone: "warning" },
+		{ label: "Desvincula projetos e pessoas", tone: "info" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Formato da requisição." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Identificador único da coleção a excluir (`_id` nas respostas)." },
+	]}
+	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Cópia do documento da coleção excluída.",
+			body: {
+				data: {
+					_id: "65b9592267cc4f096dbe743d",
+					deleted: false,
+					name: "Ejemplo Ene 30",
+					project: "65b955fe0577440932c77481",
+					description: "default collection for project 65b955fe0577440932c77481",
+					client: "6158e492dd0767a2b8b3f829",
+					code: "d96db430-27d2-4f43-bcff-c4b239ac6d2e",
+					updatedAt: "2024-01-30T20:16:34.841Z",
+					createdAt: "2024-01-30T20:16:34.841Z",
+					__v: 0,
+				},
+			},
+		},
+		{ status: 403, id: "403", label: "401 / 403", body: { message: "Access forbidden", code: "Forbidden" } },
+		{ status: 404, id: "404", label: "404 Not Found", body: { message: "invalid_collection", code: "ERROR" } },
+	]}
+/>
+
+## Notas
+
+- **Irreversível**: a exclusão remove o registro da coleção e a desvincula de projetos e pessoas.
+- **Sem corpo**: apenas o `id` da rota é obrigatório; não envie um corpo JSON.
+- **Resposta**: `data` contém uma cópia do objeto da coleção excluída para auditoria ou confirmação na interface.
+
+<details>
+<summary>Referência Markdown em texto simples</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/face-recognition/collections/{id}
+```
+
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de rota: `id` (obrigatório).
+
+</details>

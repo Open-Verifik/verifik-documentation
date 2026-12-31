@@ -38,7 +38,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": ""
 		}
@@ -203,7 +203,7 @@ Listez les objets `BatchConfiguration` détenus par votre compte client authenti
 
 Passez `page` lorsque vous avez besoin de résultats paginés avec les métadonnées `total`, `limit`, `page` et `pages`. Omettez `page` pour recevoir directement le tableau correspondant dans `data`. Le listage des configurations n'exécute aucune consultation et ne consomme pas de crédits.
 
-### Notes
+### Remarques
 
 - Les résultats sont automatiquement limités au JWT client authentifié et triés du plus récent au plus ancien (`-createdAt`).
 - Le champ `steps.appFeature` de chaque étape est renseigné et enrichi avec les tarifs `ClientFeature` de votre compte lorsqu'ils sont configurés.
@@ -229,6 +229,6 @@ Passez `page` lorsque vous avez besoin de résultats paginés avec les métadonn
 GET https://api.verifik.co/v2/batch-configurations
 ```
 
-- Query params: `search`, `text`, `page`, `limit`, `perPage`
+- Paramètres de requête : `search`, `text`, `page`, `limit`, `perPage`
 
 </details>

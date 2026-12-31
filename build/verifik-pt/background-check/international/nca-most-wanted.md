@@ -102,7 +102,7 @@ Envie `fullName`, `documentNumber` ou ambos. Pelo menos um dos dois é obrigató
 - **Diligência reforçada:** Revise um nome que coincida com um aviso público de procura antes de seguir.
 - **Registro:** Guarde a resposta certificada no arquivo de triagem.
 
-### Notes
+### Observações
 
 - Envie `fullName` ou `documentNumber`. Pelo menos um é obrigatório. Se ambos faltarem, a API retorna HTTP 409 com o código `MissingParameter` e a mensagem `Either fullName or documentNumber must be provided`.
 - `foundInNcaMostWanted` é `true` quando a consulta corresponde a um registro desta lista e `false` quando não corresponde. `details` é um objeto vazio quando não há correspondência.
@@ -119,4 +119,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/nca-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`
+- Parâmetros de consulta: `fullName`, `documentNumber`

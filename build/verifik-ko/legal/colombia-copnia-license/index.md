@@ -117,4 +117,4 @@ Verifik는 단일 **`licenseNumber`**(matrícula)로 **COPNIA**(*Consejo Profesi
 GET https://api.verifik.co/v2/co/copnia/matricula
 ```
 
-- Query params: `licenseNumber`
+- 쿼리 매개변수: `licenseNumber`

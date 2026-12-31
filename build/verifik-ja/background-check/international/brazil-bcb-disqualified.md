@@ -134,10 +134,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `fullName: "SAMPLE NAME"` | 一覧が一致すると foundInBrBcbDisqualified が true の 200。 |
-| 必須値が無い | Omit fullName and the document pair | fullName と文書の組が無いと 409。 |
+| 必須値が無い | fullName と書類の組を省略します | fullName と文書の組が無いと 409。 |
 | 不明な値 | `fullName: "CLEAN SAMPLE"` | 単に無ければ foundInBrBcbDisqualified が false の 200。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -147,4 +147,4 @@
 GET https://api.verifik.co/v2/br/bcb-disqualified
 ```
 
-- Query params: `fullName`, `documentType`, `documentNumber`, `dateOfBirth`
+- クエリパラメータ: `fullName`、`documentType`、`documentNumber`、`dateOfBirth`

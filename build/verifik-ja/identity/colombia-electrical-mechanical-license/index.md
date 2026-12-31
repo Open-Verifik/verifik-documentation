@@ -129,10 +129,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentNumber: "80123456"` | 免許、専門、制裁フラグ付きの 200。 |
-| 必須値が無い | Omit every search value | 409 MissingParameter。 |
+| 必須値が無い | 検索値をすべて省略 | 409 MissingParameter。 |
 | 不明な値 | `documentNumber: "000000000"` | 評議会に行が無いと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -142,4 +142,4 @@
 GET https://api.verifik.co/v2/co/consejo-profesional
 ```
 
-- Query params: `documentNumber`, `licenseNumber`, `fullName`
+- クエリパラメータ: `documentNumber`、`licenseNumber`、`fullName`

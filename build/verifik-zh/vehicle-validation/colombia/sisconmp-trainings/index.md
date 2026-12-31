@@ -102,4 +102,4 @@
 GET https://api.verifik.co/v2/co/sisconmp/trainings
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

@@ -122,7 +122,7 @@ Atualize uma Check List sua. Envie só os campos que quer alterar. Os campos omi
 
 Guardar as alterações não executa consultas e não gasta créditos. No Smart-Agent, os países ficam bloqueados depois da criação — esta API ainda aceita um novo array `countries` se você o enviar.
 
-### Notes
+### Observações
 
 - Os campos omitidos mantêm os valores atuais. Enviar `featureCodes` substitui o array inteiro — não é uma fusão parcial dos códigos.
 - Depois da fusão, o Joi ainda exige `name`. Limpar o nome falha com `ValidationError`.
@@ -139,5 +139,5 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `name`, `countries`, `domains`, `featureCodes`, `status`

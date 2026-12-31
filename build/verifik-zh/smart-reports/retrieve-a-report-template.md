@@ -138,4 +138,4 @@ Smart-Agent 代理（https://ai.verifik.co）暴露了完全相同的 /v2/... �
 GET https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

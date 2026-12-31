@@ -1,67 +1,68 @@
 ---
 id: the-document-liveness-object
-title: The Document Liveness Object
-description: Complete field-by-field schema of the Document Liveness object returned by Verifik's Document Liveness API.
+title: "L'objet Document Liveness"
+sidebar_label: "L'objet Vivacité documentaire"
+description: "Schéma complet, champ par champ, de l'objet Document Liveness renvoyé par l'API de Vivacité des documents de Verifik."
 slug: /resources/the-document-liveness-object
 ---
 
-# The Document Liveness Object
+# L'objet Document Liveness
 
-The Document Liveness object represents the complete result of authenticity and tampering validations performed on an identity document image via [`POST /v2/document-liveness`](/resources/create-a-document-liveness). It includes per-pipeline liveness scores and calibrated probabilities (`1` = authentic physical document, `0` = presentation attack or tampering), calibration thresholds, advisory image-quality warnings, overall `isLive` verdict, `decisionConfidence`, `chargesCount`, and an optional AI `forensicAnalysis` report.
+L'objet Document Liveness représente le résultat complet des validations d'authenticité et d'altération effectuées sur l'image d'un document d'identité via [`POST /v2/document-liveness`](/verifik-fr/resources/create-a-document-liveness). Il comprend les scores de vivacité et probabilités calibrées de chaque pipeline (`1` = document physique authentique, `0` = attaque par présentation ou altération), les seuils de calibrage, les avertissements indicatifs sur la qualité d'image, le verdict global `isLive`, `decisionConfidence`, `chargesCount` et un rapport `forensicAnalysis` par IA en option.
 
-## Attributes
+## Attributs
 
-### Identifiers & storage
+### Identifiants et stockage
 
-| Field | Type | Description |
+| Champ | Type | Description |
 | :--- | :--- | :--- |
-| `_id` | `string` | Unique 24-character MongoDB ObjectId of the Document Liveness record. |
-| `client` | `string \| object` | Owning client ID (or populated client object when requested via `populates[]=client`). |
-| `appRegistration` | `string \| object` | Optional reference to an associated SmartEnroll `AppRegistration`. |
-| `documentValidation` | `string` | Optional reference to a linked `DocumentValidation` record (set when `documentValidationId` is supplied). |
-| `imageSaved` | `boolean` | `true` when `saveImage: true` was requested and allowed by the client's Data Retention policy. |
-| `imageUrl` | `string \| null` | Time-limited presigned URL for the saved document image (when `imageSaved` is `true`); `null` otherwise. |
+| `_id` | `string` | ObjectId MongoDB unique de 24 caractères de l'enregistrement de Vivacité des documents. |
+| `client` | `string \| object` | ID du client propriétaire (ou objet client développé si demandé via `populates[]=client`). |
+| `appRegistration` | `string \| object` | Référence facultative à une `AppRegistration` SmartEnroll associée. |
+| `documentValidation` | `string` | Référence facultative à une `DocumentValidation` liée (définie lorsque `documentValidationId` est fourni). |
+| `imageSaved` | `boolean` | `true` lorsque `saveImage: true` a été demandé et autorisé par la politique de conservation des données du client. |
+| `imageUrl` | `string \| null` | URL présignée à durée limitée de l'image de document sauvegardée (lorsque `imageSaved` vaut `true`) ; sinon `null`. |
 
-### Overall verdict & billing
+### Verdict global et facturation
 
-| Field | Type | Description |
+| Champ | Type | Description |
 | :--- | :--- | :--- |
-| `isLive` | `boolean` | Overall authenticity verdict. `true` **only** when every enabled pipeline meets or exceeds its configured calibration threshold. |
-| `aggregatedScore` | `number` | Minimum liveness probability across all enabled pipelines (`0`–`1`, rounded to 4 decimals). |
-| `chargesCount` | `number` | Count of enabled detection pipelines billed for this check (`1`–`4`). Present on `POST` responses. |
-| `aggregateWarnings` | `string[]` | Deduplicated advisory warnings across the check: `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT`, and/or `FORENSIC_REPORT_UNAVAILABLE`. |
+| `isLive` | `boolean` | Verdict global d'authenticité. `true` **uniquement** lorsque chaque pipeline activé atteint ou dépasse son seuil de calibrage configuré. |
+| `aggregatedScore` | `number` | Probabilité de vivacité minimale parmi tous les pipelines activés (`0`–`1`, arrondie à 4 décimales). |
+| `chargesCount` | `number` | Nombre de pipelines de détection activés facturés pour ce contrôle (`1`–`4`). Présent dans les réponses `POST`. |
+| `aggregateWarnings` | `string[]` | Avertissements indicatifs du contrôle, sans doublons : `DOCUMENT_CROPPED`, `COLORLESS_DOCUMENT` et/ou `FORENSIC_REPORT_UNAVAILABLE`. |
 
-### Per-pipeline configuration & scores
+### Configuration et scores par pipeline
 
-| Field | Type | Description |
+| Champ | Type | Description |
 | :--- | :--- | :--- |
-| `validateScreenReplay` | `boolean` | Whether screen replay detection was enabled. |
-| `validatePrintedCopy` | `boolean` | Whether printed copy detection was enabled. |
-| `validatePortraitSubstitution` | `boolean` | Whether portrait substitution detection was enabled. |
-| `validateDigitalManipulation` | `boolean` | Whether digital manipulation detection was enabled. |
-| `sreenReplayCalibration` | `string` | Calibration applied to Screen Replay (`SOFT`, `REGULAR`, `HARD`). Stored under the legacy schema key; `POST` accepts canonical `screenReplayCalibration` as well as `sreenReplayCalibration`. |
-| `printedCopyCalibration` | `string` | Calibration applied to Printed Copy (`SOFT`, `REGULAR`, `HARD`). |
-| `portraitSubstitutionCalibration` | `string` | Calibration applied to Portrait Substitution (`SOFT`, `REGULAR`, `HARD`). |
-| `digitalManipulationCalibration` | `string` | Calibration applied to Digital Manipulation (`SOFT`, `REGULAR`, `HARD`). |
-| `ignoreDocumentCroppedValidation` | `boolean` | Whether `DOCUMENT_CROPPED` warnings were suppressed. |
-| `ignoreColourLessValidation` | `boolean` | Whether `COLORLESS_DOCUMENT` warnings were suppressed. |
-| `screenReplayScore` / `screenReplayProbability` | `number` | Liveness score/probability (`0`–`1`) for Screen Replay when enabled. |
-| `printedCopyScore` / `printedCopyProbability` | `number` | Liveness score/probability (`0`–`1`) for Printed Copy when enabled. |
-| `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | Liveness score/probability (`0`–`1`) for Portrait Substitution when enabled. |
-| `digitalManipulationScore` / `digitalManipulationProbability` | `number` | Liveness score/probability (`0`–`1`) for Digital Manipulation when enabled. |
-| `*Warnings` | `string[]` | Per-pipeline warning arrays (`screenReplayWarnings`, `printedCopyWarnings`, `portraitSubstitutionWarnings`, `digitalManipulationWarnings`). |
-| `*Errors` | `string[]` | Per-pipeline error arrays (`screenReplayErrors`, `printedCopyErrors`, `portraitSubstitutionErrors`, `digitalManipulationErrors`). |
+| `validateScreenReplay` | `boolean` | Indique si la détection de relecture d'écran était activée. |
+| `validatePrintedCopy` | `boolean` | Indique si la détection de copie imprimée était activée. |
+| `validatePortraitSubstitution` | `boolean` | Indique si la détection de substitution de portrait était activée. |
+| `validateDigitalManipulation` | `boolean` | Indique si la détection de manipulation numérique était activée. |
+| `sreenReplayCalibration` | `string` | Calibrage appliqué à la relecture d'écran (`SOFT`, `REGULAR`, `HARD`). Enregistré sous l'ancienne clé de schéma ; `POST` accepte la forme canonique `screenReplayCalibration` ainsi que `sreenReplayCalibration`. |
+| `printedCopyCalibration` | `string` | Calibrage appliqué à la copie imprimée (`SOFT`, `REGULAR`, `HARD`). |
+| `portraitSubstitutionCalibration` | `string` | Calibrage appliqué à la substitution de portrait (`SOFT`, `REGULAR`, `HARD`). |
+| `digitalManipulationCalibration` | `string` | Calibrage appliqué à la manipulation numérique (`SOFT`, `REGULAR`, `HARD`). |
+| `ignoreDocumentCroppedValidation` | `boolean` | Indique si les avertissements `DOCUMENT_CROPPED` étaient supprimés. |
+| `ignoreColourLessValidation` | `boolean` | Indique si les avertissements `COLORLESS_DOCUMENT` étaient supprimés. |
+| `screenReplayScore` / `screenReplayProbability` | `number` | Score/probabilité de vivacité (`0`–`1`) pour la relecture d'écran, si activée. La forme canonique `screenReplayScore` est exposée avec l'ancien alias `sreenReplayScore` pour la rétrocompatibilité. |
+| `printedCopyScore` / `printedCopyProbability` | `number` | Score/probabilité de vivacité (`0`–`1`) pour la copie imprimée, si activée. |
+| `portraitSubstitutionScore` / `portraitSubstitutionProbability` | `number` | Score/probabilité de vivacité (`0`–`1`) pour la substitution de portrait, si activée. |
+| `digitalManipulationScore` / `digitalManipulationProbability` | `number` | Score/probabilité de vivacité (`0`–`1`) pour la manipulation numérique, si activée. |
+| `*Warnings` | `string[]` | Tableaux d'avertissements par pipeline (`screenReplayWarnings`, `printedCopyWarnings`, `portraitSubstitutionWarnings`, `digitalManipulationWarnings`). |
+| `*Errors` | `string[]` | Tableaux d'erreurs par pipeline (`screenReplayErrors`, `printedCopyErrors`, `portraitSubstitutionErrors`, `digitalManipulationErrors`). |
 
-### Confidence, forensic analysis & raw breakdown
+### Confiance, analyse forensique et détail brut
 
-| Field | Type | Description |
+| Champ | Type | Description |
 | :--- | :--- | :--- |
-| `decisionConfidence` | `object` | Calibrated confidence (`0`–`1`) for each enabled pipeline (`screenReplay`, `printedCopy`, `portraitSubstitution`, `digitalManipulation`) plus `overall` (minimum confidence). |
-| `forensicAnalysis` | `object \| null` | Present when `includeForensicReport: true`: `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`. Set to `null` if not requested or if soft-failed (`FORENSIC_REPORT_UNAVAILABLE`). |
-| `rawResponse` | `object` | Normalized per-pipeline breakdown returned on `POST` responses: `pipeline_results[]` (with `pipeline_name`, `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings`, and `sandbox: true` in Sandbox Mode. |
-| `createdAt` / `updatedAt` | `string` | ISO 8601 timestamps. |
+| `decisionConfidence` | `object` | Confiance calibrée (`0`–`1`) de chaque pipeline activé (`screenReplay`, `printedCopy`, `portraitSubstitution`, `digitalManipulation`) et valeur `overall` (confiance minimale). |
+| `forensicAnalysis` | `object \| null` | Présent lorsque `includeForensicReport: true` : `{ summary, suspiciousRegions: [{ region, finding, severity }], visualIndicators: string[], recommendation: "APPROVE" \| "REVIEW" \| "REJECT" }`. Vaut `null` s'il n'a pas été demandé ou en cas d'échec partiel (`FORENSIC_REPORT_UNAVAILABLE`). |
+| `rawResponse` | `object` | Détail normalisé par pipeline renvoyé dans les réponses `POST` : `pipeline_results[]` (avec les valeurs versionnées de `pipeline_name` : `screen-replay_2024-09`, `printed-copy_2024-09`, `portrait-substitution_2024-09`, `digital-manipulation_2025-02`, ainsi que `liveness_score`, `liveness_probability`, `fraud_probability`, `confidence`, `calibration`, `threshold`, `is_live`, `image_quality_warnings`, `status`), `charges_count`, `aggregate_liveness_probability`, `aggregate_is_live`, `aggregate_image_quality_warnings` et `sandbox: true` en mode sandbox. |
+| `createdAt` / `updatedAt` | `string` | Horodatages ISO 8601. |
 
-## Example object
+## Exemple d'objet
 
 ```json
 {
@@ -118,11 +119,47 @@ The Document Liveness object represents the complete result of authenticity and 
   "rawResponse": {
     "pipeline_results": [
       {
-        "pipeline_name": "screen_replay",
+        "pipeline_name": "screen-replay_2024-09",
         "liveness_score": 0.9412,
         "liveness_probability": "0.9412",
         "fraud_probability": "0.0588",
         "confidence": 0.9412,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "printed-copy_2024-09",
+        "liveness_score": 0.7764,
+        "liveness_probability": "0.7764",
+        "fraud_probability": "0.2236",
+        "confidence": 0.8841,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "portrait-substitution_2024-09",
+        "liveness_score": 0.9688,
+        "liveness_probability": "0.9688",
+        "fraud_probability": "0.0312",
+        "confidence": 0.9688,
+        "calibration": "REGULAR",
+        "threshold": 0.5,
+        "is_live": true,
+        "image_quality_warnings": [],
+        "status": "success"
+      },
+      {
+        "pipeline_name": "digital-manipulation_2025-02",
+        "liveness_score": 0.9521,
+        "liveness_probability": "0.9521",
+        "fraud_probability": "0.0479",
+        "confidence": 0.9521,
         "calibration": "REGULAR",
         "threshold": 0.5,
         "is_live": true,

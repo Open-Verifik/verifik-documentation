@@ -103,7 +103,7 @@ Envoyez `fullName`, `documentNumber`, ou les deux. Au moins l'un des deux est ob
 - **Diligence du secteur financier :** Utilisez le résultat lors de l'entrée en relation avec un correspondant, un courtier ou un fournisseur.
 - **Preuve de procédure :** Conservez la réponse certifiée lorsque votre procédure cite cette source.
 
-### Notes
+### Remarques
 
 - Envoyez `fullName` ou `documentNumber`. Au moins l'un des deux est obligatoire. S'ils manquent tous les deux, l'API renvoie HTTP 409 avec le code `MissingParameter` et le message `Either fullName or documentNumber must be provided`.
 - `foundInFedReserveActions` vaut `true` lorsque la requête correspond à un enregistrement de cette liste et `false` dans le cas contraire. `details` est un objet vide s'il n'y a pas de correspondance.
@@ -120,4 +120,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/fed-reserve-actions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- Paramètres de requête : `fullName`, `documentNumber`

@@ -121,4 +121,4 @@
 GET https://api.verifik.co/v2/co/registraduria/serial
 ```
 
-- Query params: `serial`
+- 查询参数：`serial`

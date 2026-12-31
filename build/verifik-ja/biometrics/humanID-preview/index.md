@@ -1,13 +1,16 @@
-# Preview HumanID
+# HumanID のプレビュー
 
-> Examine a HumanID to view its metadata and configuration without performing biometric verification
+> 生体検証を行わずに HumanID のメタデータと設定を確認します
 > Canonical docs: https://docs.verifik.co/verifik-ja/biometrics/humanID-preview/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/human-id/preview`
 
-Examines any HumanID to view its metadata and configuration without performing actual biometric verification. This is useful for inspecting public information and settings attached to the HumanID without decrypting its content.
+生体検証やクレジットの消費なしで、HumanID トークンの publicData、passwordLayer、requireLiveness の設定を確認します。
+
+- 無料で確認（0 クレジット）
+- 生体検証は行われません
 
 ### Headers
 
@@ -20,37 +23,40 @@ Examines any HumanID to view its metadata and configuration without performing a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `humanID` | `string` | Yes | — | The encrypted HumanID token to examine |
-| `verifierKey` | `string` | No | — | Verifier key for additional validation |
+| `humanID` | `string` | Yes | — | 確認する暗号化済みの HumanID トークン。 Example: `AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFF...`. |
+| `os` | `string` | No | — | OS のヒント（任意、`DESKTOP`、`ANDROID`、`IOS`）。 Values: `DESKTOP`, `ANDROID`, `IOS`. |
+| `verifierKey` | `string` | No | — | 追加検証用の任意の検証者キー。 |
 
 ### Example Request Body
 
 ```json
 {
   "os": "DESKTOP",
-  "humanID": "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFFheQfYTmKQCUAJ99y4MWI/7A6ouXW1VIR8fAVCL4rgbNKYR/cjZpS085JPq4vedbB08ZIansX2cW+XPyJjFKRnY5qxRgwUfyzLMrCpu83qdORwfdX3YOXo4Poff0eYNtqho3h+bJB1uaMvK9QHN8uYWR9rxafMqFtNWJWSuC/V3yKeG3eRYSaoNcW6mHycjQMxvVcpDn1fMWK+93/8h12/iyBBbwH3JSlki4LlgaOeP/S8o1CRSrFpmysSpJDoh+pesDIpuTxlK7WMeNvv33n+nj+1oUZ51ijyV/m9CMvY+VjvuMzAZJogHh+dNEi57YWAVZTBBiwu/M02mPXCQcSYNyNCD1EPyFcEEGqVXRZb5fghdi0qpxN57YZ3dspMlmXnlv0Bq6nbnO4/KmuWtZqx/1riFK3ejb+EJu23p281IeXxAMet1+rHgPgQZYs4j7CSIHeGnY9YL1A53Ozb2/bYddQoAdwRx6M6BdtLbUG4XbUB3uZT3azQvf86Um0SnWrsJ1GejiIrlAXliOKqLc/sHY8XNWaDen0WzPB1R5dFi7Sn+egQSf2TA1oN0AhCxlBcJ85yHSnIYMOfLk+NnLgt3ImOcku9dZIWkhpvAcvAPqNx5437kBmo9bWchzZ5idfNhtCpgCkRyz8/yImGYnQH5YFBrsap0/ZeW5ISVOCooxEXFonWrUTjO5hqm/lfWiw16Lq8uvOi8CszvwuSQUN4O7gCdzUzgLoeDBv8XHXRkrTuKkfSPB2slZ3J1xHysMLW/o2Hv6v6e99rDwaL7UaMa/zZ5o1zr87/sz9SBWpQ/t8vGHjk68KmvMnnk3vQOOcrogrDN5fwKPqSwEQp7WnvKhm8ShBYt+T"
+  "humanID": "AudwN6Jmxms3tEOYQg5fyZCEYLwiDuFFheQfYTmKQCUAJ99y4MWI..."
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+HumanID の公開メタデータとセキュリティ設定。
 
 ```json
 {
   "data": {
     "passwordLayer": "WithPassword",
     "publicData": {
-      "a": "1",
-      "vida": "true",
-      "b": "2"
+      "role": "verified_member",
+      "country": "CO",
+      "kycTier": "level_2"
     },
     "requireLiveness": true
   }
 }
 ```
 
-#### 401
+#### 401 Unauthorized
 
 ```json
 {
@@ -59,16 +65,7 @@ Examines any HumanID to view its metadata and configuration without performing a
 }
 ```
 
-#### 403
-
-```json
-{
-  "message": "Access Forbidden",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -77,32 +74,19 @@ Examines any HumanID to view its metadata and configuration without performing a
 }
 ```
 
-#### 500
+## 注意事項
 
-```json
-{
-  "message": "internal_error",
-  "code": "ERROR"
-}
-```
-
-### Notes
-
-- The `passwordLayer` field indicates whether the HumanID is password-protected (`WithPassword` or `WithoutPassword`)
-- `publicData` contains the public data that was stored with the HumanID (this is visible to anyone with the proof)
-- `requireLiveness` indicates whether liveness detection was required when the HumanID was created
-- This endpoint does not perform biometric verification - it only examines the HumanID public metadata
-- No credits are charged for preview operations
-- The `os` parameter is required but doesn't affect the preview functionality
-- This is useful for debugging, inspection, and understanding HumanID configuration before attempting verification
-- Private metadata is securely stored within the HumanID since it is encrypted by the owner.
+- `passwordLayer` は、パスワードが必要かどうかを示します（`WithPassword` または `WithoutPassword`）。
+- 非公開の `metadata` は暗号化されたままで、`preview` で返されることはありません。
+- プレビューの呼び出しにはクレジットはかかりません。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/human-id/preview
 ```
 
-- Body params: `humanID`, `verifierKey`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `humanID`。任意: `os`、`verifierKey`。

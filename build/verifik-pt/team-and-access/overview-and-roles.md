@@ -1,33 +1,33 @@
-# Team & Access Overview and System Roles
+# Visão geral de Team & Access e funções do sistema
 
-> Comprehensive guide to Verifik's Staff RBAC model — actors, evaluation pipeline, 8 built-in roles, custom roles, endpoint policies, JIT access requests, and the immutable audit log.
+> Guia completo do modelo RBAC de colaboradores da Verifik: atores, pipeline de avaliação, 8 funções integradas, funções personalizadas, políticas de endpoints, solicitações de acesso JIT e o log de auditoria imutável.
 > Canonical docs: https://docs.verifik.co/verifik-pt/team-and-access/overview-and-roles/
 
-Verifik workspaces separate billing ownership (**Workspace Owner**) from delegated human operators (**Staff**) and scoped machine credentials (**Sub-Team API Keys**). Every protected `/v2/...` request passes through a deterministic multi-layer access control pipeline that combines **module & action RBAC**, **endpoint allowlists/blocklists**, **Sub-Team scope & monthly budgets**, **Cost Center (CECO) policies**, **Just-in-Time (JIT) temporary grants**, and an **immutable audit trail**.
+Os workspaces da Verifik separam a titularidade do faturamento (**proprietário do workspace**) dos operadores humanos delegados (**colaboradores**) e das credenciais de máquina com escopo (**chaves de API de subequipe**). Cada requisição `/v2/...` protegida passa por um pipeline determinístico de controle de acesso em várias camadas que combina **RBAC por módulo e ação**, **listas de permissão/bloqueio de endpoints**, **escopo e orçamentos mensais de subequipe**, **políticas de centro de custo (CECO)**, **concessões temporárias just-in-time (JIT)** e uma **trilha de auditoria imutável**.
 
-> **INFO: Zero-impact backward compatibility**
-Workspaces that have not configured Staff RBAC policies, custom roles, or Sub-Teams continue working with zero breaking changes:
-- **Workspace Owners** and **SuperAdmins** bypass all staff role caps, team scopes, and budget locks.
-- **Unconfigured accounts** (`ClientSettings` absent or `staffAccessPolicy.teamScopedVisibility` disabled) apply zero team-scope filtering on reads or writes.
-- **Legacy Spanish role slugs** (`administrador`, `desarrollador`, `contabilidad`, `empleado`) normalize transparently to their canonical system presets.
-- **Non-staff end-user session JWTs** (for example SmartEnroll or SmartAccess applicant sessions without `staffId`) pass RBAC staff middleware cleanly while remaining blocked on `owner_only` endpoints.
+> **INFO: Retrocompatibilidade sem impacto**
+Workspaces que não configuraram políticas de RBAC de colaboradores, funções personalizadas ou subequipes continuam funcionando sem nenhuma quebra de compatibilidade:
+- **Proprietários do workspace** e **SuperAdmins** ignoram todos os limites de função, escopos de equipe e bloqueios de orçamento dos colaboradores.
+- **Contas não configuradas** (`ClientSettings` ausente ou `staffAccessPolicy.teamScopedVisibility` desativado) não aplicam nenhum filtro por escopo de equipe em leituras ou gravações.
+- Os **identificadores de função legados em espanhol** (`administrador`, `desarrollador`, `contabilidad`, `empleado`) são normalizados de forma transparente para as predefinições canônicas do sistema.
+- **JWTs de sessão de usuários finais que não são colaboradores** (por exemplo, sessões de solicitantes do SmartEnroll ou SmartAccess sem `staffId`) passam normalmente pelo middleware RBAC de colaboradores, mas continuam bloqueados em endpoints `owner_only`.
 
 ---
 
-## Actors & Token Types
+## Atores e tipos de token
 
-| Actor / Credential | JWT Claim Signature | Role / Scope Behavior | Typical Use Case |
+| Ator / credencial | Claims características do JWT | Comportamento de função / escopo | Caso de uso típico |
 | --- | --- | --- | --- |
-| **Workspace Owner** | `clientId` without `staffId` or `teamId` | Full permissions (`*`), can delete workspace settings and manage all teams/roles | Account creator, root security & billing admin |
-| **Staff Member** | `clientId` + `staffId` | Subject to effective role/override/JIT permissions, endpoint policy, and team scope | Human portal users, country managers, auditors |
-| **Team-Scoped API Key** | `clientId` + `teamId` | Bound to one Sub-Team's `monthlyBudget`, `endpointPolicy`, CECO lock, and ownership | Backend microservices, country workers, batch scripts |
-| **End-User Session JWT** | Session token without `staffId` (`appRegistrationId`, etc.) | Exempt from staff permission checks; blocked from `owner_only` administrative actions | End-user KYC, liveness, and login flows |
+| **Proprietário do workspace** | `clientId` sem `staffId` nem `teamId` | Permissões totais (`*`); pode excluir as configurações do workspace e gerenciar todas as equipes/funções | Criador da conta, administrador raiz de segurança e faturamento |
+| **Colaborador** | `clientId` + `staffId` | Sujeito às permissões efetivas de função/substituição/JIT, à política de endpoints e ao escopo de equipe | Usuários do portal, gestores de país, auditores |
+| **Chave de API de equipe** | `clientId` + `teamId` | Vinculada ao `monthlyBudget`, à `endpointPolicy`, ao bloqueio de CECO e à propriedade de uma única subequipe | Microsserviços de backend, workers por país, scripts em lote |
+| **JWT de sessão de usuário final** | Token de sessão sem `staffId` (`appRegistrationId` etc.) | Isento das verificações de permissão de colaboradores; bloqueado em ações administrativas `owner_only` | Fluxos de KYC, prova de vida e login do usuário final |
 
 ---
 
-## Access Evaluation Pipeline
+## Pipeline de avaliação de acesso
 
-Every request from an authenticated Staff member or Team API key is evaluated in strict order before touching upstream registries or billing:
+Cada requisição de um colaborador autenticado ou de uma chave de API de equipe é avaliada em ordem estrita antes de acionar registros externos ou o faturamento:
 
 ```text
 Incoming Request (Authorization: Bearer <JWT>)
@@ -60,52 +60,52 @@ Incoming Request (Authorization: Bearer <JWT>)
 
 ---
 
-## Permission Resolution Precedence & Guardrails
+## Precedência na resolução de permissões e proteções
 
-When computing a staff member's effective permissions (`GET /v2/staff/me/permissions`):
+Ao calcular as permissões efetivas de um colaborador (`GET /v2/staff/me/permissions`):
 
-1. **Custom Role (`customRole`)**: If the staff member references a `ClientRole`, that role's normalized matrix serves as the base; otherwise the built-in system preset (`DEFAULT_MATRIX_CODES[role]`) is used.
-2. **Per-Staff Override (`customPermissions`)**: When set directly on the `Staff` record, `customPermissions` replaces the role's matrix as the base.
-3. **Temporary Grants (`temporaryGrants`)**: Active, non-revoked grants whose `expiresAt` is in the future (or `null` for permanent grants) are merged additively (`true` unlocks the granted `(resource, action)` pair without widening unrelated modules).
-4. **Legacy Custom Role Compatibility**: Custom roles created before `smartReportsResults` was introduced automatically inherit `smartReportsBatch` flags unless `smartReportsResults` is explicitly configured.
-5. **Owner-Only Guardrail**: `workspaceSettings.delete` is always forced to `false` for all staff roles and overrides.
-6. **Anti-Escalation Protection**: No staff actor (including `admin` or `team_manager`) can create a role, assign a role, or grant overrides exceeding their own effective permission set — attempts throw `403 cannot_escalate_permissions`.
+1. **Função personalizada (`customRole`)**: se o colaborador referencia um `ClientRole`, a matriz normalizada dessa função serve de base; caso contrário, usa-se a predefinição integrada do sistema (`DEFAULT_MATRIX_CODES[role]`).
+2. **Substituição por colaborador (`customPermissions`)**: quando definido diretamente no registro `Staff`, `customPermissions` substitui a matriz da função como base.
+3. **Concessões temporárias (`temporaryGrants`)**: concessões ativas e não revogadas cujo `expiresAt` está no futuro (ou é `null`, para concessões permanentes) são mescladas de forma aditiva (`true` libera o par `(resource, action)` concedido sem ampliar outros módulos).
+4. **Compatibilidade com funções personalizadas legadas**: funções personalizadas criadas antes da introdução de `smartReportsResults` herdam automaticamente as flags de `smartReportsBatch`, a menos que `smartReportsResults` seja configurado explicitamente.
+5. **Proteção exclusiva do proprietário**: `workspaceSettings.delete` é sempre forçado para `false` em todas as funções e substituições de colaboradores.
+6. **Proteção contra escalonamento de privilégios**: nenhum colaborador (incluindo `admin` ou `team_manager`) pode criar uma função, atribuir uma função ou conceder substituições que excedam suas próprias permissões efetivas; tentativas geram `403 cannot_escalate_permissions`.
 
 ---
 
-## Built-In System Roles
+## Funções integradas do sistema
 
-Every invited staff member receives one of **8 immutable built-in system presets** (or a tenant-specific custom role via `POST /v2/client-roles`):
+Cada colaborador convidado recebe uma das **8 predefinições integradas e imutáveis do sistema** (ou uma função personalizada específica do tenant via `POST /v2/client-roles`):
 
-| Role Slug | Persona | Core Capabilities | Key Restrictions & Boundaries |
+| Slug da função | Perfil | Principais capacidades | Principais restrições e limites |
 | --- | --- | --- | --- |
-| `admin` | Workspace Administrator | Full CRUD, execute, approve, and export across all operational modules; `team.readAll` + `team.manageOwnTeam`; API key management | Cannot delete workspace settings (`workspaceSettings.delete`) or escalate above own ceiling |
-| `team_manager` | Country / Department Lead | Manages staff, child sub-teams, monthly budgets, access requests (`team.manageOwnTeam`), operations, and CECO statement export (`billingUsage.export`) | Scoped strictly to own `team`, `additionalTeams`, and `parentTeam` descendants; no workspace credits/cards, API key creation, or sibling team access |
-| `compliance_officer` | KYC / KYB & Fleet Reviewer | Approves/rejects KYC & KYB dossiers, acknowledges SmartFleet rules/alerts, executes checks, exports compliance reports | No API key management, billing mutations, or team admin |
-| `developer` | Integration Engineer | Full SmartCheck Playground, projects/flows, templates, webhooks (`manageKeys`), API keys (`create`/`delete`/`manageKeys`), technical lookups | No manual KYC/KYB approval and no billing or team management |
-| `finance` | Billing & Accounting | Manages credits, cards, subscriptions, invoices, Cost Centers (`CO`/`CECO`), and Usage/CECO statement exports | Zero access to PII records (`SmartEnroll`, `SmartBusiness`), API Playground, or API keys |
-| `operator` | Day-to-Day Verification Ops | Executes API checks, SmartScan, biometrics, SmartBatch presets/jobs, SmartLinks, and fleet operational updates | Cannot manage teams, billing, API keys, or delete core configurations |
-| `report_builder` | Document Template Designer | Designs SmartReport templates and Batch Configurations (`smartReportsTemplates` & `smartReportsBatch`) | Zero access to executed report results (`smartReportsResults`), applicant PII, API keys, or billing (`allowAccessRequests: false`) |
-| `viewer` | Strict Read-Only Auditor | Read-only visibility into dashboards, records, monitoring status, usage summaries, and non-PII reports | Zero mutations, executions, exports, or administrative controls |
+| `admin` | Administrador do workspace | CRUD completo, execução, aprovação e exportação em todos os módulos operacionais; `team.readAll` + `team.manageOwnTeam`; gestão de chaves de API | Não pode excluir as configurações do workspace (`workspaceSettings.delete`) nem ultrapassar o próprio limite de permissões |
+| `team_manager` | Líder de país / departamento | Gerencia colaboradores, subequipes filhas, orçamentos mensais, solicitações de acesso (`team.manageOwnTeam`), operações e exportação de extratos de CECO (`billingUsage.export`) | Escopo estritamente limitado à própria `team`, a `additionalTeams` e aos descendentes de `parentTeam`; sem créditos/cartões do workspace, criação de chaves de API ou acesso a equipes irmãs |
+| `compliance_officer` | Revisor de KYC / KYB e frota | Aprova/rejeita dossiês de KYC e KYB, reconhece regras/alertas do SmartFleet, executa verificações, exporta relatórios de conformidade | Sem gestão de chaves de API, alterações de faturamento ou administração de equipes |
+| `developer` | Engenheiro de integração | SmartCheck Playground completo, projetos/fluxos, modelos, webhooks (`manageKeys`), chaves de API (`create`/`delete`/`manageKeys`), consultas técnicas | Sem aprovação manual de KYC/KYB e sem gestão de faturamento ou equipes |
+| `finance` | Faturamento e contabilidade | Gerencia créditos, cartões, assinaturas, faturas, centros de custo (`CO`/`CECO`) e exportações de uso e extratos de CECO | Nenhum acesso a registros com dados pessoais (`SmartEnroll`, `SmartBusiness`), ao API Playground ou a chaves de API |
+| `operator` | Operações diárias de verificação | Executa verificações de API, SmartScan, biometria, predefinições e jobs de SmartBatch, SmartLinks e atualizações operacionais de frota | Não pode gerenciar equipes, faturamento ou chaves de API, nem excluir configurações essenciais |
+| `report_builder` | Criador de modelos de documentos | Cria modelos de SmartReport e configurações de lote (`smartReportsTemplates` e `smartReportsBatch`) | Nenhum acesso a resultados de relatórios executados (`smartReportsResults`), dados pessoais dos solicitantes, chaves de API ou faturamento (`allowAccessRequests: false`) |
+| `viewer` | Auditor estritamente somente leitura | Acesso somente leitura a painéis, registros, status de monitoramento, resumos de uso e relatórios sem dados pessoais | Nenhuma alteração, execução, exportação ou controle administrativo |
 
-### Legacy Role Slug Normalization
+### Normalização de slugs de função legados
 
-| Legacy Slug | Canonical Role Normalized To |
+| Slug legado | Função canônica correspondente |
 | --- | --- |
 | `administrador` | `admin` |
 | `desarrollador` | `developer` |
 | `contabilidad` | `finance` |
 | `empleado` | `operator` |
-| *Any unrecognized string* | `viewer` (fail-safe least privilege) |
+| *Qualquer string não reconhecida* | `viewer` (menor privilégio por segurança) |
 
-> **TIP: Need the full 27-module matrix?**
-See [API, Permissions Matrix & MCP Reference](/team-and-access/api-and-permissions-reference) for every module resource key, action code (`RCUDEAXKLM`), endpoint list, error catalog, and all 24 MCP tools.
+> **TIP: Precisa da matriz completa dos 27 módulos?**
+Consulte [API, matriz de permissões e referência MCP](/verifik-pt/team-and-access/api-and-permissions-reference) para ver todas as chaves de recurso dos módulos, códigos de ação (`RCUDEAXKLM`), lista de endpoints, catálogo de erros e as 24 ferramentas MCP.
 
 ---
 
-## Custom Roles & Endpoint Policies
+## Funções personalizadas e políticas de endpoints
 
-Workspace admins and Owners can inspect all built-in presets, duplicate one as a starting point, or create custom roles with per-endpoint URL policies (`mode: "all" | "allowlist" | "blocklist"`).
+Administradores e proprietários do workspace podem consultar todas as predefinições integradas, duplicar uma como ponto de partida ou criar funções personalizadas com políticas de URL por endpoint (`mode: "all" | "allowlist" | "blocklist"`).
 
 #### cURL
 
@@ -170,18 +170,18 @@ console.log("Created role:", data._id);
 
 ---
 
-## Just-in-Time (JIT) Access Requests & Revocation
+## Solicitações de acesso just-in-time (JIT) e revogação
 
-When a staff member hits a restricted resource or an exhausted Sub-Team budget, Verifik returns `403` with `canRequestAccess: true` (unless disabled on the role, such as `report_builder` where `allowAccessRequests` defaults to `false`).
+Quando um colaborador tenta acessar um recurso restrito ou o orçamento da subequipe se esgota, a Verifik retorna `403` com `canRequestAccess: true` (a menos que isso esteja desativado na função, como em `report_builder`, em que `allowAccessRequests` é `false` por padrão).
 
-1. **Submit a request (`POST /v2/staff-access-requests`)**: Supports `type`: `"resource_access"`, `"role_upgrade"`, or `"budget_increase"`, with requested duration `"24h"`, `"7d"`, `"30d"`, or `"permanent"`.
-2. **Inspect own requests (`GET /v2/staff-access-requests/mine`)** or **cancel (`POST /v2/staff-access-requests/:id/cancel`)**.
-3. **Scoped approval/rejection**:
-   - Workspace Owners and `team.readAll` admins review all workspace requests.
-   - `team_manager` leads can approve or reject requests **only** for staff belonging to their own/additional/descendant Sub-Teams (`403 team_out_of_scope` otherwise).
-4. **Immediate revocation**:
-   - Call `POST /v2/staff-access-requests/:id/revoke` (or `DELETE /v2/staff/:id/grants/:grantId`) to immediately expire a temporary grant.
-   - Call `POST /v2/staff/:id/revoke-session` to rotate the staff member's `JWTPhrase` and invalidate all active Staff JWTs immediately.
+1. **Enviar uma solicitação (`POST /v2/staff-access-requests`)**: `type` aceita `"resource_access"`, `"role_upgrade"` ou `"budget_increase"`, com duração solicitada de `"24h"`, `"7d"`, `"30d"` ou `"permanent"`.
+2. **Consultar as próprias solicitações (`GET /v2/staff-access-requests/mine`)** ou **cancelá-las (`POST /v2/staff-access-requests/:id/cancel`)**.
+3. **Aprovação/rejeição por escopo**:
+   - Proprietários do workspace e administradores com `team.readAll` revisam todas as solicitações do workspace.
+   - Líderes `team_manager` podem aprovar ou rejeitar solicitações **somente** de colaboradores das próprias subequipes, das adicionais ou das descendentes (caso contrário, `403 team_out_of_scope`).
+4. **Revogação imediata**:
+   - Chame `POST /v2/staff-access-requests/:id/revoke` (ou `DELETE /v2/staff/:id/grants/:grantId`) para expirar imediatamente uma concessão temporária.
+   - Chame `POST /v2/staff/:id/revoke-session` para trocar o `JWTPhrase` do colaborador e invalidar imediatamente todos os JWTs ativos dele.
 
 #### cURL
 
@@ -233,20 +233,20 @@ await fetch(`https://api.verifik.co/v2/staff/${staffId}/revoke-session`, {
 
 ---
 
-## Immutable RBAC & Team Audit Trail
+## Trilha de auditoria imutável de RBAC e equipes
 
-Every security-sensitive mutation records an immutable `StaffAuditLog` document containing actor identity, target resource, Sub-Team context, IP address, user agent, and structured diff metadata.
+Toda alteração sensível à segurança registra um documento `StaffAuditLog` imutável com a identidade do autor, o recurso de destino, o contexto da subequipe, o endereço IP, o user agent e metadados estruturados das diferenças.
 
 - **Endpoint**: `GET https://api.verifik.co/v2/staff-audit-logs`
-- **Required permission**: `team.read`
-- **Scoped visibility**: Global admins (`team.readAll`) view all workspace logs; `team_manager` callers see only events tied to their managed sub-teams (`team` + `additionalTeams` + descendants) or triggered by themselves.
-- **Query parameters**:
-  - `team`: Filter by Sub-Team ObjectId
-  - `action`: Filter by exact event action (for example `staff.update`, `staff.invite`, `team.create`, `team.api_key_create`, `access_request.approve`, `smart_report.signed_download`)
+- **Permissão necessária**: `team.read`
+- **Visibilidade por escopo**: administradores globais (`team.readAll`) veem todos os logs do workspace; chamadores `team_manager` veem apenas eventos ligados às subequipes que gerenciam (`team` + `additionalTeams` + descendentes) ou acionados por eles mesmos.
+- **Parâmetros de consulta**:
+  - `team`: filtrar pelo ObjectId da subequipe
+  - `action`: filtrar pela ação exata do evento (por exemplo, `staff.update`, `staff.invite`, `team.create`, `team.api_key_create`, `access_request.approve`, `smart_report.signed_download`)
   - `resourceType`: `staff` | `team` | `clientRole` | `staffAccessRequest` | `clientSettings` | `smartReport` | `smartReportTemplate` | `batchConfiguration`
-  - `startDate`, `endDate`: ISO-8601 date/time bounds
-  - `page`, `limit`: Pagination (`limit <= 200`)
-  - `format`: `json` (default) or `csv` (neutralizes spreadsheet formula prefixes `=`, `+`, `-`, `@`, tab, CR)
+  - `startDate`, `endDate`: limites de data/hora em ISO-8601
+  - `page`, `limit`: paginação (`limit <= 200`)
+  - `format`: `json` (padrão) ou `csv` (neutraliza prefixos de fórmula de planilha `=`, `+`, `-`, `@`, tabulação, CR)
 
 ```json
 {
@@ -268,8 +268,8 @@ Every security-sensitive mutation records an immutable `StaffAuditLog` document 
 }
 ```
 
-## Next Steps
+## Próximos passos
 
-- [Sub-Teams, Hierarchy & Scoped Visibility](/team-and-access/sub-teams-and-visibility)
-- [Multi-Country Enterprise Setup Guide](/team-and-access/multi-country-setup-guide)
-- [API, Full Matrix & MCP Reference](/team-and-access/api-and-permissions-reference)
+- [Subequipes, hierarquia e visibilidade por escopo](/verifik-pt/team-and-access/sub-teams-and-visibility)
+- [Guia de configuração corporativa para vários países](/verifik-pt/team-and-access/multi-country-setup-guide)
+- [API, matriz completa e referência MCP](/verifik-pt/team-and-access/api-and-permissions-reference)

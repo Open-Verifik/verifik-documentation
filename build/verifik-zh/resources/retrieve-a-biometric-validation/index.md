@@ -1,13 +1,16 @@
-# Retrieve a Biometric Validation
+# 获取生物识别验证
 
-> Retrieve a specific biometric validation record using its unique identifier
+> 使用唯一标识符获取特定的生物识别验证记录
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/retrieve-a-biometric-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/biometric-validations/{id}`
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection. This endpoint retrieves a specific biometric validation record by its unique identifier, including all associated data and relationships.
+通过唯一 ObjectId 获取特定的生物识别验证记录，包括活体检测分数、验证结果以及可选展开的关联数据。
+
+- 免费读取调用（0 额度）
+- 支持 populates[]
 
 ### Headers
 
@@ -20,20 +23,15 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 要获取的生物识别验证的唯一 ObjectId。 Example: `biometric_validation_123456789`. |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `populates[]` | `Array` | No | — | Fields to populate with related data. Example: `populates[]=client&populates[]=project`. |
-| `sort` | `String` | No | — | Sort order for results. Prefix with - for descending. Example: `-createdAt`. |
-| `limit` | `Number` | No | — | Maximum number of results to return. Example: `10`. |
-| `whereclient` | `String` | No | — | Filter by client ID. Example: `where_client=507f1f77bcf86cd799439013`. |
-| `whereproject` | `String` | No | — | Filter by project ID. Example: `where_project=507f1f77bcf86cd799439011`. |
-| `whereprojectFlow` | `String` | No | — | Filter by project flow ID. Example: `where_projectFlow=507f1f77bcf86cd799439015`. |
-| `wherestatus` | `String` | No | — | Filter by validation status. Example: `where_status=validated`. |
-| `wheretype` | `String` | No | — | Filter by validation type. Example: `where_type=login`. |
+| `populates[]` | `string[]` | No | — | 要在响应中展开的关联实体。 Values: `client`, `project`, `projectFlow`, `appRegistration`. |
+| `where_status` | `string` | No | — | 可选的状态筛选条件。 Values: `new`, `sent`, `validated`, `failed`, `expired`. |
+| `where_type` | `string` | No | — | 可选的验证类型筛选条件。 Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
 
 ### Example Path Parameters
 
@@ -51,20 +49,15 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     "client",
     "project",
     "projectFlow"
-  ],
-  "sort": "-createdAt",
-  "limit": 10,
-  "whereclient": "where_client=507f1f77bcf86cd799439013",
-  "whereproject": "where_project=507f1f77bcf86cd799439011",
-  "whereprojectFlow": "where_projectFlow=507f1f77bcf86cd799439015",
-  "wherestatus": "where_status=validated",
-  "wheretype": "where_type=login"
+  ]
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+包含已展开关联数据和活体检测分数的生物识别验证记录。
 
 ```json
 {
@@ -78,8 +71,7 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     },
     "project": {
       "_id": "project_123456789",
-      "name": "Example Project",
-      "description": "Example project description"
+      "name": "Example Project"
     },
     "projectFlow": {
       "_id": "flow_123456789",
@@ -88,20 +80,10 @@ A Biometric Validation is an instance within Verifik's system that allows you to
     },
     "livenessSession": "liveness_123456789",
     "appRegistration": "reg_123456789",
-    "status": "completed",
+    "status": "validated",
     "identifier": "user@example.com",
     "type": "validation",
-    "expiresAt": "2024-01-15T11:30:00Z",
-    "redirectUrl": "https://example.com/success",
-    "webhookUrl": "https://example.com/webhook",
-    "requires2FA": false,
-    "ipAddress": "192.168.1.1",
-    "sendViaEmail": true,
-    "email": "user@example.com",
-    "language": "en",
     "biometricData": {
-      "faceImage": "base64_encoded_image",
-      "template": "biometric_template_data",
       "quality": "good",
       "livenessScore": 0.95
     },
@@ -112,14 +94,15 @@ A Biometric Validation is an instance within Verifik's system that allows you to
       "antiSpoofing": "passed"
     },
     "riskScore": 0.05,
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:32:00Z",
-    "completedAt": "2024-01-15T10:32:00Z"
+    "createdAt": "2026-12-09T10:30:00Z",
+    "updatedAt": "2026-12-09T10:32:00Z"
   }
 }
 ```
 
-#### 400
+#### 404 Not Found
+
+未找到生物识别验证记录。
 
 ```json
 {
@@ -131,11 +114,11 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Path params: `id`
-- Query params: `populates[]`, `sort`, `limit`, `whereclient`, `whereproject`, `whereprojectFlow`, `wherestatus`, `wheretype`
+- 标头：`Accept: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。查询参数：`populates[]`、`where_status`、`where_type`。

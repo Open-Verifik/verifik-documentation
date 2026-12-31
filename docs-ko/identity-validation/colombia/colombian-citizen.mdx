@@ -111,7 +111,7 @@ flowchart LR
   extendedPath -->|"일치 없음 HTTP 404"| chargeStandard
 ```
 
-**선택적 청구 투명성:** 쿼리 매개변수 **`includeCost=true`**를 전달하세요. 크레딧이 청구될 때 동적 가격이 적용되면 응답에 **`billing`** 객체가 포함될 수 있습니다:
+**선택적 청구 투명성:** 쿼리 매개변수 <strong>`includeCost=true`</strong>를 전달하세요. 크레딧이 청구될 때 동적 가격이 적용되면 응답에 **`billing`** 객체가 포함될 수 있습니다:
 
 ```json
 "billing": {
@@ -131,7 +131,7 @@ flowchart LR
 
 ### 참고
 
-- **`documentType`**은 **`CC`**, **`CE`**, **`PPT`**, **`NIT`**, **`PEP`**입니다. 이름만 Procuraduría에서 조회하려면 [콜롬비아 Procuraduría](/verifik-ko/identity/colombia-procuraduria)를 사용하세요.
+- <strong>`documentType`</strong>은 **`CC`**, **`CE`**, **`PPT`**, **`NIT`**, <strong>`PEP`</strong>입니다. 이름만 Procuraduría에서 조회하려면 [콜롬비아 Procuraduría](/verifik-ko/identity/colombia-procuraduria)를 사용하세요.
 - 응답 예시·FAQ는 영문 [Colombian Citizen](https://docs.verifik.co/identity-validation/colombia/colombian-citizen)를 참고하세요.
 
 <details>
@@ -143,6 +143,6 @@ flowchart LR
 GET https://api.verifik.co/v2/co/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`
 
 </details>

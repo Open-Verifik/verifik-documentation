@@ -1,13 +1,16 @@
-# List All Biometric Validations
+# Listar todas as validações biométricas
 
-> Retrieve a list of biometric validation records based on specified filters and parameters
+> Obtenha uma lista de registros de validação biométrica com base em filtros e parâmetros específicos
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/list-all-biometric-validations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/biometric-validations`
 
-Retrieves a list of biometric validation records based on specified filters and parameters.
+Obtenha uma lista paginada e filtrável dos registros de validação biométrica pertencentes ao seu cliente autenticado.
+
+- Consulta gratuita (0 créditos)
+- Com paginação e filtros
 
 ### Headers
 
@@ -20,14 +23,16 @@ Retrieves a list of biometric validation records based on specified filters and 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Page number (starts at 1). |
-| `perPage` | `Number` | No | — | Items per page (default: 20). Example: `10`. |
-| `offset` | `Number` | No | — | Alternative to page for skipping records. Example: `20`. |
-| `populates[]` | `Array` | No | — | Fields to populate with related data. Example: `populates[]=client&populates[]=project`. |
-| `whereclient` | `String` | No | — | Filter by client ID. Example: `where_client=507f1f77bcf86cd799439013`. |
-| `wherestatus` | `String` | No | — | Filter by validation status. Example: `where_status=validated`. |
-| `wheretype` | `String` | No | — | Filter by validation type. Example: `where_type=login`. |
-| `wherelivenessSession` | `String` | No | — | Filter by liveness session ID. Example: `where_livenessSession=674de8df21c72be3cc42b8a7`. |
+| `page` | `number` | No | `1` | Número da página (começa em `1`). |
+| `perPage` | `number` | No | `20` | Itens por página. Example: `10`. |
+| `offset` | `number` | No | — | Alternativa a `page` para pular registros. |
+| `populates[]` | `string[]` | No | — | Entidades relacionadas a popular. Values: `client`, `project`, `projectFlow`. |
+| `where_status` | `string` | No | — | Filtrar por status da validação. Values: `new`, `sent`, `validated`, `failed`, `expired`. Example: `validated`. |
+| `where_type` | `string` | No | — | Filtrar por tipo de validação. Values: `validation`, `login`, `onboarding`, `oneTimeLink`. Example: `login`. |
+| `where_livenessSession` | `string` | No | — | Filtrar pelo ObjectId da sessão de prova de vida. |
+| `in_status` | `string[]` | No | — | Filtrar por vários status (ex.: `in_status[]=validated&in_status[]=failed`). |
+| `where>_createdAt` | `string` | No | — | Filtrar registros criados após uma data ISO (ex.: `2026-12-01`). |
+| `sort` | `string` | No | `-createdAt` | Ordem de classificação (use o prefixo `-` para ordem decrescente). Example: `-createdAt`. |
 
 ### Example Query
 
@@ -35,24 +40,17 @@ Retrieves a list of biometric validation records based on specified filters and 
 {
   "page": 1,
   "perPage": 10,
-  "populates[]": [
-    "client",
-    "project"
-  ],
   "where_status": "validated",
   "where_type": "login",
-  "sort": "-createdAt",
-  "offset": "20",
-  "whereclient": "where_client=507f1f77bcf86cd799439013",
-  "wherestatus": "where_status=validated",
-  "wheretype": "where_type=login",
-  "wherelivenessSession": "where_livenessSession=674de8df21c72be3cc42b8a7"
+  "sort": "-createdAt"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Lista paginada de validações biométricas.
 
 ```json
 {
@@ -60,36 +58,13 @@ Retrieves a list of biometric validation records based on specified filters and 
   "data": [
     {
       "_id": "biometric_validation_123456789",
-      "client": {
-        "_id": "client_123456789",
-        "name": "Example Client",
-        "email": "client@example.com"
-      },
-      "project": {
-        "_id": "project_123456789",
-        "name": "Example Project",
-        "description": "Example project description"
-      },
-      "status": "completed",
+      "status": "validated",
       "identifier": "user@example.com",
       "type": "login",
-      "expiresAt": "2024-01-15T11:30:00Z",
-      "requires2FA": false,
-      "ipAddress": "192.168.1.1",
-      "biometricData": {
-        "quality": "good",
-        "livenessScore": 0.95
-      },
-      "verificationResults": {
-        "livenessDetection": "passed",
-        "identityMatch": "passed",
-        "qualityScore": 0.95,
-        "antiSpoofing": "passed"
-      },
+      "livenessScore": 0.95,
       "riskScore": 0.05,
-      "createdAt": "2024-01-15T10:30:00Z",
-      "updatedAt": "2024-01-15T10:32:00Z",
-      "completedAt": "2024-01-15T10:32:00Z"
+      "createdAt": "2026-12-09T10:30:00Z",
+      "updatedAt": "2026-12-09T10:32:00Z"
     }
   ],
   "pagination": {
@@ -101,33 +76,16 @@ Retrieves a list of biometric validation records based on specified filters and 
 }
 ```
 
-#### 400
+#### 401 Unauthorized
+
+Token Bearer ausente ou inválido.
 
 ```json
 {
-  "success": false,
-  "error": "Invalid query parameters",
-  "code": "INVALID_PARAMETERS"
+  "code": "UNAUTHORIZED",
+  "message": "Authentication required"
 }
 ```
-
-#### `where>_createdAt`
-
-Type: String
-Required: No
-
-Filter records created after date.
-
-Example: `where>_createdAt=2024-12-01`
-
-#### `sort`
-
-Type: String
-Required: No
-
-Sort order (prefix with `-` for descending).
-
-Example: `sort=-createdAt`
 
 Referência Markdown em texto simples
 
@@ -137,4 +95,5 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/biometric-validations
 ```
 
-- Query params: `page`, `perPage`, `offset`, `populates[]`, `whereclient`, `wherestatus`, `wheretype`, `wherelivenessSession`
+- Cabeçalhos: `Accept: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de consulta: `page`, `perPage`, `offset`, `populates[]`, `where_status`, `where_type`, `where_livenessSession`, `in_status`, `where>_createdAt`, `sort`.

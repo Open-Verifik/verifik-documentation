@@ -1,13 +1,13 @@
-# Create an App Registration Document Validation
+# Criar uma validação de documento para um cadastro de aplicativo
 
-> Create a document validation for an app registration to verify identity documents
+> Crie uma validação de documento para um cadastro de aplicativo e verifique documentos de identidade
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/app-registrations/create-an-app-registration-document-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/document-validations/app-registration`
 
-A Document Validation is an instance within Verifik's system that allows you to process and validate identity documents during the app registration process. This process ensures the authenticity of user documents and provides secure verification through various analysis methods.
+Uma validação de documento é uma instância no sistema da Verifik que permite processar e validar documentos de identidade durante o registro de aplicativo. Esse processo garante a autenticidade dos documentos dos usuários e oferece verificação segura por meio de vários métodos de análise.
 
 ### Headers
 
@@ -20,9 +20,9 @@ A Document Validation is an instance within Verifik's system that allows you to 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `image` | `string` | No | — | The base64 encoded image of the document that will be scanned and analyzed. Either image or backImage is required Example: `base64_encoded_document_image`. |
-| `backImage` | `string` | No | — | The base64 encoded image of the back side of the document that will be scanned and analyzed. Either image or backImage is required Example: `base64_encoded_back_image`. |
-| `force` | `boolean` | No | `s` | Use force to overwrite values from previous attempts. When set to true, this will allow creating a new document validation even if one already exists for the app registration. Defaults to false |
+| `image` | `string` | No | — | A imagem do documento codificada em base64 que será digitalizada e analisada. É obrigatório enviar image ou backImage Example: `base64_encoded_document_image`. |
+| `backImage` | `string` | No | — | A imagem do verso do documento codificada em base64 que será digitalizada e analisada. É obrigatório enviar image ou backImage Example: `base64_encoded_back_image`. |
+| `force` | `boolean` | No | `s` | Use force para substituir valores de tentativas anteriores. Quando definido como true, permite criar uma nova validação de documento mesmo que já exista uma para o registro de aplicativo. O padrão é false |
 
 ### Example Request Body
 
@@ -83,7 +83,7 @@ A Document Validation is an instance within Verifik's system that allows you to 
 }
 ```
 
-#### 409
+#### 409 (Already Exists)
 
 ```json
 {
@@ -92,26 +92,37 @@ A Document Validation is an instance within Verifik's system that allows you to 
 }
 ```
 
-#### 404 (App Registration Not Found)
+#### 409 (Document Liveness Failed)
 
 ```json
 {
-  "code": "appRegistration_not_found",
-  "message": "404:appRegistration_not_found"
+  "code": "document_liveness_failed",
+  "message": "409:document_liveness_failed",
+  "data": {
+    "documentLiveness": {
+      "_id": "69001b0d3440483cbaae2d68",
+      "isLive": false,
+      "aggregatedScore": 0.142,
+      "screenReplayScore": 0.142
+    }
+  }
 }
 ```
 
 > **WARNING**
-The JWT Token you should use when creating `App Registration Document Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+O token JWT que você deve usar ao criar `App Registration Document Validations` é fornecido pelo `App Registration` na criação. Você deve usar o token retornado ao criar um [registro de aplicativo](/verifik-pt/resources/app-registrations/create-an-app-registration) para autenticar esta requisição.
 
-### Notes
+### Notas
 
-- **App Registration Required**: This endpoint requires an active app registration session. You must use the token returned from creating an App Registration.
-- **At Least One Image Required**: Either `image` or `backImage` (or both) must be provided in the request.
-- **Document Processing**: Documents are processed using OCR (Optical Character Recognition) to extract and validate information.
-- **Status Values**: The document validation status can be `ASSESSING`, `VALIDATED`, `FAILED`, or other status values depending on the validation process.
-- **Credit Charging**: This endpoint automatically charges credits from your SmartEnroll plan.
-- **Force Flag**: Use the `force` parameter to overwrite existing document validations if needed.
+- **Registro de aplicativo obrigatório**: este endpoint exige uma sessão ativa de registro de aplicativo. Use o token retornado ao criar o registro de aplicativo.
+- **Pelo menos uma imagem é obrigatória**: a requisição deve conter `image` ou `backImage` (ou ambos).
+- **Processamento de documentos**: os documentos são processados com OCR (reconhecimento óptico de caracteres) para extrair e validar informações.
+- **Valores de status**: o status da validação de documento pode ser `ASSESSING`, `VALIDATED`, `FAILED` ou outros valores, dependendo do processo de validação.
+- **Cobrança de créditos**: este endpoint debita automaticamente créditos do seu plano SmartEnroll.
+- **Vivacidade de documentos na etapa 2 do SmartEnroll**: quando `projectFlow.documents.documentLiveness.enabled` é `true`, a Verifik executa automaticamente a Vivacidade de documentos na imagem do documento enviado, antes do OCR e da consulta aos registros.
+  - Ao detectar falsificação (`isLive: false`), a Verifik envia o webhook **`onboarding_document_liveness_failed`** (com o resumo forense) **antes** de retornar HTTP `409 document_liveness_failed`.
+  - Em caso de aprovação (`isLive: true`), o resumo **`documentLiveness`** preenchido é anexado ao registro `DocumentValidation` e incluído no webhook `onboarding_document_validation_created`.
+- **Indicador force**: use o parâmetro `force` para substituir validações de documento existentes, se necessário.
 
 Referência Markdown em texto simples
 
@@ -121,4 +132,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/document-validations/app-registration
 ```
 
-- Body params: `image`, `backImage`, `force`
+- Parâmetros do corpo: `image`, `backImage`, `force`

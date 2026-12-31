@@ -109,7 +109,7 @@ Un envoi réussi renvoie phoneGateway whatsapp et le statut sent.
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Cette route est POST, pas GET.
 - `whatsappTemplate` est facultatif : `authentication` ou `flow2`.
@@ -125,10 +125,10 @@ Un envoi réussi renvoie phoneGateway whatsapp et le statut sent.
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `phone: "3001234567"`, `countryCode: "+57"` | 200 lorsque l'OTP WhatsApp est envoyé. |
-| Valeur obligatoire absente | Omit `countryCode` | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez `countryCode` | 409 MissingParameter. |
 | Valeur inconnue | `whatsappTemplate: "flow2"`, `language: "es"` | 200 avec le modèle flow2 si language vaut es. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -138,4 +138,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/communication/whatsapp
 ```
 
-- Body params: `phone`, `countryCode`, `whatsappTemplate`, `language`
+- Paramètres du corps : `phone`, `countryCode`, `whatsappTemplate`, `language`

@@ -103,7 +103,7 @@ ESMA公布欧盟交易场所报告的金融工具停牌和摘牌。
 - **金融业尽职调查：** 在准入代理行、中介或供应商时使用该结果。
 - **制度证据：** 当内部程序点名该来源时，保留经认证的响应。
 
-### Notes
+### 备注
 
 - 请发送 `fullName` 或 `documentNumber`。至少提供一项。若两者都缺失，API 返回 HTTP 409，代码为 `MissingParameter`，消息为 `Either fullName or documentNumber must be provided`。
 - `foundInEsmaSuspensions` 在查询命中本名单记录时为 `true`，未命中时为 `false`。未命中时 `details` 为空对象。
@@ -120,4 +120,4 @@ ESMA公布欧盟交易场所报告的金融工具停牌和摘牌。
 GET https://api.verifik.co/v2/esma-suspensions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 查询参数：`fullName`、`documentNumber`

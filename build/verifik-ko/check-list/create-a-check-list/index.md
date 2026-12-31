@@ -102,7 +102,7 @@ JWT의 클라이언트가 소유한 목록을 만듭니다. 응답 data 객체�
 
 목록을 저장해도 조회가 실행되지 않으며 크레딧이 차감되지 않습니다. Smart-Agent에서는 생성 후 대시보드로 돌아갑니다. 이 API는 새 문서를 즉시 반환합니다.
 
-### Notes
+### 참고 사항
 
 - `name`만 필수입니다. 빈 목록을 만든 뒤 나중에 `featureCodes`를 추가할 수 있습니다.
 - 국가는 보낸 그대로 저장됩니다 (예: `Colombia`). ISO 코드가 아닙니다.
@@ -119,4 +119,4 @@ JWT의 클라이언트가 소유한 목록을 만듭니다. 응답 data 객체�
 POST https://api.verifik.co/v2/check-lists
 ```
 
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- 본문 매개변수: `name`, `countries`, `domains`, `featureCodes`, `status`

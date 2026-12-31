@@ -1,8 +1,8 @@
 ---
 id: world-bank
-title: World Bank Debarred Firms & Individuals
-description: Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices.
-slug: /background-check/international/world-bank
+title: "世界銀行の資格停止対象企業・個人"
+sidebar_label: "🌐 世界銀行の資格停止リスト"
+description: "汚職、詐欺、談合の行為により、世界銀行が融資する契約から排除されたサプライヤー、請負業者、個人を照合します。"
 hide_table_of_contents: true
 keywords:
   - v2/world-bank
@@ -10,36 +10,37 @@ keywords:
   - world bank debarred firms
   - inhabilitados banco mundial
   - multilateral cross-debarment
+slug: /background-check/international/world-bank
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# World Bank Debarred Firms & Individuals
+# 世界銀行の資格停止対象企業・個人
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/world-bank"
-	title="World Bank Debarred Firms & Individuals"
-	summary="Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices."
+	title="世界銀行の資格停止対象企業・個人"
+	summary="汚職、詐欺、談合の行為により、世界銀行が融資する契約から排除されたサプライヤー、請負業者、個人を照合します。"
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "リクエスト形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "クライアントの JWT 認証トークン"
 		}
 	]}
 	queryParams={[
@@ -47,20 +48,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Company or individual name to search. Required if document parameters are not provided.",
+			"description": "検索する会社名または個人名。書類のパラメータを指定しない場合は必須です。",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Tax registration ID or national identity number. Required if fullName is not provided."
+			"description": "税務登録 ID または国民識別番号。fullName を指定しない場合は必須です。"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., NIT, EIN, CC, PAS). Default: CC.",
+			"description": "書類の種類（例: NIT、EIN、CC、PAS）。デフォルト: CC。",
 			"default": "CC"
 		}
 	]}
@@ -124,38 +125,38 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **World Bank Listing of Ineligible Firms & Individuals** contains businesses and individuals that have been sanctioned and declared ineligible to be awarded World Bank-financed contracts. Debarments are adjudicated under World Bank Group Sanctions Procedures for fraudulent, corrupt, collusive, coercive, or obstructive practices.
+**World Bank Listing of Ineligible Firms & Individuals** には、制裁を受け、世界銀行が融資する契約の受注資格がないと宣言された企業と個人が掲載されています。排除措置は、詐欺、汚職、談合、強要、妨害の行為に対し、世界銀行グループの制裁手続きに基づいて決定されます。
 
-Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multilateral Cross-Debarment Agreement)**, debarments exceeding one year are cross-enforced by participating multilateral development banks (IDB, ADB, EBRD, and AfDB).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Procurement & Tender Compliance:** Verify that bidding engineering firms and consultants are not subject to multilateral debarment before contract award.
-- **Multilateral Financing Compliance:** Comply with international development project guidelines prohibiting subcontracting with debarred entities.
-- **Corporate Vendor Onboarding:** Screen global suppliers and consortium partners in public works and infrastructure projects.
+2010 年の **Agreement for Mutual Enforcement of Debarment Decisions（多国間相互排除協定）** により、1 年を超える排除措置は、参加する国際開発金融機関（IDB、ADB、EBRD、AfDB）によって相互に適用されます。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Endpoint | Expected Result |
+### ユースケース
+
+- **調達・入札のコンプライアンス:** 契約を発注する前に、入札するエンジニアリング会社やコンサルタントが多国間の排除措置を受けていないことを確認します。
+- **多国間融資のコンプライアンス:** 排除対象団体への下請けを禁じる国際開発プロジェクトの指針を遵守します。
+- **法人取引先のオンボーディング:** 公共事業やインフラ案件のグローバルサプライヤーとコンソーシアムのパートナーを照合します。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | エンドポイント | 期待される結果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/world-bank` | Debarred record found (`foundInWorldBank: true`). |
-| Even Document `10000002` | `/v2/world-bank` | Clean record (`foundInWorldBank: false`). |
+| 奇数の書類番号 `10000001` | `/v2/world-bank` | 排除措置の記録あり（`foundInWorldBank: true`）。 |
+| 偶数の書類番号 `10000002` | `/v2/world-bank` | 該当なし（`foundInWorldBank: false`）。 |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/world-bank
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`
 
 </details>

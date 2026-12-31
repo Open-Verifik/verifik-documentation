@@ -1,13 +1,13 @@
-# 🇺🇸 United States - Vehicle by VIN
+# 🇺🇸 美国 - 按 VIN 查询车辆
 
-> US vehicle validation by 17-character VIN (NHTSA decode)
+> 通过 17 位 VIN 验证美国车辆（NHTSA 解码）
 > Canonical docs: https://docs.verifik.co/verifik-zh/vehicle-validation/united-states/vehicle-by-vin/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/usa/vehicle-by-vin`
 
-Decode a U.S. vehicle by VIN using the vin query parameter (exactly 17 characters).
+使用 vin 查询参数（必须为 17 个字符）按 VIN 解码美国车辆。
 
 ### Headers
 
@@ -20,7 +20,7 @@ Decode a U.S. vehicle by VIN using the vin query parameter (exactly 17 character
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `vin` | `string` | Yes | — | 17-character VIN (letters and digits, no spaces). Example: `1G3AK47A7CM535209`. |
+| `vin` | `string` | Yes | — | 17 位 VIN（字母和数字，不含空格）。 Example: `1G3AK47A7CM535209`. |
 
 ### Example Query
 
@@ -78,20 +78,20 @@ Decode a U.S. vehicle by VIN using the vin query parameter (exactly 17 character
 }
 ```
 
-This service decodes a **17-character vehicle identification number (VIN)** for a U.S. market vehicle and returns structured vehicle attributes (make, model, model year, engine, body class, and related fields) sourced from NHTSA VPIC-style data.
+此服务解码美国市场车辆的 **17 位车辆识别码（VIN）**，并返回来自 NHTSA VPIC 类数据的结构化车辆属性（品牌、型号、车型年份、发动机、车身类型及相关字段）。
 
-## Features
+## 功能
 
-- **VIN decode**: 17-character VIN validation and decode
-- **NHTSA-aligned data**: Structured technical and descriptive fields when available
-- **Consistent with plate lookup**: Same normalized vehicle object shape as the U.S. plate endpoint where applicable
+- **VIN 解码**：17 位 VIN 验证与解码
+- **符合 NHTSA 的数据**：在可用时提供结构化的技术和描述字段
+- **与车牌查询一致**：在适用情况下，采用与美国车牌接口相同的规范化车辆对象结构
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/usa/vehicle-by-vin
 ```
 
-- Query params: `vin`
+- 查询参数：`vin`

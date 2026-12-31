@@ -150,7 +150,7 @@ Créez une Check List sur le client authentifié. `name` est obligatoire. Les pa
 
 Enregistrer la liste n’exécute pas de consultations et ne consomme pas de crédits. Dans Smart-Agent, la création vous ramène au tableau de bord ; cette API renvoie le nouveau document immédiatement.
 
-### Notes
+### Remarques
 
 - `name` est le seul champ obligatoire. Vous pouvez créer une liste vide et ajouter des `featureCodes` plus tard.
 - Les pays sont stockés tels que vous les envoyez (par exemple `Colombia`). Ce ne sont pas des codes ISO.
@@ -168,6 +168,6 @@ Enregistrer la liste n’exécute pas de consultations et ne consomme pas de cr�
 POST https://api.verifik.co/v2/check-lists
 ```
 
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- Paramètres du corps : `name`, `countries`, `domains`, `featureCodes`, `status`
 
 </details>

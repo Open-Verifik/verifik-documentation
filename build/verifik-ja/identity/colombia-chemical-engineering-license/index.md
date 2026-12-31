@@ -126,10 +126,10 @@
 | シナリオ | パラメータ | 結果 |
 | :--- | :--- | :--- |
 | 情報源に記録あり | `documentNumber: "79876543"` | 免許と制裁項目付きの 200。 |
-| 必須値が無い | `fullName: "LUIS GOMEZ"` only | 氏名だけでは受け付けず 409。 |
+| 必須値が無い | `fullName: "LUIS GOMEZ"` のみ | 氏名だけでは受け付けず 409。 |
 | 不明な値 | `documentNumber: "000000000"` | CPIQ に行が無いと 404 NotFound。 |
 
-401 when the bearer token is missing or rejected.
+Bearer トークンがない、または拒否された場合は 401 です。
 
 プレーンテキスト Markdown リファレンス
 
@@ -139,4 +139,4 @@
 GET https://api.verifik.co/v2/co/cpiq
 ```
 
-- Query params: `documentNumber`, `licenseNumber`
+- クエリパラメータ: `documentNumber`、`licenseNumber`

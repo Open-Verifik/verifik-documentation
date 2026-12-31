@@ -142,16 +142,16 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 식별자로 선거 상태를 검증하려면 **[멕시코 — INE 검증](/verifik-ko/identity/mexico-ine)** (`v2/mx/ine`)을 사용하세요. CURP는 **[멕시코 시민(CURP)](/verifik-ko/identity/mexico)** (`v2/mx/curp`)을 사용하세요.
 
-## API reference
+## API 참조
 
-### Notes
+### 참고 사항
 
 - `front` is required; `back` is optional but recommended for CIC, OCR, citizen identifier, and MRZ fields.
 - Images may be public URLs or base64 (with or without `data:` prefix). Supported formats: JPG, JPEG, PNG, GIF, PDF.
-- Identifiers sent to the INE nominal list validation use these formats: `cic` and `citizen_identifier` are 9 digits, `ocr` is 13 digits, `elector_key` is 18 alphanumeric uppercase characters, and `emission_number` is 1–2 digits. Invalid formats are rejected before any charge.
-- The INE nominal list validation can take around 50 seconds. Set the client request timeout to at least 60 seconds.
-- Billed as **`mexico_api_ine_ocr`** once for the combined Verifik OCR and INE nominal list validation, and only on a successful **200** (including a negative electoral verdict). **4xx** and **5xx** responses are not charged.
-- If the lookup cannot finish in time, or the service is temporarily unavailable, the API returns a retryable **409** with message `Endpoint timed out, try again later.` Retrying later is safe and will not double-charge.
+- INE 선거인 명부 검증에 전송되는 식별자의 형식은 다음과 같습니다: `cic`와 `citizen_identifier`는 9자리, `ocr`은 13자리, `elector_key`는 대문자 영숫자 18자, `emission_number`는 1~2자리입니다. 잘못된 형식은 과금 전에 거부됩니다.
+- INE 선거인 명부 검증에는 약 50초가 걸릴 수 있습니다. 클라이언트 요청 제한 시간을 최소 60초로 설정하세요.
+- Verifik OCR과 INE 선거인 명부 검증을 합쳐 **`mexico_api_ine_ocr`** 로 한 번만 청구되며, 성공한 **200** 응답(부정적 선거인 판정 포함)에만 청구됩니다. **4xx** 및 **5xx** 응답은 과금되지 않습니다.
+- 조회를 제시간에 완료할 수 없거나 서비스를 일시적으로 사용할 수 없는 경우 API는 재시도 가능한 **409**와 함께 `Endpoint timed out, try again later.` 메시지를 반환합니다. 나중에 재시도해도 안전하며 이중으로 과금되지 않습니다.
 - Sandbox: any valid `front` string returns a fixture; a `front` value containing `404` returns **404**.
 - Related: [Mexico — INE Validation](/verifik-ko/identity/mexico-ine), [Mexican Citizen (CURP)](/verifik-ko/identity/mexico).
 
@@ -164,6 +164,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 POST https://api.verifik.co/v2/mx/ine/ocr
 ```
 
-- Body params: `front`, `back`
+- 본문 매개변수: `front`, `back`
 
 </details>

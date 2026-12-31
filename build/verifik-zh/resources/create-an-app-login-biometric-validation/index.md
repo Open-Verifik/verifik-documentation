@@ -1,13 +1,13 @@
-# Create an App Login Biometric Validation
+# 创建应用登录生物识别验证
 
-> Create a biometric validation specifically for app login flow
+> 创建专用于应用登录流程的生物识别验证
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/create-an-app-login-biometric-validation/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/biometric-validations/app-login`
 
-Create a biometric validation specifically for app login flow
+创建专用于应用登录流程的生物识别验证
 
 ### Headers
 
@@ -20,18 +20,18 @@ Create a biometric validation specifically for app login flow
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique identifier for the project where this biometric validation will be used. Example: `507f1f77bcf86cd799439011`. |
-| `projectFlow` | `string` | Yes | — | The unique identifier for the project flow configuration. Example: `507f1f77bcf86cd799439015`. |
-| `identifier` | `string` | Yes | — | A unique identifier for the user or session (e.g., email, phone, or custom ID). Example: `user@example.com`. |
-| `type` | `string` | Yes | — | Must be set to login for this endpoint. |
-| `expiresAt` | `string` | No | — | Optional expiration date for the validation session. Example: `2024-12-31T23:59:59.000Z`. |
-| `redirectUrl` | `string` | No | — | Optional URL for redirect after validation. Example: `https://yourapp.com/success`. |
-| `webhookUrl` | `string` | No | — | Optional webhook URL for validation notifications. Example: `https://yourapp.com/webhook`. |
-| `requires2FA` | `boolean` | No | — | Optional flag indicating if two-factor authentication is required. Example: `false`. |
-| `ipAddress` | `string` | No | — | Optional IP address of the user. Example: `192.168.1.1`. |
-| `sendViaEmail` | `boolean` | No | — | Optional flag to send validation link via email. Example: `true`. |
-| `email` | `string` | No | — | Email address to send validation link to (required if sendViaEmail is true). Example: `user@example.com`. |
-| `language` | `string` | No | `s` | Language for email templates (en/es). Defaults to "en". |
+| `project` | `string` | Yes | — | 将使用此生物识别验证的项目的唯一标识符。 Example: `507f1f77bcf86cd799439011`. |
+| `projectFlow` | `string` | Yes | — | 项目流程配置的唯一标识符。 Example: `507f1f77bcf86cd799439015`. |
+| `identifier` | `string` | Yes | — | 用户或会话的唯一标识符（例如邮箱、电话或自定义 ID）。 Example: `user@example.com`. |
+| `type` | `string` | Yes | — | 对于此接口，必须设为 login。 |
+| `expiresAt` | `string` | No | — | 验证会话的到期日期（可选）。 Example: `2024-12-31T23:59:59.000Z`. |
+| `redirectUrl` | `string` | No | — | 验证后的可选重定向 URL。 Example: `https://yourapp.com/success`. |
+| `webhookUrl` | `string` | No | — | 用于验证通知的可选 Webhook URL。 Example: `https://yourapp.com/webhook`. |
+| `requires2FA` | `boolean` | No | — | 表示是否需要双重认证的可选标志。 Example: `false`. |
+| `ipAddress` | `string` | No | — | 用户的 IP 地址（可选）。 Example: `192.168.1.1`. |
+| `sendViaEmail` | `boolean` | No | — | 通过邮件发送验证链接的可选标志。 Example: `true`. |
+| `email` | `string` | No | — | 用于接收验证链接的邮箱地址（sendViaEmail 为 true 时必填）。 Example: `user@example.com`. |
+| `language` | `string` | No | `s` | 邮件模板的语言（en/es）。默认为 "en"。 |
 
 ### Example Request Body
 
@@ -119,27 +119,27 @@ Create a biometric validation specifically for app login flow
 }
 ```
 
-### Overview
+### 概述
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the login process. This endpoint is specifically designed for users who are in the middle of an app login flow.
+生物识别验证是 Verifik 系统中的一个实例，可在登录过程中通过人脸识别和活体检测来处理和验证用户身份。此接口专为正处于应用登录流程中的用户设计。
 
-### Features
+### 功能
 
-- **Login-Specific Validation**: Designed specifically for app login biometric validation flows
-- **Liveness Detection**: Advanced facial recognition with anti-spoofing technology
-- **Secure Sessions**: Automatic creation of secure liveness sessions with expiration
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Email Integration**: Optional email notifications with validation links
-- **Webhook Support**: Real-time notifications for validation events
-- **Multi-language Templates**: Support for English and Spanish email templates
-- **Security Features**: IP address tracking and 2FA support
+- **登录专用验证**：专为应用登录生物识别验证流程设计
+- **活体检测**：具备防伪冒技术的先进人脸识别
+- **安全会话**：自动创建带有效期的安全活体检测会话
+- **多种编程语言**：支持 JavaScript、Python、PHP 和 Swift
+- **邮件集成**：可选的邮件通知，附带验证链接
+- **支持 Webhook**：实时通知验证事件
+- **多语言模板**：支持英文和西班牙文邮件模板
+- **安全功能**：IP 地址跟踪和 2FA 支持
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 POST https://api.verifik.co/v2/biometric-validations/app-login
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`
+- 请求体参数：`project`、`projectFlow`、`identifier`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`requires2FA`、`ipAddress`、`sendViaEmail`、`email`、`language`

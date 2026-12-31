@@ -1,173 +1,80 @@
 ---
 id: liveness-score
-title: Liveness Score
-description: Liveness score for a single face image (stable public API)
+title: "라이브니스 점수"
+sidebar_label: "라이브니스 점수"
+description: "단일 얼굴 이미지의 라이브니스 점수(안정적인 공개 API)"
 hide_table_of_contents: true
 keywords:
   - v2/face-recognition/liveness-score
-  - /v2/face-recognition/liveness-score
-  - v2 face-recognition liveness-score
-  - api/face-recognition/liveness-score
-  - /api/face-recognition/liveness-score
-  - api face-recognition liveness-score
-  - api.verifik.co/v2/face-recognition/liveness-score
-  - 'https://api.verifik.co/v2/face-recognition/liveness-score'
-  - POST v2/face-recognition/liveness-score
   - POST /v2/face-recognition/liveness-score
-  - face-recognition/liveness-score
-  - /face-recognition/liveness-score
+slug: /biometrics/liveness-score
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Liveness Score
+# 라이브니스 점수
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/liveness-score"
-	title="Liveness Score"
-	summary="Returns a liveness score and pass/fail outcome for a single face image using Verifik’s presentation attack detection (PAD) stack. Use this when you need the score-focused liveness contract."
+	title="얼굴 라이브니스 점수"
+	summary="iBeta Level 2 인증을 받은 Verifik 생체 인식 기술을 사용하여 단일 이미지의 패시브 프레젠테이션 공격 탐지(PAD) 라이브니스 점수와 통과/실패 결과를 반환합니다."
+	badges={[
+		{ label: "iBeta 레벨 2 인증", tone: "success" },
+		{ label: "ISO 30107 레벨 1 및 2 PAD", tone: "info" },
+		{ label: "/liveness와 동일한 AppFeature 과금", tone: "neutral" },
+	]}
 	headers={[
-		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	bodyParams={[
-		{
-			"name": "os",
-			"type": "string",
-			"required": true,
-			"description": "Origin of capture. Suggested: DESKTOP, IOS, ANDROID.",
-			"example": "DESKTOP"
-		},
-		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Base64 image data (data URI or raw base64). If an https URL is provided, it will be downloaded and converted internally.",
-			"example": "<base64 or https url>"
-		},
-		{
-			"name": "collectionid",
-			"type": "string",
-			"required": false,
-			"description": "Optional collection to associate with the liveness attempt."
-		},
-		{
-			"name": "livenessminscore",
-			"type": "number",
-			"required": false,
-			"description": "Threshold for pass/fail. Default: 0.6.",
-			"default": 0.6
-		}
+		{ name: "os", type: "string", required: true, enum: ["DESKTOP", "IOS", "ANDROID"], example: "DESKTOP", description: "캡처 출처(`DESKTOP`, `IOS`, `ANDROID`)." },
+		{ name: "image", type: "string", required: true, example: "<base64 or https url>", description: "Base64 이미지 데이터(data URI 또는 원시 base64) 또는 `https` URL(내부에서 다운로드하여 변환)." },
+		{ name: "collection_id", type: "string", required: false, description: "라이브니스 시도와 연결할 선택적 컬렉션." },
+		{ name: "liveness_min_score", type: "number", required: false, default: 0.6, example: 0.6, description: "통과/실패 임계값(`liveness_score > min_score`)." },
 	]}
-	sampleBody={{
-		"os": "DESKTOP",
-		"image": "<base64 or https url>",
-		"liveness_min_score": 0.6
-	}}
+	sampleBody={{ os: "DESKTOP", image: "<base64 or https url>", liveness_min_score: 0.6 }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"id": "JQ4RM",
-				"data": {
-					"passed": true,
-					"min_score": 0.6,
-					"liveness_score": 0.98
-				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "January 16, 2024 3:44 PM"
-				}
-			}
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "패시브 얼굴 라이브니스 점수 및 통과/실패 판정.",
+			body: {
+				id: "JQ4RM",
+				data: { passed: true, min_score: 0.6, liveness_score: 0.98 },
+				signature: { message: "Certified by Verifik.co", dateTime: "January 16, 2024 3:44 PM" },
+			},
 		},
-		{
-			"status": 401,
-			"id": "401-1",
-			"label": "401/403",
-			"body": {
-				"message": "Authentication required",
-				"code": "UNAUTHORIZED"
-			}
-		},
-		{
-			"status": 401,
-			"id": "401-2",
-			"label": "401/403 (2)",
-			"body": {
-				"message": "token_expired",
-				"code": "FORBIDDEN"
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"message": "\"os\" is required",
-				"code": "MissingParameter"
-			}
-		},
-		{
-			"status": 500,
-			"id": "500-4",
-			"label": "500",
-			"body": {
-				"message": "internal_error",
-				"code": "ERROR"
-			}
-		}
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"os" is required', code: "MissingParameter" } },
 	]}
 />
 
-### vs `/liveness`
+## vs `/liveness`
 
 | | `POST .../liveness` | `POST .../liveness-score` |
 | --- | --- | --- |
-| Use | Standard liveness detection | Score-focused liveness response |
-| Billing | Liveness AppFeature | Same liveness AppFeature (path rewritten for credits) |
-| Body | `os`, `image`, optional `collection_id`, `liveness_min_score` | Same |
+| 용도 | 표준 라이브니스 감지 | 점수 중심의 라이브니스 응답 |
+| 과금 | 라이브니스 AppFeature | 동일한 라이브니스 AppFeature(크레딧 처리를 위해 경로 재작성) |
+| 본문 | `os`, `image`, 선택 사항: `collection_id`, `liveness_min_score` | 동일 |
 
-### Presentation attack detection (PAD)
+## 이미지 요구 사항
 
-Verifik’s face liveness (including this endpoint and [`/liveness`](/biometrics/liveness)) uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.
-
-### Image requirements
-
-Liveness rejects unusable frames before scoring them, so capture quality drives your pass rate. The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of padding from the image borders, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw. Sunglasses and fish-eye lenses are not supported.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the guidance to show users for each one.
-
-### Notes
-
-- Ensure `Authorization: Bearer <token>` is present; otherwise you will receive 401/403.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
-- Pass/fail is determined by `liveness_score > min_score` (default `min_score` is 0.6, configurable via `liveness_min_score`).
-- Credits are charged against the same feature as [`/liveness`](/biometrics/liveness).
-- Optional `collection_id` is validated for the authenticated client.
+프레임에는 완전히 보이는 얼굴이 하나만 있어야 하며, 얼굴 영역은 최소 `224x224`픽셀, 테두리 여백은 최소 25픽셀, 동공 간 거리는 최소 80픽셀, 상하 또는 좌우 각도는 ±30° 이내여야 합니다. [얼굴 이미지 요구 사항](/verifik-ko/biometrics/face-image-requirements)을 참고하세요.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/face-recognition/liveness-score
 ```
 
-- Body params: `os`, `image`, `collectionid`, `livenessminscore`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 본문: `os`, `image`. 선택: `collection_id`, `liveness_min_score`(기본값 `0.6`).
 
 </details>

@@ -7,10 +7,10 @@
 
 **DELETE** `https://api.verifik.co/v2/biometric-validations/{id}`
 
-Permanently deletes the Biometric Validation associated with an App Registration and cleanly unlinks both the biometricValidation and person references so the user can re-enroll or be purged.
+アプリ登録に関連付けられた生体認証検証を完全に削除し、biometricValidation と person の両方の参照を解除します。これにより、ユーザーの再登録やデータの完全消去が可能になります。
 
-- Permanent irreversible delete
-- Unlinks AppRegistration & Person
+- 元に戻せない完全削除
+- AppRegistration と Person の関連付けを解除
 
 ### Headers
 
@@ -23,7 +23,7 @@ Permanently deletes the Biometric Validation associated with an App Registration
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal ObjectId of the App Registration / Biometric Validation to delete. Example: `674de8df21c72be3cc42b8a7`. |
+| `id` | `string` | Yes | — | 削除するアプリ登録／生体認証検証の 24 文字の 16 進数 ObjectId。 Example: `674de8df21c72be3cc42b8a7`. |
 
 ### Example Path Parameters
 
@@ -37,7 +37,7 @@ Permanently deletes the Biometric Validation associated with an App Registration
 
 #### 200 OK
 
-Biometric Validation deleted and unlinked from the App Registration.
+生体認証検証が削除され、アプリ登録との紐付けが解除されました。
 
 ```json
 {
@@ -50,7 +50,7 @@ Biometric Validation deleted and unlinked from the App Registration.
 
 #### 403 Forbidden
 
-Token lacks required `appRegistrationId` claim or delete permission.
+トークンに必須の `appRegistrationId` クレームまたは削除権限がありません。
 
 ```json
 {
@@ -61,7 +61,7 @@ Token lacks required `appRegistrationId` claim or delete permission.
 
 #### 404 Not Found
 
-Associated App Registration or Biometric Validation not found.
+関連するアプリ登録または生体認証検証が見つかりません。
 
 ```json
 {
@@ -70,10 +70,10 @@ Associated App Registration or Biometric Validation not found.
 }
 ```
 
-> **WARNING: Permanent action**
-Deleting a Biometric Validation permanently removes the biometric record and clears the `biometricValidation` link on the associated `AppRegistration`.
+> **WARNING: 元に戻せない操作**
+生体認証検証を削除すると、生体認証レコードが完全に削除され、関連する `AppRegistration` の `biometricValidation` リンクが消去されます。
 
-Plaintext Markdown Reference
+プレーンテキストの Markdown リファレンス
 
 ### Endpoint
 
@@ -81,5 +81,5 @@ Plaintext Markdown Reference
 DELETE https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- ヘッダー: `Accept: application/json`、`Authorization: Bearer <token>`
+- パスパラメータ: `id`（必須）。

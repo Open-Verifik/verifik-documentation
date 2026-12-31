@@ -1,8 +1,8 @@
 ---
 id: colombia-rama-jepms
-title: Colombia — Sentence Execution Courts (JEPMS)
-description: Query penal execution dockets, sentence compliance, custodial status (PPL), and parole orders across 25 Colombian JEPMS judicial districts.
-slug: /background-check/colombia-rama-jepms
+title: "哥伦比亚 — 刑罚执行法院（JEPMS）"
+sidebar_label: "🇨🇴 哥伦比亚 — 刑罚执行法院 (JEPMS)"
+description: "查询哥伦比亚 25 个 JEPMS 司法辖区的刑罚执行案卷、服刑情况、羁押状态（PPL）和假释裁定。"
 hide_table_of_contents: true
 keywords:
   - v2/co/rama/jepms
@@ -13,18 +13,19 @@ keywords:
   - jepms rama judicial
   - antecedentes penales rama judicial
   - consulta reclusos ppl colombia
+slug: /background-check/colombia-rama-jepms
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Colombia — Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)
+# 哥伦比亚 — Juzgados de Ejecución de Penas y Medidas de Seguridad（JEPMS）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/rama/jepms"
-	title="Colombia — Sentence Execution Courts (JEPMS)"
-	summary="*Alias route:* GET https://api.verifik.co/v2/co/rama/juzgado/expedientes"
+	title="哥伦比亚 — 刑罚执行法院（JEPMS）"
+	summary="*别名路由：* GET https://api.verifik.co/v2/co/rama/juzgado/expedientes"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,27 +51,27 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Colombian national ID or foreigner ID number. Required if lastName is not specified.",
+			"description": "哥伦比亚国民身份证或外国人身份证号码。未指定 lastName 时必填。",
 			"example": "75086330"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CC (default), CE, PAS, TI.",
+			"description": "证件类型：CC（默认）、CE、PAS、TI。",
 			"example": "CC"
 		},
 		{
 			"name": "lastName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Defendant surname. Required if documentNumber is not provided."
+			"description": "被告人姓氏。未提供 documentNumber 时必填。"
 		},
 		{
 			"name": "city",
 			"type": "string",
 			"required": false,
-			"description": "Judicial city district slug (e.g. bogota, medellin, cali). Defaults to bogota. Set to all to search all major judicial circuits concurrently.",
+			"description": "司法辖区城市标识（例如 bogota、medellin、cali）。默认为 bogota。设为 all 可同时搜索所有主要司法辖区。",
 			"default": "s",
 			"example": "bogota"
 		}
@@ -139,55 +140,55 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Juzgados de Ejecución de Penas y Medidas de Seguridad (JEPMS)** are specialized courts within the Colombian Judiciary (**Rama Judicial**) tasked with supervising the execution, enforcement, and compliance of criminal sentences and security measures under the Colombian Penal Code (*Ley 599 de 2000*) and Criminal Procedure Code (*Ley 906 de 2004*).
+<strong>Juzgados de Ejecución de Penas y Medidas de Seguridad（JEPMS）</strong>是哥伦比亚司法机关（**Rama Judicial**）内的专门法院，负责监督依据哥伦比亚刑法（*Ley 599 de 2000*）和刑事诉讼法（*Ley 906 de 2004*）作出的刑事判决和保安处分的执行、落实与遵守。
 
-Unlike general trial court dockets, JEPMS records specifically track individuals who have received formal criminal convictions. The system provides real-time visibility into prison execution status (*PPL - Persona Privada de la Libertad*), home detention (*prisión domiciliaria*), conditional parole (*libertad condicional*), work-release benefits, and sentence termination orders.
+与普通审判法院的案卷不同，JEPMS 记录专门追踪已被正式刑事定罪的个人。该系统可实时显示监狱服刑状态（*PPL - Persona Privada de la Libertad*）、居家监禁（*prisión domiciliaria*）、假释（*libertad condicional*）、外出工作许可以及刑罚终止裁定。
 
 ---
 
-## Supported Judicial Districts
+## 支持的司法辖区
 
-The API connects directly to the official judicial information system across **25 judicial districts**:
+API 直接连接覆盖 **25 个司法辖区**的官方司法信息系统：
 
-| Region | Supported City Slugs |
+| 地区 | 支持的城市标识 |
 | :--- | :--- |
-| **Capital & Central** | `bogota`, `tunja`, `ibague`, `neiva`, `villavicencio`, `acacias` |
-| **Antioquia & Coffee Axis** | `medellin`, `pereira`, `manizales`, `armenia` |
-| **Southwestern** | `cali`, `palmira`, `buga`, `popayan`, `pasto`, `florencia` |
-| **Caribbean & Northern** | `barranquilla`, `cartagena`, `santamarta`, `valledupar`, `monteria`, `bucaramanga` |
-| **Frontier & Amazonian** | `arauca`, `quibdo`, `leticia` |
+| **首都与中部** | `bogota`, `tunja`, `ibague`, `neiva`, `villavicencio`, `acacias` |
+| **安蒂奥基亚与咖啡区** | `medellin`, `pereira`, `manizales`, `armenia` |
+| **西南部** | `cali`, `palmira`, `buga`, `popayan`, `pasto`, `florencia` |
+| **加勒比与北部** | `barranquilla`, `cartagena`, `santamarta`, `valledupar`, `monteria`, `bucaramanga` |
+| **边境与亚马孙** | `arauca`, `quibdo`, `leticia` |
 
 ---
 
-## API Reference
+## API 参考
 
-### Use Cases
+### 使用场景
 
-- **Enhanced Criminal Record Verification:** Goes beyond police clearance certificates by identifying active sentence execution proceedings, probation conditions, and pending arrest warrants.
-- **High-Trust Hiring & Security Clearances:** Essential for security guards, bullion transport, armored logistics, education staff, and executive leadership positions.
-- **Legal Compliance:** Ascertain whether an individual is subject to civil rights disqualifications (*inhabilidad para el ejercicio de funciones públicas*) stemming from an ongoing criminal sentence.
+- **强化犯罪记录核验：** 不仅限于警方无犯罪证明，还可识别正在进行的刑罚执行程序、缓刑条件和未执行的逮捕令。
+- **高信任度招聘与安全审查：** 对保安人员、贵重物品运输、武装押运、教育人员和高管职位至关重要。
+- **法律合规：** 确认个人是否因正在执行的刑罚而被剥夺公民权利资格（*inhabilidad para el ejercicio de funciones públicas*）。
 
 ---
 
-## Sandbox Probes
+## 沙盒测试
 
-Test deterministic execution scenarios in sandbox environments:
+在沙盒环境中测试结果固定的执行场景：
 
-| Identifier | Type | City | Expected Behavior |
+| 标识符 | 类型 | 城市 | 预期行为 |
 | :--- | :--- | :--- | :--- |
-| `75086330` | `CC` | `bogota` | Active penal execution docket (`hasRecords: true`, `pplStatus: "EN_LIBERTAD_CONDICIONAL"`). |
-| `10254228` | `CC` | `medellin` | Historical docket with completed/extinguished penalty (`pplStatus: "EXTINGUIDA"`). |
-| `12345678` | `CC` | `bogota` | Clean record (`hasRecords: false`, `totalRecords: 0`). |
+| `75086330` | `CC` | `bogota` | 有效的刑罚执行案卷（`hasRecords: true`、`pplStatus: "EN_LIBERTAD_CONDICIONAL"`）。 |
+| `10254228` | `CC` | `medellin` | 刑罚已执行完毕/已消灭的历史案卷（`pplStatus: "EXTINGUIDA"`）。 |
+| `12345678` | `CC` | `bogota` | 无相关记录（`hasRecords: false`、`totalRecords: 0`）。 |
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/co/rama/jepms
 ```
 
-- Query params: `documentNumber`, `documentType`, `lastName`, `city`
+- 查询参数：`documentNumber`、`documentType`、`lastName`、`city`
 
 </details>

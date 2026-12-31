@@ -154,4 +154,4 @@ Verifik は、ラテンアメリカおよびヨーロッパ全域における本
 GET https://api.verifik.co/v2/es/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `expirationDate`, `supportNumber`
+- クエリパラメータ: `documentType`、`documentNumber`、`expirationDate`、`supportNumber`

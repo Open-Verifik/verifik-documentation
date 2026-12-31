@@ -1,6 +1,6 @@
-# Create a Name Validation
+# Créer une validation de nom
 
-> Perform name validation by comparing names extracted from documents with official government records
+> Validez un nom en comparant les noms extraits des documents avec les registres officiels de l'État
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/create-a-name-validation/
 
 ### Endpoint
@@ -20,7 +20,7 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Example Path Parameters
 
@@ -95,12 +95,12 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 Name validation is currently supported for the following regions and document types:
 
-| Region       | Document Type | Description                  |
+| Région       | Type de document | Description                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Diplomatic ID Card |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **Panama**   | `CCPA`        | Carte d'identité nationale panaméenne      |
+| **Colombie** | `CC`          | Carte d'identité nationale colombienne   |
+| **Colombie** | `DRCC`        | Colombian Diplomatic ID Card |
+| **Chili**    | `CL`          | Carte d'identité nationale chilienne     |
 
 > **INFO**
 **Note**: Support for additional regions and document types may be available. Contact your account manager for the most up-to-date list of supported countries and document types.
@@ -113,4 +113,4 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

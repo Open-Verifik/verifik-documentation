@@ -1,8 +1,8 @@
 ---
 id: list-all-app-logins
-title: List All App Logins
-description: Retrieve a list of all app login attempts with detailed validation information
-slug: /resources/list-all-app-logins
+title: "列出所有应用登录"
+sidebar_label: "列出所有应用登录"
+description: "获取所有应用登录尝试的列表及详细验证信息"
 hide_table_of_contents: true
 keywords:
   - v2/app-logins
@@ -17,18 +17,19 @@ keywords:
   - GET /v2/app-logins
   - app-logins
   - /app-logins
+slug: /resources/list-all-app-logins
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All App Logins
+# 列出所有应用登录
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-logins"
-	title="List All App Logins"
-	summary="Retrieve a list of all app login attempts with detailed validation information"
+	title="列出所有应用登录"
+	summary="获取所有应用登录尝试的列表及详细验证信息"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -48,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "number",
 			"required": false,
-			"description": "Specifies the page of the results to retrieve. Default is 1",
+			"description": "指定要获取的结果页码。默认为 1",
 			"default": 1,
 			"example": "1"
 		},
@@ -56,13 +57,13 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "array",
 			"required": false,
-			"description": "An array specifying which validations to include (e.g., emailValidation, phoneValidation, biometricValidation)"
+			"description": "指定要包含哪些验证的数组（例如 emailValidation、phoneValidation、biometricValidation）"
 		},
 		{
 			"name": "sort",
 			"type": "string",
 			"required": false,
-			"description": "Field by which to sort the results. Default is by creation date (-createdAt)",
+			"description": "用于对结果排序的字段。默认按创建日期（-createdAt）排序",
 			"default": "by",
 			"example": "-createdAt"
 		},
@@ -70,25 +71,25 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "where-existsemailValidation",
 			"type": "number",
 			"required": false,
-			"description": "Filter results where email validation exists (1 to include)"
+			"description": "筛选存在邮箱验证的结果（1 表示包含）"
 		},
 		{
 			"name": "where-existsphoneValidation",
 			"type": "number",
 			"required": false,
-			"description": "Filter results where phone validation exists (1 to include)"
+			"description": "筛选存在电话验证的结果（1 表示包含）"
 		},
 		{
 			"name": "where-existsbiometricValidation",
 			"type": "number",
 			"required": false,
-			"description": "Filter results where biometric validation exists (1 to include)"
+			"description": "筛选存在生物识别验证的结果（1 表示包含）"
 		},
 		{
 			"name": "likename",
 			"type": "string",
 			"required": false,
-			"description": "Search results by name (supports partial matching)"
+			"description": "按姓名搜索结果（支持部分匹配）"
 		}
 	]}
 	sampleQuery={{"page":1,"populates[]":["emailValidation","phoneValidation","biometricValidation"],"sort":"-createdAt"}}
@@ -116,12 +117,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 							"validationMethod": "verificationCode",
 							"email": "alex.rivera@example.com",
 							"emailData": {
-								"firstName": "Verifik Main Account",
-								"title": "Verifik Client App",
-								"projectName": "Verifik Client App",
-								"contactEmail": "alex.rivera@example.com",
-								"logo": "https://cdn.verifik.co/projects/VerifikClientApp_1726146056389-image.png",
-								"authLink": "https://example.com/sign-in/6266193db77ccc8111730c90?email=alex.rivera@example.com&otp=",
+								"firstName": "Alex Rivera",
+								"title": "Acme Client App",
+								"projectName": "Acme Client App",
+								"contactEmail": "support@example.com",
+								"logo": "https://cdn.verifik.co/projects/example-logo.png",
+								"authLink": "https://access.verifik.co/sign-in/6266193db77ccc8111730c90?email=alex.rivera@example.com&otp=",
 								"buttonColor": "#14AE5C",
 								"buttonTxtColor": "#FFF"
 							},
@@ -129,7 +130,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 							"expiresAt": "2024-09-13T20:29:17.000Z",
 							"extraParams": [],
 							"type": "login",
-							"redirectUrl": "https://verifik.app",
+							"redirectUrl": "https://example.com/dashboard",
 							"requires2FA": false,
 							"ipAddress": "::ffff:172.17.0.1",
 							"updatedAt": "2024-09-13T20:19:47.927Z",
@@ -146,12 +147,12 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/app-logins
 ```
 
-- Query params: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`
+- 查询参数：`page`、`populates[]`、`sort`、`where-existsemailValidation`、`where-existsphoneValidation`、`where-existsbiometricValidation`、`likename`
 
 </details>

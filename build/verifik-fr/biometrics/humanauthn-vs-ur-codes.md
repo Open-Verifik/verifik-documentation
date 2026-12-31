@@ -1,158 +1,158 @@
-# HumanAuthn vs UR Codes
+# HumanAuthn et UR Codes : comparaison
 
-> Comparison between HumanAuthn and UR Codes - a new generation of privacy-preserving identity
+> Comparaison entre HumanAuthn et les UR Codes : une nouvelle génération d'identité respectueuse de la vie privée
 > Canonical docs: https://docs.verifik.co/verifik-fr/biometrics/humanauthn-vs-ur-codes/
 
-## A New Generation of Privacy-Preserving Identity
+## Une nouvelle génération d'identité respectueuse de la vie privée
 
-Biometric identity systems have evolved over the last two decades. The first large-scale implementation appeared in **biometric e-passports (2005)**, which stored facial data inside NFC chips signed by issuing authorities. While secure, these systems were costly, hardware-dependent, and difficult to deploy widely.
+Les systèmes d'identité biométrique ont évolué au cours des deux dernières décennies. La première mise en œuvre à grande échelle est apparue avec les **passeports électroniques biométriques (2005)**, qui stockaient les données du visage dans des puces NFC signées par les autorités émettrices. Bien que sûrs, ces systèmes étaient coûteux, dépendants du matériel et difficiles à déployer à grande échelle.
 
-To address these limitations, **UR Codes** introduced digitally signed QR-based identity containers that store facial data and identity attributes in a portable barcode. This reduced hardware requirements and enabled offline verification.
+Pour surmonter ces limites, les **UR Codes** ont introduit des conteneurs d'identité signés numériquement, basés sur des codes QR, qui stockent les données du visage et les attributs d'identité dans un code-barres portable. Les besoins matériels ont ainsi été réduits et la vérification hors ligne est devenue possible.
 
-**HumanAuthn represents the next evolution.** Instead of storing biometric data at all, HumanAuthn uses biometric-conditioned cryptography to regenerate keys in real time, enabling identity verification without storing biometrics, templates, or private keys.
+**HumanAuthn représente l'étape suivante.** Au lieu de stocker des données biométriques, HumanAuthn utilise une cryptographie conditionnée par la biométrie pour régénérer les clés en temps réel, ce qui permet de vérifier l'identité sans stocker de données biométriques, de modèles ni de clés privées.
 
 ---
 
-## What Is HumanAuthn?
+## Qu'est-ce que HumanAuthn ?
 
-HumanAuthn is a biometric-conditioned cryptographic primitive that generates **HumanData-based identity containers** without storing biometric data.
+HumanAuthn est une primitive cryptographique conditionnée par la biométrie qui génère des **conteneurs d'identité basés sur HumanData** sans stocker de données biométriques.
 
-Instead of storing face templates, HumanAuthn:
+Au lieu de stocker des modèles de visage, HumanAuthn :
 
-- Generates high-entropy randomness
-- Uses live biometric input
-- Reconstructs ephemeral keys
-- Decrypts encrypted metadata
-- Authenticates via successful decryption
+- Génère un aléa à haute entropie
+- Utilise une donnée biométrique captée en direct
+- Reconstruit des clés éphémères
+- Déchiffre les métadonnées chiffrées
+- Authentifie par la réussite du déchiffrement
 
-Authentication becomes:
+L'authentification devient :
 
 ```
 human presence → key regeneration → decryption → identity proof
 ```
 
-No biometric data is stored. No templates. No persistent keys.
+Aucune donnée biométrique n'est stockée. Aucun modèle. Aucune clé persistante.
 
-This is **human-anchored cryptographic identity**.
+C'est une **identité cryptographique ancrée dans l'humain**.
 
 ---
 
-## How Identity Proof Differs
+## En quoi la preuve d'identité diffère
 
 | | **UR Codes** | **HumanAuthn** |
 |---|---|---|
-| **Model** | Face matching | Key regeneration |
-| **Biometric storage** | Stored in QR | Never stored |
-| **Trust anchor** | Issuer | Human presence |
-| **Authentication** | Compare face | Decrypt with regenerated key |
-| **Keys** | Issuer-signed | Ephemeral |
-| **Matching database** | Not required | Not required |
-| **Identity proof** | Signature + match | Successful decryption |
+| **Modèle** | Correspondance faciale | Régénération de clés |
+| **Stockage biométrique** | Stocké dans le QR | Jamais stockées |
+| **Ancre de confiance** | Émetteur | Présence humaine |
+| **Authentification** | Comparaison du visage | Déchiffrement avec la clé régénérée |
+| **Clés** | Signées par l'émetteur | Éphémères |
+| **Base de données de correspondance** | Non requis | Non requis |
+| **Preuve d'identité** | Signature + correspondance | Déchiffrement réussi |
 
 ---
 
-## Privacy Preserving Architecture
+## Architecture respectueuse de la vie privée
 
-UR Codes improve over traditional KYC by moving identity verification offline, but they still **store biometric data inside the QR container**.
+Les UR Codes améliorent le KYC traditionnel en rendant la vérification d'identité possible hors ligne, mais ils **stockent toujours des données biométriques dans le conteneur QR**.
 
-HumanAuthn eliminates biometric storage entirely.
+HumanAuthn supprime entièrement le stockage de données biométriques.
 
 ### UR Codes
-- Store face data
-- Store identity attributes
-- Issuer-signed
-- Reusable identity artifact
+- Stockent les données du visage
+- Stockent des attributs d'identité
+- Signées par l'émetteur
+- Artefact d'identité réutilisable
 
 ### HumanAuthn
-- No biometric storage
-- No identity attributes required
-- No issuer dependency
-- Non-comparable identity artifacts
+- Aucun stockage biométrique
+- Aucun attribut d'identité requis
+- Aucune dépendance envers un émetteur
+- Artefacts d'identité non comparables
 
-HumanAuthn minimizes data exposure and reduces identity leakage risks.
+HumanAuthn réduit au minimum l'exposition des données et les risques de fuite d'identité.
 
 ---
 
-## Security Architecture Comparison
+## Comparaison des architectures de sécurité
 
-| **Feature** | **UR Codes** | **HumanAuthn** |
+| **Fonctionnalité** | **UR Codes** | **HumanAuthn** |
 |---|---|---|
-| Biometric Storage | Yes | No |
-| Private Keys Stored | Issuer | No |
-| Ephemeral Keys | No | Yes |
-| Offline Verification | Yes | Yes |
-| Device Independence | Yes | Yes |
-| Credential Correlation | Possible | None |
-| Central Authority | Required | Optional |
-| Encrypted Metadata | Optional | Native |
-| Zero Knowledge Property | No | System-level |
-| Trust Anchor | Issuer | Human |
-| Cryptography | Signature verification | ECDSA secp256k1 + entropy |
-| Replay Risk | Possible | None |
-| Matching Required | Yes | No |
+| Stockage biométrique | Oui | No |
+| Clés privées stockées | Émetteur | No |
+| Clés éphémères | No | Oui |
+| Vérification hors ligne | Oui | Oui |
+| Indépendance vis-à-vis de l'appareil | Oui | Oui |
+| Corrélation des identifiants | Possible | Aucun |
+| Autorité centrale | Requis | Facultatif |
+| Métadonnées chiffrées | Facultatif | Natif |
+| Propriété Zero Knowledge | No | Au niveau du système |
+| Ancre de confiance | Émetteur | Humain |
+| Cryptographie | Vérification de la signature | ECDSA secp256k1 + entropie |
+| Risque de rejeu | Possible | Aucun |
+| Comparaison requise | Oui | No |
 
 ---
 
-## HumanAuthn Advantages over UR Codes
+## Avantages de HumanAuthn par rapport aux UR Codes
 
-### No Biometric Storage
+### Aucun stockage biométrique
 
-UR Codes store biometric data. HumanAuthn stores none.
+Les UR Codes stockent des données biométriques. HumanAuthn n'en stocke aucune.
 
-This eliminates:
-- Biometric database risks
-- Template leakage
-- Identity cloning
-
----
-
-### No Issuer Dependency
-
-UR Codes depend on identity issuers. HumanAuthn works without them.
-
-This enables:
-- Self-sovereign identity
-- Decentralized authentication
-- Permissionless identity creation
+Cela élimine :
+- Risques liés aux bases de données biométriques
+- Fuite de gabarits
+- Clonage d'identité
 
 ---
 
-### Ephemeral Key Security
+### Aucune dépendance envers un émetteur
 
-**UR Codes:**
-- Static identity container
-- Reusable artifact
+Les UR Codes dépendent d'émetteurs d'identité. HumanAuthn fonctionne sans eux.
 
-**HumanAuthn:**
-- Regenerates keys per session
-- No keys at rest
-- No persistent secrets
+Cela permet :
+- Identité auto-souveraine
+- Authentification décentralisée
+- Création d'identité sans autorisation préalable
 
 ---
 
-### Unlinkable Identities
+### Sécurité des clés éphémères
 
-**UR Codes:**
-- Same identity reused
+**UR Codes :**
+- Conteneur d'identité statique
+- Artefact réutilisable
 
-**HumanAuthn:**
-- Fresh cryptographic identity
-- Unlinkable credentials
-
----
-
-### Cryptographic Authentication vs Matching
-
-UR Codes rely on **biometric comparison**. HumanAuthn uses **cryptographic key reconstruction**.
-
-This removes:
-- Matching thresholds
-- False positives
-- Template similarity attacks
+**HumanAuthn :**
+- Régénère les clés à chaque session
+- Aucune clé au repos
+- Aucun secret persistant
 
 ---
 
-## Evolution of Biometric Identity
+### Identités non corrélables
+
+**UR Codes :**
+- Même identité réutilisée
+
+**HumanAuthn :**
+- Nouvelle identité cryptographique
+- Identifiants non corrélables
+
+---
+
+### Authentification cryptographique et correspondance
+
+Les UR Codes reposent sur la **comparaison biométrique**. HumanAuthn utilise la **reconstruction de clés cryptographiques**.
+
+Cela supprime :
+- Seuils de correspondance
+- Faux positifs
+- Attaques par similarité de gabarits
+
+---
+
+## L'évolution de l'identité biométrique
 
 ```
 2005 — Biometric e-Passports
@@ -168,28 +168,28 @@ Identity derived from human presence.
 
 ---
 
-## The Shift from Stored Identity to Human-Conditioned Cryptography
+## De l'identité stockée à la cryptographie conditionnée par l'humain
 
-UR Codes improved identity portability. HumanAuthn removes stored identity entirely.
+Les UR Codes ont amélioré la portabilité de l'identité. HumanAuthn supprime entièrement l'identité stockée.
 
-- UR Codes **store** identity.
-- HumanAuthn **reconstructs** identity.
-- UR Codes verify **who you are**.
-- HumanAuthn proves **only you can decrypt**.
+- Les UR Codes **stockent** l'identité.
+- HumanAuthn **reconstruit** l'identité.
+- Les UR Codes vérifient **qui vous êtes**.
+- HumanAuthn prouve que **vous seul pouvez déchiffrer**.
 
 ---
 
-## Summary
+## Résumé
 
-UR Codes modernized biometric identity by moving it from NFC chips to QR containers. HumanAuthn goes further by removing biometric storage entirely and replacing matching with cryptographic key regeneration.
+Les UR Codes ont modernisé l'identité biométrique en la faisant passer des puces NFC aux conteneurs QR. HumanAuthn va plus loin en supprimant entièrement le stockage biométrique et en remplaçant la comparaison par la régénération de clés cryptographiques.
 
-HumanAuthn introduces:
-- Human-rooted trust
-- No biometric storage
-- Ephemeral keys
-- Offline verification
-- Unlinkable identities
-- ECDSA secp256k1 cryptography
-- SensePrint-based identity containers
+HumanAuthn apporte :
+- Confiance ancrée dans l'humain
+- Aucun stockage biométrique
+- Clés éphémères
+- Vérification hors ligne
+- Identités non corrélables
+- Cryptographie ECDSA secp256k1
+- Conteneurs d'identité cryptographique basés sur HumanID / HumanData
 
-This represents the next evolution of biometric identity — from stored templates to **human-conditioned cryptographic authentication**.
+C'est la prochaine évolution de l'identité biométrique : des modèles stockés à l'**authentification cryptographique conditionnée par l'humain**.

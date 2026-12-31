@@ -45,20 +45,20 @@ Smart Enroll(온보딩)은 **ProjectFlow**에 연결된 **웹훅**을 사용합�
 
 ```mermaid
 flowchart TD
-    start["User opens link"] -->|"app_registration_created"| form["Sign-up form"]
-    form -->|"app_registration_sync_sign_up_form"| otp["Email + Phone OTP"]
-    otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP validated"]
-    otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["Instructions"]
-    instructions -->|"app_registration_sync_instructions"| doc["Document scan"]
-    doc -->|"document_liveness_failed"| dlReject["409 Document Liveness Failed"]
-    doc -->|"document_validation_created (+ documentLiveness)"| source["Official source lookup"]
-    source -->|"document_validation_source_lookup"| liveness["Liveness / biometric"]
-    liveness -->|"biometric_validation_validated"| face["Face comparison"]
+    start["사용자가 링크 열기"] -->|"app_registration_created"| form["가입 양식"]
+    form -->|"app_registration_sync_sign_up_form"| otp["이메일 + 전화 OTP"]
+    otp -->|"email_validation_created\nphone_validation_created"| otpDone["OTP 확인 완료"]
+    otpDone -->|"email_validation_validated\nphone_validation_validated"| instructions["안내"]
+    instructions -->|"app_registration_sync_instructions"| doc["문서 스캔"]
+    doc -->|"document_liveness_failed"| dlReject["409 문서 라이브니스 실패"]
+    doc -->|"document_validation_created (+ documentLiveness)"| source["공식 출처 조회"]
+    source -->|"document_validation_source_lookup"| liveness["라이브니스 / 생체 인증"]
+    liveness -->|"biometric_validation_validated"| face["얼굴 비교"]
     face -->|"face_verification_compare"| syncEnd["sync: end"]
     syncEnd -->|"app_registration_completed"| done["COMPLETED"]
-    syncEnd -->|"app_registration_needs_manual_verification"| manual["Manual review"]
-    manual -->|"resolve blockers"| syncEnd
-    skipPath["Skip KYC path"] -->|"app_registration_completed_without_kyc"| done
+    syncEnd -->|"app_registration_needs_manual_verification"| manual["수동 검토"]
+    manual -->|"차단 요소 해결"| syncEnd
+    skipPath["KYC 건너뛰기 경로"] -->|"app_registration_completed_without_kyc"| done
 ```
 
 ---

@@ -200,20 +200,20 @@ Le jeton JWT à utiliser lors de la création des `App Registration Phone Valida
 
 #### Valeurs de Validation Method
 
-| Value | Description |
+| Valeur | Description |
 | --- | --- |
 | `verificationCode` | Envoie un mot de passe à usage unique (OTP) au numéro de téléphone pour vérification |
 
 #### Valeurs de Type
 
-| Value | Description |
+| Valeur | Description |
 | --- | --- |
 | `onboarding` | Vérification téléphonique lors de l'inscription utilisateur (recommandé pour les app registrations) |
 | `validation` | Validation générale du numéro de téléphone |
 | `login` | Vérification téléphonique lors de la connexion utilisateur |
 | `oneTimeLink` | Validation par lien à usage unique |
 
-### Notes
+### Remarques
 
 - **Format de l'indicatif** : Le `countryCode` doit être au format `+XXX` où X sont des chiffres (1 à 3 chiffres maximum). Par exemple : `+1`, `+507`, `+52`.
 - **Numéro de téléphone** : Les espaces dans les numéros de téléphone sont automatiquement supprimés lors du traitement.
@@ -232,6 +232,6 @@ Le jeton JWT à utiliser lors de la création des `App Registration Phone Valida
 POST https://api.verifik.co/v2/phone-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
+- Paramètres du corps : `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
 
 </details>

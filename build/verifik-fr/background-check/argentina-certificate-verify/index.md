@@ -80,7 +80,7 @@ Vérifie un certificat DNREC de casier judiciaire argentin à l'aide du code de 
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Les deux paramètres sont obligatoires ; sinon **409** `MissingParameter`.
 - En **mode sandbox** : `requestCode=02118499487`, `securityCode=371488F861` ; `requestCode=90040401` → **404**.
@@ -93,4 +93,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ar/dnrec/antecedentes
 ```
 
-- Query params: `requestCode`, `securityCode`
+- Paramètres de requête : `requestCode`, `securityCode`

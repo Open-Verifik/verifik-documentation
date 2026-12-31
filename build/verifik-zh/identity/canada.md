@@ -53,43 +53,6 @@ Verifik 的驾驶证核验 API 可基于政府官方数据对加拿大驾驶证�
 
 ## 安大略（Ontario）驾驶证
 
-## 响应示例（Response Examples）
-
-#### 200 - 安大略
-
-```json
-{
-  "data": {
-    "documentNumber": "S123456789123456",
-    "licenceStatus": "Valid",
-    "verificationNumber": "123V5"
-  },
-  "signature": {
-    "dateTime": "March 12, 2024 3:47 PM",
-    "message": "Certified by Verifik.co"
-  },
-  "id": "8X9FD"
-}
-```
-
-#### 404
-
-```json
-{
-    "code": "NotFound",
-    "message": "Record not found."
-}
-```
-
-#### 409
-
-```json
-{
-  "code": "MissingParameter",
-  "message": "missing documentNumber\n"
-}
-```
-
 ## 常见使用场景
 
 -   **金融科技与银行**：在开户或贷款申请过程中即时核验驾驶证。
@@ -127,4 +90,4 @@ Verifik 是覆盖拉丁美洲与北美的领先身份核验、合规与反欺诈
 GET https://api.verifik.co/v2/ca/ontario/driver-license
 ```
 
-- Query params: `documentNumber`
+- 查询参数：`documentNumber`

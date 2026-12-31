@@ -92,4 +92,4 @@ SIMIT 결의 서비스는 콜롬비아 내 특정 개인 또는 기업에 대한
 GET https://api.verifik.co/v2/co/simit/resoluciones
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

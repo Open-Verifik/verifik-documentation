@@ -185,5 +185,5 @@ Smart-Agent プロキシ（https://ai.verifik.co）も同じ /v2/... パスを�
 PUT https://api.verifik.co/v2/smart-report-templates/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`
 - Body params: `name`, `description`, `batchConfiguration`, `country`, `category`, `isActive`, `logo`, `primaryColor`, `identityColor`, `pageBackgroundColor`, `header`, `footer`, `legend`, `legendPosition`, `termsAndConditions`, `termsPosition`, `sections`, `pageSize`, `layoutVersion`, `orientation`, `margins`, `pdfEngine`, `showPageNumbers`, `pageNumberPosition`, `pageNumberDivider`, `watermark`, `security`, `signature`, `logoSettings`, `sheetImages`, `customFonts`, `headerLogos`, `bodyTopPadding`, `sampleData`, `endpointDesign`, `reportTheme`

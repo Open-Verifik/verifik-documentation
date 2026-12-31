@@ -83,4 +83,4 @@
 GET https://api.verifik.co/v2/es/vehicle
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

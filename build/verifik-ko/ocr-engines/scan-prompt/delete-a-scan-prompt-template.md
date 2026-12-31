@@ -1,16 +1,16 @@
-# Delete a Scan Prompt Template
+# Scan Prompt 템플릿 삭제
 
-> Delete a scan prompt template
+> Scan Prompt 템플릿을 삭제합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/delete-a-scan-prompt-template/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/ocr/scan-prompt/template/{id}`
 
-Permanently delete a client-owned scan prompt template. System templates cannot be deleted by client tokens.
+클라이언트 소유의 Scan Prompt 템플릿을 영구적으로 삭제합니다. 시스템 템플릿은 클라이언트 토큰으로 삭제할 수 없습니다.
 
-- Permanent Deletion
-- System Templates Protected
+- 영구 삭제
+- 시스템 템플릿 보호
 
 ### Headers
 
@@ -23,7 +23,7 @@ Permanently delete a client-owned scan prompt template. System templates cannot 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique ObjectId of the template to delete. Example: `template_id_123`. |
+| `id` | `string` | Yes | — | 삭제할 템플릿의 고유 ObjectId. Example: `template_id_123`. |
 
 ### Example Path Parameters
 
@@ -37,7 +37,7 @@ Permanently delete a client-owned scan prompt template. System templates cannot 
 
 #### 200 OK
 
-Deleted template confirmation.
+삭제된 템플릿 확인 정보.
 
 ```json
 {
@@ -51,7 +51,7 @@ Deleted template confirmation.
 
 #### 403 Forbidden
 
-Attempted to delete a system template.
+시스템 템플릿을 삭제하려고 했습니다.
 
 ```json
 {
@@ -62,7 +62,7 @@ Attempted to delete a system template.
 
 #### 404 Not Found
 
-Template not found.
+템플릿을 찾을 수 없습니다.
 
 ```json
 {
@@ -71,20 +71,20 @@ Template not found.
 }
 ```
 
-## Features
+## 기능
 
-- **Template Deletion**: Permanently delete templates
-- **Access Control**: Clients can only delete their own templates
-- **System Template Protection**: Clients cannot delete system templates
-- **Safe Deletion**: Verify template ownership before deletion
+- **템플릿 삭제**: 템플릿을 영구 삭제
+- **접근 제어**: 클라이언트는 자신의 템플릿만 삭제할 수 있습니다
+- **시스템 템플릿 보호**: 클라이언트는 시스템 템플릿을 삭제할 수 없습니다
+- **안전한 삭제**: 삭제 전에 템플릿 소유권 확인
 
-Plaintext Markdown Reference
+일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
+- 헤더: `Accept: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id` (필수).

@@ -97,4 +97,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cl/registro-civil/certificado
 ```
 
-- Query params: `folio`, `verificationCode`
+- Parâmetros de consulta: `folio`, `verificationCode`

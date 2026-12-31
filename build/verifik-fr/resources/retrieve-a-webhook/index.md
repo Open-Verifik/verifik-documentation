@@ -1,13 +1,13 @@
-# Retrieve a Webhook
+# Récupérer un webhook
 
-> Retrieve a specific webhook using its unique identifier
+> Récupérer un webhook à partir de son identifiant unique
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/retrieve-a-webhook/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/webhooks/{id}`
 
-We will query by ID any webhook that is stored in our Database.
+Recherche par identifiant tout webhook enregistré dans notre base de données.
 
 ### Headers
 
@@ -20,7 +20,7 @@ We will query by ID any webhook that is stored in our Database.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Example Path Parameters
 
@@ -55,7 +55,7 @@ We will query by ID any webhook that is stored in our Database.
 }
 ```
 
-#### Error
+#### Erreur
 
 ```json
 {
@@ -72,4 +72,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

@@ -1,47 +1,47 @@
-# Usage API
+# 利用状況 API
 
-> Request counts and cost for your account by day, month, endpoint, country, or cost center, plus monthly SmartCheck availability. Reading usage does not spend credits.
+> 日、月、エンドポイント、国、コストセンター別のリクエスト数と費用、および SmartCheck の月次可用性。利用状況の参照ではクレジットを消費しません。
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/usage/
 
-The Usage API returns how many requests your account made, how many succeeded, and what they cost. You can group the totals by day, month, endpoint, country, or [cost center](/resources/cost-centers), and download the same report as CSV. A second endpoint returns monthly SmartCheck availability against your target.
+Usage API は、アカウントのリクエスト数、成功件数、費用を返します。合計は日、月、エンドポイント、国、[コストセンター](/verifik-ja/resources/cost-centers)別に集計でき、同じレポートを CSV でダウンロードできます。もう 1 つのエンドポイントは、目標に対する SmartCheck の月次可用性を返します。
 
-To attach a cost center to those requests before you read the report, follow [Link cost centers to your consumption](/resources/cost-centers#link-cost-centers-to-your-consumption).
+レポートを確認する前にリクエストへコストセンターを紐付けるには、[コストセンターを利用量に紐付ける](/verifik-ja/resources/cost-centers#link-cost-centers-to-your-consumption)をご覧ください。
 
-- Calls to these endpoints **do not spend credits**.
-- Each account can make **60 requests per minute** across both endpoints.
-- Dates are in **UTC**. A report covers at most **12 months**.
+- これらのエンドポイントの呼び出しでは**クレジットを消費しません**。
+- 各アカウントは、2 つのエンドポイントの合計で **1 分あたり 60 リクエスト**まで実行できます。
+- 日付は **UTC** です。1 つのレポートの対象期間は最大 **12 か月**です。
 
-## Get usage
+## 利用状況の取得
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/usage
 ```
 
-### Headers
+### ヘッダー
 
-| Name          | Value              |
+| 名前          | 値              |
 | ------------- | ------------------ |
 | Accept        | `application/json` |
-| Authorization | `Bearer <token>`   |
+| 認可 | `Bearer <token>`   |
 
-### Parameters
+### パラメータ
 
-| Name         | Type    | Required | Description                                                                                                                               |
+| 名前         | 型    | 必須 | 説明                                                                                                                               |
 | ------------ | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `startDate`  | string  | No       | ISO 8601 start of the window. Defaults to 30 days before `endDate`.                                                                       |
-| `endDate`    | string  | No       | ISO 8601 end of the window. Defaults to now. The window can't be longer than 12 months.                                                   |
-| `groupBy`    | string  | No       | `day`, `month`, `endpoint`, `country`, or `costCenter`. Leave it out to get paginated request rows instead of groups.                      |
-| `costCenter` | string  | No       | Cost center id, or `none` for requests without a cost center.                                                                             |
+| `startDate`  | string  | No       | 期間の開始（ISO 8601）。デフォルトは `endDate` の 30 日前です。                                                                       |
+| `endDate`    | string  | No       | 期間の終了（ISO 8601）。デフォルトは現在です。期間は 12 か月を超えられません。                                                   |
+| `groupBy`    | string  | No       | `day`、`month`、`endpoint`、`country`、`costCenter` のいずれか。省略すると、グループではなくページ分割されたリクエスト行が返ります。                      |
+| `costCenter` | string  | No       | コストセンター ID。コストセンターのないリクエストは `none`。                                                                             |
 | `status`     | string  | No       | `ok`, `failed`, or `timed-out`.                                                                                                           |
-| `page`       | number  | No       | Page number, starting at 1.                                                                                                               |
-| `limit`      | number  | No       | Items per page. Groups: default 100, up to 500. Request rows (no `groupBy`): default 50, up to 100.                                        |
-| `format`     | string  | No       | `json` (default) or `csv`. CSV responses are sent as a file attachment.                                                                   |
+| `page`       | number  | No       | ページ番号。1 から始まります。                                                                                                               |
+| `limit`      | number  | No       | 1 ページあたりの件数。グループ: デフォルト 100、最大 500。リクエスト行（`groupBy` なし）: デフォルト 50、最大 100。                                        |
+| `format`     | string  | No       | `json`（デフォルト）または `csv`。CSV は添付ファイルとして返されます。                                                                   |
 
-`country` is the ISO-2 code of the endpoint you called (`/v2/co/...` is `CO`). Endpoints that aren't tied to a country, such as biometrics, are grouped under `null`.
+`country` は呼び出したエンドポイントの ISO-2 コードです（`/v2/co/...` は `CO`）。生体認証など国に紐付かないものは `null` にまとめられます。
 
-### Request
+### リクエスト
 
 #### cURL
 
@@ -108,7 +108,7 @@ $response = $client->request('GET', 'https://api.verifik.co/v2/usage', [
 echo $response->getBody();
 ```
 
-### Response
+### レスポンス
 
 #### 200
 
@@ -150,24 +150,24 @@ echo $response->getBody();
 }
 ```
 
-### Response fields
+### レスポンスのフィールド
 
-| Field                | Description                                                                                                                                         |
+| フィールド                | 説明                                                                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `source`             | `apiRequests` when the figures come from request logs. `credits` when the window has no request logs and the totals come from your billing ledger. |
-| `totals`             | Sums for the whole window.                                                                                                                          |
-| `groups[].key`       | The group value: a date, month, endpoint path, ISO-2 country, or cost center id.                                                                    |
-| `groups[].ok`        | Requests that returned a result.                                                                                                                    |
-| `groups[].failed`    | Requests that returned an error, including invalid input and records not found.                                                                     |
-| `groups[].timedOut`  | Requests that ran out of time upstream.                                                                                                             |
-| `groups[].costUSD`   | Amount charged. Only successful requests are charged, so failed and timed-out requests add nothing here.                                            |
-| `groups[].costCenterCode`, `costCenterName` | Present when `groupBy=costCenter`.                                                                                           |
+| `source`             | 数値がリクエストログに基づく場合は `apiRequests`。期間内にログがなく、請求台帳から集計した場合は `credits`。 |
+| `totals`             | 期間全体の合計。                                                                                                                          |
+| `groups[].key`       | グループの値: 日付、月、エンドポイントのパス、ISO-2 国コード、コストセンター ID。                                                                    |
+| `groups[].ok`        | 結果を返したリクエスト。                                                                                                                    |
+| `groups[].failed`    | 無効な入力や該当記録なしを含む、エラーを返したリクエスト。                                                                     |
+| `groups[].timedOut`  | 接続先でタイムアウトしたリクエスト。                                                                                                             |
+| `groups[].costUSD`   | 請求額。成功したリクエストのみ課金されるため、失敗やタイムアウトは加算されません。                                            |
+| `groups[].costCenterCode`, `costCenterName` | `groupBy=costCenter` の場合に含まれます。                                                                                           |
 
-When `source` is `credits`, request-level detail such as `failed` and `timedOut` may be zero, because the billing ledger only records charged calls.
+`source` が `credits` の場合、請求台帳には課金された呼び出しだけが記録されるため、`failed` や `timedOut` などの詳細は 0 になることがあります。
 
-### CSV export
+### CSV エクスポート
 
-Add `format=csv` to download the same groups as a file:
+同じグループをファイルでダウンロードするには `format=csv` を追加します。
 
 ```bash
 curl -G "https://api.verifik.co/v2/usage" \
@@ -183,44 +183,44 @@ costCenter,costCenterCode,costCenterName,totalRequests,ok,failed,timedOut,costUS
 ,,,42,30,12,0,8.4
 ```
 
-The last row holds requests without a cost center. Without `groupBy`, the CSV has one row per request with `createdAt`, `endpoint`, `code`, `status`, `statusCode`, `country`, `costCenter`, `cost`, and `duration`. Cells that start with `=`, `+`, `-`, or `@` are prefixed with `'` so spreadsheets don't run them as formulas.
+最終行はコストセンターのないリクエストです。`groupBy` がない場合、CSV は 1 リクエスト 1 行で、`createdAt`、`endpoint`、`code`、`status`、`statusCode`、`country`、`costCenter`、`cost`、`duration` を含みます。`=`、`+`、`-`、`@` で始まるセルには、表計算ソフトが数式として実行しないよう `'` が付きます。
 
-### Rate limit headers
+### レート制限ヘッダー
 
-Every response from the Usage endpoints on this page (`/v2/usage…`) includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` (Unix seconds). A `429` from these endpoints also includes `Retry-After` in seconds. Other Verifik endpoints do not send these headers on every response.
+このページの Usage エンドポイント（`/v2/usage…`）のレスポンスには、必ず `X-RateLimit-Limit`、`X-RateLimit-Remaining`、`X-RateLimit-Reset`（Unix 秒）が含まれます。`429` の場合は `Retry-After`（秒）も含まれます。他の Verifik エンドポイントは、毎回これらのヘッダーを返すわけではありません。
 
-## Get monthly availability
+## 月次可用性の取得
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/usage/availability
 ```
 
-Returns SmartCheck availability for your account for each calendar month (UTC), plus a per-service breakdown. The current month is marked `partial: true` and updates as the month goes on.
+アカウントの SmartCheck 可用性を暦月（UTC）ごとに、サービス別の内訳とともに返します。当月は `partial: true` と表示され、月が進むにつれて更新されます。
 
-### Parameters
+### パラメータ
 
-| Name     | Type   | Required | Description                                             |
+| 名前     | 型   | 必須 | 説明                                             |
 | -------- | ------ | -------- | ------------------------------------------------------- |
-| `months` | number | No       | How many months to return, 1 to 12. Defaults to 6.      |
-| `code`   | string | No       | Limit the breakdown to one service code.                |
+| `months` | number | No       | 返す月数（1～12）。デフォルトは 6。      |
+| `code`   | string | No       | 内訳を 1 つのサービスコードに限定します。                |
 
-### How availability is measured
+### 可用性の計測方法
 
-Availability is the share of requests the service answered:
+可用性は、サービスが応答したリクエストの割合です。
 
 ```
 availability = successes / (successes + serviceFailures)
 ```
 
-- **Successes** are requests that returned a result.
-- **Service failures** are timeouts, `5xx` errors, `408` and `504` responses, and `Endpoint_out_of_service`.
-- **Client errors** (invalid parameters, records not found, authentication errors, and other `4xx` responses) are reported in `clientErrors` and **left out** of the calculation.
+- **成功**は、結果を返したリクエストです。
+- **サービス障害**は、タイムアウト、`5xx` エラー、`408` と `504` のレスポンス、`Endpoint_out_of_service` です。
+- **クライアントエラー**（無効なパラメータ、該当記録なし、認証エラー、その他の `4xx`）は `clientErrors` に計上され、計算からは**除外**されます。
 
-`met` compares the month against `target`. It is `null` for a month with no measurable requests.
+`met` は当該月を `target` と比較します。計測対象のリクエストがない月は `null` です。
 
-### Request
+### リクエスト
 
 ```bash
 curl -G "https://api.verifik.co/v2/usage/availability" \
@@ -228,7 +228,7 @@ curl -G "https://api.verifik.co/v2/usage/availability" \
   --data-urlencode "months=3"
 ```
 
-### Response
+### レスポンス
 
 ```json
 {
@@ -259,6 +259,6 @@ curl -G "https://api.verifik.co/v2/usage/availability" \
 }
 ```
 
-The same figures appear in the client panel under **Status Check**. See the [Service Level Agreement](/legal/service-level-agreement) for the commitments these figures are measured against. The published smartCHECK reference target in that agreement is **90%**. The `target` field is the figure configured for the account.
+同じ数値はクライアントパネルの [Status Check](https://ai.verifik.co/smart-monitor/status-check) にも表示されます。比較対象の約束事項は[サービスレベル契約](/verifik-ja/legal/service-level-agreement)をご覧ください。同契約で公開されている smartCHECK の基準目標は **90%** です。`target` フィールドはアカウントに設定された値です。
 
-How credits are charged, including the `includeCost=true` parameter on eligible queries, is described in the [Billing and Credit Consumption Policy](/legal/billing-policy#include-cost).
+対象の照会で使える `includeCost=true` パラメータを含むクレジットの課金方法は、[請求・クレジット消費ポリシー](/verifik-ja/legal/billing-policy#include-cost)に記載されています。

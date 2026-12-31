@@ -1,13 +1,13 @@
-# Business Verification in Bolivia
+# Verificação de empresas na Bolívia
 
-> Validate Bolivian companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
+> Valide empresas bolivianas com a API de KYB da Verifik. Conecte-se a fontes oficiais e verifique dados empresariais em segundos.
 > Canonical docs: https://docs.verifik.co/verifik-pt/business-validation/bolivia/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/bo/company`
 
-Look up a Bolivian company using documentType NIT and documentNumber. Returns registration fields to support KYB, vendor screening, and compliance.
+Consulte uma empresa boliviana usando documentType NIT e documentNumber. Retorna dados de registro para apoiar KYB, triagem de fornecedores e conformidade.
 
 ### Headers
 
@@ -20,8 +20,8 @@ Look up a Bolivian company using documentType NIT and documentNumber. Returns re
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Company identifier. Example: `1234567`. |
-| `documentType` | `string` | Yes | — | Document type. Allowed value: NIT. Values: `NIT`. |
+| `documentNumber` | `string` | Yes | — | Identificador da empresa. Example: `1234567`. |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valor permitido: NIT. Values: `NIT`. |
 
 ### Example Query
 
@@ -80,56 +80,56 @@ Look up a Bolivian company using documentType NIT and documentNumber. Returns re
 }
 ```
 
-Verifik's Business Verification API helps you authenticate Bolivian companies using official government data. It's designed to streamline your KYB (Know Your Business) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+A API de verificação de empresas da Verifik ajuda você a autenticar empresas bolivianas com dados oficiais do governo. Ela foi projetada para agilizar seus processos de KYB (Know Your Business), prevenir fraudes e garantir que você cumpra facilmente todas as exigências regulatórias.
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the legitimacy of companies, partners, or vendors.
+Criamos esta integração para empresas que precisam de uma forma rápida, segura e automatizada de confirmar a legitimidade de empresas, parceiros ou fornecedores.
 
-## What does this API validate?
+## O que esta API valida?
 
-Our API connects directly with official records to validate:
+Nossa API se conecta diretamente aos registros oficiais para validar:
 
--   **Company Name & NIT Number**: Supports *Número de Identificación Tributaria* (NIT).
--   **Business Information**: Returns company name, status, and registration details.
--   **Company Match**: Confirms that the company information matches the NIT number.
+-   **Razão social e número NIT**: suporte ao *Número de Identificación Tributaria* (NIT).
+-   **Informações da empresa**: retorna nome, status e dados de registro da empresa.
+-   **Correspondência da empresa**: confirma que as informações da empresa correspondem ao número do NIT.
 
-By verifying these details, you can be confident that the company you're dealing with is legitimate and properly registered, significantly lowering the risk of fraud and ensuring compliance.
+Ao verificar esses dados, você tem a certeza de que a empresa é legítima e está devidamente registrada, reduzindo significativamente o risco de fraude e garantindo a conformidade.
 
-## API Reference
+## Referência da API
 
-### Notes
+### Notas
 
-- Contact support for full dataset fields.
+- Entre em contato com o suporte para obter todos os campos do conjunto de dados.
 
 ---
 
-## Common Use Cases
+## Casos de uso comuns
 
--   **B2B Onboarding**: Verify companies instantly during partner or vendor registration.
--   **Financial Services**: Authenticate businesses before opening accounts or processing transactions.
--   **Compliance & Due Diligence**: Validate company information as part of your KYC/KYB workflows.
--   **E-commerce & Marketplaces**: Confirm business legitimacy before allowing companies to sell on your platform.
+-   **Onboarding B2B**: verifique empresas instantaneamente no cadastro de parceiros ou fornecedores.
+-   **Serviços financeiros**: autentique empresas antes de abrir contas ou processar transações.
+-   **Conformidade e due diligence**: valide as informações das empresas nos seus fluxos de KYC/KYB.
+-   **E-commerce e marketplaces**: confirme a legitimidade das empresas antes de permitir que vendam na sua plataforma.
 
-## Official Sources & Reliability
+## Fontes oficiais e confiabilidade
 
-We connect directly with official Bolivian government sources to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards.
+Conectamos diretamente às fontes oficiais do governo boliviano para garantir que você receba informações verificadas e atualizadas.
+Cada consulta é tratada com estrita observância dos padrões de segurança e regulatórios.
 
-## Key Benefits
+## Principais benefícios
 
--   **Automated Compliance**: Streamline your KYB checks to prevent fraud without adding friction for your business partners.
--   **Instant Results**: Process verifications in seconds, perfect for real-time business onboarding.
--   **Trusted Data**: Rely on data sourced directly from official records.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Conformidade automatizada**: agilize suas verificações KYB para prevenir fraudes sem criar atrito para seus parceiros comerciais.
+-   **Resultados instantâneos**: processe verificações em segundos, ideal para o onboarding de empresas em tempo real.
+-   **Dados confiáveis**: conte com dados obtidos diretamente dos registros oficiais.
+-   **Integração fácil**: conecte-se facilmente pela nossa API REST ou use nossos SDKs compatíveis.
 
-## Compliance & Security
+## Conformidade e segurança
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Priorizamos a segurança dos seus dados. A Verifik usa criptografia avançada (HTTPS/TLS 1.3) e padrões rigorosos de gestão de privacidade para garantir a confidencialidade.
+Nosso serviço é monitorado 24 horas por dia, 7 dias por semana, e oferece controle de acesso por função para manter seguro o acesso da sua equipe.
 
-## About Verifik
+## Sobre a Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, Argentina, Brazil, Bolivia, and beyond.
+A Verifik é uma plataforma líder em verificação de identidade, conformidade e prevenção de fraudes na América Latina.
+Nossas APIs automatizam processos de KYC, KYB, AML e validação biométrica, conectando empresas a fontes oficiais de dados na Colômbia, México, Peru, Chile, Uruguai, Argentina, Brasil, Bolívia e outros países.
 
 Referência Markdown em texto simples
 
@@ -139,4 +139,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/bo/company
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Parâmetros de consulta: `documentNumber`, `documentType`

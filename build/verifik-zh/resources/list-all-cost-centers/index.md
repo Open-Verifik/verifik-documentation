@@ -68,4 +68,4 @@
 GET https://api.verifik.co/v2/cost-centers
 ```
 
-- Query params: `active`, `country`, `page`
+- 查询参数：`active`、`country`、`page`

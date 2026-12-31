@@ -263,7 +263,7 @@ export const structuredData = {
 	]}
 />
 
-返回哥伦比亚车辆的**交通部（SIBGA）**官方商业估价。Verifik 在 **RUNT** 中查询车牌，并把品牌、车系、类别、燃料和排量自动对照到 SIBGA 目录。不需要自行维护对照表。
+返回哥伦比亚车辆的<strong>交通部（SIBGA）</strong>官方商业估价。Verifik 在 **RUNT** 中查询车牌，并把品牌、车系、类别、燃料和排量自动对照到 SIBGA 目录。不需要自行维护对照表。
 
 可以只提交车牌，也可以连同车主证件一起提交。有证件时，按车牌和车主查询 RUNT，与[按车牌查询车辆（完整）](/verifik-zh/vehicle-validation/colombia/runt-vehicle-by-plate)相同。没有证件时，走[仅凭车牌查询车辆](/verifik-zh/vehicle-validation/colombia/runt-vehicle-by-plate-only)的路径。
 
@@ -283,7 +283,7 @@ export const structuredData = {
 
 ## API 参考
 
-### Notes
+### 备注
 
 - AppFeature 代码为 **`colombia_api_vehicle_valuation_sibga`**。
 - **`valuation: null`** 的响应仍是 **HTTP 200**。请阅读 **`reviewReason`**：`model_not_valued_in_period`、`low_confidence_match`、`no_matching_line` 或 `sibga_search_rejected`。
@@ -301,6 +301,6 @@ export const structuredData = {
 GET https://api.verifik.co/v2/co/sibga/valuation
 ```
 
-- Query params: `plate`, `documentType`, `documentNumber`, `period`
+- 查询参数：`plate`、`documentType`、`documentNumber`、`period`
 
 </details>

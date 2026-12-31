@@ -1,6 +1,6 @@
 # Verifik — Identity, Business, Vehicle, Biometrics & Background Verification
 
-> Verifik unifies 240+ documented country verification endpoints across 51 countries/regions with hosted KYC (SmartEnroll), passwordless & OIDC authentication (SmartAccess), anti-spoofing (Document Liveness & iBeta Level 2 Biometrics), OCR (SmartScan), chained bulk orchestration (SmartBatch), scored HTML/PDF dossiers (SmartReports), and live account-scoped AI tooling (Verifik MCP).
+> Verifik unifies 241+ documented country verification endpoints across 51 countries/regions with hosted KYC (SmartEnroll), passwordless & OIDC authentication (SmartAccess), anti-spoofing (Document Liveness & iBeta Level 2 Biometrics), OCR (SmartScan), chained bulk orchestration (SmartBatch), scored HTML/PDF dossiers (SmartReports), and live account-scoped AI tooling (Verifik MCP).
 
 ## Machine-Readable Documentation & Agent Entrypoints
 
@@ -336,7 +336,7 @@
 - [🇧🇴 Bolivia](https://docs.verifik.co/business-validation/bolivia.md): Validate Bolivian companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
 - [🇧🇷 Brazil](https://docs.verifik.co/business-validation/brazil.md): Validate Brazilian companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
 - [🇨🇦 Canada](https://docs.verifik.co/business-validation/canada.md): Validate Canadian companies with Verifik's KYB API. Connect with official sources and verify business data in seconds.
-- [🇨🇱 Chilean](https://docs.verifik.co/business-validation/chilean.md): Look up Chilean companies by RUT: legal name, business category, activity, and authorized service lines from official registry data for KYB and vendor due diligence.
+- [🇨🇱 Chile](https://docs.verifik.co/business-validation/chilean.md): Look up Chilean companies by RUT: legal name, business category, activity, and authorized service lines from official registry data for KYB and vendor due diligence.
 - [🇨🇴 Colombia - DIAN Verification](https://docs.verifik.co/business-validation/colombia-dian-verification.md): Validate Colombian companies' DIAN status with Verifik's KYB API. Connect with official sources and verify tax authority data in seconds.
 - [🇨🇴 Colombia — Fictitious suppliers](https://docs.verifik.co/business-validation/colombia-fictitious-suppliers.md): Screen a NIT or name against the DIAN list of fictitious or insolvent suppliers under article 671 of the Tax Statute.
 - [🇨🇴 Colombia — SIIS](https://docs.verifik.co/business-validation/colombia-siis.md): Read Supersociedades SIIS filings by NIT or company name. A company that is not in SIIS is HTTP 200 with found false.
@@ -344,7 +344,7 @@
 - [🇨🇴 Colombia — Solidarity sanctions](https://docs.verifik.co/business-validation/colombia-solidarity-sanctions.md): Read Supersolidaria sanctions for a cooperative or person. A clean miss is HTTP 200 with isSanctioned false.
 - [🇨🇴 Colombia - Legal Invoicer Verification](https://docs.verifik.co/business-validation/colombia-legal-invoicer-verification.md): Validate legal invoicer registration in DIAN for Colombian companies with Verifik's KYB API.
 - [🇨🇴 Colombia — RUES (v3 basic)](https://docs.verifik.co/business-validation/colombia-rues-v3.md): Query Colombia’s RUES registry by NIT with category-specific basic data via GET /v3/co/rues.
-- [🇨🇴 RUES Business validation](https://docs.verifik.co/business-validation/rues-complete-v3.md): Retrieve complete Colombian business information from RUES with Verifik's KYB API. Connect with official sources and verify comprehensive business data.
+- [🇨🇴 Colombia — RUES (v3 complete)](https://docs.verifik.co/business-validation/rues-complete-v3.md): Retrieve complete Colombian business information from RUES with Verifik's KYB API. Connect with official sources and verify comprehensive business data.
 - [🇨🇷 Costa Rica](https://docs.verifik.co/business-validation/costa-rica.md): KYB company lookup for Costa Rica via GET /v2/cr/company with documentType NITE and documentNumber for registration and compliance.
 - [🇪🇨 Ecuador](https://docs.verifik.co/business-validation/ecuador.md): Validate Ecuadorian companies with Verifik's KYB API. Connect with official sources and verify comprehensive business data in seconds.
 - [🇪🇺 European Union — VIES VAT Validation](https://docs.verifik.co/business-validation/european-union-vies-vat.md): Validate European Union VAT identification numbers in real time against the official European VAT Information Exchange System (VIES).

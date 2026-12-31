@@ -1,13 +1,13 @@
-# U.S. State Department Terrorist Designations
+# 米国国務省のテロ指定
 
-> Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations.
+> 米国 Department of State の Foreign Terrorist Organizations（FTO）、Terrorist Exclusion List（TEL）、および Executive Order 13224 の指定対象と照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/us-state-terrorists/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/us-terrorists`
 
-Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terrorist Exclusion List (TEL), and Executive Order 13224 designations.
+米国 Department of State の Foreign Terrorist Organizations（FTO）、Terrorist Exclusion List（TEL）、および Executive Order 13224 の指定対象と照合します。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terr
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Complete entity name, group title, or individual operative name (e.g. AL-QA'IDA). Example: `AL-QAIDA`. |
-| `documentNumber` | `string` | Conditional | — | Passport or national registration number. |
-| `documentType` | `string` | No | — | Document type (e.g., PAS, CC). |
+| `fullName` | `string` | Conditional | — | 団体、グループ、または個人構成員の正式名称（例: AL-QA'IDA）。 Example: `AL-QAIDA`. |
+| `documentNumber` | `string` | Conditional | — | 旅券番号または国の登録番号。 |
+| `documentType` | `string` | No | — | 書類の種類（例: PAS、CC）。 |
 
 ### Example Query
 
@@ -95,37 +95,37 @@ Screen against U.S. State Department Foreign Terrorist Organizations (FTO), Terr
 }
 ```
 
-The **U.S. Department of State**, in coordination with the Department of Justice and the Department of the Treasury, designates individuals, groups, and charities involved in global terrorism under statutory authorities:
+**U.S. Department of State** は、Department of Justice および Department of the Treasury と連携し、次の法的権限に基づいて、国際テロに関与する個人、グループ、慈善団体を指定します。
 
-1. **Foreign Terrorist Organizations (FTO)**: Designated pursuant to **Section 219 of the Immigration and Nationality Act (INA)**. It is unlawful under federal law (18 U.S.C. § 2339B) for anyone to knowingly provide material support or resources to an FTO.
-2. **Specially Designated Global Terrorists (SDGT)**: Designated pursuant to **Executive Order 13224**, blocking all property and interests in property subject to U.S. jurisdiction.
-3. **Terrorist Exclusion List (TEL)**: Created under Section 411 of the **USA PATRIOT Act**, barring affiliated individuals from entering the United States.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Statutory CFT Compliance:** Satisfy federal counter-terrorism financing mandates and avoid severe criminal liabilities under 18 U.S.C. § 2339B.
-- **Cross-Border Payments & Remittances:** Block illicit money flows to designated terrorist networks, front organizations, and illicit charities.
-- **Defense, Aerospace & Shipping:** Ensure logistics and shipping charters do not lease cargo capacity to designated organizations.
+1. **Foreign Terrorist Organizations（FTO）**: **Immigration and Nationality Act（INA）第 219 条**に基づいて指定されます。連邦法（18 U.S.C. § 2339B）により、何人も FTO に対し、それと知りながら物的支援や資源を提供することは違法です。
+2. **Specially Designated Global Terrorists（SDGT）**: **Executive Order 13224** に基づいて指定され、米国の管轄下にあるすべての財産と財産上の権益が凍結されます。
+3. **Terrorist Exclusion List（TEL）**: **USA PATRIOT Act** 第 411 条に基づいて作成され、関係者の米国への入国を禁止します。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-| Subject Query | Expected Result |
+### ユースケース
+
+- **法定の CFT コンプライアンス:** 連邦のテロ資金供与対策義務を果たし、18 U.S.C. § 2339B に基づく重い刑事責任を回避します。
+- **クロスボーダー決済・送金:** 指定されたテロネットワーク、フロント組織、不正な慈善団体への違法な資金の流れを遮断します。
+- **防衛・航空宇宙・海運:** 物流や船舶のチャーターで、指定組織に貨物スペースを貸し出さないようにします。
+
+---
+
+## サンドボックスでのテスト
+
+| 対象者のクエリ | 期待される結果 |
 | :--- | :--- |
-| `AL-QAIDA` | Terrorist organization match (`foundInUSTerrorists: true`, FTO / SDGT). |
-| `GLOBAL TRADING LLC` | Clean record (`foundInUSTerrorists: false`). |
+| `AL-QAIDA` | テロ組織に一致（`foundInUSTerrorists: true`、FTO / SDGT）。 |
+| `GLOBAL TRADING LLC` | 該当なし（`foundInUSTerrorists: false`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/us-terrorists
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

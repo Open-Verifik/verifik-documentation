@@ -1,0 +1,98 @@
+---
+id: ocr-engines-scan-prompt-delete-a-scan-prompt-template
+title: "Supprimer un modèle Scan Prompt"
+description: "Supprimez un modèle Scan Prompt"
+slug: /ocr-engines/scan-prompt/delete-a-scan-prompt-template
+hide_table_of_contents: true
+keywords:
+  - 'v2/ocr/scan-prompt/template/:id'
+  - '/v2/ocr/scan-prompt/template/:id'
+  - 'v2 ocr scan-prompt template :id'
+  - 'api/ocr/scan-prompt/template/:id'
+  - '/api/ocr/scan-prompt/template/:id'
+  - 'api ocr scan-prompt template :id'
+  - 'api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'https://api.verifik.co/v2/ocr/scan-prompt/template/:id'
+  - 'DELETE v2/ocr/scan-prompt/template/:id'
+  - 'DELETE /v2/ocr/scan-prompt/template/:id'
+  - 'ocr/scan-prompt/template/:id'
+  - '/ocr/scan-prompt/template/:id'
+  - 'scan-prompt/template/:id'
+  - '/scan-prompt/template/:id'
+  - 'template/:id'
+  - '/template/:id'
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Supprimer un modèle Scan Prompt
+
+<ApiEndpointWorkbench
+	method="DELETE"
+	baseUrl="https://api.verifik.co"
+	path="/v2/ocr/scan-prompt/template/{id}"
+	title="Supprimer un modèle Scan Prompt"
+	summary="Supprimez définitivement un modèle Scan Prompt du client. Les modèles système ne peuvent pas être supprimés avec un jeton client."
+	badges={[
+		{ label: "Suppression définitive", tone: "warning" },
+		{ label: "Modèles système protégés", tone: "info" },
+	]}
+	headers={[
+		{ name: "Accept", value: "application/json", required: true, description: "Format de la réponse." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
+	]}
+	pathParams={[
+		{ name: "id", type: "string", required: true, example: "template_id_123", description: "ObjectId unique du modèle à supprimer." },
+	]}
+	sampleParams={{ id: "template_id_123" }}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Confirmation du modèle supprimé.",
+			body: {
+				data: {
+					_id: "template_id_123",
+					name: "Custom CC Template",
+					deleted: true,
+				},
+			},
+		},
+		{
+			status: 403,
+			id: "403",
+			label: "403 Forbidden",
+			description: "Tentative de suppression d'un modèle système.",
+			body: { code: "FORBIDDEN", message: "Clients cannot delete system templates" },
+		},
+		{
+			status: 404,
+			id: "404",
+			label: "404 Not Found",
+			description: "Modèle introuvable.",
+			body: { code: "NOT_FOUND", message: "Template not found" },
+		},
+	]}
+/>
+
+## Fonctionnalités
+
+- **Suppression de modèles** : supprimez définitivement des modèles
+- **Contrôle d'accès** : les clients ne peuvent supprimer que leurs propres modèles
+- **Protection des modèles système** : les clients ne peuvent pas supprimer les modèles système
+- **Suppression sécurisée** : vérifie le propriétaire du modèle avant la suppression
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+DELETE https://api.verifik.co/v2/ocr/scan-prompt/template/{id}
+```
+
+- En-têtes : `Accept: application/json`, `Authorization: Bearer <token>`
+- Paramètres de chemin : `id` (requis).
+
+</details>

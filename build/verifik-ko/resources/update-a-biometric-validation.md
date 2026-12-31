@@ -7,10 +7,10 @@
 
 **PUT** `https://api.verifik.co/v2/biometric-validations/{id}`
 
-Update mutable fields on an existing Biometric Validation record — including status, type, redirectUrl, webhookUrl, assignedCollection, livenessScore, or failure metadata. At least one field must be provided in the JSON body.
+기존 생체 인증 검증 레코드의 변경 가능한 필드(status, type, redirectUrl, webhookUrl, assignedCollection, livenessScore, 실패 메타데이터 등)를 업데이트합니다. JSON 본문에 최소 하나의 필드를 제공해야 합니다.
 
-- Tenant-scoped update
-- Requires >= 1 body field
+- 테넌트 범위 업데이트
+- 본문 필드 >= 1개 필요
 
 ### Headers
 
@@ -23,24 +23,24 @@ Update mutable fields on an existing Biometric Validation record — including s
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | 24-character hexadecimal ObjectId of the Biometric Validation to update. Example: `674de8df21c72be3cc42b8a7`. |
+| `id` | `string` | Yes | — | 업데이트할 생체 인증 검증의 24자리 16진수 ObjectId입니다. Example: `674de8df21c72be3cc42b8a7`. |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `status` | `string` | No | — | Updated validation lifecycle status. Values: `failed`, `validated`, `sent`, `new`, `expired`. Example: `validated`. |
-| `type` | `string` | No | — | Validation flow category. Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
-| `redirectUrl` | `string` | No | — | Updated redirect destination URL. Example: `https://example.com/onboarding/done`. |
-| `webhookUrl` | `string` | No | — | Updated webhook callback URL. Example: `https://example.com/webhooks/biometric`. |
-| `url` | `string` | No | — | Stored face image URL reference. |
-| `requires2FA` | `boolean` | No | — | Toggle two-factor authentication requirement. |
-| `assignedCollection` | `string` | No | — | Collection ObjectId assigned to this biometric record. |
-| `collectionCode` | `string` | No | — | Collection code string. |
-| `livenessScore` | `number` | No | — | Numeric liveness score. |
-| `failedReason` | `string` | No | — | Human-readable failure explanation when `status` is `failed`. |
-| `location` | `string` | No | — | Optional geographic location string. |
-| `response` | `object` | No | — | Optional raw provider response payload object. |
+| `status` | `string` | No | — | 업데이트된 검증 수명 주기 상태입니다. Values: `failed`, `validated`, `sent`, `new`, `expired`. Example: `validated`. |
+| `type` | `string` | No | — | 검증 플로우 카테고리. Values: `validation`, `login`, `onboarding`, `oneTimeLink`. |
+| `redirectUrl` | `string` | No | — | 업데이트할 리디렉션 대상 URL. Example: `https://example.com/onboarding/done`. |
+| `webhookUrl` | `string` | No | — | 업데이트할 웹훅 콜백 URL. Example: `https://example.com/webhooks/biometric`. |
+| `url` | `string` | No | — | 저장된 얼굴 이미지의 URL 참조. |
+| `requires2FA` | `boolean` | No | — | 2단계 인증 필수 여부 전환. |
+| `assignedCollection` | `string` | No | — | 이 생체 인증 레코드에 지정된 컬렉션 ObjectId입니다. |
+| `collectionCode` | `string` | No | — | 컬렉션 코드 문자열. |
+| `livenessScore` | `number` | No | — | 숫자 형식의 라이브니스 점수. |
+| `failedReason` | `string` | No | — | `status`가 `failed`일 때 사람이 읽을 수 있는 실패 설명입니다. |
+| `location` | `string` | No | — | 지리적 위치 문자열(선택 사항). |
+| `response` | `object` | No | — | 공급자의 원본 응답 페이로드 객체입니다(선택 사항). |
 
 ### Example Path Parameters
 
@@ -64,7 +64,7 @@ Update mutable fields on an existing Biometric Validation record — including s
 
 #### 200 OK
 
-Updated Biometric Validation record.
+업데이트된 생체 인증 레코드.
 
 ```json
 {
@@ -84,7 +84,7 @@ Updated Biometric Validation record.
 
 #### 409 MissingParameter
 
-Empty body or invalid enum value.
+본문이 비어 있거나 열거형 값이 유효하지 않습니다.
 
 ```json
 {
@@ -95,7 +95,7 @@ Empty body or invalid enum value.
 
 #### 404 Not Found
 
-Biometric Validation not found for this client.
+이 클라이언트의 생체 인증 검증을 찾을 수 없습니다.
 
 ```json
 {
@@ -104,7 +104,7 @@ Biometric Validation not found for this client.
 }
 ```
 
-Plaintext Markdown Reference
+일반 텍스트 Markdown 참조
 
 ### Endpoint
 
@@ -112,6 +112,6 @@ Plaintext Markdown Reference
 PUT https://api.verifik.co/v2/biometric-validations/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required).
-- Body params (at least one): `status` (`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id` (필수).
+- 본문 매개변수(최소 1개): `status`(`failed` | `validated` | `sent` | `new` | `expired`), `type`, `redirectUrl`, `webhookUrl`, `url`, `requires2FA`, `assignedCollection`, `collectionCode`, `livenessScore`, `failedReason`, `location`, `response`.

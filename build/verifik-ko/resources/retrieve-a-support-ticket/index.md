@@ -1,13 +1,13 @@
-# Retrieve a Support Ticket
+# 지원 티켓 조회
 
-> Retrieve a specific support ticket using its unique identifier
+> 고유 식별자로 특정 지원 티켓을 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/retrieve-a-support-ticket/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets/{id}`
 
-This endpoint allows you to retrieve a specific support ticket by its unique identifier, including all its threads and attachments.
+이 엔드포인트로 고유 식별자를 사용해 특정 지원 티켓과 모든 스레드 및 첨부 파일을 조회할 수 있습니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ This endpoint allows you to retrieve a specific support ticket by its unique ide
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 고유 ID 경로 매개변수. |
 
 ### Example Path Parameters
 
@@ -83,10 +83,10 @@ This endpoint allows you to retrieve a specific support ticket by its unique ide
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/support-tickets/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

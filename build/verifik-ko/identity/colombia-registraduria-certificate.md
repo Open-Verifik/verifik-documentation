@@ -90,4 +90,4 @@ CC(시민권 신분증) 전용입니다. 프로덕션은 documentType=CC, docume
 GET https://api.verifik.co/v2/co/registraduria/certificado
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `date`

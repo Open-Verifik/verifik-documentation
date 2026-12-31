@@ -1,13 +1,13 @@
-# ICIJ Offshore Leaks Database
+# ICIJ Offshore Leaks データベース
 
-> Screen ultimate beneficial owners, secret offshore shell companies, directors, and trusts across the Panama Papers, Pandora Papers, and Paradise Papers.
+> Panama Papers、Pandora Papers、Paradise Papers で、最終的な実質的支配者、秘密のオフショアペーパーカンパニー、取締役、信託を照合します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/background-check/international/icij-offshore-leaks/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/offshore-leaks`
 
-Screen ultimate beneficial owners, secret offshore shell companies, directors, and trusts across the Panama Papers, Pandora Papers, and Paradise Papers.
+Panama Papers、Pandora Papers、Paradise Papers で、最終的な実質的支配者、秘密のオフショアペーパーカンパニー、取締役、信託を照合します。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen ultimate beneficial owners, secret offshore shell companies, directors, a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Individual name (officer, shareholder, beneficiary) or offshore legal entity name (e.g. MOSSACK FONSECA). |
-| `documentNumber` | `string` | Conditional | — | Tax identification number or national registration ID. |
-| `documentType` | `string` | No | — | Document type (e.g., NIT, CC, PAS). |
+| `fullName` | `string` | Conditional | — | 個人名（役員、株主、受益者）またはオフショア法人の名称（例: MOSSACK FONSECA）。 |
+| `documentNumber` | `string` | Conditional | — | 納税者識別番号または国の登録 ID。 |
+| `documentType` | `string` | No | — | 書類の種類（例: NIT、CC、PAS）。 |
 
 ### Example Query
 
@@ -89,41 +89,41 @@ Screen ultimate beneficial owners, secret offshore shell companies, directors, a
 }
 ```
 
-Uncovering **Ultimate Beneficial Ownership (UBO)** and opaque corporate structures hidden within offshore secrecy jurisdictions is a regulatory requirement under 5th/6th EU AML Directives, FinCEN Corporate Transparency Act, and international tax transparency standards (FATCA / CRS).
+守秘性の高いオフショア法域に隠された**最終的な実質的支配者（UBO）** と不透明な企業構造を明らかにすることは、EU の第 5 次・第 6 次 AML 指令、FinCEN の Corporate Transparency Act、国際的な税務透明性基準（FATCA / CRS）における規制要件です。
 
-The **International Consortium of Investigative Journalists (ICIJ) Offshore Leaks Database** indexes more than **800,000 offshore companies, foundations, trusts, and intermediaries** leaked across landmark investigative disclosures:
+**International Consortium of Investigative Journalists（ICIJ）の Offshore Leaks Database** は、画期的な調査報道で流出した **800,000 以上のオフショア企業、財団、信託、仲介者**を収録しています。
 
 - **Panama Papers** (Mossack Fonseca)
-- **Pandora Papers** (14 offshore corporate service providers)
-- **Paradise Papers** (Appleby and Asiaciti Trust)
-- **Offshore Leaks & Bahamas Leaks**
+- **Pandora Papers**（オフショア法人サービス提供会社 14 社）
+- **Paradise Papers**（Appleby と Asiaciti Trust）
+- **Offshore Leaks と Bahamas Leaks**
 - **FinCEN Files**
 
 ---
 
-## API Reference
+## API リファレンス
 
-### Use Cases
+### ユースケース
 
-- **Ultimate Beneficial Owner (UBO) Discovery:** Trace corporate layers back to true individual beneficial owners behind bearer shares and nominee directors.
-- **Tax Haven & Shell Company Exposure:** Uncover undisclosed offshore accounts and assets in British Virgin Islands (BVI), Panama, Bahamas, Samoa, and Cyprus.
-- **Enhanced Due Diligence (EDD):** Identify political figures, business executives, and commercial counterparties linked to tax avoidance investigations.
+- **最終的な実質的支配者（UBO）の特定:** 企業の階層をたどり、無記名株式や名義上の取締役の背後にいる真の実質的支配者を突き止めます。
+- **タックスヘイブン・ペーパーカンパニーの把握:** 英領バージン諸島（BVI）、パナマ、バハマ、サモア、キプロスにある未申告のオフショア口座や資産を発見します。
+- **強化されたデューデリジェンス（EDD）:** 租税回避の調査に関連する政治家、企業経営者、取引相手を特定します。
 
 ---
 
-## Sandbox Probes
+## サンドボックスでのテスト
 
-| Subject Query | Expected Result |
+| 対象者のクエリ | 期待される結果 |
 | :--- | :--- |
-| `MOSSACK FONSECA` | Offshore intermediary record found (`foundInOffshoreLeaks: true`, Panama Papers). |
-| `BOGOTA LOGISTICS` | Clean record (`foundInOffshoreLeaks: false`). |
+| `MOSSACK FONSECA` | オフショア仲介者の記録あり（`foundInOffshoreLeaks: true`、Panama Papers）。 |
+| `BOGOTA LOGISTICS` | 該当なし（`foundInOffshoreLeaks: false`）。 |
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/offshore-leaks
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- クエリパラメータ: `fullName`、`documentNumber`、`documentType`

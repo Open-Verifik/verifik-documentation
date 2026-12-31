@@ -1,13 +1,13 @@
-# ICIJ Offshore Leaks Database
+# ICIJ Offshore Leaks 데이터베이스
 
-> Screen ultimate beneficial owners, secret offshore shell companies, directors, and trusts across the Panama Papers, Pandora Papers, and Paradise Papers.
+> Panama Papers, Pandora Papers, Paradise Papers에서 최종 실소유자, 비밀 역외 페이퍼 컴퍼니, 이사, 신탁을 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/icij-offshore-leaks/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/offshore-leaks`
 
-Screen ultimate beneficial owners, secret offshore shell companies, directors, and trusts across the Panama Papers, Pandora Papers, and Paradise Papers.
+Panama Papers, Pandora Papers, Paradise Papers에서 최종 실소유자, 비밀 역외 페이퍼 컴퍼니, 이사, 신탁을 조회합니다.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen ultimate beneficial owners, secret offshore shell companies, directors, a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Individual name (officer, shareholder, beneficiary) or offshore legal entity name (e.g. MOSSACK FONSECA). |
-| `documentNumber` | `string` | Conditional | — | Tax identification number or national registration ID. |
-| `documentType` | `string` | No | — | Document type (e.g., NIT, CC, PAS). |
+| `fullName` | `string` | Conditional | — | 개인 이름(임원, 주주, 수익자) 또는 역외 법인명(예: MOSSACK FONSECA). |
+| `documentNumber` | `string` | Conditional | — | 납세자 식별 번호 또는 국가 등록 ID. |
+| `documentType` | `string` | No | — | 문서 유형(예: NIT, CC, PAS). |
 
 ### Example Query
 
@@ -89,41 +89,41 @@ Screen ultimate beneficial owners, secret offshore shell companies, directors, a
 }
 ```
 
-Uncovering **Ultimate Beneficial Ownership (UBO)** and opaque corporate structures hidden within offshore secrecy jurisdictions is a regulatory requirement under 5th/6th EU AML Directives, FinCEN Corporate Transparency Act, and international tax transparency standards (FATCA / CRS).
+역외 비밀 관할권에 숨겨진 **최종 실소유자(UBO)** 와 불투명한 기업 구조를 밝히는 것은 EU 제5차/제6차 AML 지침, FinCEN Corporate Transparency Act, 국제 조세 투명성 기준(FATCA / CRS)에 따른 규제 요건입니다.
 
-The **International Consortium of Investigative Journalists (ICIJ) Offshore Leaks Database** indexes more than **800,000 offshore companies, foundations, trusts, and intermediaries** leaked across landmark investigative disclosures:
+**International Consortium of Investigative Journalists(ICIJ) Offshore Leaks Database**는 주요 탐사 보도를 통해 유출된 **800,000개 이상의 역외 회사, 재단, 신탁, 중개자**를 수록합니다:
 
 - **Panama Papers** (Mossack Fonseca)
-- **Pandora Papers** (14 offshore corporate service providers)
-- **Paradise Papers** (Appleby and Asiaciti Trust)
-- **Offshore Leaks & Bahamas Leaks**
+- **Pandora Papers**(역외 법인 서비스 제공업체 14곳)
+- **Paradise Papers**(Appleby 및 Asiaciti Trust)
+- **Offshore Leaks 및 Bahamas Leaks**
 - **FinCEN Files**
 
 ---
 
-## API Reference
+## API 참조
 
-### Use Cases
+### 사용 사례
 
-- **Ultimate Beneficial Owner (UBO) Discovery:** Trace corporate layers back to true individual beneficial owners behind bearer shares and nominee directors.
-- **Tax Haven & Shell Company Exposure:** Uncover undisclosed offshore accounts and assets in British Virgin Islands (BVI), Panama, Bahamas, Samoa, and Cyprus.
-- **Enhanced Due Diligence (EDD):** Identify political figures, business executives, and commercial counterparties linked to tax avoidance investigations.
+- **최종 실소유자(UBO) 파악:** 여러 층의 기업 구조를 추적하여 무기명 주식과 명의상 이사 뒤에 있는 실제 개인 실소유자를 찾아내세요.
+- **조세 피난처 및 페이퍼 컴퍼니 노출 확인:** 영국령 버진아일랜드(BVI), 파나마, 바하마, 사모아, 키프로스의 미신고 역외 계좌와 자산을 찾아내세요.
+- **강화된 실사(EDD):** 조세 회피 조사와 관련된 정치인, 기업 임원, 거래 상대방을 식별하세요.
 
 ---
 
-## Sandbox Probes
+## 샌드박스 테스트
 
-| Subject Query | Expected Result |
+| 대상자 쿼리 | 예상 결과 |
 | :--- | :--- |
-| `MOSSACK FONSECA` | Offshore intermediary record found (`foundInOffshoreLeaks: true`, Panama Papers). |
-| `BOGOTA LOGISTICS` | Clean record (`foundInOffshoreLeaks: false`). |
+| `MOSSACK FONSECA` | 역외 중개자 기록 발견(`foundInOffshoreLeaks: true`, Panama Papers). |
+| `BOGOTA LOGISTICS` | 일치 기록 없음(`foundInOffshoreLeaks: false`). |
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/offshore-leaks
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`

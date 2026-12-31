@@ -109,7 +109,7 @@
 
 名前で絞り込むには `search`（または `text`）を使います。ページネーションのメタデータが必要なときは `page` を送ってください。`page` を省略すると、一致する配列だけが `data` に入り、`total` / `pages` フィールドはありません。
 
-### Notes
+### 備考
 
 - リストは JWT 上のクライアントに属します。他のクライアントのリストは読めません。
 - 並び順は常に新しい `updatedAt` が先です。
@@ -126,4 +126,4 @@
 GET https://api.verifik.co/v2/check-lists
 ```
 
-- Query params: `page`, `perPage`, `limit`, `search`, `text`
+- クエリパラメータ: `page`、`perPage`、`limit`、`search`、`text`

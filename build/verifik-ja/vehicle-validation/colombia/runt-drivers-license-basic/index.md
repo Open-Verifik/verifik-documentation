@@ -71,4 +71,4 @@ curl -G "https://api.verifik.co/v3/co/runt/conductor" \
 GET https://api.verifik.co/v3/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`, `primerApellido`
+- クエリパラメータ: `documentType`、`documentNumber`、`primerApellido`

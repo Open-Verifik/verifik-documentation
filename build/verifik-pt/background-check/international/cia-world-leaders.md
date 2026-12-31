@@ -1,13 +1,13 @@
-# CIA World Leaders — Chiefs of State & Cabinet Members
+# CIA World Leaders — Chefes de Estado e membros de gabinete
 
-> Screen foreign heads of state, cabinet ministers, and central bankers worldwide via the official Chiefs of State directory for Politically Exposed Persons (PEP) compliance.
+> Consulte chefes de Estado, ministros e dirigentes de bancos centrais estrangeiros de todo o mundo no diretório oficial Chiefs of State, para conformidade relativa a pessoas politicamente expostas (PEP).
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/cia-world-leaders/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/cia-world-leaders`
 
-Screen foreign heads of state, cabinet ministers, and central bankers worldwide via the official Chiefs of State directory for Politically Exposed Persons (PEP) compliance.
+Consulte chefes de Estado, ministros e dirigentes de bancos centrais estrangeiros de todo o mundo no diretório oficial Chiefs of State, para conformidade relativa a pessoas politicamente expostas (PEP).
 
 ### Headers
 
@@ -21,10 +21,10 @@ Screen foreign heads of state, cabinet ministers, and central bankers worldwide 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name of the subject to search (e.g., GUSTAVO PETRO). |
-| `documentNumber` | `string` | Conditional | — | Document number. When provided with documentType, Verifik resolves the citizen name prior to screening. |
-| `documentType` | `string` | No | — | Document type (e.g., CC, PAS). |
-| `country` | `string` | No | — | Filter by country name or ISO-2 code (e.g., Colombia, CO). |
+| `fullName` | `string` | Conditional | — | Nome completo da pessoa a pesquisar (ex.: GUSTAVO PETRO). |
+| `documentNumber` | `string` | Conditional | — | Número do documento. Quando informado com documentType, a Verifik obtém o nome do cidadão antes da consulta. |
+| `documentType` | `string` | No | — | Tipo de documento (ex.: CC, PAS). |
+| `country` | `string` | No | — | Filtre por nome do país ou código ISO-2 (ex.: Colombia, CO). |
 
 ### Example Query
 
@@ -92,28 +92,28 @@ Screen foreign heads of state, cabinet ministers, and central bankers worldwide 
 }
 ```
 
-Under **FATF Recommendation 12**, financial institutions, fintechs, and regulated entities must identify foreign **Politically Exposed Persons (PEPs)**, their immediate family members, and close associates.
+De acordo com a **Recomendação 12 do FATF**, instituições financeiras, fintechs e entidades reguladas devem identificar **pessoas politicamente expostas (PEPs)** estrangeiras, seus familiares próximos e pessoas de seu relacionamento próximo.
 
-The **Central Intelligence Agency (CIA) Chiefs of State and Cabinet Members of Foreign Governments** directory provides authoritative global intelligence on senior governmental leadership across more than 190 nations, indexing heads of state, prime ministers, cabinet ministers, central bank governors, and diplomatic leaders.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Foreign PEP Screening:** Identify high-risk government figures during customer onboarding to apply Enhanced Due Diligence (EDD) measures.
-- **Cross-Border Banking & Wealth Management:** Detect sovereign wealth managers, finance ministers, and central bank leadership in international transactions.
-- **Anti-Corruption Compliance (FCPA & UK Bribery Act):** Mitigate risk when interacting with state-owned enterprises (SOEs) and foreign government officials.
+O diretório **Chiefs of State and Cabinet Members of Foreign Governments da Central Intelligence Agency (CIA)** oferece informações globais de referência sobre as altas lideranças governamentais de mais de 190 países, indexando chefes de Estado, primeiros-ministros, ministros, presidentes de bancos centrais e líderes diplomáticos.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Query Value | Country | Expected Result |
+### Casos de uso
+
+- **Triagem de PEPs estrangeiros:** identifique autoridades governamentais de alto risco no onboarding de clientes para aplicar medidas de due diligence reforçada (EDD).
+- **Operações bancárias internacionais e gestão de patrimônio:** detecte gestores de fundos soberanos, ministros da Fazenda e dirigentes de bancos centrais em transações internacionais.
+- **Conformidade anticorrupção (FCPA e UK Bribery Act):** reduza riscos ao interagir com empresas estatais (SOEs) e autoridades de governos estrangeiros.
+
+---
+
+## Testes no sandbox
+
+| Valor da consulta | País | Resultado esperado |
 | :--- | :--- | :--- |
-| `GUSTAVO PETRO` | `Colombia` | Foreign PEP Match (`foundInWorldLeaders: true`, Title: "President"). |
-| `JOHN DOE` | Any | Clean record (`foundInWorldLeaders: false`). |
+| `GUSTAVO PETRO` | `Colombia` | Correspondência com PEP estrangeira (`foundInWorldLeaders: true`, cargo: "President"). |
+| `JOHN DOE` | Qualquer | Registro limpo (`foundInWorldLeaders: false`). |
 
 Referência Markdown em texto simples
 
@@ -123,4 +123,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/cia-world-leaders
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`, `country`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`, `country`

@@ -137,4 +137,4 @@
 GET https://api.verifik.co/v2/co/simit/consultar/placa
 ```
 
-- Query params: `plate`
+- 查询参数：`plate`

@@ -1,13 +1,13 @@
-# Validate an App Registration Phone Validation
+# アプリ登録の電話番号検証を確認する
 
-> Validate an OTP sent to a user's phone number during the app registration process
+> アプリ登録中にユーザーの電話番号へ送信された OTP を検証します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/validate-an-app-registration-phone-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/phone-validations`
 
-This endpoint validates a one-time password (OTP) sent to a user's phone number during the app registration (onboarding) process. It ensures the user-provided OTP is correct and updates the verification status accordingly. This route is specifically designed for users who are in the middle of an app registration flow.
+このエンドポイントは、アプリ登録（オンボーディング）中にユーザーの電話番号へ送信されたワンタイムパスワード（OTP）を検証します。入力された OTP が正しいことを確認し、検証ステータスを更新します。このルートは、アプリ登録フローの途中にいるユーザー専用です。
 
 ### Headers
 
@@ -20,12 +20,12 @@ This endpoint validates a one-time password (OTP) sent to a user's phone number 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `phone` | `string` | Yes | — | The phone number that was used to create the phone validation. Spaces will be automatically removed during processing Example: `62647737`. |
-| `countryCode` | `string` | Yes | — | The country code of the phone number in format +XXX (e.g., +507 for Panama, +1 for United States). Must match the format + followed by 1 to 3 digits |
-| `otp` | `number` | Yes | — | The one-time password (OTP) that was sent to the user's phone number Example: `123456`. |
-| `project` | `string` | No | — | The unique identifier for the project. Optional, helps narrow down the validation |
-| `projectFlow` | `string` | No | — | The unique identifier for the project flow. Optional, helps narrow down the validation |
-| `phoneGateway` | `string` | No | — | The delivery method used: sms, whatsapp, or none |
+| `phone` | `string` | Yes | — | 電話番号検証の作成時に使用した電話番号。スペースは処理時に自動的に削除されます Example: `62647737`. |
+| `countryCode` | `string` | Yes | — | +XXX 形式の電話番号の国番号（例: パナマは +507、米国は +1）。+ に続けて 1～3 桁の数字が必要です |
+| `otp` | `number` | Yes | — | ユーザーの電話番号に送信されたワンタイムパスワード（OTP） Example: `123456`. |
+| `project` | `string` | No | — | プロジェクトの一意の識別子。任意。対象の検証を絞り込むのに役立ちます |
+| `projectFlow` | `string` | No | — | プロジェクトフローの一意の識別子。任意。対象の検証を絞り込むのに役立ちます |
+| `phoneGateway` | `string` | No | — | 使用した送信方法: sms、whatsapp、または none |
 
 ### Example Request Body
 
@@ -91,25 +91,25 @@ This endpoint validates a one-time password (OTP) sent to a user's phone number 
 ```
 
 > **WARNING**
-The JWT Token you should use when validating `App Registration Phone Validations` is provided from the `App Registration` in creation. You must use the token returned when creating an [App Registration](/resources/app-registrations/create-an-app-registration) to authenticate this request.
+`App Registration Phone Validations` の検証に使用する JWT トークンは、`App Registration` の作成時に発行されます。このリクエストの認証には、[アプリ登録](/verifik-ja/resources/app-registrations/create-an-app-registration)の作成時に返されたトークンを使用する必要があります。
 
-### Notes
+### 注意事項
 
-- **Onboarding Flow**: This endpoint is specifically designed for users in the app registration process, where phone validation is part of the onboarding journey.
-- **OTP Expiration**: OTPs have a limited lifespan (typically 10 minutes) and will expire after the predefined time. Expired OTPs cannot be validated.
-- **Status Updates**: Successful validation automatically updates the phone validation status to "validated" and may trigger additional onboarding steps.
-- **Webhook Events**: Validation events trigger webhook notifications for tracking and integration purposes.
-- **Face Liveness**: Some project flows may recommend face liveness verification after phone validation as part of the onboarding process.
-- **App Registration Linking**: When validated through this endpoint, the phone validation is automatically linked to the user's app registration record.
-- **Phone Number Formatting**: Phone numbers have spaces automatically removed during processing.
-- **Country Code Format**: The country code must be in the format `+XXX` where X are digits (1-3 digits maximum).
+- **オンボーディングフロー**: このエンドポイントは、電話番号検証がオンボーディングの一部となるアプリ登録中のユーザー専用です。
+- **OTP の有効期限**: OTP には有効期限があり（通常 10 分）、所定の時間を過ぎると失効します。失効した OTP は検証できません。
+- **ステータスの更新**: 検証に成功すると、電話番号検証のステータスが自動的に "validated" に更新され、追加のオンボーディングステップが開始される場合があります。
+- **Webhook イベント**: 検証イベントが発生すると、追跡や連携のための Webhook 通知が送信されます。
+- **顔ライブネス**: プロジェクトフローによっては、オンボーディングの一環として、電話番号検証の後に顔ライブネス検証が推奨される場合があります。
+- **アプリ登録との紐付け**: このエンドポイントで検証すると、電話番号検証はユーザーのアプリ登録レコードに自動的に紐付けられます。
+- **電話番号の書式**: 処理時に、電話番号のスペースは自動的に削除されます。
+- **国番号の形式**: 国番号は `+XXX` の形式で指定します。X は数字です（1～3 桁）。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`
+- 本文パラメータ: `phone`、`countryCode`、`otp`、`project`、`projectFlow`、`phoneGateway`

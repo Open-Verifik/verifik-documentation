@@ -1,4 +1,4 @@
-# Core SDK (`@verifik/access`)
+# SDK Core (`@verifik/access`)
 
 > Client TypeScript sans dépendance pour SmartAccess OIDC + PKCE, JWKS ES256 hors ligne, Passkeys WebAuthn, Step-Up Auth 5 méthodes, sessions libre-service et MFA TOTP
 > Canonical docs: https://docs.verifik.co/verifik-fr/access/sdks/core/

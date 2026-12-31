@@ -1,13 +1,13 @@
-# Retrieve a Support Ticket
+# Récupérer un ticket de support
 
-> Retrieve a specific support ticket using its unique identifier
+> Récupérer un ticket de support à partir de son identifiant unique
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/retrieve-a-support-ticket/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets/{id}`
 
-This endpoint allows you to retrieve a specific support ticket by its unique identifier, including all its threads and attachments.
+Cet endpoint permet de récupérer un ticket de support à partir de son identifiant unique, avec tous ses fils de discussion et pièces jointes.
 
 ### Headers
 
@@ -20,7 +20,7 @@ This endpoint allows you to retrieve a specific support ticket by its unique ide
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Paramètre de chemin avec l'identifiant unique. |
 
 ### Example Path Parameters
 
@@ -89,4 +89,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/support-tickets/{id}
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`

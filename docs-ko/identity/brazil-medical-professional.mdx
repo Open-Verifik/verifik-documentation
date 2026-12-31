@@ -1,8 +1,7 @@
 ---
 id: brazil-medical-professional
-title: Brazil — Medical Professional (CRM)
-description: Validate and consult Brazilian medical professionals by CRM registration number and State (UF) or by full name, with optional CPF and Date of Birth cross-validation.
-slug: /identity/brazil-medical-professional
+title: "브라질 — 의료 전문인(CRM)"
+description: "CRM 등록 번호와 주(UF) 또는 전체 이름으로 브라질 의료 전문가를 검증하고 조회하며, CPF와 생년월일을 선택적으로 교차 검증할 수 있습니다."
 hide_table_of_contents: true
 keywords:
   - v2/br/medical-professional
@@ -17,18 +16,19 @@ keywords:
   - brazil medical professional
   - brazil crm validation
   - brazil doctor license
+slug: /identity/brazil-medical-professional
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Brazil — Medical Professional (CRM)
+# 브라질 — 의료 전문인(CRM)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/br/medical-professional"
-	title="Brazil — Medical Professional (CRM)"
-	summary="*(Also available at alias https://api.verifik.co/v2/br/health-worker)*"
+	title="브라질 — 의료 전문인(CRM)"
+	summary="CRM 등록 번호와 주(UF) 또는 전체 이름으로 브라질 의료 전문가를 검증하고 조회하며, CPF와 생년월일을 선택적으로 교차 검증할 수 있습니다. 별칭 GET /v2/br/health-worker로도 사용할 수 있습니다."
 	headers={[
 		{
 			"name": "Accept",
@@ -48,42 +48,42 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Set to CRM when querying by CRM registration number.",
+			"description": "CRM 등록 번호로 조회할 때는 CRM으로 설정하세요.",
 			"example": "CRM"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": false,
-			"description": "Physician's CRM registration number (up to 7 digits). Alias: crm.",
+			"description": "의사의 CRM 등록 번호(최대 7자리). 별칭: crm.",
 			"example": "123456"
 		},
 		{
 			"name": "uf",
 			"type": "string",
 			"required": false,
-			"description": "2-letter Brazilian state code (AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO).",
+			"description": "브라질 주의 2자리 문자 코드(AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO).",
 			"example": "SP"
 		},
 		{
 			"name": "cpf",
 			"type": "string",
 			"required": false,
-			"description": "11-digit Brazilian CPF (with or without formatting) to cross-validate with dateOfBirth.",
+			"description": "dateOfBirth와 교차 검증할 11자리 브라질 CPF(서식 유무 무관).",
 			"example": "12345678909"
 		},
 		{
 			"name": "dateOfBirth",
 			"type": "string",
 			"required": false,
-			"description": "Date of birth in DD/MM/YYYY format to cross-validate with cpf.",
+			"description": "cpf와 교차 검증할 DD/MM/YYYY 형식의 생년월일.",
 			"example": "15/05/1980"
 		},
 		{
 			"name": "fullName",
 			"type": "string",
 			"required": false,
-			"description": "Physician's full name (minimum 3 characters).",
+			"description": "의사의 전체 이름(최소 3자).",
 			"example": "CARLOS EDUARDO SILVA"
 		}
 	]}
@@ -186,37 +186,37 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Validates and retrieves registration details for physicians registered in Brazil across all 27 state jurisdictions (*Unidades Federativas* — `UF`). You can query by **CRM number and State (`uf`)** or by **Full Name (`fullName`)**.
+브라질 27개 주 관할(*Unidades Federativas* — `UF`)에 등록된 의사의 등록 정보를 검증하고 조회합니다. **CRM 번호와 주(`uf`)** 또는 **전체 이름(`fullName`)** 으로 조회할 수 있습니다.
 
-When querying by CRM number and `uf`, you can also optionally provide the physician's 11-digit `cpf` and `dateOfBirth` (`DD/MM/YYYY`) to cross-validate whether those identity credentials match the registered physician (`identityValidated: true | false`).
+CRM 번호와 `uf`로 조회할 때 의사의 11자리 `cpf`와 `dateOfBirth`(`DD/MM/YYYY`)를 선택적으로 제공하여 해당 신원 정보가 등록된 의사와 일치하는지 교차 검증할 수 있습니다(`identityValidated: true | false`).
 
-## API reference
+## API 참조
 
-### Registration Status Codes (`statusCode` / `status`)
+### 등록 상태 코드(`statusCode` / `status`)
 
-| Code | Status Label | `isActive` | Description |
+| Code | 상태 라벨 | `isActive` | 설명 |
 | :---: | :--- | :---: | :--- |
-| `A` | `Regular` | `true` | Physician is regularly registered and authorized to practice medicine. |
-| `B` | `Suspensão parcial permanente` | `false` | Permanent partial suspension due to disabling condition. |
-| `C` | `Cassado` | `false` | Medical license revoked following final ethical-professional judgment. |
-| `E` | `Inoperante` | `false` | Inactive for more than five years or unknown whereabouts. |
-| `F` | `Falecido` | `false` | Deceased. |
-| `G` | `Sem o exercício da profissão na UF` | `false` | Not practicing in the queried state (`UF`). |
-| `I` | `Interdição cautelar - total` | `false` | Precautionary total interdiction from practicing medicine. |
-| `J` | `Suspenso por ordem judicial - parcial` | `false` | Partial suspension by court order. |
-| `L` | `Cancelado` | `false` | Registration cancelled at holder's request or administrative deadline. |
-| `M` | `Suspensão total temporária` | `false` | Temporary total suspension due to disabling condition. |
-| `N` | `Interdição cautelar - parcial` | `false` | Precautionary partial interdiction. |
-| `O` | `Suspenso por ordem judicial - total` | `false` | Total suspension by court order. |
-| `P` | `Aposentado` | `false` | Registration cancelled due to retirement. |
-| `R` | `Suspensão temporária` | `false` | Temporary suspension (up to 30 days) due to disciplinary proceeding. |
-| `S` | `Suspenso - total` | `false` | Total suspension due to disabling condition. |
-| `T` | `Transferido` | `false` | Transferred registration to another state (`UF`). |
-| `X` | `Suspenso - parcial` | `false` | Partial suspension due to disabling condition. |
+| `A` | `Regular` | `true` | 의사가 정상적으로 등록되어 있으며 진료 자격이 있습니다. |
+| `B` | `Suspensão parcial permanente` | `false` | 장애 상태로 인한 영구 부분 정지. |
+| `C` | `Cassado` | `false` | 최종 윤리·직업 심판에 따라 의사 면허가 취소됨. |
+| `E` | `Inoperante` | `false` | 5년 넘게 비활동 상태이거나 소재 불명. |
+| `F` | `Falecido` | `false` | 사망. |
+| `G` | `Sem o exercício da profissão na UF` | `false` | 조회한 주(`UF`)에서 진료하지 않음. |
+| `I` | `Interdição cautelar - total` | `false` | 의료 행위에 대한 예방적 전면 금지. |
+| `J` | `Suspenso por ordem judicial - parcial` | `false` | 법원 명령에 따른 부분 정지. |
+| `L` | `Cancelado` | `false` | 본인 요청 또는 행정 기한에 따라 등록 취소. |
+| `M` | `Suspensão total temporária` | `false` | 장애 상태로 인한 일시적 전면 정지. |
+| `N` | `Interdição cautelar - parcial` | `false` | 예방적 부분 업무 금지. |
+| `O` | `Suspenso por ordem judicial - total` | `false` | 법원 명령에 따른 전면 정지. |
+| `P` | `Aposentado` | `false` | 은퇴로 인한 등록 취소. |
+| `R` | `Suspensão temporária` | `false` | 징계 절차에 따른 일시 정지(최대 30일). |
+| `S` | `Suspenso - total` | `false` | 장애 상태로 인한 전면 정지. |
+| `T` | `Transferido` | `false` | 다른 주(`UF`)로 등록 이전. |
+| `X` | `Suspenso - parcial` | `false` | 장애 상태로 인한 부분 정지. |
 
-### Registration Types (`registrationTypeCode` / `registrationType`)
+### 등록 유형(`registrationTypeCode` / `registrationType`)
 
-| Code | Registration Type |
+| Code | 등록 유형 |
 | :---: | :--- |
 | `P` | `Principal` |
 | `S` | `Secundária` |
@@ -224,26 +224,26 @@ When querying by CRM number and `uf`, you can also optionally provide the physic
 | `T` | `Temporária` |
 | `E` | `Estudante Médico Estrangeiro` |
 
-### Sandbox Test Fixtures
+### 샌드박스 테스트 데이터
 
-Use these deterministic test identifiers in sandbox environments:
+샌드박스 환경에서 다음 결정론적 테스트 식별자를 사용하세요:
 
-| `documentNumber` (`crm`) | `uf` | `fullName` | Scenario |
+| `documentNumber` (`crm`) | `uf` | `fullName` | 시나리오 |
 | :--- | :---: | :--- | :--- |
-| `123456` | `SP` | `CARLOS EDUARDO SILVA` | Active physician (`statusCode: "A"`, `status: "Regular"`, `isActive: true`, Cardiology & Internal Medicine specialties). Pass `cpf=12345678909` & `dateOfBirth=15/05/1980` for `identityValidated: true`. |
-| `654321` | `RJ` | `MARIANA COSTA OLIVEIRA` | Temporarily suspended (`statusCode: "R"`, `status: "Suspensão temporária"`, `isActive: false`). |
-| `777777` | `MG` | `ROBERTO ALMEIDA SANTOS` | Retired (`statusCode: "P"`, `status: "Aposentado"`, `isActive: false`). |
-| `999999` or `90040401` | `SP` | — | Returns `404 NotFound` simulation. |
+| `123456` | `SP` | `CARLOS EDUARDO SILVA` | 활동 중인 의사(`statusCode: "A"`, `status: "Regular"`, `isActive: true`, 심장내과 및 내과 전문). `identityValidated: true`를 받으려면 `cpf=12345678909`와 `dateOfBirth=15/05/1980`을 전달하세요. |
+| `654321` | `RJ` | `MARIANA COSTA OLIVEIRA` | 일시 정지(`statusCode: "R"`, `status: "Suspensão temporária"`, `isActive: false`). |
+| `777777` | `MG` | `ROBERTO ALMEIDA SANTOS` | 은퇴(`statusCode: "P"`, `status: "Aposentado"`, `isActive: false`). |
+| `999999` or `90040401` | `SP` | — | `404 NotFound` 시뮬레이션을 반환합니다. |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/br/medical-professional
 ```
 
-- Query params: `documentType`, `documentNumber`, `uf`, `cpf`, `dateOfBirth`, `fullName`
+- 쿼리 매개변수: `documentType`, `documentNumber`, `uf`, `cpf`, `dateOfBirth`, `fullName`
 
 </details>

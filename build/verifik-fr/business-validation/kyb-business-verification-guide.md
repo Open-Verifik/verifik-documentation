@@ -1,63 +1,63 @@
-# Business Verification API Guide
+# Guide de l'API de vérification d'entreprises
 
-> Learn how to verify companies using Verifik's Business Verification API. Validate business registrations, tax information, legal status and KYB data through one integration.
+> Découvrez comment vérifier des entreprises avec l'API de vérification d'entreprises de Verifik. Validez l'immatriculation, les informations fiscales, le statut juridique et les données KYB avec une seule intégration.
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/kyb-business-verification-guide/
 
-**Streamline KYB processes with instant, authoritative business intelligence.**
+**Simplifiez vos processus KYB grâce à des informations d'entreprise instantanées et fiables.**
 
-Business registrations, also known as taxpayer registrations, tax identification numbers, and other terms, are the primary legal identifiers for companies in Latin America and Europe. These records provide information such as the company name, address, type of entity, registration date, and other relevant details.
+Les immatriculations d'entreprises, aussi appelées enregistrements de contribuables ou numéros d'identification fiscale, entre autres, sont les principaux identifiants juridiques des entreprises en Amérique latine et en Europe. Ces registres fournissent notamment le nom, l'adresse, le type d'entité et la date d'enregistrement de l'entreprise.
 
-With Verifik, you can check and validate business records in seconds through automated analysis, access to official sources (depending on the country) and anti-fraud technology designed for KYB processes.
+Avec Verifik, vous pouvez consulter et valider des registres d'entreprises en quelques secondes grâce à l'analyse automatisée, à l'accès aux sources officielles (selon le pays) et à une technologie antifraude conçue pour les processus KYB.
 
-In the digital age, this data is essential for:
+À l'ère numérique, ces données sont essentielles pour :
 
-- Business verification
-- Digital registration
-- Fraud prevention
-- Regulatory compliance
-- Electronic signatures and contracts
-- Access to financial services, insurance, education, telecommunications, and more
+- La vérification d'entreprises
+- Inscription numérique
+- Prévention de la fraude
+- Conformité réglementaire
+- Les signatures électroniques et les contrats
+- L'accès aux services financiers, aux assurances, à l'éducation, aux télécommunications, etc.
 
-## Comprehensive Business Intelligence
+## Informations complètes sur les entreprises
 
-A business registration number is more than an identifier; it unlocks a company's complete legal profile. By querying a business identifier, Verifik provides access to critical data points, including:
+Un numéro d'immatriculation est bien plus qu'un identifiant : il donne accès au profil juridique complet de l'entreprise. À partir de cet identifiant, Verifik fournit des données essentielles, notamment :
 
-- **Legal Entity Verification:** Confirm company name, registration date, legal status, and entity type.
-- **Tax & Compliance Status:** Validate tax identification numbers, active registrations, and regulatory standing.
-- **Corporate Structure:** Access information about business type, capital structure, and authorized activities.
-- **Administrative Data:** Verify registered addresses, contact information, and administrative status.
+- **Vérification de l'entité juridique :** confirmez le nom, la date d'enregistrement, le statut juridique et le type d'entité.
+- **Situation fiscale et conformité :** validez les numéros d'identification fiscale, les enregistrements actifs et la situation réglementaire.
+- **Structure de l'entreprise :** consultez le type d'entreprise, la structure du capital et les activités autorisées.
+- **Données administratives :** vérifiez l'adresse enregistrée, les coordonnées et la situation administrative.
 
-*Note: Data availability varies by country and specific registry regulations.*
+*Remarque : la disponibilité des données varie selon le pays et la réglementation propre à chaque registre.*
 
-## Global Coverage & Regional Terminology
+## Couverture mondiale et terminologie régionale
 
-A business registration is an official identifier issued by government authorities to validate legal entities and, in some countries, individual taxpayers. In Latin America and Europe, these registrations represent the primary mechanism for officially identifying, consulting, and verifying companies.
+Une immatriculation d'entreprise est un identifiant officiel délivré par les autorités publiques pour valider les personnes morales et, dans certains pays, les contribuables individuels. En Amérique latine et en Europe, elle constitue le principal moyen d'identifier, de consulter et de vérifier officiellement les entreprises.
 
-Although each country uses different names and formats—such as RUC, NIT, CUIT, CNPJ, CIF, or EIN—they all serve the same function: to certify the legal and tax existence of an entity before public and private bodies.
+Chaque pays utilise des noms et formats différents (RUC, NIT, CUIT, CNPJ, CIF ou EIN), mais tous remplissent la même fonction : certifier l'existence juridique et fiscale d'une entité auprès des organismes publics et privés.
 
-Verifik standardizes these regional differences, handling local formats, historical variations, and jurisdiction-specific structures to facilitate KYB processes, compliance, and international business validation.
+Verifik uniformise ces différences régionales en gérant les formats locaux, les variantes historiques et les structures propres à chaque juridiction, afin de faciliter les processus KYB, la conformité et la validation internationale d'entreprises.
 
-## Regional Business Identifier Guide
+## Guide des identifiants d'entreprise par région
 
-Different countries use different terms and formats for business identification. Verifik unifies these under one search parameter:
+Les termes et formats d'identification des entreprises varient d'un pays à l'autre. Verifik les réunit sous un seul paramètre de recherche :
 
-**Identifiers by country:**
-- **RUC** (Registro Único de Contribuyente): Panama, Paraguay, Peru
-- **CUIT** (Clave Única de Identificación Tributaria): Argentina
-- **NIT** (Número de Identificación Tributaria): Bolivia, Colombia
-- **CNPJ** (Cadastro Nacional de Pessoas Jurídicas): Brazil
-- **RUT** (Rol Único Tributario): Chile
-- **NITE** (Número de Identificación Tributaria Especial): Costa Rica
-- **FME** (Folio Mercantil Electrónico): Mexico
-- **NIF** (Número de Identificación Fiscal): Spain
+**Identifiants par pays :**
+- **RUC** (Registro Único de Contribuyente) : Panama, Paraguay, Pérou
+- **CUIT** (Clave Única de Identificación Tributaria) : Argentine
+- **NIT** (Número de Identificación Tributaria) : Bolivie, Colombie
+- **CNPJ** (Cadastro Nacional de Pessoas Jurídicas) : Brésil
+- **RUT** (Rol Único Tributario) : Chili
+- **NITE** (Número de Identificación Tributaria Especial) : Costa Rica
+- **FME** (Folio Mercantil Electrónico) : Mexique
+- **NIF** (Número de Identificación Fiscal) : Espagne
 
-![Complete guide to regional business identifiers: RUC (Panama, Paraguay, Peru), CUIT (Argentina), NIT (Bolivia, Colombia), CNPJ (Brazil), RUT (Chile), NITE (Costa Rica), FME (Mexico), NIF (Spain)](/img/regional-business-identifier-guide.png)
+![Guide complet des identifiants d](/img/regional-business-identifier-guide.png)
 
-## Which Business Records can be validated with Verifik?
+## Quels registres d'entreprises peut-on valider avec Verifik ?
 
-Verifik facilitates the verification of official identity documents from 13 countries, including Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Mexico, Panama, Paraguay, Peru, Spain, and the United States.
+Verifik facilite la vérification des documents d'identité officiels de 13 pays : Argentine, Bolivie, Brésil, Canada, Chili, Colombie, Costa Rica, Mexique, Panama, Paraguay, Pérou, Espagne et États-Unis.
 
-## How We Do It
+## Comment nous procédons
 
     How does Verifik validate business records?
 
@@ -97,7 +97,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
         <h3 style={{fontWeight: 'bold', marginBottom: '12px', textAlign: 'center', fontSize: '16px', color: '#000000'}}>Query via API or Web app</h3>
         Integrate Verifik into your platform's workflow in just a few hours.
 
-## Benefits
+## Avantages
 
     Core Capabilities
 
@@ -146,7 +146,7 @@ Verifik facilitates the verification of official identity documents from 13 coun
         <h3 style={{fontWeight: 'bold', marginBottom: '12px', textAlign: 'center', fontSize: '16px', color: '#000000'}}>Flexible Integration</h3>
         Seamlessly integrate via our robust API for automated workflows or use our intuitive Web Dashboard for manual queries.
 
-## Use Cases
+## Cas d'usage
 
     Strategic Use Cases
 
@@ -227,19 +227,19 @@ Verifik facilitates the verification of official identity documents from 13 coun
         <h3 style={{fontWeight: 'bold', marginBottom: '12px', textAlign: 'center', fontSize: '16px', color: '#000000'}}>Government & Compliance</h3>
         Support regulatory oversight and ensure entities meet legal requirements for operations.
 
-## Benefits for your company
+## Avantages pour votre entreprise
 
-- Reduction of business fraud
-- Verified and reliable queries
-- Regulatory compliance
-- Automatic validation
-- Faster processes
-- Operational and legal security
-- Integration with internal systems
-- Ideal for high-volume queries
+- Réduction de la fraude aux entreprises
+- Consultations vérifiées et fiables
+- Conformité réglementaire
+- Validation automatique
+- Processus plus rapides
+- Sécurité opérationnelle et juridique
+- Intégration aux systèmes internes
+- Idéal pour les gros volumes de consultations
 
-## Check and validate business registrations with Verifik
+## Consultez et validez des immatriculations d'entreprises avec Verifik
 
-Accelerate your processes, reduce risks, and make safer decisions with reliable data.
+Accélérez vos processus, réduisez les risques et prenez des décisions plus sûres grâce à des données fiables.
 
-👉 [**Schedule a Demo**](https://verifik.co/agendar-sesion/)
+👉 [**Planifier une démo**](https://verifik.co/agendar-sesion/)

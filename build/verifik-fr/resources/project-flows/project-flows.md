@@ -1,64 +1,64 @@
-# Project Flows
+# Flux de projet
 
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/project-flows/project-flows/
-### Overview
+### Présentation
 
-Project Flows are the blueprints that define how users will verify their identity in your system. Think of them as the instruction manual that tells Verifik exactly what steps to follow, what information to collect, and how strict to be during the verification process.
+Les flux de projet sont les plans qui définissent comment les utilisateurs vérifient leur identité dans votre système. Voyez-les comme le mode d'emploi qui indique précisément à Verifik les étapes à suivre, les informations à collecter et le niveau d'exigence à appliquer pendant la vérification.
 
-### How Project Flows Work
+### Fonctionnement des flux de projet
 
-Every Project Flow is a configuration template that defines the complete user verification journey. When someone wants to use your system, Verifik follows your Project Flow step-by-step to ensure they meet your security and compliance requirements.
+Chaque flux de projet est un modèle de configuration qui définit l'ensemble du parcours de vérification. Lorsqu'une personne souhaite utiliser votre système, Verifik suit votre flux de projet étape par étape pour s'assurer qu'elle répond à vos exigences de sécurité et de conformité.
 
-Currently, Project Flows support these types:
+Les flux de projet prennent actuellement en charge les types suivants :
 
-* **onboarding** - For new users to enroll and create accounts
-* **login** - For existing users to access your system
+* **onboarding** - Pour que les nouveaux utilisateurs s'inscrivent et créent un compte
+* **login** - Permet aux utilisateurs existants d'accéder à votre système
 
-### What Project Flows Configure
+### Ce que configurent les flux de projet
 
-Project Flows are comprehensive configuration systems that define every aspect of your verification process:
+Les flux de projet sont des systèmes de configuration complets qui définissent chaque aspect de votre processus de vérification :
 
-#### User Experience
-* Which forms to show and in what order
-* What information is required vs. optional
-* How users can submit documents
-* Whether signatures are needed
+#### Expérience utilisateur
+* Quels formulaires afficher et dans quel ordre
+* Quelles informations sont requises ou facultatives
+* Modes d'envoi des documents par les utilisateurs
+* Si des signatures sont nécessaires
 
-#### Security Settings
-* Who can access your system (whitelist/blacklist)
-* How strict to be with identity verification
-* What security checks to perform
-* How to handle suspicious activity
+#### Paramètres de sécurité
+* Qui peut accéder à votre système (liste blanche ou liste noire)
+* Le niveau d'exigence de la vérification d'identité
+* Quels contrôles de sécurité effectuer
+* Comment traiter les activités suspectes
 
-#### Integration Options
-* Which databases to check against
-* What external services to use
-* How to handle verification failures
-* Custom business logic and rules
+#### Options d'intégration
+* Quelles bases de données consulter
+* Quels services externes utiliser
+* Comment traiter les échecs de vérification
+* Logique et règles métier personnalisées
 
-### API Endpoints
+### Endpoints de l'API
 
-#### Create a Project Flow
+#### Créer un flux de projet
 ```
 POST https://api.verifik.co/v2/project-flows
 ```
 
-#### List All Project Flows
+#### Lister tous les flux de projet
 ```
 GET https://api.verifik.co/v2/project-flows
 ```
 
-#### Retrieve a Project Flow
+#### Récupérer un flux de projet
 ```
 GET https://api.verifik.co/v2/project-flows/{flowId}
 ```
 
-#### Update a Project Flow
+#### Mettre à jour un flux de projet
 ```
 PUT https://api.verifik.co/v2/project-flows/{flowId}
 ```
 
-### Project Flow Object Structure
+### Structure de l'objet flux de projet
 
 ```json
 {
@@ -96,9 +96,9 @@ PUT https://api.verifik.co/v2/project-flows/{flowId}
 }
 ```
 
-### Use Cases
+### Cas d'usage
 
-- **Custom Onboarding**: Define specific verification steps for new users
-- **Compliance Requirements**: Meet regulatory requirements for identity verification
-- **Risk Management**: Configure different security levels based on user type
-- **Integration Flexibility**: Customize verification flows for different business needs
+- **Onboarding personnalisé** : définissez des étapes de vérification précises pour les nouveaux utilisateurs
+- **Exigences de conformité** : respectez les exigences réglementaires de vérification d'identité
+- **Gestion des risques** : configurez différents niveaux de sécurité selon le type d'utilisateur
+- **Souplesse d'intégration** : adaptez les flux de vérification à différents besoins métier

@@ -1,8 +1,8 @@
 ---
 id: projects-list
-title: List Projects
-description: Retrieve all projects for the authenticated user
-slug: /resources/projects/list-all-projects
+title: "列出项目"
+sidebar_label: "列出项目"
+description: "获取已认证用户的所有项目"
 hide_table_of_contents: true
 keywords:
   - v3/projects
@@ -17,18 +17,19 @@ keywords:
   - GET /v3/projects
   - projects
   - /projects
+slug: /resources/projects/list-all-projects
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List Projects
+# 列出项目
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects"
-	title="List Projects"
-	summary="Retrieve a paginated list of all projects associated with the authenticated user."
+	title="列出项目"
+	summary="获取与已认证用户关联的所有项目的分页列表。"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -48,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "integer",
 			"required": false,
-			"description": "Page number (default: 1)",
+			"description": "页码（默认：1）",
 			"default": 1,
 			"example": "1"
 		},
@@ -56,7 +57,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "limit",
 			"type": "integer",
 			"required": false,
-			"description": "Number of items per page (default: 10, max: 100)",
+			"description": "每页条目数（默认：10，最大：100）",
 			"default": 10,
 			"example": "10"
 		},
@@ -64,31 +65,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "likename",
 			"type": "string",
 			"required": false,
-			"description": "Search term for project name"
+			"description": "项目名称搜索词"
 		},
 		{
 			"name": "wherestatus",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project status (draft, active, paused)"
+			"description": "按项目状态筛选（draft、active、paused）"
 		},
 		{
 			"name": "wheretarget",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project target (personal, business)"
+			"description": "按项目目标对象筛选（personal、business）"
 		},
 		{
 			"name": "wherecreatedAt",
 			"type": "string",
 			"required": false,
-			"description": "Filter by creation date (ISO 8601 format)"
+			"description": "按创建日期筛选（ISO 8601 格式）"
 		},
 		{
 			"name": "instatus",
 			"type": "array",
 			"required": false,
-			"description": "Filter by multiple statuses ([\"active\", \"paused\"])"
+			"description": "按多个状态筛选（[\"active\", \"paused\"]）"
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10}}
@@ -231,24 +232,24 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 说明
 
-- **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
-- **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`
-- **Search**: The `like_name` parameter performs a case-insensitive search on project names.
-- **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=active&in_status[]=paused`
-- **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
-- **Project Flows**: Each project includes its associated `projectFlows` array with complete configuration details.
+- **分页**：使用 `page` 和 `limit` 参数浏览结果。默认每页 10 条，最多 100 条。
+- **筛选**：组合多个查询参数以筛选结果。示例：`?where_status=active&like_name=kyc`
+- **搜索**：`like_name` 参数对项目名称执行不区分大小写的搜索。
+- **多个状态**：将 `in_status` 作为数组使用，可按多个状态筛选：`?in_status[]=active&in_status[]=paused`
+- **响应元数据**：响应包含 `total`（总数）、`limit`、`page` 和 `pages`，用于分页控制。
+- **项目流程**：每个项目都包含其关联的 `projectFlows` 数组，并附完整的配置详情。
 
 <details>
 <summary>纯文本 Markdown 参考</summary>
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v3/projects
 ```
 
-- Query params: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
+- 查询参数：`page`、`limit`、`likename`、`wherestatus`、`wheretarget`、`wherecreatedAt`、`instatus`
 
 </details>

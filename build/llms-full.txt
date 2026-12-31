@@ -1,6 +1,6 @@
 # Verifik — Complete Core Platform Documentation (llms-full.txt)
 
-> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (240+ documented country endpoints across 51 countries/regions).
+> Auto-generated single-file Markdown bundle of Verifik's core platform documentation (241+ documented country endpoints across 51 countries/regions).
 > Index: https://docs.verifik.co/llms.txt | Endpoint cheat-sheet: https://docs.verifik.co/llms-api.txt | Root Skill: https://docs.verifik.co/skill.md | OpenAPI: https://docs.verifik.co/openapi.json
 
 ---

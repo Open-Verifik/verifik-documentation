@@ -1,13 +1,17 @@
-# Create an App Registration
+# Créer une inscription d'application
 
-> Create a new app registration for user authentication and validation
+> Créez une inscription d'application pour l'authentification et la validation des utilisateurs
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/app-registrations/create-an-app-registration/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/app-registrations`
 
-An App Registration is an instance within Verifik's system that allows a user to initiate the authentication and validation process using specified project flows, email, and/or phone details. This process ensures the identity of the user and provides secure validation through various verification steps.
+Créez une inscription d'application qui lance l'onboarding, la validation KYC et l'authentification de l'utilisateur pour un projet et un flux de projet donnés. Renvoie un jeton JWT à portée limitée, valable 120 minutes, pour lier les validations de document, d'e-mail, de téléphone et biométriques.
+
+- Point d'entrée SmartEnroll hébergé
+- Durée de vie du jeton de session : 120 minutes
+- Aucune création de session en double
 
 ### Headers
 
@@ -20,15 +24,17 @@ An App Registration is an instance within Verifik's system that allows a user to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique ID of the project associated with this registration Example: `507f1f77bcf86cd799439011`. |
-| `projectFlow` | `string` | Yes | — | The unique ID of the project flow that defines the registration and validation process Example: `507f1f77bcf86cd799439015`. |
-| `email` | `string` | No | — | The email address for the user to be registered. Either email or phone is required Example: `user@example.com`. |
-| `phone` | `string` | No | — | The phone number for the user to be registered (digits only, no spaces). Either email or phone is required Example: `1234567890`. |
-| `countryCode` | `string` | No | — | The country code associated with the phone number. Required if phone is provided. Format: +123 |
-| `fullName` | `string` | No | — | The full name of the person being registered Example: `John Doe`. |
-| `firstName` | `string` | No | — | The first name of the person being registered |
-| `lastName` | `string` | No | — | The last name of the person being registered |
-| `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example en, es). The hosted SmartEnroll SDK sends the enrollee’s active UI language. This is not controlled by which language tab you last edited in the project-flow email template editor. Default: "en" |
+| `project` | `string` | Yes | — | L'ID unique du projet associé à cette inscription. Example: `507f1f77bcf86cd799439011`. |
+| `projectFlow` | `string` | Yes | — | L'ID unique du flux de projet qui définit le processus d'inscription et de validation. Example: `507f1f77bcf86cd799439015`. |
+| `email` | `string` | Conditional | — | L'adresse e-mail de l'utilisateur à inscrire. `email` ou `phone` est requis. Example: `user@example.com`. |
+| `phone` | `string` | Conditional | — | The phone number for the user to be registered (digits only, no spaces). Either `email` or `phone` is required. Example: `1234567890`. |
+| `countryCode` | `string` | Conditional | — | L'indicatif de pays associé au numéro de téléphone. Requis si `phone` est fourni. Format : `+123` (1 à 3 chiffres). |
+| `fullName` | `string` | No | — | Le nom complet de la personne à inscrire. Example: `John Doe`. |
+| `firstName` | `string` | No | — | Le prénom de la personne à inscrire. |
+| `lastName` | `string` | No | — | Le nom de famille de la personne à inscrire. |
+| `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example `en`, `es`). The hosted SmartEnroll SDK sends the enrollee's active UI language. This is **not** controlled by which language tab you last edited in the project-flow email template editor. Values: `en`, `es`, `fr`, `pt`. |
+
+Fournissez au moins `email` ou `phone` (avec `countryCode`). Pour reprendre une inscription incomplète après sa création, appelez `POST /v2/app-registrations/{id}/resend-link` au lieu de rappeler cet endpoint.
 
 ### Example Request Body
 
@@ -46,7 +52,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Inscription d'application créée avec le statut initial STARTED et un jeton d'inscription valable 120 minutes.
 
 ```json
 {
@@ -76,7 +84,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409
+#### 409 Missing Contact
+
+Ni e-mail ni téléphone n'a été fourni.
 
 ```json
 {
@@ -86,7 +96,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409 (Email Domain)
+#### 409 Email Domain
+
+Domaine d'e-mail bloqué par la politique du flux de projet.
 
 ```json
 {
@@ -96,7 +108,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409 (Country Code)
+#### 409 Country Code
+
+Téléphone fourni sans le countryCode requis.
 
 ```json
 {
@@ -106,21 +120,21 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-> **WARNING**
-When creating an App Registration, a `token` is returned in the request. You must use this token to create [document validations](/resources/app-registrations/create-an-app-registration-document-validation), [email validations](/resources/app-registrations/create-an-app-registration-email-validation), [phone validations](/resources/app-registrations/create-an-app-registration-phone-validation) and [biometric validations](/resources/app-registrations/create-an-app-registration-biometric-validation) **for App Registrations**. This ensures the validations are related to the app registrant.
+> **WARNING: Jeton de session et reprise des inscriptions**
+Lorsque vous créez une inscription d'application, un `token` est renvoyé. Vous devez l'utiliser pour créer les [validations de documents](/verifik-fr/resources/app-registrations/create-an-app-registration-document-validation), les [validations d'e-mail](/verifik-fr/resources/app-registrations/create-an-app-registration-email-validation), les [validations de téléphone](/verifik-fr/resources/app-registrations/create-an-app-registration-phone-validation) et les [validations biométriques](/verifik-fr/resources/app-registrations/create-an-app-registration-biometric-validation) **des inscriptions d'application**. Les validations sont ainsi bien rattachées à la personne inscrite.
 
-The create token is valid for **120 minutes**. Do **not** call this endpoint again with the same `email` or `phone` to "refresh" the session — that returns `409:email_is_registered_already` or `409:phone_is_registered_already`. To resume an incomplete hosted enrollment, call [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) and redirect the user to `data.link`. Product guide: [Resume an Incomplete Enrollment](/smartenroll/resume).
+Le jeton de création est valable **120 minutes**. Ne rappelez **pas** cet endpoint avec le même `email` ou `phone` pour « actualiser » la session : il renverrait `409:email_is_registered_already` ou `409:phone_is_registered_already`. Pour reprendre une inscription hébergée incomplète, appelez [Renvoyer un lien d'inscription d'application](/verifik-fr/resources/app-registrations/resend-an-app-registration-link) et redirigez l'utilisateur vers `data.link`. Guide produit : [Reprendre une inscription incomplète](/verifik-fr/smartenroll/resume).
 
-### Notes
+## Remarques
 
--   **Token Generation**: A JWT token is returned in the response that must be used for subsequent validation requests (email, phone, document, biometric).
--   **Contact Information**: Either `email` or `phone` (with `countryCode`) must be provided. Both can be provided.
--   **Name Fields**: You can use either `fullName` or `firstName`/`lastName` combination.
--   **Phone Format**: Phone numbers should contain only digits (no spaces, dashes, or other characters).
--   **Country Code**: Must be in format `+XXX` where X are digits (1-3 digits maximum).
--   **Status**: New app registrations start with status `STARTED`.
--   **Language**: Defaults to `"en"` if not provided.
--   **Resume an incomplete session**: Use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link). Do not recreate the registration with the same contact details.
+- **Génération du jeton** : la réponse contient un jeton JWT à utiliser pour les demandes de validation suivantes (e-mail, téléphone, document, biométrie).
+- **Coordonnées** : `email` ou `phone` (avec `countryCode`) doit être fourni. Vous pouvez fournir les deux.
+- **Champs de nom** : vous pouvez utiliser `fullName` ou la combinaison `firstName`/`lastName`.
+- **Format du téléphone** : les numéros de téléphone ne doivent contenir que des chiffres (pas d'espaces, de tirets ni d'autres caractères).
+- **Indicatif de pays** : doit être au format `+XXX`, où X représente des chiffres (1 à 3 chiffres maximum).
+- **Statut** : les nouvelles inscriptions d'application commencent avec le statut `STARTED`.
+- **Langue** : `"en"` par défaut si elle n'est pas fournie.
+- **Reprendre une session incomplète** : utilisez [Renvoyer un lien d'inscription d'application](/verifik-fr/resources/app-registrations/resend-an-app-registration-link). Ne recréez pas l'inscription avec les mêmes coordonnées.
 
 Référence Markdown en texte brut
 
@@ -130,4 +144,6 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/app-registrations
 ```
 
-- Body params: `project`, `projectFlow`, `email`, `phone`, `countryCode`, `fullName`, `firstName`, `lastName`, `language`
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Paramètres requis : `project`, `projectFlow`, ainsi qu'au moins `email` ou `phone` (avec `countryCode`).
+- Paramètres facultatifs : `fullName`, `firstName`, `lastName`, `language` (`"en"` par défaut).

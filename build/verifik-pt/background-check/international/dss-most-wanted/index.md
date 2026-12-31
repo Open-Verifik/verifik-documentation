@@ -1,13 +1,13 @@
-# Diplomatic Security Service (DSS) Most Wanted
+# Mais procurados do Diplomatic Security Service (DSS)
 
-> Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
+> Consulte foragidos e suspeitos procurados por falsificação de passaporte, fraude de visto, contrainteligência e terrorismo, com recompensas ativas do programa Rewards for Justice.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/dss-most-wanted/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/dss-most-wanted`
 
-Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
+Consulte foragidos e suspeitos procurados por falsificação de passaporte, fraude de visto, contrainteligência e terrorismo, com recompensas ativas do programa Rewards for Justice.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen fugitives and suspects wanted for passport forgery, visa fraud, counterin
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or known alias of the individual to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nome completo ou apelido conhecido da pessoa a pesquisar. Obrigatório se os parâmetros do documento não forem informados. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Número do documento. Obrigatório se fullName não for informado. |
+| `documentType` | `string` | No | `CC` | Tipo de documento (ex.: PAS, CC, DNI). Padrão: CC. |
 
 ### Example Query
 
@@ -86,28 +86,28 @@ Screen fugitives and suspects wanted for passport forgery, visa fraud, counterin
 }
 ```
 
-The **Diplomatic Security Service (DSS)** is the law enforcement and security arm of the **U.S. Department of State**. DSS investigates transnational crimes that threaten diplomatic security, including international passport and visa fraud, human smuggling, counterintelligence, and international terrorism.
+O **Diplomatic Security Service (DSS)** é o braço policial e de segurança do **U.S. Department of State**. O DSS investiga crimes transnacionais que ameaçam a segurança diplomática, incluindo fraudes internacionais de passaporte e visto, contrabando de pessoas, contrainteligência e terrorismo internacional.
 
-Through the **Rewards for Justice (RFJ)** program, the State Department offers substantial monetary rewards for information leading to the arrest or conviction of high-profile international fugitives.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Identity Verification & Travel Screening:** Flag individuals suspected of passport tampering, visa falsification, or stolen credentials.
-- **High-Risk Background Checks:** Identify subjects with active federal bounties under the Rewards for Justice program.
-- **Immigration & Onboarding Due Diligence:** Screen foreign nationals and contractor candidates against international diplomatic security registries.
+Por meio do programa **Rewards for Justice (RFJ)**, o Department of State oferece recompensas financeiras significativas por informações que levem à prisão ou condenação de foragidos internacionais de grande notoriedade.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Verificação de identidade e triagem de viagens:** sinalize pessoas suspeitas de adulteração de passaporte, falsificação de visto ou uso de credenciais roubadas.
+- **Verificação de antecedentes de alto risco:** identifique pessoas com recompensas federais ativas no programa Rewards for Justice.
+- **Due diligence de imigração e onboarding:** consulte estrangeiros e candidatos a prestadores nos registros internacionais de segurança diplomática.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| Documento ímpar `10000001` | `/v2/dss-most-wanted` | Registro encontrado (`foundInDSS: true`). |
+| Documento par `10000002` | `/v2/dss-most-wanted` | Registro limpo (`foundInDSS: false`). |
 
 Referência Markdown em texto simples
 
@@ -117,4 +117,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/dss-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`

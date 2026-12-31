@@ -1,0 +1,87 @@
+---
+id: verify-face
+title: "Vérifier un visage (1:1 avec une personne enregistrée)"
+description: "Comparez des images de visage à une personne enregistrée précise, à l'aide de son ID"
+slug: /biometrics/verify-face
+hide_table_of_contents: true
+keywords:
+  - v2/face-recognition/verify
+  - POST /v2/face-recognition/verify
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+
+# Vérifier un visage (1:1 avec une personne enregistrée)
+
+<ApiEndpointWorkbench
+	method="POST"
+	baseUrl="https://api.verifik.co"
+	path="/v2/face-recognition/verify"
+	title="Vérifier un visage (1:1 avec une personne enregistrée)"
+	summary="Vérifiez qu'une ou plusieurs images de visage correspondent à une personne enregistrée précise, à l'aide de son _id MongoDB. Renvoie le profil enregistré et le score de similarité lorsque min_score est atteint."
+	badges={[
+		{ label: "1:1 avec l'ID d'une personne enregistrée", tone: "info" },
+		{ label: "Collection facultative", tone: "success" },
+	]}
+	headers={[
+		{ name: "Content-Type", value: "application/json", required: true, description: "Encodage du corps de la requête." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Votre jeton JWT Bearer Verifik." },
+	]}
+	bodyParams={[
+		{ name: "id", type: "string", required: true, example: "68defec6a9a7b4933d5652f3", description: "`_id` MongoDB de la personne enregistrée à comparer." },
+		{ name: "images", type: "string[]", required: true, description: "Images du visage de la personne en base64 brut." },
+		{ name: "min_score", type: "number", required: true, example: 0.75, description: "Seuil de correspondance (`0.5`–`1.0`)." },
+		{ name: "search_mode", type: "string", required: true, enum: ["FAST", "ACCURATE"], example: "FAST", description: "Mode du moteur (`FAST` ou `ACCURATE`)." },
+		{ name: "collection_id", type: "string", required: false, description: "Collection facultative à utiliser lorsque la personne appartient à plusieurs collections." },
+	]}
+	sampleBody={{
+		id: "68defec6a9a7b4933d5652f3",
+		images: ["<base64>", "<base64>"],
+		min_score: 0.75,
+		search_mode: "FAST",
+	}}
+	responses={[
+		{
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Profil de la personne enregistrée vérifiée et score de similarité.",
+			body: {
+				id: "9DVKW",
+				data: {
+					match: {
+						id: "68defec6a9a7b4933d5652f3",
+						name: "Jane Doe",
+						score: 0.9132,
+						gender: "F",
+						date_of_birth: "1990-01-15",
+						thumbnails: [{ id: "thumb-uuid", thumbnail: "<base64>" }],
+						collections: [],
+					},
+				},
+				signature: { message: "Certified by Verifik.co", dateTime: "April 9, 2026 12:12 AM" },
+			},
+		},
+		{ status: 409, id: "409", label: "409 MissingParameter", body: { message: '"min_score" is required', code: "MissingParameter" } },
+		{ status: 401, id: "401", label: "401 Unauthorized", body: { message: "Authentication required", code: "UNAUTHORIZED" } },
+	]}
+/>
+
+## Remarques
+
+- Contrairement à la [recherche faciale (1:N)](/verifik-fr/biometrics/search), utilisez cet endpoint lorsque vous connaissez déjà l'`id` de la personne enregistrée à comparer.
+- Pour comparer deux ensembles d'images quelconques sans `id` enregistré, utilisez la [comparaison faciale](/verifik-fr/biometrics/compare).
+
+<details>
+<summary>Référence Markdown en texte brut</summary>
+
+### Endpoint
+
+```
+POST https://api.verifik.co/v2/face-recognition/verify
+```
+
+- En-têtes : `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Corps requis : `id`, `images`, `min_score` (`0.5`–`1.0`), `search_mode`. Facultatif : `collection_id`.
+
+</details>

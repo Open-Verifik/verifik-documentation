@@ -1,13 +1,13 @@
-# List Projects
+# プロジェクトを一覧表示する
 
-> Retrieve all projects for the authenticated user
+> 認証済みユーザーのすべてのプロジェクトを取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/projects/list-all-projects/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v3/projects`
 
-Retrieve a paginated list of all projects associated with the authenticated user.
+認証済みユーザーに関連付けられたすべてのプロジェクトの一覧を、ページ分割で取得します。
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all projects associated with the authenticated user
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `likename` | `string` | No | — | Search term for project name |
-| `wherestatus` | `string` | No | — | Filter by project status (draft, active, paused) |
-| `wheretarget` | `string` | No | — | Filter by project target (personal, business) |
-| `wherecreatedAt` | `string` | No | — | Filter by creation date (ISO 8601 format) |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["active", "paused"]) |
+| `page` | `integer` | No | `1` | ページ番号（デフォルト: 1） |
+| `limit` | `integer` | No | `10` | 1 ページあたりの件数（デフォルト: 10、最大: 100） |
+| `likename` | `string` | No | — | プロジェクト名の検索語 |
+| `wherestatus` | `string` | No | — | プロジェクトのステータスで絞り込む（draft、active、paused） |
+| `wheretarget` | `string` | No | — | プロジェクトの対象で絞り込む（personal、business） |
+| `wherecreatedAt` | `string` | No | — | 作成日で絞り込む（ISO 8601 形式） |
+| `instatus` | `array` | No | — | 複数のステータスで絞り込む（["active", "paused"]） |
 
 ### Example Query
 
@@ -174,21 +174,21 @@ Retrieve a paginated list of all projects associated with the authenticated user
 }
 ```
 
-### Notes
+### 注意事項
 
-- **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
-- **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`
-- **Search**: The `like_name` parameter performs a case-insensitive search on project names.
-- **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=active&in_status[]=paused`
-- **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
-- **Project Flows**: Each project includes its associated `projectFlows` array with complete configuration details.
+- **ページ分割**: `page` と `limit` パラメータを使って結果を順に取得します。デフォルトは 1 ページあたり 10 件、最大は 100 件です。
+- **フィルタリング**: 複数のクエリパラメータを組み合わせて結果を絞り込めます。例: `?where_status=active&like_name=kyc`
+- **検索**: `like_name` パラメータは、プロジェクト名を大文字と小文字を区別せずに検索します。
+- **複数のステータス**: `in_status` を配列として使用すると、複数のステータスで絞り込めます: `?in_status[]=active&in_status[]=paused`
+- **レスポンスのメタデータ**: レスポンスには、ページ分割の制御に使用する `total`（総件数）、`limit`、`page`、`pages` が含まれます。
+- **プロジェクトフロー**: 各プロジェクトには、完全な設定の詳細を持つ `projectFlows` 配列が含まれます。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v3/projects
 ```
 
-- Query params: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
+- クエリパラメータ: `page`、`limit`、`likename`、`wherestatus`、`wheretarget`、`wherecreatedAt`、`instatus`

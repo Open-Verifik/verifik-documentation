@@ -1,13 +1,13 @@
-# Colombia — PACO Anti-Corruption Observatory
+# Colombie — Observatoire anticorruption PACO
 
-> Check consolidated integrity records, SIRI disciplinary sanctions, fiscal liabilities, and SECOP public contract penalties via the official Colombian anti-corruption portal.
+> Consultez les données d'intégrité consolidées, les sanctions disciplinaires SIRI, les responsabilités fiscales et les pénalités sur marchés publics SECOP via le portail anticorruption officiel de Colombie.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/colombia-paco-anticorruption/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/paco`
 
-*Alias route:* GET https://api.verifik.co/v2/co/anticorruption
+*Route alias :* GET https://api.verifik.co/v2/co/anticorruption
 
 ### Headers
 
@@ -21,8 +21,8 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Document or tax number (NIT or CC without spaces or hyphens). E.g. 900123456 or 75086330. |
-| `documentType` | `string` | No | — | Document type: CC (default), CE, NIT, TI, PAS. |
+| `documentNumber` | `string` | Yes | — | Numéro de document ou numéro fiscal (NIT ou CC, sans espaces ni tirets). Ex. : 900123456 ou 75086330. |
+| `documentType` | `string` | No | — | Type de document : CC (par défaut), CE, NIT, TI, PAS. |
 
 ### Example Query
 
@@ -139,35 +139,35 @@
 }
 ```
 
-The **Portal Anticorrupción de Colombia (PACO)** is the national transparency observatory and integrity clearinghouse managed by the **Secretaría de Transparencia de la Presidencia de la República**.
+Le **Portal Anticorrupción de Colombia (PACO)** est l'observatoire national de la transparence et le centre d'information sur l'intégrité géré par la **Secretaría de Transparencia de la Presidencia de la República**.
 
-PACO unifies and cross-references data across Colombia's primary oversight bodies:
-1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)**: Disciplinary disqualifications and sanctions registered by the competent disciplinary authority.
-2. **Boletín de Responsables Fiscales**: Unresolved fiscal liability rulings issued by the Contraloría General de la República.
-3. **SECOP I, SECOP II & Tienda Virtual**: Administrative contract breach fines, forfeiture declarations, and procurement disqualifications (*inhabilidades para contratar con el Estado*).
-4. **Historical Public Contracting History**: Volume and total contract values executed across municipal, departmental, and national public entities.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Third-Party & Vendor Due Diligence:** Screen prospective suppliers and contractors against government-wide debarment lists before issuing contracts.
-- **M&A and Joint Ventures:** Perform statutory compliance audits on target entities and executive leadership in Colombia.
-- **Public Procurement Compliance:** Verify legal capacity (*habilidad contractual*) to avoid entering into legally void public contracts under Law 80 of 1993 and Law 1474 of 2011 (Anti-Corruption Statute).
+PACO réunit et recoupe les données des principaux organes de contrôle de Colombie :
+1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)** : interdictions et sanctions disciplinaires enregistrées par l'autorité disciplinaire compétente.
+2. **Boletín de Responsables Fiscales** : décisions de responsabilité fiscale non résolues prononcées par la Contraloría General de la República.
+3. **SECOP I, SECOP II et Tienda Virtual** : amendes pour inexécution de contrats administratifs, déclarations de déchéance et exclusions des marchés publics (*inhabilidades para contratar con el Estado*).
+4. **Historique des marchés publics** : volume et valeur totale des contrats exécutés auprès des entités publiques municipales, départementales et nationales.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-Test deterministic behaviors in sandbox environments using these profiles:
+### Cas d'usage
 
-| Document Number | Type | Expected Behavior |
+- **Vérification des tiers et des fournisseurs :** contrôlez les fournisseurs et prestataires potentiels dans les listes d'exclusion de l'ensemble de l'administration avant d'attribuer des contrats.
+- **Fusions-acquisitions et coentreprises :** réalisez des audits de conformité légale sur les entités cibles et leurs dirigeants en Colombie.
+- **Conformité des marchés publics :** vérifiez la capacité juridique (*habilidad contractual*) pour éviter de conclure des contrats publics frappés de nullité au titre de la Ley 80 de 1993 et de la Ley 1474 de 2011 (statut anticorruption).
+
+---
+
+## Tests en sandbox
+
+Testez des comportements déterministes dans les environnements sandbox avec ces profils :
+
+| Numéro du document | Type | Comportement attendu |
 | :--- | :--- | :--- |
-| `900123456` | `NIT` | Corporate contractor profile with 1 fiscal liability and 1 SECOP penalty record (`hasSanctions: true`). |
-| `75086330` | `CC` | Individual contractor profile with active SIRI disciplinary sanction. |
-| `12345678` | `CC` | Clean integrity record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `900123456` | `NIT` | Profil d'entreprise contractante avec 1 responsabilité fiscale et 1 pénalité SECOP (`hasSanctions: true`). |
+| `75086330` | `CC` | Profil de prestataire individuel avec une sanction disciplinaire SIRI active. |
+| `12345678` | `CC` | Dossier d'intégrité sans sanction (`hasSanctions: false`, `totalSanctions: 0`). |
 
 Référence Markdown en texte brut
 
@@ -177,4 +177,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/paco
 ```
 
-- Query params: `documentNumber`, `documentType`
+- Paramètres de requête : `documentNumber`, `documentType`

@@ -128,4 +128,4 @@ plate(번호판)로 조회합니다. 등록 정보와 미납 벌금을 반환하
 GET https://api.verifik.co/v2/ec/vehiculo/placa/multas
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

@@ -102,7 +102,7 @@
 - **강화된 실사:** 공개 수배 공고와 일치하는 이름은 진행 전에 검토합니다.
 - **사건 기록:** 인증된 응답을 스크리닝 파일에 보관합니다.
 
-### Notes
+### 참고 사항
 
 - `fullName` 또는 `documentNumber`를 보내십시오. 하나 이상은 필수입니다. 둘 다 없으면 API는 HTTP 409, 코드 `MissingParameter`, 메시지 `Either fullName or documentNumber must be provided`를 반환합니다.
 - `foundInSpainPoliceWanted`는 이 목록의 기록과 일치하면 `true`이고, 그렇지 않으면 `false`입니다. 불일치이면 `details`는 빈 객체입니다.
@@ -119,4 +119,4 @@
 GET https://api.verifik.co/v2/spain-police-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 쿼리 매개변수: `fullName`, `documentNumber`

@@ -134,4 +134,4 @@ RUNを指定してチリRegistro Civilの全国運転免許ブロック・停止
 GET https://api.verifik.co/v2/cl/driver-license/block
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

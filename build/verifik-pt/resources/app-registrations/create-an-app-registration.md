@@ -1,13 +1,17 @@
-# Create an App Registration
+# Criar um registro de aplicativo
 
-> Create a new app registration for user authentication and validation
+> Crie um novo registro de aplicativo para autenticação e validação de usuários
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/app-registrations/create-an-app-registration/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/app-registrations`
 
-An App Registration is an instance within Verifik's system that allows a user to initiate the authentication and validation process using specified project flows, email, and/or phone details. This process ensures the identity of the user and provides secure validation through various verification steps.
+Crie uma instância de registro de aplicativo que inicia o onboarding do usuário, a validação KYC e a autenticação para um projeto e fluxo de projeto específicos. Retorna um token JWT de escopo limitado, válido por 120 minutos, para vincular as validações de documento, e-mail, telefone e biometria.
+
+- Ponto de entrada do SmartEnroll hospedado
+- TTL do token de sessão: 120 minutos
+- Nenhuma criação de sessão duplicada
 
 ### Headers
 
@@ -20,15 +24,17 @@ An App Registration is an instance within Verifik's system that allows a user to
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `project` | `string` | Yes | — | The unique ID of the project associated with this registration Example: `507f1f77bcf86cd799439011`. |
-| `projectFlow` | `string` | Yes | — | The unique ID of the project flow that defines the registration and validation process Example: `507f1f77bcf86cd799439015`. |
-| `email` | `string` | No | — | The email address for the user to be registered. Either email or phone is required Example: `user@example.com`. |
-| `phone` | `string` | No | — | The phone number for the user to be registered (digits only, no spaces). Either email or phone is required Example: `1234567890`. |
-| `countryCode` | `string` | No | — | The country code associated with the phone number. Required if phone is provided. Format: +123 |
-| `fullName` | `string` | No | — | The full name of the person being registered Example: `John Doe`. |
-| `firstName` | `string` | No | — | The first name of the person being registered |
-| `lastName` | `string` | No | — | The last name of the person being registered |
-| `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example en, es). The hosted SmartEnroll SDK sends the enrollee’s active UI language. This is not controlled by which language tab you last edited in the project-flow email template editor. Default: "en" |
+| `project` | `string` | Yes | — | O ID único do projeto associado a este registro. Example: `507f1f77bcf86cd799439011`. |
+| `projectFlow` | `string` | Yes | — | O ID único do fluxo de projeto que define o processo de registro e validação. Example: `507f1f77bcf86cd799439015`. |
+| `email` | `string` | Conditional | — | O endereço de e-mail do usuário a ser registrado. É obrigatório informar `email` ou `phone`. Example: `user@example.com`. |
+| `phone` | `string` | Conditional | — | The phone number for the user to be registered (digits only, no spaces). Either `email` or `phone` is required. Example: `1234567890`. |
+| `countryCode` | `string` | Conditional | — | O código do país associado ao número de telefone. Obrigatório se `phone` for informado. Formato: `+123` (1 a 3 dígitos). |
+| `fullName` | `string` | No | — | O nome completo da pessoa a ser registrada. Example: `John Doe`. |
+| `firstName` | `string` | No | — | O primeiro nome da pessoa a ser registrada. |
+| `lastName` | `string` | No | — | O sobrenome da pessoa a ser registrada. |
+| `language` | `string` | No | `en` | Locale for OTP and related emails during registration (for example `en`, `es`). The hosted SmartEnroll SDK sends the enrollee's active UI language. This is **not** controlled by which language tab you last edited in the project-flow email template editor. Values: `en`, `es`, `fr`, `pt`. |
+
+Informe pelo menos `email` ou `phone` (com `countryCode`). Para retomar um cadastro incompleto após a criação, chame `POST /v2/app-registrations/{id}/resend-link` em vez de chamar este endpoint novamente.
 
 ### Example Request Body
 
@@ -46,7 +52,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Registro de aplicativo criado com status inicial STARTED e token de registro válido por 120 minutos.
 
 ```json
 {
@@ -76,7 +84,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409
+#### 409 Missing Contact
+
+Nem e-mail nem telefone foi informado.
 
 ```json
 {
@@ -86,7 +96,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409 (Email Domain)
+#### 409 Email Domain
+
+Domínio de e-mail bloqueado pela política do fluxo de projeto.
 
 ```json
 {
@@ -96,7 +108,9 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-#### 409 (Country Code)
+#### 409 Country Code
+
+Telefone informado sem o countryCode obrigatório.
 
 ```json
 {
@@ -106,21 +120,21 @@ An App Registration is an instance within Verifik's system that allows a user to
 }
 ```
 
-> **WARNING**
-When creating an App Registration, a `token` is returned in the request. You must use this token to create [document validations](/resources/app-registrations/create-an-app-registration-document-validation), [email validations](/resources/app-registrations/create-an-app-registration-email-validation), [phone validations](/resources/app-registrations/create-an-app-registration-phone-validation) and [biometric validations](/resources/app-registrations/create-an-app-registration-biometric-validation) **for App Registrations**. This ensures the validations are related to the app registrant.
+> **WARNING: Token de sessão e retomada de cadastros**
+Ao criar um registro de aplicativo, um `token` é retornado. Você deve usar esse token para criar [validações de documento](/verifik-pt/resources/app-registrations/create-an-app-registration-document-validation), [validações de e-mail](/verifik-pt/resources/app-registrations/create-an-app-registration-email-validation), [validações de telefone](/verifik-pt/resources/app-registrations/create-an-app-registration-phone-validation) e [validações biométricas](/verifik-pt/resources/app-registrations/create-an-app-registration-biometric-validation) **para registros de aplicativo**. Isso garante que as validações estejam vinculadas à pessoa registrada.
 
-The create token is valid for **120 minutes**. Do **not** call this endpoint again with the same `email` or `phone` to "refresh" the session — that returns `409:email_is_registered_already` or `409:phone_is_registered_already`. To resume an incomplete hosted enrollment, call [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) and redirect the user to `data.link`. Product guide: [Resume an Incomplete Enrollment](/smartenroll/resume).
+O token de criação é válido por **120 minutos**. **Não** chame este endpoint novamente com o mesmo `email` ou `phone` para “renovar” a sessão — isso retorna `409:email_is_registered_already` ou `409:phone_is_registered_already`. Para retomar um cadastro hospedado incompleto, chame [Reenviar um link de registro de aplicativo](/verifik-pt/resources/app-registrations/resend-an-app-registration-link) e redirecione o usuário para `data.link`. Guia do produto: [Retomar um cadastro incompleto](/verifik-pt/smartenroll/resume).
 
-### Notes
+## Notas
 
--   **Token Generation**: A JWT token is returned in the response that must be used for subsequent validation requests (email, phone, document, biometric).
--   **Contact Information**: Either `email` or `phone` (with `countryCode`) must be provided. Both can be provided.
--   **Name Fields**: You can use either `fullName` or `firstName`/`lastName` combination.
--   **Phone Format**: Phone numbers should contain only digits (no spaces, dashes, or other characters).
--   **Country Code**: Must be in format `+XXX` where X are digits (1-3 digits maximum).
--   **Status**: New app registrations start with status `STARTED`.
--   **Language**: Defaults to `"en"` if not provided.
--   **Resume an incomplete session**: Use [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link). Do not recreate the registration with the same contact details.
+- **Geração de token**: a resposta retorna um token JWT que deve ser usado nas requisições de validação seguintes (e-mail, telefone, documento, biometria).
+- **Informações de contato**: é obrigatório informar `email` ou `phone` (com `countryCode`). Ambos podem ser informados.
+- **Campos de nome**: você pode usar `fullName` ou a combinação `firstName`/`lastName`.
+- **Formato do telefone**: os números de telefone devem conter apenas dígitos (sem espaços, hífens ou outros caracteres).
+- **Código do país**: deve estar no formato `+XXX`, em que X são dígitos (de 1 a 3 dígitos no máximo).
+- **Status**: novos registros de aplicativo começam com o status `STARTED`.
+- **Idioma**: o padrão é `"en"` se não informado.
+- **Retomar uma sessão incompleta**: use [Reenviar um link de registro de aplicativo](/verifik-pt/resources/app-registrations/resend-an-app-registration-link). Não recrie o registro com os mesmos dados de contato.
 
 Referência Markdown em texto simples
 
@@ -130,4 +144,6 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/app-registrations
 ```
 
-- Body params: `project`, `projectFlow`, `email`, `phone`, `countryCode`, `fullName`, `firstName`, `lastName`, `language`
+- Cabeçalhos: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- Parâmetros obrigatórios: `project`, `projectFlow` e pelo menos `email` ou `phone` (com `countryCode`).
+- Parâmetros opcionais: `fullName`, `firstName`, `lastName`, `language` (padrão `"en"`).

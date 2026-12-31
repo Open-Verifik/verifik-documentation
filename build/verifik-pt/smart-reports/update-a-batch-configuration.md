@@ -183,5 +183,5 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `description`, `country`, `steps`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`, `executor`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `name`, `description`, `country`, `steps`, `inputFormat`, `outputFormat`, `mergeStrategy`, `notification`, `scheduleExpression`, `preferredReportTemplate`, `visitaFlow`, `isActive`, `executor`

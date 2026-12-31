@@ -124,4 +124,4 @@ Verifik は、ラテンアメリカ全域における本人確認、コンプラ
 GET https://api.verifik.co/v2/bo/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- クエリパラメータ: `documentType`、`documentNumber`、`dateOfBirth`

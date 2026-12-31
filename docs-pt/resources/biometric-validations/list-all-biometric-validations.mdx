@@ -1,174 +1,78 @@
 ---
 id: list-all-biometric-validations
-title: List All Biometric Validations
-description: Retrieve a list of biometric validation records based on specified filters and parameters
-slug: /resources/list-all-biometric-validations
+title: "Listar todas as validações biométricas"
+sidebar_label: "Listar todas as validações biométricas"
+description: "Obtenha uma lista de registros de validação biométrica com base em filtros e parâmetros específicos"
 hide_table_of_contents: true
+keywords:
+  - GET /v2/biometric-validations
+  - list biometric validations
+slug: /resources/list-all-biometric-validations
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List All Biometric Validations
+# Listar todas as validações biométricas
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations"
-	title="List All Biometric Validations"
-	summary="Retrieves a list of biometric validation records based on specified filters and parameters."
+	title="Listar todas as validações biométricas"
+	summary="Obtenha uma lista paginada e filtrável dos registros de validação biométrica pertencentes ao seu cliente autenticado."
+	badges={[
+		{ label: "Consulta gratuita (0 créditos)", tone: "success" },
+		{ label: "Com paginação e filtros", tone: "info" },
+	]}
 	headers={[
-		{
-			"name": "Accept",
-			"value": "application/json",
-			"required": true,
-			"description": "Response format."
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": "Your Verifik JWT Bearer token."
-		}
+		{ name: "Accept", value: "application/json", required: true, description: "Formato da resposta." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Seu token JWT Bearer da Verifik." },
 	]}
 	queryParams={[
-		{
-			"name": "page",
-			"type": "Number",
-			"required": false,
-			"description": "Page number (starts at 1).",
-			"example": "1"
-		},
-		{
-			"name": "perPage",
-			"type": "Number",
-			"required": false,
-			"description": "Items per page (default: 20).",
-			"example": "10"
-		},
-		{
-			"name": "offset",
-			"type": "Number",
-			"required": false,
-			"description": "Alternative to page for skipping records.",
-			"example": "20"
-		},
-		{
-			"name": "populates[]",
-			"type": "Array",
-			"required": false,
-			"description": "Fields to populate with related data.",
-			"example": "populates[]=client&populates[]=project"
-		},
-		{
-			"name": "whereclient",
-			"type": "String",
-			"required": false,
-			"description": "Filter by client ID.",
-			"example": "where_client=507f1f77bcf86cd799439013"
-		},
-		{
-			"name": "wherestatus",
-			"type": "String",
-			"required": false,
-			"description": "Filter by validation status.",
-			"example": "where_status=validated"
-		},
-		{
-			"name": "wheretype",
-			"type": "String",
-			"required": false,
-			"description": "Filter by validation type.",
-			"example": "where_type=login"
-		},
-		{
-			"name": "wherelivenessSession",
-			"type": "String",
-			"required": false,
-			"description": "Filter by liveness session ID.",
-			"example": "where_livenessSession=674de8df21c72be3cc42b8a7"
-		}
+		{ name: "page", type: "number", required: false, default: 1, example: 1, description: "Número da página (começa em `1`)." },
+		{ name: "perPage", type: "number", required: false, default: 20, example: 10, description: "Itens por página." },
+		{ name: "offset", type: "number", required: false, description: "Alternativa a `page` para pular registros." },
+		{ name: "populates[]", type: "string[]", required: false, enum: ["client", "project", "projectFlow"], description: "Entidades relacionadas a popular." },
+		{ name: "where_status", type: "string", required: false, enum: ["new", "sent", "validated", "failed", "expired"], example: "validated", description: "Filtrar por status da validação." },
+		{ name: "where_type", type: "string", required: false, enum: ["validation", "login", "onboarding", "oneTimeLink"], example: "login", description: "Filtrar por tipo de validação." },
+		{ name: "where_livenessSession", type: "string", required: false, description: "Filtrar pelo ObjectId da sessão de prova de vida." },
+		{ name: "in_status", type: "string[]", required: false, description: "Filtrar por vários status (ex.: `in_status[]=validated&in_status[]=failed`)." },
+		{ name: "where>_createdAt", type: "string", required: false, description: "Filtrar registros criados após uma data ISO (ex.: `2026-12-01`)." },
+		{ name: "sort", type: "string", required: false, default: "-createdAt", example: "-createdAt", description: "Ordem de classificação (use o prefixo `-` para ordem decrescente)." },
 	]}
-	sampleQuery={{"page":1,"perPage":10,"populates[]":["client","project"],"where_status":"validated","where_type":"login","sort":"-createdAt","offset":"20","whereclient":"where_client=507f1f77bcf86cd799439013","wherestatus":"where_status=validated","wheretype":"where_type=login","wherelivenessSession":"where_livenessSession=674de8df21c72be3cc42b8a7"}}
+	sampleQuery={{ page: 1, perPage: 10, where_status: "validated", where_type: "login", sort: "-createdAt" }}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"success": true,
-				"data": [
+			status: 200,
+			id: "200-ok",
+			label: "200 OK",
+			description: "Lista paginada de validações biométricas.",
+			body: {
+				success: true,
+				data: [
 					{
-						"_id": "biometric_validation_123456789",
-						"client": {
-							"_id": "client_123456789",
-							"name": "Example Client",
-							"email": "client@example.com"
-						},
-						"project": {
-							"_id": "project_123456789",
-							"name": "Example Project",
-							"description": "Example project description"
-						},
-						"status": "completed",
-						"identifier": "user@example.com",
-						"type": "login",
-						"expiresAt": "2024-01-15T11:30:00Z",
-						"requires2FA": false,
-						"ipAddress": "192.168.1.1",
-						"biometricData": {
-							"quality": "good",
-							"livenessScore": 0.95
-						},
-						"verificationResults": {
-							"livenessDetection": "passed",
-							"identityMatch": "passed",
-							"qualityScore": 0.95,
-							"antiSpoofing": "passed"
-						},
-						"riskScore": 0.05,
-						"createdAt": "2024-01-15T10:30:00Z",
-						"updatedAt": "2024-01-15T10:32:00Z",
-						"completedAt": "2024-01-15T10:32:00Z"
-					}
+						_id: "biometric_validation_123456789",
+						status: "validated",
+						identifier: "user@example.com",
+						type: "login",
+						livenessScore: 0.95,
+						riskScore: 0.05,
+						createdAt: "2026-12-09T10:30:00Z",
+						updatedAt: "2026-12-09T10:32:00Z",
+					},
 				],
-				"pagination": {
-					"page": 1,
-					"perPage": 10,
-					"total": 1,
-					"pages": 1
-				}
-			}
+				pagination: { page: 1, perPage: 10, total: 1, pages: 1 },
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-1",
-			"label": "400",
-			"body": {
-				"success": false,
-				"error": "Invalid query parameters",
-				"code": "INVALID_PARAMETERS"
-			}
-		}
+			status: 401,
+			id: "401",
+			label: "401 Unauthorized",
+			description: "Token Bearer ausente ou inválido.",
+			body: { code: "UNAUTHORIZED", message: "Authentication required" },
+		},
 	]}
 />
-
-#### `where>_createdAt`
-
-Type: String  
-Required: No
-
-Filter records created after date.
-
-Example: `where>_createdAt=2024-12-01`
-
-#### `sort`
-
-Type: String  
-Required: No
-
-Sort order (prefix with `-` for descending).
-
-Example: `sort=-createdAt`
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -179,6 +83,7 @@ Example: `sort=-createdAt`
 GET https://api.verifik.co/v2/biometric-validations
 ```
 
-- Query params: `page`, `perPage`, `offset`, `populates[]`, `whereclient`, `wherestatus`, `wheretype`, `wherelivenessSession`
+- Cabeçalhos: `Accept: application/json`, `Authorization: Bearer <token>`
+- Parâmetros de consulta: `page`, `perPage`, `offset`, `populates[]`, `where_status`, `where_type`, `where_livenessSession`, `in_status`, `where>_createdAt`, `sort`.
 
 </details>

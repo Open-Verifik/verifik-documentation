@@ -102,4 +102,4 @@
 GET https://api.verifik.co/v2/usa/ssn
 ```
 
-- Query params: `documentNumber`
+- クエリパラメータ: `documentNumber`

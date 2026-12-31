@@ -63,7 +63,7 @@ O proxy do Smart-Agent (https://ai.verifik.co) expõe os mesmos caminhos /v2/...
 ```json
 {
   "name": "Colombia Driver Onboarding Report",
-  "description": "Themed driver verification report for fleet onboarding",
+  "description": "Relatório temático de verificação de motoristas para cadastro na frota",
   "country": "CO",
   "category": "citizen",
   "isActive": true,
@@ -95,19 +95,19 @@ O proxy do Smart-Agent (https://ai.verifik.co) expõe os mesmos caminhos /v2/...
       "id": "sec-header",
       "type": "header",
       "order": 0,
-      "label": "Driver Verification Report"
+      "label": "Relatório de verificação de motorista"
     },
     {
       "id": "sec-score",
       "type": "scoreGauge",
       "order": 1,
-      "label": "Verification Score"
+      "label": "Pontuação da verificação"
     },
     {
       "id": "sec-subject",
       "type": "keyValueGrid",
       "order": 2,
-      "label": "Subject Details",
+      "label": "Dados da pessoa",
       "dataPath": "inputData",
       "columnsPerRow": 2
     }

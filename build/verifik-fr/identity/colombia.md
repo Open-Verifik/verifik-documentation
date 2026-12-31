@@ -1,13 +1,17 @@
-# Colombia ID Verification API (cédula / Registraduría)
+# API de vérification d'identité en Colombie (cédula / Registraduría)
 
-> Verify a Colombian cédula against Registraduría records with the Verifik ID verification API.
+> Vérifiez une cédula colombienne dans les registres de la Registraduría avec l'API de vérification d'identité de Verifik.
 > Canonical docs: https://docs.verifik.co/verifik-fr/identity/colombia/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/cedula`
 
-Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is also supported.
+Vérifiez en temps réel les citoyens colombiens et les migrants dans les registres officiels de la Registraduría Nacional del Estado Civil. Prend en charge la Cédula de Ciudadanía (CC) et le Permiso por Protección Temporal (PPT). POST avec les mêmes champs est également pris en charge.
+
+- Source officielle : Registraduría
+- Conforme à la Ley 1581 de 2012
+- Prend aussi en charge POST /v2/co/cedula
 
 ### Headers
 
@@ -20,8 +24,10 @@ Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is al
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | CC or PPT only (not NIT). |
-| `documentNumber` | `string` | Yes | — | 5–10 characters (API validation). Without spaces or periods. Example: `123456789`. |
+| `documentType` | `string` | Yes | — | **`CC`** (Cédula de Ciudadanía) ou **`PPT`** (Permiso por Protección Temporal) uniquement (pas `NIT` ni `CE`). Values: `CC`, `PPT`. |
+| `documentNumber` | `string` | Yes | — | **5 à 10** caractères (validation de l'API). Saisissez uniquement des chiffres, sans espaces ni points. Example: `123456789`. |
+
+Le même chemin est aussi accessible via `GET https://verifik.app/v2/co/cedula`. `POST` avec les mêmes champs est également pris en charge.
 
 ### Example Query
 
@@ -34,7 +40,9 @@ Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is al
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+Identité vérifiée renvoyée depuis les registres de la Registraduría.
 
 ```json
 {
@@ -59,7 +67,9 @@ Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is al
 }
 ```
 
-#### 404
+#### 404 Not Found
+
+Aucun enregistrement correspondant trouvé dans le registre officiel.
 
 ```json
 {
@@ -68,7 +78,9 @@ Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is al
 }
 ```
 
-#### 409
+#### 409 Missing Type
+
+Paramètre de requête obligatoire documentType manquant.
 
 ```json
 {
@@ -77,7 +89,9 @@ Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is al
 }
 ```
 
-#### 409 - Invalid documentType
+#### 409 Invalid Type
+
+La valeur documentType fournie n'est pas prise en charge.
 
 ```json
 {
@@ -86,7 +100,9 @@ Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is al
 }
 ```
 
-#### 409 - Missing documentNumber
+#### 409 Missing Number
+
+Paramètre de requête obligatoire documentNumber manquant.
 
 ```json
 {
@@ -95,84 +111,83 @@ Same path: GET https://verifik.app/v2/co/cedula. POST with the same fields is al
 }
 ```
 
-See the product page: [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
+Voir la page du produit : [Colombia KYC API](https://verifik.co/en/colombia-kyc-api/).
 
-Verifik's Identity Verification API helps you authenticate Colombian citizens using official government data. It's designed to streamline your KYC (Know Your Customer) processes, prevent fraud, and ensure you meet all regulatory requirements effortlessly.
+L'API de vérification d'identité de Verifik vous aide à authentifier les citoyens colombiens à partir de données gouvernementales officielles. Elle est conçue pour simplifier vos processus KYC (Know Your Customer), prévenir la fraude et vous aider à respecter sans effort toutes les exigences réglementaires.
 
-We built this integration for businesses that need a fast, secure, and automated way to confirm the true identity of users, employees, or customers.
+Nous avons conçu cette intégration pour les entreprises qui ont besoin d'un moyen rapide, sûr et automatisé de confirmer l'identité réelle de leurs utilisateurs, employés ou clients.
 
-## What does this API validate?
+## Que valide cette API ?
 
-Our API connects directly with official records to validate:
+Notre API se connecte directement aux registres officiels pour valider :
 
--   **Full Name & ID Number**: *Cédula de Ciudadanía* (**CC**) and *Permiso por Protección Temporal* (**PPT**) on this endpoint — not **CE** (use dedicated CE endpoints for foreign ID).
--   **Document Status**: Checks the current status in the *Registraduría Nacional del Estado Civil* database.
--   **Issuance & Validity**: Verifies the date of issuance and whether the document is currently valid.
--   **Identity Match**: Confirms that the name provided matches the ID number.
+-   **Nom complet et numéro d'identité** : *Cédula de Ciudadanía* (**CC**) et *Permiso por Protección Temporal* (**PPT**) sur cet endpoint — pas **CE** (utilisez les endpoints CE dédiés aux pièces d'identité étrangères).
+-   **Statut du document** : vérifie le statut actuel dans la base de données de la *Registraduría Nacional del Estado Civil*.
+-   **Délivrance et validité** : vérifie la date de délivrance et si le document est actuellement valide.
+-   **Correspondance d'identité** : confirme que le nom fourni correspond au numéro d'identité.
 
-By verifying these details, you can be confident that the person you're dealing with is real and holds a valid document, significantly lowering the risk of impersonation and fraud.
+En vérifiant ces informations, vous avez l'assurance que la personne à laquelle vous avez affaire est réelle et détient un document valide, ce qui réduit nettement le risque d'usurpation d'identité et de fraude.
 
-## API Reference
+### Remarques
 
-### Notes
-
-- Use `documentType=CC` for citizenship card; `PPT` for Temporary Protection Permit.
+- Utilisez `documentType=CC` pour la carte de citoyenneté ; `PPT` pour le permis de protection temporaire.
+- Même chemin : `GET https://verifik.app/v2/co/cedula`. **`POST`** avec les mêmes champs est également pris en charge.
 
 ---
 
-## Common Use Cases
+## Cas d'usage courants
 
--   **Fintech & Banking**: Verify identities instantly during account opening or loan applications.
--   **E-commerce & Delivery**: Authenticate users and couriers before they become active on your platform.
--   **HR & Recruitment**: Validate candidate documents as part of your hiring workflow.
--   **Insurance & Healthcare**: Confirm identities before issuing policies or providing medical benefits.
+-   **Fintech et banque** : vérifiez les identités instantanément lors de l'ouverture de comptes ou des demandes de prêt.
+-   **E-commerce et livraison** : authentifiez les utilisateurs et les coursiers avant leur activation sur votre plateforme.
+-   **RH et recrutement** : validez les documents des candidats dans votre processus d'embauche.
+-   **Assurance et santé** : confirmez les identités avant d'émettre des polices ou de fournir des prestations médicales.
 
-## Official Sources & Reliability
+## Sources officielles et fiabilité
 
-We connect directly with Colombia's *Registraduría Nacional del Estado Civil* to ensure you receive verified, up-to-the-minute information.
-Every query is handled with strict adherence to security and regulatory standards, including:
+Nous nous connectons directement à la *Registraduría Nacional del Estado Civil* de Colombie pour vous fournir des informations vérifiées et à jour à la minute près.
+Chaque requête est traitée dans le strict respect des normes de sécurité et de la réglementation, notamment :
 
--   **Law 1581 of 2012** (Personal Data Protection)
--   **KYC/AML Circulars** from the UIAF and Financial Superintendence of Colombia
+-   **Ley 1581 de 2012** (protection des données personnelles)
+-   **Circulaires KYC/AML** de l'UIAF et de la Superintendencia Financiera de Colombia
 
-## Key Benefits
+## Principaux avantages
 
--   **Automated Compliance**: Streamline your KYC checks to prevent fraud without adding friction for your users.
--   **Instant Results**: Process verifications in seconds, perfect for real-time digital onboarding.
--   **Trusted Data**: Rely on data sourced directly from the Colombian government.
--   **Easy Integration**: Connect easily via our REST API or use our compatible SDKs.
+-   **Conformité automatisée** : simplifiez vos contrôles KYC pour prévenir la fraude sans gêner vos utilisateurs.
+-   **Résultats instantanés** : traitez les vérifications en quelques secondes, idéal pour l'inscription numérique en temps réel.
+-   **Données fiables** : appuyez-vous sur des données provenant directement du gouvernement colombien.
+-   **Intégration facile** : connectez-vous simplement via notre API REST ou utilisez nos SDK compatibles.
 
-## Compliance & Security
+## Conformité et sécurité
 
-We prioritize the safety of your data. Verifik uses advanced encryption (HTTPS/TLS 1.3) and strict privacy management standards to ensure confidentiality.
-Our service is monitored 24/7 for availability and offers role-based access controls to keep your team's access secure.
+Nous accordons la priorité à la sécurité de vos données. Verifik utilise un chiffrement avancé (HTTPS/TLS 1.3) et des normes strictes de gestion de la vie privée pour garantir la confidentialité.
+Notre service est surveillé 24h/24 et 7j/7 et propose des contrôles d'accès par rôle pour protéger l'accès de votre équipe.
 
-## About Verifik
+## À propos de Verifik
 
-Verifik is a leading platform for identity verification, compliance, and fraud prevention across Latin America.
-Our APIs automate KYC, KYB, AML, and biometric validation processes, connecting businesses with official data sources in Colombia, Mexico, Peru, Chile, Uruguay, and beyond.
+Verifik est une plateforme de référence pour la vérification d'identité, la conformité et la prévention de la fraude en Amérique latine.
+Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, en connectant les entreprises aux sources officielles en Colombie, au Mexique, au Pérou, au Chili, en Uruguay et au-delà.
 
-## Related APIs
+## API associées
 
-Explore other verification services in the Colombian ecosystem:
+Découvrez d'autres services de vérification de l'écosystème colombien :
 
--   [**INPEC Background Check**](/background-check/colombia-inpec): Verify criminal records and judicial history.
--   [**SIGEP Public Servant Verification**](/legal/sigep-public-servant-by-number): Validate public employment status.
--   [**RUNT Vehicle Validation**](/vehicle-validation/colombia/runt-vehicle-by-plate): Check vehicle history and ownership.
+-   [**Vérification d'antécédents INPEC**](/verifik-fr/background-check/colombia-inpec) : vérifiez le casier judiciaire et l'historique judiciaire.
+-   [**Vérification des agents publics SIGEP**](/verifik-fr/legal/sigep-public-servant-by-number) : validez le statut d'emploi dans la fonction publique.
+-   [**Validation de véhicules RUNT**](/verifik-fr/vehicle-validation/colombia/runt-vehicle-by-plate) : consultez l'historique et la propriété des véhicules.
 
-## Frequently Asked Questions (FAQ)
+## Foire aux questions (FAQ)
 
-  Is this API compliant with Colombian data protection laws?
+  Cette API est-elle conforme aux lois colombiennes sur la protection des données ?
 
-    Yes, Verifik complies with **Law 1581 of 2012 (Habeas Data)** and adheres to KYC/AML regulations set by the UIAF and Financial Superintendence. We ensure all data is processed securely and with proper authorization.
+    Oui, Verifik respecte la **Ley 1581 de 2012 (Habeas Data)** et la réglementation KYC/AML établie par l'UIAF et la Superintendencia Financiera. Nous veillons à ce que toutes les données soient traitées de manière sécurisée et avec l'autorisation appropriée.
 
-  What document types can be verified?
+  Quels types de documents peuvent être vérifiés ?
 
-    The API supports **Cédula de Ciudadanía (CC)** for Colombian citizens and **Permiso por Protección Temporal (PPT)** for Venezuelan migrants.
+    L'API prend en charge la **Cédula de Ciudadanía (CC)** pour les citoyens colombiens et le **Permiso por Protección Temporal (PPT)** pour les migrants vénézuéliens.
 
-  Is the data retrieved in real-time?
+  Les données sont-elles récupérées en temps réel ?
 
-    Yes, our API connects directly to official government sources to provide **real-time** and up-to-date information, ensuring you always have the latest status of an identity.
+    Oui, notre API se connecte directement aux sources gouvernementales officielles pour fournir des informations à jour en **temps réel**, afin que vous disposiez toujours du dernier statut d'une identité.
 
 Référence Markdown en texte brut
 
@@ -182,4 +197,5 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- En-têtes : `Accept: application/json`, `Authorization: Bearer <token>`
+- Paramètres de requête obligatoires : `documentType` (`CC` | `PPT`), `documentNumber` (5 à 10 caractères, sans espaces ni points).

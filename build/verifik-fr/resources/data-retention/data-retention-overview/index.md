@@ -1,21 +1,21 @@
-# Data Retention & Privacy APIs
+# API de conservation des données et de confidentialité
 
-> API endpoints for managing data retention policies, right to erasure, and automated purge workflows
+> Endpoints d'API pour gérer les politiques de conservation des données, le droit à l'effacement et les processus de purge automatisés
 
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/data-retention/data-retention-overview/
-### Overview
+### Présentation
 
-The Data Retention APIs allow you to manage storage policies, configure GDPR / Habeas Data compliance lifecycles, and execute manual erasure requests on individual records or entire projects.
+Les API de conservation des données vous permettent de gérer les politiques de stockage, de configurer des cycles de vie conformes au RGPD et au Habeas Data, et d'exécuter des demandes d'effacement manuelles sur des enregistrements individuels ou des projets entiers.
 
-### Available Endpoints
+### Endpoints disponibles
 
-| Method | Endpoint | Description |
+| Méthode | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | [`/v2/data-retention/policy`](/resources/data-retention/retrieve-data-retention-policy) | Retrieve the resolved data retention policy for an account or project |
-| `PUT` | [`/v2/client-settings/data`](/resources/data-retention/update-client-retention-policy) | Update account-wide data retention settings |
-| `PUT` | [`/v2/projects/:id/data-retention`](/resources/data-retention/update-project-retention-policy) | Configure project-level retention overrides |
-| `DELETE` | [`/v2/document-validations/:id/files`](/resources/data-retention/delete-document-validation-files) | Erase stored document images, preserving verification results |
-| `DELETE` | [`/v2/app-registrations/:id/data`](/resources/data-retention/delete-app-registration-data) | Right to Erasure: permanently delete all images and PII for an enrollee |
-| `POST` | [`/v2/data-retention/erase`](/resources/data-retention/erase-data-bulk) | Trigger asynchronous bulk erasure across projects |
+| `GET` | [`/v2/data-retention/policy`](/verifik-fr/resources/data-retention/retrieve-data-retention-policy) | Récupérer la politique de conservation des données applicable à un compte ou à un projet |
+| `PUT` | [`/v2/client-settings/data`](/verifik-fr/resources/data-retention/update-client-retention-policy) | Mettre à jour les paramètres de conservation des données de tout le compte |
+| `PUT` | [`/v2/projects/:id/data-retention`](/verifik-fr/resources/data-retention/update-project-retention-policy) | Configurer des dérogations de conservation par projet |
+| `DELETE` | [`/v2/document-validations/:id/files`](/verifik-fr/resources/data-retention/delete-document-validation-files) | Effacer les images de documents stockées tout en conservant les résultats de vérification |
+| `DELETE` | [`/v2/app-registrations/:id/data`](/verifik-fr/resources/data-retention/delete-app-registration-data) | Droit à l'effacement : supprimer définitivement toutes les images et données personnelles d'une personne inscrite |
+| `POST` | [`/v2/data-retention/erase`](/verifik-fr/resources/data-retention/erase-data-bulk) | Lancer un effacement en masse asynchrone sur plusieurs projets |
 
-For an in-depth explanation of retention modes, media types, and automated background purge mechanics, see the [SmartEnroll Data Retention & Privacy Guide](/smartenroll/data-retention).
+Pour une explication détaillée des modes de conservation, des types de médias et du fonctionnement de la purge automatique en arrière-plan, consultez le [guide SmartEnroll sur la conservation des données et la confidentialité](/verifik-fr/smartenroll/data-retention).

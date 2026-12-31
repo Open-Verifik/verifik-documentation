@@ -102,4 +102,4 @@
 GET https://api.verifik.co/v3/co/ministerio-de-trabajo/certificados
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 查询参数：`documentType`、`documentNumber`

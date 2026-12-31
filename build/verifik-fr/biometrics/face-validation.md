@@ -119,7 +119,7 @@ Lisez d'abord face_count. Chaque élément de faces a score et bbox. imageDimens
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `image` est le seul champ obligatoire.
 - Un `min_score` omis devient `0.5` et un `search_mode` omis devient `FAST`.
@@ -134,11 +134,11 @@ Lisez d'abord face_count. Chaque élément de faces a score et bbox. imageDimens
 
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
-| Enregistrement à la source | `image` only | 200 avec face_count, faces, imageDimensions et engine. |
-| Valeur obligatoire absente | Omit `image` | 409 MissingParameter. |
+| Enregistrement à la source | `image` uniquement | 200 avec face_count, faces, imageDimensions et engine. |
+| Valeur obligatoire absente | Omettez `image` | 409 MissingParameter. |
 | Valeur inconnue | `min_score: 0.8`, `search_mode: "ACCURATE"` | 200 avec le score et le mode envoyés. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 

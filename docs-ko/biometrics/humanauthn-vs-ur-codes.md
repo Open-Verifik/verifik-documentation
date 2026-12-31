@@ -1,162 +1,163 @@
 ---
 id: humanauthn-vs-ur-codes
-title: HumanAuthn vs UR Codes
-description: Comparison between HumanAuthn and UR Codes - a new generation of privacy-preserving identity
+title: "HumanAuthn과 UR Codes 비교"
+sidebar_label: "HumanAuthn과 UR Codes 비교"
+description: "HumanAuthn과 UR Codes 비교 - 개인정보를 보호하는 차세대 신원"
 slug: /biometrics/humanauthn-vs-ur-codes
 ---
 
-# HumanAuthn vs UR Codes
+# HumanAuthn과 UR Codes 비교
 
-## A New Generation of Privacy-Preserving Identity
+## 개인정보를 보호하는 차세대 신원
 
-Biometric identity systems have evolved over the last two decades. The first large-scale implementation appeared in **biometric e-passports (2005)**, which stored facial data inside NFC chips signed by issuing authorities. While secure, these systems were costly, hardware-dependent, and difficult to deploy widely.
+생체 인식 신원 시스템은 지난 20년간 발전해 왔습니다. 최초의 대규모 구현은 발급 기관이 서명한 NFC 칩에 얼굴 데이터를 저장하는 **생체 인식 전자여권(2005년)** 이었습니다. 이 시스템은 안전했지만 비용이 많이 들고 하드웨어에 의존적이며 널리 보급하기 어려웠습니다.
 
-To address these limitations, **UR Codes** introduced digitally signed QR-based identity containers that store facial data and identity attributes in a portable barcode. This reduced hardware requirements and enabled offline verification.
+이러한 한계를 해결하기 위해 **UR Codes**는 얼굴 데이터와 신원 속성을 휴대 가능한 바코드에 저장하는, 디지털 서명된 QR 기반 신원 컨테이너를 도입했습니다. 이로써 하드웨어 요구 사항이 줄고 오프라인 확인이 가능해졌습니다.
 
-**HumanAuthn represents the next evolution.** Instead of storing biometric data at all, HumanAuthn uses biometric-conditioned cryptography to regenerate keys in real time, enabling identity verification without storing biometrics, templates, or private keys.
+**HumanAuthn은 그다음 단계의 진화입니다.** HumanAuthn은 생체 데이터를 전혀 저장하지 않고 생체 조건부 암호 기술로 키를 실시간으로 재생성하여, 생체 정보, 템플릿, 개인 키를 저장하지 않고도 신원을 확인할 수 있게 합니다.
 
 ---
 
-## What Is HumanAuthn?
+## HumanAuthn이란?
 
-HumanAuthn is a biometric-conditioned cryptographic primitive that generates **HumanData-based identity containers** without storing biometric data.
+HumanAuthn은 생체 데이터를 저장하지 않고 **HumanData 기반 신원 컨테이너**를 생성하는 생체 조건부 암호 프리미티브입니다.
 
-Instead of storing face templates, HumanAuthn:
+HumanAuthn은 얼굴 템플릿을 저장하는 대신 다음과 같이 동작합니다:
 
-- Generates high-entropy randomness
-- Uses live biometric input
-- Reconstructs ephemeral keys
-- Decrypts encrypted metadata
-- Authenticates via successful decryption
+- 고엔트로피 난수 생성
+- 라이브 생체 입력 사용
+- 임시 키 재구성
+- 암호화된 메타데이터 복호화
+- 복호화 성공으로 인증
 
-Authentication becomes:
+인증은 다음과 같이 바뀝니다:
 
 ```
 human presence → key regeneration → decryption → identity proof
 ```
 
-No biometric data is stored. No templates. No persistent keys.
+생체 데이터는 저장되지 않습니다. 템플릿도, 영구 키도 없습니다.
 
-This is **human-anchored cryptographic identity**.
+이것이 바로 **사람에 기반한 암호학적 신원**입니다.
 
 ---
 
-## How Identity Proof Differs
+## 신원 증명의 차이점
 
 | | **UR Codes** | **HumanAuthn** |
 |---|---|---|
-| **Model** | Face matching | Key regeneration |
-| **Biometric storage** | Stored in QR | Never stored |
-| **Trust anchor** | Issuer | Human presence |
-| **Authentication** | Compare face | Decrypt with regenerated key |
-| **Keys** | Issuer-signed | Ephemeral |
-| **Matching database** | Not required | Not required |
-| **Identity proof** | Signature + match | Successful decryption |
+| **모델** | 얼굴 매칭 | 키 재생성 |
+| **생체 정보 저장** | QR에 저장 | 저장하지 않음 |
+| **신뢰 앵커** | 발급자 | 실제 사람의 존재 |
+| **인증** | 얼굴 비교 | 재생성된 키로 복호화 |
+| **키** | 발급자 서명 | 임시 |
+| **매칭 데이터베이스** | 필요 없음 | 필요 없음 |
+| **신원 증명** | 서명 + 매칭 | 복호화 성공 |
 
 ---
 
-## Privacy Preserving Architecture
+## 개인정보 보호 아키텍처
 
-UR Codes improve over traditional KYC by moving identity verification offline, but they still **store biometric data inside the QR container**.
+UR Codes는 신원 확인을 오프라인으로 옮겨 기존 KYC를 개선했지만, 여전히 **QR 컨테이너 안에 생체 데이터를 저장**합니다.
 
-HumanAuthn eliminates biometric storage entirely.
+HumanAuthn은 생체 정보 저장을 완전히 없앱니다.
 
 ### UR Codes
-- Store face data
-- Store identity attributes
-- Issuer-signed
-- Reusable identity artifact
+- 얼굴 데이터 저장
+- 신원 속성 저장
+- 발급자 서명
+- 재사용 가능한 신원 아티팩트
 
 ### HumanAuthn
-- No biometric storage
-- No identity attributes required
-- No issuer dependency
-- Non-comparable identity artifacts
+- 생체 정보 저장 없음
+- 신원 속성 불필요
+- 발급자 의존성 없음
+- 비교할 수 없는 신원 아티팩트
 
-HumanAuthn minimizes data exposure and reduces identity leakage risks.
+HumanAuthn은 데이터 노출을 최소화하고 신원 유출 위험을 줄입니다.
 
 ---
 
-## Security Architecture Comparison
+## 보안 아키텍처 비교
 
-| **Feature** | **UR Codes** | **HumanAuthn** |
+| **기능** | **UR Codes** | **HumanAuthn** |
 |---|---|---|
-| Biometric Storage | Yes | No |
-| Private Keys Stored | Issuer | No |
-| Ephemeral Keys | No | Yes |
-| Offline Verification | Yes | Yes |
-| Device Independence | Yes | Yes |
-| Credential Correlation | Possible | None |
-| Central Authority | Required | Optional |
-| Encrypted Metadata | Optional | Native |
-| Zero Knowledge Property | No | System-level |
-| Trust Anchor | Issuer | Human |
-| Cryptography | Signature verification | ECDSA secp256k1 + entropy |
-| Replay Risk | Possible | None |
-| Matching Required | Yes | No |
+| 생체 정보 저장 | 예 | No |
+| 개인 키 저장 | 발급자 | No |
+| 임시 키 | No | 예 |
+| 오프라인 확인 | 예 | 예 |
+| 기기 독립성 | 예 | 예 |
+| 자격 증명 상관관계 | 가능 | 없음 |
+| 중앙 기관 | 필수 | 선택 사항 |
+| 암호화된 메타데이터 | 선택 사항 | 기본 제공 |
+| 영지식 속성 | No | 시스템 수준 |
+| 신뢰 앵커 | 발급자 | 사람 |
+| 암호화 | 서명 확인 | ECDSA secp256k1 + 엔트로피 |
+| 재전송 위험 | 가능 | 없음 |
+| 매칭 필요 | 예 | No |
 
 ---
 
-## HumanAuthn Advantages over UR Codes
+## UR Codes 대비 HumanAuthn의 장점
 
-### No Biometric Storage
+### 생체 정보 저장 없음
 
-UR Codes store biometric data. HumanAuthn stores none.
+UR Codes는 생체 정보를 저장합니다. HumanAuthn은 전혀 저장하지 않습니다.
 
-This eliminates:
-- Biometric database risks
-- Template leakage
-- Identity cloning
-
----
-
-### No Issuer Dependency
-
-UR Codes depend on identity issuers. HumanAuthn works without them.
-
-This enables:
-- Self-sovereign identity
-- Decentralized authentication
-- Permissionless identity creation
+이를 통해 다음이 제거됩니다:
+- 생체 정보 데이터베이스 위험
+- 템플릿 유출
+- 신원 복제
 
 ---
 
-### Ephemeral Key Security
+### 발급자 의존성 없음
+
+UR Codes는 신원 발급 기관에 의존합니다. HumanAuthn은 발급 기관 없이 작동합니다.
+
+이를 통해 다음이 가능해집니다:
+- 자기 주권 신원
+- 탈중앙화 인증
+- 허가가 필요 없는 신원 생성
+
+---
+
+### 임시 키 보안
 
 **UR Codes:**
-- Static identity container
-- Reusable artifact
+- 정적 신원 컨테이너
+- 재사용 가능한 아티팩트
 
 **HumanAuthn:**
-- Regenerates keys per session
-- No keys at rest
-- No persistent secrets
+- 세션마다 키 재생성
+- 저장된 키 없음
+- 영구 비밀 정보 없음
 
 ---
 
-### Unlinkable Identities
+### 연결 불가능한 신원
 
 **UR Codes:**
-- Same identity reused
+- 동일한 신원 재사용
 
 **HumanAuthn:**
-- Fresh cryptographic identity
-- Unlinkable credentials
+- 새로운 암호학적 신원
+- 연결 불가능한 자격 증명
 
 ---
 
-### Cryptographic Authentication vs Matching
+### 암호학적 인증과 매칭 비교
 
-UR Codes rely on **biometric comparison**. HumanAuthn uses **cryptographic key reconstruction**.
+UR Codes는 **생체 비교**에 의존합니다. HumanAuthn은 **암호 키 재구성**을 사용합니다.
 
-This removes:
-- Matching thresholds
-- False positives
-- Template similarity attacks
+이를 통해 다음이 사라집니다:
+- 매칭 임계값
+- 오탐
+- 템플릿 유사성 공격
 
 ---
 
-## Evolution of Biometric Identity
+## 생체 인식 신원의 진화
 
 ```
 2005 — Biometric e-Passports
@@ -172,28 +173,28 @@ Identity derived from human presence.
 
 ---
 
-## The Shift from Stored Identity to Human-Conditioned Cryptography
+## 저장된 신원에서 사람 조건부 암호 기술로의 전환
 
-UR Codes improved identity portability. HumanAuthn removes stored identity entirely.
+UR Codes는 신원의 이동성을 개선했습니다. HumanAuthn은 저장된 신원 자체를 완전히 없앱니다.
 
-- UR Codes **store** identity.
-- HumanAuthn **reconstructs** identity.
-- UR Codes verify **who you are**.
-- HumanAuthn proves **only you can decrypt**.
+- UR Codes는 신원을 **저장**합니다.
+- HumanAuthn은 신원을 **재구성**합니다.
+- UR Codes는 **당신이 누구인지** 확인합니다.
+- HumanAuthn은 **본인만 복호화할 수 있음**을 증명합니다.
 
 ---
 
-## Summary
+## 요약
 
-UR Codes modernized biometric identity by moving it from NFC chips to QR containers. HumanAuthn goes further by removing biometric storage entirely and replacing matching with cryptographic key regeneration.
+UR Codes는 생체 인식 신원을 NFC 칩에서 QR 컨테이너로 옮겨 현대화했습니다. HumanAuthn은 한 걸음 더 나아가 생체 정보 저장을 완전히 없애고, 매칭을 암호 키 재생성으로 대체합니다.
 
-HumanAuthn introduces:
-- Human-rooted trust
-- No biometric storage
-- Ephemeral keys
-- Offline verification
-- Unlinkable identities
-- ECDSA secp256k1 cryptography
-- SensePrint-based identity containers
+HumanAuthn은 다음을 도입합니다:
+- 사람에 기반한 신뢰
+- 생체 정보 저장 없음
+- 임시 키
+- 오프라인 확인
+- 연결 불가능한 신원
+- ECDSA secp256k1 암호화
+- HumanID / HumanData 기반 암호학적 신원 컨테이너
 
-This represents the next evolution of biometric identity — from stored templates to **human-conditioned cryptographic authentication**.
+이는 저장된 템플릿에서 **사람 조건부 암호 인증**으로 나아가는, 생체 인식 신원의 다음 진화입니다.

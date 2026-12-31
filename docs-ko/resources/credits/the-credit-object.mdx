@@ -1,101 +1,102 @@
 ---
 id: the-credit-object
-title: The Credit Object
-description: The Credit object represents credit transactions and balances within your Verifik account
+title: "Credit 객체"
+sidebar_label: "크레딧 객체"
+description: "Credit 객체는 Verifik 계정의 크레딧 거래와 잔액을 나타냅니다"
 slug: /resources/credits/the-credit-object
 ---
 
-### Overview
+### 개요
 
-The Credit object represents credit transactions and balances within your Verifik account. This object tracks credit purchases, usage, and administrative operations.
+Credit 객체는 Verifik 계정의 크레딧 거래와 잔액을 나타냅니다. 크레딧 구매, 사용, 관리 작업을 추적합니다.
 
-### Attributes
+### 속성
 
 #### `amount`
-Type: Number  
-Required: No
+유형: Number  
+필수: 아니요
 
-The number of credits (default: 0).
+크레딧 수량입니다(기본값: 0).
 
 #### `status`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-The status of the credit transaction with possible values:
+크레딧 거래의 상태입니다. 가능한 값:
 
-* `approved` - Credit transaction approved
-* `pending` - Credit transaction pending
-* `failed` - Credit transaction failed
-* `postPaid` - Post-paid credit transaction
+* `approved` - 크레딧 거래 승인됨
+* `pending` - 크레딧 거래 대기 중
+* `failed` - 크레딧 거래 실패
+* `postPaid` - 후불 크레딧 거래
 
 Default: null.
 
 #### `category`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-The category of the credit with possible values:
+크레딧의 카테고리입니다. 가능한 값:
 
-* `purchase` - Credit purchase transaction
-* `usage` - Credit usage transaction
+* `purchase` - 크레딧 구매 거래
+* `usage` - 크레딧 사용 거래
 
 Default: usage.
 
 #### `client`
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
-Reference to the Client model, linking credits to a specific client account. Default: null.
+크레딧을 특정 클라이언트 계정과 연결하는 Client 모델에 대한 참조입니다. 기본값: null.
 
 #### `superAdmin`
-Type: string (reference id)  
-Required: No
+유형: string (참조 ID)  
+필수: 아니요
 
-Reference to the SuperAdmin model for administrative oversight. Default: null.
+관리 감독을 위한 SuperAdmin 모델에 대한 참조입니다. 기본값: null.
 
 #### `description`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-Description of the credit transaction.
+크레딧 거래에 대한 설명입니다.
 
 #### `transactionId`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-Unique identifier for the credit transaction.
+크레딧 거래의 고유 식별자입니다.
 
 #### `paymentMethod`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-Payment method used for credit purchase (e.g., "credit_card", "bank_transfer").
+크레딧 구매에 사용된 결제 수단입니다(예: "credit_card", "bank_transfer").
 
 #### `currency`
-Type: String  
-Required: No
+유형: String  
+필수: 아니요
 
-Currency code for the transaction (e.g., "USD", "EUR").
+거래의 통화 코드입니다(예: "USD", "EUR").
 
 #### `exchangeRate`
-Type: Number  
-Required: No
+유형: Number  
+필수: 아니요
 
-Exchange rate applied to the transaction.
+거래에 적용된 환율입니다.
 
 #### `createdAt`
-Type: Date  
-Required: Yes
+유형: Date  
+필수: 예
 
-Timestamp when the credit record was created.
+크레딧 레코드가 생성된 시각입니다.
 
 #### `updatedAt`
-Type: Date  
-Required: Yes
+유형: Date  
+필수: 예
 
-Timestamp when the credit record was last updated.
+크레딧 레코드가 마지막으로 업데이트된 시각입니다.
 
-### Example Object
+### 객체 예시
 ```json
 {
   "_id": "credit_123456789",

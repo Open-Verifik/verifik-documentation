@@ -1,8 +1,8 @@
 ---
 id: create-an-app-login-biometric-validation
-title: Create an App Login Biometric Validation
-description: Create a biometric validation specifically for app login flow
-slug: /resources/create-an-app-login-biometric-validation
+title: "Criar uma validação biométrica de login"
+sidebar_label: "Criar uma validação biométrica de login"
+description: "Crie uma validação biométrica específica para o fluxo de login de aplicativo"
 hide_table_of_contents: true
 keywords:
   - v2/biometric-validations/app-login
@@ -17,18 +17,19 @@ keywords:
   - GET /v2/biometric-validations/app-login
   - biometric-validations/app-login
   - /biometric-validations/app-login
+slug: /resources/create-an-app-login-biometric-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create an App Login Biometric Validation
+# Criar uma validação biométrica de login
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/biometric-validations/app-login"
-	title="Create an App Login Biometric Validation"
-	summary="Create a biometric validation specifically for app login flow"
+	title="Criar uma validação biométrica de login"
+	summary="Crie uma validação biométrica específica para o fluxo de login de aplicativo"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -48,84 +49,84 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "project",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier for the project where this biometric validation will be used.",
+			"description": "O identificador único do projeto em que esta validação biométrica será usada.",
 			"example": "507f1f77bcf86cd799439011"
 		},
 		{
 			"name": "projectFlow",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier for the project flow configuration.",
+			"description": "O identificador único da configuração do fluxo de projeto.",
 			"example": "507f1f77bcf86cd799439015"
 		},
 		{
 			"name": "identifier",
 			"type": "string",
 			"required": true,
-			"description": "A unique identifier for the user or session (e.g., email, phone, or custom ID).",
+			"description": "Um identificador único do usuário ou da sessão (por exemplo, e-mail, telefone ou ID personalizado).",
 			"example": "user@example.com"
 		},
 		{
 			"name": "type",
 			"type": "string",
 			"required": true,
-			"description": "Must be set to login for this endpoint.",
+			"description": "Deve ser definido como login para este endpoint.",
 			"example": "login"
 		},
 		{
 			"name": "expiresAt",
 			"type": "string",
 			"required": false,
-			"description": "Optional expiration date for the validation session.",
+			"description": "Data de expiração opcional da sessão de validação.",
 			"example": "2024-12-31T23:59:59.000Z"
 		},
 		{
 			"name": "redirectUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional URL for redirect after validation.",
+			"description": "URL opcional de redirecionamento após a validação.",
 			"example": "https://yourapp.com/success"
 		},
 		{
 			"name": "webhookUrl",
 			"type": "string",
 			"required": false,
-			"description": "Optional webhook URL for validation notifications.",
+			"description": "URL opcional de webhook para notificações de validação.",
 			"example": "https://yourapp.com/webhook"
 		},
 		{
 			"name": "requires2FA",
 			"type": "boolean",
 			"required": false,
-			"description": "Optional flag indicating if two-factor authentication is required.",
+			"description": "Indicador opcional que define se a autenticação de dois fatores é obrigatória.",
 			"example": "false"
 		},
 		{
 			"name": "ipAddress",
 			"type": "string",
 			"required": false,
-			"description": "Optional IP address of the user.",
+			"description": "Endereço IP opcional do usuário.",
 			"example": "192.168.1.1"
 		},
 		{
 			"name": "sendViaEmail",
 			"type": "boolean",
 			"required": false,
-			"description": "Optional flag to send validation link via email.",
+			"description": "Indicador opcional para enviar o link de validação por e-mail.",
 			"example": "true"
 		},
 		{
 			"name": "email",
 			"type": "string",
 			"required": false,
-			"description": "Email address to send validation link to (required if sendViaEmail is true).",
+			"description": "Endereço de e-mail para envio do link de validação (obrigatório se sendViaEmail for true).",
 			"example": "user@example.com"
 		},
 		{
 			"name": "language",
 			"type": "string",
 			"required": false,
-			"description": "Language for email templates (en/es). Defaults to \"en\".",
+			"description": "Idioma dos modelos de e-mail (en/es). O padrão é \"en\".",
 			"default": "s",
 			"example": "en"
 		}
@@ -213,20 +214,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Overview
+### Visão geral
 
-A Biometric Validation is an instance within Verifik's system that allows you to process and validate user identities through facial recognition and liveness detection during the login process. This endpoint is specifically designed for users who are in the middle of an app login flow.
+Uma validação biométrica é uma instância no sistema da Verifik que permite processar e validar a identidade dos usuários por reconhecimento facial e prova de vida durante o login. Este endpoint foi projetado especificamente para usuários que estão no meio de um fluxo de login de aplicativo.
 
-### Features
+### Recursos
 
-- **Login-Specific Validation**: Designed specifically for app login biometric validation flows
-- **Liveness Detection**: Advanced facial recognition with anti-spoofing technology
-- **Secure Sessions**: Automatic creation of secure liveness sessions with expiration
-- **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
-- **Email Integration**: Optional email notifications with validation links
-- **Webhook Support**: Real-time notifications for validation events
-- **Multi-language Templates**: Support for English and Spanish email templates
-- **Security Features**: IP address tracking and 2FA support
+- **Validação específica para login**: projetada especificamente para fluxos de validação biométrica de login de aplicativo
+- **Prova de vida**: reconhecimento facial avançado com tecnologia antifalsificação
+- **Sessões seguras**: criação automática de sessões seguras de prova de vida com expiração
+- **Várias linguagens de programação**: suporte a JavaScript, Python, PHP e Swift
+- **Integração com e-mail**: notificações opcionais por e-mail com links de validação
+- **Suporte a webhook**: notificações em tempo real de eventos de validação
+- **Modelos em vários idiomas**: modelos de e-mail em inglês e espanhol
+- **Recursos de segurança**: rastreamento de endereço IP e suporte a 2FA
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -237,6 +238,6 @@ A Biometric Validation is an instance within Verifik's system that allows you to
 POST https://api.verifik.co/v2/biometric-validations/app-login
 ```
 
-- Body params: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`
+- Parâmetros do corpo: `project`, `projectFlow`, `identifier`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `requires2FA`, `ipAddress`, `sendViaEmail`, `email`, `language`
 
 </details>

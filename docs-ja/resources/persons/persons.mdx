@@ -1,40 +1,40 @@
 ---
 id: persons
-title: Persons
+title: "人物"
+description: "検証システム内の人物レコードと生体データを管理します"
 slug: /resources/persons
-description: Manage person records and biometric data in your verification system
 ---
 
-### Overview
+### 概要
 
-The **face recognition** Persons API lets you create, list, retrieve, update, and delete person records used for enrollment, search, and verification. Each record typically includes a **name**, **images** (base64), optional demographics, **collections**, and server-side fields such as **`faceEncodings`**.
+**顔認識**の Persons API では、登録、検索、検証に使用する人物レコードの作成、一覧表示、取得、更新、削除を行えます。各レコードには通常、**name**、**images**（base64）、任意の属性情報、**collections**、および **`faceEncodings`** などのサーバー側フィールドが含まれます。
 
-For the full field reference, see [The Person Object](/resources/the-person-object).
+フィールドの完全なリファレンスは [Person オブジェクト](/verifik-ja/resources/the-person-object)をご覧ください。
 
-### API endpoints
+### API エンドポイント
 
-Base path: `https://api.verifik.co/v2/face-recognition/persons`
+ベースパス: `https://api.verifik.co/v2/face-recognition/persons`
 
-| Action | Method & path | Documentation |
+| アクション | メソッドとパス | ドキュメント |
 | --- | --- | --- |
-| Create | `POST /v2/face-recognition/persons` | [Create a Person](/resources/create-a-person) |
-| Create with liveness | `POST /v2/face-recognition/persons/search-live-face` | [Create a Person with Liveness](/resources/create-a-person-with-liveness) |
-| Lookup by name | `GET /v2/face-recognition/persons/lookup` | [Lookup a Person by Name](/resources/lookup-a-person) |
-| List | `GET /v2/face-recognition/persons` | [List All Persons](/resources/list-all-persons) |
-| Retrieve | `GET /v2/face-recognition/persons/{id}` | [Retrieve a Person](/resources/retrieve-a-person) |
-| Update | `PUT /v2/face-recognition/persons/{id}` | [Update a Person](/resources/persons/update-a-person) |
-| Delete | `DELETE /v2/face-recognition/persons/{id}` | [Delete a Person](/resources/persons/delete-a-person) |
+| 作成 | `POST /v2/face-recognition/persons` | [人物を作成](/verifik-ja/resources/create-a-person) |
+| ライブネス付きで作成する | `POST /v2/face-recognition/persons/search-live-face` | [ライブネス判定付きで人物を作成](/verifik-ja/resources/create-a-person-with-liveness) |
+| 名前で検索する | `GET /v2/face-recognition/persons/lookup` | [氏名による人物の照会](/verifik-ja/resources/lookup-a-person) |
+| 一覧表示する | `GET /v2/face-recognition/persons` | [すべての人物を一覧表示する](/verifik-ja/resources/list-all-persons) |
+| 取得 | `GET /v2/face-recognition/persons/{id}` | [人物を取得する](/verifik-ja/resources/retrieve-a-person) |
+| 更新 | `PUT /v2/face-recognition/persons/{id}` | [人物を更新する](/verifik-ja/resources/persons/update-a-person) |
+| 削除 | `DELETE /v2/face-recognition/persons/{id}` | [人物を削除](/verifik-ja/resources/persons/delete-a-person) |
 
-### Person status (`status` field)
+### 人物のステータス（`status` フィールド）
 
-Common values on list/filter:
+一覧表示／フィルターでよく使う値:
 
-- **`active`** — enrolled and usable for matching flows
-- **`inactive`** — not used for new operations
-- **`pending`** — record not fully processed or approved
+- **`active`** — 登録済みで、照合フローで使用可能
+- **`inactive`** — 新しい操作には使用されない
+- **`pending`** — レコードの処理または承認が完了していない
 
-### Use cases
+### ユースケース
 
-- **Onboarding** — enroll users from ID capture or live capture flows
-- **Deduplication** — liveness + search flows before creating a duplicate
-- **Access and fraud** — maintain a gallery per collection or project
+- **オンボーディング** — 身分証の撮影またはライブ撮影のフローからユーザーを登録します
+- **重複排除** — 重複を作成する前に、ライブネスと検索のフローで確認します
+- **アクセスと不正対策** — コレクションまたはプロジェクトごとにギャラリーを管理します

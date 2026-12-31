@@ -1,13 +1,13 @@
-# Get Project
+# 프로젝트 조회
 
-> Retrieve a specific project by ID
+> ID로 특정 프로젝트를 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/projects/retrieve-a-project/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v3/projects/{id}`
 
-Retrieve detailed information about a specific project by its ID.
+ID로 특정 프로젝트의 상세 정보를 조회합니다.
 
 ### Headers
 
@@ -20,7 +20,7 @@ Retrieve detailed information about a specific project by its ID.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | 프로젝트의 고유 식별자 |
 
 ### Example Path Parameters
 
@@ -188,21 +188,21 @@ Retrieve detailed information about a specific project by its ID.
 }
 ```
 
-### Notes
+### 참고
 
-- **Project Flows**: The `projectFlows` array contains all associated flows for the project. For personal targets, you'll typically see one onboarding flow.
-- **Demo Mode**: When `demoMode` is true, the project is configured for testing purposes and may have different behavior in production. The `demoOTP` field is encrypted or null if not in demo mode.
-- **Status Values**: Project status can be `draft`, `active`, or `paused`.
-- **Configuration Steps**: `currentStep` and `lastStep` indicate the project's configuration progress (0-6 steps).
-- **Branding**: Complete branding configuration including colors, logos, and images for customizing the verification UI.
-- **Data Protection**: Full data protection officer (DPO) information is included for compliance requirements.
+- **프로젝트 플로우**: `projectFlows` 배열에는 프로젝트와 관련된 모든 플로우가 포함됩니다. 개인 대상의 경우 일반적으로 온보딩 플로우 하나가 표시됩니다.
+- **데모 모드**: `demoMode`가 true이면 프로젝트가 테스트 목적으로 설정되어 있으며 프로덕션에서는 다르게 작동할 수 있습니다. `demoOTP` 필드는 암호화되어 있으며, 데모 모드가 아니면 null입니다.
+- **상태 값**: 프로젝트 상태는 `draft`, `active`, `paused` 중 하나입니다.
+- **설정 단계**: `currentStep`과 `lastStep`은 프로젝트의 설정 진행 상황을 나타냅니다(0~6단계).
+- **브랜딩**: 검증 UI를 맞춤 설정하기 위한 색상, 로고, 이미지 등 전체 브랜딩 설정입니다.
+- **데이터 보호**: 규정 준수 요건을 위해 개인정보 보호 책임자(DPO)의 전체 정보가 포함됩니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

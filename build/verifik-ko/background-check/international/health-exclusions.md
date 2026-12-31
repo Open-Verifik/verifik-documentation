@@ -1,13 +1,13 @@
-# U.S. Health Exclusions (HHS OIG LEIE)
+# 미국 의료 부문 배제 명단(HHS OIG LEIE)
 
-> Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
+> 미국 HHS Office of Inspector General의 List of Excluded Individuals and Entities(LEIE)에서 의료 제공자와 기관을 조회합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/international/health-exclusions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/health-exclusions`
 
-Screen healthcare providers and entities against the U.S. HHS Office of Inspector General List of Excluded Individuals and Entities (LEIE).
+미국 HHS Office of Inspector General의 List of Excluded Individuals and Entities(LEIE)에서 의료 제공자와 기관을 조회합니다.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen healthcare providers and entities against the U.S. HHS Office of Inspecto
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Healthcare provider full name or company name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | National Provider Identifier (NPI), Tax ID, or identity document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NPI, EIN, PAS, CC). Default: CC. |
+| `fullName` | `string` | Conditional | — | 검색할 의료 제공자의 전체 이름 또는 회사명. 문서 매개변수를 제공하지 않으면 필수입니다. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | National Provider Identifier(NPI), 납세자 번호 또는 신분증 번호. fullName을 제공하지 않으면 필수입니다. |
+| `documentType` | `string` | No | `CC` | 문서 유형(예: NPI, EIN, PAS, CC). 기본값: CC. |
 
 ### Example Query
 
@@ -91,35 +91,35 @@ Screen healthcare providers and entities against the U.S. HHS Office of Inspecto
 }
 ```
 
-The **List of Excluded Individuals and Entities (LEIE)** is administered by the **U.S. Department of Health and Human Services Office of Inspector General (HHS OIG)** pursuant to Sections 1128 and 1156 of the Social Security Act.
+**List of Excluded Individuals and Entities(LEIE)** 는 Social Security Act 제1128조 및 제1156조에 따라 **U.S. Department of Health and Human Services Office of Inspector General(HHS OIG)** 이 관리합니다.
 
-Healthcare practitioners, clinics, pharmacies, and billing agencies on the LEIE are prohibited from participating in and receiving payments from federal healthcare programs—including Medicare, Medicaid, and TRICARE. Employing or contracting with an excluded party exposes healthcare organizations to mandatory Civil Monetary Penalties (CMP).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Healthcare Provider Credentialing:** Screen doctors, nurses, specialists, and administrative staff prior to onboarding and periodically during employment.
-- **Vendor & Supplier Screening:** Ensure medical equipment suppliers, pharmacies, and billing agencies are eligible to bill federal health programs.
-- **Regulatory CMP Penalty Prevention:** Prevent statutory penalties resulting from contracting with federally excluded healthcare entities.
+LEIE에 등재된 의료인, 의원, 약국, 청구 대행사는 Medicare, Medicaid, TRICARE를 포함한 연방 의료 프로그램에 참여하거나 지급금을 받을 수 없습니다. 제외 대상자를 고용하거나 계약하면 의료 기관은 의무적인 민사 금전 제재(Civil Monetary Penalties, CMP)를 받을 수 있습니다.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-| Subject Query | Endpoint | Expected Result |
+### 사용 사례
+
+- **의료 제공자 자격 심사:** 의사, 간호사, 전문의, 행정 직원을 온보딩 전과 재직 중 정기적으로 스크리닝하세요.
+- **공급업체 스크리닝:** 의료기기 공급업체, 약국, 청구 대행사가 연방 의료 프로그램에 비용을 청구할 자격이 있는지 확인하세요.
+- **규제상 CMP 제재 예방:** 연방 제외 대상 의료 기관과 계약하여 발생하는 법적 제재를 방지하세요.
+
+---
+
+## 샌드박스 테스트
+
+| 대상자 쿼리 | 엔드포인트 | 예상 결과 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/health-exclusions` | Exclusion found (`foundInHealthExclusions: true`). |
-| Even Document `10000002` | `/v2/health-exclusions` | Clean record (`foundInHealthExclusions: false`). |
+| 홀수 문서 `10000001` | `/v2/health-exclusions` | 제외 기록 발견(`foundInHealthExclusions: true`). |
+| 짝수 문서 `10000002` | `/v2/health-exclusions` | 일치 기록 없음(`foundInHealthExclusions: false`). |
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/health-exclusions
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`

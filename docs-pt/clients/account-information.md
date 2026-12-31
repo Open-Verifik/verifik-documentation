@@ -1,7 +1,8 @@
 ---
 id: account-information
-title: Account Information
-description: 'Retrieve client information including credits, subscription plan and settings'
+title: "Informações da conta"
+sidebar_label: "Informações da conta"
+description: "Obtenha as informações do cliente, incluindo créditos, plano de assinatura e configurações"
 hide_table_of_contents: true
 keywords:
   - v2/clients/me
@@ -16,18 +17,19 @@ keywords:
   - GET /v2/clients/me
   - clients/me
   - /clients/me
+slug: /clients/account-information
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Account Information
+# Informações da conta
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/clients/me"
-	title="Account Information"
-	summary="With this service, you can obtain your client information along with more information about your credits, subscription plan and settings."
+	title="Informações da conta"
+	summary="Com este serviço, você obtém suas informações de cliente e mais detalhes sobre seus créditos, plano de assinatura e configurações."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -47,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "populates[]",
 			"type": "string",
 			"required": false,
-			"description": "With this option you can include populates to know more information linked to your client account. Values: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings",
+			"description": "Com esta opção, você pode incluir populates para obter mais informações vinculadas à sua conta de cliente. Valores: clientSubscriptionPlan, clientSubscriptionPlan.subscriptionPlan, clientSettings",
 			"enum": [
 				"clientSubscriptionPlan"
 			]
@@ -85,7 +87,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 					"emailOTPCount": 0,
 					"isBiometricVerified": false,
 					"language": "es",
-					"otp": "<bcrypt_hashed_otp>",
+					"otp": "$2a$10$Q3wDasZgVWLuhEoYatVun.RBdItctOPNZ5lnXNWisZI0L.cFqM5b.",
 					"phoneOTPCount": 0,
 					"emailOTPSentAt": "2023-08-03T05:21:42.000Z",
 					"status": "joined",
@@ -164,20 +166,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Response Fields
+## Campos da resposta
 
-| Field | Type | Description |
+| Campo | Tipo | Descrição |
 |-------|------|-------------|
-| `_id` | String | Client ID |
-| `email` | String | Client email address |
-| `phone` | String | Client phone number |
-| `name` | String | Client full name |
-| `credits` | Number | Available credits |
-| `totalRequestsCount` | Number | Total API requests made |
-| `isEmailVerified` | Boolean | Email verification status |
-| `isPhoneVerified` | Boolean | Phone verification status |
-| `isBiometricVerified` | Boolean | Biometric verification status |
-| `clientSubscriptionPlan` | Object | Subscription plan details |
+| `_id` | String | ID do cliente |
+| `email` | String | Endereço de e-mail do cliente |
+| `phone` | String | Número de telefone do cliente |
+| `name` | String | Nome completo do cliente |
+| `credits` | Number | Créditos disponíveis |
+| `totalRequestsCount` | Number | Total de requisições de API feitas |
+| `isEmailVerified` | Boolean | Status da verificação do e-mail |
+| `isPhoneVerified` | Boolean | Status da verificação do telefone |
+| `isBiometricVerified` | Boolean | Status da verificação biométrica |
+| `clientSubscriptionPlan` | Object | Detalhes do plano de assinatura |
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -188,6 +190,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/clients/me
 ```
 
-- Query params: `populates[]`
+- Parâmetros de consulta: `populates[]`
 
 </details>

@@ -1,13 +1,13 @@
-# SOAT and RTM Validation in RUNT
+# Validação de SOAT e RTM no RUNT
 
-> Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance.
+> Verifique a situação do seguro obrigatório (SOAT) e da inspeção técnica (RTM) de veículos na Colômbia. API em tempo real para conformidade de trânsito.
 > Canonical docs: https://docs.verifik.co/verifik-pt/vehicle-validation/colombia/runt-vehicle-soat-rtm/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/runt/vehiculo`
 
-Verify the status of mandatory insurance (SOAT) and technical review (RTM) for vehicles in Colombia. Real-time API for traffic compliance.
+Verifique a situação do seguro obrigatório (SOAT) e da inspeção técnica (RTM) de veículos na Colômbia. API em tempo real para conformidade de trânsito.
 
 ### Headers
 
@@ -20,9 +20,9 @@ Verify the status of mandatory insurance (SOAT) and technical review (RTM) for v
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type. Allowed values are: CC, CE, PA, RC, NIT. |
-| `documentNumber` | `string` | Yes | — | Document number of the owner of the vehicle, without spaces or periods. Example: `123456789`. |
-| `plate` | `string` | Yes | — | Vehicle plate to consult. Example: `ABC123`. |
+| `documentType` | `string` | Yes | — | Tipo de documento. Valores permitidos: CC, CE, PA, RC, NIT. |
+| `documentNumber` | `string` | Yes | — | Número do documento do proprietário do veículo, sem espaços nem pontos. Example: `123456789`. |
+| `plate` | `string` | Yes | — | Placa do veículo a consultar. Example: `ABC123`. |
 
 ### Example Query
 
@@ -102,49 +102,49 @@ Verify the status of mandatory insurance (SOAT) and technical review (RTM) for v
 }
 ```
 
-Verifik’s SOAT and RTM Validation API provides real-time access to the status of mandatory documents for vehicles registered in Colombia: the Mandatory Traffic Accident Insurance (SOAT) and the Mechanical Technical Review (RTM).
+A API de validação de SOAT e RTM da Verifik oferece acesso em tempo real à situação dos documentos obrigatórios de veículos registrados na Colômbia: o seguro obrigatório de acidentes de trânsito (SOAT) e a revisão técnico-mecânica (RTM).
 
-This service is critical for ensuring that vehicles comply with Colombian traffic regulations, helping to prevent fines and legal issues.
+Este serviço é essencial para garantir que os veículos cumpram as normas de trânsito da Colômbia, ajudando a evitar multas e problemas legais.
 
-## What information does the API return?
+## Quais informações a API retorna?
 
-When a query is made using the license plate and owner's document, the API returns:
+Quando uma consulta é feita com a placa e o documento do proprietário, a API retorna:
 
--   **SOAT Status**: Validity, policy number, insurer, issuance and expiration dates.
--   **RTM Status**: Validity, certificate number, diagnostic center, issuance and expiration dates.
--   **Vehicle Details**: Make, line, model, color, and registration status.
--   **Owner Verification**: Confirmation of the document number associated with the vehicle.
+-   **Status do SOAT**: validade, número da apólice, seguradora, datas de emissão e vencimento.
+-   **Status da RTM**: validade, número do certificado, centro de diagnóstico, datas de emissão e vencimento.
+-   **Detalhes do veículo**: marca, linha, modelo, cor e status do registro.
+-   **Verificação do proprietário**: confirmação do número do documento associado ao veículo.
 
-## Business Use Cases
+## Casos de uso empresariais
 
-The RUNT SOAT and RTM query API is widely used for:
+A API de consulta de SOAT e RTM no RUNT é amplamente usada para:
 
--   **Insurance Companies**: To verify current coverage before issuing new policies or processing claims.
--   **Fleet Management**: To automatically monitor expiration dates and schedule renewals.
--   **Ride-Hailing Apps**: To ensure that drivers' vehicles are legally compliant to operate.
--   **Traffic Authorities**: To automate compliance checks and enforcement.
+-   **Seguradoras**: para verificar a cobertura vigente antes de emitir novas apólices ou processar sinistros.
+-   **Gestão de frotas**: para monitorar automaticamente os vencimentos e programar renovações.
+-   **Aplicativos de transporte**: para garantir que os veículos dos motoristas estejam legalmente aptos a operar.
+-   **Autoridades de trânsito**: para automatizar verificações de conformidade e fiscalização.
 
-## Compliance & Data Quality
+## Conformidade e qualidade dos dados
 
-### Compliance, availability, and accuracy
+### Conformidade, disponibilidade e precisão
 
-The API connects directly to official sources such as RUNT, ensuring:
+A API se conecta diretamente a fontes oficiais como o RUNT, garantindo:
 
--   Verified and up-to-date information.
--   High availability and optimal response times.
--   Regulatory compliance with traffic laws.
+-   Informações verificadas e atualizadas.
+-   Alta disponibilidade e tempos de resposta ideais.
+-   Conformidade regulatória com as leis de trânsito.
 
-### Additional technical information
+### Informações técnicas adicionais
 
--   **Method**: GET
--   **Response format**: JSON
--   **Update frequency**: Real-time
--   **Official source**: RUNT Colombia
--   **Coverage**: Nationwide
+-   **Método**: GET
+-   **Formato da resposta**: JSON
+-   **Frequência de atualização**: tempo real
+-   **Fonte oficial**: RUNT Colômbia
+-   **Cobertura**: nacional
 
-## About Verifik
+## Sobre a Verifik
 
-Verifik is an identity verification and compliance platform that connects companies with official data sources across Latin America.
+A Verifik é uma plataforma de verificação de identidade e conformidade que conecta empresas a fontes oficiais de dados em toda a América Latina.
 
 Referência Markdown em texto simples
 
@@ -154,4 +154,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- Parâmetros de consulta: `documentType`, `documentNumber`, `plate`

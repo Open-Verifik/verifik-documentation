@@ -117,4 +117,4 @@ Verifik 使用单个 **`licenseNumber`**（matrícula）查询 **COPNIA**（*Con
 GET https://api.verifik.co/v2/co/copnia/matricula
 ```
 
-- Query params: `licenseNumber`
+- 查询参数：`licenseNumber`

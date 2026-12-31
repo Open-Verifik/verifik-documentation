@@ -149,10 +149,10 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `documentNumber: "52987654"` | 직업과 활성 플래그가 있는 200. |
-| 필수 값 누락 | Omit `documentNumber` | 409 MissingParameter. |
+| 필수 값 누락 | `documentNumber` 생략 | 409 MissingParameter. |
 | 알 수 없는 값 | `documentNumber: "000000000"` | CPAE에 자격증이 없으면 404 NotFound. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
@@ -163,6 +163,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/co/cpae
 ```
 
-- Query params: `documentNumber`
+- 쿼리 매개변수: `documentNumber`
 
 </details>

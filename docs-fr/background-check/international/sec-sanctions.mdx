@@ -1,8 +1,8 @@
 ---
 id: sec-sanctions
-title: U.S. SEC Sanctions & Enforcement
-description: Screen individuals and entities against U.S. Securities and Exchange Commission enforcement actions, trading suspensions, and the PAUSE alert list.
-slug: /background-check/international/sec-sanctions
+title: "Sanctions et mesures d'exécution de la SEC (États-Unis)"
+sidebar_label: "🌐 Sanctions et poursuites de la SEC"
+description: "Recherchez des personnes et des entités dans les mesures d'exécution de la U.S. Securities and Exchange Commission, les suspensions de cotation et la liste d'alerte PAUSE."
 hide_table_of_contents: true
 keywords:
   - v2/sec
@@ -12,36 +12,37 @@ keywords:
   - sec sanctions
   - sec pause list
   - securities enforcement
+slug: /background-check/international/sec-sanctions
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# U.S. SEC Sanctions & Enforcement
+# Sanctions et mesures d'exécution de la SEC (États-Unis)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/sec"
-	title="U.S. SEC Sanctions & Enforcement"
-	summary="*Alias route:* GET https://api.verifik.co/v2/sec-sanctions"
+	title="Sanctions et mesures d'exécution de la SEC (États-Unis)"
+	summary="*Route alias :* GET https://api.verifik.co/v2/sec-sanctions"
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request format"
+			"description": "Format de la requête"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "Format de réponse"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "Jeton d'authentification JWT du client"
 		}
 	]}
 	queryParams={[
@@ -49,20 +50,20 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Individual name (executive, broker, advisor) or registered legal entity name. Required if document parameters are not provided.",
+			"description": "Nom de la personne (dirigeant, courtier, conseiller) ou raison sociale enregistrée. Requis si les paramètres du document ne sont pas fournis.",
 			"example": "MARIA ELENA LOPEZ GARCIA"
 		},
 		{
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Tax identification number or corporate registration code. Required if fullName is not provided."
+			"description": "Numéro d'identification fiscale ou code d'enregistrement de l'entreprise. Requis si fullName n'est pas fourni."
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type (e.g., EIN, PAS, CC). Default: CC.",
+			"description": "Type de document (par ex. EIN, PAS, CC). Par défaut : CC.",
 			"default": "CC"
 		}
 	]}
@@ -128,28 +129,28 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **U.S. Securities and Exchange Commission (SEC)** is the federal regulatory body responsible for protecting investors, maintaining fair, orderly, and efficient markets, and facilitating capital formation.
+La **U.S. Securities and Exchange Commission (SEC)** est l'organisme fédéral de régulation chargé de protéger les investisseurs, de maintenir des marchés équitables, ordonnés et efficaces, et de faciliter la formation de capital.
 
-The SEC enforcement registry tracks civil injunctive actions, administrative proceedings, trading suspensions, and the **PAUSE list** (*Public Alert: Unregistered Soliciting Entities*), which identifies entities falsely claiming to be registered or licensed in the U.S.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Capital Markets Due Diligence:** Screen broker-dealers, investment advisors, and fund managers prior to institutional onboarding.
-- **Investor Protection:** Identify solicitations originating from unregistered entities on the SEC PAUSE list.
-- **M&A Executive Screening:** Ensure target company officers and directors have no active SEC disqualifications or penny stock bars.
+Le registre des mesures d'exécution de la SEC recense les actions civiles en injonction, les procédures administratives, les suspensions de cotation et la **liste PAUSE** (*Public Alert: Unregistered Soliciting Entities*), qui identifie les entités prétendant faussement être enregistrées ou agréées aux États-Unis.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Endpoint | Expected Result |
+### Cas d'usage
+
+- **Vigilance sur les marchés de capitaux :** contrôlez les courtiers-négociants, conseillers en investissement et gestionnaires de fonds avant l'entrée en relation institutionnelle.
+- **Protection des investisseurs :** repérez les sollicitations émanant d'entités non enregistrées figurant sur la liste PAUSE de la SEC.
+- **Contrôle des dirigeants lors de fusions-acquisitions :** assurez-vous que les dirigeants et administrateurs de la société cible ne font l'objet d'aucune interdiction active de la SEC ni d'exclusion du marché des penny stocks.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Endpoint | Résultat attendu |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/sec` | SEC record found (`foundInSEC: true`). |
-| Even Document `10000002` | `/v2/sec` | Clean record (`foundInSEC: false`). |
+| Document impair `10000001` | `/v2/sec` | Enregistrement SEC trouvé (`foundInSEC: true`). |
+| Document pair `10000002` | `/v2/sec` | Aucune correspondance (`foundInSEC: false`). |
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -160,6 +161,6 @@ The SEC enforcement registry tracks civil injunctive actions, administrative pro
 GET https://api.verifik.co/v2/sec
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`
 
 </details>

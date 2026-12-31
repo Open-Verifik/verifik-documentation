@@ -143,7 +143,7 @@ DTTOT是印度尼西亚的恐怖嫌疑人员与恐怖组织名单，用于定向
 - **反恐怖融资控制：** 将结果用于付款筛查和恐怖融资复核。
 - **升级处理：** 在继续之前将命中提交合规复核。
 
-### Notes
+### 备注
 
 - 请发送 `fullName` 或 `documentNumber`。至少提供一项。若两者都缺失，API 返回 HTTP 409，代码为 `MissingParameter`，消息为 `Either fullName or documentNumber must be provided`。
 - `foundInIndonesiaDttot` 在查询命中本名单记录时为 `true`，未命中时为 `false`。未命中时 `details` 为空对象。
@@ -161,6 +161,6 @@ DTTOT是印度尼西亚的恐怖嫌疑人员与恐怖组织名单，用于定向
 GET https://api.verifik.co/v2/indonesia-dttot
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 查询参数：`fullName`、`documentNumber`
 
 </details>

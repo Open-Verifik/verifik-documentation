@@ -148,8 +148,8 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
 ### 참고
 
-- **활성 도난 신고 없음**은 **`hasTheftReport: false`**와 함께 **HTTP 200**을 반환합니다. 404가 아닙니다.
-- **샌드박스 모드:** 번호판 **`PTKX93`**은 신고 없음 프로필, **`NG8245`**는 도난 신고 프로필을 반환합니다.
+- **활성 도난 신고 없음**은 <strong>`hasTheftReport: false`</strong>와 함께 **HTTP 200**을 반환합니다. 404가 아닙니다.
+- **샌드박스 모드:** 번호판 <strong>`PTKX93`</strong>은 신고 없음 프로필, <strong>`NG8245`</strong>는 도난 신고 프로필을 반환합니다.
 - 잘못된 번호판 형식은 **409** `invalid_plate_format`을 반환합니다.
 - 레지스트리 **가용성**은 환경에 따라 다르며, 장애 시 **409** 타임아웃이 발생할 수 있습니다.
 
@@ -162,6 +162,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v2/cl/vehicle-stolen
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`
 
 </details>

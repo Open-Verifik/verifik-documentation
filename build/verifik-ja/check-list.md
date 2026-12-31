@@ -1,4 +1,4 @@
-# Check List
+# チェックリスト
 
 > Smart-Agent で人・車両・企業チェックの組み合わせを保存し、1件実行するか SmartBatch に送る
 > Canonical docs: https://docs.verifik.co/verifik-ja/check-list/

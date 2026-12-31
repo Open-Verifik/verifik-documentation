@@ -1,13 +1,13 @@
-# List Projects
+# 列出项目
 
-> Retrieve all projects for the authenticated user
+> 获取已认证用户的所有项目
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/projects/list-all-projects/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v3/projects`
 
-Retrieve a paginated list of all projects associated with the authenticated user.
+获取与已认证用户关联的所有项目的分页列表。
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all projects associated with the authenticated user
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `likename` | `string` | No | — | Search term for project name |
-| `wherestatus` | `string` | No | — | Filter by project status (draft, active, paused) |
-| `wheretarget` | `string` | No | — | Filter by project target (personal, business) |
-| `wherecreatedAt` | `string` | No | — | Filter by creation date (ISO 8601 format) |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["active", "paused"]) |
+| `page` | `integer` | No | `1` | 页码（默认：1） |
+| `limit` | `integer` | No | `10` | 每页条目数（默认：10，最大：100） |
+| `likename` | `string` | No | — | 项目名称搜索词 |
+| `wherestatus` | `string` | No | — | 按项目状态筛选（draft、active、paused） |
+| `wheretarget` | `string` | No | — | 按项目目标对象筛选（personal、business） |
+| `wherecreatedAt` | `string` | No | — | 按创建日期筛选（ISO 8601 格式） |
+| `instatus` | `array` | No | — | 按多个状态筛选（["active", "paused"]） |
 
 ### Example Query
 
@@ -174,21 +174,21 @@ Retrieve a paginated list of all projects associated with the authenticated user
 }
 ```
 
-### Notes
+### 说明
 
-- **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
-- **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`
-- **Search**: The `like_name` parameter performs a case-insensitive search on project names.
-- **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=active&in_status[]=paused`
-- **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
-- **Project Flows**: Each project includes its associated `projectFlows` array with complete configuration details.
+- **分页**：使用 `page` 和 `limit` 参数浏览结果。默认每页 10 条，最多 100 条。
+- **筛选**：组合多个查询参数以筛选结果。示例：`?where_status=active&like_name=kyc`
+- **搜索**：`like_name` 参数对项目名称执行不区分大小写的搜索。
+- **多个状态**：将 `in_status` 作为数组使用，可按多个状态筛选：`?in_status[]=active&in_status[]=paused`
+- **响应元数据**：响应包含 `total`（总数）、`limit`、`page` 和 `pages`，用于分页控制。
+- **项目流程**：每个项目都包含其关联的 `projectFlows` 数组，并附完整的配置详情。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v3/projects
 ```
 
-- Query params: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
+- 查询参数：`page`、`limit`、`likename`、`wherestatus`、`wheretarget`、`wherecreatedAt`、`instatus`

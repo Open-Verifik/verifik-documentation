@@ -1,13 +1,13 @@
-# Create Project
+# Criar projeto
 
-> Create a new KYC project with optional project flow configuration
+> Crie um novo projeto de KYC com configuração opcional de fluxo de projeto
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/projects/projects-create/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v3/projects`
 
-Create a new KYC project with complete configuration. You can create a basic project with minimal fields or include a complete project flow configuration in a single request.
+Crie um novo projeto de KYC com configuração completa. Você pode criar um projeto básico com campos mínimos ou incluir a configuração completa do fluxo de projeto em uma única requisição.
 
 ### Headers
 
@@ -20,21 +20,21 @@ Create a new KYC project with complete configuration. You can create a basic pro
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Project name (max 60 characters) Example: `My KYC Project`. |
-| `allowedCountries` | `array` | Yes | — | Countries allowed to enroll. Use country names (for example "United States") or "All" for every country. Document acceptance is still configured per country on the project flow. |
-| `defaultLanguage` | `string` | No | `enrollee` | Default enrollee UI / OTP locale when the request omits language (for example en, es). Default: "en". |
-| `contactEmail` | `string` | Yes | — | Contact email (valid email format) Example: `admin@example.com`. |
-| `privacyUrl` | `string` | Yes | — | Privacy policy URL (valid URL format) Example: `https://example.com/privacy`. |
-| `termsAndConditionsUrl` | `string` | Yes | — | Terms and conditions URL (valid URL format) Example: `https://example.com/terms`. |
-| `dataProtection` | `object` | Yes | — | Data protection officer information |
-| `identifier` | `string` | No | — | Project identifier |
-| `currentStep` | `number` | No | — | Current configuration step |
-| `lastStep` | `number` | No | — | Last completed step |
-| `demoMode` | `boolean` | No | — | Enable demo mode for testing |
-| `demoOTP` | `string` | No | — | Demo OTP (6 digits) - auto-generated if not provided |
-| `branding` | `object` | No | — | Project branding configuration |
-| `projectFlow` | `object` | No | — | Project flow configuration |
-| `projectFlowType` | `string` | No | — | Project flow type (required if projectFlow provided) |
+| `name` | `string` | Yes | — | Nome do projeto (máx. 60 caracteres) Example: `My KYC Project`. |
+| `allowedCountries` | `array` | Yes | — | Países autorizados a se cadastrar. Use nomes de países (por exemplo, "United States") ou "All" para todos os países. A aceitação de documentos continua sendo configurada por país no fluxo de projeto. |
+| `defaultLanguage` | `string` | No | `en` | Idioma padrão da interface e do OTP para quem se cadastra quando a requisição omite language (por exemplo, en, es). Padrão: "en". |
+| `contactEmail` | `string` | Yes | — | E-mail de contato (formato de e-mail válido) Example: `admin@example.com`. |
+| `privacyUrl` | `string` | Yes | — | URL da política de privacidade (formato de URL válido) Example: `https://example.com/privacy`. |
+| `termsAndConditionsUrl` | `string` | Yes | — | URL dos termos e condições (formato de URL válido) Example: `https://example.com/terms`. |
+| `dataProtection` | `object` | Yes | — | Informações do encarregado de proteção de dados |
+| `identifier` | `string` | No | — | Identificador do projeto |
+| `currentStep` | `number` | No | — | Etapa atual da configuração |
+| `lastStep` | `number` | No | — | Última etapa concluída |
+| `demoMode` | `boolean` | No | — | Habilitar o modo de demonstração para testes |
+| `demoOTP` | `string` | No | — | OTP de demonstração (6 dígitos) - gerado automaticamente se não for informado |
+| `branding` | `object` | No | — | Configuração da marca do projeto |
+| `projectFlow` | `object` | No | — | Configuração do fluxo de projeto |
+| `projectFlowType` | `string` | No | — | Tipo do fluxo de projeto (obrigatório se projectFlow for informado) |
 
 ### Example Request Body
 
@@ -156,38 +156,38 @@ Create a new KYC project with complete configuration. You can create a basic pro
 }
 ```
 
-#### Data Protection Object
+#### Objeto de proteção de dados
 
-| Name | Type | Required | Description |
+| Nome | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `name` | string | Yes | DPO name |
-| `email` | string | Yes | DPO email (valid email format) |
-| `address` | string | Yes | Primary address |
-| `address2` | string | No | Secondary address |
-| `city` | string | Yes | City |
-| `country` | string | Yes | Country |
-| `postalCode` | string | Yes | Postal code (3-12 characters, alphanumeric with spaces and hyphens) |
+| `name` | string | Sim | Nome do DPO |
+| `email` | string | Sim | E-mail do DPO (formato de e-mail válido) |
+| `address` | string | Sim | Endereço principal |
+| `address2` | string | No | Endereço secundário |
+| `city` | string | Sim | Cidade |
+| `country` | string | Sim | País |
+| `postalCode` | string | Sim | Código postal (3 a 12 caracteres alfanuméricos, com espaços e hífens) |
 
-#### Project Flow Object
+#### Objeto de fluxo de projeto
 
-| Name | Type | Required | Description |
+| Nome | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `target` | string | Yes | Target audience (`personal`) |
-| `type` | string | Yes | Flow type (`onboarding`) |
-| `signUpForm` | object | No | Sign-up form configuration |
-| `documents` | object | No | Document verification settings |
-| `liveness` | object | No | Biometric verification settings |
-| `steps` | object | No | Step configuration |
-| `integrations` | object | No | Integration settings |
+| `target` | string | Sim | Público-alvo (`personal`) |
+| `type` | string | Sim | Tipo de fluxo (`onboarding`) |
+| `signUpForm` | object | No | Configuração do formulário de cadastro |
+| `documents` | object | No | Configurações de verificação de documento |
+| `liveness` | object | No | Configurações de verificação biométrica |
+| `steps` | object | No | Configuração das etapas |
+| `integrations` | object | No | Configurações de integração |
 
-### Notes
+### Notas
 
-- **Demo Mode**: When `demoMode: true` without `demoOTP`, the system auto-generates a random 6-digit OTP. In development environments, demo mode is automatically enabled.
-- **Project Flow**: For production use, create complete projects with projectFlow configuration in a single request to ensure consistency.
-- **Validation**: All fields are validated; missing required fields or invalid values result in validation errors.
-- **Data Protection**: The `postalCode` must be 3-12 characters, alphanumeric with spaces and hyphens allowed.
-- **Document Types**: When `steps.document` is not "skip", `verificationMethods` and `documentTypes` are required.
-- **Liveness**: `minScore` range: 0.52–0.9; `searchMinScore` range: 0.7–0.95.
+- **Modo de demonstração**: quando `demoMode: true` sem `demoOTP`, o sistema gera automaticamente um OTP aleatório de 6 dígitos. Em ambientes de desenvolvimento, o modo de demonstração é habilitado automaticamente.
+- **Fluxo de projeto**: para uso em produção, crie projetos completos com a configuração projectFlow em uma única requisição para garantir consistência.
+- **Validação**: todos os campos são validados; campos obrigatórios ausentes ou valores inválidos resultam em erros de validação.
+- **Proteção de dados**: o `postalCode` deve ter de 3 a 12 caracteres alfanuméricos, sendo permitidos espaços e hífens.
+- **Tipos de documento**: quando `steps.document` não é "skip", `verificationMethods` e `documentTypes` são obrigatórios.
+- **Prova de vida**: intervalo de `minScore`: 0.52–0.9; intervalo de `searchMinScore`: 0.7–0.95.
 
 Referência Markdown em texto simples
 
@@ -197,4 +197,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v3/projects
 ```
 
-- Body params: `name`, `allowedCountries`, `defaultLanguage`, `contactEmail`, `privacyUrl`, `termsAndConditionsUrl`, `dataProtection`, `identifier`, `currentStep`, `lastStep`, `demoMode`, `demoOTP`, `branding`, `projectFlow`, `projectFlowType`
+- Parâmetros do corpo: `name`, `allowedCountries`, `defaultLanguage`, `contactEmail`, `privacyUrl`, `termsAndConditionsUrl`, `dataProtection`, `identifier`, `currentStep`, `lastStep`, `demoMode`, `demoOTP`, `branding`, `projectFlow`, `projectFlowType`

@@ -118,4 +118,4 @@
 GET https://api.verifik.co/v2/co/policia/rnmc
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- クエリパラメータ: `documentType`、`documentNumber`、`date`

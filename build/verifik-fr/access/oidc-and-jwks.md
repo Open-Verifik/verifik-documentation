@@ -137,7 +137,7 @@ Chaque appel de rafraîchissement **effectue la rotation** du jeton et marque le
 
 ## Endpoints OIDC complémentaires standard
 
-| Endpoint | Méthode | Auth | Objectif |
+| Endpoint | Méthode | Authentification | Objectif |
 | --- | --- | --- | --- |
 | `/oauth2/userinfo` | `GET`, `POST` | `Authorization: Bearer <access_token>` | Renvoie les revendications OIDC standard (`sub`, `email`, `email_verified`, `phone_number`, `phone_number_verified`, `name`) liées à la portée du jeton |
 | `/oauth2/introspect` | `POST` | Identifiants client | Introspection de jeton RFC 7662 (`{ active, sub, scope, exp, sid, amr, acr }`) |

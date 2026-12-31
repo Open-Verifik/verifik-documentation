@@ -136,10 +136,10 @@
 | 시나리오 | 파라미터 | 결과 |
 | :--- | :--- | :--- |
 | 원천에 기록 있음 | `fullName: "MARIA LOPEZ"` | 일치하면 isPEP가 true인 200. |
-| 필수 값 누락 | Omit every search value | 검색 값이 없으면 409. |
+| 필수 값 누락 | 모든 검색 값 생략 | 검색 값이 없으면 409. |
 | 알 수 없는 값 | `fullName: "CLEAN NAME"` | isPEP가 false인 200. 단순 미검출은 404가 아닙니다. |
 
-401 when the bearer token is missing or rejected.
+Bearer 토큰이 없거나 거부되면 401을 반환합니다.
 
 일반 텍스트 Markdown 레퍼런스
 
@@ -149,4 +149,4 @@
 GET https://api.verifik.co/v2/co/pep/estructura-gobierno
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 쿼리 매개변수: `fullName`, `documentNumber`, `documentType`

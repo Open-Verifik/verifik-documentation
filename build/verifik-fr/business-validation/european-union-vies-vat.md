@@ -1,13 +1,13 @@
-# European Union — VIES VAT Validation
+# Union européenne — Validation de TVA VIES
 
-> Validate European Union VAT identification numbers in real time against the official European VAT Information Exchange System (VIES).
+> Validez en temps réel les numéros de TVA de l'Union européenne auprès du système officiel européen d'échange d'informations sur la TVA (VIES).
 > Canonical docs: https://docs.verifik.co/verifik-fr/business-validation/european-union-vies-vat/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/eu/vat`
 
-Query the official European tax authority registry to confirm the validity and active registration status of an EU VAT identification number.
+Interrogez le registre officiel des autorités fiscales européennes pour confirmer la validité et l'enregistrement actif d'un numéro de TVA de l'UE.
 
 ### Headers
 
@@ -21,8 +21,8 @@ Query the official European tax authority registry to confirm the validity and a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `countryCode` | `string` | Yes | — | Two-letter ISO member state country code (e.g., IE, FR, ES, DE, IT, NL, XI). |
-| `vatNumber` | `string` | Yes | — | VAT identification number excluding the country code prefix (e.g., 6388047V). |
+| `countryCode` | `string` | Yes | — | Code pays ISO à deux lettres de l'État membre (par exemple, IE, FR, ES, DE, IT, NL, XI). |
+| `vatNumber` | `string` | Yes | — | Numéro de TVA sans le préfixe du code pays (par ex. 6388047V). |
 
 ### Example Query
 
@@ -93,33 +93,33 @@ Query the official European tax authority registry to confirm the validity and a
 }
 ```
 
-The **European Union VIES VAT Validation API** provides real-time verification of value-added tax (VAT) identification numbers for businesses registered across all 27 European Union member states and Northern Ireland (`XI`).
+L'**API européenne de validation de TVA VIES** vérifie en temps réel les numéros de taxe sur la valeur ajoutée (TVA) des entreprises enregistrées dans les 27 États membres de l'Union européenne et en Irlande du Nord (`XI`).
 
-By querying the official European VAT Information Exchange System, this endpoint confirms whether a VAT number is legally active, verifies registered trade names, and retrieves standardized corporate addresses to support intra-Community B2B invoicing, Know Your Business (KYB) compliance, and tax fraud prevention.
-
----
-
-## API Reference
-
-### Notes
-
-- **Intra-Community Tax Exemption:** Validating VAT registration through the official European authority is mandatory to apply 0% VAT reverse charges on cross-border transactions between EU member states.
-- **Country Prefix Handling:** Provide `countryCode` as the ISO code (e.g., `IE`) and `vatNumber` without the country prefix (e.g., `6388047V`). The API automatically constructs `fullVatNumber`.
-- **Northern Ireland Protocol:** Businesses in Northern Ireland trading goods under the EU Single Market framework use the special territory code `XI`.
-- **National Data Protections:** In certain member states (such as Germany or Spain), business names and addresses may not be publicly disclosed by the authority unless specific bilateral consent is registered.
+En interrogeant le système officiel européen d'échange d'informations sur la TVA, cet endpoint confirme qu'un numéro de TVA est légalement actif, vérifie la dénomination enregistrée et récupère l'adresse normalisée de l'entreprise, pour la facturation B2B intracommunautaire, la conformité Know Your Business (KYB) et la prévention de la fraude fiscale.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### Remarques
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **Exonération fiscale intracommunautaire :** la validation du numéro de TVA auprès de l'autorité européenne officielle est obligatoire pour appliquer l'autoliquidation avec TVA à 0% aux transactions transfrontalières entre États membres de l'UE.
+- **Préfixe pays :** indiquez `countryCode` sous forme de code ISO (par ex. `IE`) et `vatNumber` sans préfixe pays (par ex. `6388047V`). L'API construit automatiquement `fullVatNumber`.
+- **Protocole nord-irlandais :** les entreprises d'Irlande du Nord qui commercialisent des biens dans le cadre du marché unique de l'UE utilisent le code territorial spécial `XI`.
+- **Protection nationale des données :** dans certains États membres (comme l'Allemagne ou l'Espagne), l'autorité peut ne pas divulguer publiquement le nom et l'adresse des entreprises, sauf si un consentement bilatéral spécifique est enregistré.
+
+---
+
+## Tests en sandbox
+
+Utilisez les paramètres de test suivants en mode Sandbox pour simuler chaque scénario de réponse sans consommer de crédits de production :
+
+| Scénario | Paramètres à envoyer | Statut HTTP et résultat attendus |
 | :--- | :--- | :--- |
-| **Active EU VAT (Ireland)** | `countryCode: "IE"`, `vatNumber: "6388047V"` | `200 OK` — `valid: true`, `businessName: "GOOGLE IRELAND LIMITED"`, `fullVatNumber: "IE6388047V"` |
-| **Active EU VAT (France)** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |
-| **Not Found / Invalid VAT** | `countryCode: "IE"`, `vatNumber: "999999999"` | `404 Not Found` — `code: "NotFound"`, VAT record not found |
-| **Missing / Invalid Parameters** | Omit `countryCode` or `vatNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **TVA UE active (Irlande)** | `countryCode: "IE"`, `vatNumber: "6388047V"` | `200 OK` — `valid: true`, `businessName: "GOOGLE IRELAND LIMITED"`, `fullVatNumber: "IE6388047V"` |
+| **TVA UE active (France)** | `countryCode: "FR"`, `vatNumber: "81775670417"` | `200 OK` — `valid: true`, `businessName: "SE LVMH MOET HENNESSY LOUIS VUITTON"`, `fullVatNumber: "FR81775670417"` |
+| **Introuvable / TVA non valide** | `countryCode: "IE"`, `vatNumber: "999999999"` | `404 Not Found` — `code: "NotFound"`, numéro de TVA introuvable |
+| **Paramètres manquants / non valides** | Omettre `countryCode` ou `vatNumber` | `409 Conflict` — `code: "MissingParameter"` |
 
 Référence Markdown en texte brut
 
@@ -129,4 +129,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/eu/vat
 ```
 
-- Query params: `countryCode`, `vatNumber`
+- Paramètres de requête : `countryCode`, `vatNumber`

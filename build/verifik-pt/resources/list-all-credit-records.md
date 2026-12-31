@@ -1,13 +1,13 @@
-# List All Credit Records
+# Listar todos os registros de crédito
 
-> Retrieve a list of all credit records with optional filtering and pagination
+> Obtenha uma lista de todos os registros de crédito, com filtragem e paginação opcionais
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/list-all-credit-records/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/credits`
 
-Retrieve a list of Credit records in Verifik's system. This endpoint returns an array of credit objects, each containing detailed information about credit transactions, balances, and associated client accounts.
+Obtenha uma lista de registros de crédito no sistema da Verifik. Este endpoint retorna um array de objetos de crédito, cada um com informações detalhadas sobre transações, saldos e contas de cliente associadas.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Retrieve a list of Credit records in Verifik's system. This endpoint returns an 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Specifies the page number for pagination, starting from 1. |
-| `perPage` | `Number` | No | — | Defines the number of items per page for pagination. Example: `20`. |
-| `populates[]` | `String` | No | — | Populates the specified field, transforming identifier references into full objects. Available options: client, superAdmin Values: `client`, `superAdmin`. |
-| `wherestatus` | `String` | No | — | Where condition to filter by status. Options: approved, pending, failed, postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
-| `wherecategory` | `String` | No | — | Where condition to filter by category. Options: purchase, usage Values: `purchase`, `usage`. |
+| `page` | `Number` | No | — | Especifica o número da página para a paginação, começando em 1. |
+| `perPage` | `Number` | No | — | Define a quantidade de itens por página na paginação. Example: `20`. |
+| `populates[]` | `String` | No | — | Popula o campo especificado, transformando referências de identificador em objetos completos. Opções disponíveis: client, superAdmin Values: `client`, `superAdmin`. |
+| `wherestatus` | `String` | No | — | Condição where para filtrar por status. Opções: approved, pending, failed, postPaid Values: `approved`, `pending`, `failed`, `postPaid`. |
+| `wherecategory` | `String` | No | — | Condição where para filtrar por categoria. Opções: purchase, usage Values: `purchase`, `usage`. |
 
 ### Example Query
 
@@ -94,4 +94,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/credits
 ```
 
-- Query params: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`
+- Parâmetros de consulta: `page`, `perPage`, `populates[]`, `wherestatus`, `wherecategory`

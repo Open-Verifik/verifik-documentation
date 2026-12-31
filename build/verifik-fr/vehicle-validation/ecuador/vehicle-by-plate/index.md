@@ -101,7 +101,7 @@ Interrogez un véhicule équatorien par plate (sans espaces ni points). La répo
 
 Ce service renvoie les informations d’un véhicule immatriculé en Équateur à partir de la plaque (**`plate`**) : marque, modèle, année, type, VIN, numéro de moteur, métadonnées de révision et champs de fiche technique lorsqu’ils sont disponibles.
 
-### Notes
+### Remarques
 
 - `technicalSheet` peut être `null` ou partiellement renseigné lorsque les données techniques correspondantes ne sont pas disponibles.
 - `revision` peut être `null` ou partiellement renseigné selon la disponibilité.
@@ -114,4 +114,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v3/ec/vehiculo/placa
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

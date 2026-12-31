@@ -95,4 +95,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/cedula/extra
 ```
 
-- Query params: `documentType`, `documentNumber`, `date`
+- Paramètres de requête : `documentType`, `documentNumber`, `date`

@@ -1,13 +1,13 @@
-# World Bank Debarred Firms & Individuals
+# Empresas e pessoas impedidas pelo Banco Mundial
 
-> Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices.
+> Consulte fornecedores, contratados e pessoas impedidos de participar de contratos financiados pelo Banco Mundial por práticas corruptas, fraudulentas ou de conluio.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/world-bank/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/world-bank`
 
-Screen vendors, contractors, and individuals debarred from World Bank-financed contracts due to corrupt, fraudulent, or collusive practices.
+Consulte fornecedores, contratados e pessoas impedidos de participar de contratos financiados pelo Banco Mundial por práticas corruptas, fraudulentas ou de conluio.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen vendors, contractors, and individuals debarred from World Bank-financed c
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Company or individual name to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Tax registration ID or national identity number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., NIT, EIN, CC, PAS). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nome da empresa ou da pessoa a pesquisar. Obrigatório se os parâmetros do documento não forem informados. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Registro fiscal ou número do documento nacional de identidade. Obrigatório se fullName não for informado. |
+| `documentType` | `string` | No | `CC` | Tipo de documento (ex.: NIT, EIN, CC, PAS). Padrão: CC. |
 
 ### Example Query
 
@@ -90,28 +90,28 @@ Screen vendors, contractors, and individuals debarred from World Bank-financed c
 }
 ```
 
-The **World Bank Listing of Ineligible Firms & Individuals** contains businesses and individuals that have been sanctioned and declared ineligible to be awarded World Bank-financed contracts. Debarments are adjudicated under World Bank Group Sanctions Procedures for fraudulent, corrupt, collusive, coercive, or obstructive practices.
+A **World Bank Listing of Ineligible Firms & Individuals** reúne empresas e pessoas sancionadas e declaradas inelegíveis para receber contratos financiados pelo Banco Mundial. Os impedimentos são decididos segundo os procedimentos de sanções do Grupo Banco Mundial por práticas fraudulentas, corruptas, de conluio, coercitivas ou obstrutivas.
 
-Under the 2010 **Agreement for Mutual Enforcement of Debarment Decisions (Multilateral Cross-Debarment Agreement)**, debarments exceeding one year are cross-enforced by participating multilateral development banks (IDB, ADB, EBRD, and AfDB).
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Procurement & Tender Compliance:** Verify that bidding engineering firms and consultants are not subject to multilateral debarment before contract award.
-- **Multilateral Financing Compliance:** Comply with international development project guidelines prohibiting subcontracting with debarred entities.
-- **Corporate Vendor Onboarding:** Screen global suppliers and consortium partners in public works and infrastructure projects.
+Pelo **Agreement for Mutual Enforcement of Debarment Decisions (acordo multilateral de impedimento cruzado)** de 2010, impedimentos superiores a um ano são aplicados mutuamente pelos bancos multilaterais de desenvolvimento participantes (IDB, ADB, EBRD e AfDB).
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Endpoint | Expected Result |
+### Casos de uso
+
+- **Conformidade em compras e licitações:** verifique se empresas de engenharia e consultores licitantes não estão sujeitos a impedimento multilateral antes da adjudicação do contrato.
+- **Conformidade em financiamentos multilaterais:** cumpra as diretrizes de projetos de desenvolvimento internacional que proíbem subcontratar entidades impedidas.
+- **Onboarding de fornecedores corporativos:** consulte fornecedores globais e parceiros de consórcio em projetos de obras públicas e infraestrutura.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Endpoint | Resultado esperado |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/world-bank` | Debarred record found (`foundInWorldBank: true`). |
-| Even Document `10000002` | `/v2/world-bank` | Clean record (`foundInWorldBank: false`). |
+| Documento ímpar `10000001` | `/v2/world-bank` | Registro de impedimento encontrado (`foundInWorldBank: true`). |
+| Documento par `10000002` | `/v2/world-bank` | Registro limpo (`foundInWorldBank: false`). |
 
 Referência Markdown em texto simples
 
@@ -121,4 +121,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/world-bank
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`

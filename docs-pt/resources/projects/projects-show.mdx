@@ -1,8 +1,8 @@
 ---
 id: projects-show
-title: Get Project
-description: Retrieve a specific project by ID
-slug: /resources/projects/retrieve-a-project
+title: "Obter projeto"
+sidebar_label: "Consultar um projeto"
+description: "Obtenha um projeto específico pelo ID"
 hide_table_of_contents: true
 keywords:
   - 'v3/projects/{id}'
@@ -20,18 +20,19 @@ keywords:
   - 'GET /v3/projects/{id}'
   - projects
   - /projects
+slug: /resources/projects/retrieve-a-project
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Get Project
+# Obter projeto
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects/{id}"
-	title="Get Project"
-	summary="Retrieve detailed information about a specific project by its ID."
+	title="Obter projeto"
+	summary="Obtenha informações detalhadas de um projeto específico pelo seu ID."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -51,7 +52,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "id",
 			"type": "string",
 			"required": true,
-			"description": "The unique identifier of the project"
+			"description": "Identificador único do projeto"
 		}
 	]}
 	sampleParams={{"id":"id_123456"}}
@@ -215,14 +216,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### Notas
 
-- **Project Flows**: The `projectFlows` array contains all associated flows for the project. For personal targets, you'll typically see one onboarding flow.
-- **Demo Mode**: When `demoMode` is true, the project is configured for testing purposes and may have different behavior in production. The `demoOTP` field is encrypted or null if not in demo mode.
-- **Status Values**: Project status can be `draft`, `active`, or `paused`.
-- **Configuration Steps**: `currentStep` and `lastStep` indicate the project's configuration progress (0-6 steps).
-- **Branding**: Complete branding configuration including colors, logos, and images for customizing the verification UI.
-- **Data Protection**: Full data protection officer (DPO) information is included for compliance requirements.
+- **Fluxos de projeto**: o array `projectFlows` contém todos os fluxos associados ao projeto. Em projetos com target pessoal, normalmente há um fluxo de onboarding.
+- **Modo de demonstração**: quando `demoMode` é true, o projeto está configurado para fins de teste e pode se comportar de forma diferente em produção. O campo `demoOTP` é criptografado, ou null se não estiver em modo de demonstração.
+- **Valores de status**: o status do projeto pode ser `draft`, `active` ou `paused`.
+- **Etapas de configuração**: `currentStep` e `lastStep` indicam o progresso da configuração do projeto (etapas 0 a 6).
+- **Identidade visual**: configuração completa da marca, incluindo cores, logotipos e imagens para personalizar a interface de verificação.
+- **Proteção de dados**: as informações completas do encarregado de proteção de dados (DPO) são incluídas para atender aos requisitos de conformidade.
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -233,6 +234,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v3/projects/{id}
 ```
 
-- Path params: `id`
+- Parâmetros de caminho: `id`
 
 </details>

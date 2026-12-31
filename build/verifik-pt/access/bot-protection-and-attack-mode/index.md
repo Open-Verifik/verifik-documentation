@@ -14,7 +14,7 @@ Cada política pode ser configurada independentemente como `"off"`, `"log"`, `"c
 | Política | Chave | Gatilho padrão |
 | --- | --- | --- |
 | **Detecção de bots** | `policies.botDetection` | Pontuação normalizada de automação `>= 0.8` (sinais de navegador headless / WebDriver / rasterizador por software / UA / telemetria) |
-| **Credential Stuffing** | `policies.credentialStuffing` | `>= 10` contas distintas tentadas a partir do mesmo IP ou dispositivo em `15` minutos |
+| **Preenchimento de credenciais (credential stuffing)** | `policies.credentialStuffing` | `>= 10` contas distintas tentadas a partir do mesmo IP ou dispositivo em `15` minutos |
 | **Bloqueio por força bruta** | `policies.bruteForce` | `>= 5` falhas consecutivas → bloqueios progressivos (`15m → 1h → 24h`) + webhook assinado `auth.account_locked` |
 | **Bloqueio de e-mail descartável** | `policies.disposableEmail` | Bloqueia domínios de e-mail temporários/descartáveis (por exemplo, `mailinator.com`, `yopmail.com`, `10minutemail.com`) |
 | **Detecção de rede de risco** | `policies.riskyNetwork` | Detecta nós de saída Tor, VPNs, proxies e ASNs de datacenters em nuvem |

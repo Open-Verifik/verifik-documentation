@@ -107,7 +107,7 @@ Cela réduit les contrôles manuels et maintient la vérification électorale al
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `documentNumber` doit faire **exactement 10 caractères** ; une longueur ou un format invalide peut renvoyer `409`.
 - Les données sont obtenues **via Verifik** ; la couverture suit la disponibilité ECI pour l'EPIC donné.
@@ -147,4 +147,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/in/epic
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

@@ -1,8 +1,8 @@
 ---
 id: business-validation-uk-company-lookup
-title: United Kingdom — Company Lookup
-description: Lookup and verify British corporations, directors, status, LEI, and public notices through the official corporate registry.
-slug: /business-validation/uk-company-lookup
+title: "英国 — 企業照会"
+sidebar_label: "🇬🇧 イギリス — 企業照会"
+description: "公式の企業登録簿で、英国の法人、取締役、ステータス、LEI、公告を検索・確認します。"
 hide_table_of_contents: true
 keywords:
   - v2/gb/company
@@ -13,36 +13,37 @@ keywords:
   - uk company lookup
   - uk corporate registry verification
   - british business validation
+slug: /business-validation/uk-company-lookup
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# United Kingdom — Company Lookup
+# 英国 — 企業照会
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/gb/company"
-	title="United Kingdom — Company Lookup"
-	summary="Query the official corporate registry of the United Kingdom by company registration number or registered corporate name."
+	title="英国 — 企業照会"
+	summary="会社登録番号または登録法人名で、英国の公式企業登録簿を照会します。"
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "リクエスト本文の形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "クライアントの JWT 認証トークン"
 		}
 	]}
 	queryParams={[
@@ -50,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "companyNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "8-character alphanumeric UK company registration number (e.g., 00048839, SC123456, NI123456). Required if companyName is omitted.",
+			"description": "英国の会社登録番号（英数字 8 文字。例: 00048839、SC123456、NI123456）。companyName を省略する場合は必須です。",
 			"example": "00048839"
 		},
 		{
 			"name": "companyName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Registered corporate name (e.g., BARCLAYS PLC). Required if companyNumber is omitted."
+			"description": "登録法人名（例: BARCLAYS PLC）。companyNumber を省略する場合は必須です。"
 		}
 	]}
 	sampleQuery={{"companyNumber":"00048839"}}
@@ -124,42 +125,42 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **United Kingdom Company Lookup API** verifies businesses incorporated in England, Wales, Scotland, and Northern Ireland through the official corporate registry of Great Britain.
+**英国企業検索 API** は、グレートブリテンの公式企業登録簿を通じて、イングランド、ウェールズ、スコットランド、北アイルランドで設立された企業を確認します。
 
-Retrieve real-time legal status, 8-character company numbers, Legal Entity Identifiers (LEI), corporate creation dates, registered office addresses, and official regulatory filings to automate KYB verification and vendor screening.
-
----
-
-## API Reference
-
-### Notes
-
-- **Company Number Normalization:** Standard English company numbers are 8 digits long with leading zeroes preserved (e.g., `00048839`). Scottish corporations begin with `SC`, Northern Irish companies with `NI`, and Limited Liability Partnerships with `OC`.
-- **Global LEI Integration:** When available, the response cross-references the 20-character ISO 17442 Legal Entity Identifier (`lei`) associated with the entity for financial reporting compliance under MiFID II and EMIR.
-- **Corporate Filings:** The `publicNotices` list includes the latest confirmation statements, account filings, and status changes recorded by the official corporate registry.
+法的ステータス、8 文字の会社番号、Legal Entity Identifier（LEI）、設立日、登録事務所の住所、公式の届出書類をリアルタイムで取得し、KYB 確認と取引先スクリーニングを自動化できます。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 注意事項
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **会社番号の正規化:** イングランドの標準的な会社番号は、先頭のゼロを含む 8 桁です（例: `00048839`）。スコットランドの法人は `SC`、北アイルランドの会社は `NI`、Limited Liability Partnership は `OC` で始まります。
+- **グローバル LEI との連携:** 利用可能な場合、MiFID II と EMIR に基づく金融報告のコンプライアンスのため、事業体に紐づく 20 文字の ISO 17442 Legal Entity Identifier（`lei`）がレスポンスに含まれます。
+- **企業の届出:** `publicNotices` リストには、公式の企業登録簿に記録された最新の確認書、決算書類の届出、ステータス変更が含まれます。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
+
+| シナリオ | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
-| **Active UK PLC (by Company Number)** | `companyNumber: "00048839"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `lei: "213800LBQA1Y9L22JB70"`, `status: "ACTIVE"`, London address & statutory notices |
-| **Active UK PLC (by Name)** | `companyName: "BARCLAYS PLC"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `companyNumber: "00048839"` |
-| **Not Found** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit both `companyNumber` and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **活動中の英国 PLC（会社番号検索）** | `companyNumber: "00048839"` | `200 OK` — `businessName: "BARCLAYS PLC"`、`lei: "213800LBQA1Y9L22JB70"`、`status: "ACTIVE"`、ロンドンの住所と法定公告 |
+| **活動中の英国 PLC（名称検索）** | `companyName: "BARCLAYS PLC"` | `200 OK` — `businessName: "BARCLAYS PLC"`, `companyNumber: "00048839"` |
+| **見つかりません** | `companyNumber: "99999999"` | `404 Not Found` — `code: "NotFound"` |
+| **パラメータ不足** | `companyNumber` と `companyName` の両方を省略 | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/gb/company
 ```
 
-- Query params: `companyNumber`, `companyName`
+- クエリパラメータ: `companyNumber`、`companyName`
 
 </details>

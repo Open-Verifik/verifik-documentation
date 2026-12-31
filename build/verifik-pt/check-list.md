@@ -1,4 +1,4 @@
-# Check List
+# Lista de verificação
 
 > Salve um conjunto de consultas de pessoas, veículos e empresas no Smart-Agent, teste uma ou envie como SmartBatch
 > Canonical docs: https://docs.verifik.co/verifik-pt/check-list/

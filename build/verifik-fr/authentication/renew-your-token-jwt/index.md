@@ -1,26 +1,26 @@
-# Renew your token (JWT)
+# Renouveler votre jeton (JWT)
 
-> Renew your access token to extend its validity period. This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days.
+> Renouvelez votre jeton d'accès pour prolonger sa durée de validité. Cette méthode renouvelle le jeton d'accès généré par les autres endpoints de connexion, dont la durée de validité est de 30 jours.
 > Canonical docs: https://docs.verifik.co/verifik-fr/authentication/renew-your-token-jwt/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/auth/session`
 
-This method is responsible for renewing the access token generated using other login endpoints, which has a validity period of 30 days. After this period, it is necessary to generate a new Access Token. The only parameter required for renewal is the previous access token, as long as it has not expired. This service only renews tokens t…
+Prolongez la durée de validité d'un jeton d'accès JWT Verifik actif avant son expiration à 30 jours. Transmettez votre jeton valide actuel dans l'en-tête Authorization avec origin=refresh et une durée expiresIn facultative en mois.
 
 ### Headers
 
 | Name | Value | Required |
 | :--- | :--- | :--- |
-| `Authorization` | `<token>` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `origin` | `string` | No | — | Define what we are going to do with the token. In this case, the action will be "refresh". |
-| `expiresIn` | `number` | No | — | Number that can range from 1 to any number you wish. Each multiple represents a month, meaning 1: 1 month, 2: two months, 100: 100 months. Example: `120`. |
+| `origin` | `string` | No | — | Définit l'action à effectuer avec le jeton. Dans ce cas, l'action est "refresh". |
+| `expiresIn` | `number` | No | — | Nombre à partir de 1, sans limite supérieure. Chaque unité représente un mois : 1 = 1 mois, 2 = deux mois, 100 = 100 mois. Example: `120`. |
 
 ### Example Query
 
@@ -64,14 +64,14 @@ This method is responsible for renewing the access token generated using other l
 }
 ```
 
-### Features
+### Fonctionnalités
 
--   **Token Renewal**: Renew access tokens to extend their validity period
--   **30-Day Validity**: Extended tokens remain valid for 30 days
--   **Simple Process**: Only requires the existing valid token
--   **Structured Response**: Organized data format for easy integration
--   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
--   **Error Handling**: Comprehensive error responses for various scenarios
+-   **Renouvellement du jeton** : renouvelez les jetons d'accès pour prolonger leur durée de validité
+-   **Validité de 30 jours** : les jetons prolongés restent valables 30 jours
+-   **Procédure simple** : seul le jeton valide existant est nécessaire
+-   **Réponse structurée** : format de données organisé pour une intégration facile
+-   **Plusieurs langages de programmation** : prise en charge de JavaScript, Python, PHP et Swift
+-   **Gestion des erreurs** : réponses d'erreur complètes pour différents scénarios
 
 Référence Markdown en texte brut
 
@@ -81,4 +81,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/auth/session
 ```
 
-- Query params: `origin`, `expiresIn`
+- Paramètres de requête : `origin`, `expiresIn`

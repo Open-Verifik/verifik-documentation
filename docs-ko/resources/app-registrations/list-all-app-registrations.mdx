@@ -1,7 +1,8 @@
 ---
 id: list-all-app-registrations
-title: List App Registrations
-description: Retrieve all app registrations with optional filtering and pagination
+title: "앱 등록 목록"
+sidebar_label: "앱 등록 목록"
+description: "선택적 필터링 및 페이지 매김으로 모든 앱 등록을 조회합니다"
 hide_table_of_contents: true
 keywords:
   - v2/app-registrations
@@ -16,18 +17,19 @@ keywords:
   - GET /v2/app-registrations
   - app-registrations
   - /app-registrations
+slug: /resources/app-registrations/list-all-app-registrations
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List App Registrations
+# 앱 등록 목록
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/app-registrations"
-	title="List App Registrations"
-	summary="Retrieve a paginated list of all app registrations associated with the authenticated user. You can filter by status, project, and other criteria."
+	title="앱 등록 목록"
+	summary="인증된 사용자와 연결된 모든 앱 등록의 페이지별 목록을 조회합니다. 상태, 프로젝트 등의 기준으로 필터링할 수 있습니다."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -47,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "integer",
 			"required": false,
-			"description": "Page number (default: 1)",
+			"description": "페이지 번호(기본값: 1)",
 			"default": 1,
 			"example": "1"
 		},
@@ -55,7 +57,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "limit",
 			"type": "integer",
 			"required": false,
-			"description": "Number of items per page (default: 10, max: 100)",
+			"description": "페이지당 항목 수 (기본값: 10, 최대: 100)",
 			"default": 10,
 			"example": "10"
 		},
@@ -63,31 +65,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "wherestatus",
 			"type": "string",
 			"required": false,
-			"description": "Filter by status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED)"
+			"description": "상태별 필터링(STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED)"
 		},
 		{
 			"name": "whereproject",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project ID"
+			"description": "프로젝트 ID로 필터링"
 		},
 		{
 			"name": "whereprojectFlow",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project flow ID"
+			"description": "프로젝트 플로우 ID로 필터링"
 		},
 		{
 			"name": "instatus",
 			"type": "array",
 			"required": false,
-			"description": "Filter by multiple statuses ([\"ONGOING\", \"COMPLETED\"])"
+			"description": "여러 상태로 필터링([\"ONGOING\", \"COMPLETED\"])"
 		},
 		{
 			"name": "populates[]",
 			"type": "array",
 			"required": false,
-			"description": "Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person"
+			"description": "관련 객체를 포함합니다. 사용 가능: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person"
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10,"where_status":"ONGOING"}}
@@ -140,23 +142,23 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### 참고
 
--   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
--   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
--   **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=ONGOING&in_status[]=COMPLETED`
--   **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
--   **Populates**: Use `populates[]` to include related objects in the response, reducing the need for additional API calls.
+-   **페이지 매김**: `page`와 `limit` 매개변수로 결과를 탐색하세요. 기본 한도는 페이지당 10개이고 최대 100개입니다.
+-   **필터링**: 여러 쿼리 매개변수를 조합하여 결과를 필터링하세요. 예: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
+-   **여러 상태**: 여러 상태로 필터링하려면 `in_status`를 배열로 사용하세요: `?in_status[]=ONGOING&in_status[]=COMPLETED`
+-   **응답 메타데이터**: 응답에는 페이지 매김 제어를 위한 `total`(전체 개수), `limit`, `page`, `pages`가 포함됩니다.
+-   **Populates**: `populates[]`를 사용하면 관련 객체가 응답에 포함되어 추가 API 호출을 줄일 수 있습니다.
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-- Query params: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
+- 쿼리 매개변수: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
 
 </details>

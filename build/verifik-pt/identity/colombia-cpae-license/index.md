@@ -125,10 +125,10 @@ A consulta de **licença CPAE** lê o Consejo Profesional de Administración de 
 | Cenário | Parâmetros | Resultado |
 | :--- | :--- | :--- |
 | Registro na fonte | `documentNumber: "52987654"` | 200 com profissão e bandeira ativa. |
-| Valor obrigatório ausente | Omit `documentNumber` | 409 MissingParameter. |
+| Valor obrigatório ausente | Omita `documentNumber` | 409 MissingParameter. |
 | Valor desconhecido | `documentNumber: "000000000"` | 404 NotFound se o CPAE não tiver cartão. |
 
-401 when the bearer token is missing or rejected.
+401 quando o token Bearer está ausente ou é rejeitado.
 
 Referência Markdown em texto simples
 
@@ -138,4 +138,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/cpae
 ```
 
-- Query params: `documentNumber`
+- Parâmetros de consulta: `documentNumber`

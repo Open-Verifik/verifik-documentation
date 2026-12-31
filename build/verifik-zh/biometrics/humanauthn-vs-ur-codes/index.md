@@ -1,158 +1,158 @@
-# HumanAuthn vs UR Codes
+# HumanAuthn 与 UR Codes 对比
 
-> Comparison between HumanAuthn and UR Codes - a new generation of privacy-preserving identity
+> HumanAuthn 与 UR Codes 对比 - 新一代隐私保护身份
 > Canonical docs: https://docs.verifik.co/verifik-zh/biometrics/humanauthn-vs-ur-codes/
 
-## A New Generation of Privacy-Preserving Identity
+## 新一代隐私保护身份
 
-Biometric identity systems have evolved over the last two decades. The first large-scale implementation appeared in **biometric e-passports (2005)**, which stored facial data inside NFC chips signed by issuing authorities. While secure, these systems were costly, hardware-dependent, and difficult to deploy widely.
+过去二十年来，生物识别身份系统不断演进。首个大规模应用是**生物识别电子护照（2005 年）**，它将人脸数据存储在由签发机构签名的 NFC 芯片中。这类系统虽然安全，但成本高昂、依赖硬件，难以广泛部署。
 
-To address these limitations, **UR Codes** introduced digitally signed QR-based identity containers that store facial data and identity attributes in a portable barcode. This reduced hardware requirements and enabled offline verification.
+为解决这些局限，**UR Codes** 引入了经数字签名的二维码身份容器，将人脸数据和身份属性存储在便携的条码中，从而降低了硬件要求，并实现了离线核验。
 
-**HumanAuthn represents the next evolution.** Instead of storing biometric data at all, HumanAuthn uses biometric-conditioned cryptography to regenerate keys in real time, enabling identity verification without storing biometrics, templates, or private keys.
+**HumanAuthn 代表着下一步演进。** HumanAuthn 完全不存储生物识别数据，而是使用以生物特征为条件的密码学实时重新生成密钥，无需存储生物特征、模板或私钥即可完成身份核验。
 
 ---
 
-## What Is HumanAuthn?
+## 什么是 HumanAuthn？
 
-HumanAuthn is a biometric-conditioned cryptographic primitive that generates **HumanData-based identity containers** without storing biometric data.
+HumanAuthn 是一种以生物特征为条件的密码学原语，可在不存储生物识别数据的情况下生成**基于 HumanData 的身份容器**。
 
-Instead of storing face templates, HumanAuthn:
+HumanAuthn 不存储人脸模板，而是：
 
-- Generates high-entropy randomness
-- Uses live biometric input
-- Reconstructs ephemeral keys
-- Decrypts encrypted metadata
-- Authenticates via successful decryption
+- 生成高熵随机数
+- 使用实时生物特征输入
+- 重建临时密钥
+- 解密加密的元数据
+- 通过成功解密完成认证
 
-Authentication becomes:
+身份认证变为：
 
 ```
 human presence → key regeneration → decryption → identity proof
 ```
 
-No biometric data is stored. No templates. No persistent keys.
+不存储任何生物识别数据。没有模板，也没有持久密钥。
 
-This is **human-anchored cryptographic identity**.
+这就是**以人为锚点的密码学身份**。
 
 ---
 
-## How Identity Proof Differs
+## 身份证明有何不同
 
 | | **UR Codes** | **HumanAuthn** |
 |---|---|---|
-| **Model** | Face matching | Key regeneration |
-| **Biometric storage** | Stored in QR | Never stored |
-| **Trust anchor** | Issuer | Human presence |
-| **Authentication** | Compare face | Decrypt with regenerated key |
-| **Keys** | Issuer-signed | Ephemeral |
-| **Matching database** | Not required | Not required |
-| **Identity proof** | Signature + match | Successful decryption |
+| **模型** | 人脸匹配 | 密钥再生 |
+| **生物特征存储** | 存储在二维码中 | 从不存储 |
+| **信任锚** | 签发方 | 真人在场 |
+| **身份认证** | 比对人脸 | 使用重新生成的密钥解密 |
+| **密钥** | 签发方签名 | 临时 |
+| **匹配数据库** | 不需要 | 不需要 |
+| **身份证明** | 签名 + 匹配 | 解密成功 |
 
 ---
 
-## Privacy Preserving Architecture
+## 隐私保护架构
 
-UR Codes improve over traditional KYC by moving identity verification offline, but they still **store biometric data inside the QR container**.
+UR Codes 将身份核验转移到离线环境，改进了传统 KYC，但仍然**在二维码容器内存储生物识别数据**。
 
-HumanAuthn eliminates biometric storage entirely.
+HumanAuthn 完全消除了生物特征存储。
 
 ### UR Codes
-- Store face data
-- Store identity attributes
-- Issuer-signed
-- Reusable identity artifact
+- 存储人脸数据
+- 存储身份属性
+- 签发方签名
+- 可重复使用的身份凭据
 
 ### HumanAuthn
-- No biometric storage
-- No identity attributes required
-- No issuer dependency
-- Non-comparable identity artifacts
+- 无生物特征存储
+- 无需身份属性
+- 不依赖签发方
+- 不可比对的身份凭据
 
-HumanAuthn minimizes data exposure and reduces identity leakage risks.
+HumanAuthn 最大限减少数据暴露，并降低身份泄露风险。
 
 ---
 
-## Security Architecture Comparison
+## 安全架构对比
 
-| **Feature** | **UR Codes** | **HumanAuthn** |
+| **特性** | **UR Codes** | **HumanAuthn** |
 |---|---|---|
-| Biometric Storage | Yes | No |
-| Private Keys Stored | Issuer | No |
-| Ephemeral Keys | No | Yes |
-| Offline Verification | Yes | Yes |
-| Device Independence | Yes | Yes |
-| Credential Correlation | Possible | None |
-| Central Authority | Required | Optional |
-| Encrypted Metadata | Optional | Native |
-| Zero Knowledge Property | No | System-level |
-| Trust Anchor | Issuer | Human |
-| Cryptography | Signature verification | ECDSA secp256k1 + entropy |
-| Replay Risk | Possible | None |
-| Matching Required | Yes | No |
+| 生物特征存储 | 是 | No |
+| 存储私钥 | 签发方 | No |
+| 临时密钥 | No | 是 |
+| 离线核验 | 是 | 是 |
+| 设备独立性 | 是 | 是 |
+| 凭证关联性 | 可能 | 无 |
+| 中央机构 | 必填 | 可选 |
+| 加密元数据 | 可选 | 原生支持 |
+| 零知识特性 | No | 系统级 |
+| 信任锚 | 签发方 | 真人 |
+| 密码学 | 签名验证 | ECDSA secp256k1 + 熵 |
+| 重放风险 | 可能 | 无 |
+| 是否需要匹配 | 是 | No |
 
 ---
 
-## HumanAuthn Advantages over UR Codes
+## HumanAuthn 相对 UR Codes 的优势
 
-### No Biometric Storage
+### 无生物特征存储
 
-UR Codes store biometric data. HumanAuthn stores none.
+UR Codes 会存储生物特征数据，HumanAuthn 则完全不存储。
 
-This eliminates:
-- Biometric database risks
-- Template leakage
-- Identity cloning
-
----
-
-### No Issuer Dependency
-
-UR Codes depend on identity issuers. HumanAuthn works without them.
-
-This enables:
-- Self-sovereign identity
-- Decentralized authentication
-- Permissionless identity creation
+这样可以消除：
+- 生物特征数据库风险
+- 模板泄露
+- 身份克隆
 
 ---
 
-### Ephemeral Key Security
+### 不依赖签发方
 
-**UR Codes:**
-- Static identity container
-- Reusable artifact
+UR Codes 依赖身份签发方，而 HumanAuthn 无需签发方即可运作。
 
-**HumanAuthn:**
-- Regenerates keys per session
-- No keys at rest
-- No persistent secrets
+这样可以实现：
+- 自主权身份
+- 去中心化认证
+- 无需许可的身份创建
 
 ---
 
-### Unlinkable Identities
+### 临时密钥安全
 
-**UR Codes:**
-- Same identity reused
+**UR Codes：**
+- 静态身份容器
+- 可重复使用的凭据
 
-**HumanAuthn:**
-- Fresh cryptographic identity
-- Unlinkable credentials
-
----
-
-### Cryptographic Authentication vs Matching
-
-UR Codes rely on **biometric comparison**. HumanAuthn uses **cryptographic key reconstruction**.
-
-This removes:
-- Matching thresholds
-- False positives
-- Template similarity attacks
+**HumanAuthn：**
+- 每次会话重新生成密钥
+- 无静态存储的密钥
+- 无持久化机密
 
 ---
 
-## Evolution of Biometric Identity
+### 不可关联的身份
+
+**UR Codes：**
+- 重复使用同一身份
+
+**HumanAuthn：**
+- 全新的加密身份
+- 不可关联的凭证
+
+---
+
+### 加密认证与匹配对比
+
+UR Codes 依赖**生物特征比对**，HumanAuthn 则使用**密钥重建**。
+
+这样可以去除：
+- 匹配阈值
+- 误报
+- 模板相似性攻击
+
+---
+
+## 生物识别身份的演进
 
 ```
 2005 — Biometric e-Passports
@@ -168,28 +168,28 @@ Identity derived from human presence.
 
 ---
 
-## The Shift from Stored Identity to Human-Conditioned Cryptography
+## 从存储式身份转向以人为条件的密码学
 
-UR Codes improved identity portability. HumanAuthn removes stored identity entirely.
+UR Codes 提升了身份的可移植性，HumanAuthn 则完全去除了存储的身份。
 
-- UR Codes **store** identity.
-- HumanAuthn **reconstructs** identity.
-- UR Codes verify **who you are**.
-- HumanAuthn proves **only you can decrypt**.
+- UR Codes **存储**身份。
+- HumanAuthn **重建**身份。
+- UR Codes 验证**您是谁**。
+- HumanAuthn 证明**只有您才能解密**。
 
 ---
 
-## Summary
+## 总结
 
-UR Codes modernized biometric identity by moving it from NFC chips to QR containers. HumanAuthn goes further by removing biometric storage entirely and replacing matching with cryptographic key regeneration.
+UR Codes 将生物识别身份从 NFC 芯片转移到二维码容器，实现了现代化。HumanAuthn 更进一步，彻底取消生物特征存储，并以密钥重新生成取代匹配。
 
-HumanAuthn introduces:
-- Human-rooted trust
-- No biometric storage
-- Ephemeral keys
-- Offline verification
-- Unlinkable identities
-- ECDSA secp256k1 cryptography
-- SensePrint-based identity containers
+HumanAuthn 引入了：
+- 以人为根基的信任
+- 无生物特征存储
+- 临时密钥
+- 离线核验
+- 不可关联的身份
+- ECDSA secp256k1 密码学
+- 基于 HumanID / HumanData 的加密身份容器
 
-This represents the next evolution of biometric identity — from stored templates to **human-conditioned cryptographic authentication**.
+这代表着生物识别身份的下一步演进：从存储模板转向**以人为条件的密码学身份验证**。

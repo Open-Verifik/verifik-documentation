@@ -1,13 +1,13 @@
-# Diplomatic Security Service (DSS) Most Wanted
+# Diplomatic Security Service（DSS）头号通缉犯
 
-> Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
+> 筛查因伪造护照、签证欺诈、反间谍和恐怖主义而被通缉，且在 Rewards for Justice 计划下有有效悬赏的逃犯和嫌疑人。
 > Canonical docs: https://docs.verifik.co/verifik-zh/background-check/international/dss-most-wanted/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/dss-most-wanted`
 
-Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
+筛查因伪造护照、签证欺诈、反间谍和恐怖主义而被通缉，且在 Rewards for Justice 计划下有有效悬赏的逃犯和嫌疑人。
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen fugitives and suspects wanted for passport forgery, visa fraud, counterin
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or known alias of the individual to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | 要搜索个人的全名或已知别名。未提供证件参数时必填。 Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | 证件号码。未提供 fullName 时必填。 |
+| `documentType` | `string` | No | `CC` | 证件类型（如 PAS、CC、DNI）。默认：CC。 |
 
 ### Example Query
 
@@ -86,35 +86,35 @@ Screen fugitives and suspects wanted for passport forgery, visa fraud, counterin
 }
 ```
 
-The **Diplomatic Security Service (DSS)** is the law enforcement and security arm of the **U.S. Department of State**. DSS investigates transnational crimes that threaten diplomatic security, including international passport and visa fraud, human smuggling, counterintelligence, and international terrorism.
+**Diplomatic Security Service（DSS）**是 **U.S. Department of State** 的执法和安全部门，负责调查威胁外交安全的跨国犯罪，包括国际护照和签证欺诈、偷运人口、反间谍和国际恐怖主义。
 
-Through the **Rewards for Justice (RFJ)** program, the State Department offers substantial monetary rewards for information leading to the arrest or conviction of high-profile international fugitives.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Identity Verification & Travel Screening:** Flag individuals suspected of passport tampering, visa falsification, or stolen credentials.
-- **High-Risk Background Checks:** Identify subjects with active federal bounties under the Rewards for Justice program.
-- **Immigration & Onboarding Due Diligence:** Screen foreign nationals and contractor candidates against international diplomatic security registries.
+Department of State 通过 **Rewards for Justice（RFJ）** 计划，为能够促成逮捕或定罪重要国际逃犯的信息提供高额奖金。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-| Subject Query | Endpoint | Expected Result |
+### 使用场景
+
+- **身份核验与旅行筛查：** 标记涉嫌篡改护照、伪造签证或使用被盗证件的个人。
+- **高风险背景调查：** 识别在 Rewards for Justice 计划下有有效联邦悬赏的对象。
+- **移民与准入尽职调查：** 将外国公民和承包商候选人与国际外交安全登记进行比对。
+
+---
+
+## 沙盒测试
+
+| 查询对象 | 端点 | 预期结果 |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| 奇数证件号 `10000001` | `/v2/dss-most-wanted` | 找到记录（`foundInDSS: true`）。 |
+| 偶数证件号 `10000002` | `/v2/dss-most-wanted` | 无匹配记录（`foundInDSS: false`）。 |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/dss-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- 查询参数：`fullName`、`documentNumber`、`documentType`

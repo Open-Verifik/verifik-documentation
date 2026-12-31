@@ -1,13 +1,13 @@
-# List All Email Validations
+# 모든 이메일 검증 목록 조회
 
-> Retrieve a list of all email validations with optional filtering and pagination
+> 모든 이메일 검증 목록을 조회합니다. 필터링과 페이지 나누기를 선택적으로 사용할 수 있습니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/list-all-email-validations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/email-validations`
 
-This service retrieves a list of all email validations with optional filtering and pagination. You can filter by project, status, type, and other parameters to find specific email validations.
+이 서비스는 모든 이메일 검증 목록을 조회하며 필터링과 페이지 나누기를 선택적으로 지원합니다. 프로젝트, 상태, 유형 등의 매개변수로 필터링하여 특정 이메일 검증을 찾을 수 있습니다.
 
 ### Headers
 
@@ -20,12 +20,12 @@ This service retrieves a list of all email validations with optional filtering a
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `Number` | No | — | Page number for pagination (default: 1). |
-| `limit` | `Number` | No | — | Number of records per page (default: 10, max: 100). |
-| `project` | `String` | No | — | Filter by project ID. |
-| `status` | `String` | No | — | Filter by status: new, sent, validated, expired, failed. |
-| `type` | `String` | No | — | Filter by type: validation, login, onboarding, oneTimeLink. |
-| `email` | `String` | No | — | Filter by email address. |
+| `page` | `Number` | No | — | 페이지 나누기용 페이지 번호입니다(기본값: 1). |
+| `limit` | `Number` | No | — | 페이지당 레코드 수입니다(기본값: 10, 최대: 100). |
+| `project` | `String` | No | — | 프로젝트 ID로 필터링합니다. |
+| `status` | `String` | No | — | 상태로 필터링합니다: new, sent, validated, expired, failed. |
+| `type` | `String` | No | — | 유형으로 필터링합니다: validation, login, onboarding, oneTimeLink. |
+| `email` | `String` | No | — | 이메일 주소로 필터링합니다. |
 
 ### Example Query
 
@@ -99,32 +99,32 @@ This service retrieves a list of all email validations with optional filtering a
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**유형:** String
+**필수:** 필수
+**값:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**유형:** String
+**필수:** 필수
+**값:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 특징
 
-- **Complete Listing**: Retrieves all email validations from your account
-- **Pagination**: Support for pagination with page and limit control
-- **Advanced Filtering**: Filter by project, status, type and email address
-- **Data Population**: Includes related information such as client and project data
-- **Multiple States**: Filter by status (new, sent, validated, expired, failed)
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Detailed Information**: Includes attempts, limits and validation timestamps
+- **전체 목록**: 계정의 모든 이메일 검증을 조회합니다
+- **페이지 나누기**: 페이지와 개수 제한을 제어할 수 있습니다
+- **고급 필터링**: 프로젝트, 상태, 유형, 이메일 주소로 필터링합니다
+- **데이터 populate**: 클라이언트 및 프로젝트 데이터 같은 관련 정보를 포함합니다
+- **다양한 상태**: 상태(new, sent, validated, expired, failed)로 필터링합니다
+- **다양한 언어**: JavaScript, Python, PHP, Swift 지원
+- **상세 정보**: 시도 횟수, 제한, 검증 타임스탬프를 포함합니다
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/email-validations
 ```
 
-- Query params: `page`, `limit`, `project`, `status`, `type`, `email`
+- 쿼리 매개변수: `page`, `limit`, `project`, `status`, `type`, `email`

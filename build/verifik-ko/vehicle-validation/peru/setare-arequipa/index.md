@@ -100,4 +100,4 @@
 GET https://api.verifik.co/v2/pe/vehiculo/setare-arequipa
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`

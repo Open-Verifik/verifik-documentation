@@ -1,13 +1,13 @@
-# Delete a Webhook
+# 웹훅 삭제
 
-> Permanently remove a specific webhook
+> 특정 웹훅을 영구 삭제합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/delete-a-webhook/
 
 ### Endpoint
 
 **DELETE** `https://api.verifik.co/v2/webhooks/{id}`
 
-To delete a specific webhook, make a DELETE request to the endpoint where {id} should be replaced with the unique identifier of the webhook you want to delete.
+특정 웹훅을 삭제하려면 {id}를 삭제할 웹훅의 고유 식별자로 바꿔 엔드포인트에 DELETE 요청을 보내세요.
 
 ### Headers
 
@@ -20,7 +20,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 고유 ID 경로 매개변수. |
 
 ### Example Path Parameters
 
@@ -41,7 +41,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
     "client": "613375a1eab2fe08527f81e2",
     "projectFlow": [],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "KYC Onboarding Events",
     "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
@@ -55,7 +55,7 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 }
 ```
 
-#### Error
+#### 오류
 
 ```json
 {
@@ -66,10 +66,10 @@ To delete a specific webhook, make a DELETE request to the endpoint where {id} s
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 DELETE https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- 경로 매개변수: `id`

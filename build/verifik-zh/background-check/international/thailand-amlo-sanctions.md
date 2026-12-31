@@ -108,7 +108,7 @@
 - **反洗钱/反恐怖融资复核：** 记录针对该司法辖区已公布措施的筛查。
 - **审计留痕：** 将经认证的响应保存在案件档案中。
 
-### Notes
+### 备注
 
 - 请发送 `fullName` 或 `documentNumber`。至少提供一项。若两者都缺失，API 返回 HTTP 409，代码为 `MissingParameter`，消息为 `Either fullName or documentNumber must be provided`。
 - `foundInThailandAmloSanctions` 在查询命中本名单记录时为 `true`，未命中时为 `false`。未命中时 `details` 为空对象。
@@ -125,4 +125,4 @@
 GET https://api.verifik.co/v2/thailand-amlo-sanctions
 ```
 
-- Query params: `fullName`, `documentNumber`
+- 查询参数：`fullName`、`documentNumber`

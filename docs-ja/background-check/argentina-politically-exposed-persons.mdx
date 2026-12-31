@@ -1,8 +1,8 @@
 ---
 id: argentina-politically-exposed-persons
-title: Argentina — Politically Exposed Persons (PEP / UIF Res. 35/2023)
-description: Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback.
-slug: /background-check/argentina-politically-exposed-persons
+title: "アルゼンチン — 重要な公的地位を有する者（PEP / UIF Res. 35/2023）"
+sidebar_label: "🇦🇷 アルゼンチン — 重要な公的地位を有する者 (PEP / UIF)"
+description: "UIF 決議 35/2023、Decreto 823/2021、国家行政機関に基づく公式の PEP 登録簿で、アルゼンチン国民（DNI、CUIT、CUIL）と氏名を照合します。退任後 2 年間の遡及期間が適用されます。"
 hide_table_of_contents: true
 keywords:
   - v2/ar/politically-exposed-persons
@@ -13,18 +13,19 @@ keywords:
   - uif resolucion 35 2023
   - personas expuestas politicamente argentina
   - aml argentina
+slug: /background-check/argentina-politically-exposed-persons
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Argentina — Politically Exposed Persons (PEP / UIF Res. 35/2023)
+# アルゼンチン — 重要な公的地位を有する者（PEP / UIF Res. 35/2023）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/ar/politically-exposed-persons"
-	title="Argentina — Politically Exposed Persons (PEP / UIF Res. 35/2023)"
-	summary="Screen Argentine citizens (DNI, CUIT, CUIL) and full names against official PEP registries under UIF Resolution 35/2023, Decreto 823/2021, and the National Public Administration with 2-year post-mandate lookback."
+	title="アルゼンチン — 重要な公的地位を有する者（PEP / UIF Res. 35/2023）"
+	summary="UIF 決議 35/2023、Decreto 823/2021、国家行政機関に基づく公式の PEP 登録簿で、アルゼンチン国民（DNI、CUIT、CUIL）と氏名を照合します。退任後 2 年間の遡及期間が適用されます。"
 	headers={[
 		{
 			"name": "Accept",
@@ -44,32 +45,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": "conditional",
-			"description": "Argentine DNI, CUIT, or CUIL (e.g. 12063372 or 22195694). Required if fullName is omitted.",
+			"description": "アルゼンチンの DNI、CUIT、CUIL（例: 12063372 または 22195694）。fullName を省略する場合は必須です。",
 			"example": "12063372"
 		},
 		{
 			"name": "dni",
 			"type": "string",
 			"required": "conditional",
-			"description": "Alias for documentNumber."
+			"description": "documentNumber のエイリアス。"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: DNI (default), CUIT, or CUIL."
+			"description": "書類の種類: DNI（デフォルト）、CUIT、CUIL。"
 		},
 		{
 			"name": "fullName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Full legal name of the individual to screen. Required if document number is omitted."
+			"description": "照合する個人の正式な氏名。書類番号を省略する場合は必須です。"
 		},
 		{
 			"name": "includeFormer",
 			"type": "boolean",
 			"required": false,
-			"description": "Include former PEPs (*ex-PEP*) within the 2-year statutory lookback window. Defaults to true.",
+			"description": "法定の 2 年間の遡及期間内にある元 PEP（*ex-PEP*）を含めます。デフォルトは true です。",
 			"default": "s",
 			"example": "true"
 		}
@@ -157,31 +158,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-Screen Argentine citizens by **DNI, CUIT, or CUIL (`documentNumber`)** or **Full Legal Name (`fullName`)** against consolidated official registries of Politically Exposed Persons (PEP) for anti-money laundering and terrorism financing prevention (AML/CFT) under:
+マネーロンダリング・テロ資金供与対策（AML/CFT）のため、**DNI、CUIT、CUIL（`documentNumber`）** または**正式な氏名（`fullName`）** で、アルゼンチン国民を重要な公的地位を有する者（PEP）の統合公式登録簿と照合します。根拠となる規定は次のとおりです。
 
 - **Resolución UIF N° 35/2023** (*Nómina de Personas Expuestas Políticamente de la Unidad de Información Financiera*)
 - **Decreto N° 823/2021** (Régimen de Integridad y Transparencia de la Administración Pública Nacional)
-- Mandatory **2-year post-mandate lookback window** (*período de carencia* following cessation of public duties).
+- 必須の**退任後 2 年間の遡及期間**（公職終了後の *período de carencia*）。
 
 ---
 
-## API Reference
+## API リファレンス
 
-### Notes
+### 注意事項
 
-- Regulatory screening for financial institutions, fintechs, exchange houses, insurance companies, and entities supervised by UIF Argentina.
-- When `includeFormer=true`, former public officials within the 2-year statutory lookback window are returned with `isFormerPep: true` and `isPep: true`.
-- In sandbox mode, test DNIs include `12063372` (President of Argentina), `22195694` (Minister of Economy), and `35123456` (Clean / Non-PEP).
+- 金融機関、フィンテック、両替商、保険会社、および UIF Argentina の監督下にある事業体向けの規制対応スクリーニング。
+- `includeFormer=true` の場合、法定の 2 年間の遡及期間内にある元公職者は `isFormerPep: true` および `isPep: true` として返されます。
+- サンドボックスモードのテスト用 DNI には、`12063372`（アルゼンチン大統領）、`22195694`（経済大臣）、`35123456`（該当なし／非 PEP）があります。
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/ar/politically-exposed-persons
 ```
 
-- Query params: `documentNumber`, `dni`, `documentType`, `fullName`, `includeFormer`
+- クエリパラメータ: `documentNumber`、`dni`、`documentType`、`fullName`、`includeFormer`
 
 </details>

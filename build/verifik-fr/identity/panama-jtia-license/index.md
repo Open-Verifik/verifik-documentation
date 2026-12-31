@@ -108,7 +108,7 @@ La consultation de **licence JTIA** lit l'idoneidad des ingénieurs, architectes
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Envoyez une cédula, une licence ou un nom.
 - Une cédula de forme invalide est un 409.
@@ -124,10 +124,10 @@ La consultation de **licence JTIA** lit l'idoneidad des ingénieurs, architectes
 | Scénario | Paramètres | Résultat |
 | :--- | :--- | :--- |
 | Enregistrement à la source | `documentNumber: "8-224-2444"` | 200 avec la cédula normalisée et la licence. |
-| Valeur obligatoire absente | Omit cédula, license, and name | 409 MissingParameter. |
+| Valeur obligatoire absente | Omettez la cédula, la licence et le nom | 409 MissingParameter. |
 | Valeur inconnue | `documentNumber: "1-1-1"` | 409 si la cédula ne se normalise pas, ou 404 si la JTIA n'a pas de ligne. |
 
-401 when the bearer token is missing or rejected.
+401 lorsque le jeton Bearer est absent ou refusé.
 
 Référence Markdown en texte brut
 
@@ -137,4 +137,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/pa/professional/jtia
 ```
 
-- Query params: `documentNumber`, `licenseNumber`, `fullName`
+- Paramètres de requête : `documentNumber`, `licenseNumber`, `fullName`

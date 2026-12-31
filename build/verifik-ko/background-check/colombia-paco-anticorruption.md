@@ -1,13 +1,13 @@
-# Colombia — PACO Anti-Corruption Observatory
+# 콜롬비아 — PACO 반부패 관측소
 
-> Check consolidated integrity records, SIRI disciplinary sanctions, fiscal liabilities, and SECOP public contract penalties via the official Colombian anti-corruption portal.
+> 콜롬비아 공식 반부패 포털을 통해 통합 청렴 기록, SIRI 징계, 재정 책임, SECOP 공공 계약 제재를 확인합니다.
 > Canonical docs: https://docs.verifik.co/verifik-ko/background-check/colombia-paco-anticorruption/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/co/paco`
 
-*Alias route:* GET https://api.verifik.co/v2/co/anticorruption
+*별칭 경로:* GET https://api.verifik.co/v2/co/anticorruption
 
 ### Headers
 
@@ -21,8 +21,8 @@
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentNumber` | `string` | Yes | — | Document or tax number (NIT or CC without spaces or hyphens). E.g. 900123456 or 75086330. |
-| `documentType` | `string` | No | — | Document type: CC (default), CE, NIT, TI, PAS. |
+| `documentNumber` | `string` | Yes | — | 문서 번호 또는 납세자 번호(NIT 또는 CC, 공백이나 하이픈 제외). 예: 900123456 또는 75086330. |
+| `documentType` | `string` | No | — | 문서 유형: CC(기본값), CE, NIT, TI, PAS. |
 
 ### Example Query
 
@@ -139,42 +139,42 @@
 }
 ```
 
-The **Portal Anticorrupción de Colombia (PACO)** is the national transparency observatory and integrity clearinghouse managed by the **Secretaría de Transparencia de la Presidencia de la República**.
+**Portal Anticorrupción de Colombia(PACO)**는 **Secretaría de Transparencia de la Presidencia de la República**가 운영하는 국가 투명성 관측 기관이자 청렴 정보 센터입니다.
 
-PACO unifies and cross-references data across Colombia's primary oversight bodies:
-1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)**: Disciplinary disqualifications and sanctions registered by the competent disciplinary authority.
-2. **Boletín de Responsables Fiscales**: Unresolved fiscal liability rulings issued by the Contraloría General de la República.
-3. **SECOP I, SECOP II & Tienda Virtual**: Administrative contract breach fines, forfeiture declarations, and procurement disqualifications (*inhabilidades para contratar con el Estado*).
-4. **Historical Public Contracting History**: Volume and total contract values executed across municipal, departmental, and national public entities.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Third-Party & Vendor Due Diligence:** Screen prospective suppliers and contractors against government-wide debarment lists before issuing contracts.
-- **M&A and Joint Ventures:** Perform statutory compliance audits on target entities and executive leadership in Colombia.
-- **Public Procurement Compliance:** Verify legal capacity (*habilidad contractual*) to avoid entering into legally void public contracts under Law 80 of 1993 and Law 1474 of 2011 (Anti-Corruption Statute).
+PACO는 콜롬비아 주요 감독 기관의 데이터를 통합하고 교차 대조합니다:
+1. **SIRI(Sistema de Información de Registro de Inhabilidades y Sanciones)**: 관할 징계 기관이 등록한 자격 박탈 및 징계 처분.
+2. **Boletín de Responsables Fiscales**: Contraloría General de la República가 내린 미해결 재정 책임 결정.
+3. **SECOP I, SECOP II 및 Tienda Virtual**: 행정 계약 위반 벌금, 계약 해지 선언, 조달 참여 자격 박탈(*inhabilidades para contratar con el Estado*).
+4. **과거 공공 계약 이력**: 시, 주, 국가 공공기관에서 이행된 계약의 건수와 총 계약 금액.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-Test deterministic behaviors in sandbox environments using these profiles:
+### 사용 사례
 
-| Document Number | Type | Expected Behavior |
+- **제3자 및 공급업체 실사:** 계약 체결 전에 잠재 공급업체와 계약업체를 정부 전체의 참여 제한 명단과 대조하세요.
+- **인수합병 및 합작 투자:** 콜롬비아 내 대상 기업과 경영진에 대한 법적 준수 감사를 수행하세요.
+- **공공 조달 규정 준수:** Ley 80 de 1993 및 Ley 1474 de 2011(반부패법)에 따라 법적으로 무효인 공공 계약을 체결하지 않도록 계약 체결 능력(*habilidad contractual*)을 확인하세요.
+
+---
+
+## 샌드박스 테스트
+
+샌드박스 환경에서 다음 프로필로 결정론적 동작을 테스트하세요:
+
+| 문서 번호 | 유형 | 예상 동작 |
 | :--- | :--- | :--- |
-| `900123456` | `NIT` | Corporate contractor profile with 1 fiscal liability and 1 SECOP penalty record (`hasSanctions: true`). |
-| `75086330` | `CC` | Individual contractor profile with active SIRI disciplinary sanction. |
-| `12345678` | `CC` | Clean integrity record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `900123456` | `NIT` | 재정 책임 1건과 SECOP 제재 기록 1건이 있는 법인 계약업체 프로필(`hasSanctions: true`). |
+| `75086330` | `CC` | 유효한 SIRI 징계가 있는 개인 계약자 프로필. |
+| `12345678` | `CC` | 제재 없는 청렴 기록(`hasSanctions: false`, `totalSanctions: 0`). |
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/co/paco
 ```
 
-- Query params: `documentNumber`, `documentType`
+- 쿼리 매개변수: `documentNumber`, `documentType`

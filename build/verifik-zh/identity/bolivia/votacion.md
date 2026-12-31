@@ -91,7 +91,7 @@ Verifik 使用 **CI** 和**出生日期**查询 **Yo Participo (OEP)**。在允�
 - **可选字段** — 数据源包含时：`isJury`、`jurySortDate`、`politicalMembership`、`latitude`、`longitude`
 - Verifik **签名** 响应
 
-### Notes
+### 备注
 
 - **`documentType`** 必须为 **`CI`**；**`dateOfBirth`** 为必填且须与 OEP 记录一致。
 - 可选的陪审员、党籍和坐标字段仅在数据源 HTML/JSON 包含时出现。
@@ -105,4 +105,4 @@ Verifik 使用 **CI** 和**出生日期**查询 **Yo Participo (OEP)**。在允�
 GET https://api.verifik.co/v2/bo/votacion
 ```
 
-- Query params: `documentType`, `documentNumber`, `dateOfBirth`
+- 查询参数：`documentType`、`documentNumber`、`dateOfBirth`

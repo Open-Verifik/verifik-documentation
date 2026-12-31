@@ -1,13 +1,13 @@
-# Bulk Erase Data
+# 데이터 일괄 삭제
 
-> Trigger asynchronous bulk erasure of stored KYC media and records across projects
+> 프로젝트 전반에 저장된 KYC 미디어와 레코드의 비동기 대량 삭제를 실행합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/data-retention/erase-data-bulk/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/data-retention/erase`
 
-Initiates an asynchronous bulk erasure operation. Permanently deletes stored DigitalOcean Spaces keys under the target prefix and unsets PII fields in MongoDB.
+비동기 대량 삭제 작업을 시작합니다. 대상 접두사 아래 저장된 DigitalOcean Spaces 키를 영구 삭제하고 MongoDB의 개인 식별 정보 필드를 제거합니다.
 
 ### Headers
 
@@ -20,10 +20,10 @@ Initiates an asynchronous bulk erasure operation. Permanently deletes stored Dig
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `scope` | `string` | Yes | — | Target scope: "project" or "client" Example: `<scope>`. |
-| `projectId` | `string` | Conditional | — | Required when scope is "project" |
-| `before` | `string (ISO 8601)` | No | — | Optional cutoff timestamp. Erases data created prior to this date. |
-| `types` | `array` | No | — | Optional filter for specific media types (e.g. ["documentImages", "faceImages"]) |
+| `scope` | `string` | Yes | — | 대상 범위: "project" 또는 "client" Example: `<scope>`. |
+| `projectId` | `string` | Conditional | — | scope가 "project"이면 필수 |
+| `before` | `string (ISO 8601)` | No | — | 기준 시각입니다(선택 사항). 이 날짜 이전에 생성된 데이터를 삭제합니다. |
+| `types` | `array` | No | — | 특정 미디어 유형에 대한 선택적 필터(예: ["documentImages", "faceImages"]) |
 
 ### Example Request Body
 
@@ -60,10 +60,10 @@ Initiates an asynchronous bulk erasure operation. Permanently deletes stored Dig
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/data-retention/erase
 ```
 
-- Body params: `scope`, `projectId`, `before`, `types`
+- 본문 매개변수: `scope`, `projectId`, `before`, `types`

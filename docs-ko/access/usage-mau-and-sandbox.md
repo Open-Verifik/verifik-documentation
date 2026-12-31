@@ -74,7 +74,7 @@ Authorization: Bearer <OPERATOR_JWT>
 
 `https://api.verifik.co`에서 SmartAccess 로그인과 Step-Up 증명은 항상 실제 코드와 링크를 발송하며 라이브 MAU에 집계됩니다. SmartAccess 샌드박스 토글(`POST /v3/auth/usage/sandbox-mode`)은 공개 API에서 사용할 수 없으며 `403 sandbox_mode_not_available_in_production`을 반환합니다. 따라서 위 사용량 응답의 `sandbox.*` 카운터는 `0`으로 유지됩니다.
 
-> **데모 프로젝트 및 `sandbox: true` Step-Up 증명:** 프로덕션에서 `project.demoMode: true`로 설정된 데모 프로젝트는 Step-Up 챌린지, 증명 JWT, `verify` 응답 및 `auth.step_up_completed` 웹훅 페이로드에 **`sandbox: true`**를 반환하며 **실시간 얼굴 대조 및 KYC 유효 기간 검사를 건너뜁니다**. 프로덕션 백엔드는 라이브 프로덕션 작업에서 데모/샌드박스 증명이 수락되지 않도록 반드시 **`sandbox !== true`**를 강제해야 합니다(`@verifik/access` 및 `@verifik/access-nextjs`의 fail-closed 기본값 `allowSandbox: false`).
+> **데모 프로젝트 및 `sandbox: true` Step-Up 증명:** 프로덕션에서 `project.demoMode: true`로 설정된 데모 프로젝트는 Step-Up 챌린지, 증명 JWT, `verify` 응답 및 `auth.step_up_completed` 웹훅 페이로드에 <strong>`sandbox: true`</strong>를 반환하며 **실시간 얼굴 대조 및 KYC 유효 기간 검사를 건너뜁니다**. 프로덕션 백엔드는 라이브 프로덕션 작업에서 데모/샌드박스 증명이 수락되지 않도록 반드시 <strong>`sandbox !== true`</strong>를 강제해야 합니다(`@verifik/access` 및 `@verifik/access-nextjs`의 fail-closed 기본값 `allowSandbox: false`).
 
 ### 검증(Verification) API
 

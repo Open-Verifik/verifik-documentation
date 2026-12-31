@@ -1,165 +1,165 @@
-# The Biometric Validation Object
+# L'objet Biometric Validation
 
 > Canonical docs: https://docs.verifik.co/verifik-fr/resources/the-biometric-validation-object/
-### Overview
+### Présentation
 
-The Biometric Validation object represents the process of verifying user identities through biometric data within your Verifik projects. This object contains all the information needed to track and manage biometric verification requests, including facial recognition and liveness detection.
+L'objet Biometric Validation représente le processus de vérification de l'identité des utilisateurs à partir de données biométriques dans vos projets Verifik. Il contient toutes les informations nécessaires pour suivre et gérer les demandes de vérification biométrique, y compris la reconnaissance faciale et la détection de vivacité.
 
-### Attributes
+### Attributs
 
 #### `client`
-Type: string (reference id)
+Type : string (identifiant de référence)
 Required: Read-Only
 
-The client account that owns this biometric validation. This is automatically set based on your authentication token.
+Compte client propriétaire de cette validation biométrique. Défini automatiquement à partir de votre jeton d'authentification.
 
 #### `project`
-Type: string (reference id)
-Required: No
+Type : string (identifiant de référence)
+Requis : non
 
-The project where this biometric validation is being performed. This is the `_id` generated when creating a project.
+Projet dans lequel cette validation biométrique est effectuée. Il s'agit du `_id` généré à la création du projet.
 
 #### `projectFlow`
-Type: string (reference id)
-Required: Yes
+Type : string (identifiant de référence)
+Requis : oui
 
-The project flow where this biometric validation is being performed. This is the `_id` generated when creating a project flow.
+Flux de projet dans lequel cette validation biométrique est effectuée. Il s'agit du `_id` généré à la création du flux de projet.
 
 #### `livenessSession`
-Type: string (reference id)
-Required: No
+Type : string (identifiant de référence)
+Requis : non
 
-The liveness detection session associated with this biometric validation. This tracks the user's liveness verification process.
+Session de détection de vivacité associée à cette validation biométrique. Elle permet de suivre le processus de vérification de vivacité de l'utilisateur.
 
 #### `appRegistration`
-Type: string (reference id)
-Required: No
+Type : string (identifiant de référence)
+Requis : non
 
-The app registration record linked to this biometric validation. This connects the validation to a specific user registration process.
+Inscription d'application liée à cette validation biométrique. Elle relie la validation à un processus d'inscription précis.
 
 #### `status`
-Type: String
-Required: Yes
+Type : String
+Requis : oui
 
-The current status of the biometric validation process. Can be:
+Statut actuel du processus de validation biométrique. Valeurs possibles :
 
-* `"new"` - Validation request created but not yet processed (default)
-* `"pending"` - Validation is in progress
-* `"completed"` - Biometric validation completed successfully
-* `"failed"` - Biometric validation failed
-* `"expired"` - Validation session has expired
+* `"new"` - Demande de validation créée mais pas encore traitée (par défaut)
+* `"pending"` - La validation est en cours
+* `"completed"` - Validation biométrique terminée avec succès
+* `"failed"` - Échec de la validation biométrique
+* `"expired"` - La session de validation a expiré
 
 #### `identifier`
-Type: String
-Required: Yes
+Type : String
+Requis : oui
 
-A unique identifier for the user or session (e.g., email, phone, or custom ID).
+Un identifiant unique de l'utilisateur ou de la session (par exemple, e-mail, téléphone ou ID personnalisé).
 
 #### `type`
-Type: String
-Required: Yes
+Type : String
+Requis : oui
 
-The type of biometric validation being performed:
+Type de validation biométrique effectuée :
 
-* `"validation"` - General biometric identity validation
-* `"login"` - Biometric verification during user authentication
-* `"onboarding"` - Biometric verification during user registration
+* `"validation"` - Validation d'identité biométrique générale
+* `"login"` - Vérification biométrique lors de l'authentification de l'utilisateur
+* `"onboarding"` - Vérification biométrique lors de l'inscription de l'utilisateur
 
 #### `expiresAt`
-Type: Date
-Required: No
+Type : Date
+Requis : non
 
-The expiration date and time for the validation session.
+Date et heure d'expiration de la session de validation.
 
 #### `redirectUrl`
-Type: String
-Required: No
+Type : String
+Requis : non
 
-URL to redirect to after successful validation.
+URL de redirection après une validation réussie.
 
 #### `webhookUrl`
-Type: String
-Required: No
+Type : String
+Requis : non
 
-Webhook URL for validation status notifications.
+URL de webhook pour les notifications d'état de la validation.
 
 #### `requires2FA`
 Type: Boolean
-Required: No
+Requis : non
 
-Flag indicating if two-factor authentication is required.
+Indicateur précisant si l'authentification à deux facteurs est requise.
 
 #### `ipAddress`
-Type: String
-Required: No
+Type : String
+Requis : non
 
-IP address of the user performing the validation.
+Adresse IP de l'utilisateur qui effectue la validation.
 
 #### `sendViaEmail`
 Type: Boolean
-Required: No
+Requis : non
 
-Flag to send validation link via email.
+Indicateur d'envoi du lien de validation par e-mail.
 
 #### `email`
-Type: String
-Required: No
+Type : String
+Requis : non
 
-Email address to send validation link to (required if sendViaEmail is true).
+Adresse e-mail à laquelle envoyer le lien de validation (requise si sendViaEmail vaut true).
 
 #### `language`
-Type: String
-Required: No
+Type : String
+Requis : non
 
-Language for email templates (en/es). Defaults to "en".
+Langue des modèles d'e-mail (en/es). Par défaut : "en".
 
 #### `biometricData`
 Type: Object
-Required: No
+Requis : non
 
-Contains the biometric data and verification results:
+Contient les données biométriques et les résultats de la vérification :
 
-* `faceImage` - Base64 encoded face image
-* `template` - Biometric template data
-* `quality` - Image quality score
-* `livenessScore` - Liveness detection score
+* `faceImage` - Image du visage encodée en base64
+* `template` - Données du gabarit biométrique
+* `quality` - Score de qualité de l'image
+* `livenessScore` - Score de détection de vivacité
 
 #### `verificationResults`
 Type: Object
-Required: No
+Requis : non
 
-Contains the verification results:
+Contient les résultats de la vérification :
 
-* `livenessDetection` - Liveness detection result
-* `identityMatch` - Identity matching result
-* `qualityScore` - Overall quality score
-* `antiSpoofing` - Anti-spoofing detection result
+* `livenessDetection` - Résultat de la détection de vivacité
+* `identityMatch` - Résultat de la correspondance d'identité
+* `qualityScore` - Score de qualité global
+* `antiSpoofing` - Résultat de la détection d'usurpation
 
 #### `riskScore`
-Type: Number
-Required: No
+Type : Number
+Requis : non
 
-Risk assessment score for the validation.
+Score d'évaluation du risque de la validation.
 
 #### `createdAt`
-Type: Date
-Required: Yes
+Type : Date
+Requis : oui
 
-Timestamp when the biometric validation was created.
+Horodatage de création de la validation biométrique.
 
 #### `updatedAt`
-Type: Date
-Required: Yes
+Type : Date
+Requis : oui
 
-Timestamp when the biometric validation was last updated.
+Horodatage de la dernière mise à jour de la validation biométrique.
 
 #### `completedAt`
-Type: Date
-Required: No
+Type : Date
+Requis : non
 
-Timestamp when the biometric validation was completed successfully.
+Horodatage auquel la validation biométrique a été terminée avec succès.
 
-### Example Object
+### Exemple d'objet
 
 ```json
 {

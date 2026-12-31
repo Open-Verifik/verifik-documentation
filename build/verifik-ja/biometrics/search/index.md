@@ -1,13 +1,16 @@
-# Face Search (1:N)
+# 顔検索（1:N）
 
-> Search for a face in a collection (1:N identification)
+> コレクション内で顔を検索する（1:N 識別）
 > Canonical docs: https://docs.verifik.co/verifik-ja/biometrics/search/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/search`
 
-Searches one or more images against a face collection and returns potential matches ranked by similarity.
+1 枚以上のプローブ顔画像を登録済みコレクションに対して検索し（1:N）、min_score を上回る一致人物を類似度スコアの降順で返します。
+
+- 1:N の重複排除と識別
+- 順位付きの一致結果を最大 100 件
 
 ### Headers
 
@@ -20,11 +23,11 @@ Searches one or more images against a face collection and returns potential matc
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `images` | `string[]` | Yes | — | Array of base64 images (max suggested: 3) of the same person. |
-| `collectionid` | `string` | No | — | Restrict search to this collection. |
-| `maxresults` | `number` | No | `10` | Maximum results to return. Default 10, up to 100. |
-| `minscore` | `number` | Yes | — | Match threshold (0.2–1.0). No default — the request fails with 409 MissingParameter if omitted. |
-| `searchmode` | `string` | Yes | — | One of FAST or ACCURATE. |
+| `images` | `string[]` | Yes | — | 同一人物の base64 顔画像 1～3 枚の配列。 |
+| `min_score` | `number` | Yes | — | 一致のしきい値（`0.2`～`1.0`）。必須です。省略すると `409 MissingParameter` が返されます。 Example: `0.7`. |
+| `search_mode` | `string` | Yes | — | 検索エンジンのモード（`FAST` または `ACCURATE`）。 Values: `FAST`, `ACCURATE`. |
+| `collection_id` | `string` | No | — | 検索範囲を絞り込むためのコレクション UUID `code`（任意）。 Example: `<collection_uuid_code>`. |
+| `max_results` | `number` | No | `10` | 返す順位付き一致結果の最大数（上限 `100`）。 |
 
 ### Example Request Body
 
@@ -33,7 +36,7 @@ Searches one or more images against a face collection and returns potential matc
   "images": [
     "<base64>"
   ],
-  "collection_id": "<collection_id>",
+  "collection_id": "<collection_uuid_code>",
   "min_score": 0.7,
   "search_mode": "FAST",
   "max_results": 10
@@ -42,7 +45,9 @@ Searches one or more images against a face collection and returns potential matc
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+min_score を上回る、一致した登録済み人物の順位付き配列。
 
 ```json
 {
@@ -67,25 +72,7 @@ Searches one or more images against a face collection and returns potential matc
 }
 ```
 
-#### 401
-
-```json
-{
-  "message": "Authentication required",
-  "code": "UNAUTHORIZED"
-}
-```
-
-#### 403
-
-```json
-{
-  "message": "token_expired",
-  "code": "FORBIDDEN"
-}
-```
-
-#### 409
+#### 409 MissingParameter
 
 ```json
 {
@@ -94,32 +81,28 @@ Searches one or more images against a face collection and returns potential matc
 }
 ```
 
-#### 500
+#### 401 Unauthorized
 
 ```json
 {
-  "message": "internal_error",
-  "code": "ERROR"
+  "message": "Authentication required",
+  "code": "UNAUTHORIZED"
 }
 ```
 
-### Image requirements
+## 注意事項
 
-Results are ranked by descending similarity score, and only entries above `min_score` are returned. Recall depends on the quality of the probe image: a face that is small, cropped, heavily rotated or occluded will match poorly even against a good enrolment.
-
-See [Face Image Requirements](/biometrics/face-image-requirements) for the capture rules and threshold reference shared by the search, liveness and comparison endpoints.
-
-### Notes
-
-- Provide 1–3 images of the same person in `images` for better recall.
-- Use `ACCURATE` for higher precision at the cost of latency; use `FAST` for speed.
+- 再現率を高めるには、`images` に同一人物の画像を 1～3 枚指定してください。
+- `collections[].code`（36 文字の UUID）を `collection_id` として使用します。
+- [顔画像の要件](/verifik-ja/biometrics/face-image-requirements)をご覧ください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/face-recognition/search
 ```
 
-- Body params: `images`, `collectionid`, `maxresults`, `minscore`, `searchmode`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `images`、`min_score`（`0.2`～`1.0`）、`search_mode`（`FAST` | `ACCURATE`）。任意: `collection_id`、`max_results`。

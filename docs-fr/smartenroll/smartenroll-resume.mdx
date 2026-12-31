@@ -1,23 +1,24 @@
 ---
 id: smartenroll-resume
-title: Resume an Incomplete Enrollment
-description: Send someone back into SmartEnroll when they started verification and left before finishing
+title: "Reprendre une inscription incomplète"
+sidebar_label: "Reprendre une inscription incomplète"
+description: "Ramener dans SmartEnroll une personne qui a commencé la vérification et l'a quittée avant la fin"
 slug: /smartenroll/resume
 ---
 
 import { RotateCcw, AppWindow, AlertCircle } from 'lucide-react';
 
-# Resume an Incomplete Enrollment
+# Reprendre une inscription incomplète
 
-Someone started **SmartEnroll**, got part-way through (email done, ID not yet), and left. When they come back, they must **not** start over with the same email. That tries to create a second enrollment and fails as **already registered**.
+Une personne a commencé **SmartEnroll**, avancé en partie (e-mail fait, pièce d'identité non), puis est partie. À son retour, elle ne doit **pas** recommencer avec le même e-mail : cela tente de créer une seconde inscription et échoue avec **already registered**.
 
-Send them a **new link** for the enrollment they already began. They continue from the last step they completed.
+Envoyez-lui un **nouveau lien** pour l'inscription déjà commencée. Elle reprend à la dernière étape terminée.
 
-<img src="/img/smartenroll/resume-enrollment-flow.png" alt="SmartEnroll resume flow: starts verification, leaves mid-way, comes back later, you send a new link, they continue from the last step" />
+<img src="/img/smartenroll/resume-enrollment-flow.png" alt="Reprise dans SmartEnroll : la personne commence, quitte en cours de route, revient plus tard, vous envoyez un nouveau lien et elle reprend à la dernière étape" />
 
-You can send that new link in two ways: **Resend link in Verifik**, or **your app asks Verifik for a new link**.
+Vous pouvez envoyer ce nouveau lien de deux façons : **Resend link dans Verifik**, ou **votre application demande un nouveau lien à Verifik**.
 
-## Two ways to send the new link
+## Deux façons d'envoyer le nouveau lien
 
 <div className="row">
   <div className="col col--6">
@@ -44,35 +45,35 @@ You can send that new link in two ways: **Resend link in Verifik**, or **your ap
 
 ---
 
-## In Verifik
+## Dans Verifik
 
-Open the enrollment in Verifik and use **Resend link**. You can copy the URL or send it by email — same action as on the [admin KYC review](/smartenroll/smartenroll-admin-kyc-review#resend-enrollment-link) screen.
+Ouvrez l'inscription dans Verifik et utilisez **Resend link**. Vous pouvez copier l'URL ou l'envoyer par e-mail : c'est la même action que dans l'[examen KYC administrateur](/verifik-fr/smartenroll/smartenroll-admin-kyc-review#resend-enrollment-link).
 
-<img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="Resend enrollment link in Verifik" />
+<img src="/img/smartEnroll-admin-kyc-review/2-resend-enrollment-link.png" alt="Renvoyer le lien d'inscription dans Verifik" />
 
-That new link is what they should open. Do not send them the original invite after it has expired.
+C'est ce nouveau lien qu'il faut ouvrir. N'envoyez pas l'invitation d'origine une fois expirée.
 
 :::tip
-If they still have the first link and it still works, they can keep using it. After about two hours it expires — send a new one instead of asking them to submit the sign-up form again.
+Si le premier lien fonctionne encore, il reste utilisable. Il expire après environ deux heures : envoyez-en alors un nouveau au lieu de faire remplir à nouveau le formulaire.
 :::
 
 ---
 
-## In your application
+## Dans votre application
 
-1. When they **start** verification, store the enrollment id Verifik returns.
-2. When they click **Continue Verification**, ask Verifik for a **new** link for that same id.
-3. Send them to that new URL. They pick up from the last step — not a new registration.
+1. Au **début** de la vérification, conservez l'identifiant d'inscription renvoyé par Verifik.
+2. Au clic sur **Continue Verification**, demandez à Verifik un **nouveau** lien pour ce même identifiant.
+3. Redirigez la personne vers cette nouvelle URL. Elle reprend à la dernière étape, sans nouvelle inscription.
 
-Need the request body and response? See [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link).
+Besoin du corps de la requête et de la réponse ? Voir [Renvoyer un lien d'App Registration](/verifik-fr/resources/app-registrations/resend-an-app-registration-link).
 
 :::important
-Do not create a second enrollment with the same email or phone. Use the id you stored and request a new link.
+Ne créez pas une seconde inscription avec le même e-mail ou téléphone. Utilisez l'identifiant conservé et demandez un nouveau lien.
 :::
 
 ---
 
-## Why they see “already registered”
+## Pourquoi le message « déjà inscrit » s'affiche
 
 <div className="card" style={{marginBottom: '1.5rem'}}>
   <div className="card__header">
@@ -85,23 +86,23 @@ Do not create a second enrollment with the same email or phone. Use the id you s
 
 ---
 
-## Who you can send a new link to
+## À qui envoyer un nouveau lien
 
-You can resume enrollments that are still in progress (started, but not finished). You cannot resend a link after the enrollment has **completed** or **failed**.
+Vous pouvez reprendre les inscriptions encore en cours (commencées, non terminées). Aucun lien ne peut être renvoyé une fois l'inscription **terminée** ou **échouée**.
 
-### What not to use
+### Ce qu'il ne faut pas utiliser
 
-| Avoid | Why |
+| À éviter | Pourquoi |
 | --- | --- |
-| Starting a new enrollment with the same email or phone | That is a second registration, not a resume |
-| Looking up the enrollment or syncing its status | Those do not give you a new hosted link |
-| A `smartLink` on the record | Different product (`link.verifik.co`), not hosted SmartEnroll |
+| Commencer une nouvelle inscription avec le même e-mail ou téléphone | C'est une seconde inscription, pas une reprise |
+| Consulter l'inscription ou synchroniser son statut | Cela ne fournit pas de nouveau lien hébergé |
+| Un `smartLink` présent sur l'enregistrement | C'est un autre produit (`link.verifik.co`), pas SmartEnroll hébergé |
 
 ---
 
-## Related
+## Voir aussi
 
-- [Resend an App Registration Link](/resources/app-registrations/resend-an-app-registration-link) — API request and response
-- [Create an App Registration](/resources/app-registrations/create-an-app-registration) — first session
-- [SmartEnroll KYC Flow](/smartenroll/smartenroll-kyc-flow) — the steps they walk through
-- [SmartEnroll API Companion](/smartenroll/api-companion) — scores and webhooks after KYC
+- [Renvoyer un lien d'App Registration](/verifik-fr/resources/app-registrations/resend-an-app-registration-link) : requête et réponse de l'API
+- [Créer une App Registration](/verifik-fr/resources/app-registrations/create-an-app-registration) : première session
+- [Flux KYC SmartEnroll](/verifik-fr/smartenroll/smartenroll-kyc-flow) : les étapes suivies par l'utilisateur
+- [Compagnon de l'API SmartEnroll](/verifik-fr/smartenroll/smartenroll-api-companion) : scores et webhooks après le KYC

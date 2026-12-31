@@ -201,7 +201,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - `expirationDate` doit respecter le format `JJ/MM/AAAA` et est obligatoire pour `DNIES` ainsi que pour les `NIE` ne commençant pas par `X`, `Y` ou `Z` (p. ex. NIE en `M`).
 - Les `NIE` commençant par `X`, `Y` ou `Z` exigent `supportNumber` (`C` + 8 chiffres pour le certificat d'enregistrement UE, `E` + 8 chiffres pour le TIE). L'absence ou un format invalide renvoie une erreur `409` non facturée.
@@ -246,6 +246,6 @@ Nos API automatisent les processus KYC, KYB, AML et de validation biométrique, 
 GET https://api.verifik.co/v2/es/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`, `expirationDate`, `supportNumber`
+- Paramètres de requête : `documentType`, `documentNumber`, `expirationDate`, `supportNumber`
 
 </details>

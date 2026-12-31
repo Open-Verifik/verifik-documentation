@@ -1,8 +1,8 @@
 ---
 id: create-a-document-liveness
-title: Create a Document Liveness Validation
-description: Run real-time document presentation attack detection (screen replay, printed copy, portrait substitution, digital manipulation) and optional AI forensic analysis via POST /v2/document-liveness.
-slug: /resources/create-a-document-liveness
+title: "書類ライブネス検証を作成する"
+sidebar_label: "書類ライブネス検証の作成"
+description: "POST /v2/document-liveness で、書類の提示型攻撃（画面の再撮影、印刷コピー、顔写真の差し替え、デジタル改ざん）のリアルタイム検知と、任意の AI フォレンジック分析を実行します。"
 hide_table_of_contents: true
 keywords:
   - POST /v2/document-liveness
@@ -10,304 +10,326 @@ keywords:
   - /v2/document-liveness
   - api.verifik.co/v2/document-liveness
   - document-liveness
+slug: /resources/create-a-document-liveness
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Create a Document Liveness Validation
+# 書類ライブネス検証を作成する
 
 <ApiEndpointWorkbench
 	method="POST"
 	baseUrl="https://api.verifik.co"
 	path="/v2/document-liveness"
-	title="Create a Document Liveness Validation"
-	summary="Evaluates a single identity document image across any combination of Screen Replay, Printed Copy, Portrait Substitution, and Digital Manipulation pipelines, with independent SOFT / REGULAR / HARD thresholds and an optional structured AI forensicAnalysis report."
+	title="書類ライブネス検証を作成する"
+	summary="1 枚の身分証画像を、画面の再撮影、印刷コピー、顔写真の差し替え、デジタル改ざんの各パイプラインの任意の組み合わせで評価します。SOFT / REGULAR / HARD のしきい値を個別に設定でき、構造化された AI の forensicAnalysis レポートも任意で利用できます。"
+	badges={[
+		{ label: "ソースに接続できない場合はクレジットを返却", tone: "success" },
+		{ label: "フォレンジックレポート: 追加料金なし", tone: "info" },
+		{ label: "4 つのパイプラインすべてで書類 1 件あたり $0.24（定価）→ エンタープライズは $0.04", tone: "neutral" },
+	]}
+	timeoutMs={30000}
 	headers={[
 		{
-			"name": "Content-Type",
-			"value": "application/json",
-			"required": true,
-			"description": ""
+			name: "Content-Type",
+			value: "application/json",
+			required: true,
+			description: "リクエストボディのエンコーディング。",
 		},
 		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
+			name: "Authorization",
+			value: "Bearer <token>",
+			required: true,
+			description: "Verifik クライアントの JWT Bearer トークン。",
+		},
 	]}
 	bodyParams={[
 		{
-			"name": "image",
-			"type": "string",
-			"required": true,
-			"description": "Document photo as raw Base64, data:image/...;base64,... data URI, or allowlisted Verifik HTTPS URL (cdn.verifik.co, storage.verifik.co, Verifik Spaces). Max 8 MB (JPEG, PNG, WebP, HEIC).",
-			"example": "<base64-or-allowlisted-https-url>"
+			name: "image",
+			type: "string",
+			required: true,
+			example: "<base64-or-allowlisted-https-url>",
+			description:
+				"Document photo as raw Base64, `data:image/...;base64,...` data URI, or allowlisted Verifik HTTPS URL (`cdn.verifik.co`, `storage.verifik.co`, Verifik Spaces). Max **8 MB** (`JPEG`, `PNG`, `WebP`, `HEIC`).",
 		},
 		{
-			"name": "validateScreenReplay",
-			"type": "boolean",
-			"required": "conditional",
-			"description": "Detect photographs of screens, monitors, tablets, or smartphones.",
-			"default": false,
-			"example": "true"
+			name: "validateScreenReplay",
+			type: "boolean",
+			required: "conditional",
+			default: false,
+			description: "画面、モニター、タブレット、スマートフォンを撮影した写真を検知します。",
 		},
 		{
-			"name": "validatePrintedCopy",
-			"type": "boolean",
-			"required": "conditional",
-			"description": "Detect photocopies and printed reproductions.",
-			"default": false,
-			"example": "true"
+			name: "validatePrintedCopy",
+			type: "boolean",
+			required: "conditional",
+			default: false,
+			description: "コピーや印刷による複製を検知します。",
 		},
 		{
-			"name": "validatePortraitSubstitution",
-			"type": "boolean",
-			"required": "conditional",
-			"description": "Detect physically pasted or digitally swapped portraits.",
-			"default": false,
-			"example": "true"
+			name: "validatePortraitSubstitution",
+			type: "boolean",
+			required: "conditional",
+			default: false,
+			description: "物理的に貼り付けられた、またはデジタルで差し替えられた顔写真を検知します。",
 		},
 		{
-			"name": "validateDigitalManipulation",
-			"type": "boolean",
-			"required": "conditional",
-			"description": "Detect edited text fields, cloned backgrounds, and synthetic templates.",
-			"default": false,
-			"example": "true"
+			name: "validateDigitalManipulation",
+			type: "boolean",
+			required: "conditional",
+			default: false,
+			description: "編集されたテキスト欄、複製された背景、合成テンプレートを検知します。",
 		},
 		{
-			"name": "screenReplayCalibration",
-			"type": "\"SOFT\" | \"REGULAR\" | \"HARD\"",
-			"required": false,
-			"description": "Threshold for Screen Replay (SOFT >= 0.35, REGULAR >= 0.50, HARD >= 0.70). Legacy alias sreenReplayCalibration is also accepted.",
-			"default": "REGULAR",
-			"example": "REGULAR"
+			name: "screenReplayCalibration",
+			type: "string",
+			required: false,
+			default: "REGULAR",
+			enum: ["SOFT", "REGULAR", "HARD"],
+			description:
+				"Threshold for Screen Replay (`SOFT >= 0.35`, `REGULAR >= 0.50`, `HARD >= 0.70`). Legacy alias `sreenReplayCalibration` is also accepted.",
 		},
 		{
-			"name": "printedCopyCalibration",
-			"type": "\"SOFT\" | \"REGULAR\" | \"HARD\"",
-			"required": false,
-			"description": "Threshold for Printed Copy (0.35 / 0.50 / 0.70).",
-			"default": "REGULAR",
-			"example": "REGULAR"
+			name: "printedCopyCalibration",
+			type: "string",
+			required: false,
+			default: "REGULAR",
+			enum: ["SOFT", "REGULAR", "HARD"],
+			description: "印刷コピーのしきい値（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
-			"name": "portraitSubstitutionCalibration",
-			"type": "\"SOFT\" | \"REGULAR\" | \"HARD\"",
-			"required": false,
-			"description": "Threshold for Portrait Substitution (0.35 / 0.50 / 0.70).",
-			"default": "REGULAR",
-			"example": "HARD"
+			name: "portraitSubstitutionCalibration",
+			type: "string",
+			required: false,
+			default: "REGULAR",
+			enum: ["SOFT", "REGULAR", "HARD"],
+			description: "顔写真の差し替えのしきい値（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
-			"name": "digitalManipulationCalibration",
-			"type": "\"SOFT\" | \"REGULAR\" | \"HARD\"",
-			"required": false,
-			"description": "Threshold for Digital Manipulation (0.35 / 0.50 / 0.70).",
-			"default": "REGULAR",
-			"example": "HARD"
+			name: "digitalManipulationCalibration",
+			type: "string",
+			required: false,
+			default: "REGULAR",
+			enum: ["SOFT", "REGULAR", "HARD"],
+			description: "デジタル改ざんのしきい値（`0.35` / `0.50` / `0.70`）。",
 		},
 		{
-			"name": "ignoreDocumentCroppedValidation",
-			"type": "boolean",
-			"required": false,
-			"description": "Suppress advisory DOCUMENT_CROPPED warnings.",
-			"default": false
+			name: "ignoreDocumentCroppedValidation",
+			type: "boolean",
+			required: false,
+			default: false,
+			description: "参考用の `DOCUMENT_CROPPED` 警告を抑制します。",
 		},
 		{
-			"name": "ignoreColourLessValidation",
-			"type": "boolean",
-			"required": false,
-			"description": "Suppress advisory COLORLESS_DOCUMENT warnings.",
-			"default": false
+			name: "ignoreColourLessValidation",
+			type: "boolean",
+			required: false,
+			default: false,
+			description: "参考用の `COLORLESS_DOCUMENT` 警告を抑制します。",
 		},
 		{
-			"name": "includeForensicReport",
-			"type": "boolean",
-			"required": false,
-			"description": "Include a structured forensicAnalysis report (summary, suspiciousRegions, visualIndicators, recommendation) at no extra fee. Increases typical latency from ~1s to ~6s.",
-			"default": false,
-			"example": "true"
+			name: "includeForensicReport",
+			type: "boolean",
+			required: false,
+			default: false,
+			description:
+				"Include a structured `forensicAnalysis` report (`summary`, `suspiciousRegions`, `visualIndicators`, `recommendation`) at no extra fee. Increases typical latency from `~1s` to `~6s`.",
 		},
 		{
-			"name": "saveImage",
-			"type": "boolean",
-			"required": false,
-			"description": "Persist the submitted image in private storage (uploaded only on success, governed by Data Retention policy).",
-			"default": false,
-			"example": "false"
+			name: "saveImage",
+			type: "boolean",
+			required: false,
+			default: false,
+			description:
+				"Persist the submitted image in private storage (uploaded only on success, governed by Data Retention policy).",
 		},
 		{
-			"name": "documentValidationId",
-			"type": "string",
-			"required": false,
-			"description": "Optional 24-hex DocumentValidation ID (owned by your tenant) to link this liveness check to."
-		}
+			name: "documentValidationId",
+			type: "string",
+			required: false,
+			description: "このライブネスチェックを紐付ける、24 文字の 16 進数の `DocumentValidation` ID（任意。お使いのテナントが所有するもの）。",
+		},
 	]}
+	paramFootnote="4 つの `validate*` パラメータのうち少なくとも 1 つは `true` にする必要があります。そうでない場合、API は `409 Conflict` を返します。"
 	sampleBody={{
-		"image": "<base64-or-allowlisted-https-url>",
-		"validateScreenReplay": true,
-		"validatePrintedCopy": true,
-		"validatePortraitSubstitution": true,
-		"validateDigitalManipulation": true,
-		"screenReplayCalibration": "REGULAR",
-		"printedCopyCalibration": "REGULAR",
-		"portraitSubstitutionCalibration": "HARD",
-		"digitalManipulationCalibration": "HARD",
-		"includeForensicReport": true,
-		"saveImage": false
+		image: "<base64-or-allowlisted-https-url>",
+		validateScreenReplay: true,
+		validatePrintedCopy: true,
+		validatePortraitSubstitution: true,
+		validateDigitalManipulation: true,
+		screenReplayCalibration: "REGULAR",
+		printedCopyCalibration: "REGULAR",
+		portraitSubstitutionCalibration: "HARD",
+		digitalManipulationCalibration: "HARD",
+		includeForensicReport: true,
+		saveImage: false,
 	}}
 	responses={[
 		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200 OK (Live)",
-			"body": {
-				"id": "DL9X2",
-				"data": {
-					"_id": "69001b0d3440483cbaae2d68",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": false,
-					"imageUrl": null,
-					"validateScreenReplay": true,
-					"validatePrintedCopy": true,
-					"validatePortraitSubstitution": true,
-					"validateDigitalManipulation": true,
-					"sreenReplayCalibration": "REGULAR",
-					"printedCopyCalibration": "REGULAR",
-					"portraitSubstitutionCalibration": "HARD",
-					"digitalManipulationCalibration": "HARD",
-					"screenReplayProbability": 0.9412,
-					"printedCopyProbability": 0.7764,
-					"portraitSubstitutionProbability": 0.9688,
-					"digitalManipulationProbability": 0.9521,
-					"isLive": true,
-					"aggregatedScore": 0.7764,
-					"aggregateWarnings": [],
-					"chargesCount": 4,
-					"decisionConfidence": {
-						"screenReplay": 0.9412,
-						"printedCopy": 0.8841,
-						"portraitSubstitution": 0.9688,
-						"digitalManipulation": 0.9521,
-						"overall": 0.8841
+			status: 200,
+			id: "200-live",
+			label: "200 OK (Live)",
+			description: "4 つのパイプラインすべてを通過した本物の身分証（AI フォレンジック分析付き）。",
+			body: {
+				id: "DL9X2",
+				data: {
+					_id: "69001b0d3440483cbaae2d68",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: false,
+					imageUrl: null,
+					validateScreenReplay: true,
+					validatePrintedCopy: true,
+					validatePortraitSubstitution: true,
+					validateDigitalManipulation: true,
+					sreenReplayCalibration: "REGULAR",
+					printedCopyCalibration: "REGULAR",
+					portraitSubstitutionCalibration: "HARD",
+					digitalManipulationCalibration: "HARD",
+					screenReplayProbability: 0.9412,
+					printedCopyProbability: 0.7764,
+					portraitSubstitutionProbability: 0.9688,
+					digitalManipulationProbability: 0.9521,
+					isLive: true,
+					aggregatedScore: 0.7764,
+					aggregateWarnings: [],
+					chargesCount: 4,
+					decisionConfidence: {
+						screenReplay: 0.9412,
+						printedCopy: 0.8841,
+						portraitSubstitution: 0.9688,
+						digitalManipulation: 0.9521,
+						overall: 0.8841,
 					},
-					"forensicAnalysis": {
-						"summary": "Document exhibits natural physical card texture, consistent field typography, and an intact portrait region with no signs of screen replay or digital tampering.",
-						"suspiciousRegions": [],
-						"visualIndicators": [
+					forensicAnalysis: {
+						summary:
+							"Document exhibits natural physical card texture, consistent field typography, and an intact portrait region with no signs of screen replay or digital tampering.",
+						suspiciousRegions: [],
+						visualIndicators: [
 							"Natural surface specular response",
-							"Uniform typography and baseline alignment"
+							"Uniform typography and baseline alignment",
 						],
-						"recommendation": "APPROVE"
-					}
+						recommendation: "APPROVE",
+					},
 				},
-				"signature": {
-					"dateTime": "December 8, 2026 5:30 PM",
-					"message": "Certified by Verifik.co"
-				}
-			}
+				signature: {
+					dateTime: "December 8, 2026 5:30 PM",
+					message: "Certified by Verifik.co",
+				},
+			},
 		},
 		{
-			"status": 200,
-			"id": "200-1",
-			"label": "200 OK (Spoof Detected)",
-			"body": {
-				"id": "DL9X3",
-				"data": {
-					"_id": "69001b0d3440483cbaae2d69",
-					"client": "68f18d25aafc7dbd2a0bd416",
-					"imageSaved": false,
-					"imageUrl": null,
-					"validateScreenReplay": true,
-					"validatePrintedCopy": true,
-					"validatePortraitSubstitution": true,
-					"validateDigitalManipulation": true,
-					"screenReplayProbability": 0.085,
-					"printedCopyProbability": 0.842,
-					"portraitSubstitutionProbability": 0.911,
-					"digitalManipulationProbability": 0.887,
-					"isLive": false,
-					"aggregatedScore": 0.085,
-					"aggregateWarnings": [],
-					"chargesCount": 4,
-					"decisionConfidence": {
-						"screenReplay": 0.962,
-						"printedCopy": 0.891,
-						"portraitSubstitution": 0.914,
-						"digitalManipulation": 0.889,
-						"overall": 0.889
+			status: 200,
+			id: "200-spoof",
+			label: "200 OK (Spoof)",
+			description: "画面の再撮影による提示型攻撃を検知し、疑わしい領域を強調表示。",
+			body: {
+				id: "DL9X3",
+				data: {
+					_id: "69001b0d3440483cbaae2d69",
+					client: "68f18d25aafc7dbd2a0bd416",
+					imageSaved: false,
+					imageUrl: null,
+					validateScreenReplay: true,
+					validatePrintedCopy: true,
+					validatePortraitSubstitution: true,
+					validateDigitalManipulation: true,
+					screenReplayProbability: 0.085,
+					printedCopyProbability: 0.842,
+					portraitSubstitutionProbability: 0.911,
+					digitalManipulationProbability: 0.887,
+					isLive: false,
+					aggregatedScore: 0.085,
+					aggregateWarnings: [],
+					chargesCount: 4,
+					decisionConfidence: {
+						screenReplay: 0.962,
+						printedCopy: 0.891,
+						portraitSubstitution: 0.914,
+						digitalManipulation: 0.889,
+						overall: 0.889,
 					},
-					"forensicAnalysis": {
-						"summary": "Visible RGB moire interference and dark display bezel along the upper border indicate a photograph of an electronic screen rather than a physical ID card.",
-						"suspiciousRegions": [
+					forensicAnalysis: {
+						summary:
+							"Visible RGB moire interference and dark display bezel along the upper border indicate a photograph of an electronic screen rather than a physical ID card.",
+						suspiciousRegions: [
 							{
-								"region": "Upper border",
-								"finding": "Visible LCD bezel and backlit glow",
-								"severity": "HIGH"
+								region: "Upper border",
+								finding: "Visible LCD bezel and backlit glow",
+								severity: "HIGH",
 							},
 							{
-								"region": "Card background",
-								"finding": "Repeating diagonal subpixel moire grid",
-								"severity": "HIGH"
-							}
+								region: "Card background",
+								finding: "Repeating diagonal subpixel moire grid",
+								severity: "HIGH",
+							},
 						],
-						"visualIndicators": [
-							"LCD subpixel moire grid",
-							"Monitor bezel visible at top edge"
-						],
-						"recommendation": "REJECT"
-					}
+						visualIndicators: ["LCD subpixel moire grid", "Monitor bezel visible at top edge"],
+						recommendation: "REJECT",
+					},
 				},
-				"signature": {
-					"dateTime": "December 8, 2026 5:31 PM",
-					"message": "Certified by Verifik.co"
-				}
-			}
+				signature: {
+					dateTime: "December 8, 2026 5:31 PM",
+					message: "Certified by Verifik.co",
+				},
+			},
 		},
 		{
-			"status": 400,
-			"id": "400-2",
-			"label": "400 / 409 / 413 / 422",
-			"body": {
-				"code": "PayloadTooLarge",
-				"message": "IMAGE_TOO_LARGE"
-			}
+			status: 413,
+			id: "413-too-large",
+			label: "413 / 409 / 400",
+			description: "検証エラーまたはペイロードサイズのエラー（課金されません）。",
+			body: {
+				code: "PayloadTooLarge",
+				message: "IMAGE_TOO_LARGE",
+			},
 		},
 		{
-			"status": 503,
-			"id": "503-3",
-			"label": "503 Unavailable",
-			"body": {
-				"code": "ServiceUnavailable",
-				"message": "document_liveness_unavailable"
-			}
-		}
+			status: 503,
+			id: "503-unavailable",
+			label: "503 Unavailable",
+			description: "上流サービスの一時的な利用不可、または 25 秒の制限時間超過（課金されません）。",
+			body: {
+				code: "ServiceUnavailable",
+				message: "document_liveness_unavailable",
+			},
+		},
+	]}
+	aiNotes={[
+		"4 つのパイプラインすべてを含む、書類 1 件ごとの料金です（定価 $0.24、SmartEnterprise では $0.04 まで低下）。有効にしたパイプラインごとにその 4 分の 1 がかかり、includeForensicReport: true に追加料金はかかりません。",
+		"validateScreenReplay、validatePrintedCopy、validatePortraitSubstitution、validateDigitalManipulation のうち少なくとも 1 つは true にする必要があります。",
+		"Verifik が主要ソースに照会できない場合（検証エラー、503、または 25 秒のタイムアウト）は、クレジットが返却され、その呼び出しの費用は $0 になります。ソースにチェックを依頼した後は、クレジットが課金されます。",
 	]}
 />
 
-### Error Reference
+## 料金と信頼性
 
-| HTTP Status | `code` | Typical `message` | Meaning & Action | Billed? |
+- **課金**: 4 つのパイプラインすべてを含む、書類 1 件ごとの料金です（定価 `$0.24`、SmartEnterprise では `$0.04` まで低下）。有効にしたパイプラインごとにその 4 分の 1 がかかります。`includeForensicReport: true` に追加料金はかかりません。[料金と信頼性](/verifik-ja/resources/document-liveness/capture-pricing-and-reliability)をご覧ください。
+- **チェックを実行できない場合はクレジットを返却**: Verifik が主要ソースに照会できない場合（検証エラー `4xx`、`503`、または 25 秒のタイムアウト）は、クレジットが返却され、その呼び出しの費用は `$0` になります。ソースにチェックを依頼した後は、クレジットが課金されます。
+
+## エラーリファレンス
+
+| HTTP ステータス | `code` | 一般的な `message` | 意味と対処 | 課金の有無 |
 | :--- | :--- | :--- | :--- | :--- |
-| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | Unsupported image bytes, non-allowlisted URL, or URL fetch exceeded 10s cap. | No |
-| `401` | `Unauthorized` | `Authentication required` | Missing or invalid Bearer token. | No |
-| `403` | `Forbidden` | `forbidden` | Token/staff lacks permission for Document Liveness. | No |
-| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | Enable at least one `validate*` flag, or top up account/team credits. | No |
-| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | Decoded image exceeds the `8 MB` limit. Resize/compress before sending. | No |
-| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | Submitted image could not be processed due to safety/content restrictions. | No |
-| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | Transient upstream error or 25s deadline exceeded. Safe to retry with backoff. | No |
+| `400` | `BadRequest` | `INVALID_IMAGE_FORMAT` / `invalid_image_url` / `image_fetch_failed` | 画像データが未対応の形式である、URL が許可リストにない、または URL の取得が 10 秒の上限を超えました。 | No |
+| `401` | `Unauthorized` | `Authentication required` | Bearer トークンがないか無効です。 | No |
+| `403` | `Forbidden` | `forbidden` | トークンまたはスタッフに書類ライブネスの権限がありません。 | No |
+| `409` | `Conflict` | `At least one validation must be selected` / `insufficient_credits` | `validate*` フラグを少なくとも 1 つ有効にするか、アカウントまたはチームのクレジットを追加してください。 | No |
+| `413` | `PayloadTooLarge` | `IMAGE_TOO_LARGE` | デコード後の画像が `8 MB` の上限を超えています。送信前にサイズを縮小するか圧縮してください。 | No |
+| `422` | `UnprocessableEntity` | `document_liveness_input_blocked` | 安全性またはコンテンツの制限により、送信された画像を処理できませんでした。 | No |
+| `503` | `ServiceUnavailable` | `document_liveness_unavailable` | 上流サービスの一時的なエラー、または 25 秒の制限時間超過。バックオフを入れて安全に再試行できます。 | No |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/document-liveness
 ```
 
-- Body params: `image`, `validateScreenReplay`, `validatePrintedCopy`, `validatePortraitSubstitution`, `validateDigitalManipulation`, `screenReplayCalibration`, `printedCopyCalibration`, `portraitSubstitutionCalibration`, `digitalManipulationCalibration`, `ignoreDocumentCroppedValidation`, `ignoreColourLessValidation`, `includeForensicReport`, `saveImage`, `documentValidationId`
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 必須の本文: `image`（Base64 / データ URI / 許可リストに登録された Verifik の HTTPS URL、最大 8 MB）に加えて、`validateScreenReplay`、`validatePrintedCopy`、`validatePortraitSubstitution`、`validateDigitalManipulation` のうち少なくとも 1 つ。
+- 任意のキャリブレーション（`SOFT` | `REGULAR` | `HARD`、既定値 `REGULAR`）: `screenReplayCalibration`、`printedCopyCalibration`、`portraitSubstitutionCalibration`、`digitalManipulationCalibration`。
+- 任意のフラグ: `ignoreDocumentCroppedValidation`、`ignoreColourLessValidation`、`includeForensicReport`、`saveImage`、`documentValidationId`。
 
 </details>

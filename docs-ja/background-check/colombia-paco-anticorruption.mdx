@@ -1,8 +1,8 @@
 ---
 id: colombia-paco-anticorruption
-title: Colombia — PACO Anti-Corruption Observatory
-description: Check consolidated integrity records, SIRI disciplinary sanctions, fiscal liabilities, and SECOP public contract penalties via the official Colombian anti-corruption portal.
-slug: /background-check/colombia-paco-anticorruption
+title: "コロンビア — PACO 腐敗防止監視機関"
+sidebar_label: "🇨🇴 コロンビア — 汚職防止の透明性 (PACO)"
+description: "コロンビアの公式腐敗防止ポータルで、統合された健全性記録、SIRI の懲戒処分、財政責任、SECOP の公共契約に関する制裁を確認します。"
 hide_table_of_contents: true
 keywords:
   - v2/co/paco
@@ -13,18 +13,19 @@ keywords:
   - sanciones secop colombia
   - siri sanciones disciplinarias paco
   - antecedentes fiscales contraloria paco
+slug: /background-check/colombia-paco-anticorruption
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Colombia — PACO Anti-Corruption Observatory
+# コロンビア — PACO 腐敗防止監視機関
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/co/paco"
-	title="Colombia — PACO Anti-Corruption Observatory"
-	summary="*Alias route:* GET https://api.verifik.co/v2/co/anticorruption"
+	title="コロンビア — PACO 腐敗防止監視機関"
+	summary="*エイリアスルート:* GET https://api.verifik.co/v2/co/anticorruption"
 	headers={[
 		{
 			"name": "Content-Type",
@@ -50,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Document or tax number (NIT or CC without spaces or hyphens). E.g. 900123456 or 75086330.",
+			"description": "書類番号または納税者番号（NIT または CC、スペースやハイフンなし）。例: 900123456 または 75086330。",
 			"example": "900123456"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Document type: CC (default), CE, NIT, TI, PAS.",
+			"description": "書類の種類: CC（デフォルト）、CE、NIT、TI、PAS。",
 			"example": "NIT"
 		}
 	]}
@@ -170,45 +171,45 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Portal Anticorrupción de Colombia (PACO)** is the national transparency observatory and integrity clearinghouse managed by the **Secretaría de Transparencia de la Presidencia de la República**.
+**Portal Anticorrupción de Colombia（PACO）** は、**Secretaría de Transparencia de la Presidencia de la República** が運営する国の透明性監視機関であり、健全性情報の集約拠点です。
 
-PACO unifies and cross-references data across Colombia's primary oversight bodies:
-1. **SIRI (Sistema de Información de Registro de Inhabilidades y Sanciones)**: Disciplinary disqualifications and sanctions registered by the competent disciplinary authority.
-2. **Boletín de Responsables Fiscales**: Unresolved fiscal liability rulings issued by the Contraloría General de la República.
-3. **SECOP I, SECOP II & Tienda Virtual**: Administrative contract breach fines, forfeiture declarations, and procurement disqualifications (*inhabilidades para contratar con el Estado*).
-4. **Historical Public Contracting History**: Volume and total contract values executed across municipal, departmental, and national public entities.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Third-Party & Vendor Due Diligence:** Screen prospective suppliers and contractors against government-wide debarment lists before issuing contracts.
-- **M&A and Joint Ventures:** Perform statutory compliance audits on target entities and executive leadership in Colombia.
-- **Public Procurement Compliance:** Verify legal capacity (*habilidad contractual*) to avoid entering into legally void public contracts under Law 80 of 1993 and Law 1474 of 2011 (Anti-Corruption Statute).
+PACO は、コロンビアの主要な監督機関のデータを統合し、相互に照合します。
+1. **SIRI（Sistema de Información de Registro de Inhabilidades y Sanciones）**: 所管の懲戒機関が登録した資格停止および懲戒処分。
+2. **Boletín de Responsables Fiscales**: Contraloría General de la República が下した、未解決の財政責任に関する決定。
+3. **SECOP I、SECOP II、Tienda Virtual**: 行政契約違反の罰金、契約失効の宣言、公共調達の参加資格停止（*inhabilidades para contratar con el Estado*）。
+4. **公共契約の履歴**: 市、県、国の公的機関で履行された契約の件数と総額。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Test deterministic behaviors in sandbox environments using these profiles:
+### ユースケース
 
-| Document Number | Type | Expected Behavior |
+- **第三者・取引先のデューデリジェンス:** 契約を結ぶ前に、候補となるサプライヤーや請負業者を政府全体の排除リストと照合します。
+- **M&A・合弁事業:** コロンビアの対象企業とその経営陣について、法令遵守の監査を行います。
+- **公共調達のコンプライアンス:** Ley 80 de 1993 および Ley 1474 de 2011（腐敗防止法）のもとで法的に無効となる公共契約を避けるため、契約能力（*habilidad contractual*）を確認します。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックス環境で、次のプロファイルを使って結果が固定された動作をテストできます。
+
+| 書類番号 | 型 | 期待される動作 |
 | :--- | :--- | :--- |
-| `900123456` | `NIT` | Corporate contractor profile with 1 fiscal liability and 1 SECOP penalty record (`hasSanctions: true`). |
-| `75086330` | `CC` | Individual contractor profile with active SIRI disciplinary sanction. |
-| `12345678` | `CC` | Clean integrity record (`hasSanctions: false`, `totalSanctions: 0`). |
+| `900123456` | `NIT` | 財政責任 1 件と SECOP の制裁記録 1 件がある法人請負業者のプロファイル（`hasSanctions: true`）。 |
+| `75086330` | `CC` | 有効な SIRI 懲戒処分がある個人請負業者のプロファイル。 |
+| `12345678` | `CC` | 問題のない公正性記録（`hasSanctions: false`、`totalSanctions: 0`）。 |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/co/paco
 ```
 
-- Query params: `documentNumber`, `documentType`
+- クエリパラメータ: `documentNumber`、`documentType`
 
 </details>

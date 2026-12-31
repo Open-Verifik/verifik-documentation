@@ -1,13 +1,16 @@
-# Create a Name Validation
+# 创建姓名验证
 
-> Perform name validation by comparing names extracted from documents with official government records
+> 将从证件中提取的姓名与政府官方记录进行比对，以验证姓名
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/create-a-name-validation/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/document-validations/{id}/validate`
 
-This endpoint performs name validation by comparing the names extracted from a user's document with official government records. It validates that the user's provided names match their official identity records through government API integrations.
+将从证件验证中提取的姓名与政府官方登记记录（哥伦比亚 CC/DRCC、巴拿马 CCPA、智利 CL）进行比对，并返回各字段的匹配置信度分数。
+
+- 政府官方记录交叉核验
+- 需先完成 signUpForm 和 document
 
 ### Headers
 
@@ -20,7 +23,13 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 要交叉核对的证件验证记录的唯一 ObjectId。 Example: `document_validation_123456789`. |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `force` | `boolean` | No | `false` | 即使已验证，也强制重新验证。 Example: `false`. |
 
 ### Example Path Parameters
 
@@ -34,13 +43,15 @@ This endpoint performs name validation by comparing the names extracted from a u
 
 ```json
 {
-  "force": false
+  "force": "false"
 }
 ```
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+官方姓名比对结果和置信度分数。
 
 ```json
 {
@@ -73,7 +84,7 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-#### 400
+#### 400 Unsupported Type
 
 ```json
 {
@@ -82,7 +93,7 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-#### 409
+#### 409 Prerequisites
 
 ```json
 {
@@ -91,26 +102,25 @@ This endpoint performs name validation by comparing the names extracted from a u
 }
 ```
 
-### Supported Regions and Document Types
+## 支持的地区和证件类型
 
-Name validation is currently supported for the following regions and document types:
-
-| Region       | Document Type | Description                  |
+| 地区       | 证件类型 | 说明                  |
 | ------------ | ------------- | ---------------------------- |
-| **Panama**   | `CCPA`        | Panama National ID Card      |
-| **Colombia** | `CC`          | Colombian National ID Card   |
-| **Colombia** | `DRCC`        | Colombian Diplomatic ID Card |
-| **Chile**    | `CL`          | Chilean National ID Card     |
+| **巴拿马**   | `CCPA`        | 巴拿马国民身份证      |
+| **哥伦比亚** | `CC`          | 哥伦比亚国民身份证   |
+| **哥伦比亚** | `DRCC`        | 哥伦比亚驾驶证   |
+| **智利**    | `CL`          | 智利国民身份证     |
 
-> **INFO**
-**Note**: Support for additional regions and document types may be available. Contact your account manager for the most up-to-date list of supported countries and document types.
+> **WARNING: 前提条件与计费**
+用户必须先完成 `signUpForm` 和 `document` 两个步骤，才能运行姓名验证。姓名验证会根据您的 SmartEnroll 套餐按次收费。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 PUT https://api.verifik.co/v2/document-validations/{id}/validate
 ```
 
-- Path params: `id`
+- 标头：`Content-Type: application/json`、`Authorization: Bearer <token>`
+- 路径参数：`id`（必填）。可选查询参数：`force`（布尔值）。

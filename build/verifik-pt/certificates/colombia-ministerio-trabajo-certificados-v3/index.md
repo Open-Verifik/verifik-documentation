@@ -68,31 +68,31 @@ GET with query parameters only for this route (no POST on the v3 router). The le
 
 Este ponto de acesso retorna certificados do **Ministério do Trabalho** for a Colombian individual, including data associated with **height / occupational safety** training (*curso de alturas*), sourced from Verifik’s **Bogotá microservice**. The **v3** handler returns the **full microservice payload** and exposes certificate rows under **`records`** (mapped from the upstream `constances` field).
 
-Use it for **employment compliance**, **contractor onboarding**, and **workplace safety** checks where this registry is allowed.
+Use-o para verificações de **conformidade trabalhista**, **onboarding de prestadores** e **segurança do trabalho** onde este registro for permitido.
 
 ## O que esta API retorna
 
-- **`records`** — list of certificate / constance rows returned by the integration (renamed from upstream `constances`)
-- Any **additional fields** returned by the microservice on `data` (structure may evolve with the source)
-- A **signed** Verifik response
+- **`records`** — lista de certificados / constâncias retornados pela integração (renomeado do campo de origem `constances`)
+- Quaisquer **campos adicionais** retornados pelo microsserviço em `data` (a estrutura pode mudar conforme a fonte)
+- Uma resposta **assinada** da Verifik
 
 ## Recursos
 
-- **Document types**: **CC**, **CE**, **PPT**, **PA**
-- **v3** response maps **`constances` → `records`** on the payload returned to the client
-- **GET** query parameters
+- **Tipos de documento**: **CC**, **CE**, **PPT**, **PA**
+- A resposta **v3** mapeia **`constances` → `records`** no payload retornado ao cliente
+- Parâmetros de consulta **GET**
 
 ## Casos de uso
 
-- **Height-work** and **safety training** verification
-- **Employer** due diligence and **contractor** compliance
+- Verificação de **trabalho em altura** e **treinamento de segurança**
+- Due diligence de **empregadores** e conformidade de **prestadores**
 
 ### Notas
 
-- Upstream errors when the person has **no** height-course information may surface as **404** with a message such as *“No registra información en Curso de Alturas.”*
-- The **`v2`** endpoint **`/v2/co/ministerio-de-trabajo/certificados`** uses the same microservice but returns a **narrower** payload (certificate array only in some paths); prefer **v3** when you need the **full** object plus **`records`**.
-- Microservice **token** and **availability** are environment-dependent; outages may return **5xx** errors.
-- Treat results as **personal / labor** data under Colombian law and your policies.
+- Quando a pessoa **não** tem informações de curso de trabalho em altura, os erros da fonte podem aparecer como **404** com uma mensagem como *“No registra información en Curso de Alturas.”*
+- O endpoint **`v2`** **`/v2/co/ministerio-de-trabajo/certificados`** usa o mesmo microsserviço, mas retorna um payload **mais restrito** (somente o array de certificados em alguns casos); prefira a **v3** quando precisar do objeto **completo** e de **`records`**.
+- O **token** e a **disponibilidade** do microsserviço dependem do ambiente; interrupções podem retornar erros **5xx**.
+- Trate os resultados como dados **pessoais / trabalhistas** conforme a lei colombiana e suas políticas.
 
 Referência Markdown em texto simples
 
@@ -102,4 +102,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v3/co/ministerio-de-trabajo/certificados
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

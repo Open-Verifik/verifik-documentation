@@ -217,16 +217,16 @@ Envoyez **soit** un document **soit** un nom :
 
 Une personne peut détenir plusieurs licences, donc `cedulas` est un tableau. Pour l'état civil du titulaire du CURP, voir [Citoyen mexicain (CURP)](/verifik-fr/identity/mexico). Pour une carte d'électeur, voir [Validation INE](/verifik-fr/identity/mexico-ine). Pour les licences de santé uniquement, voir [Mexique — Licence de professionnel de santé](/verifik-fr/identity/mexico-health-worker).
 
-## API reference
+## Référence de l'API
 
-### How matching works
+### Fonctionnement de la correspondance
 
 - **CURP.** Les licences liées à ce CURP sont retournées en premier (`matchMethod: "curp"`). Si aucune n'y est liée directement, Verifik résout le nom officiel du titulaire du CURP et recherche une correspondance exacte sur le nom complet. Cette étape n'a aucun coût supplémentaire (`matchMethod: "curp_to_name"`, avec `matchNote`). Les lignes qui portent le même CURP sont retenues. Sinon, les lignes sans CURP qui correspondent au nom exact sont retournées.
 - **`ambiguous: true`** signifie que ces lignes relèvent de plus d'un groupe institution et année d'enregistrement, donc un homonyme est possible. Vérifiez les lignes ou demandez le numéro de licence.
 - **CEDULA.** Correspondance exacte sur le numéro de licence (`matchMethod: "license"`).
 - **Nom.** Correspondance exacte du nom complet, insensible aux accents et à la casse (`matchMethod: "name"`). `ambiguous` suit la même règle institution et année. Privilégiez le CURP.
 
-### Notes
+### Remarques
 
 - Un CURP valide dont le titulaire n'a aucune licence retourne **404**, y compris en sandbox. Un tableau `cedulas` vide n'est pas une réponse de succès.
 - `ambiguous: true` signifie que les lignes couvrent plus d'une institution et plus d'une année d'enregistrement. Vérifiez-les ou recherchez le numéro de licence.
@@ -249,6 +249,6 @@ Une personne peut détenir plusieurs licences, donc `cedulas` est un tableau. Po
 GET https://api.verifik.co/v2/mx/cedula-profesional
 ```
 
-- Query params: `documentType`, `documentNumber`, `firstName`, `lastName`
+- Paramètres de requête : `documentType`, `documentNumber`, `firstName`, `lastName`
 
 </details>

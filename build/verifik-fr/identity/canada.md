@@ -127,4 +127,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ca/ontario/driver-license
 ```
 
-- Query params: `documentNumber`
+- Paramètres de requête : `documentNumber`

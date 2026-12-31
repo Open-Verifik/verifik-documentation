@@ -164,5 +164,5 @@
 GET https://api.verifik.co/v2/smart-batches/{id}
 ```
 
-- Path params: `id`
-- Query params: `select`, `columns`, `populates[]`
+- 路径参数：`id`
+- 查询参数：`select`、`columns`、`populates[]`

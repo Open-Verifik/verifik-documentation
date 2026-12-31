@@ -1,16 +1,16 @@
-# List of Scan Prompt Templates
+# Scan Prompt 템플릿 목록
 
-> Retrieve a list of available scan prompt templates
+> 사용 가능한 Scan Prompt 템플릿 목록을 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/ocr-engines/scan-prompt/list-of-scan-prompt-templates/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ocr/scan-prompt/templates`
 
-Retrieve a list of available scan prompt templates. Clients see their own custom templates alongside Verifik system templates.
+사용 가능한 Scan Prompt 템플릿 목록을 조회합니다. 클라이언트에게는 자신의 사용자 지정 템플릿과 Verifik 시스템 템플릿이 함께 표시됩니다.
 
-- Free read call (0 credits)
-- System & Client Templates
+- 무료 읽기 호출(0 크레딧)
+- 시스템 및 클라이언트 템플릿
 
 ### Headers
 
@@ -23,7 +23,7 @@ Retrieve a list of available scan prompt templates. Clients see their own custom
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | No | — | Optional filter by document type (e.g. `CC`, `DNI`). |
+| `documentType` | `string` | No | — | 문서 유형별 선택 필터(예: `CC`, `DNI`). |
 
 ### Example Query
 
@@ -37,7 +37,7 @@ Retrieve a list of available scan prompt templates. Clients see their own custom
 
 #### 200 OK
 
-List of matching system and client templates.
+일치하는 시스템 및 클라이언트 템플릿 목록.
 
 ```json
 {
@@ -88,7 +88,7 @@ List of matching system and client templates.
 
 #### 401 Unauthorized
 
-Missing or invalid Bearer token.
+Bearer 토큰이 없거나 유효하지 않습니다.
 
 ```json
 {
@@ -97,21 +97,21 @@ Missing or invalid Bearer token.
 }
 ```
 
-## Features
+## 기능
 
-- **Template Management**: Retrieve all available templates
-- **Filtering**: Filter templates by document type
-- **Access Control**: Super admins see all templates, clients see their own and system templates
-- **System Templates**: Access to pre-configured system templates
-- **Client Templates**: Access to custom client-created templates
+- **템플릿 관리**: 사용 가능한 모든 템플릿 조회
+- **필터링**: 문서 유형별로 템플릿을 필터링합니다
+- **접근 제어**: 최고 관리자는 모든 템플릿을, 클라이언트는 자신의 템플릿과 시스템 템플릿을 볼 수 있습니다
+- **시스템 템플릿**: 미리 구성된 시스템 템플릿을 이용할 수 있습니다
+- **클라이언트 템플릿**: 클라이언트가 만든 사용자 지정 템플릿을 이용할 수 있습니다
 
-Plaintext Markdown Reference
+일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/ocr/scan-prompt/templates
 ```
 
-- Headers: `Accept: application/json`, `Authorization: Bearer <token>`
-- Optional query params: `documentType`.
+- 헤더: `Accept: application/json`, `Authorization: Bearer <token>`
+- 선택적 쿼리 매개변수: `documentType`.

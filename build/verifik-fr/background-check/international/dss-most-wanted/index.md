@@ -1,13 +1,13 @@
-# Diplomatic Security Service (DSS) Most Wanted
+# Diplomatic Security Service (DSS) - Personnes les plus recherchées
 
-> Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
+> Recherchez les fugitifs et suspects recherchés pour falsification de passeport, fraude aux visas, contre-espionnage et terrorisme, avec des primes actives au titre du programme Rewards for Justice.
 > Canonical docs: https://docs.verifik.co/verifik-fr/background-check/international/dss-most-wanted/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/dss-most-wanted`
 
-Screen fugitives and suspects wanted for passport forgery, visa fraud, counterintelligence, and terrorism with active bounties under the Rewards for Justice program.
+Recherchez les fugitifs et suspects recherchés pour falsification de passeport, fraude aux visas, contre-espionnage et terrorisme, avec des primes actives au titre du programme Rewards for Justice.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen fugitives and suspects wanted for passport forgery, visa fraud, counterin
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Full name or known alias of the individual to search. Required if document parameters are not provided. Example: `MARIA ELENA LOPEZ GARCIA`. |
-| `documentNumber` | `string` | Conditional | — | Document number. Required if fullName is not provided. |
-| `documentType` | `string` | No | `CC` | Document type (e.g., PAS, CC, DNI). Default: CC. |
+| `fullName` | `string` | Conditional | — | Nom complet ou alias connu de la personne à rechercher. Requis si les paramètres du document ne sont pas fournis. Example: `MARIA ELENA LOPEZ GARCIA`. |
+| `documentNumber` | `string` | Conditional | — | Numéro du document. Requis si fullName n'est pas fourni. |
+| `documentType` | `string` | No | `CC` | Type de document (p. ex. PAS, CC, DNI). Par défaut : CC. |
 
 ### Example Query
 
@@ -86,28 +86,28 @@ Screen fugitives and suspects wanted for passport forgery, visa fraud, counterin
 }
 ```
 
-The **Diplomatic Security Service (DSS)** is the law enforcement and security arm of the **U.S. Department of State**. DSS investigates transnational crimes that threaten diplomatic security, including international passport and visa fraud, human smuggling, counterintelligence, and international terrorism.
+Le **Diplomatic Security Service (DSS)** est le service de police et de sécurité du **U.S. Department of State**. Il enquête sur les crimes transnationaux qui menacent la sécurité diplomatique, notamment la fraude internationale aux passeports et visas, le trafic de migrants, le contre-espionnage et le terrorisme international.
 
-Through the **Rewards for Justice (RFJ)** program, the State Department offers substantial monetary rewards for information leading to the arrest or conviction of high-profile international fugitives.
-
----
-
-## API Reference
-
-### Use Cases
-
-- **Identity Verification & Travel Screening:** Flag individuals suspected of passport tampering, visa falsification, or stolen credentials.
-- **High-Risk Background Checks:** Identify subjects with active federal bounties under the Rewards for Justice program.
-- **Immigration & Onboarding Due Diligence:** Screen foreign nationals and contractor candidates against international diplomatic security registries.
+Dans le cadre du programme **Rewards for Justice (RFJ)**, le Department of State offre d'importantes récompenses pour toute information permettant l'arrestation ou la condamnation de fugitifs internationaux de premier plan.
 
 ---
 
-## Sandbox Probes
+## Référence de l'API
 
-| Subject Query | Endpoint | Expected Result |
+### Cas d'usage
+
+- **Vérification d'identité et contrôle des voyageurs :** signalez les personnes soupçonnées d'altération de passeport, de falsification de visa ou d'utilisation de documents volés.
+- **Vérification d'antécédents à haut risque :** identifiez les personnes visées par des primes fédérales actives au titre du programme Rewards for Justice.
+- **Vigilance en matière d'immigration et d'intégration :** contrôlez les ressortissants étrangers et les candidats prestataires dans les registres internationaux de sécurité diplomatique.
+
+---
+
+## Tests en sandbox
+
+| Personne recherchée | Endpoint | Résultat attendu |
 | :--- | :--- | :--- |
-| Odd Document `10000001` | `/v2/dss-most-wanted` | Record found (`foundInDSS: true`). |
-| Even Document `10000002` | `/v2/dss-most-wanted` | Clean record (`foundInDSS: false`). |
+| Document impair `10000001` | `/v2/dss-most-wanted` | Enregistrement trouvé (`foundInDSS: true`). |
+| Document pair `10000002` | `/v2/dss-most-wanted` | Aucune correspondance (`foundInDSS: false`). |
 
 Référence Markdown en texte brut
 
@@ -117,4 +117,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/dss-most-wanted
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Paramètres de requête : `fullName`, `documentNumber`, `documentType`

@@ -84,4 +84,4 @@ documentType 과 documentNumber 로 SIGEP 디렉터리를 조회합니다. 이�
 GET https://api.verifik.co/v2/co/sigep/number
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

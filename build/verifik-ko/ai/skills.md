@@ -19,7 +19,7 @@ https://docs.verifik.co/skill.md
 
     - [verifik-kyb-business.md](https://docs.verifik.co/skills/verifik-kyb-business.md): Colombia RUES v3, Mexico SAT/RFC, Brazil CNPJ, Peru SUNAT, Chile SII, UK Companies House, EU VIES, and OFAC.
 
-    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): Screen Replay, Printed Copy, Portrait Substitution, Digital Manipulation, SOFT/REGULAR/HARD calibrations, and optional AI forensic reports.
+    - [verifik-document-liveness.md](https://docs.verifik.co/skills/verifik-document-liveness.md): 화면 재촬영, 인쇄 사본, 사진 교체, 디지털 조작, SOFT/REGULAR/HARD 보정 및 선택적 AI 포렌식 보고서.
 
     - [verifik-biometrics-liveness.md](https://docs.verifik.co/skills/verifik-biometrics-liveness.md): Passive face liveness, 1:1 compare, compare-with-liveness, 1:N face search, collections, persons, and ZK HumanID.
 

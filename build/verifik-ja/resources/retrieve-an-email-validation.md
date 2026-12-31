@@ -1,13 +1,13 @@
-# Retrieve an Email Validation
+# メール検証を取得する
 
-> Retrieve a specific email validation record using its unique identifier
+> 一意の識別子を使って特定のメール検証レコードを取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/retrieve-an-email-validation/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/email-validations/{id}`
 
-This service retrieves a specific email validation record using its unique identifier. The response includes all the details about the email validation process, including status, OTP information, and associated project data.
+このサービスは、一意の識別子を使って特定のメール検証レコードを取得します。レスポンスには、ステータス、OTP 情報、関連するプロジェクトデータなど、メール検証プロセスの詳細がすべて含まれます。
 
 ### Headers
 
@@ -20,7 +20,7 @@ This service retrieves a specific email validation record using its unique ident
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Example Path Parameters
 
@@ -101,32 +101,32 @@ This service retrieves a specific email validation record using its unique ident
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**型:** String
+**必須:** 必須
+**値:** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**型:** String
+**必須:** 必須
+**値:** `Bearer {YOUR_ACCESS_TOKEN}`
 
-### Characteristics
+### 特徴
 
-- **Retrieval by ID**: Get a specific email validation using its unique ID
-- **Complete Information**: Includes all details of the validation process
-- **Related Data**: Client, project and project flow information
-- **Detailed Status**: Current status, attempts, limits and timestamps
-- **Configuration**: Redirect URLs, webhooks and security configurations
-- **Multiple Languages**: Support for JavaScript, Python, PHP and Swift
-- **Error Handling**: Detailed error responses for different scenarios
+- **ID による取得**: 一意の ID を使って特定のメール検証を取得します
+- **完全な情報**: 検証プロセスの詳細がすべて含まれます
+- **関連データ**: クライアント、プロジェクト、プロジェクトフローの情報
+- **詳細なステータス**: 現在のステータス、試行回数、上限、タイムスタンプ
+- **設定**: リダイレクト URL、Webhook、セキュリティ設定
+- **複数の言語**: JavaScript、Python、PHP、Swift に対応
+- **エラー処理**: ケースごとの詳細なエラーレスポンス
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/email-validations/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

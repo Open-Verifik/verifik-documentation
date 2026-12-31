@@ -1,13 +1,13 @@
-# List App Registrations
+# 列出应用注册
 
-> Retrieve all app registrations with optional filtering and pagination
+> 获取所有应用注册，可选筛选和分页
 > Canonical docs: https://docs.verifik.co/verifik-zh/resources/app-registrations/list-all-app-registrations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-registrations`
 
-Retrieve a paginated list of all app registrations associated with the authenticated user. You can filter by status, project, and other criteria.
+获取与已认证用户关联的所有应用注册的分页列表。您可以按状态、项目及其他条件进行筛选。
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all app registrations associated with the authentic
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `wherestatus` | `string` | No | — | Filter by status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED) |
-| `whereproject` | `string` | No | — | Filter by project ID |
-| `whereprojectFlow` | `string` | No | — | Filter by project flow ID |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["ONGOING", "COMPLETED"]) |
-| `populates[]` | `array` | No | — | Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person |
+| `page` | `integer` | No | `1` | 页码（默认：1） |
+| `limit` | `integer` | No | `10` | 每页条目数（默认：10，最大：100） |
+| `wherestatus` | `string` | No | — | 按状态筛选（STARTED、ONGOING、COMPLETED、COMPLETED_WITHOUT_KYC、FAILED、NEEDS_MANUAL_VERIFICATION、EXPIRED） |
+| `whereproject` | `string` | No | — | 按项目 ID 筛选 |
+| `whereprojectFlow` | `string` | No | — | 按项目流程 ID 筛选 |
+| `instatus` | `array` | No | — | 按多个状态筛选（["ONGOING", "COMPLETED"]） |
+| `populates[]` | `array` | No | — | 填充关联对象。可用值：project、projectFlow、emailValidation、phoneValidation、biometricValidation、documentValidation、informationValidation、person |
 
 ### Example Query
 
@@ -85,20 +85,20 @@ Retrieve a paginated list of all app registrations associated with the authentic
 }
 ```
 
-### Notes
+### 说明
 
--   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
--   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
--   **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=ONGOING&in_status[]=COMPLETED`
--   **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
--   **Populates**: Use `populates[]` to include related objects in the response, reducing the need for additional API calls.
+-   **分页**：使用 `page` 和 `limit` 参数浏览结果。默认每页 10 条，最多 100 条。
+-   **筛选**：组合多个查询参数来筛选结果。示例：`?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
+-   **多个状态**：将 `in_status` 作为数组使用，可按多个状态筛选：`?in_status[]=ONGOING&in_status[]=COMPLETED`
+-   **响应元数据**：响应包含用于分页控制的 `total`（总数）、`limit`、`page` 和 `pages`。
+-   **Populates**：使用 `populates[]` 在响应中包含相关对象，减少额外的 API 调用。
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-- Query params: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
+- 查询参数：`page`、`limit`、`wherestatus`、`whereproject`、`whereprojectFlow`、`instatus`、`populates[]`

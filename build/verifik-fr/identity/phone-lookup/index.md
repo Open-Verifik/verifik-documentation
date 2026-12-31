@@ -108,4 +108,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/look-ups/phone
 ```
 
-- Query params: `countryCode`, `phone`
+- Paramètres de requête : `countryCode`, `phone`

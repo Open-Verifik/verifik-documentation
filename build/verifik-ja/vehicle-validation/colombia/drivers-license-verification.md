@@ -95,4 +95,4 @@ RUNT に登録された運転免許情報を、documentType と documentNumber �
 GET https://api.verifik.co/v2/co/runt/conductor
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

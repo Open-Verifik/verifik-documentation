@@ -93,4 +93,4 @@
 GET https://api.verifik.co/v2/co/runt/vehiculo
 ```
 
-- Query params: `documentType`, `documentNumber`, `plate`
+- クエリパラメータ: `documentType`、`documentNumber`、`plate`

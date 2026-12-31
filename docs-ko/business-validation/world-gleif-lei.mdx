@@ -1,8 +1,8 @@
 ---
 id: business-validation-world-gleif-lei
-title: Global — Legal Entity Identifier (GLEIF LEI)
-description: Verify global corporate legal entities, parent relationships, and cross-border regulatory identifiers via the 20-character ISO 17442 LEI registry.
-slug: /business-validation/world-gleif-lei
+title: "글로벌 — 법인 식별 기호(GLEIF LEI)"
+sidebar_label: "🌐 전 세계 — 법인식별기호 (GLEIF LEI)"
+description: "20자리 ISO 17442 LEI 등록부를 통해 전 세계 법인, 모회사 관계, 국제 규제 식별자를 확인합니다."
 hide_table_of_contents: true
 keywords:
   - v2/world/lei
@@ -13,36 +13,37 @@ keywords:
   - gleif lei verification
   - legal entity identifier api
   - global corporate lei lookup
+slug: /business-validation/world-gleif-lei
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Global — Legal Entity Identifier (GLEIF LEI)
+# 글로벌 — 법인 식별 기호(GLEIF LEI)
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/world/lei"
-	title="Global — Legal Entity Identifier (GLEIF LEI)"
-	summary="Lookup an internationally verified entity by its 20-character ISO 17442 LEI code, local business registration number, corporate name, or jurisdiction."
+	title="글로벌 — 법인 식별 기호(GLEIF LEI)"
+	summary="20자리 ISO 17442 LEI 코드, 현지 사업자 등록 번호, 법인명 또는 관할권으로 국제적으로 검증된 법인을 조회합니다."
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "요청 본문 형식"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "응답 형식"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "클라이언트 JWT 인증 토큰"
 		}
 	]}
 	queryParams={[
@@ -50,26 +51,26 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "lei",
 			"type": "string",
 			"required": "conditional",
-			"description": "20-character alphanumeric ISO 17442 Legal Entity Identifier (e.g., 5493006MHB84DD0ZWV18). Required if no other criteria are supplied.",
+			"description": "20자리 영숫자 ISO 17442 Legal Entity Identifier(예: 5493006MHB84DD0ZWV18). 다른 기준을 제공하지 않으면 필수입니다.",
 			"example": "5493006MHB84DD0ZWV18"
 		},
 		{
 			"name": "companyName",
 			"type": "string",
 			"required": "conditional",
-			"description": "Legal business name to search (e.g., ALPHABET INC.)."
+			"description": "검색할 법적 기업명(예: ALPHABET INC.)."
 		},
 		{
 			"name": "registrationNumber",
 			"type": "string",
 			"required": false,
-			"description": "Local business registry or chamber of commerce number (e.g., 5786925)."
+			"description": "현지 기업 등록부 또는 상공회의소 번호(예: 5786925)."
 		},
 		{
 			"name": "countryCode",
 			"type": "string",
 			"required": false,
-			"description": "Two-letter ISO 3166-1 alpha-2 country code of the jurisdiction (e.g., US, GB, DE)."
+			"description": "관할권의 두 글자 ISO 3166-1 alpha-2 국가 코드(예: US, GB, DE)."
 		}
 	]}
 	sampleQuery={{"lei":"5493006MHB84DD0ZWV18"}}
@@ -136,42 +137,42 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Global Legal Entity Identifier (LEI) API** queries the worldwide corporate registry governed by the Global Legal Entity Identifier Foundation (GLEIF) under the international standard **ISO 17442**.
+**Global Legal Entity Identifier(LEI) API**는 국제 표준 **ISO 17442**에 따라 Global Legal Entity Identifier Foundation(GLEIF)이 관리하는 전 세계 기업 등록부를 조회합니다.
 
-Verify international financial counterparties, multinational corporations, subsidiaries, and institutional trading entities across more than 200 jurisdictions to satisfy mandatory global financial mandates including Dodd-Frank, EMIR, MiFID II, and Basel III.
-
----
-
-## API Reference
-
-### Notes
-
-- **ISO 17442 Structure:** An LEI code is a 20-character alphanumeric string: 4 characters identifying the Local Operating Unit (LOU), 2 reserved characters (`00`), 12 characters for the entity identifier, and 2 check digits (modulo 97).
-- **Jurisdiction ISO Codes:** The `jurisdiction` string adopts ISO 3166-2 sub-entity codes where applicable (e.g., `US-DE` for Delaware, USA).
-- **Annual Renewal Audits:** Legal Entity Identifiers must be renewed annually by the registrant. The `status` field reflects current active standing in the official global corporate registry.
+200개 이상의 관할권에서 국제 금융 거래 상대방, 다국적 기업, 자회사, 기관 거래 법인을 확인하여 Dodd-Frank, EMIR, MiFID II, 바젤 III 등 전 세계 금융 의무 규정을 충족하세요.
 
 ---
 
-## Sandbox Probes
+## API 참조
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 참고
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **ISO 17442 구조:** LEI 코드는 20자리 영숫자 문자열로, Local Operating Unit(LOU)을 식별하는 4자, 예약 문자 2자(`00`), 법인 식별자 12자, 검증 숫자 2자리(모듈로 97)로 구성됩니다.
+- **관할권 ISO 코드:** `jurisdiction` 문자열은 해당되는 경우 ISO 3166-2 하위 행정구역 코드를 사용합니다(예: 미국 델라웨어주는 `US-DE`).
+- **연간 갱신 감사:** Legal Entity Identifier는 등록자가 매년 갱신해야 합니다. `status` 필드는 공식 글로벌 기업 등록부에서의 현재 유효 상태를 나타냅니다.
+
+---
+
+## 샌드박스 테스트
+
+샌드박스 모드에서 다음 테스트 매개변수를 사용하면 운영 크레딧을 소모하지 않고 각 응답 시나리오를 시뮬레이션할 수 있습니다:
+
+| 시나리오 | 전달할 매개변수 | 예상 HTTP 상태 및 결과 |
 | :--- | :--- | :--- |
-| **Active Entity (by 20-char LEI)** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
-| **Active Entity (by Company Name)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
-| **Not Found** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **활성 법인(20자리 LEI 기준)** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
+| **활성 법인(회사명 기준)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
+| **찾을 수 없음** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **매개변수 누락** | `lei`, `registrationNumber`, `companyName` 모두 생략 | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/world/lei
 ```
 
-- Query params: `lei`, `companyName`, `registrationNumber`, `countryCode`
+- 쿼리 매개변수: `lei`, `companyName`, `registrationNumber`, `countryCode`
 
 </details>

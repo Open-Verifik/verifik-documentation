@@ -51,7 +51,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 		},
 		{
 			"name": "Authorization",
-			"value": "Bearer <VERIFIKJWT>",
+			"value": "Bearer <VERIFIK_JWT>",
 			"required": true,
 			"description": "JWT lié au client (authUser.clientId)."
 		}
@@ -162,7 +162,7 @@ Reprenez un `SmartBatch` mis en pause (ainsi que toute exécution `FeatureRunner
 
 Si le lot n'est pas actuellement à l'état `"paused"`, la requête échoue avec `400 BadRequest` (`batch_not_paused`, ou `run_not_paused` lorsqu'une exécution `FeatureRunner` sous-jacente n'est pas en pause).
 
-### Notes
+### Remarques
 
 - La reprise revalide les autorisations de fonctionnalités du client et rejette la requête avec `409 endpoints_not_in_account` si un point de terminaison d'étape n'est plus activé sur votre compte.
 - Les lignes terminées conservent leurs résultats enregistrés et ne sont ni réexécutées ni facturées en double à la reprise.
@@ -186,6 +186,6 @@ Si le lot n'est pas actuellement à l'état `"paused"`, la requête échoue avec
 POST https://api.verifik.co/v2/smart-batches/{id}/resume
 ```
 
-- Path params: `id`
+- Paramètres de chemin : `id`
 
 </details>

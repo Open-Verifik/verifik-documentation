@@ -153,4 +153,4 @@ Verifik は、ラテンアメリカおよびヨーロッパ全域における本
 GET https://api.verifik.co/v2/es/company
 ```
 
-- Query params: `documentType`, `documentNumber`
+- クエリパラメータ: `documentType`、`documentNumber`

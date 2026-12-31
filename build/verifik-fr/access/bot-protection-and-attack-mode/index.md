@@ -14,7 +14,7 @@ Chaque politique peut être configurée indépendamment sur `"off"`, `"log"`, `"
 | Politique | Clé | Déclencheur par défaut |
 | --- | --- | --- |
 | **Détection de bots** | `policies.botDetection` | Score d'automatisation normalisé `>= 0.8` (signaux headless/WebDriver/rastériseur logiciel/UA/télémétrie) |
-| **Credential Stuffing** | `policies.credentialStuffing` | `>= 10` comptes distincts ciblés depuis la même IP ou le même appareil en `15` minutes |
+| **Bourrage d'identifiants (credential stuffing)** | `policies.credentialStuffing` | `>= 10` comptes distincts ciblés depuis la même IP ou le même appareil en `15` minutes |
 | **Verrouillage force brute** | `policies.bruteForce` | `>= 5` tentatives échouées consécutives → verrouillages progressifs (`15m → 1h → 24h`) + webhook signé `auth.account_locked` |
 | **Blocage des e-mails jetables** | `policies.disposableEmail` | Bloque les domaines de messagerie temporaires (par ex. `mailinator.com`, `yopmail.com`, `10minutemail.com`) |
 | **Détection de réseaux à risque** | `policies.riskyNetwork` | Détecte les nœuds de sortie Tor, VPN, proxys et ASN de datacenters cloud |

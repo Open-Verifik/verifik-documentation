@@ -305,6 +305,7 @@ const config = {
 	],
 
 	plugins: [
+		require.resolve("./src/plugins/locale-theme-strings"),
 		[
 			"@docusaurus/plugin-client-redirects",
 			{

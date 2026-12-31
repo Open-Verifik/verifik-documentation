@@ -120,4 +120,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ar/buenos-aires/traffic-infractions
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

@@ -1,33 +1,38 @@
-# API Key Access via Phone
+# 電話番号で API キーを取得
 
-> Get your API Key to access Verifik services via phone authentication. Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.
+> SMS または WhatsApp による電話番号の OTP 認証で、Verifik の JWT アクセストークンをプログラムから取得します。
 > Canonical docs: https://docs.verifik.co/verifik-ja/authentication/api-key-access-via-phone/
 
-### Endpoint
+Verifik の JWT アクセストークンを、2 つのステップでプログラムから取得できます。登録済みアカウントの電話番号宛にワンタイムパスワード（OTP）をリクエストし、その OTP を確認して Bearer JWT を受け取ります。
+
+> **TIP: より早い方法: ダッシュボードから取得**
+すでに Smart-Agent にサインインしていますか？[**Settings → API Keys**](https://ai.verifik.co/settings/api-key) で API トークンを直接作成またはコピーできます。
+
+## ステップ 1: 電話番号の OTP をリクエストする
+
+### エンドポイント
 
 ```
-https://api.verifik.co/v2/projects/phone-login
+POST https://api.verifik.co/v2/projects/phone-login
 ```
 
-Methods used for logging in with an already generated account in Verifik. This procedure is important because all queries require an Access Token, which is only generated upon login to the Verifik page.
+電話番号が登録済みの Verifik クライアントアカウントのものであることを確認するため、ワンタイムパスワード（OTP）を送信します。
 
-These services create an OTP (One Time Password) request necessary to validate that the phone or email belongs to a Verifik client.
+### ヘッダー
 
-### Headers
-
-| Name          | Value              |
+| 名前          | 値              |
 | ------------- | ------------------ |
 | Content-Type  | `application/json` |
 
-### Parameters
+### パラメータ
 
-| Name           | Type   | Required | Description                                    |
+| 名前           | 型   | 必須 | 説明                                    |
 | -------------- | ------ | -------- | ---------------------------------------------- |
-| `countryCode`  | string | Yes      | Country code for the phone number             |
-| `phone`        | number | Yes      | Phone number                                   |
-| `type`         | string | Yes      | Type of request. Use "login" for authentication |
+| `countryCode`  | string | はい      | 電話番号の国番号             |
+| `phone`        | number | はい      | 電話番号                                   |
+| `type`         | string | はい      | リクエストの種類。認証には "login" を使用します |
 
-### Request
+### リクエスト
 
 #### JavaScript
 
@@ -139,7 +144,7 @@ $response = $client->request('POST', 'https://api.verifik.co/v2/projects/phone-l
 echo $response->getBody();
 ```
 
-### Response
+### レスポンス
 
 #### 200
 
@@ -153,7 +158,7 @@ echo $response->getBody();
         "countryCode": "+1",
         "phone": "1234566663",
         "phoneGateway": "whatsapp",
-        "otp": "<bcrypt_hashed_otp>",
+        "otp": "$2a$10$fdoxDgtv6J7E4nnZoCORSOiUbpCGOOE5JWghrvAUNZIoX5h81zJLq",
         "expiresAt": "2024-05-29T03:51:26.000Z",
         "phoneData": {
             "title": "Verifik Client"
@@ -199,25 +204,25 @@ echo $response->getBody();
 }
 ```
 
-## OTP Confirmation
+## OTP の確認
 
-### Endpoint
+### エンドポイント
 
 ```
 https://api.verifik.co/v2/projects/phone-login/confirm
 ```
 
-The OTP confirmation services aim to generate a "login" to the Verifik account by validating that the sent OTP matches the one sent to the phone. As a response, the access token is obtained, which the user can use for queries.
+OTP 確認サービスは、入力された OTP が電話に送信されたものと一致することを検証し、Verifik アカウントへの "login" を行うためのものです。レスポンスとしてアクセストークンが返され、ユーザーはこれを照会に使用できます。
 
-### Parameters
+### パラメータ
 
-| Name           | Type   | Required | Description                                    |
+| 名前           | 型   | 必須 | 説明                                    |
 | -------------- | ------ | -------- | ---------------------------------------------- |
-| `countryCode`  | string | Yes      | Country code for the phone number             |
-| `phone`        | number | Yes      | Phone number                                   |
-| `otp`          | string | Yes      | One Time Password received via phone           |
+| `countryCode`  | string | はい      | 電話番号の国番号             |
+| `phone`        | number | はい      | 電話番号                                   |
+| `otp`          | string | はい      | 電話で受け取ったワンタイムパスワード           |
 
-### Request
+### リクエスト
 
 #### JavaScript
 
@@ -329,7 +334,7 @@ $response = $client->request('POST', 'https://api.verifik.co/v2/projects/phone-l
 echo $response->getBody();
 ```
 
-### Response
+### レスポンス
 
 #### 200
 
@@ -364,13 +369,13 @@ echo $response->getBody();
 }
 ```
 
-### Features
+### 機能
 
--   **Phone Authentication**: Login using phone number with OTP verification
--   **OTP Generation**: Secure one-time password sent via WhatsApp/SMS
--   **Token Generation**: Access token valid for 30 days upon successful authentication
--   **Structured Response**: Organized data format for easy integration
--   **Multiple Programming Languages**: Support for JavaScript, Python, PHP, and Swift
--   **Error Handling**: Comprehensive error responses for various scenarios
+-   **電話番号認証**: 電話番号と OTP 認証でログイン
+-   **OTP の生成**: 安全なワンタイムパスワードを WhatsApp/SMS で送信
+-   **トークンの生成**: 認証に成功すると、30 日間有効なアクセストークンを発行
+-   **構造化されたレスポンス**: 連携しやすい整理されたデータ形式
+-   **複数のプログラミング言語**: JavaScript、Python、PHP、Swift に対応
+-   **エラー処理**: さまざまなケースに対応した詳細なエラーレスポンス
 
-**Note**: A token generated by this means will be valid for 30 days from the time the successful response is received. Verifik is not responsible for handling the Access Token. It is recommended to be very careful in determining who or what uses it to avoid potential consumption issues.
+**注**: この方法で生成されたトークンは、成功レスポンスを受け取った時点から 30 日間有効です。Verifik はアクセストークンの取り扱いについて責任を負いません。意図しない消費を避けるため、誰が、または何がトークンを使用するのかを慎重に判断することをお勧めします。

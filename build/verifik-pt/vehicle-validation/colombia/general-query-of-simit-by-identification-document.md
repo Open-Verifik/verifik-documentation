@@ -20,7 +20,7 @@ Este serviço permite acessar multas e infrações associadas a um número de do
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `documentType` | `string` | Yes | — | Document type. Valid parameters: CC, PA, CE, TI, RC, NIT. |
+| `documentType` | `string` | Yes | — | Tipo de documento. Parâmetros válidos: CC, PA, CE, TI, RC, NIT. |
 | `documentNumber` | `string` | Yes | — | Número do documento a consultar, sem espaços ou pontos. Example: `123456789`. |
 
 ### Example Query
@@ -126,10 +126,10 @@ Este serviço permite acessar multas e infrações associadas a um número de do
 ### Notas
 
 - Serviço SIMIT completo: multas, cursos e acordos de pagamento por pessoa.
-- "Multas" contains traffic violation details with infraction codes and descriptions.
-- "Cursos" shows traffic education courses taken by the person.
-- "AcuerdosPago" displays payment agreements for outstanding fines.
-- Amounts are provided in Colombian Pesos (COP).
+- "Multas" contém os detalhes das infrações de trânsito, com códigos e descrições.
+- "Cursos" mostra os cursos de educação no trânsito feitos pela pessoa.
+- "AcuerdosPago" mostra os acordos de pagamento de multas pendentes.
+- Os valores são informados em pesos colombianos (COP).
 
 Referência Markdown em texto simples
 
@@ -139,4 +139,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/simit/consultar
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Parâmetros de consulta: `documentType`, `documentNumber`

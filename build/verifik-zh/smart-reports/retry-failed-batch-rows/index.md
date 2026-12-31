@@ -139,5 +139,5 @@
 POST https://api.verifik.co/v2/smart-batches/{id}/retry-failed
 ```
 
-- Path params: `id`
-- Body params: `rowIndexes`
+- 路径参数：`id`
+- 请求体参数：`rowIndexes`

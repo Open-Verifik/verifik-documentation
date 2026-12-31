@@ -133,10 +133,10 @@
 | 场景 | 参数 | 结果 |
 | :--- | :--- | :--- |
 | 数据源有记录 | `documentNumber: "860000001"` | 命中时 inConcordatoOrLiquidation 为 true 的 200。 |
-| 缺少必填值 | Omit number and name | 没有检索值时为 409。 |
+| 缺少必填值 | 省略号码和姓名 | 没有检索值时为 409。 |
 | 未知的值 | `documentNumber: "800000111"` | inConcordatoOrLiquidation 为 false 的 200。单纯未命中不是 404。 |
 
-401 when the bearer token is missing or rejected.
+缺少 Bearer 令牌或令牌被拒绝时返回 401。
 
 纯文本 Markdown 参考
 
@@ -146,4 +146,4 @@
 GET https://api.verifik.co/v2/co/superfinanciera/concordatos
 ```
 
-- Query params: `documentNumber`, `businessName`, `documentType`
+- 查询参数：`documentNumber`、`businessName`、`documentType`

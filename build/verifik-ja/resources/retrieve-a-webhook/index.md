@@ -1,13 +1,13 @@
-# Retrieve a Webhook
+# Webhook を取得
 
-> Retrieve a specific webhook using its unique identifier
+> 一意の識別子で特定の Webhook を取得します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/retrieve-a-webhook/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/webhooks/{id}`
 
-We will query by ID any webhook that is stored in our Database.
+データベースに保存されている Webhook を ID で照会します。
 
 ### Headers
 
@@ -20,7 +20,7 @@ We will query by ID any webhook that is stored in our Database.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | 一意の ID を指定するパスパラメータ。 |
 
 ### Example Path Parameters
 
@@ -41,7 +41,7 @@ We will query by ID any webhook that is stored in our Database.
     "client": "613375a1eab2fe08527f81e2",
     "projectFlow": [],
     "isActive": true,
-    "name": "Postman sample",
+    "name": "KYC Onboarding Events",
     "url": "https://your-app.example.com/webhooks/verifik",
     "notification": {
       "success": false,
@@ -55,7 +55,7 @@ We will query by ID any webhook that is stored in our Database.
 }
 ```
 
-#### Error
+#### エラー
 
 ```json
 {
@@ -66,10 +66,10 @@ We will query by ID any webhook that is stored in our Database.
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/webhooks/{id}
 ```
 
-- Path params: `id`
+- パスパラメータ: `id`

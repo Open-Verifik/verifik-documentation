@@ -96,4 +96,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/smart-report-templates/simulated-responses
 ```
 
-- Query params: `country`, `q`
+- Parâmetros de consulta: `country`, `q`

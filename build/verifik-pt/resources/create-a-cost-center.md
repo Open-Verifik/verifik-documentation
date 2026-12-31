@@ -53,63 +53,6 @@ Cria um centro de custo na sua conta. Gerir centros de custo não consome crédi
 }
 ```
 
-### Exemplo de solicitação
-
-#### cURL
-
-```bash
-curl -X POST "https://api.verifik.co/v2/cost-centers" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Operação Espanha","code":"SPAIN-OPS","country":"ES"}'
-```
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "post",
-  url: "https://api.verifik.co/v2/cost-centers",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    name: "Operação Espanha",
-    code: "SPAIN-OPS",
-    country: "ES"
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.post(
-    "https://api.verifik.co/v2/cost-centers",
-    headers={
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-        "Content-Type": "application/json",
-    },
-    json={"name": "Operação Espanha", "code": "SPAIN-OPS", "country": "ES"},
-)
-
-print(response.json())
-```
-
 Referência Markdown em texto simples
 
 ### Endpoint
@@ -118,4 +61,4 @@ Referência Markdown em texto simples
 POST https://api.verifik.co/v2/cost-centers
 ```
 
-- Body params: `name`, `code`, `country`
+- Parâmetros do corpo: `name`, `code`, `country`

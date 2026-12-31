@@ -115,7 +115,7 @@ En vérifiant ces éléments, vous pouvez avoir la certitude que la personne ave
 
 ## Référence de l'API
 
-### Notes
+### Remarques
 
 - Transmettez le numéro sans espaces ni points.
 - Une cédula qui n'est pas éligible à la réimpression en ligne selon les règles de renouvellement du TSE est quand même renvoyée avec succès (`200`) avec `status: "requires_renewal"` et `expired: true`, plutôt qu'une erreur. L'objet `message` bilingue (`es`/`en`) explique que le citoyen doit renouveler le document en personne dans un bureau du TSE.
@@ -159,4 +159,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/cr/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- Paramètres de requête : `documentType`, `documentNumber`

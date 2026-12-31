@@ -132,4 +132,4 @@
 GET https://api.verifik.co/v2/batch-configurations/{id}
 ```
 
-- Path params: `id`
+- 路径参数：`id`

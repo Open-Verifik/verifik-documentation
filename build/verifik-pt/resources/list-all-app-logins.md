@@ -1,13 +1,13 @@
-# List All App Logins
+# Listar todos os logins de aplicativo
 
-> Retrieve a list of all app login attempts with detailed validation information
+> Obtenha uma lista de todas as tentativas de login de aplicativo com informações detalhadas de validação
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/list-all-app-logins/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-logins`
 
-Retrieve a list of all app login attempts with detailed validation information
+Obtenha uma lista de todas as tentativas de login de aplicativo com informações detalhadas de validação
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a list of all app login attempts with detailed validation information
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | `1` | Specifies the page of the results to retrieve. Default is 1 |
-| `populates[]` | `array` | No | — | An array specifying which validations to include (e.g., emailValidation, phoneValidation, biometricValidation) |
-| `sort` | `string` | No | `by` | Field by which to sort the results. Default is by creation date (-createdAt) |
-| `where-existsemailValidation` | `number` | No | — | Filter results where email validation exists (1 to include) |
-| `where-existsphoneValidation` | `number` | No | — | Filter results where phone validation exists (1 to include) |
-| `where-existsbiometricValidation` | `number` | No | — | Filter results where biometric validation exists (1 to include) |
-| `likename` | `string` | No | — | Search results by name (supports partial matching) |
+| `page` | `number` | No | `1` | Especifica a página de resultados a ser obtida. O padrão é 1 |
+| `populates[]` | `array` | No | — | Array que especifica quais validações incluir (por exemplo, emailValidation, phoneValidation, biometricValidation) |
+| `sort` | `string` | No | `by` | Campo pelo qual ordenar os resultados. O padrão é a data de criação (-createdAt) |
+| `where-existsemailValidation` | `number` | No | — | Filtra resultados em que existe validação de e-mail (1 para incluir) |
+| `where-existsphoneValidation` | `number` | No | — | Filtra resultados em que existe validação de telefone (1 para incluir) |
+| `where-existsbiometricValidation` | `number` | No | — | Filtra resultados em que existe validação biométrica (1 para incluir) |
+| `likename` | `string` | No | — | Busca resultados por nome (aceita correspondência parcial) |
 
 ### Example Query
 
@@ -66,12 +66,12 @@ Retrieve a list of all app login attempts with detailed validation information
         "validationMethod": "verificationCode",
         "email": "alex.rivera@example.com",
         "emailData": {
-          "firstName": "Verifik Main Account",
-          "title": "Verifik Client App",
-          "projectName": "Verifik Client App",
-          "contactEmail": "alex.rivera@example.com",
-          "logo": "https://cdn.verifik.co/projects/VerifikClientApp_1726146056389-image.png",
-          "authLink": "https://example.com/sign-in/6266193db77ccc8111730c90?email=alex.rivera@example.com&otp=",
+          "firstName": "Alex Rivera",
+          "title": "Acme Client App",
+          "projectName": "Acme Client App",
+          "contactEmail": "support@example.com",
+          "logo": "https://cdn.verifik.co/projects/example-logo.png",
+          "authLink": "https://access.verifik.co/sign-in/6266193db77ccc8111730c90?email=alex.rivera@example.com&otp=",
           "buttonColor": "#14AE5C",
           "buttonTxtColor": "#FFF"
         },
@@ -79,7 +79,7 @@ Retrieve a list of all app login attempts with detailed validation information
         "expiresAt": "2024-09-13T20:29:17.000Z",
         "extraParams": [],
         "type": "login",
-        "redirectUrl": "https://verifik.app",
+        "redirectUrl": "https://example.com/dashboard",
         "requires2FA": false,
         "ipAddress": "::ffff:172.17.0.1",
         "updatedAt": "2024-09-13T20:19:47.927Z",
@@ -99,4 +99,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/app-logins
 ```
 
-- Query params: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`
+- Parâmetros de consulta: `page`, `populates[]`, `sort`, `where-existsemailValidation`, `where-existsphoneValidation`, `where-existsbiometricValidation`, `likename`

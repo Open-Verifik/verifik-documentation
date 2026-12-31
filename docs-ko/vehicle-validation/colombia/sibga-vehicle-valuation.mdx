@@ -284,13 +284,13 @@ export const structuredData = {
 
 ## API 참조
 
-### Notes
+### 참고 사항
 
-- AppFeature 코드는 **`colombia_api_vehicle_valuation_sibga`**입니다.
-- **`valuation: null`**인 본문도 **HTTP 200**입니다. **`reviewReason`**을 읽으십시오. `model_not_valued_in_period`, `low_confidence_match`, `no_matching_line`, `sibga_search_rejected`.
-- **`documentType`**과 **`documentNumber`**는 함께 보내거나 둘 다 생략해야 합니다.
+- AppFeature 코드는 <strong>`colombia_api_vehicle_valuation_sibga`</strong>입니다.
+- <strong>`valuation: null`</strong>인 본문도 **HTTP 200**입니다. <strong>`reviewReason`</strong>을 읽으십시오. `model_not_valued_in_period`, `low_confidence_match`, `no_matching_line`, `sibga_search_rejected`.
+- <strong>`documentType`</strong>과 <strong>`documentNumber`</strong>는 함께 보내거나 둘 다 생략해야 합니다.
 - 세미트레일러처럼 지원하지 않는 차종은 **404**를 반환합니다.
-- 샌드박스 번호판 **`AA123BA`–`AA123BF`**, **`AA123BH`**, **`AA123BI`**는 서로 다른 평가 차량을 반환합니다. **`AA123BG`**는 `reviewReason: model_not_valued_in_period`인 **200**을 반환합니다. **`AA123BJ`**와 **`ERR40401`**은 **404**입니다. 문서 **`90040401`**은 **404**, **`90050001`**은 **500**입니다.
+- 샌드박스 번호판 **`AA123BA`–`AA123BF`**, **`AA123BH`**, <strong>`AA123BI`</strong>는 서로 다른 평가 차량을 반환합니다. <strong>`AA123BG`</strong>는 `reviewReason: model_not_valued_in_period`인 **200**을 반환합니다. <strong>`AA123BJ`</strong>와 <strong>`ERR40401`</strong>은 **404**입니다. 문서 <strong>`90040401`</strong>은 **404**, <strong>`90050001`</strong>은 **500**입니다.
 - 관련 RUNT 조회: [번호판으로 차량](/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate), [번호판만으로 차량](/verifik-ko/vehicle-validation/colombia/runt-vehicle-by-plate-only).
 
 <details>
@@ -302,6 +302,6 @@ export const structuredData = {
 GET https://api.verifik.co/v2/co/sibga/valuation
 ```
 
-- Query params: `plate`, `documentType`, `documentNumber`, `period`
+- 쿼리 매개변수: `plate`, `documentType`, `documentNumber`, `period`
 
 </details>

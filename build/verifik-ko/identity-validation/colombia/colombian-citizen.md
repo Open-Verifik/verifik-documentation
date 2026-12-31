@@ -106,4 +106,4 @@ flowchart LR
 GET https://api.verifik.co/v2/co/cedula
 ```
 
-- Query params: `documentType`, `documentNumber`
+- 쿼리 매개변수: `documentType`, `documentNumber`

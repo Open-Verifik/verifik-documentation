@@ -20,7 +20,7 @@ Atualiza um centro de custo. Envie só os campos que quer mudar. As solicitaçõ
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | Unique id path parameter. |
+| `id` | `string` | Yes | — | Parâmetro de caminho com o id único. |
 
 ### Body Parameters
 
@@ -66,62 +66,6 @@ Atualiza um centro de custo. Envie só os campos que quer mudar. As solicitaçõ
 
 O id do centro de custo.
 
-### Exemplo de solicitação
-
-#### cURL
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe" \
-  -H "Authorization: Bearer $VERIFIK_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Operação Espanha","active":true}'
-```
-
-#### Node.js
-
-```javascript
-const axios = require("axios");
-
-const config = {
-  method: "put",
-  url: "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-  headers: {
-    "Content-Type": "application/json",
-    "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-  },
-  data: {
-    name: "Operação Espanha",
-    active: true
-  }
-};
-
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
-
-#### Python
-
-```python
-import os
-import requests
-
-response = requests.put(
-    "https://api.verifik.co/v2/cost-centers/6acfbdda92451bac5d0a7ebe",
-    headers={
-        "Authorization": f"Bearer {os.environ['VERIFIK_TOKEN']}",
-        "Content-Type": "application/json",
-    },
-    json={"name": "Operação Espanha", "active": True},
-)
-
-print(response.json())
-```
-
 Referência Markdown em texto simples
 
 ### Endpoint
@@ -130,5 +74,5 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/cost-centers/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `code`, `country`
+- Parâmetros de caminho: `id`
+- Parâmetros do corpo: `name`, `code`, `country`

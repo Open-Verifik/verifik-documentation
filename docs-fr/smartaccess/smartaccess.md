@@ -65,7 +65,7 @@ Les équipes peuvent prévisualiser le rendu exact du parcours d'authentificatio
 
 | Forfait | Personnes gratuites / mois | Chaque personne au-delà de 50 000 | HumanID par utilisateur actif / mois | HumanID par vérification | Remise HumanID |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Pay-as-you-go** | 50 000 | `$0.02` | `$0.20` | `$0.10` | — |
+| **Paiement à l'usage** | 50 000 | `$0.02` | `$0.20` | `$0.10` | — |
 | **SmartBasic** | 50 000 | `$0.015` (-25 %) | `$0.19` | `$0.095` | -5 % |
 | **SmartPlus** | 50 000 | `$0.012` (-40 %) | `$0.17` | `$0.085` | -15 % |
 | **SmartBusiness** | 50 000 | `$0.009` (-55 %) | `$0.15` | `$0.075` | -25 % |

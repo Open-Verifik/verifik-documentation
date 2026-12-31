@@ -1,49 +1,50 @@
 ---
 id: update-a-collection
-title: Update a Collection
-description: 'Update an existing face recognition collection by its unique id. You can change the name, description, project, and optionally sync which people belong to the collection.'
-slug: /resources/update-a-collection
+title: "컬렉션 업데이트"
+sidebar_label: "컬렉션 업데이트"
+description: "고유 ID로 기존 얼굴 인식 컬렉션을 업데이트합니다. 이름, 설명, 프로젝트를 변경할 수 있으며, 선택적으로 컬렉션에 속하는 인물을 동기화할 수 있습니다."
 hide_table_of_contents: true
 keywords:
   - 'v2/face-recognition/collections/{id}'
   - 'PUT /v2/face-recognition/collections/{id}'
+slug: /resources/update-a-collection
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Update a Collection
+# 컬렉션 업데이트
 
 <ApiEndpointWorkbench
 	method="PUT"
 	baseUrl="https://api.verifik.co"
 	path="/v2/face-recognition/collections/{id}"
-	title="Update a Collection"
-	summary="Update a face recognition collection you own by its unique _id. Supports renaming, updating descriptions or project links, and reconciling collection membership via the optional people array."
+	title="컬렉션 업데이트"
+	summary="소유한 얼굴 인식 컬렉션을 고유 _id로 업데이트합니다. 이름 변경, 설명 또는 프로젝트 연결 업데이트, 선택적 people 배열을 통한 컬렉션 구성원 조정을 지원합니다."
 	badges={[
-		{ label: "Syncs with Face Engine", tone: "info" },
-		{ label: "Optional people reconciliation", tone: "warning" },
+		{ label: "얼굴 엔진과 동기화", tone: "info" },
+		{ label: "인물 데이터 조정(선택 사항)", tone: "warning" },
 	]}
 	headers={[
-		{ name: "Content-Type", value: "application/json", required: true, description: "Request body encoding." },
-		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Your Verifik JWT Bearer token." },
+		{ name: "Content-Type", value: "application/json", required: true, description: "요청 본문 인코딩." },
+		{ name: "Authorization", value: "Bearer <token>", required: true, description: "Verifik JWT Bearer 토큰입니다." },
 	]}
 	pathParams={[
-		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "Unique identifier of the collection to update (`_id` in responses)." },
+		{ name: "id", type: "string", required: true, example: "65b9592267cc4f096dbe743d", description: "업데이트할 컬렉션의 고유 식별자입니다(응답의 `_id`)." },
 	]}
 	bodyParams={[
-		{ name: "name", type: "string", required: true, example: "Updated name", description: "Display name for the collection (required on every update request)." },
-		{ name: "description", type: "string", required: false, example: "Updated description", description: "Optional description." },
-		{ name: "project", type: "string", required: false, description: "Optional project ObjectId to associate with the collection." },
-		{ name: "people", type: "object[]", required: false, description: "Optional list of person objects with `_id` or `id`; when sent, collection membership is reconciled." },
+		{ name: "name", type: "string", required: true, example: "Updated name", description: "컬렉션의 표시 이름입니다(모든 업데이트 요청에 필수)." },
+		{ name: "description", type: "string", required: false, example: "Updated description", description: "설명(선택 사항)." },
+		{ name: "project", type: "string", required: false, description: "컬렉션과 연결할 프로젝트 ObjectId입니다(선택 사항)." },
+		{ name: "people", type: "object[]", required: false, description: "`_id` 또는 `id`가 있는 인물 객체 목록입니다(선택 사항). 전송하면 컬렉션 구성원이 이에 맞게 조정됩니다." },
 	]}
 	sampleParams={{ id: "65b9592267cc4f096dbe743d" }}
-	sampleBody={{ name: "Updated name", description: "Updated description" }}
+	sampleBody={{ name: "Updated name", description: "업데이트된 설명" }}
 	responses={[
 		{
 			status: 200,
 			id: "200-ok",
 			label: "200 OK",
-			description: "Updated collection object.",
+			description: "업데이트된 컬렉션 객체.",
 			body: {
 				data: {
 					__v: 0,
@@ -64,22 +65,22 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## Notes
+## 참고
 
-- **`name`**: Required on every update request body.
-- **`people`**: When provided, the API reconciles collection membership against the listed person IDs.
-- **Face recognition sync**: The server also syncs collection metadata with Verifik's face recognition service when name or description change.
+- **`name`**: 모든 업데이트 요청 본문에 필수입니다.
+- **`people`**: 제공하면 API가 나열된 인물 ID에 맞춰 컬렉션 구성원을 조정합니다.
+- **얼굴 인식 동기화**: 이름이나 설명이 변경되면 서버는 컬렉션 메타데이터를 Verifik의 얼굴 인식 서비스와도 동기화합니다.
 
 <details>
-<summary>Plaintext Markdown Reference</summary>
+<summary>일반 텍스트 Markdown 레퍼런스</summary>
 
-### Endpoint
+### 엔드포인트
 
 ```
 PUT https://api.verifik.co/v2/face-recognition/collections/{id}
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Path params: `id` (required). Body: `name` (required), `description`, `project`, `people`.
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 경로 매개변수: `id`(필수). 본문: `name`(필수), `description`, `project`, `people`.
 
 </details>

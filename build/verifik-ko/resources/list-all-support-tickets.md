@@ -1,13 +1,13 @@
-# List All Support Tickets
+# 모든 지원 티켓 목록 조회
 
-> Retrieve a list of all support tickets with optional filtering and pagination
+> 선택적 필터와 페이지네이션으로 모든 지원 티켓 목록을 조회합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/resources/list-all-support-tickets/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/support-tickets`
 
-Retrieve a list of support tickets with optional filtering and pagination.
+선택적 필터와 페이지네이션으로 지원 티켓 목록을 조회합니다.
 
 ### Headers
 
@@ -20,11 +20,11 @@ Retrieve a list of support tickets with optional filtering and pagination.
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `number` | No | — | Page number for pagination. Example: `1`. |
-| `limit` | `number` | No | — | Number of items per page. Example: `10`. |
-| `status` | `string` | No | — | Filter by ticket status. Example: `open`. |
-| `category` | `string` | No | — | Filter by ticket category. Example: `technical`. |
-| `priority` | `string` | No | — | Filter by ticket priority. Example: `high`. |
+| `page` | `number` | No | — | 페이지네이션용 페이지 번호. Example: `1`. |
+| `limit` | `number` | No | — | 페이지당 항목 수입니다. Example: `10`. |
+| `status` | `string` | No | — | 티켓 상태로 필터링. Example: `open`. |
+| `category` | `string` | No | — | 티켓 카테고리로 필터링. Example: `technical`. |
+| `priority` | `string` | No | — | 티켓 우선순위로 필터링. Example: `high`. |
 
 ### Example Query
 
@@ -81,7 +81,7 @@ Retrieve a list of support tickets with optional filtering and pagination.
 }
 ```
 
-#### Error
+#### 오류
 
 ```json
 {
@@ -93,10 +93,10 @@ Retrieve a list of support tickets with optional filtering and pagination.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 GET https://api.verifik.co/v2/support-tickets
 ```
 
-- Query params: `page`, `limit`, `status`, `category`, `priority`
+- 쿼리 매개변수: `page`, `limit`, `status`, `category`, `priority`

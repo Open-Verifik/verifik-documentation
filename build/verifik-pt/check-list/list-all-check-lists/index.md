@@ -109,7 +109,7 @@ Liste as Check Lists guardadas no cliente autenticado. Os resultados pertencem a
 
 Use `search` (ou `text`) para filtrar por nome. Envie `page` quando quiser metadados de paginação. Omita `page` para receber o array correspondente em `data` sem os campos `total` / `pages`.
 
-### Notes
+### Observações
 
 - As listas pertencem ao cliente do JWT. Você não pode ler as listas de outro cliente.
 - A ordenação é sempre pelo `updatedAt` mais recente primeiro.
@@ -126,4 +126,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/check-lists
 ```
 
-- Query params: `page`, `perPage`, `limit`, `search`, `text`
+- Parâmetros de consulta: `page`, `perPage`, `limit`, `search`, `text`

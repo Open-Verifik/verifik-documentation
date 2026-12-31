@@ -1,9 +1,8 @@
 ---
 id: identity-phone-social
-title: "Global - Phone Social"
-description: "Online presence for a phone number worldwide via GET or POST /v2/look-ups/phone-social: the online services the number is registered with. Fixed price per successful lookup."
-sidebar_label: "🌐 Global - Phone Social"
-slug: /identity/phone-social
+title: "Global - Presença on-line por telefone"
+sidebar_label: "🌐 Global — Telefone e redes sociais"
+description: "Presença online de um número de telefone em qualquer país via GET ou POST /v2/look-ups/phone-social: os serviços online em que o número está cadastrado. Preço fixo por consulta bem-sucedida."
 hide_table_of_contents: true
 keywords:
   - v2/look-ups/phone-social
@@ -12,18 +11,19 @@ keywords:
   - 'https://api.verifik.co/v2/look-ups/phone-social'
   - GET /v2/look-ups/phone-social
   - POST /v2/look-ups/phone-social
+slug: /identity/phone-social
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Global - Phone Social
+# Global - Presença on-line por telefone
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/look-ups/phone-social"
-	title="Global - Phone Social"
-	summary="The Phone Social service returns the online services (messaging, social, commerce and similar) a worldwide phone number is registered with. It does not return the owner name, gender, addresses or line details. Send countryCode (numeric calling code) and phone (national number, no country prefix) via GET (query) or POST (JSON body)."
+	title="Global - Presença on-line por telefone"
+	summary="O serviço Phone Social retorna os serviços online (mensagens, redes sociais, comércio e similares) em que um número de telefone de qualquer país está cadastrado. Ele não retorna nome do titular, gênero, endereços nem dados da linha. Envie countryCode (código numérico do país) e phone (número nacional, sem código do país) via GET (consulta) ou POST (corpo JSON)."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -43,14 +43,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "countryCode",
 			"type": "string",
 			"required": true,
-			"description": "Numeric calling code, not ISO2. Example: 57 for Colombia, 1 for the United States.",
+			"description": "Código de discagem numérico, não ISO2. Exemplo: 57 para a Colômbia, 1 para os Estados Unidos.",
 			"example": "57"
 		},
 		{
 			"name": "phone",
 			"type": "string",
 			"required": true,
-			"description": "National number of the line to look up, without the country prefix, spaces, or punctuation.",
+			"description": "Número nacional da linha a consultar, sem o código do país, espaços ou pontuação.",
 			"example": "3006094511"
 		}
 	]}
@@ -124,32 +124,32 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-## API Reference
+## Referência da API
 
-#### Pricing
+#### Preços
 
-**Fixed price per successful lookup** — the same price as the **Online presence** component of [Phone Lookup](/identity/phone-lookup). Use this endpoint when you only need this data and want a predictable cost per call. A **404** (nothing found) is never charged.
+**Preço fixo por consulta bem-sucedida** — o mesmo do componente **Presença online** do [Phone Lookup](/verifik-pt/identity/phone-lookup). Use este endpoint quando precisar apenas desses dados e quiser um custo previsível por chamada. Um **404** (nada encontrado) nunca é cobrado.
 
-[Phone Lookup](/identity/phone-lookup) (`/v2/look-ups/phone`) returns identity, line details and online presence together with **dynamic pricing** (you pay for each component returned). The single-component endpoints are:
+A [consulta de telefone](/verifik-pt/identity/phone-lookup) (`/v2/look-ups/phone`) retorna identidade, detalhes da linha e presença online juntos, com **preço dinâmico** (você paga por cada componente retornado). Os endpoints de componente único são:
 
-| Endpoint | Returns | Price |
+| Endpoint | Retorna | Preço |
 | --- | --- | --- |
-| [`/v2/look-ups/id-enrichment`](/identity/phone-identity-enrichment) | Owner identity: `name`, `gender`, `addresses` | Fixed |
-| [`/v2/look-ups/phone-basic`](/identity/phone-basic) | Line details: carrier, line type, activity, porting | Fixed |
-| [`/v2/look-ups/phone-social`](/identity/phone-social) | Online presence: registered online services | Fixed |
-| [`/v2/look-ups/phone`](/identity/phone-lookup) | All of the above when available | Dynamic (sum of components returned) |
+| [`/v2/look-ups/id-enrichment`](/verifik-pt/identity/phone-identity-enrichment) | Identidade do titular: `name`, `gender`, `addresses` | Fixo |
+| [`/v2/look-ups/phone-basic`](/verifik-pt/identity/phone-basic) | Detalhes da linha: operadora, tipo, atividade, portabilidade | Fixo |
+| [`/v2/look-ups/phone-social`](/verifik-pt/identity/phone-social) | Presença on-line: serviços on-line cadastrados | Fixo |
+| [`/v2/look-ups/phone`](/verifik-pt/identity/phone-lookup) | Todos os anteriores, quando disponíveis | Dinâmico (soma dos componentes retornados) |
 
-Per-plan prices are listed on your dashboard pricing page.
+Os preços por plano estão na página de preços do seu painel.
 
-### Notes
+### Notas
 
-- **GET** and **POST** are both supported. POST accepts the same fields in a JSON body.
-- `countryCode` is the **numeric calling code** (for example `57`), not an ISO2 country code such as `CO`.
-- Send `phone` as the **national number only** — do not prefix the country code again.
-- A number with no registered online services returns **404** and is not charged.
-- **Fixed price** per successful lookup. A **404** means nothing was found and is **never charged**.
-- The request answers within 55 seconds. A slow lookup returns **409** with `Endpoint timed out, try again later.` and is not charged.
-- This endpoint does **not** prove the caller owns the handset. For OTP verification, use [Phone Validations](/resources/phone-validations).
+- **GET** e **POST** são aceitos. O POST aceita os mesmos campos em um corpo JSON.
+- `countryCode` é o **código de discagem numérico** (por exemplo `57`), não um código de país ISO2 como `CO`.
+- Envie `phone` **apenas como número nacional**: não repita o código do país.
+- Um número sem serviços online cadastrados retorna **404** e não é cobrado.
+- **Preço fixo** por consulta bem-sucedida. Um **404** significa que nada foi encontrado e **nunca é cobrado**.
+- A requisição responde em até 55 segundos. Uma consulta lenta retorna **409** com `Endpoint timed out, try again later.` e não é cobrada.
+- Este endpoint **não** prova que quem chama é dono do aparelho. Para verificação por OTP, use as [validações de telefone](/verifik-pt/resources/phone-validations).
 
 <details>
 <summary>Referência Markdown em texto simples</summary>
@@ -160,6 +160,6 @@ Per-plan prices are listed on your dashboard pricing page.
 GET https://api.verifik.co/v2/look-ups/phone-social
 ```
 
-- Query params: `countryCode`, `phone`
+- Parâmetros de consulta: `countryCode`, `phone`
 
 </details>

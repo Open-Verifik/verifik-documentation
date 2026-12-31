@@ -1,13 +1,17 @@
-# Liveness Detection
+# 라이브니스 감지
 
-> Detect if a face is live or from a static image/video
+> 얼굴이 실제인지 정적 이미지/영상인지 감지합니다
 > Canonical docs: https://docs.verifik.co/verifik-ko/biometrics/liveness/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/face-recognition/liveness`
 
-Detects whether a submitted face image comes from a live person or a spoof (photo, screen replay, printed copy). Returns a liveness score and a pass/fail outcome based on a minimum score threshold.
+제출된 얼굴 이미지가 실제 사람인지 위조(인쇄 사진, 화면 재촬영, 동영상 재생, 3D 마스크)인지 감지합니다. 단일 이미지의 라이브니스 점수와 liveness_min_score에 따른 통과/실패 결과를 반환합니다.
+
+- iBeta 레벨 2 인증
+- ISO 30107 레벨 1 및 2 PAD
+- 단일 이미지 패시브 확인
 
 ### Headers
 
@@ -20,10 +24,10 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `os` | `string` | Yes | — | Origin of capture. Suggested: DESKTOP, IOS, ANDROID. |
-| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an https URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
-| `collectionid` | `string` | No | — | Optional collection to associate with the liveness attempt. |
-| `livenessminscore` | `number` | No | `0.6` | Threshold for pass/fail. Default: 0.6. |
+| `os` | `string` | Yes | — | 캡처 출처. 권장 값: `DESKTOP`, `IOS`, `ANDROID`. Values: `DESKTOP`, `IOS`, `ANDROID`. |
+| `image` | `string` | Yes | — | Base64 image data (data URI or raw base64). If an `https` URL is provided, it will be downloaded and converted internally. Example: `<base64 or https url>`. |
+| `collection_id` | `string` | No | — | 라이브니스 시도와 연결할 선택적 컬렉션 ID(인증된 고객을 기준으로 검증됨). |
+| `liveness_min_score` | `number` | No | `0.6` | 통과/실패 임계값. 통과 여부는 `liveness_score > min_score`로 결정됩니다. Example: `0.6`. |
 
 ### Example Request Body
 
@@ -37,7 +41,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 
 ### Sample Responses
 
-#### 200
+#### 200 OK
+
+liveness_min_score를 초과하는 점수로 실제 얼굴이 감지되었습니다.
 
 ```json
 {
@@ -54,7 +60,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-#### 401/403
+#### 401 Unauthorized
+
+Authorization Bearer 토큰이 없거나 유효하지 않습니다.
 
 ```json
 {
@@ -63,7 +71,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-#### 401/403 (2)
+#### 403 Forbidden
+
+만료된 Bearer 토큰.
 
 ```json
 {
@@ -72,7 +82,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-#### 409
+#### 409 MissingParameter
+
+요청 본문에서 필수 매개변수가 누락되었습니다.
 
 ```json
 {
@@ -81,7 +93,9 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-#### 500
+#### 500 Error
+
+예기치 않은 서버 오류입니다.
 
 ```json
 {
@@ -90,32 +104,36 @@ Detects whether a submitted face image comes from a live person or a spoof (phot
 }
 ```
 
-> **TIP: Looking for ID card anti-spoofing?**
-This endpoint verifies **face liveness** (live person vs. selfie spoof). To verify that an **identity document image** is a genuine physical card—not a screen replay, printed copy, swapped portrait, or digital edit—see [Document Liveness](/resources/document-liveness).
+점수 중심 엔드포인트는 [`POST /v2/face-recognition/liveness-score`](/verifik-ko/biometrics/liveness-score)를 참고하세요.
 
-### Presentation attack detection (PAD)
+> **TIP: 신분증 위조 방지를 찾고 계신가요?**
+이 엔드포인트는 **얼굴 라이브니스**(실제 사람인지 위조된 셀카인지)를 확인합니다. **신분증 이미지**가 화면 재촬영, 인쇄 사본, 사진 교체, 디지털 편집이 아닌 진짜 실물 카드인지 확인하려면 [문서 라이브니스](/verifik-ko/resources/document-liveness)를 참고하세요.
 
-Verifik’s face liveness uses our biometric stack with presentation attack detection (PAD). Liveness is **iBeta Level 2 certified** and aligned with **ISO 30107 Level 1 and Level 2**. It is designed to detect common spoofing vectors such as **printed photos, video replay, and 3D masks**, using a single-image liveness check.
+## 프레젠테이션 공격 탐지(PAD)
 
-### Image requirements
+Verifik의 얼굴 라이브니스는 프레젠테이션 공격 탐지(PAD)를 갖춘 자체 생체 인식 기술을 사용합니다. 라이브니스는 **iBeta Level 2 인증**을 받았으며 **ISO 30107 Level 1 및 Level 2**에 부합합니다. 단일 이미지 라이브니스 검사로 **인쇄 사진, 동영상 재생, 3D 마스크** 같은 일반적인 위조 수단을 탐지하도록 설계되었습니다.
 
-Liveness rejects unusable frames before scoring them, so capture quality drives your pass rate. The frame must contain a single fully visible face with a face box of at least `224x224` pixels, at least 25 pixels of padding from the image borders, at least 80 pixels between the pupils, and no more than ±30 degrees of pitch or yaw. Sunglasses and fish-eye lenses are not supported.
+## 이미지 요구 사항
 
-See [Face Image Requirements](/biometrics/face-image-requirements) for the full rules, the rejection reason codes and the guidance to show users for each one.
+라이브니스는 점수를 매기기 전에 사용할 수 없는 프레임을 거부하므로, 캡처 품질이 통과율을 좌우합니다. 프레임에는 완전히 보이는 얼굴이 하나만 있어야 하며, 얼굴 영역은 최소 `224x224`픽셀, 이미지 테두리로부터의 여백은 최소 25픽셀, 동공 간 거리는 최소 80픽셀, 상하 또는 좌우 각도는 ±30도 이내여야 합니다. 선글라스와 어안 렌즈는 지원되지 않습니다.
 
-### Notes
+전체 규칙, 거부 사유 코드, 각 코드별로 사용자에게 표시할 안내는 [얼굴 이미지 요구 사항](/verifik-ko/biometrics/face-image-requirements)을 참고하세요.
 
-- Ensure `Authorization: Bearer <token>` is present; otherwise you will receive 401/403.
-- `image` may be base64 or an `https` URL. If URL, the service fetches and converts it internally.
-- Pass/fail is determined by `liveness_score > min_score` (default `min_score` is 0.6, configurable via `liveness_min_score`).
-- Optional `collection_id` is validated for the authenticated client.
+## 참고
+
+- `Authorization: Bearer <token>`이 있는지 확인하세요. 없으면 `401`/`403`을 받게 됩니다.
+- `image`는 base64 또는 `https` URL일 수 있습니다. URL이면 서비스가 내부에서 가져와 변환합니다.
+- 통과/실패는 `liveness_score > min_score`로 결정됩니다(기본 `min_score`는 `0.6`이며 `liveness_min_score`로 설정할 수 있습니다).
+- 선택 항목인 `collection_id`는 인증된 클라이언트를 기준으로 검증됩니다.
 
 일반 텍스트 Markdown 레퍼런스
 
-### Endpoint
+### 엔드포인트
 
 ```
 POST https://api.verifik.co/v2/face-recognition/liveness
 ```
 
-- Body params: `os`, `image`, `collectionid`, `livenessminscore`
+- 헤더: `Content-Type: application/json`, `Authorization: Bearer <token>`
+- 필수 매개변수: `os`(`DESKTOP` | `IOS` | `ANDROID`), `image`(base64 또는 https URL).
+- 선택 매개변수: `collection_id`(string), `liveness_min_score`(number, 기본값 `0.6`).

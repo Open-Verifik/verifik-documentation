@@ -1,8 +1,8 @@
 ---
 id: business-validation-spain-tax-id-validation
-title: Spain — Tax ID Validation (NIF / NIE / CIF)
-description: Validate Spanish fiscal identification codes (NIF, NIE, CIF) with cryptographic checksum validation, entity type breakdown, and VIES registration status.
-slug: /business-validation/spain-tax-id-validation
+title: "スペイン — 納税者番号の検証（NIF / NIE / CIF）"
+sidebar_label: "🇪🇸 スペイン — 税務番号の検証 (NIF / NIE / CIF)"
+description: "スペインの納税者識別コード（NIF、NIE、CIF）を、暗号学的チェックサム検証、事業体の種類の判別、VIES 登録状況とともに検証します。"
 hide_table_of_contents: true
 keywords:
   - v2/es/tax-id/validate
@@ -13,36 +13,37 @@ keywords:
   - spain nif validation
   - spain cif validation
   - spanish tax id verification
+slug: /business-validation/spain-tax-id-validation
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# Spain — Tax ID Validation (NIF / NIE / CIF)
+# スペイン — 納税者番号の検証（NIF / NIE / CIF）
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v2/es/tax-id/validate"
-	title="Spain — Tax ID Validation (NIF / NIE / CIF)"
-	summary="Validate a Spanish tax identifier against official cryptographic control formulas and the official tax authority database."
+	title="スペイン — 納税者番号の検証（NIF / NIE / CIF）"
+	summary="スペインの納税者識別子を、公式の暗号学的な検証式と税務当局の公式データベースで検証します。"
 	headers={[
 		{
 			"name": "Content-Type",
 			"value": "application/json",
 			"required": true,
-			"description": "Request payload format"
+			"description": "リクエスト本文の形式"
 		},
 		{
 			"name": "Accept",
 			"value": "application/json",
 			"required": true,
-			"description": "Response format"
+			"description": "レスポンス形式"
 		},
 		{
 			"name": "Authorization",
 			"value": "Bearer <token>",
 			"required": true,
-			"description": "Client JWT authentication token"
+			"description": "クライアントの JWT 認証トークン"
 		}
 	]}
 	queryParams={[
@@ -50,14 +51,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "documentNumber",
 			"type": "string",
 			"required": true,
-			"description": "Spanish fiscal identifier to validate (e.g., A28015865, 12345678Z, Y1234567X).",
+			"description": "検証するスペインの納税者識別子（例: A28015865、12345678Z、Y1234567X）。",
 			"example": "A28015865"
 		},
 		{
 			"name": "documentType",
 			"type": "string",
 			"required": false,
-			"description": "Explicit document classification (NIF, NIE, or CIF). If omitted, the service infers type automatically from syntax.",
+			"description": "書類区分の明示的な指定（NIF、NIE、CIF）。省略した場合は、構文から種類を自動的に推定します。",
 			"example": "CIF"
 		}
 	]}
@@ -126,43 +127,43 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-The **Spain Tax ID Validation API** authenticates Spanish fiscal identification codes, verifying natural citizens (*NIF*), foreign residents (*NIE*), and corporate entities (*CIF*).
+**スペイン納税者番号検証 API** は、スペインの納税者識別コードを認証し、国民（*NIF*）、外国人居住者（*NIE*）、法人（*CIF*）を確認します。
 
-The service evaluates official check-digit algorithms (modulo 23 control letters for personal NIF/NIE and modulo 11 checksums for corporate CIFs), classifies the legal structure and province of incorporation, and cross-references registration in the European VIES database.
-
----
-
-## API Reference
-
-### Notes
-
-- **Entity Types in CIFs:** The initial letter designates the legal form (`A`: Sociedad Anónima, `B`: Sociedad de Responsabilidad Limitada, `C`: Sociedad Colectiva, `G`: Asociaciones, etc.).
-- **Province Determination:** The first two digits of the numerical block identify the provincial delegation of incorporation (e.g., `28` for Madrid, `08` for Barcelona).
-- **VIES Registration:** The `viesRegistered` flag indicates whether the entity has an active intra-Community VAT operator listing with the official tax authority.
+このサービスは、公式のチェックディジットアルゴリズム（個人の NIF/NIE にはモジュロ 23 の検査文字、法人の CIF にはモジュロ 11 のチェックサム）を評価し、法的形態と設立県を分類し、欧州の VIES データベースで登録状況を照合します。
 
 ---
 
-## Sandbox Probes
+## API リファレンス
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 注意事項
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **CIF の事業体の種類:** 先頭の文字は法的形態を示します（`A`: Sociedad Anónima、`B`: Sociedad de Responsabilidad Limitada、`C`: Sociedad Colectiva、`G`: Asociaciones など）。
+- **県の判定:** 数字ブロックの最初の 2 桁は、設立地の県支局を示します（例: `28` はマドリード、`08` はバルセロナ）。
+- **VIES 登録:** `viesRegistered` フラグは、その事業体が税務当局に EU 域内 VAT 事業者として有効に登録されているかどうかを示します。
+
+---
+
+## サンドボックスでのテスト
+
+サンドボックスモードで次のテスト用パラメータを使うと、本番クレジットを消費せずに各レスポンスを再現できます。
+
+| シナリオ | 渡すパラメータ | 想定される HTTP ステータスと結果 |
 | :--- | :--- | :--- |
-| **Valid Corporate CIF (Sociedad Anónima)** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
-| **Valid Individual DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
-| **Invalid Check Digit** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
-| **Not Found** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `documentNumber` | `409 Conflict` — `code: "MissingParameter"` |
+| **有効な法人 CIF（Sociedad Anónima）** | `documentNumber: "A28015865"` | `200 OK` — `valid: true`, `documentType: "CIF"`, `entityTypeDescription: "Sociedad Anónima"`, `province: "Madrid"`, `businessName: "TELEFONICA SA"` |
+| **有効な個人の DNI / NIF** | `documentNumber: "12345678Z"` | `200 OK` — `valid: true`, `documentType: "NIF"`, `category: "INDIVIDUAL_DNI"` |
+| **無効なチェックディジット** | `documentNumber: "A28015860"` | `200 OK` — `valid: false`, `expectedCheckCharacter: "5"` |
+| **見つかりません** | `documentNumber: "999999999"` | `404 Not Found` — `code: "NotFound"` |
+| **パラメータ不足** | `documentNumber` を省略 | `409 Conflict` — `code: "MissingParameter"` |
 
 <details>
 <summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
+### エンドポイント
 
 ```
 GET https://api.verifik.co/v2/es/tax-id/validate
 ```
 
-- Query params: `documentNumber`, `documentType`
+- クエリパラメータ: `documentNumber`、`documentType`
 
 </details>

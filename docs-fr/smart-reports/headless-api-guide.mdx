@@ -558,7 +558,7 @@ Les points de terminaison SmartReports valident les schémas de requête avec Jo
 
 ### Tableau de référence des erreurs
 
-| Statut HTTP | `code` | `message` / Cause | Résolution |
+| Statut HTTP | `code` | `message` / cause | Résolution |
 | --- | --- | --- | --- |
 | `401` | `Unauthorized` | En-tête `Authorization: Bearer <VERIFIK_JWT>` manquant, expiré ou invalide. | Renouvelez ou émettez un JWT par client valide (`POST /v2/auth/...`). |
 | `403` | `Forbidden` | Renvoyé par `smartReportAuthGuard` de Smart-Agent lorsqu'une route SmartReports/Batch/Template/Preset est appelée sans JWT Bearer par client (l'exécution via le service partagé x402 est bloquée). | Transmettez votre propre en-tête client `Authorization: Bearer <VERIFIK_JWT>`. |

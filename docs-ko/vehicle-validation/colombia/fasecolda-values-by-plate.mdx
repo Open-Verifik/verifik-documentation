@@ -282,7 +282,7 @@ Verifik의 Fasecolda 번호판 기반 차량 가치 조회 API는 번호판만�
 - **종합 제원 및 상업 가치 데이터**: Fasecolda 코드(`code` / `homoloCode`), 제조사(`marke`), 세부 모델(`line1`, `line2`, `line3`), 차종(`class`), 카테고리(`category`), 배기량(`cylinderCapacity`), 연료(`fuel`), 변속기(`transmission`), 기준 상업 가격(`bcpp`), 연식별 가격(`valueModel`)을 반환합니다.
 - **교차 소스 투명성 및 신뢰도 점수 분석**: 교차 매칭 시 가중 신뢰도 점수(`0.60`~`1.00`)와 감점 사유(`matchDetails.penalties`)를 상세히 제공합니다.
 
-### Notes
+### 참고 사항
 
 - **이중 소스 커버리지(승용차 및 오토바이)**: 번호판이 기본 평가 인덱스에 직접 등록된 경우 정확한 Fasecolda 레코드를 반환합니다(`matchSource` 생략). 번호판이 직접 인덱싱되지 않은 경우(특히 오토바이), 공식 보조 차량 등록소에서 제원을 검증한 뒤 Fasecolda 카탈로그와 매칭합니다(`matchSource: "runt_fallback"`).
 - **신뢰도 계산 공식(`matchConfidence` 및 `matchDetails`)**: 교차 소스 매칭은 `0.55 * textScore + 0.25 * ccScore + 0.20 * yearScore` 공식을 사용하여 `0.00`~`1.00` 범위로 산정되며 최소 임계값은 `0.60`입니다.
@@ -301,6 +301,6 @@ Verifik의 Fasecolda 번호판 기반 차량 가치 조회 API는 번호판만�
 GET https://api.verifik.co/v2/co/fasecolda/values-by-plate
 ```
 
-- Query params: `plate`
+- 쿼리 매개변수: `plate`
 
 </details>

@@ -112,4 +112,4 @@ Referência Markdown em texto simples
 PUT https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`
+- Parâmetros do corpo: `phone`, `countryCode`, `otp`, `project`, `projectFlow`, `phoneGateway`

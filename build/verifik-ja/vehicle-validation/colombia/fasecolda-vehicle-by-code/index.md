@@ -144,4 +144,4 @@ Fasecolda の codeFasecolda（車種・グレード等のカタログコード�
 GET https://api.verifik.co/v2/co/fasecolda/values-by-code
 ```
 
-- Query params: `codeFasecolda`
+- クエリパラメータ: `codeFasecolda`

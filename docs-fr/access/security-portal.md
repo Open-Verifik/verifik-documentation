@@ -28,7 +28,7 @@ https://access.verifik.co/account/security?token=<END_USER_SESSION_JWT>&tab=pass
 
 Les jetons de session utilisateur ne peuvent consulter et révoquer que leurs propres `AuthSession` au sein du même couple `{ authUser, project }` :
 
-| Endpoint | Méthode | Auth | Comportement |
+| Endpoint | Méthode | Authentification | Comportement |
 | --- | --- | --- | --- |
 | `/v3/auth/sessions` | `GET` | JWT utilisateur final ou opérateur | Liste les sessions (`status=active\|revoked\|expired\|all`, `page`, `perPage`). Les jetons utilisateur sont strictement limités à leur propre `{ authUser, project }` et renvoient `isCurrent: true` sur la session active |
 | `/v3/auth/sessions/:id/revoke` | `POST` | JWT utilisateur final ou opérateur | Révoque une session (`{ "reason": "user_revoked" }`). Les appels utilisateur échouent par sécurité (`404`) pour toute session d'un autre utilisateur ou projet |

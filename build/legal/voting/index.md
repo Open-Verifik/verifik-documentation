@@ -3,55 +3,36 @@
 > Retrieve voting information for Colombian citizens
 > Canonical docs: https://docs.verifik.co/legal/voting/
 
-## Retrieve Voting Information for Colombian Citizens
-
 ### Endpoint
 
-```
-https://api.verifik.co/v2/co/registraduria/votacion
-```
+**GET** `https://api.verifik.co/v2/co/registraduria/votacion`
 
-The Voting Information service allows you to retrieve voting details from the "Registraduría Nacional del Estado Civil" for Colombian citizens. By providing the citizen's document number, you can access information such as their address, department, municipality, polling table, and voting station.
-
-This service is valuable for verifying voter registration and facilitating the voting process.
+Retrieve voting details from the Registraduría Nacional del Estado Civil for a Colombian citizen by document number: address, department, municipality, polling table and voting station.
 
 ### Headers
 
-| Name          | Value              |
-| ------------- | ------------------ |
-| Content-Type  | `application/json` |
-| Authorization | `Bearer <token>`   |
+| Name | Value | Required |
+| :--- | :--- | :--- |
+| `Content-Type` | `application/json` | Yes |
+| `Authorization` | `Bearer <token>` | Yes |
 
 ### Query Parameters
 
-| Name           | Type   | Required? | Description                                    | Example      |
-| -------------- | ------ | --------- | ---------------------------------------------- | ------------ |
-| documentNumber | String | True      | Document number of the person to consult, without spaces or points. | `123456789`  |
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `documentNumber` | `String` | Yes | — | Document number of the person to consult, without spaces or points. Example: `123456789`. |
 
-### Request
+### Example Query
 
-```javascript
-import axios from 'axios';
-
-const options = {
-  method: 'GET',
-  url: 'https://api.verifik.co/v2/co/registraduria/votacion',
-  params: {documentNumber: '123456789'},
-  headers: {
-    Accept: 'application/json',
-    Authorization: 'Bearer <your_token>'
-  }
-};
-
-try {
-  const { data } = await axios.request(options);
-  console.log(data);
-} catch (error) {
-  console.error(error);
+```json
+{
+  "documentNumber": "123456789"
 }
 ```
 
-### Response
+### Sample Responses
+
+#### 200
 
 ```json
 {
@@ -72,7 +53,7 @@ try {
 }
 ```
 
-### Error Responses
+#### 400
 
 ```json
 {
@@ -82,6 +63,8 @@ try {
 }
 ```
 
+## Retrieve Voting Information for Colombian Citizens
+
 ## Use Cases
 
 - **Voter Registration Verification**: Confirm voter registration status
@@ -89,3 +72,13 @@ try {
 - **Demographic Analysis**: Analyze voter distribution and demographics
 - **Election Monitoring**: Track voter participation and registration
 - **Civic Engagement**: Support democratic processes and voter education
+
+Plaintext Markdown Reference
+
+### Endpoint
+
+```
+GET https://api.verifik.co/v2/co/registraduria/votacion
+```
+
+- Query params: `documentNumber`

@@ -1,53 +1,53 @@
-# The Data Retention Policy Object
+# O objeto Data Retention Policy
 
-> The Data Retention Policy object defines storage duration, modes, and purge behavior across media types.
+> O objeto Data Retention Policy define a duração do armazenamento, os modos e o comportamento de eliminação para cada tipo de mídia.
 
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/data-retention/the-data-retention-policy-object/
-### Overview
+### Visão geral
 
-The Data Retention Policy object represents storage rules applied to your account, projects, or individual project flows. It governs whether KYC images and personal data are kept indefinitely, stored for a specific duration, or deleted immediately upon verification.
+O objeto Data Retention Policy representa as regras de armazenamento aplicadas à sua conta, aos projetos ou a fluxos de projeto individuais. Ele determina se as imagens de KYC e os dados pessoais são mantidos indefinidamente, armazenados por um período específico ou excluídos imediatamente após a verificação.
 
-### Attributes
+### Atributos
 
 #### `mode`
-**Type:** String
-**Values:** `"store"` | `"ephemeral"` | `"none"`
-**Default:** `"store"`
+**Tipo:** String
+**Valores:** `"store"` | `"ephemeral"` | `"none"`
+**Padrão:** `"store"`
 
-The primary storage mode for the entity. When specified at the top level, it acts as the default mode for all sub-types.
+O modo de armazenamento principal da entidade. Quando especificado no nível superior, funciona como modo padrão para todos os subtipos.
 
 #### `types`
-**Type:** Object
-**Required:** Yes
+**Tipo:** Object
+**Obrigatório:** Sim
 
-Per-media granular retention rules. Contains the following sub-objects:
+Regras de retenção detalhadas por tipo de mídia. Contém os seguintes subobjetos:
 
-- **`types.documentImages`**: Front and back document photos.
-- **`types.faceImages`**: Facial photos and selfies captured during biometric validation.
-- **`types.ocrExtraction`**: Text data extracted from the document.
-- **`types.documentLiveness`**: Document tilt and liveness check photos.
+- **`types.documentImages`**: fotos da frente e do verso do documento.
+- **`types.faceImages`**: fotos do rosto e selfies capturadas durante a validação biométrica.
+- **`types.ocrExtraction`**: dados de texto extraídos do documento.
+- **`types.documentLiveness`**: fotos de inclinação do documento e da checagem de vivacidade.
 
-Each sub-object contains:
+Cada subobjeto contém:
 * `mode` (String): `"store"` | `"ephemeral"` | `"none"`
-* `retentionHours` (Number | null): How many hours to keep stored media. `null` or omitted means keep indefinitely until manually erased.
+* `retentionHours` (Number ou null): por quantas horas manter a mídia armazenada. `null` ou omitido significa manter indefinidamente até o apagamento manual.
 
 #### `webhookHoldHours`
-**Type:** Number
-**Default:** `24`
-**Minimum:** `24`
-**Maximum:** `72`
+**Tipo:** Number
+**Padrão:** `24`
+**Mínimo:** `24`
+**Máximo:** `72`
 
-Safety window in hours during which data in `ephemeral` or `none` mode is held to guarantee that webhook notifications and retries succeed before data is deleted.
+Janela de segurança, em horas, durante a qual os dados no modo `ephemeral` ou `none` são mantidos para garantir que as notificações de webhook e novas tentativas sejam concluídas antes da exclusão.
 
 #### `allowManualDelete`
-**Type:** Boolean
-**Default:** `true`
+**Tipo:** Boolean
+**Padrão:** `true`
 
-Whether administrators and authorized API clients may call manual erasure endpoints on individual records.
+Indica se administradores e clientes de API autorizados podem chamar os endpoints de apagamento manual em registros individuais.
 
 ---
 
-### Example Policy Object
+### Exemplo de objeto de política
 
 ```json
 {

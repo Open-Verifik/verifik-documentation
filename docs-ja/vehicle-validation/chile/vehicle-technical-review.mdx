@@ -136,7 +136,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 - **車両技術検査 (`v3/cl/vehicle`)**：技術検査ステータス、履歴、および利用可能な場合の技術仕様データ。
 - **車両 SOAP (`v2/cl/vehicle-soap`)**：ナンバーと証券番号による強制人身事故保険証明書。
 
-### Notes
+### 備考
 
 - 一致する技術データがない場合、`technicalSheet` は `null` または部分的にしか埋まらないことがあります。
 - `XH6640`、`FHDJ31`、`DCCH18` は安定した技術検査プロファイルを返します。
@@ -151,6 +151,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v3/cl/vehicle
 ```
 
-- Query params: `plate`
+- クエリパラメータ: `plate`
 
 </details>

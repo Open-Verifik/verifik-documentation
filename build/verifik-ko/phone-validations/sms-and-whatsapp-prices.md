@@ -7,7 +7,7 @@
 
 ## SMS 검증 요금
 
-| Country | Code | Price (USD) |
+| 국가 | Code | 가격(USD) |
 | --- | --- | --- |
 | 🇲🇽 멕시코 | 52 | 0.1295 |
 | 🇮🇹 이탈리아 | 39 | 0.1096 |
@@ -82,7 +82,7 @@
 
 WhatsApp 요금은 Meta의 대화 카테고리(Service, Utility, Authentication, Marketing)를 따릅니다. **WhatsApp을 통해 전송되는 OTP 메시지의 경우 시스템은 Utility 카테고리 요금을 사용합니다.** 아래 표시된 모든 가격은 메시지당 최종 가격(USD)입니다.
 
-| Country | Code | Service | Utility | Auth | Marketing |
+| 국가 | Code | 서비스 | 유틸리티 | 인증 | 마케팅 |
 | --- | --- | --- | --- | --- | --- |
 | 🇺🇸 미국 | +1 | 0 | 0.006 | 0.006 | 0.0338 |
 | 🇫🇷 프랑스 | +33 | 0 | 0.045 | 0.045 | 0.2148 |

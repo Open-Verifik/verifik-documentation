@@ -114,22 +114,22 @@ Phone Validation は、アプリ登録プロセス中に電話番号を処理・
 > **WARNING**
 `App Registration Phone Validations` を作成するときに使用する JWT Token は、`App Registration` の作成時に提供されます。[App Registration](https://docs.verifik.co/resources/app-registrations/create-an-app-registration) の作成時に返されるトークンを使用して、このリクエストを認証する必要があります。
 
-#### Validation Method Values
+#### 検証方法の値
 
-| Value | Description |
+| 値 | 説明 |
 | --- | --- |
 | `verificationCode` | 確認用のワンタイムパスワード（OTP）を電話番号に送信します |
 
-#### Type Values
+#### type の値
 
-| Value | Description |
+| 値 | 説明 |
 | --- | --- |
 | `onboarding` | ユーザー登録時の電話番号確認（App Registration 向けに推奨） |
 | `validation` | 一般的な電話番号検証 |
 | `login` | ユーザーログイン時の電話番号確認 |
 | `oneTimeLink` | ワンタイムリンク検証 |
 
-### Notes
+### 備考
 
 - **国コードの形式**: `countryCode` は `+XXX` 形式である必要があります（X は数字、最大 1〜3 桁）。例: `+1`、`+507`、`+52`。
 - **電話番号**: 電話番号内のスペースは処理中に自動的に除去されます。
@@ -147,4 +147,4 @@ Phone Validation は、アプリ登録プロセス中に電話番号を処理・
 POST https://api.verifik.co/v2/phone-validations/app-registration
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`, `ipAddress`
+- 本文パラメータ: `project`、`validationMethod`、`phone`、`countryCode`、`type`、`expiresAt`、`redirectUrl`、`webhookUrl`、`identityUrl`、`requires2FA`、`ipAddress`

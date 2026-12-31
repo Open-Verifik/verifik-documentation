@@ -85,4 +85,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/ca/ontario/plate
 ```
 
-- Query params: `plate`, `permitNumber`
+- Paramètres de requête : `plate`, `permitNumber`

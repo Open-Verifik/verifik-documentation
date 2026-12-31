@@ -113,4 +113,4 @@ Verifik은 데이터 안전을 최우선으로 합니다. 고급 암호화(HTTPS
 GET https://api.verifik.co/v2/ca/ontario/driver-license
 ```
 
-- Query params: `documentNumber`
+- 쿼리 매개변수: `documentNumber`

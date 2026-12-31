@@ -145,7 +145,7 @@ Inspectez un payload de vérification `sampleData` et recevez une carte structur
 
 Dans la création de rapports headless et les pipelines d'agents IA, appelez ce point de terminaison juste après avoir récupéré un payload depuis [Récupérer une réponse simulée](/verifik-fr/smart-reports/retrieve-simulated-response) ou capturé une ligne `SmartBatch`. Au lieu de deviner les chaînes `dataPath` ou d'écrire une logique fragile de parcours JSON, votre interface ou votre agent peut utiliser les `nodes` et métadonnées `batch` inspectés pour construire directement des `sections` valides ou enrichir le contexte du `prompt` pour [Générer la mise en page d'un modèle](/verifik-fr/smart-reports/generate-template-layout). L'analyseur explore jusqu'à une profondeur de `5` et jusqu'à `600` nœuds.
 
-### Notes
+### Remarques
 
 - Le parcours s'arrête à une profondeur de `5` et plafonne à `600` nœuds. Lorsqu'un payload très volumineux atteint cette limite, `truncated` vaut `true`.
 - Ce point de terminaison est en lecture seule et sans état ; il n'enregistre aucun modèle et ne consomme aucun crédit de vérification.
@@ -168,4 +168,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/smart-report-templates/introspect
 ```
 
-- Body params: `sampleData`
+- Paramètres du corps : `sampleData`

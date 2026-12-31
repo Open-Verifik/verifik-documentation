@@ -83,7 +83,7 @@ Une Phone Validation est une instance dans le système Verifik qui vous permet d
 }
 ```
 
-#### Error
+#### Erreur
 
 ```json
 {
@@ -104,26 +104,26 @@ Commencez par la [vue d'ensemble des Phone Validations](/verifik-fr/resources/ph
 
 #### `Content-Type`
 
-**Type:** String
-**Required:** Required
-**Value:** `application/json`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `application/json`
 
 #### `Authorization`
 
-**Type:** String
-**Required:** Required
-**Value:** `Bearer {YOUR_ACCESS_TOKEN}`
+**Type :** String
+**Requis :** Requis
+**Valeur :** `Bearer {YOUR_ACCESS_TOKEN}`
 
 ### Valeurs de `validationMethod`
 
-| Value              | Description                                                           |
+| Valeur              | Description                                                           |
 | ------------------ | --------------------------------------------------------------------- |
 | `verificationCode` | Envoie un mot de passe à usage unique (OTP) au numéro de téléphone pour vérification. |
 | `manual`           | Processus de vérification manuelle sans OTP.                              |
 
 ### Valeurs de `type`
 
-| Value        | Description                                                                                                                                                                                                                  |
+| Valeur        | Description                                                                                                                                                                                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `validation` | Validation générale du numéro de téléphone.                                                                                                                                                                                             |
 | `login`      | Vérification téléphonique lors de la connexion utilisateur.                                                                                                                                                                                        |
@@ -137,4 +137,4 @@ Référence Markdown en texte brut
 POST https://api.verifik.co/v2/phone-validations
 ```
 
-- Body params: `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`
+- Paramètres du corps : `project`, `validationMethod`, `phone`, `countryCode`, `type`, `expiresAt`, `redirectUrl`, `webhookUrl`, `identityUrl`, `requires2FA`

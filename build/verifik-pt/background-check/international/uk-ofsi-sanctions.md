@@ -1,13 +1,13 @@
-# UK OFSI Consolidated Sanctions List
+# Lista consolidada de sanções do OFSI (Reino Unido)
 
-> Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FCDO Consolidated List for post-Brexit SAMLA sanctions compliance.
+> Consulte a lista consolidada do Office of Financial Sanctions Implementation (OFSI) e do FCDO do Reino Unido, para conformidade com as sanções SAMLA pós-Brexit.
 > Canonical docs: https://docs.verifik.co/verifik-pt/background-check/international/uk-ofsi-sanctions/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/ofsi`
 
-Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FCDO Consolidated List for post-Brexit SAMLA sanctions compliance.
+Consulte a lista consolidada do Office of Financial Sanctions Implementation (OFSI) e do FCDO do Reino Unido, para conformidade com as sanções SAMLA pós-Brexit.
 
 ### Headers
 
@@ -21,9 +21,9 @@ Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FC
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `fullName` | `string` | Conditional | — | Subject or corporate name (e.g. ROMAN ABRAMOVICH). Example: `ROMAN ARKADYEVICH ABRAMOVICH`. |
-| `documentNumber` | `string` | Conditional | — | Passport, national ID, or company registration number. |
-| `documentType` | `string` | No | — | Document type (e.g., PAS, CC). |
+| `fullName` | `string` | Conditional | — | Nome da pessoa ou da empresa (ex.: ROMAN ABRAMOVICH). Example: `ROMAN ARKADYEVICH ABRAMOVICH`. |
+| `documentNumber` | `string` | Conditional | — | Número do passaporte, documento nacional de identidade ou registro da empresa. |
+| `documentType` | `string` | No | — | Tipo de documento (ex.: PAS, CC). |
 
 ### Example Query
 
@@ -96,37 +96,37 @@ Screen against the UK Office of Financial Sanctions Implementation (OFSI) and FC
 }
 ```
 
-The **Office of Financial Sanctions Implementation (OFSI)**, part of **HM Treasury**, is the statutory body responsible for implementing and enforcing financial sanctions in the United Kingdom under the **Sanctions and Anti-Money Laundering Act 2018 (SAMLA)**.
+O **Office of Financial Sanctions Implementation (OFSI)**, parte do **HM Treasury**, é o órgão legalmente responsável por implementar e fazer cumprir as sanções financeiras no Reino Unido segundo o **Sanctions and Anti-Money Laundering Act 2018 (SAMLA)**.
 
-UK financial sanctions apply to all persons within the territory and territorial sea of the UK, and to all UK persons (UK nationals and entities incorporated in the UK) wherever they are in the world. Breaches of financial sanctions are serious criminal offenses punishable by up to seven years' imprisonment and civil monetary penalties up to £1 million or 50% of the value of the breach.
-
----
-
-## Targeted UK Sanctions Regimes
-
-The OFSI Consolidated List encompasses over 8,900 individuals, corporations, ships, and aircraft designated under distinct geopolitical and thematic regimes:
-
-- **Geographic Regimes:** Russia, Belarus, Iran, North Korea (DPRK), Syria, Venezuela, Myanmar.
-- **Thematic Regimes:** Global Anti-Corruption, Global Human Rights (*Magnitsky-style*), Counter-Terrorism, Cyber, Chemical Weapons, and Disinformation.
+As sanções financeiras do Reino Unido se aplicam a todas as pessoas no território e no mar territorial do Reino Unido e a todas as pessoas britânicas (nacionais e entidades constituídas no Reino Unido), onde quer que estejam no mundo. Violações de sanções financeiras são crimes graves, puníveis com até sete anos de prisão e multas civis de até £1 milhão ou 50% do valor da violação.
 
 ---
 
-## API Reference
+## Regimes de sanções do Reino Unido cobertos
 
-### Use Cases
+A lista consolidada do OFSI abrange mais de 8.900 pessoas, empresas, navios e aeronaves designados em diferentes regimes geopolíticos e temáticos:
 
-- **UK & Sterling Financial Transactions:** Ensure payments, loans, and escrow deposits in GBP or through UK clearinghouses do not touch designated persons.
-- **Corporate & Wealth Advisory:** Screen beneficial owners and trust beneficiaries to comply with the UK's trust services prohibitions.
-- **Maritime & Aviation Insurance:** Prevent underwriting of vessels and aircraft identified on the OFSI designated list.
+- **Regimes geográficos:** Rússia, Belarus, Irã, Coreia do Norte (RPDC), Síria, Venezuela, Mianmar.
+- **Regimes temáticos:** combate global à corrupção, direitos humanos globais (*estilo Magnitsky*), contraterrorismo, cibernético, armas químicas e desinformação.
 
 ---
 
-## Sandbox Probes
+## Referência da API
 
-| Subject Query | Expected Result |
+### Casos de uso
+
+- **Transações financeiras no Reino Unido e em libras:** garanta que pagamentos, empréstimos e depósitos em garantia em GBP ou por câmaras de compensação britânicas não envolvam pessoas designadas.
+- **Consultoria corporativa e patrimonial:** consulte beneficiários finais e beneficiários de trusts para cumprir as proibições britânicas sobre serviços fiduciários.
+- **Seguros marítimos e aeronáuticos:** evite a subscrição de embarcações e aeronaves incluídas na lista de designados do OFSI.
+
+---
+
+## Testes no sandbox
+
+| Consulta da pessoa | Resultado esperado |
 | :--- | :--- |
-| `ROMAN ABRAMOVICH` | Designated subject match (`foundInOFSI: true`, Asset Freeze & Director Disqualification). |
-| `DAVID WILLIAMS` | Clean record (`foundInOFSI: false`). |
+| `ROMAN ABRAMOVICH` | Correspondência com pessoa designada (`foundInOFSI: true`, congelamento de ativos e inabilitação de diretor). |
+| `DAVID WILLIAMS` | Registro limpo (`foundInOFSI: false`). |
 
 Referência Markdown em texto simples
 
@@ -136,4 +136,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/ofsi
 ```
 
-- Query params: `fullName`, `documentNumber`, `documentType`
+- Parâmetros de consulta: `fullName`, `documentNumber`, `documentType`

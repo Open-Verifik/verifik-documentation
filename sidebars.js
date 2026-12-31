@@ -836,7 +836,7 @@ const sidebars = {
 				{
 					type: "doc",
 					id: "business-validation/chilean",
-					label: "🇨🇱 Chilean",
+					label: "🇨🇱 Chile",
 				},
 				// RUES business-information and business-registry removed
 				{
@@ -861,7 +861,7 @@ const sidebars = {
 				{
 					type: "doc",
 					id: "business-validation/rues-complete-v3",
-					label: "🇨🇴 RUES Business validation",
+					label: "🇨🇴 Colombia — RUES (v3 complete)",
 				},
 				{
 					type: "doc",
@@ -2716,6 +2716,7 @@ const sidebars = {
 			type: "category",
 			label: "Reference",
 			collapsible: true,
+			collapsed: true,
 			items: ["reference/endpoint-doc-index"],
 		},
 	],

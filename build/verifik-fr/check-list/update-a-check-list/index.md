@@ -122,7 +122,7 @@ Mettez à jour une Check List que vous possédez. Envoyez uniquement les champs 
 
 Enregistrer les changements n’exécute pas de consultations et ne consomme pas de crédits. Dans Smart-Agent, les pays sont verrouillés après la création — cette API accepte encore un nouveau tableau `countries` si vous en envoyez un.
 
-### Notes
+### Remarques
 
 - Les champs omis conservent leurs valeurs actuelles. Envoyer `featureCodes` remplace tout le tableau — ce n’est pas une fusion partielle des codes.
 - Après fusion, Joi exige toujours `name`. Vider le nom échoue avec `ValidationError`.
@@ -139,5 +139,5 @@ Référence Markdown en texte brut
 PUT https://api.verifik.co/v2/check-lists/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `countries`, `domains`, `featureCodes`, `status`
+- Paramètres de chemin : `id`
+- Paramètres du corps : `name`, `countries`, `domains`, `featureCodes`, `status`

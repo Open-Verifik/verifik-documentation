@@ -1,13 +1,13 @@
-# Resend an App Registration Link
+# アプリ登録リンクの再送信
 
-> Generate a fresh hosted SmartEnroll continuation URL for an incomplete App Registration
+> 未完了のアプリ登録を続行するための、新しい SmartEnroll のホスト型 URL を生成します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/app-registrations/resend-an-app-registration-link/
 
 ### Endpoint
 
 **POST** `https://api.verifik.co/v2/app-registrations/{id}/resend-link`
 
-Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App Registration. Redirect the end user to data.link so they resume from the current step instead of starting a new sign-up.
+既存の未完了のアプリ登録を続行するための、新しい SmartEnroll のホスト型 URL を発行します。エンドユーザーを data.link にリダイレクトすると、新規登録をやり直さずに現在のステップから再開できます。
 
 ### Headers
 
@@ -20,14 +20,14 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | App Registration _id to resume. Path parameter. |
+| `id` | `string` | Yes | — | 再開するアプリ登録の _id。パスパラメータです。 |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `sendEmail` | `boolean` | No | — | If true (or "true"), email the continuation link to the enrollee. If omitted or false, only return token and link. |
-| `recipientEmail` | `string` | No | — | Override the email recipient. Super-admin only. Client tokens must omit this field; the enrollee email on the registration is used. |
+| `sendEmail` | `boolean` | No | — | true（または "true"）の場合、続行リンクを登録者にメールで送信します。省略または false の場合は、token と link のみを返します。 |
+| `recipientEmail` | `string` | No | — | メールの受信者を上書きします。スーパー管理者専用です。クライアントトークンではこのフィールドを省略する必要があり、登録に保存されている登録者のメールアドレスが使用されます。 |
 
 ### Example Path Parameters
 
@@ -54,9 +54,9 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
   "data": {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "link": "https://access.verifik.co/verify/6266193db77ccc8111730c90?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "firstName": "Robert",
-    "lastName": "Sánchez",
-    "fullName": "Robert Sánchez",
+    "firstName": "Alex",
+    "lastName": "Rivera",
+    "fullName": "Alex Rivera",
     "email": "alex.rivera@example.com",
     "step": "signUpForm",
     "steps": {
@@ -113,21 +113,21 @@ Mint a new hosted SmartEnroll continuation URL for an existing, incomplete App R
 }
 ```
 
-### Notes
+### 注意事項
 
 - **Hosted URL**: `data.link` is `{accessAppUrl}/verify/{projectId}?token={token}`. Production host is `https://access.verifik.co`.
-- **Resume, do not recreate**: Do not call `POST /v2/app-registrations` again with the same email or phone. That returns `409:email_is_registered_already` or `409:phone_is_registered_already`.
-- **Create token window**: The JWT from create is valid for **120 minutes**. After it expires, mint a new link here instead of reusing the original URL.
-- **Not a resume URL**: [`GET /v2/app-registrations/{id}`](/resources/app-registrations/retrieve-an-app-registration) and [`PUT /{id}/sync`](/resources/app-registrations/sync-app-registration-status) do not generate a hosted continuation URL. `smartLink` on the App Registration object is the OneTimeLink product (`link.verifik.co`), not this flow.
-- **Authorization**: Enrollee session tokens cannot call this endpoint. Use the client API token that owns the project.
+- **再作成せずに再開**: 同じメールアドレスや電話番号で `POST /v2/app-registrations` を再度呼び出さないでください。`409:email_is_registered_already` または `409:phone_is_registered_already` が返されます。
+- **作成トークンの有効期間**: 作成時の JWT の有効期間は **120 分**です。期限切れ後は、元の URL を再利用せず、ここで新しいリンクを発行してください。
+- **再開用 URL ではありません**: [`GET /v2/app-registrations/{id}`](/verifik-ja/resources/app-registrations/retrieve-an-app-registration) と [`PUT /{id}/sync`](/verifik-ja/resources/app-registrations/sync-app-registration-status) は、ホスト型の続行 URL を生成しません。App Registration オブジェクトの `smartLink` は OneTimeLink 製品（`link.verifik.co`）のもので、このフローのものではありません。
+- **認可**: 登録者のセッショントークンではこのエンドポイントを呼び出せません。プロジェクトを所有するクライアントの API トークンを使用してください。
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 POST https://api.verifik.co/v2/app-registrations/{id}/resend-link
 ```
 
-- Path params: `id`
-- Body params: `sendEmail`, `recipientEmail`
+- パスパラメータ: `id`
+- 本文パラメータ: `sendEmail`、`recipientEmail`

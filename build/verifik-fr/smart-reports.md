@@ -18,7 +18,7 @@ SmartReports sépare **les vérifications à exécuter**, **l'apparence des rés
 flowchart LR
     P["1. Préréglages de rapport\n/v2/smart-batch-presets"] -->|"cloner via POST .../{systemKey}/clone"| C["2. Configurations de lot\n/v2/batch-configurations"]
     C -->|"preferredReportTemplate +\ninput-schema"| T["3. Modèles de rapport\n/v2/smart-report-templates"]
-    C -->|"steps & notifications"| R["4. Lots et SmartReports\nPOST /v2/smart-reports/run\n/v2/smart-batches & /v2/smart-reports"]
+    C -->|"étapes et notifications"| R["4. Lots et SmartReports\nPOST /v2/smart-reports/run\n/v2/smart-batches & /v2/smart-reports"]
     T -->|"thème, sections & scoreProfile"| R
     R -->|"sorties"| O["PDF + HTML + Verification Score\nEnvoi par e-mail + Webhooks"]
 ```
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Trois surfaces d'intégration
 
-| Surface | Point d'entrée | Idéal pour |
+| Interface | Point d'entrée | Idéal pour |
 | --- | --- | --- |
 | **Portail Smart-Agent** | [ai.verifik.co/smart-reports/builder](https://ai.verifik.co/smart-reports/builder) | Éditeur interactif de modèles, galerie de préréglages, suivi des lots, visionneuse de rapports et le **Developer & AI Agent Kit** intégré (`API & AI Agent` / `API / MCP`). |
 | **API REST Headless** | `https://api.verifik.co/v2/...` `https://ai.verifik.co/v2/...` | Services backend, pipelines automatisés KYC/KYB/flotte, génération PDF pilotée par webhooks et lots de fichiers à grand volume sans aucune interface navigateur. |

@@ -1,4 +1,4 @@
-# Check List
+# Liste de contrôle
 
 > Enregistrez un mélange de contrôles personnes, véhicules et entreprises dans Smart-Agent, testez-en un ou envoyez-le en SmartBatch
 > Canonical docs: https://docs.verifik.co/verifik-fr/check-list/

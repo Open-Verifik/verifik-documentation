@@ -1,13 +1,13 @@
-# List App Registrations
+# Listar registros de aplicativo
 
-> Retrieve all app registrations with optional filtering and pagination
+> Obtenha todos os registros de aplicativo, com filtros e paginação opcionais
 > Canonical docs: https://docs.verifik.co/verifik-pt/resources/app-registrations/list-all-app-registrations/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/app-registrations`
 
-Retrieve a paginated list of all app registrations associated with the authenticated user. You can filter by status, project, and other criteria.
+Obtenha uma lista paginada de todos os registros de aplicativo associados ao usuário autenticado. Você pode filtrar por status, projeto e outros critérios.
 
 ### Headers
 
@@ -20,13 +20,13 @@ Retrieve a paginated list of all app registrations associated with the authentic
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `page` | `integer` | No | `1` | Page number (default: 1) |
-| `limit` | `integer` | No | `10` | Number of items per page (default: 10, max: 100) |
-| `wherestatus` | `string` | No | — | Filter by status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED) |
-| `whereproject` | `string` | No | — | Filter by project ID |
-| `whereprojectFlow` | `string` | No | — | Filter by project flow ID |
-| `instatus` | `array` | No | — | Filter by multiple statuses (["ONGOING", "COMPLETED"]) |
-| `populates[]` | `array` | No | — | Populate related objects. Available: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person |
+| `page` | `integer` | No | `1` | Número da página (padrão: 1) |
+| `limit` | `integer` | No | `10` | Número de itens por página (padrão: 10, máx.: 100) |
+| `wherestatus` | `string` | No | — | Filtrar por status (STARTED, ONGOING, COMPLETED, COMPLETED_WITHOUT_KYC, FAILED, NEEDS_MANUAL_VERIFICATION, EXPIRED) |
+| `whereproject` | `string` | No | — | Filtrar por ID do projeto |
+| `whereprojectFlow` | `string` | No | — | Filtrar por ID do fluxo de projeto |
+| `instatus` | `array` | No | — | Filtrar por vários status (["ONGOING", "COMPLETED"]) |
+| `populates[]` | `array` | No | — | Inclui objetos relacionados. Disponíveis: project, projectFlow, emailValidation, phoneValidation, biometricValidation, documentValidation, informationValidation, person |
 
 ### Example Query
 
@@ -85,13 +85,13 @@ Retrieve a paginated list of all app registrations associated with the authentic
 }
 ```
 
-### Notes
+### Notas
 
--   **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
--   **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
--   **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=ONGOING&in_status[]=COMPLETED`
--   **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
--   **Populates**: Use `populates[]` to include related objects in the response, reducing the need for additional API calls.
+-   **Paginação**: use os parâmetros `page` e `limit` para navegar pelos resultados. O limite padrão é de 10 itens por página, com máximo de 100.
+-   **Filtragem**: combine vários parâmetros de consulta para filtrar os resultados. Exemplo: `?where_status=ONGOING&where_project=507f1f77bcf86cd799439011`
+-   **Vários status**: use `in_status` como array para filtrar por vários status: `?in_status[]=ONGOING&in_status[]=COMPLETED`
+-   **Metadados da resposta**: a resposta inclui `total` (contagem total), `limit`, `page` e `pages` para controle da paginação.
+-   **Populates**: use `populates[]` para incluir objetos relacionados na resposta, reduzindo a necessidade de chamadas adicionais à API.
 
 Referência Markdown em texto simples
 
@@ -101,4 +101,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/app-registrations
 ```
 
-- Query params: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`
+- Parâmetros de consulta: `page`, `limit`, `wherestatus`, `whereproject`, `whereprojectFlow`, `instatus`, `populates[]`

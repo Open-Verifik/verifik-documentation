@@ -1,13 +1,13 @@
-# Global — Legal Entity Identifier (GLEIF LEI)
+# 全球 — 法人实体识别编码（GLEIF LEI）
 
-> Verify global corporate legal entities, parent relationships, and cross-border regulatory identifiers via the 20-character ISO 17442 LEI registry.
+> 通过 20 位 ISO 17442 LEI 登记，核验全球企业法律实体、母公司关系和跨境监管标识。
 > Canonical docs: https://docs.verifik.co/verifik-zh/business-validation/world-gleif-lei/
 
 ### Endpoint
 
 **GET** `https://api.verifik.co/v2/world/lei`
 
-Lookup an internationally verified entity by its 20-character ISO 17442 LEI code, local business registration number, corporate name, or jurisdiction.
+通过 20 位 ISO 17442 LEI 代码、当地企业注册号、公司名称或司法辖区查询经国际验证的实体。
 
 ### Headers
 
@@ -21,10 +21,10 @@ Lookup an internationally verified entity by its 20-character ISO 17442 LEI code
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `lei` | `string` | Conditional | — | 20-character alphanumeric ISO 17442 Legal Entity Identifier (e.g., 5493006MHB84DD0ZWV18). Required if no other criteria are supplied. |
-| `companyName` | `string` | Conditional | — | Legal business name to search (e.g., ALPHABET INC.). |
-| `registrationNumber` | `string` | No | — | Local business registry or chamber of commerce number (e.g., 5786925). |
-| `countryCode` | `string` | No | — | Two-letter ISO 3166-1 alpha-2 country code of the jurisdiction (e.g., US, GB, DE). |
+| `lei` | `string` | Conditional | — | 20 位字母数字 ISO 17442 Legal Entity Identifier（例如 5493006MHB84DD0ZWV18）。未提供其他条件时必填。 |
+| `companyName` | `string` | Conditional | — | 要搜索的企业法定名称（例如 ALPHABET INC.）。 |
+| `registrationNumber` | `string` | No | — | 当地企业登记号或商会编号（例如 5786925）。 |
+| `countryCode` | `string` | No | — | 司法辖区的两位 ISO 3166-1 alpha-2 国家代码（例如 US、GB、DE）。 |
 
 ### Example Query
 
@@ -95,39 +95,39 @@ Lookup an internationally verified entity by its 20-character ISO 17442 LEI code
 }
 ```
 
-The **Global Legal Entity Identifier (LEI) API** queries the worldwide corporate registry governed by the Global Legal Entity Identifier Foundation (GLEIF) under the international standard **ISO 17442**.
+**Global Legal Entity Identifier（LEI）API** 查询由 Global Legal Entity Identifier Foundation（GLEIF）依据国际标准 **ISO 17442** 管理的全球企业登记。
 
-Verify international financial counterparties, multinational corporations, subsidiaries, and institutional trading entities across more than 200 jurisdictions to satisfy mandatory global financial mandates including Dodd-Frank, EMIR, MiFID II, and Basel III.
-
----
-
-## API Reference
-
-### Notes
-
-- **ISO 17442 Structure:** An LEI code is a 20-character alphanumeric string: 4 characters identifying the Local Operating Unit (LOU), 2 reserved characters (`00`), 12 characters for the entity identifier, and 2 check digits (modulo 97).
-- **Jurisdiction ISO Codes:** The `jurisdiction` string adopts ISO 3166-2 sub-entity codes where applicable (e.g., `US-DE` for Delaware, USA).
-- **Annual Renewal Audits:** Legal Entity Identifiers must be renewed annually by the registrant. The `status` field reflects current active standing in the official global corporate registry.
+核验 200 多个司法辖区的国际金融交易对手、跨国公司、子公司和机构交易实体，以满足 Dodd-Frank、EMIR、MiFID II 和巴塞尔协议 III 等强制性全球金融要求。
 
 ---
 
-## Sandbox Probes
+## API 参考
 
-Use the following test parameters in Sandbox mode to simulate each response scenario without consuming production credits:
+### 说明
 
-| Scenario | Parameters to Pass | Expected HTTP Status & Result |
+- **ISO 17442 结构：** LEI 代码是 20 位字母数字字符串：4 位标识 Local Operating Unit（LOU），2 位保留字符（`00`），12 位为实体标识，另有 2 位校验码（模 97）。
+- **司法辖区 ISO 代码：** `jurisdiction` 字符串在适用时采用 ISO 3166-2 行政区划代码（例如美国特拉华州为 `US-DE`）。
+- **年度续期审核：** Legal Entity Identifier 必须由登记人每年续期。`status` 字段反映其在官方全球企业登记中的当前有效状态。
+
+---
+
+## 沙盒测试
+
+在沙盒模式下使用以下测试参数，可模拟每种响应场景，且不消耗生产额度：
+
+| 场景 | 需传入的参数 | 预期的 HTTP 状态与结果 |
 | :--- | :--- | :--- |
-| **Active Entity (by 20-char LEI)** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
-| **Active Entity (by Company Name)** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
-| **Not Found** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
-| **Missing Parameters** | Omit `lei`, `registrationNumber`, and `companyName` | `409 Conflict` — `code: "MissingParameter"` |
+| **存续实体（按 20 位 LEI）** | `lei: "5493006MHB84DD0ZWV18"` | `200 OK` — `businessName: "ALPHABET INC."`, `status: "ACTIVE"`, `jurisdiction: "US-DE"`, `registrationNumber: "5786925"` |
+| **存续实体（按公司名称）** | `companyName: "ALPHABET INC."` | `200 OK` — `lei: "5493006MHB84DD0ZWV18"`, `businessName: "ALPHABET INC."` |
+| **未找到** | `lei: "00000000000000000000"` | `404 Not Found` — `code: "NotFound"` |
+| **缺少参数** | 省略 `lei`、`registrationNumber` 和 `companyName` | `409 Conflict` — `code: "MissingParameter"` |
 
 纯文本 Markdown 参考
 
-### Endpoint
+### 端点
 
 ```
 GET https://api.verifik.co/v2/world/lei
 ```
 
-- Query params: `lei`, `companyName`, `registrationNumber`, `countryCode`
+- 查询参数：`lei`、`companyName`、`registrationNumber`、`countryCode`

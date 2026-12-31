@@ -1,13 +1,13 @@
-# Update Project Retention Policy
+# プロジェクトの保持ポリシーの更新
 
-> Configure project-specific data retention and storage override settings
+> プロジェクト固有のデータ保持・保存の上書き設定を構成します
 > Canonical docs: https://docs.verifik.co/verifik-ja/resources/data-retention/update-project-retention-policy/
 
 ### Endpoint
 
 **PUT** `https://api.verifik.co/v2/projects/{id}/data-retention`
 
-Configures a project-level data retention override. When saved, enrollments and validations conducted under this project will honor these settings instead of account defaults.
+プロジェクト単位でデータ保持の上書き設定を行います。保存すると、このプロジェクトで行われる登録と検証には、アカウントのデフォルトではなくこの設定が適用されます。
 
 ### Headers
 
@@ -20,16 +20,16 @@ Configures a project-level data retention override. When saved, enrollments and 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `string` | Yes | — | The unique identifier of the project |
+| `id` | `string` | Yes | — | プロジェクトの一意の識別子 |
 
 ### Body Parameters
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `mode` | `string` | No | — | Override storage mode (store, ephemeral, none) |
-| `types` | `object` | No | — | Granular settings for documentImages, faceImages, ocrExtraction, and documentLiveness |
-| `webhookHoldHours` | `number` | No | — | Webhook hold duration (24 to 72 hours) |
-| `allowManualDelete` | `boolean` | No | — | Whether manual erasure routes are enabled for this project |
+| `mode` | `string` | No | — | 上書きする保存モード（store、ephemeral、none） |
+| `types` | `object` | No | — | documentImages、faceImages、ocrExtraction、documentLiveness の詳細設定 |
+| `webhookHoldHours` | `number` | No | — | Webhook 用の保持時間（24～72 時間） |
+| `allowManualDelete` | `boolean` | No | — | このプロジェクトで手動消去ルートが有効かどうか |
 
 ### Example Path Parameters
 
@@ -82,11 +82,11 @@ Configures a project-level data retention override. When saved, enrollments and 
 
 プレーンテキスト Markdown リファレンス
 
-### Endpoint
+### エンドポイント
 
 ```
 PUT https://api.verifik.co/v2/projects/{id}/data-retention
 ```
 
-- Path params: `id`
-- Body params: `mode`, `types`, `webhookHoldHours`, `allowManualDelete`
+- パスパラメータ: `id`
+- 本文パラメータ: `mode`、`types`、`webhookHoldHours`、`allowManualDelete`

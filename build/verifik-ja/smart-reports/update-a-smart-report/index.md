@@ -149,5 +149,5 @@
 PUT https://api.verifik.co/v2/smart-reports/{id}
 ```
 
-- Path params: `id`
-- Body params: `name`, `status`, `pdfUrl`, `pdfSize`, `htmlSnapshot`, `pageCount`, `pdfEngine`, `generatedAt`, `generationDurationMs`, `dataSnapshot`, `externalRefId`, `webhookUrl`, `rowIndex`, `createdByChannel`, `verificationScoreSummary`, `error`
+- パスパラメータ: `id`
+- 本文パラメータ: `name`、`status`、`pdfUrl`、`pdfSize`、`htmlSnapshot`、`pageCount`、`pdfEngine`、`generatedAt`、`generationDurationMs`、`dataSnapshot`、`externalRefId`、`webhookUrl`、`rowIndex`、`createdByChannel`、`verificationScoreSummary`、`error`

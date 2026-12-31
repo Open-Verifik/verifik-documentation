@@ -23,7 +23,7 @@
   "phone": "3001234567",
   "countryCode": "+57",
   "phoneGateway": "whatsapp",
-  "title": "Company ABC",
+  "title": "ABC 公司",
   "language": "en"
 }
 ```
@@ -92,7 +92,7 @@
 
 | 规则 | 默认值 | 说明 |
 | --- | --- | --- |
-| OTP TTL | **10 分钟** | 成功发送时作为 `data.expiresAt` 返回。过期后验证返回 `412` `phoneValidation_has_expired`。 |
+| OTP 有效期（TTL） | **10 分钟** | 成功发送时作为 `data.expiresAt` 返回。过期后验证返回 `412` `phoneValidation_has_expired`。 |
 | 重发冷却 | **约 2 分钟** | 同一客户端 + 手机号 + `phoneGateway` 在约 2 分钟内再次发送会返回 `409` `otp_recently_sent`（不会发送新消息）。 |
 | 强制重发 | `"force": true` | 绕过 2 分钟冷却，可立即发送新验证码（例如 UI「重新发送」）。每次成功发送/重发都会将 `expiresAt` 重置为 +10 分钟。 |
 
@@ -107,7 +107,7 @@
 | 409 | `otp_recently_sent` | 冷却中：约 2 分钟内已针对此手机号 + 网关发送过 OTP（且 `force` 不为 `true`）。 |
 | 409 | `otp_not_sent` | 运营商发送失败（消息未被接受）。与冷却不同。 |
 | 409 | `MissingParameter` | 缺少必需的 body 字段，或 `countryCode` 不是 `+digits` 形式。 |
-| 403 | Forbidden | 账户上不可用通信 SMS/WhatsApp 功能。 |
+| 403 | 禁止访问 | 账户上不可用通信 SMS/WhatsApp 功能。 |
 
 ### 下一步
 

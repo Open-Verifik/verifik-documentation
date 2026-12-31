@@ -11,8 +11,6 @@ keywords:
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
 
 # Validar una Validación de Teléfono
 
@@ -52,51 +50,6 @@ Los OTPs independientes se crean con [`POST /v2/phone-validations/manual`](./cre
 | `phoneGateway` | string | No | `sms` o `whatsapp`. |
 | `project` | string | No | Filtro opcional para registros de flujo. |
 | `projectFlow` | string | No | Filtro opcional de project flow. |
-
-### Ejemplo
-
-<Tabs groupId="language">
-  <TabItem value="curl" label="cURL">
-
-```bash
-curl -X PUT "https://api.verifik.co/v2/phone-validations" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "phone": "3001234567",
-    "countryCode": "+57",
-    "otp": 123456,
-    "phoneGateway": "whatsapp"
-  }'
-```
-
-  </TabItem>
-  <TabItem value="nodejs" label="Node.js">
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.put(
-  "https://api.verifik.co/v2/phone-validations",
-  {
-    phone: "3001234567",
-    countryCode: "+57",
-    otp: 123456,
-    phoneGateway: "whatsapp",
-  },
-  {
-    headers: {
-      Authorization: "Bearer YOUR_ACCESS_TOKEN",
-      "Content-Type": "application/json",
-    },
-  }
-);
-
-console.log(data);
-```
-
-  </TabItem>
-</Tabs>
 
 ### Vigencia del OTP
 

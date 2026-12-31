@@ -1,8 +1,8 @@
 ---
 id: projects-list
-title: List Projects
-description: Retrieve all projects for the authenticated user
-slug: /resources/projects/list-all-projects
+title: "Lister les projets"
+sidebar_label: "Lister les projets"
+description: "Récupérer tous les projets de l'utilisateur authentifié"
 hide_table_of_contents: true
 keywords:
   - v3/projects
@@ -17,18 +17,19 @@ keywords:
   - GET /v3/projects
   - projects
   - /projects
+slug: /resources/projects/list-all-projects
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 
-# List Projects
+# Lister les projets
 
 <ApiEndpointWorkbench
 	method="GET"
 	baseUrl="https://api.verifik.co"
 	path="/v3/projects"
-	title="List Projects"
-	summary="Retrieve a paginated list of all projects associated with the authenticated user."
+	title="Lister les projets"
+	summary="Récupérez une liste paginée de tous les projets associés à l'utilisateur authentifié."
 	headers={[
 		{
 			"name": "Content-Type",
@@ -48,7 +49,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "page",
 			"type": "integer",
 			"required": false,
-			"description": "Page number (default: 1)",
+			"description": "Numéro de page (par défaut : 1)",
 			"default": 1,
 			"example": "1"
 		},
@@ -56,7 +57,7 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "limit",
 			"type": "integer",
 			"required": false,
-			"description": "Number of items per page (default: 10, max: 100)",
+			"description": "Nombre d'éléments par page (par défaut : 10, max : 100)",
 			"default": 10,
 			"example": "10"
 		},
@@ -64,31 +65,31 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 			"name": "likename",
 			"type": "string",
 			"required": false,
-			"description": "Search term for project name"
+			"description": "Terme de recherche pour le nom du projet"
 		},
 		{
 			"name": "wherestatus",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project status (draft, active, paused)"
+			"description": "Filtrer par statut de projet (draft, active, paused)"
 		},
 		{
 			"name": "wheretarget",
 			"type": "string",
 			"required": false,
-			"description": "Filter by project target (personal, business)"
+			"description": "Filtrer par cible du projet (personal, business)"
 		},
 		{
 			"name": "wherecreatedAt",
 			"type": "string",
 			"required": false,
-			"description": "Filter by creation date (ISO 8601 format)"
+			"description": "Filtrer par date de création (format ISO 8601)"
 		},
 		{
 			"name": "instatus",
 			"type": "array",
 			"required": false,
-			"description": "Filter by multiple statuses ([\"active\", \"paused\"])"
+			"description": "Filtrer par plusieurs statuts ([\"active\", \"paused\"])"
 		}
 	]}
 	sampleQuery={{"page":1,"limit":10}}
@@ -231,14 +232,14 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 	]}
 />
 
-### Notes
+### Remarques
 
-- **Pagination**: Use `page` and `limit` parameters to navigate through results. Default limit is 10 items per page, maximum is 100.
-- **Filtering**: Combine multiple query parameters to filter results. Example: `?where_status=active&like_name=kyc`
-- **Search**: The `like_name` parameter performs a case-insensitive search on project names.
-- **Multiple Statuses**: Use `in_status` as an array to filter by multiple statuses: `?in_status[]=active&in_status[]=paused`
-- **Response Metadata**: The response includes `total` (total count), `limit`, `page`, and `pages` for pagination control.
-- **Project Flows**: Each project includes its associated `projectFlows` array with complete configuration details.
+- **Pagination** : utilisez les paramètres `page` et `limit` pour parcourir les résultats. La limite par défaut est de 10 éléments par page, avec un maximum de 100.
+- **Filtrage** : combinez plusieurs paramètres de requête pour filtrer les résultats. Exemple : `?where_status=active&like_name=kyc`
+- **Recherche** : le paramètre `like_name` effectue une recherche sur le nom des projets sans tenir compte de la casse.
+- **Plusieurs statuts** : utilisez `in_status` sous forme de tableau pour filtrer par plusieurs statuts : `?in_status[]=active&in_status[]=paused`
+- **Métadonnées de la réponse** : la réponse comprend `total` (nombre total), `limit`, `page` et `pages` pour gérer la pagination.
+- **Flux de projet** : chaque projet comprend son tableau `projectFlows` associé, avec tous les détails de configuration.
 
 <details>
 <summary>Référence Markdown en texte brut</summary>
@@ -249,6 +250,6 @@ import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
 GET https://api.verifik.co/v3/projects
 ```
 
-- Query params: `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
+- Paramètres de requête : `page`, `limit`, `likename`, `wherestatus`, `wheretarget`, `wherecreatedAt`, `instatus`
 
 </details>

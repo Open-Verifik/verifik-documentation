@@ -7,10 +7,10 @@
 
 **POST** `https://api.verifik.co/v2/ocr/scan-prompt/template`
 
-Create a reusable client-scoped Scan Prompt extraction template defining target documentTypes, extracted fields, output format, and prompt instructions.
+対象の documentTypes、抽出フィールド、出力形式、プロンプトの指示を定義する、再利用可能なクライアント単位の Scan Prompt 抽出テンプレートを作成します。
 
-- Client-scoped Template
-- Reusable across Scan Prompt & Scan Agent
+- クライアント単位のテンプレート
+- Scan Prompt と Scan Agent で再利用可能
 
 ### Headers
 
@@ -23,15 +23,15 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 
 | Parameter | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `name` | `string` | Yes | — | Display name for the OCR template. Example: `Custom CC Template`. |
-| `code` | `string` | Yes | — | Unique machine-readable code for the template. Example: `custom_cc_v1`. |
-| `prompt` | `string` | Yes | — | Prompt instruction text (minimum `50` characters). Example: `From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.`. |
-| `documentTypes` | `string[]` | Yes | — | Non-empty array (`1`–`100`) of document types this template applies to (e.g. `["CC"]`). |
-| `fields` | `string[]` | Yes | — | Non-empty array (`1`–`100`) of structured field keys to extract. |
-| `format` | `string` | Yes | — | Desired output format (for example `json`). |
-| `description` | `string` | No | — | Optional human-readable template description. Example: `Custom template for Colombian ID cards`. |
-| `project` | `string` | No | — | Optional 24-hex Project ObjectId to scope the template to. |
-| `version` | `number` | No | `1` | Optional template version (`0.1`–`9999`). |
+| `name` | `string` | Yes | — | OCR テンプレートの表示名。 Example: `Custom CC Template`. |
+| `code` | `string` | Yes | — | テンプレートを識別する、機械可読の一意のコード。 Example: `custom_cc_v1`. |
+| `prompt` | `string` | Yes | — | プロンプトの指示文（`50` 文字以上）。 Example: `From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.`. |
+| `documentTypes` | `string[]` | Yes | — | このテンプレートを適用する書類の種類の、空でない配列（`1`–`100`）（例: `["CC"]`）。 |
+| `fields` | `string[]` | Yes | — | 抽出する構造化フィールドキーの、空でない配列（`1`–`100`）。 |
+| `format` | `string` | Yes | — | 希望する出力形式（例: `json`）。 |
+| `description` | `string` | No | — | わかりやすいテンプレートの説明（任意）。 Example: `Custom template for Colombian ID cards`. |
+| `project` | `string` | No | — | テンプレートの適用範囲とする、任意の Project の ObjectId（16 進数 24 文字）。 |
+| `version` | `number` | No | `1` | テンプレートのバージョン（任意、`0.1`–`9999`）。 |
 
 ### Example Request Body
 
@@ -39,7 +39,7 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 {
   "name": "Custom CC Template",
   "code": "custom_cc_v1",
-  "description": "Custom template for Colombian ID cards",
+  "description": "コロンビアの ID カード用カスタムテンプレート",
   "prompt": "From the provided image of the legal document, extract the fields {{fields}} in {{format}} format.",
   "documentTypes": [
     "CC"
@@ -59,7 +59,7 @@ Create a reusable client-scoped Scan Prompt extraction template defining target 
 
 #### 200 OK
 
-Newly created Scan Prompt template.
+新しく作成された Scan Prompt テンプレート。
 
 ```json
 {
@@ -90,7 +90,7 @@ Newly created Scan Prompt template.
 
 #### 409 MissingParameter
 
-Prompt shorter than 50 characters or missing required field.
+プロンプトが 50 文字未満、または必須フィールドが不足しています。
 
 ```json
 {
@@ -99,7 +99,7 @@ Prompt shorter than 50 characters or missing required field.
 }
 ```
 
-Plaintext Markdown Reference
+プレーンテキストの Markdown リファレンス
 
 ### Endpoint
 
@@ -107,6 +107,6 @@ Plaintext Markdown Reference
 POST https://api.verifik.co/v2/ocr/scan-prompt/template
 ```
 
-- Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`
-- Required body: `name`, `code`, `prompt` (min 50 chars), `documentTypes` (1–100 items), `fields` (1–100 items), `format`.
-- Optional body: `description`, `project`, `version`.
+- ヘッダー: `Content-Type: application/json`、`Authorization: Bearer <token>`
+- 本文の必須項目: `name`、`code`、`prompt`（50 文字以上）、`documentTypes`（1～100 件）、`fields`（1～100 件）、`format`。
+- 任意の本文項目: `description`、`project`、`version`。

@@ -85,7 +85,7 @@ Informations temps réel sur le Pico y Placa pour les véhicules immatriculés �
 }
 ```
 
-### Notes
+### Remarques
 
 - Uniquement véhicules immatriculés à **Bogotá**.
 - La règle s’appuie sur le **dernier chiffre** de la plaque.
@@ -100,4 +100,4 @@ Référence Markdown en texte brut
 GET https://api.verifik.co/v2/co/vehiculo/pico-y-placa
 ```
 
-- Query params: `plate`
+- Paramètres de requête : `plate`

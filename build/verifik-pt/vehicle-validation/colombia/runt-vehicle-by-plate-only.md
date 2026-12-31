@@ -163,36 +163,6 @@ Use-o quando precisar dos blocos de identidade, técnicos e de status de uma pla
 - **`documentType`** e **`documentNumber`** podem ser `null`
 - Resposta **assinada** pela Verifik
 
-## Referência da API
-
-### Solicitação
-
-#### Node.js
-
-```javascript
-import axios from "axios";
-
-const { data } = await axios.get("https://api.verifik.co/v2/co/runt/vehicle-by-plate-only", {
-	params: { plate: "AA123BA" },
-	headers: {
-		Accept: "application/json",
-		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
-	},
-});
-console.log(data);
-```
-
-#### Python
-
-```python
-import os, requests
-
-url = "https://api.verifik.co/v2/co/runt/vehicle-by-plate-only"
-headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
-response = requests.get(url, headers=headers, params={"plate": "AA123BA"})
-print(response.json())
-```
-
 ### Notas
 
 - O código AppFeature é **`colombia_api_runt_vehicle_by_plate_only`**.
@@ -210,4 +180,4 @@ Referência Markdown em texto simples
 GET https://api.verifik.co/v2/co/runt/vehicle-by-plate-only
 ```
 
-- Query params: `plate`
+- Parâmetros de consulta: `plate`

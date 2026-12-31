@@ -235,7 +235,7 @@ plate를 쿼리 매개변수로 보냅니다. documentType과 documentNumber는 
 
 ## API 참조
 
-### Notes
+### 참고 사항
 
 - AppFeature 코드는 **`colombia_api_vehicle_valuation_sibga`**입니다.
 - **`valuation: null`**인 본문도 **HTTP 200**입니다. **`reviewReason`**을 읽으십시오. `model_not_valued_in_period`, `low_confidence_match`, `no_matching_line`, `sibga_search_rejected`.
@@ -252,4 +252,4 @@ plate를 쿼리 매개변수로 보냅니다. documentType과 documentNumber는 
 GET https://api.verifik.co/v2/co/sibga/valuation
 ```
 
-- Query params: `plate`, `documentType`, `documentNumber`, `period`
+- 쿼리 매개변수: `plate`, `documentType`, `documentNumber`, `period`
