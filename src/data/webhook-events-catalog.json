@@ -9790,11 +9790,11 @@
       "whyAndWhen": {
         "en": [
           "SmartFleet raises this alert when a scheduled check could not complete.",
-          "**Not sent to webhooks at this time:** failed checks are shown only inside SmartFleet. The sample below shows the alert's content."
+          "Not sent to webhooks at this time: failed checks are shown only inside SmartFleet. The sample below shows the alert's content."
         ],
         "es": [
           "SmartFleet genera esta alerta cuando una consulta programada no se pudo completar.",
-          "**Por ahora no se envía a webhooks:** las consultas fallidas se muestran solo dentro de SmartFleet. El ejemplo de abajo muestra el contenido de la alerta."
+          "Por ahora no se envía a webhooks: las consultas fallidas se muestran solo dentro de SmartFleet. El ejemplo de abajo muestra el contenido de la alerta."
         ]
       },
       "howDelivered": {
