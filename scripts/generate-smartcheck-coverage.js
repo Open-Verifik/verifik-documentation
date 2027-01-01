@@ -153,17 +153,24 @@ function codeForFlag(flag) {
 	return `${String.fromCharCode(65 + first)}${String.fromCharCode(65 + second)}`;
 }
 
-function flattenDocs(items, output = []) {
+/** Pages inside a country group ("🇨🇴 Colombia" > "Taxes in Bogotá") take the group's country. */
+function flattenDocs(items, output = [], groupCountry = null) {
 	for (const item of items || []) {
 		if (typeof item === "string") {
-			output.push({ id: item, label: path.basename(item) });
+			output.push({ id: item, label: path.basename(item), groupCountry });
 		} else if (item?.type === "doc") {
-			output.push(item);
+			output.push({ ...item, groupCountry });
 		} else if (item?.type === "category") {
-			flattenDocs(item.items, output);
+			flattenDocs(item.items, output, countryForLabel(item.label || "") || groupCountry);
 		}
 	}
 	return output;
+}
+
+/** False for menu pages that only list other pages, so they are linked but not counted. */
+function documentsAnEndpoint(id) {
+	const doc = docsByLocale.en.get(id);
+	return Boolean(doc) && /\/v[23]\/[a-z]/.test(fs.readFileSync(doc.file, "utf8"));
 }
 
 function countryForLabel(label) {
@@ -192,7 +199,7 @@ for (const [sidebarLabel, categoryName] of categoryLabels) {
 	const category = sidebar.find((item) => item?.label === sidebarLabel);
 	for (const doc of flattenDocs(category?.items)) {
 		const label = doc.label || doc.id;
-		const country = countryForLabel(label);
+		const country = countryForLabel(label) || doc.groupCountry;
 		if (!country || !countryFlags[country]) continue;
 
 		const entry = coverage.get(country) || {
@@ -218,8 +225,11 @@ for (const [sidebarLabel, categoryName] of categoryLabels) {
 			};
 			entry.categories.push(categoryEntry);
 		}
-		entry.endpointCount += 1;
-		categoryEntry.endpointCount += 1;
+		// Pages named after their country keep counting as before.
+		if (countryForLabel(label) || documentsAnEndpoint(doc.id)) {
+			entry.endpointCount += 1;
+			categoryEntry.endpointCount += 1;
+		}
 		coverage.set(country, entry);
 	}
 }

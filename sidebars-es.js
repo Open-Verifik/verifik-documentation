@@ -51,6 +51,11 @@ const sidebars = {
 		},
 		{
 			type: "doc",
+			id: "when-to-use-verifik/when-to-use-verifik",
+			label: "Cuándo usar Verifik",
+		},
+		{
+			type: "doc",
 			id: "planes-y-precios/planes-y-precios",
 			label: "Planes y Precios",
 		},
@@ -356,6 +361,7 @@ const sidebars = {
 						},
 					],
 				},
+				"smart-fleet/smart-fleet",
 				{
 					type: "category",
 					label: "Check List",

@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2027-01-01T16:54:32.216Z",
+  "generatedAt": "2027-01-01T20:41:09.093Z",
   "source": "English docs sidebar",
   "countryCount": 51,
-  "documentedEndpointCount": 241,
+  "documentedEndpointCount": 300,
   "categoryCount": 8,
   "countries": [
     {
       "name": "Argentina",
       "flag": "🇦🇷",
       "code": "AR",
-      "endpointCount": 7,
+      "endpointCount": 12,
       "categories": [
         {
           "name": "Background",
@@ -46,6 +46,13 @@
           "hrefs": {
             "en": "/identity/argentina/"
           }
+        },
+        {
+          "name": "Vehicles",
+          "endpointCount": 5,
+          "docId": "vehicle-validation/argentina",
+          "href": "/vehicle-validation/argentina/",
+          "hrefs": {}
         }
       ]
     },
@@ -334,7 +341,7 @@
       "name": "Colombia",
       "flag": "🇨🇴",
       "code": "CO",
-      "endpointCount": 56,
+      "endpointCount": 82,
       "categories": [
         {
           "name": "Background",
@@ -387,6 +394,13 @@
           "hrefs": {
             "en": "/legal/colombia-sicaac-cases/"
           }
+        },
+        {
+          "name": "Vehicles",
+          "endpointCount": 26,
+          "docId": "vehicle-validation/colombia",
+          "href": "/vehicle-validation/colombia/",
+          "hrefs": {}
         },
         {
           "name": "Voting",
@@ -645,8 +659,17 @@
       "name": "European Union",
       "flag": "🇪🇺",
       "code": "EU",
-      "endpointCount": 1,
+      "endpointCount": 6,
       "categories": [
+        {
+          "name": "Background",
+          "endpointCount": 5,
+          "docId": "background-check/international/eu-travel-bans",
+          "href": "/background-check/international/eu-travel-bans/",
+          "hrefs": {
+            "en": "/background-check/international/eu-travel-bans/"
+          }
+        },
         {
           "name": "Business",
           "endpointCount": 1,
@@ -1138,7 +1161,7 @@
       "name": "Peru",
       "flag": "🇵🇪",
       "code": "PE",
-      "endpointCount": 7,
+      "endpointCount": 13,
       "categories": [
         {
           "name": "Background",
@@ -1175,6 +1198,13 @@
           "hrefs": {
             "en": "/identity/peru/"
           }
+        },
+        {
+          "name": "Vehicles",
+          "endpointCount": 6,
+          "docId": "vehicle-validation/peru",
+          "href": "/vehicle-validation/peru/",
+          "hrefs": {}
         }
       ]
     },
@@ -1465,11 +1495,11 @@
       "name": "United States",
       "flag": "🇺🇸",
       "code": "US",
-      "endpointCount": 9,
+      "endpointCount": 26,
       "categories": [
         {
           "name": "Background",
-          "endpointCount": 1,
+          "endpointCount": 17,
           "docId": "background-check/united-states-passport-entries",
           "href": "/background-check/united-states-passport-entries/",
           "hrefs": {
@@ -1505,11 +1535,11 @@
         },
         {
           "name": "Vehicles",
-          "endpointCount": 1,
-          "docId": "vehicle-validation/united-states/vehicle-validation-usa-vehicle-safety-recalls",
-          "href": "/vehicle-validation/united-states/vehicle-safety-recalls/",
+          "endpointCount": 2,
+          "docId": "vehicle-validation/united-states/vehicle-by-vin",
+          "href": "/vehicle-validation/united-states/vehicle-by-vin/",
           "hrefs": {
-            "en": "/vehicle-validation/united-states/vehicle-safety-recalls/"
+            "en": "/vehicle-validation/united-states/vehicle-by-vin/"
           }
         }
       ]

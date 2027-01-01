@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T16:54:31.812Z",
+  "generatedAt": "2027-01-01T20:41:08.694Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -22,6 +22,10 @@
     "quickstart": {
       "en": "https://docs.verifik.co/quickstart/",
       "es": "https://docs.verifik.co/verifik-es/quickstart/"
+    },
+    "when-to-use-verifik/when-to-use-verifik": {
+      "en": "https://docs.verifik.co/when-to-use-verifik/",
+      "es": "https://docs.verifik.co/verifik-es/when-to-use-verifik/"
     },
     "voting-records/voting-records": {
       "en": "https://docs.verifik.co/voting-records/",
@@ -1259,6 +1263,10 @@
       "ko": "https://docs.verifik.co/verifik-ko/smart-reports/visual-walkthrough/",
       "ja": "https://docs.verifik.co/verifik-ja/smart-reports/visual-walkthrough/",
       "zh": "https://docs.verifik.co/verifik-zh/smart-reports/visual-walkthrough/"
+    },
+    "smart-fleet/smart-fleet": {
+      "en": "https://docs.verifik.co/smart-fleet/",
+      "es": "https://docs.verifik.co/verifik-es/smart-fleet/"
     },
     "smart-enroll-self-hosted/smart-enroll-self-hosted": {
       "en": "https://docs.verifik.co/smart-enroll-self-hosted/",
@@ -7223,6 +7231,8 @@
     "https://docs.verifik.co/verifik-zh/intro/": "intro",
     "https://docs.verifik.co/quickstart/": "quickstart",
     "https://docs.verifik.co/verifik-es/quickstart/": "quickstart",
+    "https://docs.verifik.co/when-to-use-verifik/": "when-to-use-verifik/when-to-use-verifik",
+    "https://docs.verifik.co/verifik-es/when-to-use-verifik/": "when-to-use-verifik/when-to-use-verifik",
     "https://docs.verifik.co/voting-records/": "voting-records/voting-records",
     "https://docs.verifik.co/verifik-es/voting-records/": "voting-records/voting-records",
     "https://docs.verifik.co/verifik-fr/voting-records/": "voting-records/voting-records",
@@ -8176,6 +8186,8 @@
     "https://docs.verifik.co/verifik-ko/smart-reports/visual-walkthrough/": "smart-reports/visual-walkthrough",
     "https://docs.verifik.co/verifik-ja/smart-reports/visual-walkthrough/": "smart-reports/visual-walkthrough",
     "https://docs.verifik.co/verifik-zh/smart-reports/visual-walkthrough/": "smart-reports/visual-walkthrough",
+    "https://docs.verifik.co/smart-fleet/": "smart-fleet/smart-fleet",
+    "https://docs.verifik.co/verifik-es/smart-fleet/": "smart-fleet/smart-fleet",
     "https://docs.verifik.co/smart-enroll-self-hosted/": "smart-enroll-self-hosted/smart-enroll-self-hosted",
     "https://docs.verifik.co/verifik-es/smart-enroll-auto-alojado/": "smart-enroll-self-hosted/smart-enroll-self-hosted",
     "https://docs.verifik.co/verifik-fr/smart-enroll-self-hosted/": "smart-enroll-self-hosted/smart-enroll-self-hosted",
