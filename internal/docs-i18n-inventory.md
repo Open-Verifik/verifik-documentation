@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2026-12-30T03:08:35.376Z
+Generated: 2027-01-01T07:35:49.769Z
 
-- **Files scanned:** 916
+- **Files scanned:** 918
 - **Unique endpoint URLs:** 532
 - **Duplicate URL groups (SEO / aliases):** 59
-- **Docs without `### Endpoint` block:** 305
+- **Docs without `### Endpoint` block:** 307
 
 ## Summary by priority (canonical primary path only)
 
@@ -1026,6 +1026,8 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `smart-reports/visual-walkthrough.mdx`
 - `smart-scan/smart-scan.md`
 - `smartaccess/smartaccess.md`
+- `smartbusiness/company-guide.mdx`
+- `smartbusiness/smartbusiness.mdx`
 - `smartcheck/smart-batch-queue.md`
 - `smartcheck/smartcheck.md`
 - `smartenroll/data-retention.md`

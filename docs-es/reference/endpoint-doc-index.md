@@ -6559,7 +6559,7 @@ grouped by country or topic. Use it when you have a raw URL fragment (e.g. `v2/c
 
 If the search bar didn't find your endpoint, this page lists every API path along with whitespace-tokenized aliases so it shows up regardless of how you typed the URL.
 
-_Last regenerated: 2026-12-30T03:08:35.438Z_
+_Last regenerated: 2027-01-01T07:35:49.881Z_
 
 ## Argentina
 
