@@ -449,6 +449,17 @@ const sidebars = {
 						"smartsign/guia-para-firmantes",
 					],
 				},
+				{
+					type: "category",
+					label: "SmartBusiness",
+					link: {
+						type: "doc",
+						id: "smartbusiness/smartbusiness",
+					},
+					collapsible: true,
+					collapsed: true,
+					items: ["smartbusiness/guia-para-empresas"],
+				},
 				"smart-scan/escaneo-inteligente",
 			],
 		},

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2027-01-01T01:35:48.686Z",
+  "generatedAt": "2027-01-01T16:10:31.192Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 920,
+  "totalFilesScanned": 922,
   "filesWithEndpoint": 532,
   "uniqueEndpointUrls": 532,
   "duplicateUrlGroups": 59,
-  "noEndpointCount": 309,
+  "noEndpointCount": 311,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -4048,6 +4048,8 @@
     "smart-reports/visual-walkthrough.mdx",
     "smart-scan/smart-scan.md",
     "smartaccess/smartaccess.md",
+    "smartbusiness/company-guide.mdx",
+    "smartbusiness/smartbusiness.mdx",
     "smartcheck/smart-batch-queue.md",
     "smartcheck/smartcheck.md",
     "smartenroll/data-retention.md",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T01:35:48.609Z",
+  "generatedAt": "2027-01-01T16:10:31.120Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -747,6 +747,14 @@
       "ko": "https://docs.verifik.co/verifik-ko/smartcheck/",
       "ja": "https://docs.verifik.co/verifik-ja/smartcheck/",
       "zh": "https://docs.verifik.co/verifik-zh/smartcheck/"
+    },
+    "smartbusiness/company-guide": {
+      "en": "https://docs.verifik.co/smartbusiness/company-guide/",
+      "es": "https://docs.verifik.co/verifik-es/smartbusiness/guia-para-empresas/"
+    },
+    "smartbusiness/smartbusiness": {
+      "en": "https://docs.verifik.co/smartbusiness/",
+      "es": "https://docs.verifik.co/verifik-es/smartbusiness/"
     },
     "smartaccess/smartaccess": {
       "en": "https://docs.verifik.co/smartaccess/",
@@ -7772,6 +7780,10 @@
     "https://docs.verifik.co/verifik-ko/smartcheck/": "smartcheck/smartcheck",
     "https://docs.verifik.co/verifik-ja/smartcheck/": "smartcheck/smartcheck",
     "https://docs.verifik.co/verifik-zh/smartcheck/": "smartcheck/smartcheck",
+    "https://docs.verifik.co/smartbusiness/company-guide/": "smartbusiness/company-guide",
+    "https://docs.verifik.co/verifik-es/smartbusiness/guia-para-empresas/": "smartbusiness/company-guide",
+    "https://docs.verifik.co/smartbusiness/": "smartbusiness/smartbusiness",
+    "https://docs.verifik.co/verifik-es/smartbusiness/": "smartbusiness/smartbusiness",
     "https://docs.verifik.co/smartaccess/": "smartaccess/smartaccess",
     "https://docs.verifik.co/verifik-es/acceso-inteligente/": "smartaccess/smartaccess",
     "https://docs.verifik.co/verifik-fr/smartaccess/": "smartaccess/smartaccess",
