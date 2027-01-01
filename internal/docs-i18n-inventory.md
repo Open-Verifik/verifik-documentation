@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2027-01-01T07:35:49.769Z
+Generated: 2027-01-01T16:10:31.194Z
 
-- **Files scanned:** 918
+- **Files scanned:** 922
 - **Unique endpoint URLs:** 532
 - **Duplicate URL groups (SEO / aliases):** 59
-- **Docs without `### Endpoint` block:** 307
+- **Docs without `### Endpoint` block:** 311
 
 ## Summary by priority (canonical primary path only)
 
@@ -928,9 +928,13 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `resources/webhooks/events/document-liveness-failed.mdx`
 - `resources/webhooks/events/fleet-alert-check-failed.mdx`
 - `resources/webhooks/events/fleet-alert-custom.mdx`
+- `resources/webhooks/events/fleet-alert-driver-fine-amount-changed.mdx`
 - `resources/webhooks/events/fleet-alert-fine-amount-changed.mdx`
+- `resources/webhooks/events/fleet-alert-license-expired.mdx`
+- `resources/webhooks/events/fleet-alert-license-expiring.mdx`
 - `resources/webhooks/events/fleet-alert-new-claim.mdx`
 - `resources/webhooks/events/fleet-alert-new-comparendo.mdx`
+- `resources/webhooks/events/fleet-alert-new-driver-fine.mdx`
 - `resources/webhooks/events/fleet-alert-ownership-changed.mdx`
 - `resources/webhooks/events/fleet-alert-rtm-expired.mdx`
 - `resources/webhooks/events/fleet-alert-rtm-expiring.mdx`

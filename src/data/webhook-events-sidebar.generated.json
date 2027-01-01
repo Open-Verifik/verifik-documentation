@@ -83,6 +83,10 @@
           "resources/webhooks/events/fleet-alert-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-ownership-changed",
           "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-license-expiring",
+          "resources/webhooks/events/fleet-alert-license-expired",
+          "resources/webhooks/events/fleet-alert-new-driver-fine",
+          "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-check-failed",
           "resources/webhooks/events/fleet-alert-custom"
         ]
@@ -231,6 +235,10 @@
           "resources/webhooks/eventos/fleet-alert-fine-amount-changed",
           "resources/webhooks/eventos/fleet-alert-ownership-changed",
           "resources/webhooks/eventos/fleet-alert-new-claim",
+          "resources/webhooks/eventos/fleet-alert-license-expiring",
+          "resources/webhooks/eventos/fleet-alert-license-expired",
+          "resources/webhooks/eventos/fleet-alert-new-driver-fine",
+          "resources/webhooks/eventos/fleet-alert-driver-fine-amount-changed",
           "resources/webhooks/eventos/fleet-alert-check-failed",
           "resources/webhooks/eventos/fleet-alert-custom"
         ]
@@ -379,6 +387,10 @@
           "resources/webhooks/events/fleet-alert-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-ownership-changed",
           "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-license-expiring",
+          "resources/webhooks/events/fleet-alert-license-expired",
+          "resources/webhooks/events/fleet-alert-new-driver-fine",
+          "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-check-failed",
           "resources/webhooks/events/fleet-alert-custom"
         ]
@@ -527,6 +539,10 @@
           "resources/webhooks/events/fleet-alert-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-ownership-changed",
           "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-license-expiring",
+          "resources/webhooks/events/fleet-alert-license-expired",
+          "resources/webhooks/events/fleet-alert-new-driver-fine",
+          "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-check-failed",
           "resources/webhooks/events/fleet-alert-custom"
         ]
@@ -675,6 +691,10 @@
           "resources/webhooks/events/fleet-alert-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-ownership-changed",
           "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-license-expiring",
+          "resources/webhooks/events/fleet-alert-license-expired",
+          "resources/webhooks/events/fleet-alert-new-driver-fine",
+          "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-check-failed",
           "resources/webhooks/events/fleet-alert-custom"
         ]
@@ -823,6 +843,10 @@
           "resources/webhooks/events/fleet-alert-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-ownership-changed",
           "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-license-expiring",
+          "resources/webhooks/events/fleet-alert-license-expired",
+          "resources/webhooks/events/fleet-alert-new-driver-fine",
+          "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-check-failed",
           "resources/webhooks/events/fleet-alert-custom"
         ]
@@ -971,6 +995,10 @@
           "resources/webhooks/events/fleet-alert-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-ownership-changed",
           "resources/webhooks/events/fleet-alert-new-claim",
+          "resources/webhooks/events/fleet-alert-license-expiring",
+          "resources/webhooks/events/fleet-alert-license-expired",
+          "resources/webhooks/events/fleet-alert-new-driver-fine",
+          "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
           "resources/webhooks/events/fleet-alert-check-failed",
           "resources/webhooks/events/fleet-alert-custom"
         ]

@@ -35,6 +35,10 @@ Click any `fleet_alert_*` event below to inspect its exact JSON payload, headers
 | `fleet_alert_fine_amount_changed` | Fired when the balance or penalty amount on an existing traffic ticket changes (e.g. accrued interest or partial settlement). | [fleet_alert_fine_amount_changed](https://docs.verifik.co/resources/webhooks/events/fleet-alert-fine-amount-changed.md) |
 | `fleet_alert_ownership_changed` | Fired when the official vehicle registry reports a change in registered ownership for a monitored asset. | [fleet_alert_ownership_changed](https://docs.verifik.co/resources/webhooks/events/fleet-alert-ownership-changed.md) |
 | `fleet_alert_new_claim` | Fired when a new vehicle accident or insurance claim record appears for a monitored plate. | [fleet_alert_new_claim](https://docs.verifik.co/resources/webhooks/events/fleet-alert-new-claim.md) |
+| `fleet_alert_license_expiring` | Fired when a monitored driver's license enters the configured expiration warning window. | [fleet_alert_license_expiring](https://docs.verifik.co/resources/webhooks/events/fleet-alert-license-expiring.md) |
+| `fleet_alert_license_expired` | Fired when a monitored driver's license is past its expiration date or its status is no longer valid. | [fleet_alert_license_expired](https://docs.verifik.co/resources/webhooks/events/fleet-alert-license-expired.md) |
+| `fleet_alert_new_driver_fine` | Fired when a new traffic fine appears for a monitored driver's document. Fines found on the first check do not trigger it. | [fleet_alert_new_driver_fine](https://docs.verifik.co/resources/webhooks/events/fleet-alert-new-driver-fine.md) |
+| `fleet_alert_driver_fine_amount_changed` | Fired when the amount of a known fine of a monitored driver changes, up or down. | [fleet_alert_driver_fine_amount_changed](https://docs.verifik.co/resources/webhooks/events/fleet-alert-driver-fine-amount-changed.md) |
 | `fleet_alert_check_failed` | Fired when a scheduled SmartFleet official-source check could not complete after automated retries. | [fleet_alert_check_failed](https://docs.verifik.co/resources/webhooks/events/fleet-alert-check-failed.md) |
 | `fleet_alert_custom` | Fired when a custom or unclassified SmartFleet watch rule condition evaluates to true. | [fleet_alert_custom](https://docs.verifik.co/resources/webhooks/events/fleet-alert-custom.md) |
 
@@ -68,7 +72,7 @@ Exact top-level wrapping follows the shared Webhook Events delivery format used 
 
 ### Channels and delivery status
 
-Each alert stores per-channel outcomes (`email`, `webhook`, `inApp`) with status `pending` | `sent` | `failed` | `skipped`. In Smart-Agent you can see these on the fleet **Alerts** list and on each **vehicle detail → Alerts** tab.
+Each alert stores per-channel outcomes (`email`, `webhook`, `inApp`, `sms`, `whatsapp`) with status `pending` | `sent` | `failed` | `skipped`. In Smart-Agent you can see these on the fleet **Alerts** list and on each **vehicle detail → Alerts** tab.
 
 ### Related
 

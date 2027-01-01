@@ -7973,6 +7973,1270 @@
       "testSampleType": "fleet_alert"
     },
     {
+      "id": "fleet-alert-license-expiring",
+      "slugEn": "fleet-alert-license-expiring",
+      "slugEs": "fleet-alert-license-expiring",
+      "suffix": "fleet_alert_license_expiring",
+      "fullType": "fleet_alert_license_expiring",
+      "flowPrefixed": false,
+      "pipeline": "core_v2",
+      "domain": "smart_fleet",
+      "stepOrder": null,
+      "severity": "warning",
+      "isTerminal": false,
+      "triggersRetentionPurge": false,
+      "subscriptionPatterns": [
+        "fleet_alert_license_expiring",
+        "fleet_alert_*",
+        "fleet_*",
+        "*"
+      ],
+      "title": {
+        "en": "SmartFleet: Driver License Expiring",
+        "es": "SmartFleet: Licencia de Conducción Próxima a Vencer",
+        "fr": "SmartFleet : permis de conduire bientôt expiré",
+        "pt": "SmartFleet: Carteira de Motorista Prestes a Vencer",
+        "ja": "SmartFleet: 運転免許の期限間近",
+        "ko": "SmartFleet: 운전면허 만료 임박",
+        "zh": "SmartFleet：驾驶证即将到期"
+      },
+      "summary": {
+        "en": "Fired when a monitored driver's license enters the configured expiration warning window.",
+        "es": "Se dispara cuando la licencia de un conductor monitoreado entra en la ventana de aviso de vencimiento.",
+        "fr": "Déclenché lorsque le permis d'un conducteur surveillé entre dans la période d'avertissement configurée.",
+        "pt": "Disparado quando a carteira de um motorista monitorado entra na janela de aviso de vencimento configurada.",
+        "ja": "監視対象ドライバーの運転免許が、設定した期限警告期間に入ったときに発生します。",
+        "ko": "모니터링 중인 운전자의 면허가 설정된 만료 경고 기간에 들어가면 발생합니다.",
+        "zh": "当受监控驾驶员的驾驶证进入所配置的到期提醒期时触发。"
+      },
+      "whyAndWhen": {
+        "en": [
+          "Fired when a monitored driver's license enters the configured expiration warning window.",
+          "Sent when the SmartFleet watch rule enables the `webhook` channel."
+        ],
+        "es": [
+          "Se dispara cuando la licencia de un conductor monitoreado entra en la ventana de aviso de vencimiento.",
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`."
+        ],
+        "fr": [
+          "Déclenché lorsque le permis d'un conducteur surveillé entre dans la période d'avertissement configurée.",
+          "Envoyé lorsque la règle SmartFleet active le canal `webhook`."
+        ],
+        "pt": [
+          "Disparado quando a carteira de um motorista monitorado entra na janela de aviso de vencimento configurada.",
+          "Enviado quando a regra do SmartFleet tem o canal `webhook` ativado."
+        ],
+        "ja": [
+          "監視対象ドライバーの運転免許が、設定した期限警告期間に入ったときに発生します。",
+          "SmartFleet の監視ルールで `webhook` チャネルが有効な場合に送信されます。"
+        ],
+        "ko": [
+          "모니터링 중인 운전자의 면허가 설정된 만료 경고 기간에 들어가면 발생합니다.",
+          "SmartFleet 감시 규칙에서 `webhook` 채널이 활성화된 경우 전송됩니다."
+        ],
+        "zh": [
+          "当受监控驾驶员的驾驶证进入所配置的到期提醒期时触发。",
+          "当 SmartFleet 监控规则启用 `webhook` 通道时发送。"
+        ]
+      },
+      "howDelivered": {
+        "method": "POST",
+        "envelope": "{ type, object }",
+        "signing": {
+          "en": "HMAC-SHA256 via X-Verifik-Signature: t=<unix>,v1=<hex> over `<timestamp>.<rawBody>` (dual v1 emitted during 24h secret rotation; legacy webhooks unsigned until rotated).",
+          "es": "HMAC-SHA256 mediante X-Verifik-Signature: t=<unix>,v1=<hex> sobre `<timestamp>.<rawBody>` (doble v1 durante la rotación de 24h; webhooks heredados sin firma hasta rotar)."
+        },
+        "idempotencyHeader": "X-Verifik-Event-Id",
+        "retryPolicy": {
+          "en": "Up to 6 retries: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; honors Retry-After on 429/503; stops permanently on HTTP 410 Gone).",
+          "es": "Hasta 6 reintentos: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; respeta Retry-After en 429/503; se detiene permanentemente ante HTTP 410 Gone)."
+        },
+        "timeoutDefaultMs": 10000,
+        "redactedFields": [
+          "otp",
+          "encryptedOcr",
+          "prompt"
+        ]
+      },
+      "lifecycle": {
+        "preceding": [],
+        "next": []
+      },
+      "sampleHeaders": {
+        "Content-Type": "application/json",
+        "User-Agent": "Verifik-Webhooks/2.0",
+        "X-Verifik-Event": "fleet_alert_license_expiring",
+        "X-Verifik-Event-Id": "evt_6b21d698eccfdc6b1f54cb7f",
+        "X-Verifik-Timestamp": "1797445800",
+        "X-Verifik-Attempt": "1",
+        "X-Verifik-Signature": "t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+      },
+      "samplePayload": {
+        "type": "fleet_alert_license_expiring",
+        "object": {
+          "alertId": "6b21d698eccfdc6b1f54cb88",
+          "type": "license_expiring",
+          "severity": "warning",
+          "title": "Driver license expiring soon",
+          "detectedAt": "2026-12-16T18:30:00.000Z",
+          "payload": {
+            "checkType": "driver_license",
+            "documentId": "LIC-0001",
+            "expiresAt": "2026-12-29T00:00:00.000Z",
+            "issuer": "Transit Office",
+            "status": "ACTIVA",
+            "daysRemaining": 12,
+            "thresholdDays": 30,
+            "statusInvalid": false
+          },
+          "asset": {
+            "id": "6b21d698eccfdc6b1f54cb89",
+            "plate": null,
+            "vin": null,
+            "nickname": "Driver 1",
+            "group": "north",
+            "country": "co"
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": "type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Exact event type string (`fleet_alert_license_expiring`).",
+            "es": "Cadena exacta del tipo de evento (`fleet_alert_license_expiring`)."
+          }
+        },
+        {
+          "path": "object.alertId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Unique SmartFleet alert ObjectId.",
+            "es": "ObjectId único de la alerta SmartFleet."
+          }
+        },
+        {
+          "path": "object.type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Alert subtype (`\"license_expiring\"`).",
+            "es": "Subtipo de alerta (`\"license_expiring\"`)."
+          }
+        },
+        {
+          "path": "object.severity",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Alert severity (`info`, `warning`, or `critical`).",
+            "es": "Severidad de la alerta (`info`, `warning` o `critical`)."
+          }
+        },
+        {
+          "path": "object.title",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Human-readable alert headline.",
+            "es": "Título legible de la alerta."
+          }
+        },
+        {
+          "path": "object.detectedAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Timestamp when SmartFleet detected the condition.",
+            "es": "Marca de tiempo de detección."
+          }
+        },
+        {
+          "path": "object.payload",
+          "type": "object",
+          "required": true,
+          "description": {
+            "en": "Alert-specific structured attributes.",
+            "es": "Atributos estructurados específicos de la alerta."
+          }
+        },
+        {
+          "path": "object.payload.documentId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "License number, or `null`.",
+            "es": "Número de la licencia, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.expiresAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "License expiry date.",
+            "es": "Fecha de vencimiento de la licencia."
+          }
+        },
+        {
+          "path": "object.payload.daysRemaining",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Whole days until expiry; negative once it has passed.",
+            "es": "Días completos hasta el vencimiento; negativo cuando ya pasó."
+          }
+        },
+        {
+          "path": "object.payload.thresholdDays",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Days of notice set on the watch rule.",
+            "es": "Días de aviso configurados en la regla."
+          }
+        },
+        {
+          "path": "object.payload.statusInvalid",
+          "type": "boolean",
+          "required": true,
+          "description": {
+            "en": "`true` when the reported license status is not valid, even if the date has not passed.",
+            "es": "`true` cuando el estado reportado de la licencia no es válido, aunque la fecha no haya pasado."
+          }
+        },
+        {
+          "path": "object.asset.id",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "SmartFleet id of the monitored driver.",
+            "es": "Id de SmartFleet del conductor monitoreado."
+          }
+        },
+        {
+          "path": "object.asset.country",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "ISO-2 country code (e.g. `co`).",
+            "es": "Código de país ISO-2 (p. ej. `co`)."
+          }
+        }
+      ],
+      "recommendedActions": {
+        "en": [
+          "Ask the driver to renew the license before it expires.",
+          "Deduplicate by `X-Verifik-Event-Id` or `object.alertId` and verify `X-Verifik-Signature`."
+        ],
+        "es": [
+          "Pide al conductor que renueve la licencia antes de que venza.",
+          "Deduplica usando `X-Verifik-Event-Id` u `object.alertId` y verifica `X-Verifik-Signature`."
+        ],
+        "fr": [
+          "Demandez au conducteur de renouveler son permis avant l'expiration.",
+          "Dédupliquez avec `X-Verifik-Event-Id` ou `object.alertId` et vérifiez `X-Verifik-Signature`."
+        ],
+        "pt": [
+          "Peça ao motorista que renove a carteira antes do vencimento.",
+          "Remova duplicatas com `X-Verifik-Event-Id` ou `object.alertId` e verifique `X-Verifik-Signature`."
+        ],
+        "ja": [
+          "期限が切れる前に免許を更新するようドライバーに依頼してください。",
+          "`X-Verifik-Event-Id` または `object.alertId` で重複を除外し、`X-Verifik-Signature` を検証してください。"
+        ],
+        "ko": [
+          "만료 전에 면허를 갱신하도록 운전자에게 요청하세요.",
+          "`X-Verifik-Event-Id` 또는 `object.alertId`로 중복을 제거하고 `X-Verifik-Signature`를 검증하세요."
+        ],
+        "zh": [
+          "请驾驶员在到期前更换驾驶证。",
+          "使用 `X-Verifik-Event-Id` 或 `object.alertId` 去重，并验证 `X-Verifik-Signature`。"
+        ]
+      },
+      "edgeCases": {
+        "en": [
+          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "Drivers have no plate: `object.asset.plate` and `object.asset.vin` are `null`. Match the driver by `object.asset.id`."
+        ],
+        "es": [
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Los conductores no tienen placa: `object.asset.plate` y `object.asset.vin` son `null`. Identifica al conductor con `object.asset.id`."
+        ],
+        "fr": [
+          "Événement au niveau du produit (sans préfixe `onboarding_`). Si le client n'a aucun webhook actif, la livraison est enregistrée comme `skipped` (`no_webhook_configured`).",
+          "Les conducteurs n'ont pas de plaque : `object.asset.plate` et `object.asset.vin` valent `null`. Identifiez le conducteur avec `object.asset.id`."
+        ],
+        "pt": [
+          "Evento no nível do produto (sem o prefixo `onboarding_`). Se o cliente não tiver um webhook ativo, a entrega é registrada como `skipped` (`no_webhook_configured`).",
+          "Motoristas não têm placa: `object.asset.plate` e `object.asset.vin` são `null`. Identifique o motorista por `object.asset.id`."
+        ],
+        "ja": [
+          "製品レベルのイベントです（`onboarding_` プレフィックスなし）。有効な Webhook がない場合、配信は `skipped`（`no_webhook_configured`）として記録されます。",
+          "ドライバーにはナンバープレートがないため、`object.asset.plate` と `object.asset.vin` は `null` です。`object.asset.id` でドライバーを特定してください。"
+        ],
+        "ko": [
+          "제품 수준 이벤트입니다(`onboarding_` 접두사 없음). 활성 웹훅이 없으면 전달이 `skipped`(`no_webhook_configured`)로 기록됩니다.",
+          "운전자에게는 번호판이 없으므로 `object.asset.plate`와 `object.asset.vin`은 `null`입니다. `object.asset.id`로 운전자를 식별하세요."
+        ],
+        "zh": [
+          "产品级事件（无 `onboarding_` 前缀）。若客户没有启用的 Webhook，投递会记录为 `skipped`（`no_webhook_configured`）。",
+          "驾驶员没有车牌：`object.asset.plate` 和 `object.asset.vin` 为 `null`。请使用 `object.asset.id` 识别驾驶员。"
+        ]
+      },
+      "testSampleType": "fleet_alert"
+    },
+    {
+      "id": "fleet-alert-license-expired",
+      "slugEn": "fleet-alert-license-expired",
+      "slugEs": "fleet-alert-license-expired",
+      "suffix": "fleet_alert_license_expired",
+      "fullType": "fleet_alert_license_expired",
+      "flowPrefixed": false,
+      "pipeline": "core_v2",
+      "domain": "smart_fleet",
+      "stepOrder": null,
+      "severity": "failure",
+      "isTerminal": false,
+      "triggersRetentionPurge": false,
+      "subscriptionPatterns": [
+        "fleet_alert_license_expired",
+        "fleet_alert_*",
+        "fleet_*",
+        "*"
+      ],
+      "title": {
+        "en": "SmartFleet: Driver License Expired",
+        "es": "SmartFleet: Licencia de Conducción Vencida",
+        "fr": "SmartFleet : permis de conduire expiré",
+        "pt": "SmartFleet: Carteira de Motorista Vencida",
+        "ja": "SmartFleet: 運転免許の期限切れ",
+        "ko": "SmartFleet: 운전면허 만료됨",
+        "zh": "SmartFleet：驾驶证已过期"
+      },
+      "summary": {
+        "en": "Fired when a monitored driver's license is past its expiration date or its status is no longer valid.",
+        "es": "Se dispara cuando la licencia de un conductor monitoreado ya venció o su estado dejó de ser válido.",
+        "fr": "Déclenché lorsque le permis d'un conducteur surveillé a expiré ou que son statut n'est plus valide.",
+        "pt": "Disparado quando a carteira de um motorista monitorado já venceu ou seu status deixou de ser válido.",
+        "ja": "監視対象ドライバーの運転免許が期限切れになったとき、またはステータスが無効になったときに発生します。",
+        "ko": "모니터링 중인 운전자의 면허가 만료되었거나 상태가 더 이상 유효하지 않으면 발생합니다.",
+        "zh": "当受监控驾驶员的驾驶证已过期或状态不再有效时触发。"
+      },
+      "whyAndWhen": {
+        "en": [
+          "Fired when a monitored driver's license is past its expiration date or its status is no longer valid.",
+          "Sent when the SmartFleet watch rule enables the `webhook` channel."
+        ],
+        "es": [
+          "Se dispara cuando la licencia de un conductor monitoreado ya venció o su estado dejó de ser válido.",
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`."
+        ],
+        "fr": [
+          "Déclenché lorsque le permis d'un conducteur surveillé a expiré ou que son statut n'est plus valide.",
+          "Envoyé lorsque la règle SmartFleet active le canal `webhook`."
+        ],
+        "pt": [
+          "Disparado quando a carteira de um motorista monitorado já venceu ou seu status deixou de ser válido.",
+          "Enviado quando a regra do SmartFleet tem o canal `webhook` ativado."
+        ],
+        "ja": [
+          "監視対象ドライバーの運転免許が期限切れになったとき、またはステータスが無効になったときに発生します。",
+          "SmartFleet の監視ルールで `webhook` チャネルが有効な場合に送信されます。"
+        ],
+        "ko": [
+          "모니터링 중인 운전자의 면허가 만료되었거나 상태가 더 이상 유효하지 않으면 발생합니다.",
+          "SmartFleet 감시 규칙에서 `webhook` 채널이 활성화된 경우 전송됩니다."
+        ],
+        "zh": [
+          "当受监控驾驶员的驾驶证已过期或状态不再有效时触发。",
+          "当 SmartFleet 监控规则启用 `webhook` 通道时发送。"
+        ]
+      },
+      "howDelivered": {
+        "method": "POST",
+        "envelope": "{ type, object }",
+        "signing": {
+          "en": "HMAC-SHA256 via X-Verifik-Signature: t=<unix>,v1=<hex> over `<timestamp>.<rawBody>` (dual v1 emitted during 24h secret rotation; legacy webhooks unsigned until rotated).",
+          "es": "HMAC-SHA256 mediante X-Verifik-Signature: t=<unix>,v1=<hex> sobre `<timestamp>.<rawBody>` (doble v1 durante la rotación de 24h; webhooks heredados sin firma hasta rotar)."
+        },
+        "idempotencyHeader": "X-Verifik-Event-Id",
+        "retryPolicy": {
+          "en": "Up to 6 retries: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; honors Retry-After on 429/503; stops permanently on HTTP 410 Gone).",
+          "es": "Hasta 6 reintentos: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; respeta Retry-After en 429/503; se detiene permanentemente ante HTTP 410 Gone)."
+        },
+        "timeoutDefaultMs": 10000,
+        "redactedFields": [
+          "otp",
+          "encryptedOcr",
+          "prompt"
+        ]
+      },
+      "lifecycle": {
+        "preceding": [],
+        "next": []
+      },
+      "sampleHeaders": {
+        "Content-Type": "application/json",
+        "User-Agent": "Verifik-Webhooks/2.0",
+        "X-Verifik-Event": "fleet_alert_license_expired",
+        "X-Verifik-Event-Id": "evt_6b21d698eccfdc6b1f54cb7f",
+        "X-Verifik-Timestamp": "1797445800",
+        "X-Verifik-Attempt": "1",
+        "X-Verifik-Signature": "t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+      },
+      "samplePayload": {
+        "type": "fleet_alert_license_expired",
+        "object": {
+          "alertId": "6b21d698eccfdc6b1f54cb88",
+          "type": "license_expired",
+          "severity": "critical",
+          "title": "Driver license expired",
+          "detectedAt": "2026-12-16T18:30:00.000Z",
+          "payload": {
+            "checkType": "driver_license",
+            "documentId": "LIC-0001",
+            "expiresAt": "2026-12-15T00:00:00.000Z",
+            "issuer": "Transit Office",
+            "status": "VENCIDA",
+            "daysRemaining": -2,
+            "thresholdDays": 30,
+            "statusInvalid": true
+          },
+          "asset": {
+            "id": "6b21d698eccfdc6b1f54cb89",
+            "plate": null,
+            "vin": null,
+            "nickname": "Driver 1",
+            "group": "north",
+            "country": "co"
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": "type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Exact event type string (`fleet_alert_license_expired`).",
+            "es": "Cadena exacta del tipo de evento (`fleet_alert_license_expired`)."
+          }
+        },
+        {
+          "path": "object.alertId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Unique SmartFleet alert ObjectId.",
+            "es": "ObjectId único de la alerta SmartFleet."
+          }
+        },
+        {
+          "path": "object.type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Alert subtype (`\"license_expired\"`).",
+            "es": "Subtipo de alerta (`\"license_expired\"`)."
+          }
+        },
+        {
+          "path": "object.severity",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Alert severity (`info`, `warning`, or `critical`).",
+            "es": "Severidad de la alerta (`info`, `warning` o `critical`)."
+          }
+        },
+        {
+          "path": "object.title",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Human-readable alert headline.",
+            "es": "Título legible de la alerta."
+          }
+        },
+        {
+          "path": "object.detectedAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Timestamp when SmartFleet detected the condition.",
+            "es": "Marca de tiempo de detección."
+          }
+        },
+        {
+          "path": "object.payload",
+          "type": "object",
+          "required": true,
+          "description": {
+            "en": "Alert-specific structured attributes.",
+            "es": "Atributos estructurados específicos de la alerta."
+          }
+        },
+        {
+          "path": "object.payload.documentId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "License number, or `null`.",
+            "es": "Número de la licencia, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.expiresAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "License expiry date.",
+            "es": "Fecha de vencimiento de la licencia."
+          }
+        },
+        {
+          "path": "object.payload.daysRemaining",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Whole days until expiry; negative once it has passed.",
+            "es": "Días completos hasta el vencimiento; negativo cuando ya pasó."
+          }
+        },
+        {
+          "path": "object.payload.thresholdDays",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Days of notice set on the watch rule.",
+            "es": "Días de aviso configurados en la regla."
+          }
+        },
+        {
+          "path": "object.payload.statusInvalid",
+          "type": "boolean",
+          "required": true,
+          "description": {
+            "en": "`true` when the reported license status is not valid, even if the date has not passed.",
+            "es": "`true` cuando el estado reportado de la licencia no es válido, aunque la fecha no haya pasado."
+          }
+        },
+        {
+          "path": "object.asset.id",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "SmartFleet id of the monitored driver.",
+            "es": "Id de SmartFleet del conductor monitoreado."
+          }
+        },
+        {
+          "path": "object.asset.country",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "ISO-2 country code (e.g. `co`).",
+            "es": "Código de país ISO-2 (p. ej. `co`)."
+          }
+        }
+      ],
+      "recommendedActions": {
+        "en": [
+          "Stop assigning trips to the driver until a valid license is confirmed.",
+          "Deduplicate by `X-Verifik-Event-Id` or `object.alertId` and verify `X-Verifik-Signature`."
+        ],
+        "es": [
+          "No asignes viajes al conductor hasta confirmar una licencia vigente.",
+          "Deduplica usando `X-Verifik-Event-Id` u `object.alertId` y verifica `X-Verifik-Signature`."
+        ],
+        "fr": [
+          "N'attribuez plus de trajets au conducteur tant qu'un permis valide n'est pas confirmé.",
+          "Dédupliquez avec `X-Verifik-Event-Id` ou `object.alertId` et vérifiez `X-Verifik-Signature`."
+        ],
+        "pt": [
+          "Não atribua viagens ao motorista até confirmar uma carteira válida.",
+          "Remova duplicatas com `X-Verifik-Event-Id` ou `object.alertId` e verifique `X-Verifik-Signature`."
+        ],
+        "ja": [
+          "有効な免許が確認できるまで、このドライバーへの配車を停止してください。",
+          "`X-Verifik-Event-Id` または `object.alertId` で重複を除外し、`X-Verifik-Signature` を検証してください。"
+        ],
+        "ko": [
+          "유효한 면허가 확인될 때까지 해당 운전자에게 운행을 배정하지 마세요.",
+          "`X-Verifik-Event-Id` 또는 `object.alertId`로 중복을 제거하고 `X-Verifik-Signature`를 검증하세요."
+        ],
+        "zh": [
+          "在确认驾驶证有效之前，请勿为该驾驶员派单。",
+          "使用 `X-Verifik-Event-Id` 或 `object.alertId` 去重，并验证 `X-Verifik-Signature`。"
+        ]
+      },
+      "edgeCases": {
+        "en": [
+          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "Drivers have no plate: `object.asset.plate` and `object.asset.vin` are `null`. Match the driver by `object.asset.id`."
+        ],
+        "es": [
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Los conductores no tienen placa: `object.asset.plate` y `object.asset.vin` son `null`. Identifica al conductor con `object.asset.id`."
+        ],
+        "fr": [
+          "Événement au niveau du produit (sans préfixe `onboarding_`). Si le client n'a aucun webhook actif, la livraison est enregistrée comme `skipped` (`no_webhook_configured`).",
+          "Les conducteurs n'ont pas de plaque : `object.asset.plate` et `object.asset.vin` valent `null`. Identifiez le conducteur avec `object.asset.id`."
+        ],
+        "pt": [
+          "Evento no nível do produto (sem o prefixo `onboarding_`). Se o cliente não tiver um webhook ativo, a entrega é registrada como `skipped` (`no_webhook_configured`).",
+          "Motoristas não têm placa: `object.asset.plate` e `object.asset.vin` são `null`. Identifique o motorista por `object.asset.id`."
+        ],
+        "ja": [
+          "製品レベルのイベントです（`onboarding_` プレフィックスなし）。有効な Webhook がない場合、配信は `skipped`（`no_webhook_configured`）として記録されます。",
+          "ドライバーにはナンバープレートがないため、`object.asset.plate` と `object.asset.vin` は `null` です。`object.asset.id` でドライバーを特定してください。"
+        ],
+        "ko": [
+          "제품 수준 이벤트입니다(`onboarding_` 접두사 없음). 활성 웹훅이 없으면 전달이 `skipped`(`no_webhook_configured`)로 기록됩니다.",
+          "운전자에게는 번호판이 없으므로 `object.asset.plate`와 `object.asset.vin`은 `null`입니다. `object.asset.id`로 운전자를 식별하세요."
+        ],
+        "zh": [
+          "产品级事件（无 `onboarding_` 前缀）。若客户没有启用的 Webhook，投递会记录为 `skipped`（`no_webhook_configured`）。",
+          "驾驶员没有车牌：`object.asset.plate` 和 `object.asset.vin` 为 `null`。请使用 `object.asset.id` 识别驾驶员。"
+        ]
+      },
+      "testSampleType": "fleet_alert"
+    },
+    {
+      "id": "fleet-alert-new-driver-fine",
+      "slugEn": "fleet-alert-new-driver-fine",
+      "slugEs": "fleet-alert-new-driver-fine",
+      "suffix": "fleet_alert_new_driver_fine",
+      "fullType": "fleet_alert_new_driver_fine",
+      "flowPrefixed": false,
+      "pipeline": "core_v2",
+      "domain": "smart_fleet",
+      "stepOrder": null,
+      "severity": "warning",
+      "isTerminal": false,
+      "triggersRetentionPurge": false,
+      "subscriptionPatterns": [
+        "fleet_alert_new_driver_fine",
+        "fleet_alert_*",
+        "fleet_*",
+        "*"
+      ],
+      "title": {
+        "en": "SmartFleet: New Driver Traffic Fine",
+        "es": "SmartFleet: Nueva Multa del Conductor",
+        "fr": "SmartFleet : nouvelle amende du conducteur",
+        "pt": "SmartFleet: Nova Multa do Motorista",
+        "ja": "SmartFleet: ドライバーの新しい違反",
+        "ko": "SmartFleet: 새 운전자 과태료",
+        "zh": "SmartFleet：新增驾驶员罚款"
+      },
+      "summary": {
+        "en": "Fired when a new traffic fine appears for a monitored driver's document. Fines found on the first check do not trigger it.",
+        "es": "Se dispara cuando aparece una nueva multa de tránsito para el documento de un conductor monitoreado. Las multas encontradas en la primera consulta no lo disparan.",
+        "fr": "Déclenché lorsqu'une nouvelle amende apparaît pour le document d'un conducteur surveillé. Les amendes trouvées lors de la première vérification ne le déclenchent pas.",
+        "pt": "Disparado quando surge uma nova multa de trânsito para o documento de um motorista monitorado. As multas encontradas na primeira consulta não o disparam.",
+        "ja": "監視対象ドライバーの書類番号に新しい交通違反が見つかったときに発生します。初回照会で見つかった違反では発生しません。",
+        "ko": "모니터링 중인 운전자의 문서에 새 교통 과태료가 나타나면 발생합니다. 첫 조회에서 발견된 과태료는 해당되지 않습니다.",
+        "zh": "当受监控驾驶员的证件出现新的交通罚款时触发。首次查询时发现的罚款不会触发。"
+      },
+      "whyAndWhen": {
+        "en": [
+          "Fired when a new traffic fine appears for a monitored driver's document. Fines found on the first check do not trigger it.",
+          "Sent when the SmartFleet watch rule enables the `webhook` channel."
+        ],
+        "es": [
+          "Se dispara cuando aparece una nueva multa de tránsito para el documento de un conductor monitoreado. Las multas encontradas en la primera consulta no lo disparan.",
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`."
+        ],
+        "fr": [
+          "Déclenché lorsqu'une nouvelle amende apparaît pour le document d'un conducteur surveillé. Les amendes trouvées lors de la première vérification ne le déclenchent pas.",
+          "Envoyé lorsque la règle SmartFleet active le canal `webhook`."
+        ],
+        "pt": [
+          "Disparado quando surge uma nova multa de trânsito para o documento de um motorista monitorado. As multas encontradas na primeira consulta não o disparam.",
+          "Enviado quando a regra do SmartFleet tem o canal `webhook` ativado."
+        ],
+        "ja": [
+          "監視対象ドライバーの書類番号に新しい交通違反が見つかったときに発生します。初回照会で見つかった違反では発生しません。",
+          "SmartFleet の監視ルールで `webhook` チャネルが有効な場合に送信されます。"
+        ],
+        "ko": [
+          "모니터링 중인 운전자의 문서에 새 교통 과태료가 나타나면 발생합니다. 첫 조회에서 발견된 과태료는 해당되지 않습니다.",
+          "SmartFleet 감시 규칙에서 `webhook` 채널이 활성화된 경우 전송됩니다."
+        ],
+        "zh": [
+          "当受监控驾驶员的证件出现新的交通罚款时触发。首次查询时发现的罚款不会触发。",
+          "当 SmartFleet 监控规则启用 `webhook` 通道时发送。"
+        ]
+      },
+      "howDelivered": {
+        "method": "POST",
+        "envelope": "{ type, object }",
+        "signing": {
+          "en": "HMAC-SHA256 via X-Verifik-Signature: t=<unix>,v1=<hex> over `<timestamp>.<rawBody>` (dual v1 emitted during 24h secret rotation; legacy webhooks unsigned until rotated).",
+          "es": "HMAC-SHA256 mediante X-Verifik-Signature: t=<unix>,v1=<hex> sobre `<timestamp>.<rawBody>` (doble v1 durante la rotación de 24h; webhooks heredados sin firma hasta rotar)."
+        },
+        "idempotencyHeader": "X-Verifik-Event-Id",
+        "retryPolicy": {
+          "en": "Up to 6 retries: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; honors Retry-After on 429/503; stops permanently on HTTP 410 Gone).",
+          "es": "Hasta 6 reintentos: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; respeta Retry-After en 429/503; se detiene permanentemente ante HTTP 410 Gone)."
+        },
+        "timeoutDefaultMs": 10000,
+        "redactedFields": [
+          "otp",
+          "encryptedOcr",
+          "prompt"
+        ]
+      },
+      "lifecycle": {
+        "preceding": [],
+        "next": []
+      },
+      "sampleHeaders": {
+        "Content-Type": "application/json",
+        "User-Agent": "Verifik-Webhooks/2.0",
+        "X-Verifik-Event": "fleet_alert_new_driver_fine",
+        "X-Verifik-Event-Id": "evt_6b21d698eccfdc6b1f54cb7f",
+        "X-Verifik-Timestamp": "1797445800",
+        "X-Verifik-Attempt": "1",
+        "X-Verifik-Signature": "t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+      },
+      "samplePayload": {
+        "type": "fleet_alert_new_driver_fine",
+        "object": {
+          "alertId": "6b21d698eccfdc6b1f54cb88",
+          "type": "new_driver_fine",
+          "severity": "warning",
+          "title": "New driver traffic fine detected",
+          "detectedAt": "2026-12-16T18:30:00.000Z",
+          "payload": {
+            "checkType": "driver_fines",
+            "comparendoId": "FINE-0001",
+            "occurredAt": "2026-12-10T00:00:00.000Z",
+            "status": "Pendiente",
+            "amount": 572600,
+            "agency": "Transit Office"
+          },
+          "asset": {
+            "id": "6b21d698eccfdc6b1f54cb89",
+            "plate": null,
+            "vin": null,
+            "nickname": "Driver 1",
+            "group": "north",
+            "country": "co"
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": "type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Exact event type string (`fleet_alert_new_driver_fine`).",
+            "es": "Cadena exacta del tipo de evento (`fleet_alert_new_driver_fine`)."
+          }
+        },
+        {
+          "path": "object.alertId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Unique SmartFleet alert ObjectId.",
+            "es": "ObjectId único de la alerta SmartFleet."
+          }
+        },
+        {
+          "path": "object.type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Alert subtype (`\"new_driver_fine\"`).",
+            "es": "Subtipo de alerta (`\"new_driver_fine\"`)."
+          }
+        },
+        {
+          "path": "object.severity",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Alert severity (`info`, `warning`, or `critical`).",
+            "es": "Severidad de la alerta (`info`, `warning` o `critical`)."
+          }
+        },
+        {
+          "path": "object.title",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Human-readable alert headline.",
+            "es": "Título legible de la alerta."
+          }
+        },
+        {
+          "path": "object.detectedAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Timestamp when SmartFleet detected the condition.",
+            "es": "Marca de tiempo de detección."
+          }
+        },
+        {
+          "path": "object.payload",
+          "type": "object",
+          "required": true,
+          "description": {
+            "en": "Alert-specific structured attributes.",
+            "es": "Atributos estructurados específicos de la alerta."
+          }
+        },
+        {
+          "path": "object.payload.comparendoId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Fine number.",
+            "es": "Número de la multa."
+          }
+        },
+        {
+          "path": "object.payload.occurredAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Date of the fine, or `null`.",
+            "es": "Fecha de la multa, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.status",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Fine status as reported, or `null`.",
+            "es": "Estado de la multa según lo reportado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.amount",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Amount to pay, in local currency.",
+            "es": "Valor a pagar, en moneda local."
+          }
+        },
+        {
+          "path": "object.payload.agency",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Transit authority that issued the fine, or `null`.",
+            "es": "Organismo de tránsito que impuso la multa, o `null`."
+          }
+        },
+        {
+          "path": "object.asset.id",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "SmartFleet id of the monitored driver.",
+            "es": "Id de SmartFleet del conductor monitoreado."
+          }
+        },
+        {
+          "path": "object.asset.country",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "ISO-2 country code (e.g. `co`).",
+            "es": "Código de país ISO-2 (p. ej. `co`)."
+          }
+        }
+      ],
+      "recommendedActions": {
+        "en": [
+          "Review the fine with the driver and settle it in time to use any early-payment discount.",
+          "Deduplicate by `X-Verifik-Event-Id` or `object.alertId` and verify `X-Verifik-Signature`."
+        ],
+        "es": [
+          "Revisa la multa con el conductor y gestiónala a tiempo para aprovechar descuentos por pronto pago.",
+          "Deduplica usando `X-Verifik-Event-Id` u `object.alertId` y verifica `X-Verifik-Signature`."
+        ],
+        "fr": [
+          "Examinez l'amende avec le conducteur et réglez-la à temps pour profiter d'une éventuelle remise.",
+          "Dédupliquez avec `X-Verifik-Event-Id` ou `object.alertId` et vérifiez `X-Verifik-Signature`."
+        ],
+        "pt": [
+          "Revise a multa com o motorista e resolva-a a tempo de aproveitar descontos por pagamento antecipado.",
+          "Remova duplicatas com `X-Verifik-Event-Id` ou `object.alertId` e verifique `X-Verifik-Signature`."
+        ],
+        "ja": [
+          "ドライバーと違反内容を確認し、早期支払い割引がある場合は期限内に対応してください。",
+          "`X-Verifik-Event-Id` または `object.alertId` で重複を除外し、`X-Verifik-Signature` を検証してください。"
+        ],
+        "ko": [
+          "운전자와 과태료를 확인하고 조기 납부 할인이 있으면 기한 내에 처리하세요.",
+          "`X-Verifik-Event-Id` 또는 `object.alertId`로 중복을 제거하고 `X-Verifik-Signature`를 검증하세요."
+        ],
+        "zh": [
+          "与驾驶员核对罚款，并及时处理以享受可能的提前缴款优惠。",
+          "使用 `X-Verifik-Event-Id` 或 `object.alertId` 去重，并验证 `X-Verifik-Signature`。"
+        ]
+      },
+      "edgeCases": {
+        "en": [
+          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "Drivers have no plate: `object.asset.plate` and `object.asset.vin` are `null`. Match the driver by `object.asset.id`."
+        ],
+        "es": [
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Los conductores no tienen placa: `object.asset.plate` y `object.asset.vin` son `null`. Identifica al conductor con `object.asset.id`."
+        ],
+        "fr": [
+          "Événement au niveau du produit (sans préfixe `onboarding_`). Si le client n'a aucun webhook actif, la livraison est enregistrée comme `skipped` (`no_webhook_configured`).",
+          "Les conducteurs n'ont pas de plaque : `object.asset.plate` et `object.asset.vin` valent `null`. Identifiez le conducteur avec `object.asset.id`."
+        ],
+        "pt": [
+          "Evento no nível do produto (sem o prefixo `onboarding_`). Se o cliente não tiver um webhook ativo, a entrega é registrada como `skipped` (`no_webhook_configured`).",
+          "Motoristas não têm placa: `object.asset.plate` e `object.asset.vin` são `null`. Identifique o motorista por `object.asset.id`."
+        ],
+        "ja": [
+          "製品レベルのイベントです（`onboarding_` プレフィックスなし）。有効な Webhook がない場合、配信は `skipped`（`no_webhook_configured`）として記録されます。",
+          "ドライバーにはナンバープレートがないため、`object.asset.plate` と `object.asset.vin` は `null` です。`object.asset.id` でドライバーを特定してください。"
+        ],
+        "ko": [
+          "제품 수준 이벤트입니다(`onboarding_` 접두사 없음). 활성 웹훅이 없으면 전달이 `skipped`(`no_webhook_configured`)로 기록됩니다.",
+          "운전자에게는 번호판이 없으므로 `object.asset.plate`와 `object.asset.vin`은 `null`입니다. `object.asset.id`로 운전자를 식별하세요."
+        ],
+        "zh": [
+          "产品级事件（无 `onboarding_` 前缀）。若客户没有启用的 Webhook，投递会记录为 `skipped`（`no_webhook_configured`）。",
+          "驾驶员没有车牌：`object.asset.plate` 和 `object.asset.vin` 为 `null`。请使用 `object.asset.id` 识别驾驶员。"
+        ]
+      },
+      "testSampleType": "fleet_alert"
+    },
+    {
+      "id": "fleet-alert-driver-fine-amount-changed",
+      "slugEn": "fleet-alert-driver-fine-amount-changed",
+      "slugEs": "fleet-alert-driver-fine-amount-changed",
+      "suffix": "fleet_alert_driver_fine_amount_changed",
+      "fullType": "fleet_alert_driver_fine_amount_changed",
+      "flowPrefixed": false,
+      "pipeline": "core_v2",
+      "domain": "smart_fleet",
+      "stepOrder": null,
+      "severity": "warning",
+      "isTerminal": false,
+      "triggersRetentionPurge": false,
+      "subscriptionPatterns": [
+        "fleet_alert_driver_fine_amount_changed",
+        "fleet_alert_*",
+        "fleet_*",
+        "*"
+      ],
+      "title": {
+        "en": "SmartFleet: Driver Fine Amount Changed",
+        "es": "SmartFleet: Cambio en Monto de Multa del Conductor",
+        "fr": "SmartFleet : montant d'une amende du conducteur modifié",
+        "pt": "SmartFleet: Valor de Multa do Motorista Alterado",
+        "ja": "SmartFleet: ドライバー反則金の変更",
+        "ko": "SmartFleet: 운전자 과태료 금액 변경",
+        "zh": "SmartFleet：驾驶员罚款金额变更"
+      },
+      "summary": {
+        "en": "Fired when the amount of a known fine of a monitored driver changes, up or down.",
+        "es": "Se dispara cuando cambia el valor de una multa ya conocida de un conductor monitoreado, hacia arriba o hacia abajo.",
+        "fr": "Déclenché lorsque le montant d'une amende déjà connue d'un conducteur surveillé change, à la hausse ou à la baisse.",
+        "pt": "Disparado quando o valor de uma multa já conhecida de um motorista monitorado muda, para mais ou para menos.",
+        "ja": "監視対象ドライバーの既知の反則金の金額が増減したときに発生します。",
+        "ko": "모니터링 중인 운전자의 기존 과태료 금액이 오르거나 내리면 발생합니다.",
+        "zh": "当受监控驾驶员的已知罚款金额发生增减时触发。"
+      },
+      "whyAndWhen": {
+        "en": [
+          "Fired when the amount of a known fine of a monitored driver changes, up or down.",
+          "Sent when the SmartFleet watch rule enables the `webhook` channel."
+        ],
+        "es": [
+          "Se dispara cuando cambia el valor de una multa ya conocida de un conductor monitoreado, hacia arriba o hacia abajo.",
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`."
+        ],
+        "fr": [
+          "Déclenché lorsque le montant d'une amende déjà connue d'un conducteur surveillé change, à la hausse ou à la baisse.",
+          "Envoyé lorsque la règle SmartFleet active le canal `webhook`."
+        ],
+        "pt": [
+          "Disparado quando o valor de uma multa já conhecida de um motorista monitorado muda, para mais ou para menos.",
+          "Enviado quando a regra do SmartFleet tem o canal `webhook` ativado."
+        ],
+        "ja": [
+          "監視対象ドライバーの既知の反則金の金額が増減したときに発生します。",
+          "SmartFleet の監視ルールで `webhook` チャネルが有効な場合に送信されます。"
+        ],
+        "ko": [
+          "모니터링 중인 운전자의 기존 과태료 금액이 오르거나 내리면 발생합니다.",
+          "SmartFleet 감시 규칙에서 `webhook` 채널이 활성화된 경우 전송됩니다."
+        ],
+        "zh": [
+          "当受监控驾驶员的已知罚款金额发生增减时触发。",
+          "当 SmartFleet 监控规则启用 `webhook` 通道时发送。"
+        ]
+      },
+      "howDelivered": {
+        "method": "POST",
+        "envelope": "{ type, object }",
+        "signing": {
+          "en": "HMAC-SHA256 via X-Verifik-Signature: t=<unix>,v1=<hex> over `<timestamp>.<rawBody>` (dual v1 emitted during 24h secret rotation; legacy webhooks unsigned until rotated).",
+          "es": "HMAC-SHA256 mediante X-Verifik-Signature: t=<unix>,v1=<hex> sobre `<timestamp>.<rawBody>` (doble v1 durante la rotación de 24h; webhooks heredados sin firma hasta rotar)."
+        },
+        "idempotencyHeader": "X-Verifik-Event-Id",
+        "retryPolicy": {
+          "en": "Up to 6 retries: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; honors Retry-After on 429/503; stops permanently on HTTP 410 Gone).",
+          "es": "Hasta 6 reintentos: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; respeta Retry-After en 429/503; se detiene permanentemente ante HTTP 410 Gone)."
+        },
+        "timeoutDefaultMs": 10000,
+        "redactedFields": [
+          "otp",
+          "encryptedOcr",
+          "prompt"
+        ]
+      },
+      "lifecycle": {
+        "preceding": [],
+        "next": []
+      },
+      "sampleHeaders": {
+        "Content-Type": "application/json",
+        "User-Agent": "Verifik-Webhooks/2.0",
+        "X-Verifik-Event": "fleet_alert_driver_fine_amount_changed",
+        "X-Verifik-Event-Id": "evt_6b21d698eccfdc6b1f54cb7f",
+        "X-Verifik-Timestamp": "1797445800",
+        "X-Verifik-Attempt": "1",
+        "X-Verifik-Signature": "t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+      },
+      "samplePayload": {
+        "type": "fleet_alert_driver_fine_amount_changed",
+        "object": {
+          "alertId": "6b21d698eccfdc6b1f54cb88",
+          "type": "driver_fine_amount_changed",
+          "severity": "warning",
+          "title": "Driver traffic fine amount changed",
+          "detectedAt": "2026-12-16T18:30:00.000Z",
+          "payload": {
+            "checkType": "driver_fines",
+            "comparendoId": "FINE-0001",
+            "previousAmount": 572600,
+            "currentAmount": 618400,
+            "delta": 45800,
+            "agency": "Transit Office"
+          },
+          "asset": {
+            "id": "6b21d698eccfdc6b1f54cb89",
+            "plate": null,
+            "vin": null,
+            "nickname": "Driver 1",
+            "group": "north",
+            "country": "co"
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": "type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Exact event type string (`fleet_alert_driver_fine_amount_changed`).",
+            "es": "Cadena exacta del tipo de evento (`fleet_alert_driver_fine_amount_changed`)."
+          }
+        },
+        {
+          "path": "object.alertId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Unique SmartFleet alert ObjectId.",
+            "es": "ObjectId único de la alerta SmartFleet."
+          }
+        },
+        {
+          "path": "object.type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Alert subtype (`\"driver_fine_amount_changed\"`).",
+            "es": "Subtipo de alerta (`\"driver_fine_amount_changed\"`)."
+          }
+        },
+        {
+          "path": "object.severity",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Alert severity (`info`, `warning`, or `critical`).",
+            "es": "Severidad de la alerta (`info`, `warning` o `critical`)."
+          }
+        },
+        {
+          "path": "object.title",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Human-readable alert headline.",
+            "es": "Título legible de la alerta."
+          }
+        },
+        {
+          "path": "object.detectedAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Timestamp when SmartFleet detected the condition.",
+            "es": "Marca de tiempo de detección."
+          }
+        },
+        {
+          "path": "object.payload",
+          "type": "object",
+          "required": true,
+          "description": {
+            "en": "Alert-specific structured attributes.",
+            "es": "Atributos estructurados específicos de la alerta."
+          }
+        },
+        {
+          "path": "object.payload.comparendoId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Fine number.",
+            "es": "Número de la multa."
+          }
+        },
+        {
+          "path": "object.payload.previousAmount",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Amount seen in the previous check.",
+            "es": "Valor visto en la consulta anterior."
+          }
+        },
+        {
+          "path": "object.payload.currentAmount",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Amount seen in this check.",
+            "es": "Valor visto en esta consulta."
+          }
+        },
+        {
+          "path": "object.payload.delta",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "`currentAmount` minus `previousAmount`; negative when the fine went down.",
+            "es": "`currentAmount` menos `previousAmount`; negativo cuando la multa bajó."
+          }
+        },
+        {
+          "path": "object.payload.agency",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Transit authority that issued the fine, or `null`.",
+            "es": "Organismo de tránsito que impuso la multa, o `null`."
+          }
+        },
+        {
+          "path": "object.asset.id",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "SmartFleet id of the monitored driver.",
+            "es": "Id de SmartFleet del conductor monitoreado."
+          }
+        },
+        {
+          "path": "object.asset.country",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "ISO-2 country code (e.g. `co`).",
+            "es": "Código de país ISO-2 (p. ej. `co`)."
+          }
+        }
+      ],
+      "recommendedActions": {
+        "en": [
+          "Update the amount in your records before paying it.",
+          "Deduplicate by `X-Verifik-Event-Id` or `object.alertId` and verify `X-Verifik-Signature`."
+        ],
+        "es": [
+          "Actualiza el valor en tus registros antes de pagarla.",
+          "Deduplica usando `X-Verifik-Event-Id` u `object.alertId` y verifica `X-Verifik-Signature`."
+        ],
+        "fr": [
+          "Mettez à jour le montant dans vos registres avant de la payer.",
+          "Dédupliquez avec `X-Verifik-Event-Id` ou `object.alertId` et vérifiez `X-Verifik-Signature`."
+        ],
+        "pt": [
+          "Atualize o valor nos seus registros antes de pagar.",
+          "Remova duplicatas com `X-Verifik-Event-Id` ou `object.alertId` e verifique `X-Verifik-Signature`."
+        ],
+        "ja": [
+          "支払う前に、記録している金額を更新してください。",
+          "`X-Verifik-Event-Id` または `object.alertId` で重複を除外し、`X-Verifik-Signature` を検証してください。"
+        ],
+        "ko": [
+          "납부하기 전에 기록된 금액을 업데이트하세요.",
+          "`X-Verifik-Event-Id` 또는 `object.alertId`로 중복을 제거하고 `X-Verifik-Signature`를 검증하세요."
+        ],
+        "zh": [
+          "付款前请更新您记录中的金额。",
+          "使用 `X-Verifik-Event-Id` 或 `object.alertId` 去重，并验证 `X-Verifik-Signature`。"
+        ]
+      },
+      "edgeCases": {
+        "en": [
+          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "Drivers have no plate: `object.asset.plate` and `object.asset.vin` are `null`. Match the driver by `object.asset.id`."
+        ],
+        "es": [
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Los conductores no tienen placa: `object.asset.plate` y `object.asset.vin` son `null`. Identifica al conductor con `object.asset.id`."
+        ],
+        "fr": [
+          "Événement au niveau du produit (sans préfixe `onboarding_`). Si le client n'a aucun webhook actif, la livraison est enregistrée comme `skipped` (`no_webhook_configured`).",
+          "Les conducteurs n'ont pas de plaque : `object.asset.plate` et `object.asset.vin` valent `null`. Identifiez le conducteur avec `object.asset.id`."
+        ],
+        "pt": [
+          "Evento no nível do produto (sem o prefixo `onboarding_`). Se o cliente não tiver um webhook ativo, a entrega é registrada como `skipped` (`no_webhook_configured`).",
+          "Motoristas não têm placa: `object.asset.plate` e `object.asset.vin` são `null`. Identifique o motorista por `object.asset.id`."
+        ],
+        "ja": [
+          "製品レベルのイベントです（`onboarding_` プレフィックスなし）。有効な Webhook がない場合、配信は `skipped`（`no_webhook_configured`）として記録されます。",
+          "ドライバーにはナンバープレートがないため、`object.asset.plate` と `object.asset.vin` は `null` です。`object.asset.id` でドライバーを特定してください。"
+        ],
+        "ko": [
+          "제품 수준 이벤트입니다(`onboarding_` 접두사 없음). 활성 웹훅이 없으면 전달이 `skipped`(`no_webhook_configured`)로 기록됩니다.",
+          "운전자에게는 번호판이 없으므로 `object.asset.plate`와 `object.asset.vin`은 `null`입니다. `object.asset.id`로 운전자를 식별하세요."
+        ],
+        "zh": [
+          "产品级事件（无 `onboarding_` 前缀）。若客户没有启用的 Webhook，投递会记录为 `skipped`（`no_webhook_configured`）。",
+          "驾驶员没有车牌：`object.asset.plate` 和 `object.asset.vin` 为 `null`。请使用 `object.asset.id` 识别驾驶员。"
+        ]
+      },
+      "testSampleType": "fleet_alert"
+    },
+    {
       "id": "fleet-alert-check-failed",
       "slugEn": "fleet-alert-check-failed",
       "slugEs": "fleet-alert-check-failed",
