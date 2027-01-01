@@ -411,7 +411,8 @@ const config = {
 	themes: [
 		"@docusaurus/theme-mermaid",
 		[
-			require.resolve("@easyops-cn/docusaurus-search-local"),
+			// @easyops-cn/docusaurus-search-local with smaller index files
+			require.resolve("./src/plugins/compact-search"),
 			/** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
 			{
 				hashed: true,

@@ -7,8 +7,9 @@ This is a **Docusaurus v3** static documentation site (Verifik / Zelf Name Servi
 ### Quick reference
 
 - **Dev server:** `npm start` (port 3000, hot-reloading). **Navbar search does not work** in this mode — `@easyops-cn/docusaurus-search-local` only loads indexes from a production build.
+- **Search files:** `src/plugins/compact-search.js` wraps that plugin. At the end of `npm run build`, `scripts/build-search-index.js` replaces its large `search-index*.json` with smaller files that `src/search/worker.js` reads (format: `src/search/compactIndex.js`). Running `docusaurus build` alone leaves the site without search. The build fails if the smaller files would give different results or come near the host's 25 MiB limit per file. After updating `docusaurus-search-local` or `lunr`, compare `src/search/worker.js` and `src/search/searchByWorker.js` with the plugin's own files.
 - **Local preview with search:** `npm run preview:search` (runs `build`, then serves on port 3001). Re-run after doc changes so the Lunr index updates.
-- **Production build:** `npm run build` (outputs to `build/`, including `search-index*.json`)
+- **Production build:** `npm run build` (outputs to `build/`, including `search-titles*.json` and `search-content*.json`)
 - **All scripts:** see `package.json` `"scripts"` section
 - **Endpoint inventory (i18n seeding):** `npm run inventory-docs-i18n` writes `internal/docs-i18n-inventory.{md,json}`. Rollout chunks: `docs-i18n-CHUNKS.md`.
 

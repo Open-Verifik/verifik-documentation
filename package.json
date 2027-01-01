@@ -16,7 +16,7 @@
 		"prebuild": "node scripts/generate-webhook-event-docs.js && node scripts/generate-hreflang-manifest.js && node scripts/inventory-docs-endpoints.js && node scripts/generate-endpoint-doc-index.js && node scripts/generate-smartcheck-coverage.js && node scripts/generate-agent-docs.js --prebuild && node scripts/generate-ask-ai-index.js",
 		"start": "docusaurus start",
 		"build": "docusaurus build",
-		"postbuild": "node scripts/generate-agent-docs.js --postbuild",
+		"postbuild": "node scripts/build-search-index.js && node scripts/generate-agent-docs.js --postbuild",
 		"swizzle": "docusaurus swizzle",
 		"deploy": "docusaurus deploy",
 		"clear": "docusaurus clear",
@@ -44,7 +44,9 @@
 		"@easyops-cn/docusaurus-search-local": "^0.55.3",
 		"@mdx-js/react": "^3.0.0",
 		"clsx": "^2.0.0",
+		"comlink": "^4.4.2",
 		"lucide-react": "^0.546.0",
+		"lunr": "^2.3.9",
 		"prism-react-renderer": "^2.3.0",
 		"react": "19.2.7",
 		"react-dom": "19.2.7"
