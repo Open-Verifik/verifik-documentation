@@ -239,3 +239,23 @@ location / {
 	add_header Cache-Control "public, max-age=0, must-revalidate";
 	try_files $uri $uri/ $uri.html /index.html;
 }
+
+# Language home addresses open that language's introduction page
+location ~ ^/verifik-es/?$ {
+	return 301 /verifik-es/intro/;
+}
+location ~ ^/verifik-fr/?$ {
+	return 301 /verifik-fr/intro/;
+}
+location ~ ^/verifik-pt/?$ {
+	return 301 /verifik-pt/intro/;
+}
+location ~ ^/verifik-ja/?$ {
+	return 301 /verifik-ja/intro/;
+}
+location ~ ^/verifik-ko/?$ {
+	return 301 /verifik-ko/intro/;
+}
+location ~ ^/verifik-zh/?$ {
+	return 301 /verifik-zh/intro/;
+}
