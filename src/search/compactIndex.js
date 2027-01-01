@@ -16,6 +16,8 @@
  *   appears more than once, in which case the number of times follows.
  */
 
+const { hasCjk, splitWord } = require("./cjk");
+
 const FIELD = "t";
 // Defaults of lunr.Builder; the search plugin doesn't change them.
 const B = 0.75;
@@ -49,7 +51,11 @@ function encodeIndex({ documents, index }) {
 	return { documents, terms, postings, pipeline: index.pipeline };
 }
 
-/** Splits texts into words with the same steps that buildIndex() in the search plugin uses. */
+/**
+ * Splits texts into words with the same steps that buildIndex() in the search
+ * plugin uses, except for Chinese, Japanese and Korean (see cjk.js): the plugin's
+ * English and Spanish steps would delete those characters.
+ */
 function createTextBuilder(lunr, { language, removeDefaultStopWordFilter }) {
 	const builder = new lunr.Builder();
 	builder.pipeline.add(lunr.trimmer, lunr.stopWordFilter, lunr.stemmer);
@@ -59,7 +65,30 @@ function createTextBuilder(lunr, { language, removeDefaultStopWordFilter }) {
 		const filter = lang === "en" ? lunr.stopWordFilter : lunr[lang] && lunr[lang].stopWordFilter;
 		if (filter) builder.pipeline.remove(filter);
 	}
+
+	const { tokenizer, pipeline } = builder;
+	builder.tokenizer = (text, metadata) =>
+		tokenizer(text, metadata).flatMap((token) => {
+			const [offset] = token.metadata.position;
+			return splitWord(token.toString()).map(
+				(part) => new lunr.Token(part.text, { ...token.metadata, position: [offset + part.start, part.text.length] }),
+			);
+		});
+	builder.pipeline = { run: (tokens) => tokens.flatMap((token) => (hasCjk(token.toString()) ? [token] : pipeline.run([token]))) };
 	return builder;
+}
+
+/** Builds a lunr index of the plugin's documents, in the plugin's own format. */
+function buildTextIndex(lunr, textBuilder, documents) {
+	const builder = new lunr.Builder();
+	builder.tokenizer = textBuilder.tokenizer;
+	builder.pipeline = textBuilder.pipeline;
+	builder.searchPipeline = textBuilder.searchPipeline;
+	builder.ref("i");
+	builder.field(FIELD);
+	builder.metadataWhitelist = ["position"];
+	for (const doc of documents) builder.add({ ...doc, i: String(doc.i) });
+	return { documents, index: JSON.parse(JSON.stringify(builder.build())) };
 }
 
 /** Positions of each word in a text: { word: [[start, length], ...] }. */
@@ -169,8 +198,9 @@ function loadSearchIndex(lunr, { documents, terms, postings, pipeline }) {
 	};
 }
 
-/** Encodes one of the plugin's indexes, and fails when any detail would be lost. */
-function compactSearchIndex(lunr, builder, wrapped) {
+/** Indexes the plugin's documents in the compact form, and fails when any detail of lunr's own index would be lost. */
+function compactSearchIndex(lunr, builder, documents) {
+	const wrapped = buildTextIndex(lunr, builder, documents);
 	const compact = encodeIndex(wrapped);
 	const { index } = loadSearchIndex(lunr, compact);
 	const fail = (what) => {

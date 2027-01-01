@@ -27,7 +27,7 @@ async function main() {
 	const builder = createTextBuilder(lunr, options);
 	for (const name of fs.readdirSync(outDir).filter((file) => INDEX_FILE.test(file))) {
 		const original = path.join(outDir, name);
-		const indexes = JSON.parse(fs.readFileSync(original, "utf8")).map((wrapped) => compactSearchIndex(lunr, builder, wrapped));
+		const indexes = JSON.parse(fs.readFileSync(original, "utf8")).map(({ documents }) => compactSearchIndex(lunr, builder, documents));
 		const files = searchFileNames(name);
 		const sizes = [
 			writeIndex(path.join(outDir, files.titles), indexes.slice(0, CONTENT_TYPE)),
