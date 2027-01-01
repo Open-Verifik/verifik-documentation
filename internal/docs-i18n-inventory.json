@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-30T03:08:35.374Z",
+  "generatedAt": "2027-01-01T01:35:48.686Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 916,
+  "totalFilesScanned": 920,
   "filesWithEndpoint": 532,
   "uniqueEndpointUrls": 532,
   "duplicateUrlGroups": 59,
-  "noEndpointCount": 305,
+  "noEndpointCount": 309,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -3946,9 +3946,13 @@
     "resources/webhooks/events/document-liveness-failed.mdx",
     "resources/webhooks/events/fleet-alert-check-failed.mdx",
     "resources/webhooks/events/fleet-alert-custom.mdx",
+    "resources/webhooks/events/fleet-alert-driver-fine-amount-changed.mdx",
     "resources/webhooks/events/fleet-alert-fine-amount-changed.mdx",
+    "resources/webhooks/events/fleet-alert-license-expired.mdx",
+    "resources/webhooks/events/fleet-alert-license-expiring.mdx",
     "resources/webhooks/events/fleet-alert-new-claim.mdx",
     "resources/webhooks/events/fleet-alert-new-comparendo.mdx",
+    "resources/webhooks/events/fleet-alert-new-driver-fine.mdx",
     "resources/webhooks/events/fleet-alert-ownership-changed.mdx",
     "resources/webhooks/events/fleet-alert-rtm-expired.mdx",
     "resources/webhooks/events/fleet-alert-rtm-expiring.mdx",

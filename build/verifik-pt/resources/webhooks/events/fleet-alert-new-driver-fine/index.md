@@ -1,0 +1,252 @@
+# fleet_alert_new_driver_fine — SmartFleet: Nova Multa do Motorista
+
+> Canonical docs: https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-new-driver-fine/
+Disparado quando surge uma nova multa de trânsito para o documento de um motorista monitorado. As multas encontradas na primeira consulta não o disparam.
+
+## Por que e quando dispara
+
+- Disparado quando surge uma nova multa de trânsito para o documento de um motorista monitorado. As multas encontradas na primeira consulta não o disparam.
+- Enviado quando a regra do SmartFleet tem o canal `webhook` ativado.
+
+### Casos de borda e notas operacionais
+
+- Evento no nível do produto (sem o prefixo `onboarding_`). Se o cliente não tiver um webhook ativo, a entrega é registrada como `skipped` (`no_webhook_configured`).
+- Motoristas não têm placa: `object.asset.plate` e `object.asset.vin` são `null`. Identifique o motorista por `object.asset.id`.
+
+## Contrato de entrega, assinatura e tentativas
+
+| Propriedade | Especificação |
+| --- | --- |
+| Pipeline | [Plataforma Core (/v2/webhooks)](/verifik-pt/resources/webhooks) |
+| Domínio | Monitoramento SmartFleet |
+| Método HTTP e envelope | `POST` · `{ type, object }` |
+| Prefixado por fluxo | Não (nome exato do evento de produto) |
+| Verificação de assinatura | HMAC-SHA256 via X-Verifik-Signature: t=&lt;unix&gt;,v1=&lt;hex&gt; over `<timestamp>.<rawBody>` (dual v1 emitted during 24h secret rotation; legacy webhooks unsigned until rotated). |
+| Chave de idempotência | `X-Verifik-Event-Id` |
+| Política de tentativas | Up to 6 retries: 1m → 5m → 15m → 1h → 4h → 12h (±10% jitter; honors Retry-After on 429/503; stops permanently on HTTP 410 Gone). |
+| Timeout padrão | `10000 ms` |
+| Evento terminal | Não |
+| Expurgo efêmero de retenção | Não |
+| Campos ocultados | `otp`, `encryptedOcr`, `prompt` |
+| Padrões `events` compatíveis | `fleet_alert_new_driver_fine`, `fleet_alert_*`, `fleet_*`, `*` |
+
+## Cabeçalhos HTTP de exemplo
+
+```http
+Content-Type: application/json
+User-Agent: Verifik-Webhooks/2.0
+X-Verifik-Event: fleet_alert_new_driver_fine
+X-Verifik-Event-Id: evt_6b21d698eccfdc6b1f54cb7f
+X-Verifik-Timestamp: 1797445800
+X-Verifik-Attempt: 1
+X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+```
+
+## Payload JSON de exemplo
+
+```json
+{
+  "type": "fleet_alert_new_driver_fine",
+  "object": {
+    "alertId": "6b21d698eccfdc6b1f54cb88",
+    "type": "new_driver_fine",
+    "severity": "warning",
+    "title": "New driver traffic fine detected",
+    "detectedAt": "2026-12-16T18:30:00.000Z",
+    "payload": {
+      "checkType": "driver_fines",
+      "comparendoId": "FINE-0001",
+      "occurredAt": "2026-12-10T00:00:00.000Z",
+      "status": "Pendiente",
+      "amount": 572600,
+      "agency": "Transit Office"
+    },
+    "asset": {
+      "id": "6b21d698eccfdc6b1f54cb89",
+      "plate": null,
+      "vin": null,
+      "nickname": "Driver 1",
+      "group": "north",
+      "country": "co"
+    }
+  }
+}
+```
+
+## Referência de campos
+
+| Caminho do campo | Tipo | Obrigatório | Descrição |
+| --- | --- | --- | --- |
+| `type` | `string` | Sim | Exact event type string (`fleet_alert_new_driver_fine`). |
+| `object.alertId` | `string` | Sim | Unique SmartFleet alert ObjectId. |
+| `object.type` | `string` | Sim | Alert subtype (`"new_driver_fine"`). |
+| `object.severity` | `string` | Sim | Alert severity (`info`, `warning`, or `critical`). |
+| `object.title` | `string` | Sim | Human-readable alert headline. |
+| `object.detectedAt` | `string (ISO 8601)` | Sim | Timestamp when SmartFleet detected the condition. |
+| `object.payload` | `object` | Sim | Alert-specific structured attributes. |
+| `object.payload.comparendoId` | `string` | Sim | Fine number. |
+| `object.payload.occurredAt` | `string (ISO 8601)` | Sim | Date of the fine, or `null`. |
+| `object.payload.status` | `string` | Sim | Fine status as reported, or `null`. |
+| `object.payload.amount` | `number` | Sim | Amount to pay, in local currency. |
+| `object.payload.agency` | `string` | Sim | Transit authority that issued the fine, or `null`. |
+| `object.asset.id` | `string` | Sim | SmartFleet id of the monitored driver. |
+| `object.asset.country` | `string` | Sim | ISO-2 country code (e.g. `co`). |
+
+## Ações recomendadas no backend
+
+1. Revise a multa com o motorista e resolva-a a tempo de aproveitar descontos por pagamento antecipado.
+2. Remova duplicatas com `X-Verifik-Event-Id` ou `object.alertId` e verifique `X-Verifik-Signature`.
+
+## Exemplos de implementação do receptor
+
+#### Node.js (Express)
+
+```javascript
+import crypto from 'node:crypto';
+import express from 'express';
+
+const app = express();
+const SECRET = process.env.VERIFIK_WEBHOOK_SECRET; // whsec_...
+const seen = new Set(); // Use Redis ou banco de dados em produção
+
+function verifySignature(rawBody, header, secret) {
+  if (!header || !secret) return false;
+  let ts = NaN;
+  const sigs = [];
+  for (const seg of header.split(',')) {
+    const [k, v] = seg.trim().split('=');
+    if (k === 't') ts = Number(v);
+    if (k === 'v1' && v) sigs.push(v);
+  }
+  if (!Number.isFinite(ts) || !sigs.length || Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) return false;
+  const expected = Buffer.from(crypto.createHmac('sha256', secret).update(`${ts}.${rawBody}`, 'utf8').digest('hex'), 'utf8');
+  return sigs.some((sig) => {
+    const buf = Buffer.from(sig, 'utf8');
+    return buf.length === expected.length && crypto.timingSafeEqual(buf, expected);
+  });
+}
+
+app.post('/webhooks/verifik', express.raw({ type: 'application/json' }), (req, res) => {
+  const rawBody = req.body.toString('utf8');
+  if (!verifySignature(rawBody, req.headers['x-verifik-signature'], SECRET)) {
+    return res.status(401).json({ error: 'Invalid signature' });
+  }
+  const eventId = req.headers['x-verifik-event-id'];
+  if (eventId && seen.has(eventId)) return res.status(200).json({ received: true, duplicate: true });
+  if (eventId) seen.add(eventId);
+
+  const { type, object } = JSON.parse(rawBody);
+  res.status(200).json({ received: true });
+
+  if (type === 'fleet_alert_new_driver_fine') {
+    console.log('Handled fleet_alert_new_driver_fine:', object?._id || object?.alertId);
+  }
+});
+```
+
+#### Next.js (App Router)
+
+```typescript
+import crypto from 'node:crypto';
+import { NextRequest, NextResponse } from 'next/server';
+
+const SECRET = process.env.VERIFIK_WEBHOOK_SECRET ?? '';
+
+export async function POST(req: NextRequest) {
+  const rawBody = await req.text();
+  const header = req.headers.get('x-verifik-signature') ?? '';
+  let ts = NaN;
+  const v1: string[] = [];
+  for (const seg of header.split(',')) {
+    const [k, v] = seg.trim().split('=');
+    if (k === 't') ts = Number(v);
+    if (k === 'v1' && v) v1.push(v);
+  }
+  if (!Number.isFinite(ts) || !v1.length || Math.abs(Math.floor(Date.now() / 1000) - ts) > 300) {
+    return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
+  }
+  const expected = Buffer.from(crypto.createHmac('sha256', SECRET).update(`${ts}.${rawBody}`, 'utf8').digest('hex'), 'utf8');
+  const ok = v1.some((sig) => {
+    const b = Buffer.from(sig, 'utf8');
+    return b.length === expected.length && crypto.timingSafeEqual(b, expected);
+  });
+  if (!ok) return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
+
+  const { type, object } = JSON.parse(rawBody);
+  if (type === 'fleet_alert_new_driver_fine') {
+    console.log('fleet_alert_new_driver_fine', req.headers.get('x-verifik-event-id'), object?._id || object?.alertId);
+  }
+  return NextResponse.json({ received: true });
+}
+```
+
+#### Python (FastAPI)
+
+```python
+import hashlib
+import hmac
+import json
+import os
+import time
+from fastapi import FastAPI, HTTPException, Request
+
+app = FastAPI()
+SECRET = os.environ["VERIFIK_WEBHOOK_SECRET"]
+PROCESSED: set[str] = set()
+
+@app.post("/webhooks/verifik")
+async def handle_verifik(request: Request):
+    raw_body = await request.body()
+    header = request.headers.get("x-verifik-signature", "")
+    ts = None
+    sigs = []
+    for part in header.split(","):
+        if "=" not in part:
+            continue
+        k, v = part.strip().split("=", 1)
+        if k == "t" and v.isdigit():
+            ts = int(v)
+        elif k == "v1" and v:
+            sigs.append(v)
+    if ts is None or not sigs or abs(int(time.time()) - ts) > 300:
+        raise HTTPException(status_code=401, detail="Invalid signature")
+
+    expected = hmac.new(SECRET.encode(), f"{ts}.".encode() + raw_body, hashlib.sha256).hexdigest()
+    if not any(hmac.compare_digest(expected, s) for s in sigs):
+        raise HTTPException(status_code=401, detail="Invalid signature")
+
+    event_id = request.headers.get("x-verifik-event-id")
+    if event_id and event_id in PROCESSED:
+        return {"received": True, "duplicate": True}
+    if event_id:
+        PROCESSED.add(event_id)
+
+    payload = json.loads(raw_body.decode("utf-8"))
+    if payload.get("type") == "fleet_alert_new_driver_fine":
+        obj = payload.get("object", {})
+        print("Handled fleet_alert_new_driver_fine:", obj.get("_id") or obj.get("alertId"))
+    return {"received": True}
+```
+
+## Testar este evento
+
+Envie uma entrega de teste assinada usando `POST https://api.verifik.co/v2/webhooks/test`:
+
+```bash
+curl -X POST "https://api.verifik.co/v2/webhooks/test" \
+  -H "Authorization: Bearer $VERIFIK_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://your-app.example.com/webhooks/verifik",
+    "webhookId": "<YOUR_WEBHOOK_ID>",
+    "type": "fleet_alert"
+  }'
+```
+
+> **Agentes de IA / MCP**: Inspecione este contrato sem custo com `verifik_describe_webhook_event(eventType="fleet_alert_new_driver_fine")` e envie um teste assinado ao vivo com `verifik_test_webhook`.
+
+## Recursos relacionados
+
+- [Eventos suportados (explorador interativo)](/verifik-pt/resources/supported-events)
+- [Plataforma Core (/v2/webhooks)](/verifik-pt/resources/webhooks)
+- [Catálogo JSON legível por máquina](/webhooks-events-catalog.json)

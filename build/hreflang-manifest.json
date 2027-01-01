@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T05:06:02.135Z",
+  "generatedAt": "2027-01-01T01:35:48.609Z",
   "siteUrl": "https://docs.verifik.co",
   "clusters": {
     "background-check": {
@@ -1606,6 +1606,15 @@
       "ja": "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-custom/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-custom/"
     },
+    "resources/webhooks/events/fleet-alert-driver-fine-amount-changed": {
+      "en": "https://docs.verifik.co/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/",
+      "es": "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-driver-fine-amount-changed/",
+      "fr": "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/",
+      "pt": "https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/"
+    },
     "resources/webhooks/events/fleet-alert-fine-amount-changed": {
       "en": "https://docs.verifik.co/resources/webhooks/events/fleet-alert-fine-amount-changed/",
       "es": "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-fine-amount-changed/",
@@ -1614,6 +1623,24 @@
       "ko": "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-fine-amount-changed/",
       "ja": "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-fine-amount-changed/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-fine-amount-changed/"
+    },
+    "resources/webhooks/events/fleet-alert-license-expired": {
+      "en": "https://docs.verifik.co/resources/webhooks/events/fleet-alert-license-expired/",
+      "es": "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-license-expired/",
+      "fr": "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-license-expired/",
+      "pt": "https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-license-expired/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-license-expired/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-license-expired/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-license-expired/"
+    },
+    "resources/webhooks/events/fleet-alert-license-expiring": {
+      "en": "https://docs.verifik.co/resources/webhooks/events/fleet-alert-license-expiring/",
+      "es": "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-license-expiring/",
+      "fr": "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-license-expiring/",
+      "pt": "https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-license-expiring/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-license-expiring/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-license-expiring/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-license-expiring/"
     },
     "resources/webhooks/events/fleet-alert-new-claim": {
       "en": "https://docs.verifik.co/resources/webhooks/events/fleet-alert-new-claim/",
@@ -1632,6 +1659,15 @@
       "ko": "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-new-comparendo/",
       "ja": "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-new-comparendo/",
       "zh": "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-new-comparendo/"
+    },
+    "resources/webhooks/events/fleet-alert-new-driver-fine": {
+      "en": "https://docs.verifik.co/resources/webhooks/events/fleet-alert-new-driver-fine/",
+      "es": "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-new-driver-fine/",
+      "fr": "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-new-driver-fine/",
+      "pt": "https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-new-driver-fine/",
+      "ko": "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-new-driver-fine/",
+      "ja": "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-new-driver-fine/",
+      "zh": "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-new-driver-fine/"
     },
     "resources/webhooks/events/fleet-alert-ownership-changed": {
       "en": "https://docs.verifik.co/resources/webhooks/events/fleet-alert-ownership-changed/",
@@ -8400,6 +8436,13 @@
     "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-custom/": "resources/webhooks/events/fleet-alert-custom",
     "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-custom/": "resources/webhooks/events/fleet-alert-custom",
     "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-custom/": "resources/webhooks/events/fleet-alert-custom",
+    "https://docs.verifik.co/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/": "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
+    "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-driver-fine-amount-changed/": "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
+    "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/": "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
+    "https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/": "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
+    "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/": "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
+    "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/": "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
+    "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-driver-fine-amount-changed/": "resources/webhooks/events/fleet-alert-driver-fine-amount-changed",
     "https://docs.verifik.co/resources/webhooks/events/fleet-alert-fine-amount-changed/": "resources/webhooks/events/fleet-alert-fine-amount-changed",
     "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-fine-amount-changed/": "resources/webhooks/events/fleet-alert-fine-amount-changed",
     "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-fine-amount-changed/": "resources/webhooks/events/fleet-alert-fine-amount-changed",
@@ -8407,6 +8450,20 @@
     "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-fine-amount-changed/": "resources/webhooks/events/fleet-alert-fine-amount-changed",
     "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-fine-amount-changed/": "resources/webhooks/events/fleet-alert-fine-amount-changed",
     "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-fine-amount-changed/": "resources/webhooks/events/fleet-alert-fine-amount-changed",
+    "https://docs.verifik.co/resources/webhooks/events/fleet-alert-license-expired/": "resources/webhooks/events/fleet-alert-license-expired",
+    "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-license-expired/": "resources/webhooks/events/fleet-alert-license-expired",
+    "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-license-expired/": "resources/webhooks/events/fleet-alert-license-expired",
+    "https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-license-expired/": "resources/webhooks/events/fleet-alert-license-expired",
+    "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-license-expired/": "resources/webhooks/events/fleet-alert-license-expired",
+    "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-license-expired/": "resources/webhooks/events/fleet-alert-license-expired",
+    "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-license-expired/": "resources/webhooks/events/fleet-alert-license-expired",
+    "https://docs.verifik.co/resources/webhooks/events/fleet-alert-license-expiring/": "resources/webhooks/events/fleet-alert-license-expiring",
+    "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-license-expiring/": "resources/webhooks/events/fleet-alert-license-expiring",
+    "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-license-expiring/": "resources/webhooks/events/fleet-alert-license-expiring",
+    "https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-license-expiring/": "resources/webhooks/events/fleet-alert-license-expiring",
+    "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-license-expiring/": "resources/webhooks/events/fleet-alert-license-expiring",
+    "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-license-expiring/": "resources/webhooks/events/fleet-alert-license-expiring",
+    "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-license-expiring/": "resources/webhooks/events/fleet-alert-license-expiring",
     "https://docs.verifik.co/resources/webhooks/events/fleet-alert-new-claim/": "resources/webhooks/events/fleet-alert-new-claim",
     "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-new-claim/": "resources/webhooks/events/fleet-alert-new-claim",
     "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-new-claim/": "resources/webhooks/events/fleet-alert-new-claim",
@@ -8421,6 +8478,13 @@
     "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-new-comparendo/": "resources/webhooks/events/fleet-alert-new-comparendo",
     "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-new-comparendo/": "resources/webhooks/events/fleet-alert-new-comparendo",
     "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-new-comparendo/": "resources/webhooks/events/fleet-alert-new-comparendo",
+    "https://docs.verifik.co/resources/webhooks/events/fleet-alert-new-driver-fine/": "resources/webhooks/events/fleet-alert-new-driver-fine",
+    "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-new-driver-fine/": "resources/webhooks/events/fleet-alert-new-driver-fine",
+    "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-new-driver-fine/": "resources/webhooks/events/fleet-alert-new-driver-fine",
+    "https://docs.verifik.co/verifik-pt/resources/webhooks/events/fleet-alert-new-driver-fine/": "resources/webhooks/events/fleet-alert-new-driver-fine",
+    "https://docs.verifik.co/verifik-ko/resources/webhooks/events/fleet-alert-new-driver-fine/": "resources/webhooks/events/fleet-alert-new-driver-fine",
+    "https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-new-driver-fine/": "resources/webhooks/events/fleet-alert-new-driver-fine",
+    "https://docs.verifik.co/verifik-zh/resources/webhooks/events/fleet-alert-new-driver-fine/": "resources/webhooks/events/fleet-alert-new-driver-fine",
     "https://docs.verifik.co/resources/webhooks/events/fleet-alert-ownership-changed/": "resources/webhooks/events/fleet-alert-ownership-changed",
     "https://docs.verifik.co/verifik-es/resources/webhooks/eventos/fleet-alert-ownership-changed/": "resources/webhooks/events/fleet-alert-ownership-changed",
     "https://docs.verifik.co/verifik-fr/resources/webhooks/events/fleet-alert-ownership-changed/": "resources/webhooks/events/fleet-alert-ownership-changed",

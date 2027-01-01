@@ -33,6 +33,10 @@ fleet_alert_{alertType}
 | `fleet_alert_fine_amount_changed` | Fired when the balance or penalty amount on an existing traffic ticket changes (e.g. accrued interest or partial settlement). | [fleet_alert_fine_amount_changed](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-fine-amount-changed.md) |
 | `fleet_alert_ownership_changed` | Fired when the official vehicle registry reports a change in registered ownership for a monitored asset. | [fleet_alert_ownership_changed](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-ownership-changed.md) |
 | `fleet_alert_new_claim` | Fired when a new vehicle accident or insurance claim record appears for a monitored plate. | [fleet_alert_new_claim](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-new-claim.md) |
+| `fleet_alert_license_expiring` | 監視対象ドライバーの運転免許が、設定した期限警告期間に入ったときに発生します。 | [fleet_alert_license_expiring](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-license-expiring.md) |
+| `fleet_alert_license_expired` | 監視対象ドライバーの運転免許が期限切れになったとき、またはステータスが無効になったときに発生します。 | [fleet_alert_license_expired](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-license-expired.md) |
+| `fleet_alert_new_driver_fine` | 監視対象ドライバーの書類番号に新しい交通違反が見つかったときに発生します。初回照会で見つかった違反では発生しません。 | [fleet_alert_new_driver_fine](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-new-driver-fine.md) |
+| `fleet_alert_driver_fine_amount_changed` | 監視対象ドライバーの既知の反則金の金額が増減したときに発生します。 | [fleet_alert_driver_fine_amount_changed](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-driver-fine-amount-changed.md) |
 | `fleet_alert_check_failed` | Fired when a scheduled SmartFleet official-source check could not complete after automated retries. | [fleet_alert_check_failed](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-check-failed.md) |
 | `fleet_alert_custom` | Fired when a custom or unclassified SmartFleet watch rule condition evaluates to true. | [fleet_alert_custom](https://docs.verifik.co/verifik-ja/resources/webhooks/events/fleet-alert-custom.md) |
 
@@ -66,7 +70,7 @@ fleet_alert_{alertType}
 
 ### チャネルと配信ステータス
 
-各アラートはチャネル別（`email`、`webhook`、`inApp`）に `pending` | `sent` | `failed` | `skipped` の結果を保存します。フリートの **Alerts** 一覧および各車両詳細の **Alerts** タブから確認できます。
+各アラートはチャネル別（`email`、`webhook`、`inApp`、`sms`、`whatsapp`）に `pending` | `sent` | `failed` | `skipped` の結果を保存します。フリートの **Alerts** 一覧および各車両詳細の **Alerts** タブから確認できます。
 
 ### 関連ページ
 
