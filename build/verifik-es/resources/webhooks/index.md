@@ -47,7 +47,7 @@ Cada entrega del pipeline Core es un HTTP `POST` con `Content-Type: application/
 }
 ```
 
-- **`type`** — Nombre completo del evento. En eventos asociados a un `ProjectFlow` (SmartEnroll / login), incluye el prefijo `${projectFlow.type}_` (por ejemplo, `onboarding_app_registration_completed`, `onboarding_document_liveness_failed`). Los eventos a nivel de producto usan su propio prefijo (`document_liveness_completed`, `fleet_alert_created`, `smart_batch_batch_completed`).
+- **`type`** — Nombre completo del evento. En eventos asociados a un `ProjectFlow` (SmartEnroll / login), incluye el prefijo `${projectFlow.type}_` (por ejemplo, `onboarding_app_registration_completed`, `onboarding_document_liveness_failed`). Los eventos a nivel de producto usan su propio prefijo (`document_liveness_completed`, `fleet_alert_soat_expiring`, `smart_batch_batch_completed`).
 - **`object`** — Instantánea de la entidad principal (`appRegistration`, `documentValidation`, `documentLiveness`, `emailValidation`, `phoneValidation`, `biometricValidation`, `fleetAlert`, `batch`, etc.). Los códigos OTP sensibles se eliminan antes del envío.
 
 Consulta el catálogo completo en [Eventos soportados](/verifik-es/resources/eventos-soportados).

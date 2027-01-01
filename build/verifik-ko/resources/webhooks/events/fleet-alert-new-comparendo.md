@@ -5,12 +5,13 @@ Fired when a new traffic fine / comparendo is detected for a monitored plate or 
 
 ## 발생 원인 및 시점
 
-- Fired when a new traffic fine / comparendo is detected for a monitored plate or driver.
-- Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook.
+- Fired when a new traffic fine / comparendo appears for a monitored vehicle. Fines found on the first check do not trigger it. Driver fines use `fleet_alert_new_driver_fine`.
+- Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook.
 
 ### 예외 사례 및 운영 참고사항
 
-- Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook.
 
 ## 전달, 서명 및 재시도 계약
 
@@ -50,12 +51,15 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "new_comparendo",
     "severity": "warning",
-    "title": "New traffic ticket detected for ABC123",
+    "title": "New traffic ticket detected",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "ticketNumber": "11001000000038491022",
-      "amountCop": 572600,
-      "infractionCode": "C29"
+      "checkType": "comparendos",
+      "comparendoId": "FINE-0001",
+      "occurredAt": "2026-12-10T00:00:00.000Z",
+      "status": "Pendiente",
+      "amount": 572600,
+      "agency": "Transit Office"
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -80,6 +84,12 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | 예 | Human-readable alert headline. |
 | `object.detectedAt` | `string (ISO 8601)` | 예 | Timestamp when SmartFleet detected the condition. |
 | `object.payload` | `object` | 예 | Alert-specific structured attributes. |
+| `object.payload.checkType` | `string` | 예 | Check that raised the alert. |
+| `object.payload.comparendoId` | `string` | 예 | Fine number. |
+| `object.payload.occurredAt` | `string (ISO 8601)` | 예 | Date of the fine, or `null`. |
+| `object.payload.status` | `string` | 예 | Fine status as reported, or `null`. |
+| `object.payload.amount` | `number` | 예 | Amount to pay, in local currency. |
+| `object.payload.agency` | `string` | 예 | Transit authority that issued the fine, or `null`. |
 | `object.asset.plate` | `string` | 예 | Monitored vehicle license plate. |
 | `object.asset.country` | `string` | 예 | ISO-2 country code (e.g. `co`). |
 

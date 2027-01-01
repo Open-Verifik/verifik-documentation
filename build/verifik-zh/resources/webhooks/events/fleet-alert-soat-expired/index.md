@@ -6,11 +6,12 @@ Fired when a monitored vehicle's SOAT policy is past its expiration date.
 ## 触发原因与时机
 
 - Fired when a monitored vehicle's SOAT policy is past its expiration date.
-- Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook.
+- Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook.
 
 ### 边界情况与运维说明
 
-- Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook.
 
 ## 投递、签名与重试契约
 
@@ -50,12 +51,17 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "soat_expired",
     "severity": "critical",
-    "title": "SOAT expired 1 day ago",
+    "title": "SOAT expired",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "expiryDate": "2026-12-15",
-      "daysOverdue": 1,
-      "policyNumber": "SOAT-8842109"
+      "checkType": "soat",
+      "documentId": "SOAT-0001",
+      "expiresAt": "2026-12-15T00:00:00.000Z",
+      "issuer": "Example Insurer",
+      "status": "NO VIGENTE",
+      "daysRemaining": -2,
+      "thresholdDays": 30,
+      "statusInvalid": true
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -80,6 +86,14 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | 是 | Human-readable alert headline. |
 | `object.detectedAt` | `string (ISO 8601)` | 是 | Timestamp when SmartFleet detected the condition. |
 | `object.payload` | `object` | 是 | Alert-specific structured attributes. |
+| `object.payload.checkType` | `string` | 是 | Check that raised the alert. |
+| `object.payload.documentId` | `string` | 是 | Policy number, or `null`. |
+| `object.payload.expiresAt` | `string (ISO 8601)` | 是 | Expiry date. |
+| `object.payload.issuer` | `string` | 是 | Company that issued the policy, or `null`. |
+| `object.payload.status` | `string` | 是 | Status as reported, or `null`. |
+| `object.payload.daysRemaining` | `number` | 是 | Whole days until expiry; negative once it has passed. |
+| `object.payload.thresholdDays` | `number` | 是 | Days of notice set on the watch rule. |
+| `object.payload.statusInvalid` | `boolean` | 是 | `true` when the reported status is not valid, even if the date has not passed. |
 | `object.asset.plate` | `string` | 是 | Monitored vehicle license plate. |
 | `object.asset.country` | `string` | 是 | ISO-2 country code (e.g. `co`). |
 

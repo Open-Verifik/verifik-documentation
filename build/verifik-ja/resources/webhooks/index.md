@@ -47,7 +47,7 @@ Verifik は製品サーフェスごとに最適化された 3 つの Webhook パ
 }
 ```
 
-- **`type`** — 完全なイベント名。ProjectFlow スコープのイベント（SmartEnroll / SmartAccess ログイン）では `${projectFlow.type}_` が接頭辞として付きます（例: `onboarding_app_registration_completed`、`onboarding_document_liveness_failed`）。製品単位イベントは製品固有の接頭辞を使用します（例: `document_liveness_completed`、`fleet_alert_created`、`smart_batch_batch_completed`）。
+- **`type`** — 完全なイベント名。ProjectFlow スコープのイベント（SmartEnroll / SmartAccess ログイン）では `${projectFlow.type}_` が接頭辞として付きます（例: `onboarding_app_registration_completed`、`onboarding_document_liveness_failed`）。製品単位イベントは製品固有の接頭辞を使用します（例: `document_liveness_completed`、`fleet_alert_soat_expiring`、`smart_batch_batch_completed`）。
 - **`object`** — 主要エンティティのスナップショット（`appRegistration`、`documentValidation`、`documentLiveness`、`emailValidation`、`phoneValidation`、`biometricValidation`、`fleetAlert`、`batch` など）。機密の OTP コードは送信前に削除されます。
 
 全イベントカタログは [対応イベント一覧](/verifik-ja/resources/supported-events) を参照してください。

@@ -6,11 +6,12 @@ Fired when the official vehicle registry reports a change in registered ownershi
 ## 発火理由とタイミング
 
 - Fired when the official vehicle registry reports a change in registered ownership for a monitored asset.
-- Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook.
+- Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook.
 
 ### エッジケースと運用上の注意
 
-- Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook.
 
 ## 配信・署名・リトライ仕様
 
@@ -49,13 +50,25 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
   "object": {
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "ownership_changed",
-    "severity": "warning",
-    "title": "Registered ownership changed for ABC123",
+    "severity": "critical",
+    "title": "Vehicle ownership changed",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "previousOwnerCount": 1,
-      "currentOwnerCount": 2,
-      "changeDetectedAt": "2026-12-16T18:30:00.000Z"
+      "checkType": "ownership",
+      "previousOwners": [
+        {
+          "documentType": "CC",
+          "documentNumber": "1000000001",
+          "fullName": "EXAMPLE OWNER ONE"
+        }
+      ],
+      "currentOwners": [
+        {
+          "documentType": "CC",
+          "documentNumber": "1000000002",
+          "fullName": "EXAMPLE OWNER TWO"
+        }
+      ]
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -80,6 +93,9 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | はい | Human-readable alert headline. |
 | `object.detectedAt` | `string (ISO 8601)` | はい | Timestamp when SmartFleet detected the condition. |
 | `object.payload` | `object` | はい | Alert-specific structured attributes. |
+| `object.payload.checkType` | `string` | はい | Check that raised the alert. |
+| `object.payload.previousOwners` | `array` | はい | Owners seen in the previous check. Each entry has `documentType`, `documentNumber` and `fullName`. |
+| `object.payload.currentOwners` | `array` | はい | Owners seen in this check. Each entry has `documentType`, `documentNumber` and `fullName`. |
 | `object.asset.plate` | `string` | はい | Monitored vehicle license plate. |
 | `object.asset.country` | `string` | はい | ISO-2 country code (e.g. `co`). |
 

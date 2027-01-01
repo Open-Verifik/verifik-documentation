@@ -6,11 +6,12 @@ Se dispara cuando el seguro obligatorio SOAT de un vehículo monitoreado entra e
 ## Por qué y cuándo se dispara
 
 - Se dispara cuando el seguro obligatorio SOAT de un vehículo monitoreado entra en la ventana de aviso de vencimiento.
-- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente.
+- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente.
 
 ### Casos borde y notas operativas
 
-- Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook.
 
 ## Contrato de entrega, firma y reintentos
 
@@ -50,12 +51,17 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "soat_expiring",
     "severity": "warning",
-    "title": "SOAT expires in 12 days",
+    "title": "SOAT expiring soon",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "expiryDate": "2026-12-28",
+      "checkType": "soat",
+      "documentId": "SOAT-0001",
+      "expiresAt": "2026-12-29T00:00:00.000Z",
+      "issuer": "Example Insurer",
+      "status": "VIGENTE",
       "daysRemaining": 12,
-      "policyNumber": "SOAT-8842109"
+      "thresholdDays": 30,
+      "statusInvalid": false
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -80,6 +86,14 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | Sí | Título legible de la alerta. |
 | `object.detectedAt` | `string (ISO 8601)` | Sí | Marca de tiempo de detección. |
 | `object.payload` | `object` | Sí | Atributos estructurados específicos de la alerta. |
+| `object.payload.checkType` | `string` | Sí | Consulta que generó la alerta. |
+| `object.payload.documentId` | `string` | Sí | Número de la póliza, o `null`. |
+| `object.payload.expiresAt` | `string (ISO 8601)` | Sí | Fecha de vencimiento. |
+| `object.payload.issuer` | `string` | Sí | Entidad que expidió la póliza, o `null`. |
+| `object.payload.status` | `string` | Sí | Estado según lo reportado, o `null`. |
+| `object.payload.daysRemaining` | `number` | Sí | Días completos hasta el vencimiento; negativo cuando ya pasó. |
+| `object.payload.thresholdDays` | `number` | Sí | Días de aviso configurados en la regla. |
+| `object.payload.statusInvalid` | `boolean` | Sí | `true` cuando el estado reportado no es válido, aunque la fecha no haya pasado. |
 | `object.asset.plate` | `string` | Sí | Placa del vehículo monitoreado. |
 | `object.asset.country` | `string` | Sí | Código de país ISO-2 (p. ej. `co`). |
 
