@@ -26,12 +26,12 @@ Se dispara cuando una consulta programada de SmartFleet a la fuente oficial no p
 
 ## Por qué y cuándo se dispara
 
-- Se dispara cuando una consulta programada de SmartFleet a la fuente oficial no pudo completarse tras los reintentos.
-- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente.
+- SmartFleet genera esta alerta cuando una consulta programada no se pudo completar.
+- **Por ahora no se envía a webhooks:** las consultas fallidas se muestran solo dentro de SmartFleet. El ejemplo de abajo muestra el contenido de la alerta.
 
 ### Casos borde y notas operativas
 
-- Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- No dependas de este evento para detectar fallas de monitoreo desde tu backend.
 
 ## Contrato de entrega, firma y reintentos
 
@@ -70,12 +70,13 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
   "object": {
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "check_failed",
-    "severity": "critical",
-    "title": "Scheduled registry check failed for ABC123",
+    "severity": "info",
+    "title": "Monitoring check failed",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "checkType": "vehicle_full",
-      "reason": "official_source_timeout"
+      "checkType": "soat",
+      "featureCode": "colombia_api_vehicle_complete_by_plate",
+      "message": "service_unavailable"
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -100,13 +101,15 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | Sí | Título legible de la alerta. |
 | `object.detectedAt` | `string (ISO 8601)` | Sí | Marca de tiempo de detección. |
 | `object.payload` | `object` | Sí | Atributos estructurados específicos de la alerta. |
+| `object.payload.checkType` | `string` | Sí | Consulta que generó la alerta. |
+| `object.payload.featureCode` | `string` | Sí | Código de la consulta que falló. |
+| `object.payload.message` | `string` | Sí | Motivo de la falla. |
 | `object.asset.plate` | `string` | Sí | Placa del vehículo monitoreado. |
 | `object.asset.country` | `string` | Sí | Código de país ISO-2 (p. ej. `co`). |
 
 ## Acciones recomendadas en tu backend
 
-1. Registra la brecha de monitoreo; SmartFleet reintentará en el siguiente ciclo o mediante consulta bajo demanda.
-2. Deduplica usando `X-Verifik-Event-Id` u `object.alertId` y verifica `X-Verifik-Signature`.
+1. Revisa las consultas fallidas en SmartFleet; se intentan de nuevo en el siguiente ciclo, o puedes lanzar una consulta bajo demanda.
 
 ## Ejemplos de receptor
 

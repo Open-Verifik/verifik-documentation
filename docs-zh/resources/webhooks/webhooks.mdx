@@ -56,7 +56,7 @@ Verifik 针对不同产品线运行三条专用 Webhook 通道。请根据您集
 }
 ```
 
-- **`type`** — 完整事件名称。对于绑定 ProjectFlow 的事件（SmartEnroll / SmartAccess 登录），`type` 带有 `${projectFlow.type}_` 前缀（例如 `onboarding_app_registration_completed`、`onboarding_document_liveness_failed`）。产品级事件使用对应产品前缀（例如 `document_liveness_completed`、`fleet_alert_created`、`smart_batch_batch_completed`）。
+- **`type`** — 完整事件名称。对于绑定 ProjectFlow 的事件（SmartEnroll / SmartAccess 登录），`type` 带有 `${projectFlow.type}_` 前缀（例如 `onboarding_app_registration_completed`、`onboarding_document_liveness_failed`）。产品级事件使用对应产品前缀（例如 `document_liveness_completed`、`fleet_alert_soat_expiring`、`smart_batch_batch_completed`）。
 - **`object`** — 主实体快照（`appRegistration`、`documentValidation`、`documentLiveness`、`emailValidation`、`phoneValidation`、`biometricValidation`、`fleetAlert`、`batch` 等）。敏感 OTP 验证码会在发送前自动剔除。
 
 完整目录请查看 [支持的事件](/verifik-zh/resources/supported-events)。

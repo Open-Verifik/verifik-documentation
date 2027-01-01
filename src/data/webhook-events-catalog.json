@@ -6442,11 +6442,11 @@
       "whyAndWhen": {
         "en": [
           "Fired when a monitored vehicle's mandatory SOAT insurance enters the configured expiration warning window.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
           "Se dispara cuando el seguro obligatorio SOAT de un vehículo monitoreado entra en la ventana de aviso de vencimiento.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -6487,12 +6487,17 @@
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "soat_expiring",
           "severity": "warning",
-          "title": "SOAT expires in 12 days",
+          "title": "SOAT expiring soon",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "expiryDate": "2026-12-28",
+            "checkType": "soat",
+            "documentId": "SOAT-0001",
+            "expiresAt": "2026-12-29T00:00:00.000Z",
+            "issuer": "Example Insurer",
+            "status": "VIGENTE",
             "daysRemaining": 12,
-            "policyNumber": "SOAT-8842109"
+            "thresholdDays": 30,
+            "statusInvalid": false
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -6569,6 +6574,78 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.documentId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Policy number, or `null`.",
+            "es": "Número de la póliza, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.expiresAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Expiry date.",
+            "es": "Fecha de vencimiento."
+          }
+        },
+        {
+          "path": "object.payload.issuer",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Company that issued the policy, or `null`.",
+            "es": "Entidad que expidió la póliza, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.status",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Status as reported, or `null`.",
+            "es": "Estado según lo reportado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.daysRemaining",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Whole days until expiry; negative once it has passed.",
+            "es": "Días completos hasta el vencimiento; negativo cuando ya pasó."
+          }
+        },
+        {
+          "path": "object.payload.thresholdDays",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Days of notice set on the watch rule.",
+            "es": "Días de aviso configurados en la regla."
+          }
+        },
+        {
+          "path": "object.payload.statusInvalid",
+          "type": "boolean",
+          "required": true,
+          "description": {
+            "en": "`true` when the reported status is not valid, even if the date has not passed.",
+            "es": "`true` cuando el estado reportado no es válido, aunque la fecha no haya pasado."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -6599,10 +6676,12 @@
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -6637,11 +6716,11 @@
       "whyAndWhen": {
         "en": [
           "Fired when a monitored vehicle's SOAT policy is past its expiration date.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
           "Se dispara cuando la póliza SOAT de un vehículo monitoreado ya se encuentra vencida.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -6682,12 +6761,17 @@
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "soat_expired",
           "severity": "critical",
-          "title": "SOAT expired 1 day ago",
+          "title": "SOAT expired",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "expiryDate": "2026-12-15",
-            "daysOverdue": 1,
-            "policyNumber": "SOAT-8842109"
+            "checkType": "soat",
+            "documentId": "SOAT-0001",
+            "expiresAt": "2026-12-15T00:00:00.000Z",
+            "issuer": "Example Insurer",
+            "status": "NO VIGENTE",
+            "daysRemaining": -2,
+            "thresholdDays": 30,
+            "statusInvalid": true
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -6764,6 +6848,78 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.documentId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Policy number, or `null`.",
+            "es": "Número de la póliza, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.expiresAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Expiry date.",
+            "es": "Fecha de vencimiento."
+          }
+        },
+        {
+          "path": "object.payload.issuer",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Company that issued the policy, or `null`.",
+            "es": "Entidad que expidió la póliza, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.status",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Status as reported, or `null`.",
+            "es": "Estado según lo reportado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.daysRemaining",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Whole days until expiry; negative once it has passed.",
+            "es": "Días completos hasta el vencimiento; negativo cuando ya pasó."
+          }
+        },
+        {
+          "path": "object.payload.thresholdDays",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Days of notice set on the watch rule.",
+            "es": "Días de aviso configurados en la regla."
+          }
+        },
+        {
+          "path": "object.payload.statusInvalid",
+          "type": "boolean",
+          "required": true,
+          "description": {
+            "en": "`true` when the reported status is not valid, even if the date has not passed.",
+            "es": "`true` cuando el estado reportado no es válido, aunque la fecha no haya pasado."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -6794,10 +6950,12 @@
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -6832,11 +6990,11 @@
       "whyAndWhen": {
         "en": [
           "Fired when a vehicle's technical-mechanical inspection (RTM) enters the configured warning window.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
           "Se dispara cuando la revisión técnico-mecánica (RTM) de un vehículo entra en la ventana de aviso.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -6877,12 +7035,17 @@
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "rtm_expiring",
           "severity": "warning",
-          "title": "RTM expires in 15 days",
+          "title": "Technical inspection expiring soon",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "expiryDate": "2026-12-31",
+            "checkType": "rtm",
+            "documentId": "RTM-0001",
+            "expiresAt": "2027-01-01T00:00:00.000Z",
+            "issuer": "Example Inspection Center",
+            "status": "VIGENTE",
             "daysRemaining": 15,
-            "certificateNumber": "RTM-441092"
+            "thresholdDays": 30,
+            "statusInvalid": false
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -6959,6 +7122,78 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.documentId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Certificate number, or `null`.",
+            "es": "Número del certificado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.expiresAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Expiry date.",
+            "es": "Fecha de vencimiento."
+          }
+        },
+        {
+          "path": "object.payload.issuer",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Company that issued the certificate, or `null`.",
+            "es": "Entidad que expidió el certificado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.status",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Status as reported, or `null`.",
+            "es": "Estado según lo reportado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.daysRemaining",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Whole days until expiry; negative once it has passed.",
+            "es": "Días completos hasta el vencimiento; negativo cuando ya pasó."
+          }
+        },
+        {
+          "path": "object.payload.thresholdDays",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Days of notice set on the watch rule.",
+            "es": "Días de aviso configurados en la regla."
+          }
+        },
+        {
+          "path": "object.payload.statusInvalid",
+          "type": "boolean",
+          "required": true,
+          "description": {
+            "en": "`true` when the reported status is not valid, even if the date has not passed.",
+            "es": "`true` cuando el estado reportado no es válido, aunque la fecha no haya pasado."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -6989,10 +7224,12 @@
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -7027,11 +7264,11 @@
       "whyAndWhen": {
         "en": [
           "Fired when a monitored vehicle's technical-mechanical inspection (RTM) is past expiry.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
           "Se dispara cuando la revisión técnico-mecánica (RTM) de un vehículo monitoreado ya venció.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -7072,12 +7309,17 @@
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "rtm_expired",
           "severity": "critical",
-          "title": "RTM expired 2 days ago",
+          "title": "Technical inspection expired",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "expiryDate": "2026-12-14",
-            "daysOverdue": 2,
-            "certificateNumber": "RTM-441092"
+            "checkType": "rtm",
+            "documentId": "RTM-0001",
+            "expiresAt": "2026-12-15T00:00:00.000Z",
+            "issuer": "Example Inspection Center",
+            "status": "VENCIDA",
+            "daysRemaining": -2,
+            "thresholdDays": 30,
+            "statusInvalid": true
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -7154,6 +7396,78 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.documentId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Certificate number, or `null`.",
+            "es": "Número del certificado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.expiresAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Expiry date.",
+            "es": "Fecha de vencimiento."
+          }
+        },
+        {
+          "path": "object.payload.issuer",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Company that issued the certificate, or `null`.",
+            "es": "Entidad que expidió el certificado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.status",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Status as reported, or `null`.",
+            "es": "Estado según lo reportado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.daysRemaining",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Whole days until expiry; negative once it has passed.",
+            "es": "Días completos hasta el vencimiento; negativo cuando ya pasó."
+          }
+        },
+        {
+          "path": "object.payload.thresholdDays",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Days of notice set on the watch rule.",
+            "es": "Días de aviso configurados en la regla."
+          }
+        },
+        {
+          "path": "object.payload.statusInvalid",
+          "type": "boolean",
+          "required": true,
+          "description": {
+            "en": "`true` when the reported status is not valid, even if the date has not passed.",
+            "es": "`true` cuando el estado reportado no es válido, aunque la fecha no haya pasado."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -7184,10 +7498,12 @@
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -7221,12 +7537,12 @@
       },
       "whyAndWhen": {
         "en": [
-          "Fired when a new traffic fine / comparendo is detected for a monitored plate or driver.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Fired when a new traffic fine / comparendo appears for a monitored vehicle. Fines found on the first check do not trigger it. Driver fines use `fleet_alert_new_driver_fine`.",
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
-          "Se dispara cuando se detecta una nueva multa o comparendo de tránsito para una placa o conductor monitoreado.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se dispara cuando aparece un comparendo nuevo para un vehículo monitoreado. Los encontrados en la primera consulta no lo disparan. Las multas de conductores usan `fleet_alert_new_driver_fine`.",
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -7267,12 +7583,15 @@
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "new_comparendo",
           "severity": "warning",
-          "title": "New traffic ticket detected for ABC123",
+          "title": "New traffic ticket detected",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "ticketNumber": "11001000000038491022",
-            "amountCop": 572600,
-            "infractionCode": "C29"
+            "checkType": "comparendos",
+            "comparendoId": "FINE-0001",
+            "occurredAt": "2026-12-10T00:00:00.000Z",
+            "status": "Pendiente",
+            "amount": 572600,
+            "agency": "Transit Office"
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -7349,6 +7668,60 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.comparendoId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Fine number.",
+            "es": "Número de la multa."
+          }
+        },
+        {
+          "path": "object.payload.occurredAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Date of the fine, or `null`.",
+            "es": "Fecha de la multa, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.status",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Fine status as reported, or `null`.",
+            "es": "Estado de la multa según lo reportado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.amount",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Amount to pay, in local currency.",
+            "es": "Valor a pagar, en moneda local."
+          }
+        },
+        {
+          "path": "object.payload.agency",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Transit authority that issued the fine, or `null`.",
+            "es": "Organismo de tránsito que impuso la multa, o `null`."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -7379,10 +7752,12 @@
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -7417,11 +7792,11 @@
       "whyAndWhen": {
         "en": [
           "Fired when the balance or penalty amount on an existing traffic ticket changes (e.g. accrued interest or partial settlement).",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
           "Se dispara cuando cambia el saldo o monto de un comparendo existente (p. ej. intereses moratorios o abonos).",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -7462,12 +7837,15 @@
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "fine_amount_changed",
           "severity": "warning",
-          "title": "Fine balance updated for ABC123",
+          "title": "Traffic fine amount changed",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "ticketNumber": "11001000000038491022",
-            "previousAmountCop": 572600,
-            "currentAmountCop": 618400
+            "checkType": "comparendos",
+            "comparendoId": "FINE-0001",
+            "previousAmount": 572600,
+            "currentAmount": 618400,
+            "delta": 45800,
+            "agency": "Transit Office"
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -7544,6 +7922,60 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.comparendoId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Fine number.",
+            "es": "Número de la multa."
+          }
+        },
+        {
+          "path": "object.payload.previousAmount",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Amount seen in the previous check.",
+            "es": "Valor visto en la consulta anterior."
+          }
+        },
+        {
+          "path": "object.payload.currentAmount",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "Amount seen in this check.",
+            "es": "Valor visto en esta consulta."
+          }
+        },
+        {
+          "path": "object.payload.delta",
+          "type": "number",
+          "required": true,
+          "description": {
+            "en": "`currentAmount` minus `previousAmount`; negative when the fine went down.",
+            "es": "`currentAmount` menos `previousAmount`; negativo cuando la multa bajó."
+          }
+        },
+        {
+          "path": "object.payload.agency",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Transit authority that issued the fine, or `null`.",
+            "es": "Organismo de tránsito que impuso la multa, o `null`."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -7574,10 +8006,12 @@
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -7612,11 +8046,11 @@
       "whyAndWhen": {
         "en": [
           "Fired when the official vehicle registry reports a change in registered ownership for a monitored asset.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
           "Se dispara cuando la fuente oficial reporta un cambio en el propietario registrado de un vehículo monitoreado.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -7656,13 +8090,25 @@
         "object": {
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "ownership_changed",
-          "severity": "warning",
-          "title": "Registered ownership changed for ABC123",
+          "severity": "critical",
+          "title": "Vehicle ownership changed",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "previousOwnerCount": 1,
-            "currentOwnerCount": 2,
-            "changeDetectedAt": "2026-12-16T18:30:00.000Z"
+            "checkType": "ownership",
+            "previousOwners": [
+              {
+                "documentType": "CC",
+                "documentNumber": "1000000001",
+                "fullName": "EXAMPLE OWNER ONE"
+              }
+            ],
+            "currentOwners": [
+              {
+                "documentType": "CC",
+                "documentNumber": "1000000002",
+                "fullName": "EXAMPLE OWNER TWO"
+              }
+            ]
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -7739,6 +8185,33 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.previousOwners",
+          "type": "array",
+          "required": true,
+          "description": {
+            "en": "Owners seen in the previous check. Each entry has `documentType`, `documentNumber` and `fullName`.",
+            "es": "Propietarios vistos en la consulta anterior. Cada elemento tiene `documentType`, `documentNumber` y `fullName`."
+          }
+        },
+        {
+          "path": "object.payload.currentOwners",
+          "type": "array",
+          "required": true,
+          "description": {
+            "en": "Owners seen in this check. Each entry has `documentType`, `documentNumber` and `fullName`.",
+            "es": "Propietarios vistos en esta consulta. Cada elemento tiene `documentType`, `documentNumber` y `fullName`."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -7769,10 +8242,12 @@
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -7807,11 +8282,11 @@
       "whyAndWhen": {
         "en": [
           "Fired when a new vehicle accident or insurance claim record appears for a monitored plate.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
           "Se dispara cuando aparece un nuevo registro de siniestro o reclamación de seguro para una placa monitoreada.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -7851,13 +8326,15 @@
         "object": {
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "new_claim",
-          "severity": "critical",
-          "title": "New insurance claim recorded for ABC123",
+          "severity": "info",
+          "title": "New insurance claim detected",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "claimDate": "2026-12-10",
-            "claimType": "collision",
-            "severity": "major"
+            "checkType": "claims",
+            "claimId": "CLAIM-0001",
+            "occurredAt": "2026-12-10T00:00:00.000Z",
+            "type": "Collision",
+            "insurer": "Example Insurer"
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -7934,6 +8411,51 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.claimId",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Claim identifier.",
+            "es": "Identificador del siniestro."
+          }
+        },
+        {
+          "path": "object.payload.occurredAt",
+          "type": "string (ISO 8601)",
+          "required": true,
+          "description": {
+            "en": "Date of the claim, or `null`.",
+            "es": "Fecha del siniestro, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Claim type as reported, or `null`.",
+            "es": "Tipo de siniestro según lo reportado, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.insurer",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Insurer, or `null`.",
+            "es": "Aseguradora, o `null`."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -7964,10 +8486,12 @@
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -9265,12 +9789,12 @@
       },
       "whyAndWhen": {
         "en": [
-          "Fired when a scheduled SmartFleet official-source check could not complete after automated retries.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "SmartFleet raises this alert when a scheduled check could not complete.",
+          "**Not sent to webhooks at this time:** failed checks are shown only inside SmartFleet. The sample below shows the alert's content."
         ],
         "es": [
-          "Se dispara cuando una consulta programada de SmartFleet a la fuente oficial no pudo completarse tras los reintentos.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "SmartFleet genera esta alerta cuando una consulta programada no se pudo completar.",
+          "**Por ahora no se envía a webhooks:** las consultas fallidas se muestran solo dentro de SmartFleet. El ejemplo de abajo muestra el contenido de la alerta."
         ]
       },
       "howDelivered": {
@@ -9310,12 +9834,13 @@
         "object": {
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "check_failed",
-          "severity": "critical",
-          "title": "Scheduled registry check failed for ABC123",
+          "severity": "info",
+          "title": "Monitoring check failed",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "checkType": "vehicle_full",
-            "reason": "official_source_timeout"
+            "checkType": "soat",
+            "featureCode": "colombia_api_vehicle_complete_by_plate",
+            "message": "service_unavailable"
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -9392,6 +9917,33 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.featureCode",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Code of the query that failed.",
+            "es": "Código de la consulta que falló."
+          }
+        },
+        {
+          "path": "object.payload.message",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Reason for the failure.",
+            "es": "Motivo de la falla."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -9412,20 +9964,18 @@
       ],
       "recommendedActions": {
         "en": [
-          "Log the monitoring gap; SmartFleet will retry on the next schedule or allow an on-demand recheck.",
-          "Deduplicate by `X-Verifik-Event-Id` or `object.alertId` and verify `X-Verifik-Signature`."
+          "Review failed checks in SmartFleet; they are tried again on the next schedule, or you can run a check on demand."
         ],
         "es": [
-          "Registra la brecha de monitoreo; SmartFleet reintentará en el siguiente ciclo o mediante consulta bajo demanda.",
-          "Deduplica usando `X-Verifik-Event-Id` u `object.alertId` y verifica `X-Verifik-Signature`."
+          "Revisa las consultas fallidas en SmartFleet; se intentan de nuevo en el siguiente ciclo, o puedes lanzar una consulta bajo demanda."
         ]
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Do not rely on this event to detect monitoring gaps from your backend."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "No dependas de este evento para detectar fallas de monitoreo desde tu backend."
         ]
       },
       "testSampleType": "fleet_alert"
@@ -9459,12 +10009,12 @@
       },
       "whyAndWhen": {
         "en": [
-          "Fired when a custom or unclassified SmartFleet watch rule condition evaluates to true.",
-          "Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook."
+          "Fired when the value watched by a rule with a `watchPath` changes between two checks.",
+          "Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook."
         ],
         "es": [
-          "Se dispara cuando una regla de monitoreo personalizada o sin clasificar de SmartFleet se cumple.",
-          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente."
+          "Se dispara cuando cambia entre dos consultas el valor vigilado por una regla con `watchPath`.",
+          "Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente."
         ]
       },
       "howDelivered": {
@@ -9504,12 +10054,14 @@
         "object": {
           "alertId": "6b21d698eccfdc6b1f54cb88",
           "type": "custom",
-          "severity": "info",
-          "title": "Custom fleet watch rule triggered for ABC123",
+          "severity": "warning",
+          "title": "Monitored value changed",
           "detectedAt": "2026-12-16T18:30:00.000Z",
           "payload": {
-            "ruleName": "high_risk_corridor_audit",
-            "matchedCondition": true
+            "checkType": "comparendos",
+            "watchPath": "totalAmount",
+            "previousValue": 572600,
+            "currentValue": 1191000
           },
           "asset": {
             "id": "6b21d698eccfdc6b1f54cb89",
@@ -9586,6 +10138,42 @@
           }
         },
         {
+          "path": "object.payload.checkType",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Check that raised the alert.",
+            "es": "Consulta que generó la alerta."
+          }
+        },
+        {
+          "path": "object.payload.watchPath",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Path of the watched value, as set on the rule.",
+            "es": "Ruta del valor vigilado, según la regla."
+          }
+        },
+        {
+          "path": "object.payload.previousValue",
+          "type": "any",
+          "required": true,
+          "description": {
+            "en": "Value seen in the previous check, or `null`.",
+            "es": "Valor visto en la consulta anterior, o `null`."
+          }
+        },
+        {
+          "path": "object.payload.currentValue",
+          "type": "any",
+          "required": true,
+          "description": {
+            "en": "Value seen in this check.",
+            "es": "Valor visto en esta consulta."
+          }
+        },
+        {
           "path": "object.asset.plate",
           "type": "string",
           "required": true,
@@ -9606,20 +10194,22 @@
       ],
       "recommendedActions": {
         "en": [
-          "Inspect `object.payload` and route according to your custom watch rule name.",
+          "Route by `object.payload.checkType` and `object.payload.watchPath`, and compare `previousValue` with `currentValue`.",
           "Deduplicate by `X-Verifik-Event-Id` or `object.alertId` and verify `X-Verifik-Signature`."
         ],
         "es": [
-          "Inspecciona `object.payload` y enruta según el nombre de tu regla personalizada.",
+          "Enruta según `object.payload.checkType` y `object.payload.watchPath`, y compara `previousValue` con `currentValue`.",
           "Deduplica usando `X-Verifik-Event-Id` u `object.alertId` y verifica `X-Verifik-Signature`."
         ]
       },
       "edgeCases": {
         "en": [
-          "Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`)."
+          "Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).",
+          "If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook."
         ],
         "es": [
-          "Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`)."
+          "Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).",
+          "Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook."
         ]
       },
       "testSampleType": "fleet_alert"
