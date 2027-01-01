@@ -6,11 +6,12 @@ Fired when a new vehicle accident or insurance claim record appears for a monito
 ## 발생 원인 및 시점
 
 - Fired when a new vehicle accident or insurance claim record appears for a monitored plate.
-- Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook.
+- Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook.
 
 ### 예외 사례 및 운영 참고사항
 
-- Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook.
 
 ## 전달, 서명 및 재시도 계약
 
@@ -49,13 +50,15 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
   "object": {
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "new_claim",
-    "severity": "critical",
-    "title": "New insurance claim recorded for ABC123",
+    "severity": "info",
+    "title": "New insurance claim detected",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "claimDate": "2026-12-10",
-      "claimType": "collision",
-      "severity": "major"
+      "checkType": "claims",
+      "claimId": "CLAIM-0001",
+      "occurredAt": "2026-12-10T00:00:00.000Z",
+      "type": "Collision",
+      "insurer": "Example Insurer"
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -80,6 +83,11 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | 예 | Human-readable alert headline. |
 | `object.detectedAt` | `string (ISO 8601)` | 예 | Timestamp when SmartFleet detected the condition. |
 | `object.payload` | `object` | 예 | Alert-specific structured attributes. |
+| `object.payload.checkType` | `string` | 예 | Check that raised the alert. |
+| `object.payload.claimId` | `string` | 예 | Claim identifier. |
+| `object.payload.occurredAt` | `string (ISO 8601)` | 예 | Date of the claim, or `null`. |
+| `object.payload.type` | `string` | 예 | Claim type as reported, or `null`. |
+| `object.payload.insurer` | `string` | 예 | Insurer, or `null`. |
 | `object.asset.plate` | `string` | 예 | Monitored vehicle license plate. |
 | `object.asset.country` | `string` | 예 | ISO-2 country code (e.g. `co`). |
 

@@ -1,11 +1,11 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2027-01-01T16:54:31.893Z
+Generated: 2027-01-01T22:16:51.462Z
 
-- **Files scanned:** 922
+- **Files scanned:** 924
 - **Unique endpoint URLs:** 532
 - **Duplicate URL groups (SEO / aliases):** 59
-- **Docs without `### Endpoint` block:** 311
+- **Docs without `### Endpoint` block:** 313
 
 ## Summary by priority (canonical primary path only)
 
@@ -1023,6 +1023,7 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `smart-batch/async-queue.mdx`
 - `smart-batch/smart-batch.md`
 - `smart-enroll-self-hosted/smart-enroll-self-hosted.md`
+- `smart-fleet/smart-fleet.md`
 - `smart-reports/get-branding-entitlement.mdx`
 - `smart-reports/headless-api-guide.mdx`
 - `smart-reports/mcp-and-ai-agents.mdx`
@@ -1067,3 +1068,4 @@ These files have no `### Endpoint` + fenced URL block (guides, intros, duplicate
 - `verifik-llc/verifik-for-enterprises-hub-esp.md`
 - `verify-partners.md`
 - `voting-records/voting-records.mdx`
+- `when-to-use-verifik/when-to-use-verifik.md`

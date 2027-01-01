@@ -47,7 +47,7 @@ Verifik은 제품 영역별로 최적화된 세 가지 웹훅 파이프라인을
 }
 ```
 
-- **`type`** — 전체 이벤트 이름입니다. ProjectFlow 범위 이벤트(SmartEnroll / SmartAccess 로그인)는 `${projectFlow.type}_` 접두사를 가집니다(예: `onboarding_app_registration_completed`, `onboarding_document_liveness_failed`). 제품 단위 이벤트는 고유 제품 접두사를 사용합니다(예: `document_liveness_completed`, `fleet_alert_created`, `smart_batch_batch_completed`).
+- **`type`** — 전체 이벤트 이름입니다. ProjectFlow 범위 이벤트(SmartEnroll / SmartAccess 로그인)는 `${projectFlow.type}_` 접두사를 가집니다(예: `onboarding_app_registration_completed`, `onboarding_document_liveness_failed`). 제품 단위 이벤트는 고유 제품 접두사를 사용합니다(예: `document_liveness_completed`, `fleet_alert_soat_expiring`, `smart_batch_batch_completed`).
 - **`object`** — 주요 엔티티 스냅샷(`appRegistration`, `documentValidation`, `documentLiveness`, `emailValidation`, `phoneValidation`, `biometricValidation`, `fleetAlert`, `batch` 등)입니다. 민감한 OTP 코드는 전송 전 제거됩니다.
 
 전체 카탈로그는 [지원되는 이벤트](/verifik-ko/resources/supported-events)를 참고하세요.

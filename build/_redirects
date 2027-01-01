@@ -131,3 +131,17 @@
 /verifik-pt/vehicle-validation/peru/vehicle-information/ /verifik-pt/vehicle-validation/peru/peruvian-vehicle/ 301
 /verifik-zh/vehicle-validation/peru/vehicle-information /verifik-zh/vehicle-validation/peru/peruvian-vehicle/ 301
 /verifik-zh/vehicle-validation/peru/vehicle-information/ /verifik-zh/vehicle-validation/peru/peruvian-vehicle/ 301
+
+# Language home addresses open that language's introduction page
+/verifik-es /verifik-es/intro/ 301
+/verifik-es/ /verifik-es/intro/ 301
+/verifik-fr /verifik-fr/intro/ 301
+/verifik-fr/ /verifik-fr/intro/ 301
+/verifik-pt /verifik-pt/intro/ 301
+/verifik-pt/ /verifik-pt/intro/ 301
+/verifik-ja /verifik-ja/intro/ 301
+/verifik-ja/ /verifik-ja/intro/ 301
+/verifik-ko /verifik-ko/intro/ 301
+/verifik-ko/ /verifik-ko/intro/ 301
+/verifik-zh /verifik-zh/intro/ 301
+/verifik-zh/ /verifik-zh/intro/ 301

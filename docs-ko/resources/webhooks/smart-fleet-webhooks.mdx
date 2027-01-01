@@ -14,9 +14,9 @@ SmartFleet은 다른 Verifik 제품과 동일한 **Webhook** 레지스트리를 
 
 :::info 대상 URL 선택 방식
 
-1. 감시 규칙에 <strong>`webhookUrl`</strong>이 설정된 경우 Verifik은 해당 URL과 일치하는 **활성** 클라이언트 웹훅을 찾습니다(없으면 첫 번째 활성 웹훅으로 폴백).
-2. 설정되지 않은 경우 클라이언트의 첫 번째 활성 웹훅 엔드포인트를 사용합니다.
-3. 사용할 웹훅이 없으면 전달 상태가 `no_webhook_configured` 사유와 함께 <strong>`skipped`</strong>로 기록됩니다.
+1. 감시 규칙에 <strong>`webhookUrl`</strong>이 설정된 경우 해당 URL과 정확히 일치하는 **활성** 클라이언트 웹훅만 사용합니다. 일치하는 웹훅이 없으면 전달 상태가 `webhook_url_not_registered` 사유와 함께 <strong>`failed`</strong>로 기록되며, 알림은 다른 웹훅으로 전송되지 않습니다.
+2. 규칙에 `webhookUrl`이 없으면 클라이언트의 첫 번째 활성 웹훅 엔드포인트를 사용합니다.
+3. 클라이언트에 활성 웹훅이 없으면 전달 상태가 `no_webhook_configured` 사유와 함께 <strong>`skipped`</strong>로 기록됩니다.
 
 대시보드의 **Webhooks**에서 엔드포인트를 등록한 뒤 SmartFleet 감시 규칙에서 webhook 채널을 선택하세요.
 
@@ -43,9 +43,18 @@ fleet_alert_{alertType}
     "alertId": "66f0…",
     "type": "soat_expiring",
     "severity": "warning",
-    "title": "SOAT expires in 12 days",
-    "detectedAt": "2026-08-03T18:00:00.000Z",
-    "payload": {},
+    "title": "SOAT expiring soon",
+    "detectedAt": "2026-12-16T18:30:00.000Z",
+    "payload": {
+      "checkType": "soat",
+      "documentId": "SOAT-0001",
+      "expiresAt": "2026-12-29T00:00:00.000Z",
+      "issuer": "Example Insurer",
+      "status": "VIGENTE",
+      "daysRemaining": 12,
+      "thresholdDays": 30,
+      "statusInvalid": false
+    },
     "asset": {
       "id": "66f1…",
       "plate": "ABC123",

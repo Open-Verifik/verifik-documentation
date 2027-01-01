@@ -11,9 +11,9 @@ SmartFleet delivers alert notifications over the same **Webhook** registry used 
 
 > **INFO: How the target URL is chosen**
 
-1. If the watch rule has a **`webhookUrl`**, Verifik looks up an **active** client Webhook whose URL matches (or falls back to the first active webhook when resolving delivery).
-2. Otherwise the client's first active Webhook endpoint is used.
-3. If no webhook can be resolved, delivery is recorded as **`skipped`** with `no_webhook_configured`.
+1. If the watch rule has a **`webhookUrl`**, only the client's **active** Webhook with exactly that URL is used. If there is none, delivery is recorded as **`failed`** with `webhook_url_not_registered`, and the alert is not sent to any other webhook.
+2. If the rule has no `webhookUrl`, the client's first active Webhook endpoint is used.
+3. If the client has no active webhook, delivery is recorded as **`skipped`** with `no_webhook_configured`.
 
 Register endpoints under **Webhooks** in the dashboard, then select the webhook channel on a SmartFleet watch rule.
 
@@ -53,9 +53,18 @@ Deliveries use the product webhook envelope. The event body includes:
     "alertId": "66f0…",
     "type": "soat_expiring",
     "severity": "warning",
-    "title": "SOAT expires in 12 days",
-    "detectedAt": "2026-08-03T18:00:00.000Z",
-    "payload": {},
+    "title": "SOAT expiring soon",
+    "detectedAt": "2026-12-16T18:30:00.000Z",
+    "payload": {
+      "checkType": "soat",
+      "documentId": "SOAT-0001",
+      "expiresAt": "2026-12-29T00:00:00.000Z",
+      "issuer": "Example Insurer",
+      "status": "VIGENTE",
+      "daysRemaining": 12,
+      "thresholdDays": 30,
+      "statusInvalid": false
+    },
     "asset": {
       "id": "66f1…",
       "plate": "ABC123",

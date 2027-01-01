@@ -56,7 +56,7 @@ Every Core Platform webhook is delivered as an HTTP `POST` with `Content-Type: a
 }
 ```
 
-- **`type`** — Full event name. For ProjectFlow-scoped events (SmartEnroll / SmartAccess login), `type` is prefixed with `${projectFlow.type}_` (e.g., `onboarding_app_registration_completed`, `onboarding_document_liveness_failed`). Product-level events use their product prefix (e.g., `document_liveness_completed`, `fleet_alert_created`, `smart_batch_batch_completed`).
+- **`type`** — Full event name. For ProjectFlow-scoped events (SmartEnroll / SmartAccess login), `type` is prefixed with `${projectFlow.type}_` (e.g., `onboarding_app_registration_completed`, `onboarding_document_liveness_failed`). Product-level events use their product prefix (e.g., `document_liveness_completed`, `fleet_alert_soat_expiring`, `smart_batch_batch_completed`).
 - **`object`** — Primary entity snapshot (`appRegistration`, `documentValidation`, `documentLiveness`, `emailValidation`, `phoneValidation`, `biometricValidation`, `fleetAlert`, `batch`, etc.). Sensitive OTP codes are stripped before dispatch.
 
 See [Supported Events](/resources/supported-events) for the complete catalog.

@@ -26,12 +26,12 @@ Fired when a scheduled SmartFleet official-source check could not complete after
 
 ## Pourquoi et quand il se déclenche
 
-- Fired when a scheduled SmartFleet official-source check could not complete after automated retries.
-- Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook.
+- SmartFleet raises this alert when a scheduled check could not complete.
+- Not sent to webhooks at this time: failed checks are shown only inside SmartFleet. The sample below shows the alert's content.
 
 ### Cas limites et notes opérationnelles
 
-- Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- Do not rely on this event to detect monitoring gaps from your backend.
 
 ## Contrat de livraison, signature et tentatives
 
@@ -70,12 +70,13 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
   "object": {
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "check_failed",
-    "severity": "critical",
-    "title": "Scheduled registry check failed for ABC123",
+    "severity": "info",
+    "title": "Monitoring check failed",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "checkType": "vehicle_full",
-      "reason": "official_source_timeout"
+      "checkType": "soat",
+      "featureCode": "colombia_api_vehicle_complete_by_plate",
+      "message": "service_unavailable"
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -100,13 +101,15 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | Oui | Human-readable alert headline. |
 | `object.detectedAt` | `string (ISO 8601)` | Oui | Timestamp when SmartFleet detected the condition. |
 | `object.payload` | `object` | Oui | Alert-specific structured attributes. |
+| `object.payload.checkType` | `string` | Oui | Check that raised the alert. |
+| `object.payload.featureCode` | `string` | Oui | Code of the query that failed. |
+| `object.payload.message` | `string` | Oui | Reason for the failure. |
 | `object.asset.plate` | `string` | Oui | Monitored vehicle license plate. |
 | `object.asset.country` | `string` | Oui | ISO-2 country code (e.g. `co`). |
 
 ## Actions backend recommandées
 
-1. Log the monitoring gap; SmartFleet will retry on the next schedule or allow an on-demand recheck.
-2. Deduplicate by `X-Verifik-Event-Id` or `object.alertId` and verify `X-Verifik-Signature`.
+1. Review failed checks in SmartFleet; they are tried again on the next schedule, or you can run a check on demand.
 
 ## Exemples d'implémentation du récepteur
 

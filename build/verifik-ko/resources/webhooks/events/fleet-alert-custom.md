@@ -5,12 +5,13 @@ Fired when a custom or unclassified SmartFleet watch rule condition evaluates to
 
 ## 발생 원인 및 시점
 
-- Fired when a custom or unclassified SmartFleet watch rule condition evaluates to true.
-- Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook.
+- Fired when the value watched by a rule with a `watchPath` changes between two checks.
+- Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook.
 
 ### 예외 사례 및 운영 참고사항
 
-- Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook.
 
 ## 전달, 서명 및 재시도 계약
 
@@ -49,12 +50,14 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
   "object": {
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "custom",
-    "severity": "info",
-    "title": "Custom fleet watch rule triggered for ABC123",
+    "severity": "warning",
+    "title": "Monitored value changed",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "ruleName": "high_risk_corridor_audit",
-      "matchedCondition": true
+      "checkType": "comparendos",
+      "watchPath": "totalAmount",
+      "previousValue": 572600,
+      "currentValue": 1191000
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -79,12 +82,16 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | 예 | Human-readable alert headline. |
 | `object.detectedAt` | `string (ISO 8601)` | 예 | Timestamp when SmartFleet detected the condition. |
 | `object.payload` | `object` | 예 | Alert-specific structured attributes. |
+| `object.payload.checkType` | `string` | 예 | Check that raised the alert. |
+| `object.payload.watchPath` | `string` | 예 | Path of the watched value, as set on the rule. |
+| `object.payload.previousValue` | `any` | 예 | Value seen in the previous check, or `null`. |
+| `object.payload.currentValue` | `any` | 예 | Value seen in this check. |
 | `object.asset.plate` | `string` | 예 | Monitored vehicle license plate. |
 | `object.asset.country` | `string` | 예 | ISO-2 country code (e.g. `co`). |
 
 ## 권장 백엔드 처리 작업
 
-1. Inspect `object.payload` and route according to your custom watch rule name.
+1. Route by `object.payload.checkType` and `object.payload.watchPath`, and compare `previousValue` with `currentValue`.
 2. Deduplicate by `X-Verifik-Event-Id` or `object.alertId` and verify `X-Verifik-Signature`.
 
 ## 수신 핸들러 구현 예제

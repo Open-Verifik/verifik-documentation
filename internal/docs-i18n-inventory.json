@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2027-01-01T16:54:31.891Z",
+  "generatedAt": "2027-01-01T22:16:51.460Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 922,
+  "totalFilesScanned": 924,
   "filesWithEndpoint": 532,
   "uniqueEndpointUrls": 532,
   "duplicateUrlGroups": 59,
-  "noEndpointCount": 311,
+  "noEndpointCount": 313,
   "canonical": [
     {
       "endpointUrl": "api/clients",
@@ -4041,6 +4041,7 @@
     "smart-batch/async-queue.mdx",
     "smart-batch/smart-batch.md",
     "smart-enroll-self-hosted/smart-enroll-self-hosted.md",
+    "smart-fleet/smart-fleet.md",
     "smart-reports/get-branding-entitlement.mdx",
     "smart-reports/headless-api-guide.mdx",
     "smart-reports/mcp-and-ai-agents.mdx",
@@ -4084,7 +4085,8 @@
     "verifik-llc/verifik-for-enterprises-hub-eng.md",
     "verifik-llc/verifik-for-enterprises-hub-esp.md",
     "verify-partners.md",
-    "voting-records/voting-records.mdx"
+    "voting-records/voting-records.mdx",
+    "when-to-use-verifik/when-to-use-verifik.md"
   ],
   "byFolder": {
     "api/accounts": [

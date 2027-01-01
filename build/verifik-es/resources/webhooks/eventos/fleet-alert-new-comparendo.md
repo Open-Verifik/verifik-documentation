@@ -5,12 +5,13 @@ Se dispara cuando se detecta una nueva multa o comparendo de tránsito para una 
 
 ## Por qué y cuándo se dispara
 
-- Se dispara cuando se detecta una nueva multa o comparendo de tránsito para una placa o conductor monitoreado.
-- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente.
+- Se dispara cuando aparece un comparendo nuevo para un vehículo monitoreado. Los encontrados en la primera consulta no lo disparan. Las multas de conductores usan `fleet_alert_new_driver_fine`.
+- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente.
 
 ### Casos borde y notas operativas
 
-- Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook.
 
 ## Contrato de entrega, firma y reintentos
 
@@ -50,12 +51,15 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "new_comparendo",
     "severity": "warning",
-    "title": "New traffic ticket detected for ABC123",
+    "title": "New traffic ticket detected",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "ticketNumber": "11001000000038491022",
-      "amountCop": 572600,
-      "infractionCode": "C29"
+      "checkType": "comparendos",
+      "comparendoId": "FINE-0001",
+      "occurredAt": "2026-12-10T00:00:00.000Z",
+      "status": "Pendiente",
+      "amount": 572600,
+      "agency": "Transit Office"
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -80,6 +84,12 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | Sí | Título legible de la alerta. |
 | `object.detectedAt` | `string (ISO 8601)` | Sí | Marca de tiempo de detección. |
 | `object.payload` | `object` | Sí | Atributos estructurados específicos de la alerta. |
+| `object.payload.checkType` | `string` | Sí | Consulta que generó la alerta. |
+| `object.payload.comparendoId` | `string` | Sí | Número de la multa. |
+| `object.payload.occurredAt` | `string (ISO 8601)` | Sí | Fecha de la multa, o `null`. |
+| `object.payload.status` | `string` | Sí | Estado de la multa según lo reportado, o `null`. |
+| `object.payload.amount` | `number` | Sí | Valor a pagar, en moneda local. |
+| `object.payload.agency` | `string` | Sí | Organismo de tránsito que impuso la multa, o `null`. |
 | `object.asset.plate` | `string` | Sí | Placa del vehículo monitoreado. |
 | `object.asset.country` | `string` | Sí | Código de país ISO-2 (p. ej. `co`). |
 

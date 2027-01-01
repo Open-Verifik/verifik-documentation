@@ -5,12 +5,13 @@ Se dispara cuando una regla de monitoreo personalizada o sin clasificar de Smart
 
 ## Por qué y cuándo se dispara
 
-- Se dispara cuando una regla de monitoreo personalizada o sin clasificar de SmartFleet se cumple.
-- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente.
+- Se dispara cuando cambia entre dos consultas el valor vigilado por una regla con `watchPath`.
+- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente.
 
 ### Casos borde y notas operativas
 
-- Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook.
 
 ## Contrato de entrega, firma y reintentos
 
@@ -49,12 +50,14 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
   "object": {
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "custom",
-    "severity": "info",
-    "title": "Custom fleet watch rule triggered for ABC123",
+    "severity": "warning",
+    "title": "Monitored value changed",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "ruleName": "high_risk_corridor_audit",
-      "matchedCondition": true
+      "checkType": "comparendos",
+      "watchPath": "totalAmount",
+      "previousValue": 572600,
+      "currentValue": 1191000
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -79,12 +82,16 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | Sí | Título legible de la alerta. |
 | `object.detectedAt` | `string (ISO 8601)` | Sí | Marca de tiempo de detección. |
 | `object.payload` | `object` | Sí | Atributos estructurados específicos de la alerta. |
+| `object.payload.checkType` | `string` | Sí | Consulta que generó la alerta. |
+| `object.payload.watchPath` | `string` | Sí | Ruta del valor vigilado, según la regla. |
+| `object.payload.previousValue` | `any` | Sí | Valor visto en la consulta anterior, o `null`. |
+| `object.payload.currentValue` | `any` | Sí | Valor visto en esta consulta. |
 | `object.asset.plate` | `string` | Sí | Placa del vehículo monitoreado. |
 | `object.asset.country` | `string` | Sí | Código de país ISO-2 (p. ej. `co`). |
 
 ## Acciones recomendadas en tu backend
 
-1. Inspecciona `object.payload` y enruta según el nombre de tu regla personalizada.
+1. Enruta según `object.payload.checkType` y `object.payload.watchPath`, y compara `previousValue` con `currentValue`.
 2. Deduplica usando `X-Verifik-Event-Id` u `object.alertId` y verifica `X-Verifik-Signature`.
 
 ## Ejemplos de receptor

@@ -6,11 +6,12 @@ Fired when a vehicle's technical-mechanical inspection (RTM) enters the configur
 ## Por que e quando dispara
 
 - Fired when a vehicle's technical-mechanical inspection (RTM) enters the configured warning window.
-- Sent when the SmartFleet watch rule enables the `webhook` channel; resolves either the rule's `webhookUrl` or the client's first active Webhook.
+- Sent when the SmartFleet watch rule enables the `webhook` channel. A rule with a `webhookUrl` uses only the active Webhook with exactly that URL; a rule without one uses the client's first active Webhook.
 
 ### Casos de borda e notas operacionais
 
-- Product-level event (no `onboarding_` prefix). If no active webhook exists for the client, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- Product-level event (no `onboarding_` prefix). If the client has no active webhook, channel delivery is logged as `skipped` (`no_webhook_configured`).
+- If the rule's `webhookUrl` does not match an active webhook, delivery is logged as `failed` (`webhook_url_not_registered`) and the alert is not sent to any other webhook.
 
 ## Contrato de entrega, assinatura e tentativas
 
@@ -50,12 +51,17 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "rtm_expiring",
     "severity": "warning",
-    "title": "RTM expires in 15 days",
+    "title": "Technical inspection expiring soon",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "expiryDate": "2026-12-31",
+      "checkType": "rtm",
+      "documentId": "RTM-0001",
+      "expiresAt": "2027-01-01T00:00:00.000Z",
+      "issuer": "Example Inspection Center",
+      "status": "VIGENTE",
       "daysRemaining": 15,
-      "certificateNumber": "RTM-441092"
+      "thresholdDays": 30,
+      "statusInvalid": false
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -80,6 +86,14 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | Sim | Human-readable alert headline. |
 | `object.detectedAt` | `string (ISO 8601)` | Sim | Timestamp when SmartFleet detected the condition. |
 | `object.payload` | `object` | Sim | Alert-specific structured attributes. |
+| `object.payload.checkType` | `string` | Sim | Check that raised the alert. |
+| `object.payload.documentId` | `string` | Sim | Certificate number, or `null`. |
+| `object.payload.expiresAt` | `string (ISO 8601)` | Sim | Expiry date. |
+| `object.payload.issuer` | `string` | Sim | Company that issued the certificate, or `null`. |
+| `object.payload.status` | `string` | Sim | Status as reported, or `null`. |
+| `object.payload.daysRemaining` | `number` | Sim | Whole days until expiry; negative once it has passed. |
+| `object.payload.thresholdDays` | `number` | Sim | Days of notice set on the watch rule. |
+| `object.payload.statusInvalid` | `boolean` | Sim | `true` when the reported status is not valid, even if the date has not passed. |
 | `object.asset.plate` | `string` | Sim | Monitored vehicle license plate. |
 | `object.asset.country` | `string` | Sim | ISO-2 country code (e.g. `co`). |
 

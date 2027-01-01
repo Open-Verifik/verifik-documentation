@@ -6,11 +6,12 @@ Se dispara cuando aparece un nuevo registro de siniestro o reclamación de segur
 ## Por qué y cuándo se dispara
 
 - Se dispara cuando aparece un nuevo registro de siniestro o reclamación de seguro para una placa monitoreada.
-- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`; resuelve el `webhookUrl` de la regla o el primer Webhook activo del cliente.
+- Se envía cuando la regla de SmartFleet tiene habilitado el canal `webhook`. Una regla con `webhookUrl` usa solo el Webhook activo con exactamente esa URL; una regla sin `webhookUrl` usa el primer Webhook activo del cliente.
 
 ### Casos borde y notas operativas
 
-- Evento a nivel de producto (sin prefijo `onboarding_`). Si no existe un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- Evento a nivel de producto (sin prefijo `onboarding_`). Si el cliente no tiene un webhook activo, la entrega se registra como `skipped` (`no_webhook_configured`).
+- Si el `webhookUrl` de la regla no coincide con un webhook activo, la entrega se registra como `failed` (`webhook_url_not_registered`) y la alerta no se envía a ningún otro webhook.
 
 ## Contrato de entrega, firma y reintentos
 
@@ -49,13 +50,15 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
   "object": {
     "alertId": "6b21d698eccfdc6b1f54cb88",
     "type": "new_claim",
-    "severity": "critical",
-    "title": "New insurance claim recorded for ABC123",
+    "severity": "info",
+    "title": "New insurance claim detected",
     "detectedAt": "2026-12-16T18:30:00.000Z",
     "payload": {
-      "claimDate": "2026-12-10",
-      "claimType": "collision",
-      "severity": "major"
+      "checkType": "claims",
+      "claimId": "CLAIM-0001",
+      "occurredAt": "2026-12-10T00:00:00.000Z",
+      "type": "Collision",
+      "insurer": "Example Insurer"
     },
     "asset": {
       "id": "6b21d698eccfdc6b1f54cb89",
@@ -80,6 +83,11 @@ X-Verifik-Signature: t=1797445800,v1=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0
 | `object.title` | `string` | Sí | Título legible de la alerta. |
 | `object.detectedAt` | `string (ISO 8601)` | Sí | Marca de tiempo de detección. |
 | `object.payload` | `object` | Sí | Atributos estructurados específicos de la alerta. |
+| `object.payload.checkType` | `string` | Sí | Consulta que generó la alerta. |
+| `object.payload.claimId` | `string` | Sí | Identificador del siniestro. |
+| `object.payload.occurredAt` | `string (ISO 8601)` | Sí | Fecha del siniestro, o `null`. |
+| `object.payload.type` | `string` | Sí | Tipo de siniestro según lo reportado, o `null`. |
+| `object.payload.insurer` | `string` | Sí | Aseguradora, o `null`. |
 | `object.asset.plate` | `string` | Sí | Placa del vehículo monitoreado. |
 | `object.asset.country` | `string` | Sí | Código de país ISO-2 (p. ej. `co`). |
 

@@ -9,9 +9,9 @@ O SmartFleet entrega notificações de alerta pelo mesmo registro **Webhook** us
 
 > **INFO: Como a URL de destino é escolhida**
 
-1. Se a regra de monitoramento definir uma **`webhookUrl`**, a Verifik busca um Webhook **ativo** do cliente com essa URL (ou recorre ao primeiro webhook ativo ao resolver a entrega).
-2. Caso contrário, usa-se o primeiro endpoint Webhook ativo do cliente.
-3. Se nenhum webhook puder ser resolvido, a entrega é registrada como **`skipped`** com `no_webhook_configured`.
+1. Se a regra de monitoramento definir uma **`webhookUrl`**, só é usado o Webhook **ativo** do cliente com exatamente essa URL. Se ele não existir, a entrega é registrada como **`failed`** com `webhook_url_not_registered` e o alerta não é enviado a nenhum outro webhook.
+2. Se a regra não tiver `webhookUrl`, usa-se o primeiro endpoint Webhook ativo do cliente.
+3. Se o cliente não tiver nenhum webhook ativo, a entrega é registrada como **`skipped`** com `no_webhook_configured`.
 
 Cadastre endpoints em **Webhooks** no painel e selecione o canal webhook na regra de monitoramento do SmartFleet.
 
@@ -51,9 +51,18 @@ As entregas usam o envelope de webhook de produto. O corpo do evento inclui:
     "alertId": "66f0…",
     "type": "soat_expiring",
     "severity": "warning",
-    "title": "SOAT expires in 12 days",
-    "detectedAt": "2026-08-03T18:00:00.000Z",
-    "payload": {},
+    "title": "SOAT expiring soon",
+    "detectedAt": "2026-12-16T18:30:00.000Z",
+    "payload": {
+      "checkType": "soat",
+      "documentId": "SOAT-0001",
+      "expiresAt": "2026-12-29T00:00:00.000Z",
+      "issuer": "Example Insurer",
+      "status": "VIGENTE",
+      "daysRemaining": 12,
+      "thresholdDays": 30,
+      "statusInvalid": false
+    },
     "asset": {
       "id": "66f1…",
       "plate": "ABC123",

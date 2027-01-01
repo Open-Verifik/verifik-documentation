@@ -56,7 +56,7 @@ Cada webhook da Plataforma Core é entregue via HTTP `POST` com `Content-Type: a
 }
 ```
 
-- **`type`** — Nome completo do evento. Para eventos ligados a um ProjectFlow (SmartEnroll / login SmartAccess), `type` recebe o prefixo `${projectFlow.type}_` (ex.: `onboarding_app_registration_completed`, `onboarding_document_liveness_failed`). Eventos de produto usam o prefixo do próprio produto (ex.: `document_liveness_completed`, `fleet_alert_created`, `smart_batch_batch_completed`).
+- **`type`** — Nome completo do evento. Para eventos ligados a um ProjectFlow (SmartEnroll / login SmartAccess), `type` recebe o prefixo `${projectFlow.type}_` (ex.: `onboarding_app_registration_completed`, `onboarding_document_liveness_failed`). Eventos de produto usam o prefixo do próprio produto (ex.: `document_liveness_completed`, `fleet_alert_soat_expiring`, `smart_batch_batch_completed`).
 - **`object`** — Snapshot da entidade principal (`appRegistration`, `documentValidation`, `documentLiveness`, `emailValidation`, `phoneValidation`, `biometricValidation`, `fleetAlert`, `batch` etc.). Códigos OTP sensíveis são removidos antes do envio.
 
 Consulte [Eventos suportados](/verifik-pt/resources/supported-events) para o catálogo completo.

@@ -9,9 +9,9 @@ SmartFleet 通过与其他 Verifik 产品共用的 **Webhook** 注册表发送�
 
 > **INFO: 目标 URL 选择规则**
 
-1. 若监控规则配置了 **`webhookUrl`**，Verifik 会匹配对应的**启用状态**客户 Webhook（解析不到时回退至首个启用的 Webhook）。
-2. 否则默认使用客户首个启用的 Webhook 端点。
-3. 若无法解析到可用 Webhook，投递记录状态为 **`skipped`**，原因为 `no_webhook_configured`。
+1. 若监控规则配置了 **`webhookUrl`**，则仅使用 URL 与其完全一致的**启用状态**客户 Webhook。若不存在，投递记录状态为 **`failed`**，原因为 `webhook_url_not_registered`，且告警不会发送至任何其他 Webhook。
+2. 若规则未配置 `webhookUrl`，则使用客户首个启用的 Webhook 端点。
+3. 若客户没有启用的 Webhook，投递记录状态为 **`skipped`**，原因为 `no_webhook_configured`。
 
 请先在控制台 **Webhooks** 中注册端点，再在 SmartFleet 监控规则中勾选 webhook 通道。
 
@@ -51,9 +51,18 @@ fleet_alert_{alertType}
     "alertId": "66f0…",
     "type": "soat_expiring",
     "severity": "warning",
-    "title": "SOAT expires in 12 days",
-    "detectedAt": "2026-08-03T18:00:00.000Z",
-    "payload": {},
+    "title": "SOAT expiring soon",
+    "detectedAt": "2026-12-16T18:30:00.000Z",
+    "payload": {
+      "checkType": "soat",
+      "documentId": "SOAT-0001",
+      "expiresAt": "2026-12-29T00:00:00.000Z",
+      "issuer": "Example Insurer",
+      "status": "VIGENTE",
+      "daysRemaining": 12,
+      "thresholdDays": 30,
+      "statusInvalid": false
+    },
     "asset": {
       "id": "66f1…",
       "plate": "ABC123",
