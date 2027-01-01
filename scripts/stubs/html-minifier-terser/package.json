@@ -1,0 +1,8 @@
+{
+	"name": "html-minifier-terser",
+	"version": "9.0.0-verifik-stub",
+	"description": "Stand-in for html-minifier-terser, which this site never runs. See index.js.",
+	"private": true,
+	"license": "MIT",
+	"main": "index.js"
+}
