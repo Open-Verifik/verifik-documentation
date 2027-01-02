@@ -1,0 +1,329 @@
+---
+id: colombia-judicial-audiencias
+title: "Colombia — Audiencias judiciales por radicado"
+description: "Liste las audiencias de la Rama Judicial para un radicado de 23 dígitos."
+sidebar_label: "🇨🇴 Colombia — Audiencias por radicado"
+slug: /legal/colombia-judicial-audiencias
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colombia — Audiencias judiciales por radicado
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/audiencias"}
+	title={"Colombia — Audiencias judiciales por radicado"}
+	summary={"Envíe un radicado de 23 dígitos. page es opcional."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Formato de la respuesta."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "JWT del cliente."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 encontrado",
+		"description": "Audiencias encontradas.",
+		"body": {
+			"data": {
+				"found": true,
+				"radicado": "11001999900120260012300",
+				"hearings": [
+					{
+						"id": "2026-100001",
+						"radicado": "11001999900120260012300",
+						"hearingType": "Libre",
+						"status": "Programada",
+						"scheduledAt": "2026-11-26T11:30:00",
+						"startTime": "11:30",
+						"courtCode": "110019999001",
+						"court": "Juzgado demo",
+						"city": "BOGOTÁ",
+						"department": "BOGOTÁ",
+						"room": "Sala 1",
+						"platform": "Videoconferencia",
+						"joinUrl": "https://example.com/hearings/demo",
+						"recordingUrl": null,
+						"notes": null
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"total": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 vacío",
+		"description": "No hubo audiencias.",
+		"body": {
+			"data": {
+				"found": false,
+				"radicado": "11001999900120260012300",
+				"hearings": [],
+				"pagination": {
+					"page": 1,
+					"total": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 parámetros",
+		"description": "Parámetros faltantes o inválidos.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"radicado\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 fuente",
+		"description": "Fuente no disponible.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 créditos",
+		"description": "Créditos insuficientes.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": true,
+		"example": "11001999900120260012300",
+		"description": "Radicado de 23 dígitos."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "Página de resultados. El tamaño de página es 20."
+	}
+]}
+	sampleQuery={{
+	"radicado": "11001999900120260012300"
+}}
+/>
+
+Este endpoint lista las audiencias de un radicado, con estado, horario, despacho, sala y enlaces públicos de ingreso o grabación cuando existen. Se omiten los datos de contacto del solicitante. Para el calendario de un despacho, use la [agenda de audiencias](/verifik-es/legal/colombia-judicial-audiencias-agenda).
+
+Las consultas en vivo cuestan **$0.10** cuando la búsqueda tiene éxito. Las consultas fallidas o sin resultado no se cobran.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/rama/audiencias
+```
+
+Si no hay audiencias, la respuesta es HTTP 200 con `found: false`.
+
+### Encabezados
+
+| Nombre | Valor | Descripción |
+| --- | --- | --- |
+| Accept | `application/json` | Formato de la respuesta. |
+| Authorization | `Bearer <token>` | JWT del cliente. |
+
+### Parámetros
+
+| Nombre | Tipo | Requerido | Descripción | Ejemplo |
+| --- | --- | --- | --- | --- |
+| `radicado` | string | Sí | Radicado de 23 dígitos. | `11001999900120260012300` |
+| `page` | string | No | Número de página. | `1` |
+
+### Solicitud
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/audiencias", {
+	params: {"radicado":"11001999900120260012300"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/audiencias"
+params = {"radicado":"11001999900120260012300"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/audiencias?radicado=11001999900120260012300" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Respuesta
+
+<Tabs>
+  <TabItem value="200-found" label="200 encontrado" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "radicado": "11001999900120260012300",
+    "hearings": [
+      {
+        "id": "2026-100001",
+        "radicado": "11001999900120260012300",
+        "hearingType": "Libre",
+        "status": "Programada",
+        "scheduledAt": "2026-11-26T11:30:00",
+        "startTime": "11:30",
+        "courtCode": "110019999001",
+        "court": "Juzgado demo",
+        "city": "BOGOTÁ",
+        "department": "BOGOTÁ",
+        "room": "Sala 1",
+        "platform": "Videoconferencia",
+        "joinUrl": "https://example.com/hearings/demo",
+        "recordingUrl": null,
+        "notes": null
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "total": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 vacío">
+
+```json
+{
+  "data": {
+    "found": false,
+    "radicado": "11001999900120260012300",
+    "hearings": [],
+    "pagination": {
+      "page": 1,
+      "total": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 parámetros">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"radicado\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 fuente">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 créditos">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+Un token de sandbox devuelve el ejemplo siguiente y no descuenta créditos. La validación de la solicitud sí se aplica.
+
+Sandbox devuelve una audiencia de ejemplo para un radicado válido de 23 dígitos.
+
+### Notas
+
+- `radicado` debe tener exactamente 23 dígitos.
+- Precio: $0.10 por consulta en vivo exitosa.
+- Calendario del despacho: [agenda de audiencias](/verifik-es/legal/colombia-judicial-audiencias-agenda).

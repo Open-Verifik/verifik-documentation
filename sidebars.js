@@ -2482,6 +2482,51 @@ const sidebars = {
 				},
 				{
 					type: "doc",
+					id: "legal/colombia-judicial-radicado",
+					label: "🇨🇴 Colombia — Process by radicado",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-samai-corporaciones",
+					label: "🇨🇴 Colombia — SAMAI corporations",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-samai-procesos",
+					label: "🇨🇴 Colombia — SAMAI processes",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-publicaciones",
+					label: "🇨🇴 Colombia — Judicial publications",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-audiencias",
+					label: "🇨🇴 Colombia — Hearings by radicado",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-audiencias-agenda",
+					label: "🇨🇴 Colombia — Hearings agenda",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-fiscalia-caso",
+					label: "🇨🇴 Colombia — Fiscalía case",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-tyba-procesos",
+					label: "🇨🇴 Colombia — TYBA processes",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-court-case-monitoring",
+					label: "🇨🇴 Colombia — Court-case monitoring",
+				},
+				{
+					type: "doc",
 					id: "legal/certificate-of-validity-for-legal-professionals",
 					label: "🇨🇴 Colombian Legal Professional Validity",
 				},

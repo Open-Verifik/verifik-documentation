@@ -1,98 +1,550 @@
 ---
 id: retrieve-details-of-a-legal-process-by-number
-title: 🇨🇴 コロンビア — 司法手続きの詳細
-description: 手続き番号でコロンビアの特定事件の詳細（当事者・行為）を取得します（Rama Judicial）。
+title: "🇨🇴 コロンビア — 訴訟手続きの詳細"
+description: "idProceso または radicado で Rama Judicial の事件詳細、当事者、すべての actuaciones を取得します。"
 sidebar_label: "🇨🇴 コロンビアの訴訟手続きの詳細"
 slug: /legal/retrieve-details-of-a-legal-process-by-number
 hide_table_of_contents: true
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-# 🇨🇴 コロンビア — 司法手続きの詳細
+# 🇨🇴 コロンビア — 訴訟手続きの詳細
 
 <ApiEndpointWorkbench
-	method="GET"
-	baseUrl="https://api.verifik.co"
-	path="/v2/co/rama/proceso"
-	title="🇨🇴 コロンビア — 司法手続きの詳細"
-	summary="processNumber を パスの最後のセグメントとして付けます。通常は 司法手続き 一覧の llaveProceso です。"
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/proceso/{processNumber}"}
+	title={"🇨🇴 コロンビア — 訴訟手続きの詳細"}
+	summary={"パスの末尾に 7〜10 桁の idProceso、または 20〜25 桁の radicado を付けます。"}
 	headers={[
-		{
-			"name": "Accept",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
-	]}
-	queryParams={[
-		{
-			"name": "processNumber",
-			"type": "string",
-			"required": true,
-			"description": "パスパラメータ。7 文字以上。"
-		}
-	]}
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "応答形式です。"
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "クライアント JWT です。"
+	}
+]}
 	responses={[
-		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"data": {
-					"processNumber": "18738473",
-					"details": {},
-					"subjects": [],
-					"actions": []
+	{
+		"status": 200,
+		"id": "200-id",
+		"label": "200 idProceso",
+		"description": "7〜10 桁の idProceso の詳細。",
+		"body": {
+			"data": {
+				"processNumber": "90010001",
+				"idProceso": "90010001",
+				"details": {
+					"claseProceso": "Ejecutivo",
+					"contenidoRadicacion": "DEMANDA",
+					"despacho": "JUZGADO 001 CIVIL DEL CIRCUITO DE BOGOTÁ",
+					"esPrivado": false,
+					"fechaConsulta": "2027-01-02T08:00:00.00",
+					"fechaProceso": "2026-01-15T00:00:00",
+					"idConexion": "180",
+					"idRegProceso": "123456",
+					"llaveProceso": "11001999900120260012300",
+					"ponente": "JUZGADO CIVIL DEL CIRCUITO",
+					"recurso": "Sin Tipo de Recurso",
+					"subclaseProceso": "Sin Subclase de Proceso",
+					"tipoProceso": "Declarativo",
+					"ubicacion": "Despacho",
+					"ultimaActualizacion": "2026-11-20T18:27:25.95"
 				},
-				"signature": {
-					"message": "Certified by Verifik.co",
-					"dateTime": "August 30, 2022 1:26 PM"
-				},
-				"id": "ABC12"
-			}
-		},
-		{
-			"status": 404,
-			"id": "404-1",
-			"label": "404",
-			"body": {
-				"code": "NotFound",
-				"message": "Record not found."
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-2",
-			"label": "409",
-			"body": {
-				"code": "MissingParameter",
-				"message": "\"processNumber\" length must be at least 7 characters long"
-			}
+				"subjects": [
+					{
+						"cant": "1",
+						"esEmplazado": false,
+						"idRegSujeto": "70010001",
+						"identificacion": "11001999900120260012300",
+						"nombreRazonSocial": "MATEO VERIFIK",
+						"tipoSujeto": "Demandante"
+					}
+				],
+				"actions": [
+					{
+						"actuacion": "AUTO ADMITE DEMANDA",
+						"anotacion": "DEMO ACTUACION 1",
+						"cant": "1",
+						"codRegla": "00",
+						"consActuacion": "1",
+						"conDocumentos": false,
+						"fechaActuacion": "2026-02-10T00:00:00",
+						"fechaFinal": "",
+						"fechaInicial": "",
+						"fechaRegistro": "2026-02-10T00:00:00",
+						"idRegActuacion": "80010001",
+						"llaveProceso": "11001999900120260012300"
+					}
+				],
+				"totalActions": 1,
+				"lastActionDate": "2026-02-10T00:00:00",
+				"lastActionId": "80010001"
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
 		}
-	]}
+	},
+	{
+		"status": 200,
+		"id": "200-radicado",
+		"label": "200 radicado",
+		"description": "radicado は複数の裁判所に一致することがあります。残りは otherInstances に入ります。",
+		"body": {
+			"data": {
+				"processNumber": "11001999900120260012300",
+				"idProceso": "90010001",
+				"details": {
+					"claseProceso": "Ejecutivo",
+					"contenidoRadicacion": "DEMANDA",
+					"despacho": "JUZGADO 001 CIVIL DEL CIRCUITO DE BOGOTÁ",
+					"esPrivado": false,
+					"fechaConsulta": "2027-01-02T08:00:00.00",
+					"fechaProceso": "2026-01-15T00:00:00",
+					"idConexion": "180",
+					"idRegProceso": "123456",
+					"llaveProceso": "11001999900120260012300",
+					"ponente": "JUZGADO CIVIL DEL CIRCUITO",
+					"recurso": "Sin Tipo de Recurso",
+					"subclaseProceso": "Sin Subclase de Proceso",
+					"tipoProceso": "Declarativo",
+					"ubicacion": "Despacho",
+					"ultimaActualizacion": "2026-11-20T18:27:25.95"
+				},
+				"subjects": [
+					{
+						"cant": "1",
+						"esEmplazado": false,
+						"idRegSujeto": "70010001",
+						"identificacion": "11001999900120260012300",
+						"nombreRazonSocial": "MATEO VERIFIK",
+						"tipoSujeto": "Demandante"
+					}
+				],
+				"actions": [
+					{
+						"actuacion": "AUTO ADMITE DEMANDA",
+						"anotacion": "DEMO ACTUACION 1",
+						"cant": "1",
+						"codRegla": "00",
+						"consActuacion": "1",
+						"conDocumentos": false,
+						"fechaActuacion": "2026-02-10T00:00:00",
+						"fechaFinal": "",
+						"fechaInicial": "",
+						"fechaRegistro": "2026-02-10T00:00:00",
+						"idRegActuacion": "80010001",
+						"llaveProceso": "11001999900120260012300"
+					}
+				],
+				"totalActions": 1,
+				"lastActionDate": "2026-02-10T00:00:00",
+				"lastActionId": "80010001",
+				"otherInstances": [
+					{
+						"processNumber": "90010002",
+						"idProceso": "90010002",
+						"details": {
+							"claseProceso": "Ejecutivo",
+							"contenidoRadicacion": "DEMANDA",
+							"despacho": "TRIBUNAL SUPERIOR DEMO",
+							"esPrivado": true,
+							"fechaConsulta": "2027-01-02T08:00:00.00",
+							"fechaProceso": "2026-01-15T00:00:00",
+							"idConexion": "180",
+							"idRegProceso": "123456",
+							"llaveProceso": "11001999900120260012300",
+							"ponente": "JUZGADO CIVIL DEL CIRCUITO",
+							"recurso": "Sin Tipo de Recurso",
+							"subclaseProceso": "Sin Subclase de Proceso",
+							"tipoProceso": "Declarativo",
+							"ubicacion": "Despacho",
+							"ultimaActualizacion": "2026-11-20T18:27:25.95"
+						},
+						"subjects": [],
+						"actions": [],
+						"totalActions": 0,
+						"lastActionDate": null,
+						"lastActionId": null
+					}
+				]
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 404,
+		"id": "404",
+		"label": "404",
+		"description": "記録が見つかりません。",
+		"body": {
+			"code": "NotFound",
+			"message": "No registra información en Procesos Judiciales."
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 パラメータ",
+		"description": "パラメータの欠落または不正。",
+		"body": {
+			"code": "MissingParameter",
+			"message": "processNumber must be a 7-10 digit idProceso or a 20-25 digit radicado"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 ソース",
+		"description": "ソースを利用できません。",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-timeout",
+		"label": "409 タイムアウト",
+		"description": "照会がタイムアウトしました。",
+		"body": {
+			"code": "Conflict",
+			"message": "timeout_data_source"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 クレジット",
+		"description": "クレジット不足。",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	pathParams={[
+	{
+		"name": "processNumber",
+		"type": "string",
+		"required": true,
+		"example": "90010001",
+		"description": "7〜10 桁の idProceso、または 20〜25 桁の radicado。数字のみ。"
+	}
+]}
+	sampleParams={{
+	"processNumber": "90010001"
+}}
 />
 
-### 備考(Notes)
+このエンドポイントは 1 件の裁判手続きについて、裁判所情報、当事者、actuaciones の全一覧を返します。`processNumber` は[司法手続き](/verifik-ja/legal/colombian-legal-processes)または[radicado 照会](/verifik-ja/legal/colombia-judicial-radicado)の `idProceso`、あるいは radicado 自体です。radicado が複数の裁判所に一致する場合、主たる事件は `details`、`subjects`、`actions` に残り、他の裁判所は `otherInstances` に入ります。非公開事件は `esPrivado: true` で返されます。
 
-- **`processNumber`** は **パス**に付けます（Explorer ではフィールド名のみの場合があります）。
-- **409** は未指定・短すぎる番号などで返りやすいです。
+本番照会が成功すると **$0.30** が課金されます。失敗または該当なしの照会は課金されません。
 
-<details>
-<summary>プレーンテキスト Markdown リファレンス</summary>
 
-### Endpoint
 
-```
-GET https://api.verifik.co/v2/co/rama/proceso
+### エンドポイント
+
+```http
+GET https://api.verifik.co/v2/co/rama/proceso/{processNumber}
 ```
 
-- クエリパラメータ: `processNumber`
+応答には収集したすべての actuaciones ページと、`totalActions`、`lastActionDate`、`lastActionId` が含まれます。以降の呼び出しでは `idProceso` を優先してください。
 
-</details>
+### ヘッダー
+
+| パラメータ | 値 | 説明 |
+| --- | --- | --- |
+| Accept | `application/json` | 応答形式です。 |
+| Authorization | `Bearer <token>` | クライアント JWT です。 |
+
+### パラメータ
+
+| パラメータ | 型 | 必須 | 説明 | 例 |
+| --- | --- | --- | --- | --- |
+| `processNumber` | string | はい | パス値: 7〜10 桁の idProceso または 20〜25 桁の radicado。 | `90010001` |
+
+### リクエスト
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/proceso/90010001", {
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/proceso/90010001"
+params = None
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/proceso/90010001" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### レスポンス
+
+<Tabs>
+  <TabItem value="200-id" label="200 idProceso" default>
+
+```json
+{
+  "data": {
+    "processNumber": "90010001",
+    "idProceso": "90010001",
+    "details": {
+      "claseProceso": "Ejecutivo",
+      "contenidoRadicacion": "DEMANDA",
+      "despacho": "JUZGADO 001 CIVIL DEL CIRCUITO DE BOGOTÁ",
+      "esPrivado": false,
+      "fechaConsulta": "2027-01-02T08:00:00.00",
+      "fechaProceso": "2026-01-15T00:00:00",
+      "idConexion": "180",
+      "idRegProceso": "123456",
+      "llaveProceso": "11001999900120260012300",
+      "ponente": "JUZGADO CIVIL DEL CIRCUITO",
+      "recurso": "Sin Tipo de Recurso",
+      "subclaseProceso": "Sin Subclase de Proceso",
+      "tipoProceso": "Declarativo",
+      "ubicacion": "Despacho",
+      "ultimaActualizacion": "2026-11-20T18:27:25.95"
+    },
+    "subjects": [
+      {
+        "cant": "1",
+        "esEmplazado": false,
+        "idRegSujeto": "70010001",
+        "identificacion": "11001999900120260012300",
+        "nombreRazonSocial": "MATEO VERIFIK",
+        "tipoSujeto": "Demandante"
+      }
+    ],
+    "actions": [
+      {
+        "actuacion": "AUTO ADMITE DEMANDA",
+        "anotacion": "DEMO ACTUACION 1",
+        "cant": "1",
+        "codRegla": "00",
+        "consActuacion": "1",
+        "conDocumentos": false,
+        "fechaActuacion": "2026-02-10T00:00:00",
+        "fechaFinal": "",
+        "fechaInicial": "",
+        "fechaRegistro": "2026-02-10T00:00:00",
+        "idRegActuacion": "80010001",
+        "llaveProceso": "11001999900120260012300"
+      }
+    ],
+    "totalActions": 1,
+    "lastActionDate": "2026-02-10T00:00:00",
+    "lastActionId": "80010001"
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-radicado" label="200 radicado">
+
+```json
+{
+  "data": {
+    "processNumber": "11001999900120260012300",
+    "idProceso": "90010001",
+    "details": {
+      "claseProceso": "Ejecutivo",
+      "contenidoRadicacion": "DEMANDA",
+      "despacho": "JUZGADO 001 CIVIL DEL CIRCUITO DE BOGOTÁ",
+      "esPrivado": false,
+      "fechaConsulta": "2027-01-02T08:00:00.00",
+      "fechaProceso": "2026-01-15T00:00:00",
+      "idConexion": "180",
+      "idRegProceso": "123456",
+      "llaveProceso": "11001999900120260012300",
+      "ponente": "JUZGADO CIVIL DEL CIRCUITO",
+      "recurso": "Sin Tipo de Recurso",
+      "subclaseProceso": "Sin Subclase de Proceso",
+      "tipoProceso": "Declarativo",
+      "ubicacion": "Despacho",
+      "ultimaActualizacion": "2026-11-20T18:27:25.95"
+    },
+    "subjects": [
+      {
+        "cant": "1",
+        "esEmplazado": false,
+        "idRegSujeto": "70010001",
+        "identificacion": "11001999900120260012300",
+        "nombreRazonSocial": "MATEO VERIFIK",
+        "tipoSujeto": "Demandante"
+      }
+    ],
+    "actions": [
+      {
+        "actuacion": "AUTO ADMITE DEMANDA",
+        "anotacion": "DEMO ACTUACION 1",
+        "cant": "1",
+        "codRegla": "00",
+        "consActuacion": "1",
+        "conDocumentos": false,
+        "fechaActuacion": "2026-02-10T00:00:00",
+        "fechaFinal": "",
+        "fechaInicial": "",
+        "fechaRegistro": "2026-02-10T00:00:00",
+        "idRegActuacion": "80010001",
+        "llaveProceso": "11001999900120260012300"
+      }
+    ],
+    "totalActions": 1,
+    "lastActionDate": "2026-02-10T00:00:00",
+    "lastActionId": "80010001",
+    "otherInstances": [
+      {
+        "processNumber": "90010002",
+        "idProceso": "90010002",
+        "details": {
+          "claseProceso": "Ejecutivo",
+          "contenidoRadicacion": "DEMANDA",
+          "despacho": "TRIBUNAL SUPERIOR DEMO",
+          "esPrivado": true,
+          "fechaConsulta": "2027-01-02T08:00:00.00",
+          "fechaProceso": "2026-01-15T00:00:00",
+          "idConexion": "180",
+          "idRegProceso": "123456",
+          "llaveProceso": "11001999900120260012300",
+          "ponente": "JUZGADO CIVIL DEL CIRCUITO",
+          "recurso": "Sin Tipo de Recurso",
+          "subclaseProceso": "Sin Subclase de Proceso",
+          "tipoProceso": "Declarativo",
+          "ubicacion": "Despacho",
+          "ultimaActualizacion": "2026-11-20T18:27:25.95"
+        },
+        "subjects": [],
+        "actions": [],
+        "totalActions": 0,
+        "lastActionDate": null,
+        "lastActionId": null
+      }
+    ]
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="404" label="404">
+
+```json
+{
+  "code": "NotFound",
+  "message": "No registra información en Procesos Judiciales."
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 パラメータ">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "processNumber must be a 7-10 digit idProceso or a 20-25 digit radicado"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 ソース">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-timeout" label="409 タイムアウト">
+
+```json
+{
+  "code": "Conflict",
+  "message": "timeout_data_source"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 クレジット">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## サンドボックス
+
+サンドボックストークンは以下の固定応答を返し、クレジットを差し引きません。リクエスト検証は行われます。
+
+| シナリオ | パス値 | 結果 |
+| --- | --- | --- |
+| idProceso の例 | `90010001` | 詳細、当事者、actuaciones 付き 200 |
+| radicado の例 | `11001999900120260012300` | 200。一部の例は otherInstances を含む |
+| 不正な識別子 | `12ab` | 409 `MissingParameter` |
+
+### メモ
+
+- `processNumber` はクエリではなくパスの値です。
+- 受け付ける長さは 7〜10 桁、または 20〜25 桁です。
+- 不明な識別子は 404 です。
+- 価格: 成功した本番照会ごとに $0.30。
+- `idProceso` は[司法手続き](/verifik-ja/legal/colombian-legal-processes)または[radicado 照会](/verifik-ja/legal/colombia-judicial-radicado)で取得します。

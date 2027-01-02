@@ -1,0 +1,466 @@
+---
+id: colombia-tyba-procesos
+title: "コロンビア — TYBA 事件検索"
+description: "文書の種類と番号で TYBA の裁判事件を検索し、任意でページ詳細を取得します。"
+sidebar_label: "🇨🇴 コロンビア — TYBA 事件"
+slug: /legal/colombia-tyba-procesos
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# コロンビア — TYBA 事件検索
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/tyba/procesos"}
+	title={"🇨🇴 コロンビア — TYBA 事件検索"}
+	summary={"documentType と documentNumber を送ります。任意: page, includeDetail, radicado。"}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "応答形式です。"
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "クライアント JWT です。"
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 あり",
+		"description": "事件が見つかりました。",
+		"body": {
+			"data": {
+				"found": true,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [
+					{
+						"radicado": "05001999900020060014800",
+						"caseClass": "Conflicto de Competencia",
+						"department": "ANTIOQUIA",
+						"city": "MEDELLIN",
+						"court": "TRIBUNAL DEMO",
+						"private": false
+					}
+				],
+				"detail": null,
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-detail",
+		"label": "200 詳細",
+		"description": "includeDetail が当事者と手続を返しました。",
+		"body": {
+			"data": {
+				"found": true,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [
+					{
+						"radicado": "05001999900020060014800",
+						"caseClass": "Conflicto de Competencia",
+						"department": "ANTIOQUIA",
+						"city": "MEDELLIN",
+						"court": "TRIBUNAL DEMO",
+						"private": false
+					}
+				],
+				"detail": {
+					"radicado": "05001999900020060014800",
+					"caseType": "Ordinario",
+					"caseClass": "Conflicto de Competencia",
+					"department": "ANTIOQUIA",
+					"city": "MEDELLIN",
+					"court": "TRIBUNAL DEMO",
+					"subjects": [
+						{
+							"role": "Demandante",
+							"summoned": "No",
+							"documentType": "CC",
+							"documentNumber": "10000001",
+							"name": "MATEO VERIFIK",
+							"registeredAt": "2026-01-15"
+						}
+					],
+					"actions": [
+						{
+							"cycle": "1",
+							"actionType": "AUTO",
+							"actionDate": "2026-02-01",
+							"registeredAt": "2026-02-02"
+						}
+					]
+				},
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 なし",
+		"description": "このページに事件はありません。",
+		"body": {
+			"data": {
+				"found": false,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [],
+				"detail": null,
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 パラメータ",
+		"description": "パラメータの欠落または不正。",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"documentNumber\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 ソース",
+		"description": "ソースを利用できません。",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 クレジット",
+		"description": "クレジット不足。",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "documentType",
+		"type": "string",
+		"required": true,
+		"example": "CC",
+		"description": "CC、NIT、CE、TI、PA、RC、PEP、PPT のいずれか。"
+	},
+	{
+		"name": "documentNumber",
+		"type": "string",
+		"required": true,
+		"example": "10000001",
+		"description": "文書番号。最大 15 文字。"
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "結果ページ。1 ページ最大 100 行。"
+	},
+	{
+		"name": "includeDetail",
+		"type": "string",
+		"required": false,
+		"example": "true",
+		"description": "true または false。true のときは当事者と手続のため radicado も送ります。"
+	},
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": false,
+		"example": "05001999900020060014800",
+		"description": "要求したページに載っている 23 桁の radicado。"
+	}
+]}
+	sampleQuery={{
+	"documentType": "CC",
+	"documentNumber": "10000001"
+}}
+/>
+
+このエンドポイントは 1 つの文書について TYBA 事件の 1 ページを返します。非公開行は `private: true` で含まれ、詳細は開けません。`includeDetail=true` かつ `radicado` がそのページの公開行である場合、当事者と手続も返します。その radicado がない、または非公開なら `detail` は null です。
+
+本番照会が成功すると **$0.15** が課金されます。失敗または該当なしの照会は課金されません。
+
+
+
+### エンドポイント
+
+```http
+GET https://api.verifik.co/v2/co/rama/tyba/procesos
+```
+
+行がないページは HTTP 200 で `found: false` です。件数が多い場合は複数ページになるため、1 回に 1 ページだけ要求してください。
+
+### ヘッダー
+
+| パラメータ | 値 | 説明 |
+| --- | --- | --- |
+| Accept | `application/json` | 応答形式です。 |
+| Authorization | `Bearer <token>` | クライアント JWT です。 |
+
+### パラメータ
+
+| パラメータ | 型 | 必須 | 説明 | 例 |
+| --- | --- | --- | --- | --- |
+| `documentType` | string | はい | CC、NIT、CE、TI、PA、RC、PEP、PPT。 | `CC` |
+| `documentNumber` | string | はい | 最大 15 文字。 | `10000001` |
+| `page` | string | いいえ | ページ番号。 | `1` |
+| `includeDetail` | string | いいえ | true または false。 | `true` |
+| `radicado` | string | 条件付き | includeDetail が true のとき必要です。 | `05001999900020060014800` |
+
+### リクエスト
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/tyba/procesos", {
+	params: {"documentType":"CC","documentNumber":"10000001"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/tyba/procesos"
+params = {"documentType":"CC","documentNumber":"10000001"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/tyba/procesos?documentType=CC&documentNumber=10000001" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### レスポンス
+
+<Tabs>
+  <TabItem value="200-found" label="200 あり" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [
+      {
+        "radicado": "05001999900020060014800",
+        "caseClass": "Conflicto de Competencia",
+        "department": "ANTIOQUIA",
+        "city": "MEDELLIN",
+        "court": "TRIBUNAL DEMO",
+        "private": false
+      }
+    ],
+    "detail": null,
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-detail" label="200 詳細">
+
+```json
+{
+  "data": {
+    "found": true,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [
+      {
+        "radicado": "05001999900020060014800",
+        "caseClass": "Conflicto de Competencia",
+        "department": "ANTIOQUIA",
+        "city": "MEDELLIN",
+        "court": "TRIBUNAL DEMO",
+        "private": false
+      }
+    ],
+    "detail": {
+      "radicado": "05001999900020060014800",
+      "caseType": "Ordinario",
+      "caseClass": "Conflicto de Competencia",
+      "department": "ANTIOQUIA",
+      "city": "MEDELLIN",
+      "court": "TRIBUNAL DEMO",
+      "subjects": [
+        {
+          "role": "Demandante",
+          "summoned": "No",
+          "documentType": "CC",
+          "documentNumber": "10000001",
+          "name": "MATEO VERIFIK",
+          "registeredAt": "2026-01-15"
+        }
+      ],
+      "actions": [
+        {
+          "cycle": "1",
+          "actionType": "AUTO",
+          "actionDate": "2026-02-01",
+          "registeredAt": "2026-02-02"
+        }
+      ]
+    },
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 なし">
+
+```json
+{
+  "data": {
+    "found": false,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [],
+    "detail": null,
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 パラメータ">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"documentNumber\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 ソース">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 クレジット">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## サンドボックス
+
+サンドボックストークンは以下の固定応答を返し、クレジットを差し引きません。リクエスト検証は行われます。
+
+サンドボックスは公開のサンプル事件を 1 件返し、`includeDetail=true` でも `detail` は null です。
+
+### メモ
+
+- `documentType` は CC、NIT、CE、TI、PA、RC、PEP、PPT のいずれかです。
+- `documentNumber` は最大 15 文字です。
+- 価格: 成功した本番照会ごとに $0.15。

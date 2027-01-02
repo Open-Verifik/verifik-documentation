@@ -1,0 +1,315 @@
+---
+id: colombia-judicial-radicado
+title: "Colombie — Procédure par radicado"
+description: "Listez chaque procédure Rama Judicial enregistrée sous un radicado de 20-25 chiffres."
+sidebar_label: "🇨🇴 Colombie — Procédure par radicado"
+slug: /legal/colombia-judicial-radicado
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colombie — Procédure par radicado
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/radicado"}
+	title={"🇨🇴 Colombie — Procédure par radicado"}
+	summary={"Envoyez un radicado de 20-25 chiffres. Filtres facultatifs : onlyActive et page."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Format de la réponse."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "JWT du client."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "Procédures enregistrées sous le radicado.",
+		"body": {
+			"data": {
+				"found": true,
+				"pagination": {
+					"page": "1",
+					"pages": "1",
+					"records": "1",
+					"recordsPerPage": "20"
+				},
+				"processes": [
+					{
+						"departamento": "BOGOTÁ",
+						"despacho": "JUZGADO 001 CIVIL MUNICIPAL DE BOGOTÁ",
+						"esPrivado": false,
+						"fechaProceso": "2026-01-15T00:00:00",
+						"fechaUltimaActuacion": "2026-11-20T00:00:00",
+						"idConexion": "180",
+						"idProceso": "90010001",
+						"llaveProceso": "11001999900120260012300",
+						"sujetosProcesales": {
+							"demandante": "MATEO VERIFIK",
+							"demandado": "PARTE DEMANDADA DEMO"
+						}
+					}
+				],
+				"radicado": "11001999900120260012300"
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 404,
+		"id": "404",
+		"label": "404",
+		"description": "Aucun enregistrement trouvé.",
+		"body": {
+			"code": "NotFound",
+			"message": "No registra información en Procesos Judiciales."
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 paramètres",
+		"description": "Paramètres manquants ou invalides.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"radicado\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 source",
+		"description": "Source indisponible.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 crédits",
+		"description": "Crédits insuffisants.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": true,
+		"example": "11001999900120260012300",
+		"description": "Radicado de 20-25 chiffres. Chiffres uniquement."
+	},
+	{
+		"name": "onlyActive",
+		"type": "string",
+		"required": false,
+		"example": "true",
+		"description": "true ou false. Si true, uniquement les procédures actives."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "Page de résultats."
+	}
+]}
+	sampleQuery={{
+	"radicado": "11001999900120260012300"
+}}
+/>
+
+Cet endpoint renvoie chaque procédure enregistrée sous un radicado, y compris `idProceso` et `esPrivado`. Utilisez `idProceso` dans le [détail de procédure](/verifik-fr/legal/retrieve-details-of-a-legal-process-by-number).
+
+Un appel réel coûte **$0.10** lorsque la recherche aboutit. Les échecs et les résultats introuvables ne sont pas facturés.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/rama/radicado
+```
+
+Une correspondance renvoie `found: true`, la liste des procédures et la pagination. Un radicado sans procédure renvoie 404.
+
+### En-têtes
+
+| Paramètre | Valeur | Description |
+| --- | --- | --- |
+| Accept | `application/json` | Format de la réponse. |
+| Authorization | `Bearer <token>` | JWT du client. |
+
+### Paramètres
+
+| Paramètre | Type | Requis | Description | Exemple |
+| --- | --- | --- | --- | --- |
+| `radicado` | string | Oui | Radicado de 20-25 chiffres. | `11001999900120260012300` |
+| `onlyActive` | string | Non | true ou false. | `true` |
+| `page` | string | Non | Numéro de page. | `1` |
+
+### Requête
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/radicado", {
+	params: {"radicado":"11001999900120260012300"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/radicado"
+params = {"radicado":"11001999900120260012300"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/radicado?radicado=11001999900120260012300" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Réponse
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "pagination": {
+      "page": "1",
+      "pages": "1",
+      "records": "1",
+      "recordsPerPage": "20"
+    },
+    "processes": [
+      {
+        "departamento": "BOGOTÁ",
+        "despacho": "JUZGADO 001 CIVIL MUNICIPAL DE BOGOTÁ",
+        "esPrivado": false,
+        "fechaProceso": "2026-01-15T00:00:00",
+        "fechaUltimaActuacion": "2026-11-20T00:00:00",
+        "idConexion": "180",
+        "idProceso": "90010001",
+        "llaveProceso": "11001999900120260012300",
+        "sujetosProcesales": {
+          "demandante": "MATEO VERIFIK",
+          "demandado": "PARTE DEMANDADA DEMO"
+        }
+      }
+    ],
+    "radicado": "11001999900120260012300"
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="404" label="404">
+
+```json
+{
+  "code": "NotFound",
+  "message": "No registra información en Procesos Judiciales."
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 paramètres">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"radicado\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 source">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 crédits">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+Un jeton sandbox renvoie l’exemple ci-dessous et ne déduit pas de crédits. La validation de la requête s’applique toujours.
+
+| Scénario | Paramètres | Résultat |
+| --- | --- | --- |
+| Exemple | `radicado=11001999900120260012300` | 200 avec une procédure d’exemple |
+| Radicado invalide | `radicado=123` | 409 `MissingParameter` |
+
+### Remarques
+
+- `radicado` doit contenir 20-25 chiffres.
+- Les dossiers privés sont inclus avec `esPrivado: true`.
+- Prix : $0.10 par recherche réelle réussie.
+- Ouvrez le dossier avec le [détail de procédure](/verifik-fr/legal/retrieve-details-of-a-legal-process-by-number).

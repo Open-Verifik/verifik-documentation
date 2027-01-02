@@ -1,0 +1,406 @@
+---
+id: colombia-judicial-publicaciones
+title: "Colombie — Publications judiciaires"
+description: "Listez les publications procédurales de la Rama Judicial par période, juridiction, lieu, catégorie ou radicado."
+sidebar_label: "🇨🇴 Colombie — Publications judiciaires"
+slug: /legal/colombia-judicial-publicaciones
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colombie — Publications judiciaires
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/publicaciones"}
+	title={"🇨🇴 Colombie — Publications judiciaires"}
+	summary={"fromDate et toDate sont obligatoires. Filtres facultatifs : courtCode, department, city, category, radicado, page."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Format de la réponse."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "JWT du client."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 trouvé",
+		"description": "Publications trouvées.",
+		"body": {
+			"data": {
+				"found": true,
+				"publications": [
+					{
+						"id": "289365682",
+						"title": "Notificacion por Estado No.172",
+						"category": "Notificaciones por Estados",
+						"department": "NARIÑO",
+						"city": "PASTO",
+						"court": "520013110004 - JUZGADO DEMO",
+						"courtCode": "520013110004",
+						"publicationDate": "2026-12-05",
+						"detailUrl": "https://example.com/publicaciones/289365682",
+						"documents": [
+							"https://example.com/documents/demo.pdf"
+						],
+						"processRefs": [
+							"2026-00373"
+						],
+						"radicados": [
+							"52001311000420260037300"
+						]
+					}
+				],
+				"pagination": {
+					"from": 1,
+					"to": 1,
+					"total": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 vide",
+		"description": "Aucune publication.",
+		"body": {
+			"data": {
+				"found": false,
+				"publications": [],
+				"pagination": {
+					"from": 0,
+					"to": 0,
+					"total": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 paramètres",
+		"description": "Paramètres manquants ou invalides.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"fromDate\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-category",
+		"label": "409 catégorie",
+		"description": "Catégorie inconnue.",
+		"body": {
+			"code": "Conflict",
+			"message": "unknown_category"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 source",
+		"description": "Source indisponible.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 crédits",
+		"description": "Crédits insuffisants.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "fromDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-12-01",
+		"description": "Date de début, YYYY-MM-DD."
+	},
+	{
+		"name": "toDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-12-05",
+		"description": "Date de fin, YYYY-MM-DD."
+	},
+	{
+		"name": "courtCode",
+		"type": "string",
+		"required": false,
+		"example": "520013110004",
+		"description": "Code de juridiction de 12 chiffres, facultatif."
+	},
+	{
+		"name": "department",
+		"type": "string",
+		"required": false,
+		"example": "NARIÑO",
+		"description": "Filtre facultatif de département."
+	},
+	{
+		"name": "city",
+		"type": "string",
+		"required": false,
+		"example": "PASTO",
+		"description": "Filtre facultatif de ville."
+	},
+	{
+		"name": "category",
+		"type": "string",
+		"required": false,
+		"example": "Edictos",
+		"description": "Nom de catégorie ou identifiant numérique, facultatif."
+	},
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": false,
+		"example": "11001999900120260012300",
+		"description": "Radicado de 23 chiffres, facultatif. Restreint la juridiction et conserve les publications correspondantes."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "Page de résultats."
+	}
+]}
+	sampleQuery={{
+	"fromDate": "2026-12-01",
+	"toDate": "2026-12-05",
+	"courtCode": "520013110004"
+}}
+/>
+
+Cet endpoint liste les publications procédurales. Chaque ligne peut inclure un identifiant stable, la catégorie, la juridiction, la date, les liens de documents et les références de procédure lues dans le PDF joint. Le détail et le PDF sont renseignés pour les 10 premières publications de la page.
+
+Un appel réel coûte **$0.10** lorsque la recherche aboutit. Les échecs et les résultats introuvables ne sont pas facturés.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/rama/publicaciones
+```
+
+Aucune publication donne HTTP 200 avec `found: false`. Une catégorie inconnue renvoie 409 `unknown_category`.
+
+### En-têtes
+
+| Paramètre | Valeur | Description |
+| --- | --- | --- |
+| Accept | `application/json` | Format de la réponse. |
+| Authorization | `Bearer <token>` | JWT du client. |
+
+### Paramètres
+
+| Paramètre | Type | Requis | Description | Exemple |
+| --- | --- | --- | --- | --- |
+| `fromDate` | string | Oui | YYYY-MM-DD. | `2026-12-01` |
+| `toDate` | string | Oui | YYYY-MM-DD. | `2026-12-05` |
+| `courtCode` | string | Non | Code de juridiction de 12 chiffres. | `520013110004` |
+| `department` | string | Non | Nom du département. | `NARIÑO` |
+| `city` | string | Non | Nom de la ville. | `PASTO` |
+| `category` | string | Non | Nom ou identifiant de catégorie. | `Edictos` |
+| `radicado` | string | Non | Radicado de 23 chiffres. | `11001999900120260012300` |
+| `page` | string | Non | Numéro de page. | `1` |
+
+### Requête
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/publicaciones", {
+	params: {"fromDate":"2026-12-01","toDate":"2026-12-05","courtCode":"520013110004"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/publicaciones"
+params = {"fromDate":"2026-12-01","toDate":"2026-12-05","courtCode":"520013110004"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/publicaciones?fromDate=2026-12-01&toDate=2026-12-05&courtCode=520013110004" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Réponse
+
+<Tabs>
+  <TabItem value="200-found" label="200 trouvé" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "publications": [
+      {
+        "id": "289365682",
+        "title": "Notificacion por Estado No.172",
+        "category": "Notificaciones por Estados",
+        "department": "NARIÑO",
+        "city": "PASTO",
+        "court": "520013110004 - JUZGADO DEMO",
+        "courtCode": "520013110004",
+        "publicationDate": "2026-12-05",
+        "detailUrl": "https://example.com/publicaciones/289365682",
+        "documents": [
+          "https://example.com/documents/demo.pdf"
+        ],
+        "processRefs": [
+          "2026-00373"
+        ],
+        "radicados": [
+          "52001311000420260037300"
+        ]
+      }
+    ],
+    "pagination": {
+      "from": 1,
+      "to": 1,
+      "total": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 vide">
+
+```json
+{
+  "data": {
+    "found": false,
+    "publications": [],
+    "pagination": {
+      "from": 0,
+      "to": 0,
+      "total": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 paramètres">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"fromDate\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-category" label="409 catégorie">
+
+```json
+{
+  "code": "Conflict",
+  "message": "unknown_category"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 source">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 crédits">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+Un jeton sandbox renvoie l’exemple ci-dessous et ne déduit pas de crédits. La validation de la requête s’applique toujours.
+
+Le sandbox renvoie une publication d’exemple sans appeler la source. `fromDate` et `toDate` restent obligatoires.
+
+### Remarques
+
+- Les dates doivent être au format YYYY-MM-DD.
+- Les catégories connues incluent Edictos, Notificaciones por Estados, Sentencias et Traslados especiales y ordinarios.
+- Un radicado de 23 chiffres peut être envoyé sans courtCode ; les 12 premiers chiffres servent de juridiction.
+- Prix : $0.10 par recherche réelle réussie.

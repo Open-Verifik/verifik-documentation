@@ -1,0 +1,356 @@
+---
+id: colombia-judicial-audiencias-agenda
+title: "콜롬비아 — 재판 기일 일정"
+description: "날짜 범위로 Rama Judicial 법원 기일 일정을 조회합니다."
+sidebar_label: "🇨🇴 콜롬비아 — 기일 일정"
+slug: /legal/colombia-judicial-audiencias-agenda
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# 콜롬비아 — 재판 기일 일정
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/audiencias/agenda"}
+	title={"🇨🇴 콜롬비아 — 재판 기일 일정"}
+	summary={"fromDate, toDate, 12자리 courtCode를 보내세요."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "응답 형식입니다."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "클라이언트 JWT입니다."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 있음",
+		"description": "기일을 찾았습니다.",
+		"body": {
+			"data": {
+				"found": true,
+				"courtCode": "110019999001",
+				"fromDate": "2026-11-01",
+				"toDate": "2026-11-30",
+				"hearings": [
+					{
+						"id": "2026-100001",
+						"radicado": "11001999900120260012300",
+						"hearingType": "Libre",
+						"status": "Programada",
+						"scheduledAt": "2026-11-26T11:30:00",
+						"startTime": "11:30",
+						"courtCode": "110019999001",
+						"court": "Juzgado demo",
+						"city": "BOGOTÁ",
+						"department": "BOGOTÁ",
+						"room": "Sala 1",
+						"platform": "Videoconferencia",
+						"joinUrl": "https://example.com/hearings/demo",
+						"recordingUrl": null,
+						"notes": null
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"total": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 없음",
+		"description": "일치하는 기일이 없습니다.",
+		"body": {
+			"data": {
+				"found": false,
+				"courtCode": "110019999001",
+				"fromDate": "2026-11-01",
+				"toDate": "2026-11-30",
+				"hearings": [],
+				"pagination": {
+					"page": 1,
+					"total": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 매개변수",
+		"description": "매개변수가 없거나 잘못되었습니다.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"courtCode\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 출처",
+		"description": "출처를 사용할 수 없습니다.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 크레딧",
+		"description": "크레딧이 부족합니다.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "fromDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-11-01",
+		"description": "시작일, YYYY-MM-DD."
+	},
+	{
+		"name": "toDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-11-30",
+		"description": "종료일, YYYY-MM-DD."
+	},
+	{
+		"name": "courtCode",
+		"type": "string",
+		"required": true,
+		"example": "110019999001",
+		"description": "12자리 법원 코드."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "결과 페이지. 페이지 크기는 20입니다."
+	}
+]}
+	sampleQuery={{
+	"fromDate": "2026-11-01",
+	"toDate": "2026-11-30",
+	"courtCode": "110019999001"
+}}
+/>
+
+이 엔드포인트는 한 법원과 날짜 범위의 기일을 조회합니다. 각 기일에는 상태, 일정, 호실, 출처가 제공하는 공개 접속 또는 녹화 링크가 포함될 수 있습니다. 신청인 연락처는 제외됩니다. 한 사건만 보려면 [radicado 기일](/verifik-ko/legal/colombia-judicial-audiencias)을 사용하세요.
+
+실시간 조회가 성공하면 **$0.10**가 청구됩니다. 실패하거나 결과가 없는 조회는 청구되지 않습니다.
+
+
+
+### 엔드포인트
+
+```http
+GET https://api.verifik.co/v2/co/rama/audiencias/agenda
+```
+
+기일이 없으면 HTTP 200과 `found: false`입니다.
+
+### 헤더
+
+| 매개변수 | 값 | 설명 |
+| --- | --- | --- |
+| Accept | `application/json` | 응답 형식입니다. |
+| Authorization | `Bearer <token>` | 클라이언트 JWT입니다. |
+
+### 매개변수
+
+| 매개변수 | 유형 | 필수 | 설명 | 예시 |
+| --- | --- | --- | --- | --- |
+| `fromDate` | string | 예 | YYYY-MM-DD | `2026-11-01` |
+| `toDate` | string | 예 | YYYY-MM-DD | `2026-11-30` |
+| `courtCode` | string | 예 | 12자리 법원 코드. | `110019999001` |
+| `page` | string | 아니요 | 페이지 번호. | `1` |
+
+### 요청
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/audiencias/agenda", {
+	params: {"fromDate":"2026-11-01","toDate":"2026-11-30","courtCode":"110019999001"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/audiencias/agenda"
+params = {"fromDate":"2026-11-01","toDate":"2026-11-30","courtCode":"110019999001"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/audiencias/agenda?fromDate=2026-11-01&toDate=2026-11-30&courtCode=110019999001" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### 응답
+
+<Tabs>
+  <TabItem value="200-found" label="200 있음" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "courtCode": "110019999001",
+    "fromDate": "2026-11-01",
+    "toDate": "2026-11-30",
+    "hearings": [
+      {
+        "id": "2026-100001",
+        "radicado": "11001999900120260012300",
+        "hearingType": "Libre",
+        "status": "Programada",
+        "scheduledAt": "2026-11-26T11:30:00",
+        "startTime": "11:30",
+        "courtCode": "110019999001",
+        "court": "Juzgado demo",
+        "city": "BOGOTÁ",
+        "department": "BOGOTÁ",
+        "room": "Sala 1",
+        "platform": "Videoconferencia",
+        "joinUrl": "https://example.com/hearings/demo",
+        "recordingUrl": null,
+        "notes": null
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "total": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 없음">
+
+```json
+{
+  "data": {
+    "found": false,
+    "courtCode": "110019999001",
+    "fromDate": "2026-11-01",
+    "toDate": "2026-11-30",
+    "hearings": [],
+    "pagination": {
+      "page": 1,
+      "total": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 매개변수">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"courtCode\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 출처">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 크레딧">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## 샌드박스
+
+샌드박스 토큰은 아래 고정 응답을 반환하며 크레딧을 차감하지 않습니다. 요청 검증은 그대로 적용됩니다.
+
+샌드박스는 샘플 기일 1건을 반환합니다. 필수 날짜와 법원 매개변수는 검증됩니다.
+
+### 참고
+
+- `courtCode`는 12자리여야 합니다.
+- 날짜는 YYYY-MM-DD여야 합니다.
+- 가격: 성공한 실시간 조회당 $0.10.
+- 사건별 기일: [radicado 기일](/verifik-ko/legal/colombia-judicial-audiencias).

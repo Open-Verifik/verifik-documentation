@@ -1,180 +1,467 @@
 ---
 id: colombian-legal-processes
-title: Colombia — Judicial processes
-description: List judicial processes linked to a Colombian person or company (CC or NIT) via Rama Judicial.
-sidebar_label: Colombia — Judicial Processes
+title: "Colombia — Judicial processes"
+description: "List Colombian judicial processes by document or by party name, with optional court and activity filters."
+sidebar_label: "🇨🇴 Colombian Legal Processes"
 slug: /legal/colombian-legal-processes
 hide_table_of_contents: true
-keywords:
-  - v2/co/rama/procesos
-  - /v2/co/rama/procesos
-  - v2 co rama procesos
-  - api/co/rama/procesos
-  - /api/co/rama/procesos
-  - api co rama procesos
-  - api.verifik.co/v2/co/rama/procesos
-  - 'https://api.verifik.co/v2/co/rama/procesos'
-  - GET v2/co/rama/procesos
-  - GET /v2/co/rama/procesos
-  - co/rama/procesos
-  - /co/rama/procesos
-  - rama/procesos
-  - /rama/procesos
 ---
 
 import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Colombia — Judicial processes
 
 <ApiEndpointWorkbench
-	method="GET"
-	baseUrl="https://api.verifik.co"
-	path="/v2/co/rama/procesos"
-	title="Colombia — Judicial processes"
-	summary="Send documentType and documentNumber as query parameters."
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/procesos"}
+	title={"Colombia — Judicial processes"}
+	summary={"Search Rama Judicial processes with one of two input groups: documentType + documentNumber, or name + personType."}
 	headers={[
-		{
-			"name": "Accept",
-			"value": "application/json",
-			"required": true,
-			"description": ""
-		},
-		{
-			"name": "Authorization",
-			"value": "Bearer <token>",
-			"required": true,
-			"description": ""
-		}
-	]}
-	queryParams={[
-		{
-			"name": "documentType",
-			"type": "string",
-			"required": true,
-			"description": "CC (citizen) or NIT (company tax ID).",
-			"example": "CC"
-		},
-		{
-			"name": "documentNumber",
-			"type": "string",
-			"required": true,
-			"description": "Document or NIT number to search.",
-			"example": "123456789"
-		}
-	]}
-	sampleQuery={{"documentType":"CC","documentNumber":"123456789"}}
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Response format."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "Client JWT."
+	}
+]}
 	responses={[
-		{
-			"status": 200,
-			"id": "200-0",
-			"label": "200",
-			"body": {
-				"data": {
-					"consultedSubject": "MATEO VERIFIK",
-					"documentNumber": "123456789",
-					"documentType": "CC",
-					"list": [
-						{
-							"idProceso": "123456789",
-							"idConexion": "262",
-							"llaveProceso": "110014003XXXXXXXXX",
-							"fechaProceso": "2007-09-21T00:00:00",
-							"fechaUltimaActuacion": "2010-11-27T00:00:00",
-							"despacho": "JUZGADO XXX CIVIL MUNICIPAL DE BOGOTÁ ",
-							"departamento": "BOGOTÁ",
-							"sujetosProcesales": [
-								"Demandante: XXXXXX  XXXXX XXXX ",
-								"Demandado: XXXX XXXX XXXX XXXX "
-							],
-							"esPrivado": false
-						}
-					],
-					"pagination": {
-						"records": "21",
-						"recordsPerPage": "20",
-						"pages": "2",
-						"page": "1"
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200",
+		"description": "Processes found.",
+		"body": {
+			"data": {
+				"consultedSubject": "MATEO VERIFIK",
+				"documentNumber": "10000001",
+				"documentType": "CC",
+				"list": [
+					{
+						"idProceso": "90010001",
+						"idConexion": "262",
+						"llaveProceso": "11001999900120260012300",
+						"fechaProceso": "2026-01-15T00:00:00",
+						"fechaUltimaActuacion": "2026-11-20T00:00:00",
+						"despacho": "JUZGADO 001 CIVIL MUNICIPAL DE BOGOTÁ",
+						"departamento": "BOGOTÁ",
+						"sujetosProcesales": {
+							"demandante": "MATEO VERIFIK",
+							"demandado": "PARTE DEMANDADA DEMO"
+						},
+						"esPrivado": false
 					}
-				},
-				"signature": {
-					"dateTime": "March 3, 2022 3:55 PM",
-					"message": "Certified by Verifik.co"
-				},
-				"id": "ABC12"
-			}
-		},
-		{
-			"status": 200,
-			"id": "200-1",
-			"label": "200 (empty list)",
-			"body": {
-				"data": {
-					"consultedSubject": "MATEO VERIFIK",
-					"documentNumber": "123456789",
-					"documentType": "CC",
-					"list": [],
-					"pagination": {
-						"records": "0",
-						"recordsPerPage": "20",
-						"pages": "0",
-						"page": "1"
-					}
-				},
-				"signature": {
-					"dateTime": "August 31, 2022 3:31 PM",
-					"message": "Certified by Verifik.co"
-				},
-				"id": "XYZ99"
-			}
-		},
-		{
-			"status": 404,
-			"id": "404-2",
-			"label": "404",
-			"body": {
-				"code": "NotFound",
-				"message": "Record not found."
-			}
-		},
-		{
-			"status": 409,
-			"id": "409-3",
-			"label": "409",
-			"body": {
-				"code": "MissingParameter",
-				"message": "Validation error (e.g. missing query parameter or documentType not CC or NIT)."
-			}
+				],
+				"pagination": {
+					"records": "1",
+					"recordsPerPage": "20",
+					"pages": "1",
+					"page": "1"
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
 		}
-	]}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 empty",
+		"description": "No processes matched. The list is empty.",
+		"body": {
+			"data": {
+				"consultedSubject": "MATEO VERIFIK",
+				"documentNumber": "10000001",
+				"documentType": "CC",
+				"list": [],
+				"pagination": {
+					"records": "0",
+					"recordsPerPage": "20",
+					"pages": "0",
+					"page": "1"
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 params",
+		"description": "Missing, mixed, or invalid parameters.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "missing documentType, documentNumber"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-name",
+		"label": "409 name lookup",
+		"description": "The party name could not be resolved from the document.",
+		"body": {
+			"code": "Conflict",
+			"message": "name_lookup_failed"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-broad",
+		"label": "409 too broad",
+		"description": "The name matches more records than the court search will return.",
+		"body": {
+			"code": "Conflict",
+			"message": "too_much_information_to_process"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 source",
+		"description": "Source unavailable.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-timeout",
+		"label": "409 timeout",
+		"description": "The court search timed out.",
+		"body": {
+			"code": "Conflict",
+			"message": "timeout_data_source"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 credits",
+		"description": "Insufficient credits.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "documentType",
+		"type": "string",
+		"required": "conditional",
+		"example": "CC",
+		"description": "CC or NIT. Required with documentNumber."
+	},
+	{
+		"name": "documentNumber",
+		"type": "string",
+		"required": "conditional",
+		"example": "10000001",
+		"description": "Document or NIT number. Required with documentType."
+	},
+	{
+		"name": "name",
+		"type": "string",
+		"required": "conditional",
+		"example": "Mateo Verifik",
+		"description": "Party name, at least 3 characters. Required with personType. Do not send with the document group."
+	},
+	{
+		"name": "personType",
+		"type": "string",
+		"required": "conditional",
+		"example": "nat",
+		"description": "nat for a natural person, jur for a legal entity. Required with name."
+	},
+	{
+		"name": "courtCode",
+		"type": "string",
+		"required": false,
+		"example": "110019999001",
+		"description": "Optional court code filter."
+	},
+	{
+		"name": "onlyActive",
+		"type": "string",
+		"required": false,
+		"example": "true",
+		"description": "true or false. When true, only active processes."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "Result page. Digits only."
+	},
+	{
+		"name": "activeWithinDays",
+		"type": "string",
+		"required": false,
+		"example": "30",
+		"description": "Keep processes whose last action date is within this many days."
+	}
+]}
+	paramFootnote={"Send either documentType + documentNumber, or name + personType. Optional filters: courtCode, onlyActive, page, activeWithinDays."}
+	sampleQuery={{
+	"documentType": "CC",
+	"documentNumber": "10000001"
+}}
 />
 
-Verifik’s **Judicial processes** endpoint returns a **list of legal processes** from Colombia’s judicial system for a given **CC** (natural person) or **NIT** (company). Typical fields include process dates, last action, court office (**despacho**), department, and **sujetosProcesales**, with **pagination** when there are many matches.
+This endpoint lists judicial processes for a person or company. Use the document group when you have a CC or NIT. Use the name group when you already know the party name. Follow a returned `idProceso` or `llaveProceso` with [process details](/legal/retrieve-details-of-a-legal-process-by-number).
 
-## Features
+Live calls cost **$0.30** when the lookup succeeds. Failed and not-found lookups are not charged.
 
-- **Process list** with court, dates, parties, and privacy flag where returned by the source
-- **Pagination** metadata when the registry returns multiple pages
-- **CC and NIT** supported for natural persons and companies
+## Input options
 
-## Use Cases
+Send only one option group. Do not combine the groups in the same request.
 
-- **Legal research** and litigation background on people or businesses
-- **Due diligence** and compliance in Colombia
+### Option A: document
 
-### Notes
+- `documentType`: `CC` or `NIT`
+- `documentNumber`
 
-- **`documentType`** must be **`CC`** or **`NIT`** (validated by the API).
-- Source lookups use **name-based** judicial queries; occasional **misses or empty lists** are possible even with valid IDs.
+### Option B: name
 
-<details>
-<summary>Plaintext Markdown Reference</summary>
+- `name` (minimum 3 characters)
+- `personType`: `nat` or `jur`
+
+### Optional filters, usable with either option
+
+- `courtCode`, `onlyActive`, `page`, `activeWithinDays`
 
 ### Endpoint
 
-```
+```http
 GET https://api.verifik.co/v2/co/rama/procesos
 ```
 
-- Query params: `documentType`, `documentNumber`
+A successful call returns the consulted subject, the process list, and pagination. An empty list is still HTTP 200. If the document cannot be resolved to a name, the API returns 409 `name_lookup_failed` rather than an empty list.
 
-</details>
+### Headers
+
+| Name | Value | Description |
+| --- | --- | --- |
+| Accept | `application/json` | Response format. |
+| Authorization | `Bearer <token>` | Client JWT. |
+
+### Parameters
+
+| Name | Type | Required | Description | Example |
+| --- | --- | --- | --- | --- |
+| `documentType` | string | Conditional | CC or NIT. Use with documentNumber. | `CC` |
+| `documentNumber` | string | Conditional | Document number for option A. | `10000001` |
+| `name` | string | Conditional | Party name for option B, minimum 3 characters. | `Mateo Verifik` |
+| `personType` | string | Conditional | nat or jur. Required with name. | `nat` |
+| `courtCode` | string | No | Optional court filter. | `110019999001` |
+| `onlyActive` | string | No | true or false. | `true` |
+| `page` | string | No | Page number. | `1` |
+| `activeWithinDays` | string | No | Last-action window in days. | `30` |
+
+### Request
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/procesos", {
+	params: {"documentType":"CC","documentNumber":"10000001"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/procesos"
+params = {"documentType":"CC","documentNumber":"10000001"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/procesos?documentType=CC&documentNumber=10000001" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Response
+
+<Tabs>
+  <TabItem value="200-found" label="200" default>
+
+```json
+{
+  "data": {
+    "consultedSubject": "MATEO VERIFIK",
+    "documentNumber": "10000001",
+    "documentType": "CC",
+    "list": [
+      {
+        "idProceso": "90010001",
+        "idConexion": "262",
+        "llaveProceso": "11001999900120260012300",
+        "fechaProceso": "2026-01-15T00:00:00",
+        "fechaUltimaActuacion": "2026-11-20T00:00:00",
+        "despacho": "JUZGADO 001 CIVIL MUNICIPAL DE BOGOTÁ",
+        "departamento": "BOGOTÁ",
+        "sujetosProcesales": {
+          "demandante": "MATEO VERIFIK",
+          "demandado": "PARTE DEMANDADA DEMO"
+        },
+        "esPrivado": false
+      }
+    ],
+    "pagination": {
+      "records": "1",
+      "recordsPerPage": "20",
+      "pages": "1",
+      "page": "1"
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 empty">
+
+```json
+{
+  "data": {
+    "consultedSubject": "MATEO VERIFIK",
+    "documentNumber": "10000001",
+    "documentType": "CC",
+    "list": [],
+    "pagination": {
+      "records": "0",
+      "recordsPerPage": "20",
+      "pages": "0",
+      "page": "1"
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 params">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "missing documentType, documentNumber"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-name" label="409 name lookup">
+
+```json
+{
+  "code": "Conflict",
+  "message": "name_lookup_failed"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-broad" label="409 too broad">
+
+```json
+{
+  "code": "Conflict",
+  "message": "too_much_information_to_process"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 source">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-timeout" label="409 timeout">
+
+```json
+{
+  "code": "Conflict",
+  "message": "timeout_data_source"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 credits">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+A sandbox token returns the fixture below and does not deduct credits. Request validation still runs.
+
+| Scenario | Parameters | Result |
+| --- | --- | --- |
+| Fixture list | `documentType=CC` and `documentNumber=10000001` | 200 with a sample process list |
+| Name group | `name=Mateo Verifik` and `personType=nat` | 200 fixture; sandbox still builds a list |
+| Missing group | Omit both groups | 409 `MissingParameter` |
+
+### Notes
+
+- Send only one input group. Mixing document fields with name fields returns 409.
+- `documentType` must be `CC` or `NIT`.
+- An empty match is HTTP 200 with `list: []`.
+- Use `idProceso` on [process details](/legal/retrieve-details-of-a-legal-process-by-number).
+- Price: $0.30 per successful live lookup.

@@ -2749,6 +2749,51 @@ const sidebars = {
 				},
 				{
 					type: "doc",
+					id: "legal/colombia-judicial-radicado",
+					label: "🇨🇴 コロンビア — radicado 照会",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-samai-corporaciones",
+					label: "🇨🇴 コロンビア — SAMAI 機関",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-samai-procesos",
+					label: "🇨🇴 コロンビア — SAMAI 事件",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-publicaciones",
+					label: "🇨🇴 コロンビア — 司法公告",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-audiencias",
+					label: "🇨🇴 コロンビア — radicado の期日",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-audiencias-agenda",
+					label: "🇨🇴 コロンビア — 期日予定",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-fiscalia-caso",
+					label: "🇨🇴 コロンビア — Fiscalía 事件",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-tyba-procesos",
+					label: "🇨🇴 コロンビア — TYBA 事件",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-court-case-monitoring",
+					label: "🇨🇴 コロンビア — 司法監視",
+				},
+				{
+					type: "doc",
 					id: "legal/certificate-of-validity-for-legal-professionals",
 					label: "🇨🇴 コロンビア法律専門家の有効性",
 				},

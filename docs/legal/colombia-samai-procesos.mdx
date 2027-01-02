@@ -1,0 +1,338 @@
+---
+id: colombia-samai-procesos
+title: "Colombia — SAMAI process search"
+description: "Search public SAMAI administrative cases by 23-digit radicado and corporation code."
+sidebar_label: "🇨🇴 Colombia — SAMAI processes"
+slug: /legal/colombia-samai-procesos
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colombia — SAMAI process search
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/samai/procesos"}
+	title={"Colombia — SAMAI process search"}
+	summary={"Send radicado and corporacion. Optional page."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Response format."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "Client JWT."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "Administrative cases found.",
+		"body": {
+			"data": {
+				"radicado": "11001999900020260022300",
+				"corporacion": "1100103",
+				"found": true,
+				"processes": [
+					{
+						"radicado": "11001999900020260022300",
+						"corporacion": "1100103",
+						"despacho": "DESPACHO DEMO",
+						"ponente": "PONENTE DEMO",
+						"clase": "ACCIONES DE TUTELA",
+						"asunto": "ASUNTO DEMO",
+						"demandante": "MATEO VERIFIK",
+						"demandado": "ENTIDAD DEMO",
+						"fechaIngreso": "2026-03-01",
+						"vigente": true,
+						"esPrivado": false,
+						"guid": "demo-guid-001"
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"pageSize": 10,
+					"total": 1,
+					"pages": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 404,
+		"id": "404",
+		"label": "404",
+		"description": "No record found.",
+		"body": {
+			"code": "NotFound",
+			"message": "No registra información en SAMAI."
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 params",
+		"description": "Missing or invalid parameters.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"radicado\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-invalid",
+		"label": "409 invalid query",
+		"description": "The source rejected the query.",
+		"body": {
+			"code": "Conflict",
+			"message": "invalid_samai_query"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 source",
+		"description": "Source unavailable.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 credits",
+		"description": "Insufficient credits.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": true,
+		"example": "11001999900020260022300",
+		"description": "23-digit radicado."
+	},
+	{
+		"name": "corporacion",
+		"type": "string",
+		"required": true,
+		"example": "1100103",
+		"description": "Corporation code, 4-12 digits, from the SAMAI catalog."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "Result page. Page size is 10."
+	}
+]}
+	sampleQuery={{
+	"radicado": "11001999900020260022300",
+	"corporacion": "1100103"
+}}
+/>
+
+This endpoint searches public administrative cases. Get `corporacion` from [SAMAI corporations](/legal/colombia-samai-corporaciones). The response includes court, parties, class, subject, filing date, and the private flag. Actuaciones are not returned.
+
+Live calls cost **$0.10** when the lookup succeeds. Failed and not-found lookups are not charged.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/samai/procesos
+```
+
+A match returns `found: true` and up to 10 processes per page. No match returns 404.
+
+### Headers
+
+| Name | Value | Description |
+| --- | --- | --- |
+| Accept | `application/json` | Response format. |
+| Authorization | `Bearer <token>` | Client JWT. |
+
+### Parameters
+
+| Name | Type | Required | Description | Example |
+| --- | --- | --- | --- | --- |
+| `radicado` | string | Yes | 23-digit radicado. | `11001999900020260022300` |
+| `corporacion` | string | Yes | 4-12 digit corporation code. | `1100103` |
+| `page` | string | No | Page number. | `1` |
+
+### Request
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/samai/procesos", {
+	params: {"radicado":"11001999900020260022300","corporacion":"1100103"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/samai/procesos"
+params = {"radicado":"11001999900020260022300","corporacion":"1100103"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/samai/procesos?radicado=11001999900020260022300&corporacion=1100103" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Response
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": {
+    "radicado": "11001999900020260022300",
+    "corporacion": "1100103",
+    "found": true,
+    "processes": [
+      {
+        "radicado": "11001999900020260022300",
+        "corporacion": "1100103",
+        "despacho": "DESPACHO DEMO",
+        "ponente": "PONENTE DEMO",
+        "clase": "ACCIONES DE TUTELA",
+        "asunto": "ASUNTO DEMO",
+        "demandante": "MATEO VERIFIK",
+        "demandado": "ENTIDAD DEMO",
+        "fechaIngreso": "2026-03-01",
+        "vigente": true,
+        "esPrivado": false,
+        "guid": "demo-guid-001"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "pageSize": 10,
+      "total": 1,
+      "pages": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="404" label="404">
+
+```json
+{
+  "code": "NotFound",
+  "message": "No registra información en SAMAI."
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 params">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"radicado\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-invalid" label="409 invalid query">
+
+```json
+{
+  "code": "Conflict",
+  "message": "invalid_samai_query"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 source">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 credits">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+A sandbox token returns the fixture below and does not deduct credits. Request validation still runs.
+
+| Scenario | Parameters | Result |
+| --- | --- | --- |
+| Fixture | `radicado=11001999900020260022300` and `corporacion=1100103` | 200 with one sample case |
+| Invalid radicado | `radicado=123` | 409 `MissingParameter` |
+
+### Notes
+
+- Both `radicado` and `corporacion` are required.
+- Actuaciones are not included.
+- Price: $0.10 per successful live lookup.
+- List corporation codes with [SAMAI corporations](/legal/colombia-samai-corporaciones).

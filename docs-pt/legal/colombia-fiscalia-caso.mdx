@@ -1,0 +1,313 @@
+---
+id: colombia-fiscalia-caso
+title: "Colômbia — Consulta de caso da Fiscalía"
+description: "Consulte um caso público da Fiscalía pelo número da notícia criminal."
+sidebar_label: "🇨🇴 Colômbia — Caso da Fiscalía"
+slug: /legal/colombia-fiscalia-caso
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colômbia — Consulta de caso da Fiscalía
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/fiscalia/caso"}
+	title={"🇨🇴 Colômbia — Consulta de caso da Fiscalía"}
+	summary={"Envie registrationNumber com 21 ou 23 dígitos."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Formato da resposta."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "JWT do cliente."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "Caso público encontrado.",
+		"body": {
+			"data": {
+				"caseId": "1001",
+				"registrationNumber": "11001999900020260012345",
+				"status": "ACTIVO",
+				"stage": "INDAGACIÓN",
+				"law": "Ley 906",
+				"office": "FISCALÍA DEMO",
+				"unit": "UNIDAD DEMO",
+				"section": "DIRECCIÓN SECCIONAL DEMO",
+				"department": "CUNDINAMARCA",
+				"city": "BOGOTÁ",
+				"assignedAt": "2026-01-10",
+				"factsDate": "2026-01-02",
+				"factsDepartment": "CUNDINAMARCA",
+				"factsCity": "BOGOTÁ",
+				"lastAction": "ACTUACIÓN DEMO",
+				"lastActionAt": "2026-06-01",
+				"lastActionRegisteredAt": "2026-06-02",
+				"offences": [
+					{
+						"offence": "DELITO DEMO",
+						"qualifier": "NINGUNO",
+						"status": "ACTIVO",
+						"flag": "SI"
+					}
+				],
+				"actions": [
+					{
+						"date": "01-JAN-26",
+						"name": "ACTUACIÓN DEMO"
+					}
+				]
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 404,
+		"id": "404",
+		"label": "404",
+		"description": "Nenhum registro encontrado.",
+		"body": {
+			"code": "NotFound",
+			"message": "not_found"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 parâmetros",
+		"description": "Parâmetros ausentes ou inválidos.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"registrationNumber\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 fonte",
+		"description": "Fonte indisponível.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 créditos",
+		"description": "Créditos insuficientes.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "registrationNumber",
+		"type": "string",
+		"required": true,
+		"example": "11001999900020260012345",
+		"description": "Número da notícia criminal, 21 ou 23 dígitos."
+	}
+]}
+	sampleQuery={{
+	"registrationNumber": "11001999900020260012345"
+}}
+/>
+
+Este endpoint devolve um caso criminal público: status, etapa, lei, órgão, unidade, local, delitos e atos. Casos que não estão disponíveis ao público devolvem 404 sem campos do caso.
+
+Consultas reais custam **$0.10** quando a busca é bem-sucedida. Falhas e resultados não encontrados não são cobrados.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/fiscalia/caso
+```
+
+Uma correspondência pública devolve o registro do caso. Um caso inexistente ou reservado devolve 404 `not_found`.
+
+### Cabeçalhos
+
+| Parâmetro | Valor | Descrição |
+| --- | --- | --- |
+| Accept | `application/json` | Formato da resposta. |
+| Authorization | `Bearer <token>` | JWT do cliente. |
+
+### Parâmetros
+
+| Parâmetro | Tipo | Obrigatório | Descrição | Exemplo |
+| --- | --- | --- | --- | --- |
+| `registrationNumber` | string | Sim | 21 ou 23 dígitos. | `11001999900020260012345` |
+
+### Requisição
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/fiscalia/caso", {
+	params: {"registrationNumber":"11001999900020260012345"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/fiscalia/caso"
+params = {"registrationNumber":"11001999900020260012345"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/fiscalia/caso?registrationNumber=11001999900020260012345" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Resposta
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": {
+    "caseId": "1001",
+    "registrationNumber": "11001999900020260012345",
+    "status": "ACTIVO",
+    "stage": "INDAGACIÓN",
+    "law": "Ley 906",
+    "office": "FISCALÍA DEMO",
+    "unit": "UNIDAD DEMO",
+    "section": "DIRECCIÓN SECCIONAL DEMO",
+    "department": "CUNDINAMARCA",
+    "city": "BOGOTÁ",
+    "assignedAt": "2026-01-10",
+    "factsDate": "2026-01-02",
+    "factsDepartment": "CUNDINAMARCA",
+    "factsCity": "BOGOTÁ",
+    "lastAction": "ACTUACIÓN DEMO",
+    "lastActionAt": "2026-06-01",
+    "lastActionRegisteredAt": "2026-06-02",
+    "offences": [
+      {
+        "offence": "DELITO DEMO",
+        "qualifier": "NINGUNO",
+        "status": "ACTIVO",
+        "flag": "SI"
+      }
+    ],
+    "actions": [
+      {
+        "date": "01-JAN-26",
+        "name": "ACTUACIÓN DEMO"
+      }
+    ]
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="404" label="404">
+
+```json
+{
+  "code": "NotFound",
+  "message": "not_found"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 parâmetros">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"registrationNumber\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 fonte">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 créditos">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+Um token de sandbox devolve o exemplo abaixo e não desconta créditos. A validação da solicitação continua valendo.
+
+| Cenário | Parâmetros | Resultado |
+| --- | --- | --- |
+| Exemplo | `registrationNumber=11001999900020260012345` | 200 com um caso de amostra |
+| Não encontrado | `registrationNumber=11001999900020260012404` | 404 porque o exemplo de sandbox termina em 404 |
+| Comprimento inválido | `registrationNumber=123` | 409 `MissingParameter` |
+
+### Observações
+
+- `registrationNumber` deve ter 21 ou 23 dígitos.
+- Casos reservados devolvem o mesmo 404 de um caso inexistente.
+- Preço: $0.10 por consulta real bem-sucedida.

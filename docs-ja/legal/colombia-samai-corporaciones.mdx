@@ -1,0 +1,202 @@
+---
+id: colombia-samai-corporaciones
+title: "コロンビア — SAMAI 機関一覧"
+description: "行政事件の検索に使う SAMAI の機関コードを返します。"
+sidebar_label: "🇨🇴 コロンビア — SAMAI 機関"
+slug: /legal/colombia-samai-corporaciones
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# コロンビア — SAMAI 機関一覧
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/samai/corporaciones"}
+	title={"🇨🇴 コロンビア — SAMAI 機関一覧"}
+	summary={"クエリパラメータはありません。返されたコードを SAMAI 事件検索で使います。"}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "応答形式です。"
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "クライアント JWT です。"
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "機関一覧。",
+		"body": {
+			"data": [
+				{
+					"code": "1100103",
+					"name": "Consejo de Estado"
+				}
+			],
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 ソース",
+		"description": "ソースを利用できません。",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 クレジット",
+		"description": "クレジット不足。",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+/>
+
+このエンドポイントは SAMAI の機関一覧を `code` と `name` で返します。`code` を [SAMAI 事件検索](/verifik-ja/legal/colombia-samai-procesos) の `corporacion` に渡します。
+
+本番照会が成功すると **$0.10** が課金されます。失敗または該当なしの照会は課金されません。
+
+
+
+### エンドポイント
+
+```http
+GET https://api.verifik.co/v2/co/samai/corporaciones
+```
+
+一覧は配列です。ソースが行を返さない場合、空の一覧でも成功応答です。
+
+### ヘッダー
+
+| パラメータ | 値 | 説明 |
+| --- | --- | --- |
+| Accept | `application/json` | 応答形式です。 |
+| Authorization | `Bearer <token>` | クライアント JWT です。 |
+
+### パラメータ
+
+| パラメータ | 型 | 必須 | 説明 | 例 |
+| --- | --- | --- | --- | --- |
+| — | — | いいえ | パラメータなし。 | — |
+
+### リクエスト
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/samai/corporaciones", {
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/samai/corporaciones"
+params = None
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/samai/corporaciones" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### レスポンス
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": [
+    {
+      "code": "1100103",
+      "name": "Consejo de Estado"
+    }
+  ],
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 ソース">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 クレジット">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## サンドボックス
+
+サンドボックストークンは以下の固定応答を返し、クレジットを差し引きません。リクエスト検証は行われます。
+
+サンドボックスはサンプル機関を 1 件返します: `1100103` / `Consejo de Estado`。
+
+### メモ
+
+- クエリパラメータはありません。
+- 価格: 成功した本番照会ごとに $0.10。
+- [SAMAI 事件検索](/verifik-ja/legal/colombia-samai-procesos) でコードを使います。

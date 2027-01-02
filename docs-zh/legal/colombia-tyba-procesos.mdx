@@ -1,0 +1,466 @@
+---
+id: colombia-tyba-procesos
+title: "哥伦比亚 — TYBA 案件查询"
+description: "按证件类型和号码查询 TYBA 法院案件，并可选择加载当页详情。"
+sidebar_label: "🇨🇴 哥伦比亚 — TYBA 案件"
+slug: /legal/colombia-tyba-procesos
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# 哥伦比亚 — TYBA 案件查询
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/tyba/procesos"}
+	title={"🇨🇴 哥伦比亚 — TYBA 案件查询"}
+	summary={"发送 documentType 和 documentNumber。可选：page、includeDetail、radicado。"}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "响应格式。"
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "客户端 JWT。"
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 有结果",
+		"description": "找到案件。",
+		"body": {
+			"data": {
+				"found": true,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [
+					{
+						"radicado": "05001999900020060014800",
+						"caseClass": "Conflicto de Competencia",
+						"department": "ANTIOQUIA",
+						"city": "MEDELLIN",
+						"court": "TRIBUNAL DEMO",
+						"private": false
+					}
+				],
+				"detail": null,
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-detail",
+		"label": "200 详情",
+		"description": "includeDetail 返回了当事人和诉讼行为。",
+		"body": {
+			"data": {
+				"found": true,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [
+					{
+						"radicado": "05001999900020060014800",
+						"caseClass": "Conflicto de Competencia",
+						"department": "ANTIOQUIA",
+						"city": "MEDELLIN",
+						"court": "TRIBUNAL DEMO",
+						"private": false
+					}
+				],
+				"detail": {
+					"radicado": "05001999900020060014800",
+					"caseType": "Ordinario",
+					"caseClass": "Conflicto de Competencia",
+					"department": "ANTIOQUIA",
+					"city": "MEDELLIN",
+					"court": "TRIBUNAL DEMO",
+					"subjects": [
+						{
+							"role": "Demandante",
+							"summoned": "No",
+							"documentType": "CC",
+							"documentNumber": "10000001",
+							"name": "MATEO VERIFIK",
+							"registeredAt": "2026-01-15"
+						}
+					],
+					"actions": [
+						{
+							"cycle": "1",
+							"actionType": "AUTO",
+							"actionDate": "2026-02-01",
+							"registeredAt": "2026-02-02"
+						}
+					]
+				},
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 无结果",
+		"description": "本页没有案件。",
+		"body": {
+			"data": {
+				"found": false,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [],
+				"detail": null,
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 参数",
+		"description": "参数缺失或无效。",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"documentNumber\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 数据源",
+		"description": "数据源不可用。",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 额度",
+		"description": "额度不足。",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "documentType",
+		"type": "string",
+		"required": true,
+		"example": "CC",
+		"description": "CC、NIT、CE、TI、PA、RC、PEP 或 PPT。"
+	},
+	{
+		"name": "documentNumber",
+		"type": "string",
+		"required": true,
+		"example": "10000001",
+		"description": "证件号，最多 15 个字符。"
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "结果页。每页最多 100 行。"
+	},
+	{
+		"name": "includeDetail",
+		"type": "string",
+		"required": false,
+		"example": "true",
+		"description": "true 或 false。为 true 时还需发送 radicado 以加载当事人和诉讼行为。"
+	},
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": false,
+		"example": "05001999900020060014800",
+		"description": "出现在所请求页面上的 23 位 radicado。"
+	}
+]}
+	sampleQuery={{
+	"documentType": "CC",
+	"documentNumber": "10000001"
+}}
+/>
+
+该端点按证件返回一页 TYBA 案件。不公开行会带 `private: true`，且不能打开详情。当 `includeDetail=true` 且 `radicado` 是该页的公开行时，响应还会包含当事人和诉讼行为。如果该 radicado 不在本页或为不公开，`detail` 为 null。
+
+正式查询成功时收取 **$0.15**。失败或未找到结果的查询不收费。
+
+
+
+### 端点
+
+```http
+GET https://api.verifik.co/v2/co/rama/tyba/procesos
+```
+
+没有记录的页面返回 HTTP 200 且 `found: false`。结果较多时可能有多页，请一次请求一页。
+
+### 请求头
+
+| 参数 | 值 | 说明 |
+| --- | --- | --- |
+| Accept | `application/json` | 响应格式。 |
+| Authorization | `Bearer <token>` | 客户端 JWT。 |
+
+### 参数
+
+| 参数 | 类型 | 必填 | 说明 | 示例 |
+| --- | --- | --- | --- | --- |
+| `documentType` | string | 是 | CC、NIT、CE、TI、PA、RC、PEP 或 PPT。 | `CC` |
+| `documentNumber` | string | 是 | 最多 15 个字符。 | `10000001` |
+| `page` | string | 否 | 页码。 | `1` |
+| `includeDetail` | string | 否 | true 或 false。 | `true` |
+| `radicado` | string | 视情况 | includeDetail 为 true 时需要。 | `05001999900020060014800` |
+
+### 请求
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/tyba/procesos", {
+	params: {"documentType":"CC","documentNumber":"10000001"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/tyba/procesos"
+params = {"documentType":"CC","documentNumber":"10000001"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/tyba/procesos?documentType=CC&documentNumber=10000001" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### 响应
+
+<Tabs>
+  <TabItem value="200-found" label="200 有结果" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [
+      {
+        "radicado": "05001999900020060014800",
+        "caseClass": "Conflicto de Competencia",
+        "department": "ANTIOQUIA",
+        "city": "MEDELLIN",
+        "court": "TRIBUNAL DEMO",
+        "private": false
+      }
+    ],
+    "detail": null,
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-detail" label="200 详情">
+
+```json
+{
+  "data": {
+    "found": true,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [
+      {
+        "radicado": "05001999900020060014800",
+        "caseClass": "Conflicto de Competencia",
+        "department": "ANTIOQUIA",
+        "city": "MEDELLIN",
+        "court": "TRIBUNAL DEMO",
+        "private": false
+      }
+    ],
+    "detail": {
+      "radicado": "05001999900020060014800",
+      "caseType": "Ordinario",
+      "caseClass": "Conflicto de Competencia",
+      "department": "ANTIOQUIA",
+      "city": "MEDELLIN",
+      "court": "TRIBUNAL DEMO",
+      "subjects": [
+        {
+          "role": "Demandante",
+          "summoned": "No",
+          "documentType": "CC",
+          "documentNumber": "10000001",
+          "name": "MATEO VERIFIK",
+          "registeredAt": "2026-01-15"
+        }
+      ],
+      "actions": [
+        {
+          "cycle": "1",
+          "actionType": "AUTO",
+          "actionDate": "2026-02-01",
+          "registeredAt": "2026-02-02"
+        }
+      ]
+    },
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 无结果">
+
+```json
+{
+  "data": {
+    "found": false,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [],
+    "detail": null,
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 参数">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"documentNumber\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 数据源">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 额度">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## 沙盒
+
+沙盒令牌返回下方固定样例，不扣减额度。请求校验仍然生效。
+
+沙盒返回一条公开样例案件，即使 `includeDetail=true`，`detail` 仍为 null。
+
+### 备注
+
+- `documentType` 必须是 CC、NIT、CE、TI、PA、RC、PEP 或 PPT。
+- `documentNumber` 最多 15 个字符。
+- 价格：每次成功的正式查询 $0.15。

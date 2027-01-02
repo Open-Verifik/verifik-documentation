@@ -1,0 +1,202 @@
+---
+id: colombia-samai-corporaciones
+title: "Colombia — SAMAI corporations"
+description: "List SAMAI corporation codes used to search administrative cases."
+sidebar_label: "🇨🇴 Colombia — SAMAI corporations"
+slug: /legal/colombia-samai-corporaciones
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colombia — SAMAI corporations
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/samai/corporaciones"}
+	title={"Colombia — SAMAI corporations"}
+	summary={"No query parameters. Use a returned code on the SAMAI process search."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Response format."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "Client JWT."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "Corporation catalog.",
+		"body": {
+			"data": [
+				{
+					"code": "1100103",
+					"name": "Consejo de Estado"
+				}
+			],
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 source",
+		"description": "Source unavailable.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 credits",
+		"description": "Insufficient credits.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+/>
+
+This endpoint returns the SAMAI corporation catalog as `code` and `name`. Pass `code` as `corporacion` on [SAMAI process search](/legal/colombia-samai-procesos).
+
+Live calls cost **$0.10** when the lookup succeeds. Failed and not-found lookups are not charged.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/samai/corporaciones
+```
+
+The catalog is an array. An empty catalog is still a successful response if the source returns no rows.
+
+### Headers
+
+| Name | Value | Description |
+| --- | --- | --- |
+| Accept | `application/json` | Response format. |
+| Authorization | `Bearer <token>` | Client JWT. |
+
+### Parameters
+
+| Name | Type | Required | Description | Example |
+| --- | --- | --- | --- | --- |
+| — | — | No | No parameters. | — |
+
+### Request
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/samai/corporaciones", {
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/samai/corporaciones"
+params = None
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/samai/corporaciones" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Response
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": [
+    {
+      "code": "1100103",
+      "name": "Consejo de Estado"
+    }
+  ],
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 source">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 credits">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+A sandbox token returns the fixture below and does not deduct credits. Request validation still runs.
+
+Sandbox returns one sample corporation: `1100103` / `Consejo de Estado`.
+
+### Notes
+
+- No query parameters.
+- Price: $0.10 per successful live lookup.
+- Use the code on [SAMAI process search](/legal/colombia-samai-procesos).

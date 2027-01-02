@@ -1,0 +1,202 @@
+---
+id: colombia-samai-corporaciones
+title: "Colombia — Corporaciones SAMAI"
+description: "Liste los códigos de corporación SAMAI usados para buscar casos administrativos."
+sidebar_label: "🇨🇴 Colombia — Corporaciones SAMAI"
+slug: /legal/colombia-samai-corporaciones
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colombia — Corporaciones SAMAI
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/samai/corporaciones"}
+	title={"Colombia — Corporaciones SAMAI"}
+	summary={"Sin parámetros de consulta. Use un código devuelto en la búsqueda de procesos SAMAI."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Formato de la respuesta."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "JWT del cliente."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "Catálogo de corporaciones.",
+		"body": {
+			"data": [
+				{
+					"code": "1100103",
+					"name": "Consejo de Estado"
+				}
+			],
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 fuente",
+		"description": "Fuente no disponible.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 créditos",
+		"description": "Créditos insuficientes.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+/>
+
+Este endpoint devuelve el catálogo de corporaciones SAMAI como `code` y `name`. Envíe `code` como `corporacion` en la [búsqueda de procesos SAMAI](/verifik-es/legal/colombia-samai-procesos).
+
+Las consultas en vivo cuestan **$0.10** cuando la búsqueda tiene éxito. Las consultas fallidas o sin resultado no se cobran.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/samai/corporaciones
+```
+
+El catálogo es un arreglo. Un catálogo vacío sigue siendo una respuesta exitosa si la fuente no devuelve filas.
+
+### Encabezados
+
+| Nombre | Valor | Descripción |
+| --- | --- | --- |
+| Accept | `application/json` | Formato de la respuesta. |
+| Authorization | `Bearer <token>` | JWT del cliente. |
+
+### Parámetros
+
+| Nombre | Tipo | Requerido | Descripción | Ejemplo |
+| --- | --- | --- | --- | --- |
+| — | — | No | Sin parámetros. | — |
+
+### Solicitud
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/samai/corporaciones", {
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/samai/corporaciones"
+params = None
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/samai/corporaciones" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Respuesta
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": [
+    {
+      "code": "1100103",
+      "name": "Consejo de Estado"
+    }
+  ],
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 fuente">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 créditos">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+Un token de sandbox devuelve el ejemplo siguiente y no descuenta créditos. La validación de la solicitud sí se aplica.
+
+Sandbox devuelve una corporación de ejemplo: `1100103` / `Consejo de Estado`.
+
+### Notas
+
+- No hay parámetros de consulta.
+- Precio: $0.10 por consulta en vivo exitosa.
+- Use el código en la [búsqueda de procesos SAMAI](/verifik-es/legal/colombia-samai-procesos).

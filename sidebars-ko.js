@@ -2705,6 +2705,51 @@ const sidebars = {
 				},
 				{
 					type: "doc",
+					id: "legal/colombia-judicial-radicado",
+					label: "🇨🇴 콜롬비아 — radicado 사건 조회",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-samai-corporaciones",
+					label: "🇨🇴 콜롬비아 — SAMAI 기관",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-samai-procesos",
+					label: "🇨🇴 콜롬비아 — SAMAI 사건",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-publicaciones",
+					label: "🇨🇴 콜롬비아 — 사법 공고",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-audiencias",
+					label: "🇨🇴 콜롬비아 — radicado 기일",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-audiencias-agenda",
+					label: "🇨🇴 콜롬비아 — 기일 일정",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-fiscalia-caso",
+					label: "🇨🇴 콜롬비아 — Fiscalía 사건",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-tyba-procesos",
+					label: "🇨🇴 콜롬비아 — TYBA 사건",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-court-case-monitoring",
+					label: "🇨🇴 콜롬비아 — 사법 모니터링",
+				},
+				{
+					type: "doc",
 					id: "legal/certificate-of-validity-for-legal-professionals",
 					label: "🇨🇴 콜롬비아 법률 전문가 유효성",
 				},

@@ -1,5 +1,5 @@
 # Verifik API Endpoint Cheat-Sheet (llms-api.txt)
-# 300+ documented country endpoints across 51 countries/regions
+# 309+ documented country endpoints across 51 countries/regions
 # Format: METHOD | PATH | TITLE | COUNTRY | MD_URL
 # Base URL: https://api.verifik.co (Async Queue: https://async.verifik.co with ?type=queue)
 # Auth: Authorization: Bearer <VERIFIK_TOKEN>
@@ -158,6 +158,7 @@ GET | /v2/co/dian/proveedores-ficticios | Colombia — Fictitious or insolvent s
 GET | /v2/co/fasecolda/sinister | Claims Verification | Colombia | https://docs.verifik.co/vehicle-validation/colombia-fasecolda-claims-verification.md
 GET | /v2/co/fasecolda/values-by-code | Vehicle Values by Code | Colombia | https://docs.verifik.co/vehicle-validation/colombia-fasecolda-vehicle-by-code.md
 GET | /v2/co/fasecolda/values-by-plate | Vehicle Values by Plate | Colombia | https://docs.verifik.co/vehicle-validation/colombia-fasecolda-values-by-plate.md
+GET | /v2/co/fiscalia/caso | Colombia — Fiscalía case lookup | Colombia | https://docs.verifik.co/legal/colombia-fiscalia-caso.md
 GET | /v2/co/foreigner-id/ce | Colombia — CE (Cédula de Extranjería) | Colombia | https://docs.verifik.co/identity/colombia-ce.md
 GET | /v2/co/foreigner-id/pep | Colombia — PEP (Special Stay Permit) | Colombia | https://docs.verifik.co/identity/colombia-pep-id.md
 GET | /v2/co/foreigner-id/ppt | Colombia — PPT (Temporary Protection Permit) | Colombia | https://docs.verifik.co/identity/colombia-ppt.md
@@ -178,11 +179,17 @@ GET | /v2/co/politically-exposed-persons | Colombia — Politically exposed pers
 GET | /v2/co/procuraduria | Colombia — Citizen lookup via Procuraduría | Colombia | https://docs.verifik.co/identity/colombia-procuraduria.md
 GET | /v2/co/procuraduria/antecedentes | Colombia - Disciplinary Records in Colombia (attorney's office) | Colombia | https://docs.verifik.co/background-check/colombia-disciplinary-records-attorneys-office.md
 GET | /v2/co/rama/abogados | Colombia — Lawyer lookup | Colombia | https://docs.verifik.co/legal/lawyer-verification.md
+GET | /v2/co/rama/audiencias | Colombia — Judicial hearings by radicado | Colombia | https://docs.verifik.co/legal/colombia-judicial-audiencias.md
+GET | /v2/co/rama/audiencias/agenda | Colombia — Judicial hearings agenda | Colombia | https://docs.verifik.co/legal/colombia-judicial-audiencias-agenda.md
 GET | /v2/co/rama/certificado/vigencia | Certificate of Validity for Legal Professionals | Colombia | https://docs.verifik.co/legal/certificate-of-validity-for-legal-professionals.md
 GET | /v2/co/rama/jepms | Colombia — Sentence Execution Courts (JEPMS) | Colombia | https://docs.verifik.co/background-check/colombia-rama-jepms.md
 GET | /v2/co/rama/juzgado/expedientes | Colombia — Judicial records (court files / expedientes) | Colombia | https://docs.verifik.co/legal/colombia-judicial-records.md
-GET | /v2/co/rama/proceso | Retrieve Details of a Legal Process by Number | Colombia | https://docs.verifik.co/legal/retrieve-details-of-a-legal-process-by-number.md
+GET | /v2/co/rama/proceso/{processnumber} | Retrieve Details of a Legal Process by Number | Colombia | https://docs.verifik.co/legal/retrieve-details-of-a-legal-process-by-number.md
+GET | /v2/co/rama/proceso/%7BprocessNumber%7D | Retrieve Details of a Legal Process by Number | Colombia | https://docs.verifik.co/legal/retrieve-details-of-a-legal-process-by-number.md
 GET | /v2/co/rama/procesos | Colombia — Judicial processes | Colombia | https://docs.verifik.co/legal/colombian-legal-processes.md
+GET | /v2/co/rama/publicaciones | Colombia — Judicial publications | Colombia | https://docs.verifik.co/legal/colombia-judicial-publicaciones.md
+GET | /v2/co/rama/radicado | Colombia — Judicial process by radicado | Colombia | https://docs.verifik.co/legal/colombia-judicial-radicado.md
+GET | /v2/co/rama/tyba/procesos | Colombia — TYBA process search | Colombia | https://docs.verifik.co/legal/colombia-tyba-procesos.md
 GET | /v2/co/registraduria/certificado | Colombia — Registraduría ID validity certificate (CC) | Colombia | https://docs.verifik.co/identity/colombia-registraduria-certificate.md
 GET | /v2/co/registraduria/matrimonio | Colombia — Marriage civil registry (SCCRC) | Colombia | https://docs.verifik.co/identity/colombia-registraduria-matrimonio.md
 GET | /v2/co/registraduria/serial | Colombia — Civil registry lookup by serial (SCCRC) | Colombia | https://docs.verifik.co/identity/colombia-registraduria-serial.md
@@ -197,6 +204,8 @@ GET | /v2/co/runt/vehicle-by-plate-only | RUNT - Vehicle Records by Plate Only |
 GET | /v2/co/runt/vehicle-by-plate-simplified | Simplified Vehicle Records by Plate in RUNT | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-by-plate-simplified.md
 GET | /v2/co/runt/vehicle-by-vin | Vehicle Records by VIN | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-by-vin.md
 GET | /v2/co/runt/vehiculo | SOAT and RTM Validation in RUNT | Colombia | https://docs.verifik.co/vehicle-validation/colombia/runt-vehicle-soat-rtm.md
+GET | /v2/co/samai/corporaciones | Colombia — SAMAI corporations | Colombia | https://docs.verifik.co/legal/colombia-samai-corporaciones.md
+GET | /v2/co/samai/procesos | Colombia — SAMAI process search | Colombia | https://docs.verifik.co/legal/colombia-samai-procesos.md
 GET | /v2/co/sena/certificados | Colombia — SENA Certificates | Colombia | https://docs.verifik.co/certificates/sena-certificates.md
 GET | /v2/co/sibga/valuation | SIBGA - Vehicle Commercial Valuation | Colombia | https://docs.verifik.co/vehicle-validation/colombia/sibga-vehicle-valuation.md
 GET | /v2/co/sicaac/cases | Colombia — Pre-Litigation & Conciliation Cases | Colombia | https://docs.verifik.co/legal/colombia-sicaac-cases.md
@@ -225,6 +234,7 @@ DELETE | /v2/cost-centers/{id} | Deactivate a Cost Center | Global | https://doc
 DELETE | /v2/cost-centers/%7Bid%7D | Deactivate a Cost Center | Global | https://docs.verifik.co/resources/delete-a-cost-center.md
 GET | /v2/cost-centers/%7Bid%7D | Retrieve a Cost Center | Global | https://docs.verifik.co/resources/retrieve-a-cost-center.md
 PUT | /v2/cost-centers/%7Bid%7D | Update a Cost Center | Global | https://docs.verifik.co/resources/update-a-cost-center.md
+POST | /v2/court-monitoring/portfolios | Colombia — Court-case portfolio monitoring | Colombia | https://docs.verifik.co/legal/colombia-court-case-monitoring.md
 GET | /v2/cr/cedula | Costa Rican Citizen (CCCR) | Costa Rica | https://docs.verifik.co/identity/costa-rica.md
 GET | /v2/cr/company | Costa Rican Business Verification (NITE) | Costa Rica | https://docs.verifik.co/business-validation/costa-rica.md
 GET | /v2/cr/politically-exposed-persons | Costa Rica — Politically Exposed Persons (PEP) | Costa Rica | https://docs.verifik.co/background-check/costa-rica-politically-exposed-persons.md

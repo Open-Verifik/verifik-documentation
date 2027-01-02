@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T22:16:51.460Z",
+  "generatedAt": "2027-01-02T08:24:49.257Z",
   "docsRoot": "docs/",
-  "totalFilesScanned": 924,
-  "filesWithEndpoint": 532,
-  "uniqueEndpointUrls": 532,
+  "totalFilesScanned": 933,
+  "filesWithEndpoint": 541,
+  "uniqueEndpointUrls": 541,
   "duplicateUrlGroups": 59,
   "noEndpointCount": 313,
   "canonical": [
@@ -829,6 +829,12 @@
       "priority": "P0"
     },
     {
+      "endpointUrl": "v2/co/fiscalia/caso",
+      "primaryPath": "legal/colombia-fiscalia-caso.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
       "endpointUrl": "v2/co/foreigner-id/ce",
       "primaryPath": "identity/colombia-ce.mdx",
       "duplicatePaths": [],
@@ -951,6 +957,18 @@
       "priority": "P2"
     },
     {
+      "endpointUrl": "v2/co/rama/audiencias",
+      "primaryPath": "legal/colombia-judicial-audiencias.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/co/rama/audiencias/agenda",
+      "primaryPath": "legal/colombia-judicial-audiencias-agenda.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
       "endpointUrl": "v2/co/rama/certificado/vigencia",
       "primaryPath": "legal/certificate-of-validity-for-legal-professionals.mdx",
       "duplicatePaths": [],
@@ -969,7 +987,7 @@
       "priority": "P2"
     },
     {
-      "endpointUrl": "v2/co/rama/proceso",
+      "endpointUrl": "v2/co/rama/proceso/{processnumber}",
       "primaryPath": "legal/retrieve-details-of-a-legal-process-by-number.mdx",
       "duplicatePaths": [],
       "priority": "P2"
@@ -977,6 +995,24 @@
     {
       "endpointUrl": "v2/co/rama/procesos",
       "primaryPath": "legal/colombian-legal-processes.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/co/rama/publicaciones",
+      "primaryPath": "legal/colombia-judicial-publicaciones.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/co/rama/radicado",
+      "primaryPath": "legal/colombia-judicial-radicado.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/co/rama/tyba/procesos",
+      "primaryPath": "legal/colombia-tyba-procesos.mdx",
       "duplicatePaths": [],
       "priority": "P2"
     },
@@ -1069,6 +1105,18 @@
         "vehicle-validation/colombia/runt-vehiculo.mdx"
       ],
       "priority": "P0"
+    },
+    {
+      "endpointUrl": "v2/co/samai/corporaciones",
+      "primaryPath": "legal/colombia-samai-corporaciones.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/co/samai/procesos",
+      "primaryPath": "legal/colombia-samai-procesos.mdx",
+      "duplicatePaths": [],
+      "priority": "P2"
     },
     {
       "endpointUrl": "v2/co/sena/certificados",
@@ -1219,6 +1267,12 @@
         "resources/cost-centers/retrieve-a-cost-center.mdx",
         "resources/cost-centers/update-a-cost-center.mdx"
       ],
+      "priority": "P2"
+    },
+    {
+      "endpointUrl": "v2/court-monitoring/portfolios",
+      "primaryPath": "legal/colombia-court-case-monitoring.mdx",
+      "duplicatePaths": [],
       "priority": "P2"
     },
     {
@@ -6650,8 +6704,26 @@
         "priority": "P2"
       },
       {
+        "endpointUrl": "v2/co/fiscalia/caso",
+        "primaryPath": "legal/colombia-fiscalia-caso.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
         "endpointUrl": "v2/co/rama/abogados",
         "primaryPath": "legal/lawyer-verification.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/co/rama/audiencias",
+        "primaryPath": "legal/colombia-judicial-audiencias.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/co/rama/audiencias/agenda",
+        "primaryPath": "legal/colombia-judicial-audiencias-agenda.mdx",
         "duplicatePaths": [],
         "priority": "P2"
       },
@@ -6668,7 +6740,7 @@
         "priority": "P2"
       },
       {
-        "endpointUrl": "v2/co/rama/proceso",
+        "endpointUrl": "v2/co/rama/proceso/{processnumber}",
         "primaryPath": "legal/retrieve-details-of-a-legal-process-by-number.mdx",
         "duplicatePaths": [],
         "priority": "P2"
@@ -6680,8 +6752,38 @@
         "priority": "P2"
       },
       {
+        "endpointUrl": "v2/co/rama/publicaciones",
+        "primaryPath": "legal/colombia-judicial-publicaciones.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/co/rama/radicado",
+        "primaryPath": "legal/colombia-judicial-radicado.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/co/rama/tyba/procesos",
+        "primaryPath": "legal/colombia-tyba-procesos.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
         "endpointUrl": "v2/co/registraduria/votacion",
         "primaryPath": "legal/voting.md",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/co/samai/corporaciones",
+        "primaryPath": "legal/colombia-samai-corporaciones.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/co/samai/procesos",
+        "primaryPath": "legal/colombia-samai-procesos.mdx",
         "duplicatePaths": [],
         "priority": "P2"
       },
@@ -6700,6 +6802,12 @@
       {
         "endpointUrl": "v2/co/sigep/number",
         "primaryPath": "legal/sigep-public-servant-by-number.mdx",
+        "duplicatePaths": [],
+        "priority": "P2"
+      },
+      {
+        "endpointUrl": "v2/court-monitoring/portfolios",
+        "primaryPath": "legal/colombia-court-case-monitoring.mdx",
         "duplicatePaths": [],
         "priority": "P2"
       },
