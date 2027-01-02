@@ -1,0 +1,101 @@
+/* Layout for "When to use Verifik". Content stays in Markdown, so search engines and .md copies read it in full. */
+
+.lead p { font-size: 1.1rem; line-height: 1.65; color: var(--verifik-text-secondary); }
+.lead p:first-child { color: var(--verifik-text); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1.4rem 0 2.6rem; }
+.actions p { display: contents; }
+.actions a {
+	padding: 0.62rem 1.05rem;
+	border: 1px solid var(--verifik-border-strong);
+	border-radius: var(--verifik-radius-md);
+	color: var(--verifik-text);
+	font-size: 0.92rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+.actions a:first-child { border-color: #2563eb; background: #2563eb; color: #fff; }
+.actions a:hover { border-color: var(--verifik-brand); color: var(--verifik-brand); }
+.actions a:first-child:hover { background: #1d4ed8; color: #fff; }
+
+.goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; }
+.goal {
+	padding: 1.25rem 1.25rem 0.6rem;
+	border: 1px solid var(--verifik-border);
+	border-radius: var(--verifik-radius-lg);
+	background: var(--verifik-surface-elevated);
+}
+.goalHead { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.5rem; }
+.goalHead h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; }
+.icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 2.2rem;
+	height: 2.2rem;
+	border-radius: var(--verifik-radius-md);
+	background: var(--verifik-brand-soft);
+	color: var(--verifik-brand);
+}
+.icon svg { width: 1.15rem; height: 1.15rem; }
+.goal ul { margin: 0; padding: 0; list-style: none; }
+.goal li {
+	position: relative;
+	margin: 0 -0.65rem;
+	padding: 0.65rem 1.9rem 0.65rem 0.65rem;
+	border-radius: var(--verifik-radius-md);
+	color: var(--verifik-text-secondary);
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+.goal li a { display: block; color: var(--verifik-text); font-size: 0.96rem; font-weight: 650; text-decoration: none; }
+/* The link covers its row, so the whole row can be clicked. */
+.goal li a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.goal li::after {
+	content: "";
+	position: absolute;
+	top: 1.15rem;
+	right: 0.8rem;
+	width: 0.42rem;
+	height: 0.42rem;
+	border: solid var(--verifik-text-tertiary);
+	border-width: 1.6px 1.6px 0 0;
+	transform: rotate(45deg);
+}
+.goal li:hover { background: var(--verifik-brand-soft); }
+.goal li:hover a { color: var(--verifik-brand); }
+.goal li a:focus-visible { outline: none; }
+.goal li:has(a:focus-visible) { outline: 2px solid var(--verifik-brand); }
+
+.coverage { margin: 1.5rem 0 1rem; }
+.coverage table { display: table; width: 100%; table-layout: fixed; margin: 0; font-size: 0.92rem; }
+.coverage th, .coverage td { padding: 0.5rem 0.35rem; border-right: 0; border-left: 0; text-align: center; }
+.coverage th { font-size: 0.8rem !important; line-height: 1.35; letter-spacing: 0 !important; text-transform: none !important; vertical-align: bottom; }
+.coverage th span { display: inline-block; }
+.coverage th strong { display: block; color: var(--verifik-brand); font-size: 1.35rem; line-height: 1.2; white-space: nowrap; }
+.coverage th:first-child, .coverage td:first-child { width: 26%; padding-left: 0.9rem; text-align: left; }
+.coverage td:first-child { font-weight: 600; }
+.coverage td:not(:first-child) { color: var(--verifik-success); font-weight: 700; }
+
+.prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.5rem 0 1.2rem; border: 1px solid var(--verifik-border); border-radius: var(--verifik-radius-lg); overflow: hidden; }
+.prices div { padding: 1.1rem 1rem; }
+.prices div + div { border-left: 1px solid var(--verifik-border); }
+.prices p { margin: 0; color: var(--verifik-text-secondary); font-size: 0.86rem; line-height: 1.4; }
+.prices strong { display: block; margin-bottom: 0.2rem; color: var(--verifik-text); font-size: 1.6rem; line-height: 1.2; letter-spacing: -0.02em; }
+
+.limits ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; padding: 0; list-style: none; }
+.limits li { margin: 0; padding: 1rem 1.1rem; border-radius: var(--verifik-radius-lg); background: var(--verifik-surface); color: var(--verifik-text-secondary); font-size: 0.92rem; line-height: 1.5; }
+.limits li strong { display: block; margin-bottom: 0.25rem; color: var(--verifik-text); }
+
+@media (max-width: 700px) {
+	.goals, .limits ul { grid-template-columns: minmax(0, 1fr); }
+	.prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.prices div:nth-child(3) { border-left: 0; }
+	.prices div:nth-child(n + 3) { border-top: 1px solid var(--verifik-border); }
+	.coverage table { font-size: 0.84rem; }
+	/* Column names stand upright so all five checks fit without scrolling sideways. */
+	.coverage th span { margin-top: 0.4rem; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 0.8rem; white-space: nowrap; }
+	.coverage th strong { font-size: 1.1rem; }
+	.coverage th, .coverage td { padding: 0.5rem 0.1rem !important; }
+	.coverage th:first-child, .coverage td:first-child { width: 28%; padding-left: 0.5rem !important; }
+}

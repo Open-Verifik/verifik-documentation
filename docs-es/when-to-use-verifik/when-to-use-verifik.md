@@ -11,55 +11,154 @@ keywords:
   - productos de Verifik
 ---
 
+import { Boxes, FileCheck2, Truck, UserCheck } from "lucide-react";
+import s from "@site/src/components/WhenToUse/styles.module.css";
+
 # Cuándo usar Verifik
+
+<div className={s.lead}>
 
 Verifik verifica personas, empresas, vehículos y documentos desde una sola cuenta. Su mayor cobertura está en Latinoamérica, y Colombia es el país con más consultas. Puedes usarlo desde un panel, un flujo alojado, una API REST o un asistente de IA por medio de MCP.
 
 Usa esta página para decidir si Verifik sirve para tu caso y por dónde empezar.
 
+</div>
+
+<div className={s.actions}>
+
+[Empieza con el inicio rápido](/verifik-es/quickstart) [Busca en el catálogo](/verifik-es/verificacion-inteligente)
+
+</div>
+
 ## Encuentra el producto adecuado
 
-| Necesitas | Usa | Empieza aquí |
-| --- | --- | --- |
-| Validar el documento de identidad de una persona contra un registro | SmartCheck y las API de identidad | [Guía de identidad](/verifik-es/identidad/guia-verificacion-identidad-ekyc) |
-| Registrar clientes nuevos con documento, rostro y consultas en bases de datos | SmartEnroll | [SmartEnroll](/verifik-es/smartenroll) |
-| Comprobar que una empresa existe y quién la representa (KYB) | API de empresas | [Guía KYB](/verifik-es/validacion-empresarial/guia-verificacion-empresarial-kyb) |
-| Consultar un vehículo por placa o VIN | API de vehículos | [Guía de vehículos](/verifik-es/validacion-vehiculos/guia-verificacion-vehicular) |
-| Vigilar el seguro, las revisiones, los comparendos y las licencias de una flota | SmartFleet (Colombia) | [SmartFleet](/verifik-es/smart-fleet) |
-| Revisar personas o empresas en listas de sanciones y antecedentes | API de antecedentes | [Antecedentes](/verifik-es/services/background-check) |
-| Detectar un documento fotografiado, impreso o editado | Document Liveness | [Document Liveness (en inglés)](/resources/document-liveness) |
-| Confirmar que hay una persona real frente a la cámara | Prueba de vida, iBeta nivel 2 | [Biometría](/verifik-es/biometrics) |
-| Leer los campos de un documento de identidad | SmartScan | [SmartScan](/verifik-es/escaneo-inteligente) |
-| Permitir el ingreso de usuarios sin contraseña | SmartAccess | [SmartAccess](/verifik-es/acceso-inteligente) |
-| Hacer la misma consulta para un archivo con muchas filas | SmartBatch | [SmartBatch](/verifik-es/smart-batch) |
-| Reunir varias consultas en un reporte con puntaje | SmartReports | [SmartReports](/verifik-es/smart-reports) |
-| Permitir que un asistente de IA haga consultas | Verifik MCP | [IA y MCP](/verifik-es/ai/mcp) |
+<div className={s.goals}>
+
+<div className={s.goal}>
+<div className={s.goalHead}>
+<span className={s.icon}><UserCheck /></span>
+
+### Verificar personas
+
+</div>
+
+- [Guía de identidad](/verifik-es/identidad/guia-verificacion-identidad-ekyc) Valida el documento de identidad de una persona contra un registro
+- [SmartEnroll](/verifik-es/smartenroll) Registra clientes nuevos con documento, rostro y consultas en bases de datos
+- [Antecedentes](/verifik-es/services/background-check) Revisa personas o empresas en listas de sanciones y antecedentes
+- [SmartAccess](/verifik-es/acceso-inteligente) Permite el ingreso de usuarios sin contraseña
+
+</div>
+
+<div className={s.goal}>
+<div className={s.goalHead}>
+<span className={s.icon}><Truck /></span>
+
+### Verificar empresas y vehículos
+
+</div>
+
+- [Guía KYB](/verifik-es/validacion-empresarial/guia-verificacion-empresarial-kyb) Comprueba que una empresa existe y quién la representa
+- [Guía de vehículos](/verifik-es/validacion-vehiculos/guia-verificacion-vehicular) Consulta un vehículo por placa o VIN
+- [SmartFleet](/verifik-es/smart-fleet) Vigila el seguro, las revisiones, los comparendos y las licencias de una flota en Colombia
+
+</div>
+
+<div className={s.goal}>
+<div className={s.goalHead}>
+<span className={s.icon}><FileCheck2 /></span>
+
+### Verificar documentos y rostros
+
+</div>
+
+- [Document Liveness (en inglés)](/resources/document-liveness) Detecta un documento fotografiado, impreso o editado
+- [Biometría](/verifik-es/biometrics) Confirma que hay una persona real frente a la cámara, con prueba de vida iBeta nivel 2
+- [SmartScan](/verifik-es/escaneo-inteligente) Lee los campos de un documento de identidad
+
+</div>
+
+<div className={s.goal}>
+<div className={s.goalHead}>
+<span className={s.icon}><Boxes /></span>
+
+### Hacer muchas consultas o automatizarlas
+
+</div>
+
+- [SmartBatch](/verifik-es/smart-batch) Haz la misma consulta para un archivo con muchas filas
+- [SmartReports](/verifik-es/smart-reports) Reúne varias consultas en un reporte con puntaje
+- [IA y MCP](/verifik-es/ai/mcp) Permite que un asistente de IA haga consultas
+
+</div>
+
+</div>
 
 ## Dónde está disponible cada tipo de consulta
 
-| Tipo de consulta | Países documentados aquí |
-| --- | --- |
-| Vehículos | Argentina, Bolivia, Brasil, Canadá, Chile, Colombia, Costa Rica, Ecuador, España, Estados Unidos, México, Paraguay, Perú |
-| Licencias de conducción | Canadá, Chile, Colombia, Estados Unidos, Perú |
-| Identidad | 29 países, entre ellos Argentina, Brasil, Chile, Colombia, España, Estados Unidos, México y Perú |
-| Empresas | 39 países y territorios, además del IVA de la Unión Europea e identificadores globales de empresas |
-| Antecedentes y sanciones | 39 países, además de listas globales y de la Unión Europea |
+El número sobre cada columna indica cuántos países documenta este sitio para esa consulta. La tabla muestra los países latinoamericanos con más cobertura, además de Canadá, España y Estados Unidos. "Conductores" se refiere a licencias de conducción, y "Antecedentes" incluye listas de sanciones.
+
+<div className={s.coverage}>
+
+| País | **29** <span>Identidad</span> | **39** <span>Empresas</span> | **13** <span>Vehículos</span> | **5** <span>Conductores</span> | **39** <span>Antecedentes</span> |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Argentina | ✓ | ✓ | ✓ |   | ✓ |
+| Bolivia | ✓ | ✓ | ✓ |   | ✓ |
+| Brasil | ✓ | ✓ | ✓ |   | ✓ |
+| Canadá | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Chile | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Colombia | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Costa Rica | ✓ | ✓ | ✓ |   | ✓ |
+| Ecuador | ✓ | ✓ | ✓ |   | ✓ |
+| España | ✓ | ✓ | ✓ |   | ✓ |
+| Estados Unidos | ✓ | ✓ | ✓ | ✓ | ✓ |
+| México | ✓ | ✓ | ✓ |   | ✓ |
+| Panamá | ✓ | ✓ |   |   | ✓ |
+| Paraguay | ✓ | ✓ | ✓ |   | ✓ |
+| Perú | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Uruguay | ✓ | ✓ |   |   | ✓ |
+| Venezuela | ✓ | ✓ |   |   | ✓ |
+
+</div>
 
 La información cambia según el país, y algunas consultas cubren solo un estado o una ciudad. Busca tu país en [SmartCheck](/verifik-es/verificacion-inteligente) antes de decidir.
 
 ## Cómo funcionan los precios
 
-- Puedes empezar con pago por uso: sin mensualidad y con una recarga mínima de 10 USD.
-- Las consultas en registros empiezan en 0,05 USD, y la mediana del precio de lista es de 0,30 USD.
-- Los planes pagos bajan el precio de la mayoría de las consultas.
-- Los precios son públicos. Mira [Planes y precios](/verifik-es/planes-y-precios) y el [precio de cada API](https://verifik.co/precios/).
+<div className={s.prices}>
+<div>
+
+**0 USD** Mensualidad con pago por uso
+
+</div>
+<div>
+
+**10 USD** Recarga mínima
+
+</div>
+<div>
+
+**0,05 USD** Precio inicial por consulta en registros
+
+</div>
+<div>
+
+**0,30 USD** Mediana del precio de lista por consulta en registros
+
+</div>
+</div>
+
+Los planes pagos bajan el precio de la mayoría de las consultas. Los precios son públicos. Mira [Planes y precios](/verifik-es/planes-y-precios) y el [precio de cada API](https://verifik.co/precios/).
 
 ## Cuándo Verifik no es la mejor opción
+
+<div className={s.limits}>
 
 - **El país o el registro no está en el catálogo.** La cobertura no es igual en todas partes, así que revísala primero.
 - **Necesitas rastreo GPS, rutas o diagnóstico de vehículos.** SmartFleet revisa documentos y registros, no la ubicación.
 - **Necesitas monitoreo continuo de flotas fuera de Colombia.** En otros países hay consultas individuales de vehículos o conductores.
 - **Necesitas que alguien decida por ti.** Verifik entrega datos, puntajes y alertas. Tu empresa decide si acepta a una persona, una empresa o un vehículo.
+
+</div>
 
 ## Preguntas frecuentes
 
