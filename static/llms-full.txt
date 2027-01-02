@@ -71,42 +71,71 @@ Verifik checks people, companies, vehicles and documents through one account. It
 
 Use this page to decide whether Verifik fits your case and where to start.
 
+[Start with the Quickstart](/quickstart) [Search the catalog](/smartcheck)
+
 ## Find the right product
 
-| You need to | Use | Start here |
-| --- | --- | --- |
-| Check a person's identity document against a registry | SmartCheck and the identity APIs | [Identity APIs](/identity-validation) |
-| Register new customers with document, face and database checks | SmartEnroll | [SmartEnroll](/smartenroll) |
-| Verify that a company exists and who represents it (KYB) | Business APIs | [KYB guide](/business-validation/kyb-business-verification-guide) |
-| Look up a vehicle by plate or VIN | Vehicle APIs | [Vehicle APIs](/vehicle-validation) |
-| Keep watching a fleet's insurance, inspections, fines and licenses | SmartFleet (Colombia) | [SmartFleet](/smart-fleet) |
-| Screen people or companies against sanctions and background lists | Background check APIs | [Background checks](/background-check) |
-| Detect a photographed, printed or edited identity document | Document Liveness | [Document Liveness](/resources/document-liveness) |
-| Confirm that a real person is in front of the camera | Face Liveness, iBeta Level 2 | [Biometrics](/biometrics) |
-| Read the fields of an identity document | SmartScan | [SmartScan](/smart-scan) |
-| Let users sign in without a password | SmartAccess | [SmartAccess](/smartaccess) |
-| Run the same check on a file with many rows | SmartBatch | [SmartBatch](/smart-batch) |
-| Combine several checks in one scored report | SmartReports | [SmartReports](/smart-reports) |
-| Let an AI assistant run checks | Verifik MCP | [AI & MCP](/ai/mcp) |
+### Check people
+
+- [Identity APIs](/identity-validation) Check a person's identity document against a registry
+- [SmartEnroll](/smartenroll) Register new customers with document, face and database checks
+- [Background checks](/background-check) Screen people or companies against sanctions and background lists
+- [SmartAccess](/smartaccess) Let users sign in without a password
+
+### Check companies and vehicles
+
+- [KYB guide](/business-validation/kyb-business-verification-guide) Verify that a company exists and who represents it
+- [Vehicle APIs](/vehicle-validation) Look up a vehicle by plate or VIN
+- [SmartFleet](/smart-fleet) Keep watching a fleet's insurance, inspections, fines and licenses in Colombia
+
+### Check documents and faces
+
+- [Document Liveness](/resources/document-liveness) Detect a photographed, printed or edited identity document
+- [Biometrics](/biometrics) Confirm that a real person is in front of the camera, with iBeta Level 2 face liveness
+- [SmartScan](/smart-scan) Read the fields of an identity document
+
+### Run many checks or automate them
+
+- [SmartBatch](/smart-batch) Run the same check on a file with many rows
+- [SmartReports](/smart-reports) Combine several checks in one scored report
+- [AI & MCP](/ai/mcp) Let an AI assistant run checks
 
 ## Where each type of check is available
 
-| Type of check | Countries documented here |
-| --- | --- |
-| Vehicles | Argentina, Bolivia, Brazil, Canada, Chile, Colombia, Costa Rica, Ecuador, Mexico, Paraguay, Peru, Spain, United States |
-| Driver licenses | Canada, Chile, Colombia, Peru, United States |
-| Identity | 29 countries, including Argentina, Brazil, Chile, Colombia, Mexico, Peru, Spain and the United States |
-| Companies | 39 countries and territories, plus EU VAT and global company identifiers |
-| Background and sanctions | 39 countries, plus European Union and global lists |
+The number above each column is how many countries this site documents for that check. The table shows Latin American countries with more coverage, plus Canada, Spain and the United States. "Drivers" means driver licenses, and "Background" includes sanctions lists.
+
+| Country | **29** Identity | **39** Companies | **13** Vehicles | **5** Drivers | **39** Background |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Argentina | ✓ | ✓ | ✓ |   | ✓ |
+| Bolivia | ✓ | ✓ | ✓ |   | ✓ |
+| Brazil | ✓ | ✓ | ✓ |   | ✓ |
+| Canada | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Chile | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Colombia | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Costa Rica | ✓ | ✓ | ✓ |   | ✓ |
+| Ecuador | ✓ | ✓ | ✓ |   | ✓ |
+| Mexico | ✓ | ✓ | ✓ |   | ✓ |
+| Panama | ✓ | ✓ |   |   | ✓ |
+| Paraguay | ✓ | ✓ | ✓ |   | ✓ |
+| Peru | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Spain | ✓ | ✓ | ✓ |   | ✓ |
+| United States | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Uruguay | ✓ | ✓ |   |   | ✓ |
+| Venezuela | ✓ | ✓ |   |   | ✓ |
 
 The information returned changes by country, and some checks cover only a state or a city. Look for your country in [SmartCheck](/smartcheck) before you decide.
 
 ## How pricing works
 
-- You can start with pay-as-you-go: no monthly fee and a minimum top-up of $10.
-- Registry checks start at $0.05 per call, and the median list price is $0.30.
-- Paid plans lower the price of most calls.
-- Prices are public. See [Plans & Pricing](/plans-and-pricing) and the [price of each API](https://verifik.co/en/pricing/).
+**$0** Monthly fee with pay-as-you-go
+
+**$10** Minimum top-up
+
+**$0.05** Registry checks start here, per call
+
+**$0.30** Median list price of registry checks, per call
+
+Paid plans lower the price of most calls. Prices are public. See [Plans & Pricing](/plans-and-pricing) and the [price of each API](https://verifik.co/en/pricing/).
 
 ## When Verifik is not the right choice
 
