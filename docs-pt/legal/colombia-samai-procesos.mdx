@@ -1,0 +1,338 @@
+---
+id: colombia-samai-procesos
+title: "Colômbia — Busca de processos SAMAI"
+description: "Busque casos administrativos públicos do SAMAI por radicado de 23 dígitos e código de corporação."
+sidebar_label: "🇨🇴 Colômbia — Processos SAMAI"
+slug: /legal/colombia-samai-procesos
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colômbia — Busca de processos SAMAI
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/samai/procesos"}
+	title={"🇨🇴 Colômbia — Busca de processos SAMAI"}
+	summary={"Envie radicado e corporacion. page é opcional."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Formato da resposta."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "JWT do cliente."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "Casos administrativos encontrados.",
+		"body": {
+			"data": {
+				"radicado": "11001999900020260022300",
+				"corporacion": "1100103",
+				"found": true,
+				"processes": [
+					{
+						"radicado": "11001999900020260022300",
+						"corporacion": "1100103",
+						"despacho": "DESPACHO DEMO",
+						"ponente": "PONENTE DEMO",
+						"clase": "ACCIONES DE TUTELA",
+						"asunto": "ASUNTO DEMO",
+						"demandante": "MATEO VERIFIK",
+						"demandado": "ENTIDAD DEMO",
+						"fechaIngreso": "2026-03-01",
+						"vigente": true,
+						"esPrivado": false,
+						"guid": "demo-guid-001"
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"pageSize": 10,
+					"total": 1,
+					"pages": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 404,
+		"id": "404",
+		"label": "404",
+		"description": "Nenhum registro encontrado.",
+		"body": {
+			"code": "NotFound",
+			"message": "No registra información en SAMAI."
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 parâmetros",
+		"description": "Parâmetros ausentes ou inválidos.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"radicado\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-invalid",
+		"label": "409 consulta inválida",
+		"description": "A fonte rejeitou a consulta.",
+		"body": {
+			"code": "Conflict",
+			"message": "invalid_samai_query"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 fonte",
+		"description": "Fonte indisponível.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 créditos",
+		"description": "Créditos insuficientes.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": true,
+		"example": "11001999900020260022300",
+		"description": "Radicado de 23 dígitos."
+	},
+	{
+		"name": "corporacion",
+		"type": "string",
+		"required": true,
+		"example": "1100103",
+		"description": "Código de corporação, 4-12 dígitos, do catálogo SAMAI."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "Página de resultados. O tamanho da página é 10."
+	}
+]}
+	sampleQuery={{
+	"radicado": "11001999900020260022300",
+	"corporacion": "1100103"
+}}
+/>
+
+Este endpoint busca casos administrativos públicos. Obtenha `corporacion` em [corporações SAMAI](/verifik-pt/legal/colombia-samai-corporaciones). A resposta inclui juízo, partes, classe, assunto, data de entrada e a marca de privado. Actuaciones não são devolvidas.
+
+Consultas reais custam **$0.10** quando a busca é bem-sucedida. Falhas e resultados não encontrados não são cobrados.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/samai/procesos
+```
+
+Uma correspondência devolve `found: true` e até 10 processos por página. Sem correspondência devolve 404.
+
+### Cabeçalhos
+
+| Parâmetro | Valor | Descrição |
+| --- | --- | --- |
+| Accept | `application/json` | Formato da resposta. |
+| Authorization | `Bearer <token>` | JWT do cliente. |
+
+### Parâmetros
+
+| Parâmetro | Tipo | Obrigatório | Descrição | Exemplo |
+| --- | --- | --- | --- | --- |
+| `radicado` | string | Sim | Radicado de 23 dígitos. | `11001999900020260022300` |
+| `corporacion` | string | Sim | Código de corporação de 4-12 dígitos. | `1100103` |
+| `page` | string | Não | Número da página. | `1` |
+
+### Requisição
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/samai/procesos", {
+	params: {"radicado":"11001999900020260022300","corporacion":"1100103"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/samai/procesos"
+params = {"radicado":"11001999900020260022300","corporacion":"1100103"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/samai/procesos?radicado=11001999900020260022300&corporacion=1100103" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Resposta
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": {
+    "radicado": "11001999900020260022300",
+    "corporacion": "1100103",
+    "found": true,
+    "processes": [
+      {
+        "radicado": "11001999900020260022300",
+        "corporacion": "1100103",
+        "despacho": "DESPACHO DEMO",
+        "ponente": "PONENTE DEMO",
+        "clase": "ACCIONES DE TUTELA",
+        "asunto": "ASUNTO DEMO",
+        "demandante": "MATEO VERIFIK",
+        "demandado": "ENTIDAD DEMO",
+        "fechaIngreso": "2026-03-01",
+        "vigente": true,
+        "esPrivado": false,
+        "guid": "demo-guid-001"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "pageSize": 10,
+      "total": 1,
+      "pages": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="404" label="404">
+
+```json
+{
+  "code": "NotFound",
+  "message": "No registra información en SAMAI."
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 parâmetros">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"radicado\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-invalid" label="409 consulta inválida">
+
+```json
+{
+  "code": "Conflict",
+  "message": "invalid_samai_query"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 fonte">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 créditos">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+Um token de sandbox devolve o exemplo abaixo e não desconta créditos. A validação da solicitação continua valendo.
+
+| Cenário | Parâmetros | Resultado |
+| --- | --- | --- |
+| Exemplo | `radicado=11001999900020260022300` e `corporacion=1100103` | 200 com um caso de amostra |
+| Radicado inválido | `radicado=123` | 409 `MissingParameter` |
+
+### Observações
+
+- `radicado` e `corporacion` são obrigatórios.
+- Actuaciones não são incluídas.
+- Preço: $0.10 por consulta real bem-sucedida.
+- Liste os códigos em [corporações SAMAI](/verifik-pt/legal/colombia-samai-corporaciones).

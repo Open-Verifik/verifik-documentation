@@ -1,0 +1,466 @@
+---
+id: colombia-tyba-procesos
+title: "Colômbia — Busca de processos TYBA"
+description: "Busque processos judiciais TYBA por tipo e número de documento, com detalhe opcional da página."
+sidebar_label: "🇨🇴 Colômbia — Processos TYBA"
+slug: /legal/colombia-tyba-procesos
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colômbia — Busca de processos TYBA
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/tyba/procesos"}
+	title={"🇨🇴 Colômbia — Busca de processos TYBA"}
+	summary={"Envie documentType e documentNumber. Opcionais: page, includeDetail, radicado."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Formato da resposta."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "JWT do cliente."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 encontrado",
+		"description": "Processos encontrados.",
+		"body": {
+			"data": {
+				"found": true,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [
+					{
+						"radicado": "05001999900020060014800",
+						"caseClass": "Conflicto de Competencia",
+						"department": "ANTIOQUIA",
+						"city": "MEDELLIN",
+						"court": "TRIBUNAL DEMO",
+						"private": false
+					}
+				],
+				"detail": null,
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-detail",
+		"label": "200 detalhe",
+		"description": "includeDetail devolveu partes e atos.",
+		"body": {
+			"data": {
+				"found": true,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [
+					{
+						"radicado": "05001999900020060014800",
+						"caseClass": "Conflicto de Competencia",
+						"department": "ANTIOQUIA",
+						"city": "MEDELLIN",
+						"court": "TRIBUNAL DEMO",
+						"private": false
+					}
+				],
+				"detail": {
+					"radicado": "05001999900020060014800",
+					"caseType": "Ordinario",
+					"caseClass": "Conflicto de Competencia",
+					"department": "ANTIOQUIA",
+					"city": "MEDELLIN",
+					"court": "TRIBUNAL DEMO",
+					"subjects": [
+						{
+							"role": "Demandante",
+							"summoned": "No",
+							"documentType": "CC",
+							"documentNumber": "10000001",
+							"name": "MATEO VERIFIK",
+							"registeredAt": "2026-01-15"
+						}
+					],
+					"actions": [
+						{
+							"cycle": "1",
+							"actionType": "AUTO",
+							"actionDate": "2026-02-01",
+							"registeredAt": "2026-02-02"
+						}
+					]
+				},
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 vazio",
+		"description": "Nenhum processo nesta página.",
+		"body": {
+			"data": {
+				"found": false,
+				"documentType": "CC",
+				"documentNumber": "10000001",
+				"processes": [],
+				"detail": null,
+				"pagination": {
+					"page": 1,
+					"totalPages": 1,
+					"totalRows": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 parâmetros",
+		"description": "Parâmetros ausentes ou inválidos.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"documentNumber\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 fonte",
+		"description": "Fonte indisponível.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 créditos",
+		"description": "Créditos insuficientes.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "documentType",
+		"type": "string",
+		"required": true,
+		"example": "CC",
+		"description": "CC, NIT, CE, TI, PA, RC, PEP ou PPT."
+	},
+	{
+		"name": "documentNumber",
+		"type": "string",
+		"required": true,
+		"example": "10000001",
+		"description": "Número do documento, máximo de 15 caracteres."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "Página de resultados. Cada página tem até 100 linhas."
+	},
+	{
+		"name": "includeDetail",
+		"type": "string",
+		"required": false,
+		"example": "true",
+		"description": "true ou false. Se true, envie também radicado para carregar partes e atos."
+	},
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": false,
+		"example": "05001999900020060014800",
+		"description": "Radicado de 23 dígitos presente na página pedida."
+	}
+]}
+	sampleQuery={{
+	"documentType": "CC",
+	"documentNumber": "10000001"
+}}
+/>
+
+Este endpoint devolve uma página de processos TYBA para um documento. Linhas privadas são incluídas com `private: true` e não podem ser abertas para detalhe. Quando `includeDetail=true` e `radicado` é uma linha pública dessa página, a resposta também inclui partes e atos. Se esse radicado estiver ausente ou for privado, `detail` é null.
+
+Consultas reais custam **$0.15** quando a busca é bem-sucedida. Falhas e resultados não encontrados não são cobrados.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/rama/tyba/procesos
+```
+
+Uma página sem linhas devolve HTTP 200 com `found: false`. Resultados grandes podem ocupar muitas páginas; peça uma página por vez.
+
+### Cabeçalhos
+
+| Parâmetro | Valor | Descrição |
+| --- | --- | --- |
+| Accept | `application/json` | Formato da resposta. |
+| Authorization | `Bearer <token>` | JWT do cliente. |
+
+### Parâmetros
+
+| Parâmetro | Tipo | Obrigatório | Descrição | Exemplo |
+| --- | --- | --- | --- | --- |
+| `documentType` | string | Sim | CC, NIT, CE, TI, PA, RC, PEP ou PPT. | `CC` |
+| `documentNumber` | string | Sim | Máximo de 15 caracteres. | `10000001` |
+| `page` | string | Não | Número da página. | `1` |
+| `includeDetail` | string | Não | true ou false. | `true` |
+| `radicado` | string | Condicional | Obrigatório quando includeDetail é true. | `05001999900020060014800` |
+
+### Requisição
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/tyba/procesos", {
+	params: {"documentType":"CC","documentNumber":"10000001"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/tyba/procesos"
+params = {"documentType":"CC","documentNumber":"10000001"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/tyba/procesos?documentType=CC&documentNumber=10000001" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Resposta
+
+<Tabs>
+  <TabItem value="200-found" label="200 encontrado" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [
+      {
+        "radicado": "05001999900020060014800",
+        "caseClass": "Conflicto de Competencia",
+        "department": "ANTIOQUIA",
+        "city": "MEDELLIN",
+        "court": "TRIBUNAL DEMO",
+        "private": false
+      }
+    ],
+    "detail": null,
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-detail" label="200 detalhe">
+
+```json
+{
+  "data": {
+    "found": true,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [
+      {
+        "radicado": "05001999900020060014800",
+        "caseClass": "Conflicto de Competencia",
+        "department": "ANTIOQUIA",
+        "city": "MEDELLIN",
+        "court": "TRIBUNAL DEMO",
+        "private": false
+      }
+    ],
+    "detail": {
+      "radicado": "05001999900020060014800",
+      "caseType": "Ordinario",
+      "caseClass": "Conflicto de Competencia",
+      "department": "ANTIOQUIA",
+      "city": "MEDELLIN",
+      "court": "TRIBUNAL DEMO",
+      "subjects": [
+        {
+          "role": "Demandante",
+          "summoned": "No",
+          "documentType": "CC",
+          "documentNumber": "10000001",
+          "name": "MATEO VERIFIK",
+          "registeredAt": "2026-01-15"
+        }
+      ],
+      "actions": [
+        {
+          "cycle": "1",
+          "actionType": "AUTO",
+          "actionDate": "2026-02-01",
+          "registeredAt": "2026-02-02"
+        }
+      ]
+    },
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 vazio">
+
+```json
+{
+  "data": {
+    "found": false,
+    "documentType": "CC",
+    "documentNumber": "10000001",
+    "processes": [],
+    "detail": null,
+    "pagination": {
+      "page": 1,
+      "totalPages": 1,
+      "totalRows": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 parâmetros">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"documentNumber\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 fonte">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 créditos">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+Um token de sandbox devolve o exemplo abaixo e não desconta créditos. A validação da solicitação continua valendo.
+
+O sandbox devolve um processo público de exemplo e deixa `detail` como null, mesmo com `includeDetail=true`.
+
+### Observações
+
+- `documentType` deve ser CC, NIT, CE, TI, PA, RC, PEP ou PPT.
+- `documentNumber` aceita no máximo 15 caracteres.
+- Preço: $0.15 por consulta real bem-sucedida.

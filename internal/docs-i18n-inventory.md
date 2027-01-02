@@ -1,9 +1,9 @@
 # Docs i18n — canonical endpoint inventory
 
-Generated: 2027-01-01T22:16:51.462Z
+Generated: 2027-01-02T08:24:49.260Z
 
-- **Files scanned:** 924
-- **Unique endpoint URLs:** 532
+- **Files scanned:** 933
+- **Unique endpoint URLs:** 541
 - **Duplicate URL groups (SEO / aliases):** 59
 - **Docs without `### Endpoint` block:** 313
 
@@ -13,7 +13,7 @@ Generated: 2027-01-01T22:16:51.462Z
 | --- | ---: | --- |
 | P0 | 27 | vehicle-validation/colombia |
 | P1 | 30 | vehicle-validation (other countries) |
-| P2 | 475 | identity, biometrics, resources, etc. |
+| P2 | 484 | identity, biometrics, resources, etc. |
 
 ## Duplicate URLs (keep one canonical; others are usually SEO)
 
@@ -351,6 +351,7 @@ Generated: 2027-01-01T22:16:51.462Z
 | P0 | `v2/co/fasecolda/sinister` | `vehicle-validation/colombia/fasecolda-sinister-verification.mdx` |
 | P0 | `v2/co/fasecolda/values-by-code` | `vehicle-validation/colombia/fasecolda-vehicle-by-code.mdx` |
 | P0 | `v2/co/fasecolda/values-by-plate` | `vehicle-validation/colombia/fasecolda-values-by-plate.mdx` |
+| P2 | `v2/co/fiscalia/caso` | `legal/colombia-fiscalia-caso.mdx` |
 | P2 | `v2/co/foreigner-id/ce` | `identity/colombia-ce.mdx` |
 | P2 | `v2/co/foreigner-id/pep` | `identity-validation/colombia/special-stay-permit-pep.mdx` |
 | P2 | `v2/co/foreigner-id/ppt` | `identity/colombia-ppt.mdx` |
@@ -371,11 +372,16 @@ Generated: 2027-01-01T22:16:51.462Z
 | P2 | `v2/co/procuraduria` | `identity/colombia-procuraduria.mdx` |
 | P2 | `v2/co/procuraduria/antecedentes` | `background-check/colombia-disciplinary-records-attorneys-office.mdx` |
 | P2 | `v2/co/rama/abogados` | `legal/lawyer-verification.mdx` |
+| P2 | `v2/co/rama/audiencias` | `legal/colombia-judicial-audiencias.mdx` |
+| P2 | `v2/co/rama/audiencias/agenda` | `legal/colombia-judicial-audiencias-agenda.mdx` |
 | P2 | `v2/co/rama/certificado/vigencia` | `legal/certificate-of-validity-for-legal-professionals.mdx` |
 | P2 | `v2/co/rama/jepms` | `background-check/colombia-rama-jepms.mdx` |
 | P2 | `v2/co/rama/juzgado/expedientes` | `legal/colombia-judicial-records.mdx` |
-| P2 | `v2/co/rama/proceso` | `legal/retrieve-details-of-a-legal-process-by-number.mdx` |
+| P2 | `v2/co/rama/proceso/{processnumber}` | `legal/retrieve-details-of-a-legal-process-by-number.mdx` |
 | P2 | `v2/co/rama/procesos` | `legal/colombian-legal-processes.mdx` |
+| P2 | `v2/co/rama/publicaciones` | `legal/colombia-judicial-publicaciones.mdx` |
+| P2 | `v2/co/rama/radicado` | `legal/colombia-judicial-radicado.mdx` |
+| P2 | `v2/co/rama/tyba/procesos` | `legal/colombia-tyba-procesos.mdx` |
 | P2 | `v2/co/registraduria/certificado` | `identity/colombia-registraduria-certificate.mdx` |
 | P2 | `v2/co/registraduria/matrimonio` | `identity/colombia-registraduria-matrimonio.mdx` |
 | P2 | `v2/co/registraduria/serial` | `identity/colombia-registraduria-serial.mdx` |
@@ -390,6 +396,8 @@ Generated: 2027-01-01T22:16:51.462Z
 | P0 | `v2/co/runt/vehicle-by-plate-simplified` | `vehicle-validation/colombia/runt-vehicle-by-plate-simplified.mdx` |
 | P0 | `v2/co/runt/vehicle-by-vin` | `vehicle-validation/colombia/runt-vehicle-by-vin.mdx` |
 | P0 | `v2/co/runt/vehiculo` | `vehicle-validation/colombia/runt-vehicle-soat-rtm.md` |
+| P2 | `v2/co/samai/corporaciones` | `legal/colombia-samai-corporaciones.mdx` |
+| P2 | `v2/co/samai/procesos` | `legal/colombia-samai-procesos.mdx` |
 | P2 | `v2/co/sena/certificados` | `certificates/sena-certificates.mdx` |
 | P0 | `v2/co/sibga/valuation` | `vehicle-validation/colombia/sibga-vehicle-valuation.mdx` |
 | P2 | `v2/co/sicaac/cases` | `legal/colombia-sicaac-cases.mdx` |
@@ -414,6 +422,7 @@ Generated: 2027-01-01T22:16:51.462Z
 | P2 | `v2/communication/whatsapp` | `communication/whatsapp.mdx` |
 | P2 | `v2/cost-centers` | `resources/cost-centers/create-a-cost-center.mdx` |
 | P2 | `v2/cost-centers/{id}` | `resources/cost-centers/delete-a-cost-center.mdx` |
+| P2 | `v2/court-monitoring/portfolios` | `legal/colombia-court-case-monitoring.mdx` |
 | P2 | `v2/cr/cedula` | `identity/costa-rica.mdx` |
 | P2 | `v2/cr/company` | `business-validation/costa-rica.mdx` |
 | P2 | `v2/cr/politically-exposed-persons` | `background-check/costa-rica-politically-exposed-persons.mdx` |

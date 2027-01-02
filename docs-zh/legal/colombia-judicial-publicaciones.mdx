@@ -1,0 +1,406 @@
+---
+id: colombia-judicial-publicaciones
+title: "哥伦比亚 — 司法公告"
+description: "按日期范围、法院、地点、类别或 radicado 列出 Rama Judicial 程序公告。"
+sidebar_label: "🇨🇴 哥伦比亚 — 司法公告"
+slug: /legal/colombia-judicial-publicaciones
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# 哥伦比亚 — 司法公告
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/publicaciones"}
+	title={"🇨🇴 哥伦比亚 — 司法公告"}
+	summary={"fromDate 和 toDate 为必填。可选筛选：courtCode、department、city、category、radicado、page。"}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "响应格式。"
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "客户端 JWT。"
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 有结果",
+		"description": "找到公告。",
+		"body": {
+			"data": {
+				"found": true,
+				"publications": [
+					{
+						"id": "289365682",
+						"title": "Notificacion por Estado No.172",
+						"category": "Notificaciones por Estados",
+						"department": "NARIÑO",
+						"city": "PASTO",
+						"court": "520013110004 - JUZGADO DEMO",
+						"courtCode": "520013110004",
+						"publicationDate": "2026-12-05",
+						"detailUrl": "https://example.com/publicaciones/289365682",
+						"documents": [
+							"https://example.com/documents/demo.pdf"
+						],
+						"processRefs": [
+							"2026-00373"
+						],
+						"radicados": [
+							"52001311000420260037300"
+						]
+					}
+				],
+				"pagination": {
+					"from": 1,
+					"to": 1,
+					"total": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 无结果",
+		"description": "没有匹配的公告。",
+		"body": {
+			"data": {
+				"found": false,
+				"publications": [],
+				"pagination": {
+					"from": 0,
+					"to": 0,
+					"total": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 参数",
+		"description": "参数缺失或无效。",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"fromDate\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-category",
+		"label": "409 类别",
+		"description": "未知类别。",
+		"body": {
+			"code": "Conflict",
+			"message": "unknown_category"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 数据源",
+		"description": "数据源不可用。",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 额度",
+		"description": "额度不足。",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "fromDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-12-01",
+		"description": "开始日期，YYYY-MM-DD。"
+	},
+	{
+		"name": "toDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-12-05",
+		"description": "结束日期，YYYY-MM-DD。"
+	},
+	{
+		"name": "courtCode",
+		"type": "string",
+		"required": false,
+		"example": "520013110004",
+		"description": "可选的 12 位法院代码。"
+	},
+	{
+		"name": "department",
+		"type": "string",
+		"required": false,
+		"example": "NARIÑO",
+		"description": "可选省份筛选。"
+	},
+	{
+		"name": "city",
+		"type": "string",
+		"required": false,
+		"example": "PASTO",
+		"description": "可选城市筛选。"
+	},
+	{
+		"name": "category",
+		"type": "string",
+		"required": false,
+		"example": "Edictos",
+		"description": "可选类别名称或数字 id。"
+	},
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": false,
+		"example": "11001999900120260012300",
+		"description": "可选的 23 位 radicado。用于缩小法院范围并保留匹配公告。"
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "结果页。"
+	}
+]}
+	sampleQuery={{
+	"fromDate": "2026-12-01",
+	"toDate": "2026-12-05",
+	"courtCode": "520013110004"
+}}
+/>
+
+该端点列出程序公告。每条记录可包含稳定 id、类别、法院、公告日期、文件链接，以及从附件 PDF 读取的案件编号。详情和 PDF 仅为当页前 10 条补全。
+
+正式查询成功时收取 **$0.10**。失败或未找到结果的查询不收费。
+
+
+
+### 端点
+
+```http
+GET https://api.verifik.co/v2/co/rama/publicaciones
+```
+
+没有匹配公告时返回 HTTP 200 且 `found: false`。未知类别返回 409 `unknown_category`。
+
+### 请求头
+
+| 参数 | 值 | 说明 |
+| --- | --- | --- |
+| Accept | `application/json` | 响应格式。 |
+| Authorization | `Bearer <token>` | 客户端 JWT。 |
+
+### 参数
+
+| 参数 | 类型 | 必填 | 说明 | 示例 |
+| --- | --- | --- | --- | --- |
+| `fromDate` | string | 是 | YYYY-MM-DD。 | `2026-12-01` |
+| `toDate` | string | 是 | YYYY-MM-DD。 | `2026-12-05` |
+| `courtCode` | string | 否 | 12 位法院代码。 | `520013110004` |
+| `department` | string | 否 | 省份名称。 | `NARIÑO` |
+| `city` | string | 否 | 城市名称。 | `PASTO` |
+| `category` | string | 否 | 类别名称或 id。 | `Edictos` |
+| `radicado` | string | 否 | 23 位 radicado。 | `11001999900120260012300` |
+| `page` | string | 否 | 页码。 | `1` |
+
+### 请求
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/publicaciones", {
+	params: {"fromDate":"2026-12-01","toDate":"2026-12-05","courtCode":"520013110004"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/publicaciones"
+params = {"fromDate":"2026-12-01","toDate":"2026-12-05","courtCode":"520013110004"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/publicaciones?fromDate=2026-12-01&toDate=2026-12-05&courtCode=520013110004" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### 响应
+
+<Tabs>
+  <TabItem value="200-found" label="200 有结果" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "publications": [
+      {
+        "id": "289365682",
+        "title": "Notificacion por Estado No.172",
+        "category": "Notificaciones por Estados",
+        "department": "NARIÑO",
+        "city": "PASTO",
+        "court": "520013110004 - JUZGADO DEMO",
+        "courtCode": "520013110004",
+        "publicationDate": "2026-12-05",
+        "detailUrl": "https://example.com/publicaciones/289365682",
+        "documents": [
+          "https://example.com/documents/demo.pdf"
+        ],
+        "processRefs": [
+          "2026-00373"
+        ],
+        "radicados": [
+          "52001311000420260037300"
+        ]
+      }
+    ],
+    "pagination": {
+      "from": 1,
+      "to": 1,
+      "total": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 无结果">
+
+```json
+{
+  "data": {
+    "found": false,
+    "publications": [],
+    "pagination": {
+      "from": 0,
+      "to": 0,
+      "total": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 参数">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"fromDate\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-category" label="409 类别">
+
+```json
+{
+  "code": "Conflict",
+  "message": "unknown_category"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 数据源">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 额度">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## 沙盒
+
+沙盒令牌返回下方固定样例，不扣减额度。请求校验仍然生效。
+
+沙盒返回一条样例公告，不访问数据源。`fromDate` 和 `toDate` 仍然必填。
+
+### 备注
+
+- 日期必须是 YYYY-MM-DD。
+- 已知类别包括 Edictos、Notificaciones por Estados、Sentencias 和 Traslados especiales y ordinarios。
+- 可以只发送 23 位 radicado 而不发送 courtCode；前 12 位会作为法院代码。
+- 价格：每次成功的正式查询 $0.10。

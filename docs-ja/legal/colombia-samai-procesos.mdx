@@ -1,0 +1,338 @@
+---
+id: colombia-samai-procesos
+title: "コロンビア — SAMAI 事件検索"
+description: "23 桁の radicado と機関コードで公開 SAMAI 行政事件を検索します。"
+sidebar_label: "🇨🇴 コロンビア — SAMAI 事件"
+slug: /legal/colombia-samai-procesos
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# コロンビア — SAMAI 事件検索
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/samai/procesos"}
+	title={"🇨🇴 コロンビア — SAMAI 事件検索"}
+	summary={"radicado と corporacion を送ります。page は任意です。"}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "応答形式です。"
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "クライアント JWT です。"
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "行政事件が見つかりました。",
+		"body": {
+			"data": {
+				"radicado": "11001999900020260022300",
+				"corporacion": "1100103",
+				"found": true,
+				"processes": [
+					{
+						"radicado": "11001999900020260022300",
+						"corporacion": "1100103",
+						"despacho": "DESPACHO DEMO",
+						"ponente": "PONENTE DEMO",
+						"clase": "ACCIONES DE TUTELA",
+						"asunto": "ASUNTO DEMO",
+						"demandante": "MATEO VERIFIK",
+						"demandado": "ENTIDAD DEMO",
+						"fechaIngreso": "2026-03-01",
+						"vigente": true,
+						"esPrivado": false,
+						"guid": "demo-guid-001"
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"pageSize": 10,
+					"total": 1,
+					"pages": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 404,
+		"id": "404",
+		"label": "404",
+		"description": "記録が見つかりません。",
+		"body": {
+			"code": "NotFound",
+			"message": "No registra información en SAMAI."
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 パラメータ",
+		"description": "パラメータの欠落または不正。",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"radicado\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-invalid",
+		"label": "409 不正な照会",
+		"description": "ソースが照会を拒否しました。",
+		"body": {
+			"code": "Conflict",
+			"message": "invalid_samai_query"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 ソース",
+		"description": "ソースを利用できません。",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 クレジット",
+		"description": "クレジット不足。",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": true,
+		"example": "11001999900020260022300",
+		"description": "23 桁の radicado。"
+	},
+	{
+		"name": "corporacion",
+		"type": "string",
+		"required": true,
+		"example": "1100103",
+		"description": "SAMAI 一覧の機関コード。4〜12 桁。"
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "結果ページ。ページサイズは 10 です。"
+	}
+]}
+	sampleQuery={{
+	"radicado": "11001999900020260022300",
+	"corporacion": "1100103"
+}}
+/>
+
+このエンドポイントは公開の行政事件を検索します。`corporacion` は [SAMAI 機関一覧](/verifik-ja/legal/colombia-samai-corporaciones) から取得します。応答には裁判所、当事者、種別、件名、受付日、非公開フラグが含まれます。actuaciones は返りません。
+
+本番照会が成功すると **$0.10** が課金されます。失敗または該当なしの照会は課金されません。
+
+
+
+### エンドポイント
+
+```http
+GET https://api.verifik.co/v2/co/samai/procesos
+```
+
+一致すると `found: true` と 1 ページ最大 10 件を返します。一致がなければ 404 です。
+
+### ヘッダー
+
+| パラメータ | 値 | 説明 |
+| --- | --- | --- |
+| Accept | `application/json` | 応答形式です。 |
+| Authorization | `Bearer <token>` | クライアント JWT です。 |
+
+### パラメータ
+
+| パラメータ | 型 | 必須 | 説明 | 例 |
+| --- | --- | --- | --- | --- |
+| `radicado` | string | はい | 23 桁の radicado。 | `11001999900020260022300` |
+| `corporacion` | string | はい | 4〜12 桁の機関コード。 | `1100103` |
+| `page` | string | いいえ | ページ番号。 | `1` |
+
+### リクエスト
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/samai/procesos", {
+	params: {"radicado":"11001999900020260022300","corporacion":"1100103"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/samai/procesos"
+params = {"radicado":"11001999900020260022300","corporacion":"1100103"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/samai/procesos?radicado=11001999900020260022300&corporacion=1100103" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### レスポンス
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": {
+    "radicado": "11001999900020260022300",
+    "corporacion": "1100103",
+    "found": true,
+    "processes": [
+      {
+        "radicado": "11001999900020260022300",
+        "corporacion": "1100103",
+        "despacho": "DESPACHO DEMO",
+        "ponente": "PONENTE DEMO",
+        "clase": "ACCIONES DE TUTELA",
+        "asunto": "ASUNTO DEMO",
+        "demandante": "MATEO VERIFIK",
+        "demandado": "ENTIDAD DEMO",
+        "fechaIngreso": "2026-03-01",
+        "vigente": true,
+        "esPrivado": false,
+        "guid": "demo-guid-001"
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "pageSize": 10,
+      "total": 1,
+      "pages": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="404" label="404">
+
+```json
+{
+  "code": "NotFound",
+  "message": "No registra información en SAMAI."
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 パラメータ">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"radicado\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-invalid" label="409 不正な照会">
+
+```json
+{
+  "code": "Conflict",
+  "message": "invalid_samai_query"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 ソース">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 クレジット">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## サンドボックス
+
+サンドボックストークンは以下の固定応答を返し、クレジットを差し引きません。リクエスト検証は行われます。
+
+| シナリオ | パラメータ | 結果 |
+| --- | --- | --- |
+| 例 | `radicado=11001999900020260022300` と `corporacion=1100103` | サンプル事件 1 件付き 200 |
+| 不正な radicado | `radicado=123` | 409 `MissingParameter` |
+
+### メモ
+
+- `radicado` と `corporacion` は必須です。
+- actuaciones は含まれません。
+- 価格: 成功した本番照会ごとに $0.10。
+- [SAMAI 機関一覧](/verifik-ja/legal/colombia-samai-corporaciones) でコードを確認します。

@@ -2749,6 +2749,51 @@ const sidebars = {
 				},
 				{
 					type: "doc",
+					id: "legal/colombia-judicial-radicado",
+					label: "🇨🇴 Colômbia — Processo por radicado",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-samai-corporaciones",
+					label: "🇨🇴 Colômbia — Corporações SAMAI",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-samai-procesos",
+					label: "🇨🇴 Colômbia — Processos SAMAI",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-publicaciones",
+					label: "🇨🇴 Colômbia — Publicações judiciais",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-audiencias",
+					label: "🇨🇴 Colômbia — Audiências por radicado",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-judicial-audiencias-agenda",
+					label: "🇨🇴 Colômbia — Agenda de audiências",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-fiscalia-caso",
+					label: "🇨🇴 Colômbia — Caso da Fiscalía",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-tyba-procesos",
+					label: "🇨🇴 Colômbia — Processos TYBA",
+				},
+				{
+					type: "doc",
+					id: "legal/colombia-court-case-monitoring",
+					label: "🇨🇴 Colômbia — Monitoramento judicial",
+				},
+				{
+					type: "doc",
 					id: "legal/certificate-of-validity-for-legal-professionals",
 					label: "🇨🇴 Vigência de profissionais do direito colombianos",
 				},

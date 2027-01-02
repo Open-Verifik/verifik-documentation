@@ -1,0 +1,356 @@
+---
+id: colombia-judicial-audiencias-agenda
+title: "コロンビア — 裁判期日の予定"
+description: "日付範囲で Rama Judicial の裁判所予定を一覧します。"
+sidebar_label: "🇨🇴 コロンビア — 期日予定"
+slug: /legal/colombia-judicial-audiencias-agenda
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# コロンビア — 裁判期日の予定
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/audiencias/agenda"}
+	title={"🇨🇴 コロンビア — 裁判期日の予定"}
+	summary={"fromDate、toDate、12 桁の courtCode を送ります。"}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "応答形式です。"
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "クライアント JWT です。"
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 あり",
+		"description": "期日が見つかりました。",
+		"body": {
+			"data": {
+				"found": true,
+				"courtCode": "110019999001",
+				"fromDate": "2026-11-01",
+				"toDate": "2026-11-30",
+				"hearings": [
+					{
+						"id": "2026-100001",
+						"radicado": "11001999900120260012300",
+						"hearingType": "Libre",
+						"status": "Programada",
+						"scheduledAt": "2026-11-26T11:30:00",
+						"startTime": "11:30",
+						"courtCode": "110019999001",
+						"court": "Juzgado demo",
+						"city": "BOGOTÁ",
+						"department": "BOGOTÁ",
+						"room": "Sala 1",
+						"platform": "Videoconferencia",
+						"joinUrl": "https://example.com/hearings/demo",
+						"recordingUrl": null,
+						"notes": null
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"total": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 なし",
+		"description": "該当する期日はありません。",
+		"body": {
+			"data": {
+				"found": false,
+				"courtCode": "110019999001",
+				"fromDate": "2026-11-01",
+				"toDate": "2026-11-30",
+				"hearings": [],
+				"pagination": {
+					"page": 1,
+					"total": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 パラメータ",
+		"description": "パラメータの欠落または不正。",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"courtCode\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 ソース",
+		"description": "ソースを利用できません。",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 クレジット",
+		"description": "クレジット不足。",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "fromDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-11-01",
+		"description": "開始日。YYYY-MM-DD。"
+	},
+	{
+		"name": "toDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-11-30",
+		"description": "終了日。YYYY-MM-DD。"
+	},
+	{
+		"name": "courtCode",
+		"type": "string",
+		"required": true,
+		"example": "110019999001",
+		"description": "12 桁の裁判所コード。"
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "結果ページ。ページサイズは 20 です。"
+	}
+]}
+	sampleQuery={{
+	"fromDate": "2026-11-01",
+	"toDate": "2026-11-30",
+	"courtCode": "110019999001"
+}}
+/>
+
+このエンドポイントは 1 つの裁判所と日付範囲の期日を一覧します。各期日には状態、予定、法廷、ソースが返す公開の参加リンクや録画リンクが含まれることがあります。申請者の連絡先は含まれません。1 件の事件だけを見る場合は [radicado の期日](/verifik-ja/legal/colombia-judicial-audiencias) を使います。
+
+本番照会が成功すると **$0.10** が課金されます。失敗または該当なしの照会は課金されません。
+
+
+
+### エンドポイント
+
+```http
+GET https://api.verifik.co/v2/co/rama/audiencias/agenda
+```
+
+期日がない場合は HTTP 200 で `found: false` です。
+
+### ヘッダー
+
+| パラメータ | 値 | 説明 |
+| --- | --- | --- |
+| Accept | `application/json` | 応答形式です。 |
+| Authorization | `Bearer <token>` | クライアント JWT です。 |
+
+### パラメータ
+
+| パラメータ | 型 | 必須 | 説明 | 例 |
+| --- | --- | --- | --- | --- |
+| `fromDate` | string | はい | YYYY-MM-DD | `2026-11-01` |
+| `toDate` | string | はい | YYYY-MM-DD | `2026-11-30` |
+| `courtCode` | string | はい | 12 桁の裁判所コード。 | `110019999001` |
+| `page` | string | いいえ | ページ番号。 | `1` |
+
+### リクエスト
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/audiencias/agenda", {
+	params: {"fromDate":"2026-11-01","toDate":"2026-11-30","courtCode":"110019999001"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/audiencias/agenda"
+params = {"fromDate":"2026-11-01","toDate":"2026-11-30","courtCode":"110019999001"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/audiencias/agenda?fromDate=2026-11-01&toDate=2026-11-30&courtCode=110019999001" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### レスポンス
+
+<Tabs>
+  <TabItem value="200-found" label="200 あり" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "courtCode": "110019999001",
+    "fromDate": "2026-11-01",
+    "toDate": "2026-11-30",
+    "hearings": [
+      {
+        "id": "2026-100001",
+        "radicado": "11001999900120260012300",
+        "hearingType": "Libre",
+        "status": "Programada",
+        "scheduledAt": "2026-11-26T11:30:00",
+        "startTime": "11:30",
+        "courtCode": "110019999001",
+        "court": "Juzgado demo",
+        "city": "BOGOTÁ",
+        "department": "BOGOTÁ",
+        "room": "Sala 1",
+        "platform": "Videoconferencia",
+        "joinUrl": "https://example.com/hearings/demo",
+        "recordingUrl": null,
+        "notes": null
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "total": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 なし">
+
+```json
+{
+  "data": {
+    "found": false,
+    "courtCode": "110019999001",
+    "fromDate": "2026-11-01",
+    "toDate": "2026-11-30",
+    "hearings": [],
+    "pagination": {
+      "page": 1,
+      "total": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 パラメータ">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"courtCode\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 ソース">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 クレジット">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## サンドボックス
+
+サンドボックストークンは以下の固定応答を返し、クレジットを差し引きません。リクエスト検証は行われます。
+
+サンドボックスはサンプル期日を 1 件返します。必須の日付と裁判所パラメータは検証されます。
+
+### メモ
+
+- `courtCode` は 12 桁です。
+- 日付は YYYY-MM-DD です。
+- 価格: 成功した本番照会ごとに $0.10。
+- 事件単位の期日: [radicado の期日](/verifik-ja/legal/colombia-judicial-audiencias)。

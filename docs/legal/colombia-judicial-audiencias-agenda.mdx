@@ -1,0 +1,356 @@
+---
+id: colombia-judicial-audiencias-agenda
+title: "Colombia — Judicial hearings agenda"
+description: "List a Rama Judicial court agenda for a date range."
+sidebar_label: "🇨🇴 Colombia — Hearings agenda"
+slug: /legal/colombia-judicial-audiencias-agenda
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colombia — Judicial hearings agenda
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/audiencias/agenda"}
+	title={"Colombia — Judicial hearings agenda"}
+	summary={"Send fromDate, toDate, and a 12-digit courtCode."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Response format."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "Client JWT."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 found",
+		"description": "Hearings found.",
+		"body": {
+			"data": {
+				"found": true,
+				"courtCode": "110019999001",
+				"fromDate": "2026-11-01",
+				"toDate": "2026-11-30",
+				"hearings": [
+					{
+						"id": "2026-100001",
+						"radicado": "11001999900120260012300",
+						"hearingType": "Libre",
+						"status": "Programada",
+						"scheduledAt": "2026-11-26T11:30:00",
+						"startTime": "11:30",
+						"courtCode": "110019999001",
+						"court": "Juzgado demo",
+						"city": "BOGOTÁ",
+						"department": "BOGOTÁ",
+						"room": "Sala 1",
+						"platform": "Videoconferencia",
+						"joinUrl": "https://example.com/hearings/demo",
+						"recordingUrl": null,
+						"notes": null
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"total": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 empty",
+		"description": "No hearings matched.",
+		"body": {
+			"data": {
+				"found": false,
+				"courtCode": "110019999001",
+				"fromDate": "2026-11-01",
+				"toDate": "2026-11-30",
+				"hearings": [],
+				"pagination": {
+					"page": 1,
+					"total": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 params",
+		"description": "Missing or invalid parameters.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"courtCode\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 source",
+		"description": "Source unavailable.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 credits",
+		"description": "Insufficient credits.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "fromDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-11-01",
+		"description": "Start date, YYYY-MM-DD."
+	},
+	{
+		"name": "toDate",
+		"type": "string",
+		"required": true,
+		"example": "2026-11-30",
+		"description": "End date, YYYY-MM-DD."
+	},
+	{
+		"name": "courtCode",
+		"type": "string",
+		"required": true,
+		"example": "110019999001",
+		"description": "12-digit court code."
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "Result page. Page size is 20."
+	}
+]}
+	sampleQuery={{
+	"fromDate": "2026-11-01",
+	"toDate": "2026-11-30",
+	"courtCode": "110019999001"
+}}
+/>
+
+This endpoint lists hearings for one court and date range. Each hearing can include status, schedule, room, and public join or recording links when the source provides them. Applicant contact fields are omitted. To list hearings for one case, use [hearings by radicado](/legal/colombia-judicial-audiencias).
+
+Live calls cost **$0.10** when the lookup succeeds. Failed and not-found lookups are not charged.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/rama/audiencias/agenda
+```
+
+No hearings returns HTTP 200 with `found: false`.
+
+### Headers
+
+| Name | Value | Description |
+| --- | --- | --- |
+| Accept | `application/json` | Response format. |
+| Authorization | `Bearer <token>` | Client JWT. |
+
+### Parameters
+
+| Name | Type | Required | Description | Example |
+| --- | --- | --- | --- | --- |
+| `fromDate` | string | Yes | YYYY-MM-DD | `2026-11-01` |
+| `toDate` | string | Yes | YYYY-MM-DD | `2026-11-30` |
+| `courtCode` | string | Yes | 12-digit court code. | `110019999001` |
+| `page` | string | No | Page number. | `1` |
+
+### Request
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/audiencias/agenda", {
+	params: {"fromDate":"2026-11-01","toDate":"2026-11-30","courtCode":"110019999001"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/audiencias/agenda"
+params = {"fromDate":"2026-11-01","toDate":"2026-11-30","courtCode":"110019999001"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/audiencias/agenda?fromDate=2026-11-01&toDate=2026-11-30&courtCode=110019999001" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Response
+
+<Tabs>
+  <TabItem value="200-found" label="200 found" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "courtCode": "110019999001",
+    "fromDate": "2026-11-01",
+    "toDate": "2026-11-30",
+    "hearings": [
+      {
+        "id": "2026-100001",
+        "radicado": "11001999900120260012300",
+        "hearingType": "Libre",
+        "status": "Programada",
+        "scheduledAt": "2026-11-26T11:30:00",
+        "startTime": "11:30",
+        "courtCode": "110019999001",
+        "court": "Juzgado demo",
+        "city": "BOGOTÁ",
+        "department": "BOGOTÁ",
+        "room": "Sala 1",
+        "platform": "Videoconferencia",
+        "joinUrl": "https://example.com/hearings/demo",
+        "recordingUrl": null,
+        "notes": null
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "total": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 empty">
+
+```json
+{
+  "data": {
+    "found": false,
+    "courtCode": "110019999001",
+    "fromDate": "2026-11-01",
+    "toDate": "2026-11-30",
+    "hearings": [],
+    "pagination": {
+      "page": 1,
+      "total": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 params">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"courtCode\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 source">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 credits">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+A sandbox token returns the fixture below and does not deduct credits. Request validation still runs.
+
+Sandbox returns one sample hearing. The required date and court parameters are still validated.
+
+### Notes
+
+- `courtCode` must be 12 digits.
+- Dates must be YYYY-MM-DD.
+- Price: $0.10 per successful live lookup.
+- Case-level hearings: [hearings by radicado](/legal/colombia-judicial-audiencias).

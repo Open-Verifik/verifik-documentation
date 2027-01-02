@@ -1,0 +1,329 @@
+---
+id: colombia-judicial-audiencias
+title: "哥伦比亚 — 按 radicado 查询庭审"
+description: "列出某个 23 位 radicado 的 Rama Judicial 庭审。"
+sidebar_label: "🇨🇴 哥伦比亚 — 按 radicado 查询庭审"
+slug: /legal/colombia-judicial-audiencias
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# 哥伦比亚 — 按 radicado 查询庭审
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/rama/audiencias"}
+	title={"🇨🇴 哥伦比亚 — 按 radicado 查询庭审"}
+	summary={"发送 23 位 radicado。page 可选。"}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "响应格式。"
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "客户端 JWT。"
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200-found",
+		"label": "200 有结果",
+		"description": "找到庭审。",
+		"body": {
+			"data": {
+				"found": true,
+				"radicado": "11001999900120260012300",
+				"hearings": [
+					{
+						"id": "2026-100001",
+						"radicado": "11001999900120260012300",
+						"hearingType": "Libre",
+						"status": "Programada",
+						"scheduledAt": "2026-11-26T11:30:00",
+						"startTime": "11:30",
+						"courtCode": "110019999001",
+						"court": "Juzgado demo",
+						"city": "BOGOTÁ",
+						"department": "BOGOTÁ",
+						"room": "Sala 1",
+						"platform": "Videoconferencia",
+						"joinUrl": "https://example.com/hearings/demo",
+						"recordingUrl": null,
+						"notes": null
+					}
+				],
+				"pagination": {
+					"page": 1,
+					"total": 1
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 200,
+		"id": "200-empty",
+		"label": "200 无结果",
+		"description": "没有匹配的庭审。",
+		"body": {
+			"data": {
+				"found": false,
+				"radicado": "11001999900120260012300",
+				"hearings": [],
+				"pagination": {
+					"page": 1,
+					"total": 0
+				}
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 参数",
+		"description": "参数缺失或无效。",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"radicado\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 数据源",
+		"description": "数据源不可用。",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 额度",
+		"description": "额度不足。",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "radicado",
+		"type": "string",
+		"required": true,
+		"example": "11001999900120260012300",
+		"description": "23 位 radicado。"
+	},
+	{
+		"name": "page",
+		"type": "string",
+		"required": false,
+		"example": "1",
+		"description": "结果页。每页 20 条。"
+	}
+]}
+	sampleQuery={{
+	"radicado": "11001999900120260012300"
+}}
+/>
+
+该端点列出某个 radicado 的庭审，包括状态、时间、法院、法庭，以及可用时的公开加入或录像链接。申请人联系方式不会返回。法院日程请使用[庭审日程](/verifik-zh/legal/colombia-judicial-audiencias-agenda)。
+
+正式查询成功时收取 **$0.10**。失败或未找到结果的查询不收费。
+
+
+
+### 端点
+
+```http
+GET https://api.verifik.co/v2/co/rama/audiencias
+```
+
+没有庭审时返回 HTTP 200 且 `found: false`。
+
+### 请求头
+
+| 参数 | 值 | 说明 |
+| --- | --- | --- |
+| Accept | `application/json` | 响应格式。 |
+| Authorization | `Bearer <token>` | 客户端 JWT。 |
+
+### 参数
+
+| 参数 | 类型 | 必填 | 说明 | 示例 |
+| --- | --- | --- | --- | --- |
+| `radicado` | string | 是 | 23 位 radicado。 | `11001999900120260012300` |
+| `page` | string | 否 | 页码。 | `1` |
+
+### 请求
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/rama/audiencias", {
+	params: {"radicado":"11001999900120260012300"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/rama/audiencias"
+params = {"radicado":"11001999900120260012300"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/rama/audiencias?radicado=11001999900120260012300" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### 响应
+
+<Tabs>
+  <TabItem value="200-found" label="200 有结果" default>
+
+```json
+{
+  "data": {
+    "found": true,
+    "radicado": "11001999900120260012300",
+    "hearings": [
+      {
+        "id": "2026-100001",
+        "radicado": "11001999900120260012300",
+        "hearingType": "Libre",
+        "status": "Programada",
+        "scheduledAt": "2026-11-26T11:30:00",
+        "startTime": "11:30",
+        "courtCode": "110019999001",
+        "court": "Juzgado demo",
+        "city": "BOGOTÁ",
+        "department": "BOGOTÁ",
+        "room": "Sala 1",
+        "platform": "Videoconferencia",
+        "joinUrl": "https://example.com/hearings/demo",
+        "recordingUrl": null,
+        "notes": null
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "total": 1
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="200-empty" label="200 无结果">
+
+```json
+{
+  "data": {
+    "found": false,
+    "radicado": "11001999900120260012300",
+    "hearings": [],
+    "pagination": {
+      "page": 1,
+      "total": 0
+    }
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 参数">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"radicado\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 数据源">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 额度">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## 沙盒
+
+沙盒令牌返回下方固定样例，不扣减额度。请求校验仍然生效。
+
+沙盒对有效的 23 位 radicado 返回一条样例庭审。
+
+### 备注
+
+- `radicado` 必须正好是 23 位数字。
+- 价格：每次成功的正式查询 $0.10。
+- 法院日程：[庭审日程](/verifik-zh/legal/colombia-judicial-audiencias-agenda)。

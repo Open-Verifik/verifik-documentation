@@ -1,0 +1,313 @@
+---
+id: colombia-fiscalia-caso
+title: "Colombie — Consultation d’un dossier de la Fiscalía"
+description: "Consultez un dossier public de la Fiscalía par numéro de noticia criminal."
+sidebar_label: "🇨🇴 Colombie — Dossier Fiscalía"
+slug: /legal/colombia-fiscalia-caso
+hide_table_of_contents: true
+---
+
+import ApiEndpointWorkbench from '@site/src/components/ApiEndpointWorkbench';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Colombie — Consultation d’un dossier de la Fiscalía
+
+<ApiEndpointWorkbench
+	method={"GET"}
+	baseUrl={"https://api.verifik.co"}
+	path={"/v2/co/fiscalia/caso"}
+	title={"🇨🇴 Colombie — Consultation d’un dossier de la Fiscalía"}
+	summary={"Envoyez registrationNumber avec 21 ou 23 chiffres."}
+	headers={[
+	{
+		"name": "Accept",
+		"value": "application/json",
+		"required": true,
+		"description": "Format de la réponse."
+	},
+	{
+		"name": "Authorization",
+		"value": "Bearer <token>",
+		"required": true,
+		"description": "JWT du client."
+	}
+]}
+	responses={[
+	{
+		"status": 200,
+		"id": "200",
+		"label": "200",
+		"description": "Dossier public trouvé.",
+		"body": {
+			"data": {
+				"caseId": "1001",
+				"registrationNumber": "11001999900020260012345",
+				"status": "ACTIVO",
+				"stage": "INDAGACIÓN",
+				"law": "Ley 906",
+				"office": "FISCALÍA DEMO",
+				"unit": "UNIDAD DEMO",
+				"section": "DIRECCIÓN SECCIONAL DEMO",
+				"department": "CUNDINAMARCA",
+				"city": "BOGOTÁ",
+				"assignedAt": "2026-01-10",
+				"factsDate": "2026-01-02",
+				"factsDepartment": "CUNDINAMARCA",
+				"factsCity": "BOGOTÁ",
+				"lastAction": "ACTUACIÓN DEMO",
+				"lastActionAt": "2026-06-01",
+				"lastActionRegisteredAt": "2026-06-02",
+				"offences": [
+					{
+						"offence": "DELITO DEMO",
+						"qualifier": "NINGUNO",
+						"status": "ACTIVO",
+						"flag": "SI"
+					}
+				],
+				"actions": [
+					{
+						"date": "01-JAN-26",
+						"name": "ACTUACIÓN DEMO"
+					}
+				]
+			},
+			"signature": {
+				"dateTime": "January 2, 2027 8:00 AM",
+				"message": "Certified by Verifik.co"
+			},
+			"id": "DOC12"
+		}
+	},
+	{
+		"status": 404,
+		"id": "404",
+		"label": "404",
+		"description": "Aucun enregistrement trouvé.",
+		"body": {
+			"code": "NotFound",
+			"message": "not_found"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-missing",
+		"label": "409 paramètres",
+		"description": "Paramètres manquants ou invalides.",
+		"body": {
+			"code": "MissingParameter",
+			"message": "\"registrationNumber\" is required"
+		}
+	},
+	{
+		"status": 409,
+		"id": "409-source",
+		"label": "409 source",
+		"description": "Source indisponible.",
+		"body": {
+			"code": "Conflict",
+			"message": "source_unavailable"
+		}
+	},
+	{
+		"status": 402,
+		"id": "402-credits",
+		"label": "402 crédits",
+		"description": "Crédits insuffisants.",
+		"body": {
+			"code": "PaymentRequired",
+			"message": "insufficient_credits"
+		}
+	}
+]}
+	queryParams={[
+	{
+		"name": "registrationNumber",
+		"type": "string",
+		"required": true,
+		"example": "11001999900020260012345",
+		"description": "Numéro de noticia criminal, 21 ou 23 chiffres."
+	}
+]}
+	sampleQuery={{
+	"registrationNumber": "11001999900020260012345"
+}}
+/>
+
+Cet endpoint renvoie un dossier pénal public : statut, étape, loi, bureau, unité, lieu, infractions et actes. Les dossiers non publics renvoient 404 sans champs du dossier.
+
+Un appel réel coûte **$0.10** lorsque la recherche aboutit. Les échecs et les résultats introuvables ne sont pas facturés.
+
+
+
+### Endpoint
+
+```http
+GET https://api.verifik.co/v2/co/fiscalia/caso
+```
+
+Une correspondance publique renvoie le dossier. Un dossier absent ou non communicable renvoie 404 `not_found`.
+
+### En-têtes
+
+| Paramètre | Valeur | Description |
+| --- | --- | --- |
+| Accept | `application/json` | Format de la réponse. |
+| Authorization | `Bearer <token>` | JWT du client. |
+
+### Paramètres
+
+| Paramètre | Type | Requis | Description | Exemple |
+| --- | --- | --- | --- | --- |
+| `registrationNumber` | string | Oui | 21 ou 23 chiffres. | `11001999900020260012345` |
+
+### Requête
+
+<Tabs>
+  <TabItem value="node" label="Node.js">
+
+```javascript
+import axios from "axios";
+
+const { data } = await axios.get("https://api.verifik.co/v2/co/fiscalia/caso", {
+	params: {"registrationNumber":"11001999900020260012345"},
+	headers: {
+		Accept: "application/json",
+		Authorization: `Bearer ${process.env.VERIFIK_TOKEN}`,
+	},
+});
+console.log(data);
+```
+
+  </TabItem>
+  <TabItem value="python" label="Python">
+
+```python
+import os, requests
+
+url = "https://api.verifik.co/v2/co/fiscalia/caso"
+params = {"registrationNumber":"11001999900020260012345"}
+headers = {"Accept": "application/json", "Authorization": f"Bearer {os.getenv('VERIFIK_TOKEN')}"}
+r = requests.get(url, headers=headers, params=params)
+print(r.json())
+```
+
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+
+```bash
+curl -sS -X GET "https://api.verifik.co/v2/co/fiscalia/caso?registrationNumber=11001999900020260012345" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $VERIFIK_TOKEN"
+```
+
+  </TabItem>
+</Tabs>
+
+### Réponse
+
+<Tabs>
+  <TabItem value="200" label="200" default>
+
+```json
+{
+  "data": {
+    "caseId": "1001",
+    "registrationNumber": "11001999900020260012345",
+    "status": "ACTIVO",
+    "stage": "INDAGACIÓN",
+    "law": "Ley 906",
+    "office": "FISCALÍA DEMO",
+    "unit": "UNIDAD DEMO",
+    "section": "DIRECCIÓN SECCIONAL DEMO",
+    "department": "CUNDINAMARCA",
+    "city": "BOGOTÁ",
+    "assignedAt": "2026-01-10",
+    "factsDate": "2026-01-02",
+    "factsDepartment": "CUNDINAMARCA",
+    "factsCity": "BOGOTÁ",
+    "lastAction": "ACTUACIÓN DEMO",
+    "lastActionAt": "2026-06-01",
+    "lastActionRegisteredAt": "2026-06-02",
+    "offences": [
+      {
+        "offence": "DELITO DEMO",
+        "qualifier": "NINGUNO",
+        "status": "ACTIVO",
+        "flag": "SI"
+      }
+    ],
+    "actions": [
+      {
+        "date": "01-JAN-26",
+        "name": "ACTUACIÓN DEMO"
+      }
+    ]
+  },
+  "signature": {
+    "dateTime": "January 2, 2027 8:00 AM",
+    "message": "Certified by Verifik.co"
+  },
+  "id": "DOC12"
+}
+```
+
+  </TabItem>
+  <TabItem value="404" label="404">
+
+```json
+{
+  "code": "NotFound",
+  "message": "not_found"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-missing" label="409 paramètres">
+
+```json
+{
+  "code": "MissingParameter",
+  "message": "\"registrationNumber\" is required"
+}
+```
+
+  </TabItem>
+  <TabItem value="409-source" label="409 source">
+
+```json
+{
+  "code": "Conflict",
+  "message": "source_unavailable"
+}
+```
+
+  </TabItem>
+  <TabItem value="402-credits" label="402 crédits">
+
+```json
+{
+  "code": "PaymentRequired",
+  "message": "insufficient_credits"
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Sandbox
+
+Un jeton sandbox renvoie l’exemple ci-dessous et ne déduit pas de crédits. La validation de la requête s’applique toujours.
+
+| Scénario | Paramètres | Résultat |
+| --- | --- | --- |
+| Exemple | `registrationNumber=11001999900020260012345` | 200 avec un dossier d’exemple |
+| Introuvable | `registrationNumber=11001999900020260012404` | 404 car l’exemple sandbox se termine par 404 |
+| Longueur invalide | `registrationNumber=123` | 409 `MissingParameter` |
+
+### Remarques
+
+- `registrationNumber` doit contenir 21 ou 23 chiffres.
+- Les dossiers non communicables renvoient le même 404 qu’un dossier absent.
+- Prix : $0.10 par recherche réelle réussie.

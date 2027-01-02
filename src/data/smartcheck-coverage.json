@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2027-01-01T22:16:54.588Z",
+  "generatedAt": "2027-01-02T08:24:49.663Z",
   "source": "English docs sidebar",
   "countryCount": 51,
-  "documentedEndpointCount": 300,
+  "documentedEndpointCount": 309,
   "categoryCount": 8,
   "countries": [
     {
@@ -341,7 +341,7 @@
       "name": "Colombia",
       "flag": "🇨🇴",
       "code": "CO",
-      "endpointCount": 82,
+      "endpointCount": 91,
       "categories": [
         {
           "name": "Background",
@@ -388,7 +388,7 @@
         },
         {
           "name": "Legal",
-          "endpointCount": 6,
+          "endpointCount": 15,
           "docId": "legal/colombia-sicaac-cases",
           "href": "/legal/colombia-sicaac-cases/",
           "hrefs": {
